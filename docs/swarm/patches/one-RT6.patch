@@ -1,0 +1,93 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -2,7 +2,7 @@
+ 
+ For the parent who runs the Google Admin console. Do the steps in order, and stop at any "you should see" that you do not see.
+ 
+-- **Nothing here wipes a laptop or deletes an account.** The children's accounts stay exactly as they are.
++- **Nothing here wipes a laptop or deletes an account.** During the trial the children's accounts stay exactly as they are.
+ - **Start with a pretend child.** Version 0.1 only shows what a laptop is used for. It has no time limits and no blocking, and Family Link does not follow a managed account. A real child on one would have fewer limits than today.
+ - **Unproven** marks what nobody has yet seen on a real Chromebook. The full list is at the end.
+ 
+@@ -88,6 +88,15 @@
+ 
+ There may be other entries and fields as well.
+ 
++### Every other extension
++
++A game, a VPN or a web viewer can come as an extension, and we cannot picture an extension's own pages.
++
++1. **Devices > Chrome > Apps & extensions > User app settings**, with `Trial` still chosen.
++2. Open **Allow/block mode**. For the Chrome Web Store choose **Block all apps, admin manages allowlist**. Leave the Play Store part as it is. Save.
++
++On the laptop, `chrome://policy` should then show `ExtensionInstallBlocklist` as `["*"]`, or an entry `"*"` inside `ExtensionSettings` that says `blocked`. Leftajar has an entry of its own, so it should stay. **Unproven**: step 8 tries it.
++
+ ### The settings around it
+ 
+ **Devices > Chrome > Settings > Users & browsers**, with `Trial` still chosen.
+@@ -100,7 +109,13 @@
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
++| Developer tools | Never allow use of built-in developer tools | `DeveloperToolsAvailability` | `2` | Anybody who can change a page can stop it being pictured |
++| Disabled system features | Crosh | `SystemFeaturesDisableList` | `["crosh"]` | It can change the clock |
++| Quick unlock | PIN | `QuickUnlockModeAllowlist` | `["PIN"]` | The child needs no password, so you can keep it. Unless this is set, a managed account has no PIN |
++| URL blocking, blocked URLs | One on each line, without the quotes | `URLBlocklist` | `["file://*", "data:*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals"]` | A game saved as a file is not pictured. The rest can stop Leftajar or change the clock |
+ 
++**Homework matters more than a saved game.** Step 8 checks that worksheets and documents still open. If one does not, take out the line that stops it, and leave it out for the real child too. Never block `chrome://policy` or `chrome://extensions`: step 6 needs both. So leave **Block sensitive internal Chrome URLs** off, if you see it.
++
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+@@ -162,6 +177,19 @@
+ | Shut the lid for ten minutes | "Not in use" |
+ | Restart, and sign in again | Pictures go on, with nothing to set up |
+ 
++Then the settings, still as the pretend child. **Unproven**, all of it, with Leftajar on a real Chromebook.
++
++| Try | You should see |
++|---|---|
++| Add any extension from the Chrome Web Store | Refused, and Leftajar is still at `chrome://extensions` |
++| Ctrl+Shift+I on a web page, then Ctrl+Alt+T, then `chrome://set-time` | Refused each time |
++| Save a web page as a file and open it from Files | Refused |
++| Open a worksheet saved as a PDF, and a saved picture, from Files | Both open. If not, take `file://*` out of the blocked list |
++| Open some real homework sites | No empty boxes. If there are, take `data:*` out |
++| Wi-Fi off, open a document you made available offline | It opens. If not, add Google Docs Offline from the Chrome Web Store beside Leftajar, as **Allow install**, and try again |
++| `chrome://dino` | No game. If it opens, set `AllowDinosaurEasterEgg` to `false`, or leave it as a kindness. It is never pictured |
++| Settings > Privacy and security > Lock screen and sign-in: type the password, then make a PIN. Restart | A box for the PIN. On some Chromebooks a restart still wants the password. Note which |
++
+ ## 9. Prove it updates
+ 
+ Do this before any real child depends on it.
+@@ -198,6 +226,13 @@
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**Keep the password yourself, and let the child make a PIN** (step 8 says where). Type the password yourself to sign in the first time, again before they choose the PIN, and whenever the laptop asks for it. **Remove this user**, on the sign-in screen, asks for no password. It takes with it any file kept only on that laptop, and any picture not yet sent. A PIN does not stop that, but the account cannot come back without you, and then you join the laptop again as in step 7. No child should know another's password.
++
++**Decide what the old account is for on the day the limits start.** Leftajar does not run there, so a child who can use both has two lots of time. Choose one, and tell the child which and why. Do not delete the account or take it off the laptop.
++
++- **Close it.** Copy out what they want to keep first, because its Android games, files and photos are shut in with it. Then lock each of their laptops in Family Link, and look at the laptop to see that the old account is shut and the new one is not.
++- **Leave it a small limit,** and give that much less in Leftajar: 20 minutes there and 40 here, for example. Family Link counts each laptop by itself, so 20 minutes on two laptops is 40.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -207,7 +242,7 @@
+ 3. **Lock the pretend account.** Directory > Users > Suspend. It can be undone. A suspended account still costs money if it has a paid licence, so look at its **Licenses** first: there should be only Cloud Identity Free. When you are sure you have finished with the pretend child, delete that account, and only that one.
+ 4. **Turn automatic licensing back on** only if you relied on it, and only after looking at `Leftajar` in **Billing > License settings**. It must say **Off** and that it overrides the setting above. Otherwise every account in it can be given a paid licence, and Google does not let you take an automatic one away from one person. Look at **Billing** the next day.
+ 
+-The child then signs in as before, with Family Link as before. No wipe is needed for any of this.
++The child then signs in as before, with Family Link as before. If you closed the old account or cut its time, put that back in Family Link first. No wipe is needed for any of this.
+ 
+ ## Proven, and not
+ 
+@@ -232,6 +267,8 @@
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
++- The settings added to step 4 to close ways round. Developer tools, Crosh and the `chrome://` lines were refused in a test machine, but not with Leftajar on it, and `chrome://set-time` only in a tab, not in the box that Settings can open. The PIN, the block on other extensions, and the `file://*`, `data:*`, `javascript://*` and `view-source:*` lines have not been tried at all.
++- That locking a laptop in Family Link shuts the old account and nothing else, and stays locked until you undo it.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.

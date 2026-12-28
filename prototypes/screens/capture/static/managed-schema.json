@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "server": {
+      "type": "string",
+      "title": "Address of the home server, with no slash at the end"
+    },
+    "laptopKey": {
+      "type": "string",
+      "title": "This laptop's key"
+    },
+    "copyPageText": {
+      "type": "boolean",
+      "title": "Also copy comments from Google Docs, Sheets and Slides. Off unless true"
+    }
+  }
+}

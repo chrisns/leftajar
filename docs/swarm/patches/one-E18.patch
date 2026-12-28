@@ -1,0 +1,47 @@
+--- a/extension/test/update.test.ts	2026-12-22
++++ b/extension/test/update.test.ts	2026-12-22
+@@ -2,7 +2,7 @@
+ import { expect, it, onTestFinished, vi } from 'vitest';
+ import type { Gap, MinuteUpload } from '@leftajar/contract';
+ import { migrate, migrations, schema } from '../src/state.ts';
+-import { homework, Laptop } from './laptop.ts';
++import { homework, Laptop, moment } from './laptop.ts';
+ 
+ const hour = 60;
+ 
+@@ -53,6 +53,35 @@
+   l.chrome.events.onStateChanged.emit('idle');
+   await l.worker.settled();
+   expect(l.chrome.reloads).toBe(1);
++});
++
++it.each(['picture', 'send'])('lets a %s finish before it restarts, though the child has stopped', async (what) => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  const before = l.server.minutes.length;
++  l.server.gaps.clear();
++  let release!: () => void;
++  const held = new Promise<void>((done) => { release = done; });
++  let holding = 0;
++  const { capture } = l.chrome;
++  const { fetch } = l.server;
++  if (what === 'picture') l.chrome.capture = async (tab) => { holding += 1; await held; return capture(tab); };
++  else Object.assign(l.server, { fetch: async (request: Request) => { if (request.url.endsWith('/sendMinute')) { holding += 1; await held; } return fetch(request); } });
++  await l.ringOn();
++  expect(holding, 'nothing was held, so this proves nothing').toBe(1);
++  l.chrome.idle = 'idle';
++  l.chrome.fetchUpdate('0.1.1');
++  await moment();
++  l.chrome.events.onStateChanged.emit('idle');
++  await moment();
++  expect(l.chrome.session.kept['updateWaiting']).toMatchObject({ version: '0.1.1' });
++  expect(l.chrome.reloads).toBe(0);
++  release();
++  await l.worker.settled();
++  expect(l.chrome.reloads).toBe(1);
++  expect(l.server.minutes).toHaveLength(before + 1);
++  expect([l.shelf.minutes.size, l.gaps]).toEqual([0, []]);
+ });
+ 
+ it('carries on when Chrome puts the update in as soon as the worker stops, in the middle of use', async () => {

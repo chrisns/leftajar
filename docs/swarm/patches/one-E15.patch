@@ -1,0 +1,78 @@
+diff --color -ruN a/extension/src/setup.ts b/extension/src/setup.ts
+--- a/extension/src/setup.ts	2026-12-22
++++ b/extension/src/setup.ts	2026-12-22
+@@ -10,7 +10,9 @@
+ async function show(): Promise<void> {
+   const main = root();
+   main.replaceChildren(el('h1', 'Set up Leftajar'), el('p', "One moment. Chrome is getting this laptop's settings, which can take a minute when it has just started."));
+-  const [saved, managed] = [await readSaved(), await settled()];
++  const saved = await readSaved();
++  // Only the form needs these, so a laptop that has joined does not wait for them.
++  const managed = saved.joined && !saved.refused ? {} : await settled();
+   main.replaceChildren(el('h1', 'Set up Leftajar'));
+   if (saved.joined && !saved.refused) {
+     main.append(el('p', `This laptop has joined. It belongs to ${saved.joined.childName}.`), button('See the pictures', () => { location.href = 'day.html'; }, 'main'));
+diff --color -ruN a/extension/test/setup.test.ts b/extension/test/setup.test.ts
+--- a/extension/test/setup.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/extension/test/setup.test.ts	2026-12-22
+@@ -0,0 +1,60 @@
++import { beforeEach, expect, it, onTestFinished, vi } from 'vitest';
++import { readSaved } from '../src/state.ts';
++import { FakeChrome } from './fake-chrome.ts';
++
++/** Just enough of a page for setup.ts. Anything not here throws. */
++class Part {
++  children: Part[] = [];
++  textContent = '';
++  readonly name: string;
++  constructor(name: string) { this.name = name; }
++  append(...more: Part[]): void { this.children.push(...more); }
++  replaceChildren(...all: Part[]): void { this.children = all; }
++  addEventListener(): void { /* nothing is pressed here */ }
++  setAttribute(): void { /* not looked at here */ }
++  get words(): string { return [this.textContent, ...this.children.map((c) => c.words)].join('\n'); }
++}
++
++const joined = { deviceId: crypto.randomUUID(), token: 't'.repeat(40), childName: 'Robin', typedOrigin: null };
++let chrome: FakeChrome;
++let main: Part;
++beforeEach(() => {
++  vi.resetModules();
++  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
++  chrome = new FakeChrome(Date.now);
++  main = new Part('main');
++  vi.stubGlobal('chrome', chrome.api);
++  vi.stubGlobal('document', { createElement: (name: string) => new Part(name), querySelector: () => main });
++  vi.spyOn(console, 'warn').mockImplementation(() => undefined);
++  onTestFinished(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
++});
++const silent = (): void => { chrome.managed.get = () => new Promise(() => undefined); };
++/** Opens the page and gives it a minute. */
++async function open(): Promise<void> {
++  await import('../src/setup.ts');
++  await vi.advanceTimersByTimeAsync(60_000);
++}
++
++it('says a laptop has joined even if Chrome never answers about the managed settings', async () => {
++  chrome.local.kept = { joined };
++  expect((await readSaved()).joined?.childName).toBe('Robin');
++  silent();
++  await open();
++  expect(main.words).toContain('This laptop has joined. It belongs to Robin.');
++  expect(main.words).not.toContain('One moment');
++});
++
++it.each([['not joined', {}], ['no longer known to the server', { joined, refused: true }]])('waits for the managed settings on a laptop %s, and then asks for no address', async (_, kept) => {
++  chrome.local.kept = kept;
++  const answers = chrome.managed.get;
++  chrome.managed.kept = { serverUrl: 'https://home.example' };
++  silent();
++  await open();
++  expect(main.words).toContain('One moment');
++  expect(main.words).not.toContain('Join this laptop');
++  chrome.managed.get = answers;
++  await vi.advanceTimersByTimeAsync(3000);
++  expect(main.words).toContain('Join this laptop');
++  expect(main.words).not.toContain('One moment');
++  expect(main.words).not.toContain('Server address');
++});

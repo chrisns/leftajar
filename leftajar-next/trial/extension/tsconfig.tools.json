@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "chrome"
+    ]
+  },
+  "include": [
+    "test/**/*.ts",
+    "scripts/**/*.ts",
+    "src/**/*.test.ts"
+  ]
+}

@@ -1,0 +1,125 @@
+diff -ruN -x node_modules -x dist -x shots base/parent/src/cards.ts TU9/parent/src/cards.ts
+--- base/parent/src/cards.ts	2026-12-22
++++ TU9/parent/src/cards.ts	2026-12-23
+@@ -91,11 +91,13 @@
+   return waiting.length > 0 && html`<section class="asks" aria-label="Asked for">${waiting.map(({ child, ask }) => {
+     const sender = senders.get(ask.id);
+     const busy = sender?.state === 'busy' && 'disabled';
++    const no = child.control.asks.findLast(({ ask: a, answer }) => answer?.says === 'no' && playDay(answer.at, timeZone) === playDay(at, timeZone)
++      && (a.kind === 'time' ? ask.kind === 'time' : ask.kind === 'site' && a.url === ask.url))?.answer;
+     const what = ask.kind === 'time' ? askWhat(ask.minutes) : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null });
+     const yes = ask.kind === 'time' ? html`<button class="main" data-do="yes" data-ask="${ask.id}" ${busy}>${busy ? 'Sending' : 'Give ' + minutesOf(ask.minutes)}</button><button data-do="yes-but" data-ask="${ask.id}" aria-label="Another amount for ${child.name}" ${busy}>Other</button>`
+       : html`<button class="main" data-do="yes-but" data-ask="${ask.id}">Look and answer</button>`;
+     return html`<div class="asking" data-key="${ask.id}"><p><b>${child.name}</b> asks for <b>${what}</b> <small>${sayWhen(ask.at, Date.parse(at), timeZone)}</small></p>
+-      ${ask.words && html`<p class="quote">“${ask.words}”</p>`}<div class="buttons">${yes}<button class="quiet" data-do="no" data-ask="${ask.id}" aria-label="Say no to ${child.name}" ${busy}>No</button></div>
++      ${ask.words && html`<p class="quote">“${ask.words}”</p>`}${no && html`<p class="soft">${no.by} said no at ${clockAt(no.at, timeZone)}.</p>`}<div class="buttons">${yes}<button class="quiet" data-do="no" data-ask="${ask.id}" aria-label="Say no to ${child.name}" ${busy}>No</button></div>
+       ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="ask-again" data-ask="${ask.id}">Try again</button>`}</p>`}</div>`;
+   })}</section>`;
+ }
+diff -ruN -x node_modules -x dist -x shots base/parent/test/asks-card.test.ts TU9/parent/test/asks-card.test.ts
+--- base/parent/test/asks-card.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ TU9/parent/test/asks-card.test.ts	2026-12-23
+@@ -0,0 +1,30 @@
++// TEST-PLAN.md U64: a no earlier today is shown on the next card for the same thing.
++import type { ChildControl } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { drawAsks } from '../src/cards.ts';
++import type { ShownChild } from '../src/host.ts';
++
++type Asked = ChildControl['asks'][number];
++const zone = 'Europe/London';
++const now = '2026-12-08T17:20:00.000Z';
++const lava = 'https://lava.example/play';
++const time = (id: string): Asked['ask'] => ({ id, at: '2026-12-08T17:15:00.000Z', words: '', kind: 'time', minutes: 15 });
++const site = (id: string, url: string): Asked['ask'] => ({ id, at: '2026-12-08T17:15:00.000Z', words: '', kind: 'site', url, title: 'A page' });
++const no = (ask: Asked['ask'], at: string): Asked => ({ ask: { ...ask, id: 'old-' + ask.id }, deviceId: 'blue', answer: { askId: 'old-' + ask.id, says: 'no', note: null, by: 'Sam', at } });
++const waiting = (ask: Asked['ask']): Asked => ({ ask, deviceId: 'blue', answer: null });
++const card = (...asks: Asked[]): string =>
++  String((drawAsks([{ childId: 'juniper', name: 'Juniper', control: { asks } } as unknown as ShownChild], now, zone, new Map()) || { text: '' }).text);
++
++test('a no at 17:10, then the same ask: the card says who said no, and when', () => {
++  expect(card(waiting(time('a')), no(time('a'), '2026-12-08T17:10:00.000Z'))).toContain('Sam said no at 17:10.');
++  expect(card(waiting(site('b', lava)), no(site('b', lava), '2026-12-08T17:10:00.000Z'))).toContain('Sam said no at 17:10.');
++});
++
++test('a no from yesterday, or for something else, says nothing', () => {
++  // 03:59 is still the day before: the day of play turns at 04:00.
++  expect(card(waiting(time('a')), no(time('a'), '2026-12-07T17:10:00.000Z'))).not.toContain('said no');
++  expect(card(waiting(time('a')), no(time('a'), '2026-12-08T03:59:00.000Z'))).not.toContain('said no');
++  expect(card(waiting(site('b', lava)), no(site('b', 'https://other.example/'), '2026-12-08T17:10:00.000Z'))).not.toContain('said no');
++  expect(card(waiting(site('b', lava)), no(time('b'), '2026-12-08T17:10:00.000Z'))).not.toContain('said no');
++  expect(card(waiting(time('a')), no(site('a', lava), '2026-12-08T17:10:00.000Z'))).not.toContain('said no');
++});
+diff -ruN -x node_modules -x dist -x shots base/server/test/control/every-order.test.ts TU9/server/test/control/every-order.test.ts
+--- base/server/test/control/every-order.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ TU9/server/test/control/every-order.test.ts	2026-12-23
+@@ -0,0 +1,69 @@
++// TEST-PLAN.md U65: an ask, a gift, a yes, a no, a stop and a take-back by two parents, in every order, against the real server.
++import { join } from 'node:path';
++import { ApiError, pot, readable, rulesFor, type Order } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { openDatabase } from '../../src/db.ts';
++import { at, checking, give, ready } from './helpers.ts';
++
++const events = ['ask', 'gift', 'yes', 'no', 'stop', 'takeBack'] as const;
++type Event = (typeof events)[number];
++const orderings = <T>(all: readonly T[]): T[][] => (all.length < 2 ? [[...all]] : all.flatMap((first, i) => orderings(all.toSpliced(i, 1)).map((rest) => [first, ...rest])));
++const everyOrder = orderings(events);
++
++/** answers: the events sent as an answer to the ask. A gift that is not one of them is pressed. */
++async function play(orders: Event[][], answers: readonly Event[]): Promise<void> {
++  const { alex, sam, blue, dataDir, control } = await ready();
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const wrong: string[] = [];
++  try {
++    for (const [n, order] of orders.entries()) {
++      db.exec('DELETE FROM ask_answers; DELETE FROM asks; DELETE FROM orders');
++      const [askId, stopId] = ['ask-' + n, 'stop-' + n];
++      const yes = { askId, says: 'yes', note: null, minutes: 15, open: null } as const;
++      const send: Record<Event, () => Promise<unknown>> = {
++        ask: () => blue.call('ask', { id: askId, at: at('17:00'), words: 'nearly done', kind: 'time', minutes: 15 }),
++        gift: () => (answers.includes('gift') ? alex.call('answerAsk', yes) : alex.call('press', { childId: 'juniper', id: 'gift-' + n, press: give(15) })),
++        yes: () => sam.call('answerAsk', yes),
++        no: () => alex.call('answerAsk', { askId, says: 'no', note: null, minutes: null, open: null }),
++        stop: () => sam.call('press', { childId: 'juniper', id: stopId, press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } }),
++        takeBack: () => alex.call('takeBack', { childId: 'juniper', orderId: stopId }),
++      };
++      const refused: Event[] = [];
++      for (const event of order) {
++        try { await send[event](); } catch (error) {
++          if (!(error instanceof ApiError && (error.code === 'conflict' || error.code === 'not-found'))) throw error;
++          refused.push(event);
++        }
++      }
++
++      // The first answer after the ask wins. Every other answer is refused, and so is taking back a stop not yet pressed.
++      const winner = order.slice(order.indexOf('ask')).find((e) => answers.includes(e));
++      const stopped = order.indexOf('takeBack') < order.indexOf('stop');
++      const gifts = Number(!answers.includes('gift')) + Number(winner === 'gift' || winner === 'yes');
++
++      const c = await control();
++      const atHome = readable(c.orders.map((o) => o.order));
++      const heard = readable((await blue.call('checkIn', checking())).orders);
++      const rules = rulesFor(c.rules, c.day)!;
++      const left = (has: readonly Order[]): number => pot(rules, c.day, has, c.used).funLeft;
++      const seen = (has: ReturnType<typeof readable>) => ({
++        gifts: has.filter((o) => o.what.kind === 'give').length, stopped: has.some((o) => o.what.kind === 'stop-fun'), extra: left(has) - left([]),
++      });
++      const found = { refused, home: seen(atHome), laptop: seen(heard) };
++      const each = { gifts, stopped, extra: gifts * 15 * 60 };
++      const wanted = { refused: order.filter((e) => (e === 'takeBack' ? stopped : answers.includes(e) && e !== winner)), home: each, laptop: each };
++      if (JSON.stringify(found) !== JSON.stringify(wanted)) wrong.push(order.join(' ') + ': ' + JSON.stringify({ found, wanted }));
++    }
++  } finally { db.close(); }
++  expect(wrong.slice(0, 5)).toEqual([]);
++}
++
++test('a gift pressed: one gift, or two with a yes; a stop holds until taken back; the laptop has the same minutes', async () => {
++  expect(everyOrder).toHaveLength(720);
++  await play(everyOrder, ['yes', 'no']);
++}, 120_000);
++
++// redteam/24.md, fix 2. The page can only answer an ask it has: before that, a gift is a press, as above.
++test('a gift sent as the answer: one gift at most, and none only if the no came first', async () => {
++  await play(everyOrder.filter((o) => o.indexOf('ask') < o.indexOf('gift')), ['gift', 'yes', 'no']);
++}, 120_000);

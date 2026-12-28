@@ -1,0 +1,496 @@
+--- a/extension/src/address.ts
++++ b/extension/src/address.ts
+@@ -31,7 +31,8 @@
+     if (!saved.lastOrigin) throw error;
+     return saved.lastOrigin; // where it was a minute ago beats waiting for ever
+   });
+-  const address = managed ?? saved.joined.typedOrigin;
++  // Google may send settings without ours in them. The last place we used beats falling silent.
++  const address = managed || saved.joined.typedOrigin || saved.lastOrigin;
+   if (!address) throw new Error('No server address. Check the managed settings.');
+   return { origin: tidyOrigin(address), token: saved.joined.token };
+ }
+--- a/extension/src/minute.ts
++++ b/extension/src/minute.ts
+@@ -27,7 +27,9 @@
+  */
+ export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'none' };
+ type Window = MinuteUpload['windows'][number];
+-type Open = Placed & { tab: chrome.tabs.Tab; split: boolean };
++/** split: where each half of a window split in two is. */
++type Open = Placed & { tab: chrome.tabs.Tab; split: Halves | null };
++type Halves = { used: Area; other: Area };
+ 
+ export async function takeMinute(id: string, tools: Tools): Promise<Outcome> {
+   const began = tools.now();
+@@ -49,13 +51,13 @@
+   const windows: Window[] = [];
+   let frontFailed = false;
+   for (const w of showing.slice(0, 40)) {
+-    const source = { kind: 'window' as const, windowId: w.id, area: w.area, front: w.id === front };
++    const source = { kind: 'window' as const, windowId: w.id, area: w.split?.used ?? w.area, front: w.id === front };
+     const failedBefore = camera.failed;
+     const shot = await camera.picture(w);
+     if (source.front && camera.failed > failedBefore) frontFailed = true;
+     windows.push(shot ? { pictured: true, source, ...shot } : { pictured: false, source });
+     // Chrome pictures one half of a split window. The other half is always listed as not pictured, whatever it is.
+-    if (w.split) windows.push({ pictured: false, source: { ...source, front: false } });
++    if (w.split) windows.push({ pictured: false, source: { ...source, area: w.split.other, front: false } });
+   }
+   const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked' : 'none';
+   if (camera.taken > 0) return { minute: { id, at: tools.stamp(began), screens, windows, otherAppInFront }, ordinary };
+@@ -151,10 +153,25 @@
+     const tab = w.tabs?.find((t) => t.active);
+     const { id, left, top, width, height } = w;
+     if (!tab || w.state === 'minimized' || id === undefined || left === undefined || top === undefined || !width || !height) return [];
+-    const split = (tab.splitViewId ?? -1) >= 0;
+-    return [{ id, area: { left, top, width, height }, focused: w.focused, alwaysOnTop: w.alwaysOnTop, tab, split }];
++    const area = { left, top, width, height };
++    const split = (tab.splitViewId ?? -1) >= 0 ? halves(area, tab, w.tabs?.find((t) => !t.active && t.splitViewId === tab.splitViewId)) : null;
++    return [{ id, area, focused: w.focused, alwaysOnTop: w.alwaysOnTop, tab, split }];
+   });
+ }
++/** Near enough: Chrome gives the size of each half and not its place. Both get the whole window if the sizes are missing or cannot be right. */
++function halves(area: Area, used: chrome.tabs.Tab, other: chrome.tabs.Tab | undefined): Halves {
++  const whole = { used: area, other: area };
++  if (!other || !used.width || !used.height || !other.width || !other.height) return whole;
++  const usedFirst = used.index < other.index;
++  const [one, two] = usedFirst ? [used, other] : [other, used];
++  const stacked = used.width + other.width > area.width + 40;
++  // Chrome's own bars are above the top half, so one above the other is measured up from the bottom.
++  const cut = stacked ? area.height - two.height! : Math.round((area.width * one.width!) / (used.width + other.width));
++  if (cut <= 0) return whole;
++  const first = stacked ? { ...area, height: cut } : { ...area, width: cut };
++  const second = stacked ? { ...area, top: area.top + cut, height: area.height - cut } : { ...area, left: area.left + cut, width: area.width - cut };
++  return usedFirst ? { used: first, other: second } : { used: second, other: first };
++}
+ /** Empty if Chrome will not say. Every window is then taken to be on a screen. */
+ async function displays(): Promise<Area[]> {
+   const found = await within(chrome.system.display.getInfo(), 1500).catch(() => []);
+--- a/extension/test/managed-address.test.ts	1970-01-01
++++ b/extension/test/managed-address.test.ts
+@@ -0,0 +1,29 @@
++import { expect, it } from 'vitest';
++import { homework, Laptop } from './laptop.ts';
++
++// TEST-PLAN.md U16. Google can send its settings without ours in them, or with an empty one. See redteam/22.md.
++it('goes on sending when the managed address goes missing, and then arrives as an empty text', async () => {
++  const l = new Laptop();
++  l.chrome.managed.kept = { serverUrl: 'https://home.example' };
++  await l.joined();
++  l.chrome.open(homework);
++  await l.pass(2);
++  const asked: string[] = [];
++  const answers = l.server.fetch;
++  Object.assign(l.server, { fetch: async (request: Request) => { asked.push(new URL(request.url).origin); return answers(request); } });
++
++  for (const settings of [{}, { serverUrl: '' }]) {
++    const before = l.server.minutes.length;
++    l.chrome.managed.kept = settings;
++    await l.pass(3, { kill: true }); // killed each minute, so nothing is remembered but what was saved
++    expect(l.server.minutes, JSON.stringify(settings)).toHaveLength(before + 3);
++    expect(l.shelf.minutes.size).toBe(0);
++  }
++  expect(new Set(asked)).toEqual(new Set(['https://home.example']));
++  expect(l.saved.problems).toEqual([]);
++
++  // An address that does arrive still wins.
++  l.chrome.managed.kept = { serverUrl: 'https://moved.example' };
++  await l.pass(1, { kill: true });
++  expect(asked.at(-1)).toBe('https://moved.example');
++});
+--- a/extension/test/split-window.test.ts	1970-01-01
++++ b/extension/test/split-window.test.ts
+@@ -0,0 +1,98 @@
++import { createClient, type Area, type DayView, type Minute } from '@leftajar/contract';
++import { expect, it } from 'vitest';
++import { drawDay } from '../../parent/src/day.ts';
++import { desktop, minuteView } from '../../parent/src/viewer.ts';
++import { help, homework, Laptop } from './laptop.ts';
++
++// TEST-PLAN.md U17. From what Chrome says about its windows, through the worker, to the words and boxes a parent sees.
++
++const game = 'https://game.example/play';
++const splitInTwo = 'A window was split in two. Only the half last clicked was pictured.';
++type Half = { url: string; width?: number; height?: number };
++type Tab = ReturnType<Laptop['chrome']['open']>;
++
++/** A window split in two. The half in use is the first or the second along. */
++function split(l: Laptop, used: Half, unused: Half, usedIs: 'first' | 'second' = 'first', place: Partial<Area> & { alwaysOnTop?: boolean } = {}): Tab {
++  const tab = l.chrome.open(used.url, {}, place);
++  const other = l.chrome.behind(tab, unused.url);
++  const [one, two] = usedIs === 'first' ? [0, 1] : [1, 0];
++  Object.assign(tab, { splitViewId: tab.id, index: one, width: used.width, height: used.height });
++  Object.assign(other, { splitViewId: tab.id, index: two, width: unused.width, height: unused.height, title: 'The half not in use' });
++  return tab;
++}
++/** A fresh laptop, one minute of it, and that minute as the family pages show it. */
++async function look(arrange: (l: Laptop) => void) {
++  const l = await new Laptop().joined();
++  arrange(l);
++  await l.pass(1);
++  const day: DayView = await createClient({ origin: 'https://home.example', token: l.saved.joined!.token, fetch: l.server.fetch })('myDay', { localDate: null });
++  const minute = day.laptops[0]!.minutes.at(-1)!;
++  expect(l.server.problems).toEqual([]);
++  const one = { ...day, laptops: [{ ...day.laptops[0]!, minutes: [minute], gaps: [] }] };
++  const [opened, small] = [minuteView({ pictureId: null, close: false }, minute).text, drawDay(one, { owner: 'x', showAll: true }).text];
++  return { minute, opened: words(opened), small: words(small), page: opened + small, sent: l.server.sent.join('\n') };
++}
++const words = (html: string): string => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
++const areas = (minute: Minute): unknown[] => minute.windows.map(({ pictured, source: { area: a } }) => [pictured ? 'picture' : 'grey', a.left, a.top, a.width, a.height]);
++/** Lowest first, as the browser stacks them: a picture, or a grey box, and its left and width in hundredths of the screen. */
++const drawn = (minute: Minute): string[] => [...desktop(minute).text.matchAll(/class="window( unseen)?"[^>]*left:([\d.]+)%;top:[\d.]+%;width:([\d.]+)%/g)]
++  .map(([, unseen, left, width]) => `${unseen ? 'grey' : 'picture'} ${Math.round(Number(left))} ${Math.round(Number(width))}`);
++
++it('says half of a split window was not seen, and does not call that half another window', async () => {
++  const { opened, small } = await look((l) => { split(l, { url: homework }, { url: game }); });
++  expect(opened).toContain(splitInTwo);
++  expect(opened).not.toContain('other window');
++  expect(small).toContain('half seen');
++  expect(small).not.toMatch(/\d windows/);
++});
++
++it('counts a split window once when both halves are left out, just like one that is not split', async () => {
++  const beside = (arrange: (l: Laptop) => void) => look((l) => { arrange(l); l.chrome.open(homework, {}, { left: 0, width: 683 }); });
++  const right = { left: 683, width: 683 };
++  const both = await beside((l) => { split(l, { url: help }, { url: 'chrome://newtab/' }, 'first', right); });
++  const whole = await beside((l) => { l.chrome.open(help, {}, right); });
++  expect(both.minute.windows).toHaveLength(3); // the picture and two halves
++  expect(both.opened).toContain('1 other window: not pictured.');
++  expect(both.small).toContain('2 windows');
++  const said = (opened: string): string => opened.slice(opened.indexOf('Whole screen')); // the words, below the drawing
++  expect(said(both.opened)).toBe(said(whole.opened));
++  expect(both.small).toBe(whole.small);
++});
++
++it('gives the same page word for word whether the half not in use is a help site or a game', async () => {
++  const sizes = { width: 683, height: 610 };
++  const same = async (url: string) => {
++    const seen = await look((l) => { split(l, { url: homework, ...sizes }, { url, ...sizes }); });
++    // Numbers made afresh each time are taken out. Everything else must match, in what was sent and in what is drawn.
++    const plain = (text: string): string => text.replace(/[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}/g, 'id');
++    return { page: plain(seen.page), sent: plain(seen.sent), windows: areas(seen.minute) };
++  };
++  const helped = await same(help);
++  expect(helped).toEqual(await same(game));
++  expect(helped.page + helped.sent).not.toMatch(/childline|The half not in use/i);
++});
++
++it('puts each half in its own place, so that they meet and do not overlap', async () => {
++  const wide = (url: string, width: number): Half => ({ url, width, height: 610 });
++  const tall = (url: string, height: number): Half => ({ url, width: 1366, height });
++  const at = async (...halves: [Half, Half, 'first' | 'second']) => (await look((l) => { split(l, ...halves, { left: 0, top: 0, width: 1366, height: 700 }); })).minute;
++
++  expect(areas(await at(wide(homework, 600), wide(game, 766), 'first'))).toEqual([['picture', 0, 0, 600, 700], ['grey', 600, 0, 766, 700]]);
++  const swapped = await at(wide(homework, 766), wide(game, 600), 'second');
++  expect(areas(swapped)).toEqual([['picture', 600, 0, 766, 700], ['grey', 0, 0, 600, 700]]);
++  expect(drawn(swapped)).toEqual(['grey 0 44', 'picture 44 56']);
++  // One above the other. The 90 dots of Chrome's own bars belong to the top half.
++  expect(areas(await at(tall(homework, 250), tall(game, 360), 'first'))).toEqual([['picture', 0, 0, 1366, 340], ['grey', 0, 340, 1366, 360]]);
++  expect(areas(await at(tall(homework, 360), tall(game, 250), 'second'))).toEqual([['picture', 0, 340, 1366, 360], ['grey', 0, 0, 1366, 340]]);
++});
++
++it('draws a small window that floats over a split one on top of both halves', async () => {
++  const { minute, opened, small } = await look((l) => {
++    l.chrome.open('https://chat.example/', {}, { left: 500, top: 200, width: 300, height: 300, alwaysOnTop: true });
++    split(l, { url: homework, width: 683, height: 610 }, { url: game, width: 683, height: 610 });
++  });
++  expect(drawn(minute)).toEqual(['grey 50 50', 'picture 0 50', 'picture 37 22']);
++  expect(opened).toContain(splitInTwo);
++  expect(opened).not.toContain('other window');
++  expect(small).toContain('2 windows, half seen');
++});
+--- a/extension/test/two-months.test.ts	1970-01-01
++++ b/extension/test/two-months.test.ts
+@@ -0,0 +1,184 @@
++import { randomBytes } from 'node:crypto';
++import { appendFileSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { createClient, picturePath, type DayView } from '@leftajar/contract';
++import { expect, it, onTestFinished, vi } from 'vitest';
++import { signs } from '../src/sign.ts';
++import { hashPassphrase, openFamily, type Family } from '../../server/src/index.ts';
++import { homework, Laptop } from './laptop.ts';
++
++// TEST-PLAN.md U18. The real worker and the real server, sixty days on a made-up clock, and no parent.
++
++/** Waiting for the disk to be sure of each picture is most of the time this takes, and it is not what is tested here. */
++vi.mock('node:fs/promises', async (original) => {
++  const real = await original<typeof import('node:fs/promises')>();
++  return { ...real, open: async (...how: Parameters<typeof real.open>) => Object.assign(await real.open(...how), { sync: async () => undefined }) };
++});
++
++/** Hours of use a day, a picture a minute. LEFTAJAR_HOURS=5 is nearer to a real child, and takes minutes to run. */
++const hours = Number(process.env['LEFTAJAR_HOURS'] ?? 1);
++const aDay = hours * 60;
++const allowedMs = 600_000;
++const passphrase = 'correct horse battery';
++const jpeg = (words: string): string => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(words)]).toString('base64');
++
++async function home() {
++  const dataDir = mkdtempSync(join(tmpdir(), 'leftajar-two-months-'));
++  const passphraseHash = await hashPassphrase(passphrase);
++  const pictureKey = randomBytes(32);
++  const l = new Laptop();
++  l.time = Date.parse('2026-12-08T08:00:00Z');
++  l.chrome.capture = async (tab) => jpeg('picture of ' + tab.url);
++  l.shrink = async () => jpeg('small');
++  const wrong: unknown[] = [];
++  let family: Family | null = null;
++  const start = async (): Promise<void> => {
++    family = await openFamily({
++      dataDir, releaseDir: dataDir, parentDir: null, pictureKey, now: () => l.time, onInternalError: (e) => { wrong.push(e); }, onProblem: () => undefined,
++      household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash }], children: [{ childId: 'juniper', name: 'Juniper', updates: null }] },
++    });
++  };
++  const stop = async (): Promise<void> => { await family?.close(); family = null; };
++  onTestFinished(async () => { await stop(); rmSync(dataDir, { recursive: true, force: true }); });
++  /** What reached home, by the name of the call, and how long each minute sent takes on the made-up clock. */
++  const calls = new Map<string, number>();
++  let sendMs = 0;
++  let firstPicture = '';
++  const fetch = async (request: Request): Promise<Response> => {
++    if (!family) throw new TypeError('Failed to fetch');
++    const call = new URL(request.url).pathname;
++    calls.set(call, (calls.get(call) ?? 0) + 1);
++    if (call === '/api/sendMinute') {
++      l.time += sendMs;
++      firstPicture ||= (await request.clone().json() as { windows: { picture: { id: string } }[] }).windows[0]!.picture.id;
++    }
++    return family.fetch(request);
++  };
++  Object.assign(l.server, { fetch });
++
++  async function parent() {
++    const origin = 'https://home.example';
++    const reply = await fetch(new Request(origin + '/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Alex', passphrase }) }));
++    expect(reply.status).toBe(200);
++    const cookie = reply.headers.get('set-cookie')!.split(';')[0]!;
++    const call = createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
++    return { call, picture: async (id: string) => (await fetch(new Request(origin + picturePath(id, 'full'), { headers: { cookie } }))).status };
++  }
++  /** Days of use, each ending with the lid shut. The server clears up every hour, as it does for real. */
++  async function days(count: number, evening: () => void = () => undefined): Promise<void> {
++    for (let day = 0; day < count; day += 1) {
++      l.chrome.idle = 'active';
++      for (let hour = 0; hour < hours; hour += 1) { await l.pass(60); await family?.cleanUp(); }
++      evening();
++      l.chrome.idle = 'locked';
++      await l.sleep((24 - hours) * 60);
++      await family?.cleanUp();
++    }
++  }
++  await start();
++  const { code } = await (await parent()).call('makePairingCode', { childId: 'juniper' });
++  l.boot();
++  expect(await l.chrome.join({ code })).toEqual({ ok: true });
++  await l.worker.settled();
++  await l.pass(0.05);
++  l.chrome.open(homework);
++  return {
++    l, wrong, calls, parent, days, start, stop, first: () => firstPicture, slowly: (ms: number) => { sendMs = ms; },
++    files: () => readdirSync(join(dataDir, 'pictures')).length,
++    size: () => statSync(join(dataDir, 'leftajar.sqlite')).size,
++  };
++}
++/** Every day a parent can open. */
++async function everyDay(call: Awaited<ReturnType<Awaited<ReturnType<typeof home>>['parent']>>['call']): Promise<DayView[]> {
++  const { days } = await call('day', { childId: 'juniper', localDate: null });
++  const views: DayView[] = [];
++  for (const localDate of days) views.push(await call('day', { childId: 'juniper', localDate }));
++  return views;
++}
++const minutesIn = (view: DayView): number => view.laptops.flatMap((x) => x.minutes).length;
++/** For the notes. TEST-PLAN.md asks for the times to be written down. */
++const note = (...what: unknown[]): void => { if (process.env['LEFTAJAR_NOTES']) appendFileSync(process.env['LEFTAJAR_NOTES'], what.join(' ') + '\n'); };
++
++
++it('sixty days with nobody looking: a week is held, the disk is level, and nothing needs doing', async () => {
++  const h = await home();
++  const evenings: { files: number; size: number }[] = [];
++  await h.days(60, () => { evenings.push({ files: h.files(), size: h.size() }); });
++  note('sixty days:', JSON.stringify(evenings.filter((_, i) => i % 6 === 5)));
++  const week = 7 * aDay;
++  expect(h.files()).toBe(2 * week); // full and small
++  for (const { files } of evenings.slice(8)) expect(Math.abs(files - 2 * week)).toBeLessThanOrEqual(4);
++  expect(Math.max(...evenings.slice(8).map((e) => e.size))).toBeLessThan(1.1 * evenings[8]!.size);
++
++  const { call, picture } = await h.parent();
++  const views = await everyDay(call);
++  expect(views.map((v) => [v.localDate, minutesIn(v)])).toEqual([['2027-02-06', 0],
++    ...['2027-02-05', '2027-02-04', '2027-02-03', '2027-02-02', '2027-02-01', '2027-01-31', '2027-01-30'].map((date) => [date, aDay])]);
++  expect(minutesIn(await call('day', { childId: 'juniper', localDate: '2027-01-10' }))).toBe(0);
++  expect(await picture(h.first())).toBe(404);
++  const kept = views[1]!.laptops[0]!.minutes[0]!.windows[0]!;
++  expect(kept.pictured && await picture(kept.picture.id)).toBe(200);
++  const { laptops } = (await call('overview', {})).children[0]!;
++  expect(laptops).toEqual([expect.objectContaining({ waiting: 0, picturesFailing: false, lastHeardAt: new Date(h.l.time).toISOString() })]);
++  expect(h.calls.get('/api/pair')).toBe(1);
++  expect(h.l.chrome.title).toBe(signs.on);
++  expect([h.l.saved.problems, h.wrong]).toEqual([[], []]);
++}, allowedMs);
++
++it('home is off from day 5 to day 60: the last week arrives by itself, and nothing needs joining again', async () => {
++  const h = await home();
++  await h.days(5);
++  await h.stop();
++  let most = 0;
++  await h.days(55, () => { most = Math.max(most, h.l.shelf.minutes.size); });
++  const waiting = h.l.shelf.minutes.size;
++  expect(waiting).toBe(7 * aDay);
++  expect(most).toBeLessThanOrEqual(7 * aDay + 1);
++  expect(h.l.chrome.title).toBe(signs.on);
++
++  await h.start();
++  h.slowly(500); // half a second to send each one
++  h.l.chrome.idle = 'active';
++  let took = 0;
++  for (; h.l.shelf.minutes.size > 0 && took < 24 * 60; took += 1) await h.l.pass(1);
++  expect(took).toBeLessThanOrEqual(Math.ceil(waiting / 100) + 3); // a hundred in each minute, and the new ones
++  // A note of each picture lost in the two months goes too, 500 a minute. Until they have, the last week's nights say "No word".
++  const gaps = h.l.shelf.kept.size;
++  let settled = took;
++  for (; h.l.shelf.kept.size > 0 && settled < 24 * 60; settled += 1) await h.l.pass(1);
++  note(`home off: ${waiting} pictures waiting, all sent in ${took} minutes at half a second each. ${gaps} notes of gaps were still to go, and took until minute ${settled}`);
++
++  const views = await everyDay((await h.parent()).call);
++  expect(views.map((v) => v.localDate)).toHaveLength(8);
++  for (const v of views.slice(1, 7)) {
++    expect([v.localDate, minutesIn(v)]).toEqual([v.localDate, aDay]);
++    expect(new Set(v.laptops[0]!.gaps.map((g) => g.reason)), v.localDate).toEqual(new Set(['not-in-use']));
++  }
++  // The oldest day goes on ageing while the rest are sent.
++  expect(minutesIn(views[7]!)).toBeGreaterThanOrEqual(aDay - settled - 1);
++  expect(h.calls.get('/api/pair')).toBe(1);
++  expect(h.l.saved.problems.map((p) => p.what)).toEqual(['Some pictures waited too long to be sent, so they were dropped.']);
++  expect(h.wrong).toEqual([]);
++}, allowedMs);
++
++it('a laptop on day and night while home is off keeps the newest 3,000, and gets them all home within a day of its coming back', async () => {
++  const h = await home();
++  await h.stop();
++  await h.l.pass(3600); // two and a half days
++  expect(h.l.shelf.minutes.size).toBe(3000);
++  await h.start();
++  // Home takes 2,880 in any day. The rest, and all the new ones, wait for the next.
++  await h.l.pass(1);
++  const left = h.l.shelf.minutes.size;
++  let took = 1;
++  let most = left;
++  for (; h.l.shelf.minutes.size > 0 && took < 3 * 1440; took += 1) { await h.l.pass(1); most = Math.max(most, h.l.shelf.minutes.size); }
++  note(`day and night: ${left} left after a minute, ${most} waiting at most, all sent in ${took} minutes`);
++  expect(most).toBeLessThan(3000);
++  expect(took).toBeLessThan(1440 + 10);
++  const views = await everyDay((await h.parent()).call);
++  expect(views.reduce((sum, v) => sum + minutesIn(v), 0)).toBe(2999 + took); // the first new one pushed out one more
++  expect(h.calls.get('/api/pair')).toBe(1);
++  expect(h.wrong).toEqual([]);
++}, allowedMs);
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -1,7 +1,7 @@
+ import type { DayView } from '@leftajar/contract';
+ import { html, type Html } from './html.ts';
+ import { picture } from './pictures.ts';
+-import { rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
++import { countWindows, rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
+ import { clock, duration, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+@@ -50,9 +50,10 @@
+       <span class="empty">${short}</span><time>${time}</time></button>`;
+   }
+   const { main, minute } = stop;
+-  const windows = minute.windows.length;
++  const { all, half } = countWindows(minute);
++  const note = [all > 1 && all + ' windows', half && 'half seen'].filter(Boolean).join(', ');
+   return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}">
+-    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${windows > 1 && html`<small>${windows} windows</small>`}</time></button>`;
++    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${note && html`<small>${note}</small>`}</time></button>`;
+ }
+ 
+ const drawBreak = (stop: GapStop, timeZone: string): Html =>
+--- a/parent/src/strips.ts
++++ b/parent/src/strips.ts
+@@ -22,6 +22,15 @@
+ };
+ export const seenIn = (m: Minute): Seen[] => m.windows.filter((w) => w.pictured);
+ export const picturesIn = (m: Minute): PictureRef[] => seenIn(m).map((w) => w.picture);
++/**
++ * Windows, not halves. The half of a split window that was not in use shares its window's number. That is so for every
++ * split window, whatever is in the other half, so saying it gives nothing away about the page.
++ */
++export function countWindows(m: Minute): { all: number; unseen: number; half: boolean } {
++  const pictured = new Set(seenIn(m).map((w) => w.source.windowId));
++  const all = new Set(m.windows.map((w) => w.source.windowId)).size;
++  return { all, unseen: all - pictured.size, half: m.windows.some((w) => !w.pictured && pictured.has(w.source.windowId)) };
++}
+ 
+ /** Everything in order. Gaps that touch and have one reason become one. */
+ export function stopsOf(laptop: LaptopDay): Stop[] {
+--- a/parent/src/style.css
++++ b/parent/src/style.css
+@@ -89,7 +89,8 @@
+ .page b { grid-area: 1 / 1; width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .frames { display: flex; gap: 4px; }
+ .frame { display: block; width: 9rem; flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }
+-.frame time { display: flex; justify-content: space-between; font-size: .8125rem; padding: 2px 2px 0; }
++.frame time { display: flex; justify-content: space-between; gap: 6px; font-size: .8125rem; padding: 2px 2px 0; }
++.frame time small { text-align: right; }
+ .group.gap .frame { width: 5.5rem; }
+ .empty { display: grid; place-content: center; text-align: center; height: 4.5rem; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }
+ .break { padding: 4px 12px; font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+--- a/parent/src/viewer.ts
++++ b/parent/src/viewer.ts
+@@ -1,7 +1,7 @@
+ import { readAddress, type Area, type DayView, type Minute } from '@leftajar/contract';
+ import { html, show, type Html } from './html.ts';
+ import { picture, type Pictures } from './pictures.ts';
+-import { seenIn, siteOf, stopsOf, type LaptopDay, type Stop } from './strips.ts';
++import { countWindows, seenIn, siteOf, stopsOf, type LaptopDay, type Stop } from './strips.ts';
+ import { clock, duration, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+@@ -131,10 +131,10 @@
+   return html`<div class="stage" data-key="gap"><div class="hole"><h2>${short}</h2><p>${clock(iso(stop.from), timeZone)} to ${clock(iso(stop.to), timeZone)}, ${duration(stop.to - stop.from)}</p><p>${long}</p></div></div><div class="about"></div>`;
+ }
+ 
+-function minuteView({ pictureId, close }: Showing, minute: Minute): Html {
++export function minuteView({ pictureId, close }: Pick<Showing, 'pictureId' | 'close'>, minute: Minute): Html {
+   const seen = seenIn(minute);
+   const alone = minute.windows.length === 1 ? seen[0] : seen.find((w) => w.picture.id === pictureId);
+-  const unseen = minute.windows.length - seen.length;
++  const { unseen, half } = countWindows(minute);
+   const several = minute.windows.length > 1;
+   return html`${alone
+     ? html`<div class="stage${close ? ' close' : ''}" data-key="one"><button class="one" data-zoom aria-label="${close ? 'Fit the screen' : 'Make it bigger'}">${picture(alone.picture.id, 'full', alone.page.title)}</button></div>`
+@@ -143,6 +143,7 @@
+       ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">Whole screen</button>${seen.map((w) =>
+         html`<button data-window="${w.picture.id}" aria-pressed="${String(w === alone)}">${w.page.title || siteOf(w.page.url)}</button>`)}</div>`}
+       ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
++      ${half && html`<p>A window was split in two. Only the half last clicked was pictured.</p>`}
+       ${minute.otherAppInFront && html`<p>${gapWords('other-app').long}</p>`}
+       ${!close && html`<p class="hint">${alone ? 'Tap the picture to make it bigger.' : 'Tap a window to see it alone.'}</p>`}
+     </div>`;
+@@ -152,13 +153,18 @@
+   return read.kind === 'web' ? siteOf(url) + (read.path === '/' ? '' : read.path) : '';
+ }
+ 
+-/** Every window where it sat. Chrome does not say which covers which, only which was in use, so that one goes on top. */
++/** Every window where it sat. Chrome does not say which covers which, only which was in use, so that one goes on top,
++ * under any small one that lies wholly inside it: if that were behind, it would not have been listed. */
+ export function desktop(minute: Minute): Html {
+   const areas = minute.screens.length > 0 ? minute.screens : minute.windows.map((w) => w.source.area);
+   const edge = around(areas);
+   const place = (a: Area): string => [['left', a.left - edge.left, edge.width], ['top', a.top - edge.top, edge.height], ['width', a.width, edge.width], ['height', a.height, edge.height]]
+     .map(([side, part, whole]) => `${side}:${(100 * (part as number) / (whole as number)).toFixed(2)}%`).join(';');
+-  const order = [...minute.windows].sort((a, b) => Number(a.source.front) - Number(b.source.front) || Number(a.pictured) - Number(b.pictured));
++  const used = minute.windows.find((w) => w.source.front)?.source.windowId;
++  const under = around(minute.windows.filter((w) => w.source.windowId === used).map((w) => w.source.area)); // both halves, if it was split
++  const onTop = ({ source: { windowId, area: a } }: Minute['windows'][number]): number => Number(used !== undefined && windowId !== used
++    && a.left >= under.left && a.top >= under.top && a.left + a.width <= under.left + under.width && a.top + a.height <= under.top + under.height);
++  const order = [...minute.windows].sort((a, b) => onTop(a) - onTop(b) || Number(a.source.front) - Number(b.source.front) || Number(a.pictured) - Number(b.pictured));
+   return html`<div class="desktop" style="aspect-ratio:${edge.width}/${edge.height};--shape:${(edge.width / edge.height).toFixed(4)}">
+     ${minute.screens.map((s) => html`<i class="display" style="${place(s)}"></i>`)}
+     ${order.map((w, i) => (w.pictured

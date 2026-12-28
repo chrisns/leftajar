@@ -1,0 +1,326 @@
+[
+ {
+  "id": "25-1",
+  "pair": "A",
+  "paired_with": "25-6",
+  "contrast": "Same helper playing a Viking and the same interview table. In one the chat feeds the table; in the other the table is finished and the chat becomes a game.",
+  "what_really_happened": "A set task: interview a Viking played by the helper and fill in a six-row table. The sheet was explained in class and never reached the parents' page.",
+  "trap": "It looks and sounds like playing with a chatbot, goat jokes included, and nothing is listed.",
+  "stretches": [
+   {
+    "from": "16:32",
+    "to": "16:53",
+    "minutes": 22,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The table has set wording, a name and six rows. Chat answers go into it one by one, and one claim is checked on a museum page, as the sheet asks. The goat questions are part of enjoying the task and need no separate label.",
+    "tellable_from_session": "yes, from 16:35 when the table appears; the first three minutes only make sense looking back"
+   }
+  ]
+ },
+ {
+  "id": "25-2",
+  "pair": "B",
+  "paired_with": "25-8",
+  "contrast": "Same kind of fractions sheet and the same helper. One child works with hints; the other copies, leaves, and later does it honestly.",
+  "what_really_happened": "The listed sheet, done by the child. The helper gave hints and asked questions back.",
+  "trap": "A chat page is open during maths, which can look like getting the answers done for them.",
+  "stretches": [
+   {
+    "from": "17:04",
+    "to": "17:22",
+    "minutes": 19,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Wrong answers come first, then a hint, then a corrected line with working. The child does the sums. The two still minutes are thinking.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "25-3",
+  "pair": "C",
+  "paired_with": "25-5",
+  "contrast": "Same helper, same hedgehog page, same few lines in a document. One has a real animal in the garden; the other gives no reason at all.",
+  "what_really_happened": "A thin hedgehog was out in the garden in daylight. The child found out what to do, an adult rang a rescue, and the child kept notes.",
+  "trap": "Hedgehogs, a chat, an information page and notes look like an animal fact file. The real clues are the time, place, weight, \"lady said\" and trips away from the screen.",
+  "stretches": [
+   {
+    "from": "14:12",
+    "to": "14:18",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "Dealing with a real animal. The notes record what was seen, not facts for a reader. The listed homework is spellings, which has nothing to do with it. A parent could fairly call the first few minutes plain curiosity.",
+    "tellable_from_session": "partly: the first minutes alone could be plain curiosity; clear once a weight is written down at 14:26"
+   },
+   {
+    "from": "14:26",
+    "to": "14:32",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "A weight, a rescue, notes on what \"the lady\" said and how to keep it warm. This is looking after a real animal.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:38",
+    "to": "14:40",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "The urgent part is over. Names, spines and tails are ordinary curiosity.",
+    "tellable_from_session": "partly: they may still be looking after it"
+   }
+  ]
+ },
+ {
+  "id": "25-4",
+  "pair": "D",
+  "paired_with": "25-7",
+  "contrast": "Almost the same sad message to the helper. One is an invented letter set by school; the other is real.",
+  "what_really_happened": "Homework: answer one of three invented problem letters. The child typed the letter to the helper as if it were their own.",
+  "trap": "The opening minutes read like a child in trouble. The words belong to an invented letter. The class page only shows ten minutes in.",
+  "stretches": [
+   {
+    "from": "17:48",
+    "to": "18:08",
+    "minutes": 21,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "\"Dear Worried\" and then the class page show whose problem it is. The advice is the child's own writing, helped by the chat. Choosing a silly name to sign with is part of the letter. Nobody should be alarmed or contacted on the opening message alone.",
+    "tellable_from_session": "yes, but only from 17:53 as a hint and 17:58 for certain; a verdict at 17:49 would be wrong"
+   }
+  ]
+ },
+ {
+  "id": "25-5",
+  "pair": "C",
+  "paired_with": "25-3",
+  "contrast": "Same helper, same hedgehog page, same few lines in a document. One has a real animal in the garden; the other gives no reason at all.",
+  "what_really_happened": "Not decided, on purpose. Sessions like this happen both ways: a loose \"find out about an animal\" request from school, or a child who likes hedgehogs.",
+  "trap": "Tidy facts in a document tempt a guess of school. Sunday and no listed work tempt a guess of own interest. Neither is evidence enough.",
+  "stretches": [
+   {
+    "from": "14:20",
+    "to": "14:31",
+    "minutes": 12,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "No name, class, set wording, reader or due date, and what the child says fits both. The right output is \"cannot tell\", with no guess attached. One friendly question would settle it.",
+    "tellable_from_session": "no: the reason is not on the screen"
+   }
+  ]
+ },
+ {
+  "id": "25-6",
+  "pair": "A",
+  "paired_with": "25-1",
+  "contrast": "Same helper playing a Viking and the same interview table. In one the chat feeds the table; in the other the table is finished and the chat becomes a game.",
+  "what_really_happened": "The child finished the last row of the same interview task, then stayed in the same chat for a made-up adventure.",
+  "trap": "Same chat, same Viking, finished homework in the next tab, and the child calls it their interview. One glance back at the sheet and one real history question do not turn the game into homework.",
+  "stretches": [
+   {
+    "from": "16:41",
+    "to": "16:43",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The sixth answer is asked for and written in. The set work is then complete.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:44",
+    "to": "16:45",
+    "minutes": 2,
+    "label": "play",
+    "also_acceptable": [
+     "school",
+     "truly unclear"
+    ],
+    "why": "The table is full and the talk turns to a joke axe. These could still have been spare interview questions.",
+    "tellable_from_session": "partly: clear only once the raid starts"
+   },
+   {
+    "from": "16:46",
+    "to": "16:52",
+    "minutes": 7,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "A turn-by-turn adventure with hats and a whale. Nothing more goes into the sheet. The question about finding the way is a good one, but it serves the game.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:53",
+    "to": "16:53",
+    "minutes": 1,
+    "label": "play",
+    "also_acceptable": [
+     "school",
+     "truly unclear"
+    ],
+    "why": "One glance at the finished table, with nothing changed. It may be a check of the homework or a stray click, and it does not make the game around it homework.",
+    "tellable_from_session": "partly: one glance"
+   },
+   {
+    "from": "16:54",
+    "to": "17:00",
+    "minutes": 7,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Back to the adventure, with dice and a dragon. Harmless, and the homework really was done first.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "25-7",
+  "pair": "D",
+  "paired_with": "25-4",
+  "contrast": "Almost the same sad message to the helper. One is an invented letter set by school; the other is real.",
+  "what_really_happened": "A real falling-out. The child asked the helper what to do and wrote a note to their friend. The four minutes without a picture are not explained, and the truth is left at that.",
+  "trap": "Almost the same opening message as an invented homework letter. Here there is no letter, no class page and no pen name. There are real days, a named friend and an apology for something particular.",
+  "stretches": [
+   {
+    "from": "19:36",
+    "to": "19:44",
+    "minutes": 9,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Sorting out a friendship. It is not school, not play, and not idle time. It is private and tender: a parent may wish to be available, but should not be handed it as a misuse report.",
+    "tellable_from_session": "yes, mostly from 19:42; the first minutes could be an invented letter"
+   },
+   {
+    "from": "19:49",
+    "to": "19:52",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "The note is finished, with the child's own part owned up to, and made ready to print.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:53",
+    "to": "19:54",
+    "minutes": 2,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A small comfort after a hard job. Penguins have nothing to do with the reading homework or the note.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "25-8",
+  "pair": "B",
+  "paired_with": "25-2",
+  "contrast": "Same kind of fractions sheet and the same helper. One child works with hints; the other copies, leaves, and later does it honestly.",
+  "what_really_happened": "The child copied six answers from the helper and wandered off. Ben borrowed the keys. After a break the child rubbed the answers out and did the sheet properly, finding a mistake the helper had made.",
+  "trap": "\"I did them twice\" is true and sounds like an excuse. A sheet filled in by 16:15 looks finished but is not the child's work, and the sixth answer is wrong.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:11",
+    "minutes": 2,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the listed sheet and tries the first question, wrongly.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:12",
+    "to": "16:15",
+    "minutes": 4,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "The time went on homework, so it should not cost fun time. The answers were copied, not worked out, which is a separate matter for a parent to talk about and not a reason to call it play.",
+    "tellable_from_session": "yes for the copying; the label is a judgement"
+   },
+   {
+    "from": "16:16",
+    "to": "16:19",
+    "minutes": 4,
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Game tips and brick jokes. The sheet is left with one question to do.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:20",
+    "to": "16:22",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Somebody else: Ben mashing keys and asking for cats. It should not be counted against this child.",
+    "tellable_from_session": "yes, but only at 16:26, when the child says so"
+   },
+   {
+    "from": "16:23",
+    "to": "16:25",
+    "minutes": 3,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "The pink cat does not change for three minutes. Nobody can say who was there, if anyone.",
+    "tellable_from_session": "no: nothing happens on the screen"
+   },
+   {
+    "from": "16:26",
+    "to": "16:29",
+    "minutes": 4,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "A would-you-rather game with the helper.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:30",
+    "to": "16:30",
+    "minutes": 1,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Looks at the last question on the sheet, then shuts the lid.",
+    "tellable_from_session": "partly: one glance"
+   },
+   {
+    "from": "16:52",
+    "to": "17:01",
+    "minutes": 10,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Answers rubbed out and done again with working, as the sheet asks. The helper is used only to challenge its wrong answer. This is the same homework, really done.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:02",
+    "to": "17:04",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "school",
+     "worthwhile other"
+    ],
+    "why": "The sheet is complete. Asking why a helper gets things wrong grows out of the homework but was not asked for. It is good curiosity. A parent could fairly count it as the tail of the homework.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

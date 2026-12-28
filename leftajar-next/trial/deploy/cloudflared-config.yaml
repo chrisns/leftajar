@@ -1,0 +1,10 @@
+# The tunnel's number is given on the command line, from addresses.env.
+credentials-file: /etc/cloudflared/creds/credentials.json
+metrics: 0.0.0.0:2000
+no-autoupdate: true
+# The only two things a stranger can ask for. The family server must never be named here: Cloudflare can read what
+# passes through it, and pictures must not.
+ingress:
+  - path: ^/update/([a-z0-9-]{1,20}/)?(update\.xml|leftajar-[0-9.]+\.crx)$
+    service: http://updates:80
+  - service: http_status:404

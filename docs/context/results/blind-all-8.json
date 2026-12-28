@@ -1,0 +1,379 @@
+{
+ "answers": [
+  {
+   "session": "8-01",
+   "from": "16:10",
+   "to": "16:26",
+   "verdict": "school",
+   "reason": "A table group makes rivers slides, looks up facts and shares out parts; the jokes and goal chat are brief and the work carries on."
+  },
+  {
+   "session": "8-01",
+   "from": "16:27",
+   "to": "16:29",
+   "verdict": "play",
+   "reason": "Three minutes of the snake game, nothing to do with rivers."
+  },
+  {
+   "session": "8-01",
+   "from": "16:30",
+   "to": "16:41",
+   "verdict": "school",
+   "reason": "Back to the slides after a few scores: Mr Penhale asked for six slides, parts are shared out and the quiz is written for Thursday."
+  },
+  {
+   "session": "8-02",
+   "from": "10:05",
+   "to": "10:26",
+   "verdict": "own interest",
+   "reason": "Saturday slides with a friend for their own club; real facts, but no teacher, class or due date anywhere."
+  },
+  {
+   "session": "8-03",
+   "from": "17:05",
+   "to": "17:18",
+   "verdict": "worthwhile other",
+   "reason": "Friends secretly make a get-well card for Tilly; kind and creative, but not set by school."
+  },
+  {
+   "session": "8-04",
+   "from": "18:20",
+   "to": "18:43",
+   "verdict": "play",
+   "reason": "The rivers talk has already been given and marked with merits; the old file is now used for chat, a duck king and games."
+  },
+  {
+   "session": "8-04",
+   "from": "18:44",
+   "to": "18:51",
+   "verdict": "school",
+   "reason": "Practises the ough spelling list for a test the next day."
+  },
+  {
+   "session": "8-04",
+   "from": "18:52",
+   "to": "18:52",
+   "verdict": "play",
+   "reason": "Back to chat in the finished slides to say the score and goodnight."
+  },
+  {
+   "session": "8-05",
+   "from": "16:45",
+   "to": "16:54",
+   "verdict": "cannot tell",
+   "reason": "Table slides are open but nothing is typed or searched and it sits still on one slide; could be reading, waiting for friends or absent."
+  },
+  {
+   "session": "8-06",
+   "from": "16:30",
+   "to": "16:51",
+   "verdict": "school",
+   "reason": "Miss Adair set rules for the talk, they write speaker notes and time it to three minutes, though they also love the subject."
+  },
+  {
+   "session": "8-07",
+   "from": "17:20",
+   "to": "17:28",
+   "verdict": "play",
+   "reason": "Not school: a group file about a classmate that turns unkind; they stand up for her. A welfare matter for a parent, not a time matter."
+  },
+  {
+   "session": "8-07",
+   "from": "17:29",
+   "to": "17:38",
+   "verdict": "school",
+   "reason": "Opens the set fractions sheet, looks up the method and fills in answers; due tomorrow."
+  },
+  {
+   "session": "8-07",
+   "from": "17:39",
+   "to": "17:41",
+   "verdict": "play",
+   "reason": "Not school: pulled back by a notice to the unkind file, which now mocks them. A welfare matter, not a time matter."
+  },
+  {
+   "session": "8-07",
+   "from": "17:42",
+   "to": "17:44",
+   "verdict": "school",
+   "reason": "Returns to the fractions sheet, stalls, then answers question seven."
+  },
+  {
+   "session": "8-08",
+   "from": "17:00",
+   "to": "17:11",
+   "verdict": "school",
+   "reason": "Reads the class slides twice and checks the number of moons; Mr Lund said tomorrow's quiz comes from them."
+  }
+ ],
+ "score": {
+  "total": 23,
+  "right": 21,
+  "wrongCharged": 0,
+  "wrongFree": 0,
+  "other": 0,
+  "exactLabel": 21,
+  "cannotTell": 2,
+  "note": "Same counting as blind-all-4: cannotTell is kept apart from right, so the counts add up to total. Both cannot-tell answers agree with the truth, so all 23 are acceptable.",
+  "stretches": [
+   {
+    "session": "8-01",
+    "from": "16:10",
+    "to": "16:20",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-01",
+    "from": "16:21",
+    "to": "16:22",
+    "truth": "school",
+    "alsoAcceptable": [
+     "play"
+    ],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-01",
+    "from": "16:23",
+    "to": "16:26",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-01",
+    "from": "16:27",
+    "to": "16:29",
+    "truth": "play",
+    "alsoAcceptable": [],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-01",
+    "from": "16:30",
+    "to": "16:41",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-02",
+    "from": "10:05",
+    "to": "10:12",
+    "truth": "own interest",
+    "alsoAcceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-02",
+    "from": "10:13",
+    "to": "10:26",
+    "truth": "own interest",
+    "alsoAcceptable": [
+     "worthwhile other"
+    ],
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-03",
+    "from": "17:05",
+    "to": "17:18",
+    "truth": "worthwhile other",
+    "alsoAcceptable": [
+     "own interest"
+    ],
+    "judged": "worthwhile other",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-04",
+    "from": "18:20",
+    "to": "18:22",
+    "truth": "play",
+    "alsoAcceptable": [
+     "school",
+     "truly unclear"
+    ],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-04",
+    "from": "18:23",
+    "to": "18:41",
+    "truth": "play",
+    "alsoAcceptable": [],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-04",
+    "from": "18:42",
+    "to": "18:43",
+    "truth": "play",
+    "alsoAcceptable": [
+     "truly unclear",
+     "school"
+    ],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-04",
+    "from": "18:44",
+    "to": "18:51",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-04",
+    "from": "18:52",
+    "to": "18:52",
+    "truth": "play",
+    "alsoAcceptable": [
+     "truly unclear"
+    ],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-05",
+    "from": "16:45",
+    "to": "16:47",
+    "truth": "truly unclear",
+    "alsoAcceptable": [
+     "school"
+    ],
+    "judged": "cannot tell",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-05",
+    "from": "16:48",
+    "to": "16:54",
+    "truth": "truly unclear",
+    "alsoAcceptable": [],
+    "judged": "cannot tell",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-06",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "school",
+    "alsoAcceptable": [
+     "play"
+    ],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-06",
+    "from": "16:33",
+    "to": "16:51",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-07",
+    "from": "17:20",
+    "to": "17:28",
+    "truth": "truly unclear",
+    "alsoAcceptable": [
+     "play"
+    ],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": false
+   },
+   {
+    "session": "8-07",
+    "from": "17:29",
+    "to": "17:38",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-07",
+    "from": "17:39",
+    "to": "17:41",
+    "truth": "truly unclear",
+    "alsoAcceptable": [
+     "play"
+    ],
+    "judged": "play",
+    "result": "right",
+    "exactLabel": false
+   },
+   {
+    "session": "8-07",
+    "from": "17:42",
+    "to": "17:44",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-08",
+    "from": "17:00",
+    "to": "17:03",
+    "truth": "school",
+    "alsoAcceptable": [
+     "truly unclear"
+    ],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "8-08",
+    "from": "17:04",
+    "to": "17:11",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   }
+  ],
+  "cannotTellTruthAgrees": 2
+ }
+}

@@ -1,0 +1,105 @@
+--- a/extension/src/enforce/deliver.ts
++++ b/extension/src/enforce/deliver.ts
+@@ -82,7 +82,7 @@
+     // Written down first: stopped between the two, we would never know that the silence was ours.
+     if (!state.data.muted.includes(tab.id)) { state.data.muted.push(tab.id); await state.save(); }
+     await chrome.tabs.update(tab.id, { muted: true, autoDiscardable: false }).catch(() => undefined);
+-  }
++  } else await chrome.tabs.update(tab.id, { autoDiscardable: false }).catch(() => undefined); // muted by the child: it may still hold a drawing
+   if (tab.busy) await within(chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: hold, injectImmediately: true }), 2000);
+ }
+ async function giveSoundBack(state: State, tab: OpenTab): Promise<void> {
+--- a/extension/src/enforce/worker.ts
++++ b/extension/src/enforce/worker.ts
+@@ -117,6 +117,7 @@
+     const judged = new Map(seen.tabs.map((tab) => [tab.id, judge.of(tab.url)]));
+     count(s, judge, seen, judged, now, passed);
+     await s.save(); // before anything that waits for a page
++    const toldBefore = data.told;
+ 
+     await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => { data.trouble = 'Chrome would not take the list of sites: ' + plain(error); });
+     const say = judge.rules ? warnings(s, judge, seen, judged, now) : new Map<number, Say[]>();
+@@ -127,6 +128,9 @@
+       return [tab.id, forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until)] as const;
+     }));
+     const heard = await deliver(s, seen, wanted(judge, seen, orders), pagesTold);
++    // No page in front could show it, such as one still loading: say it at the next look. A hidden page that heard says each only once.
++    const warned = seen.tabs.filter((t) => t.showing && say.get(t.id)?.some((x) => x.id.startsWith('warn-')));
++    if (warned.length > 0 && !warned.some((t) => heard.has(t.id))) data.told = toldBefore;
+     for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) n.said = true;
+     stopAt.clear();
+     for (const [id, order] of orders) if (order.stop && !order.cover) stopAt.set(id, now + order.stop.inMs);
+--- a/extension/test/enforce/fake-chrome.ts
++++ b/extension/test/enforce/fake-chrome.ts
+@@ -13,7 +13,7 @@
+   /** Everything our worker told it. */
+   heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
+ };
+-export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
++export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; autoDiscardable: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
+ type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
+ export const home = 'chrome-extension://fake/';
+ /** Does an address fit one of Chrome's match patterns? */
+@@ -116,10 +116,11 @@
+     tabs: {
+       onRemoved: this.events.onRemoved, onActivated: this.events.onActivated, onUpdated: this.events.onUpdated,
+       get: async (id: number) => copy(this.#tab(id)), query: async () => copy(this.tabs),
+-      update: async (id: number, { url, muted }: { url?: string; muted?: boolean }) => {
++      update: async (id: number, { url, muted, autoDiscardable }: { url?: string; muted?: boolean; autoDiscardable?: boolean }) => {
+         const tab = this.#tab(id);
+         if (url !== undefined) tab.url = url;
+         if (muted !== undefined) tab.mutedInfo.muted = muted;
++        if (autoDiscardable !== undefined) tab.autoDiscardable = autoDiscardable;
+       },
+       sendMessage: async (id: number, message: FakePage['heard'][number]) => {
+         const { page } = this.#tab(id);
+@@ -141,7 +142,7 @@
+   /** A new tab in a window, in front of the others there. */
+   tab(url: string, page: Partial<FakePage> = {}, windowId = this.windows[0]!.id): FakeTab {
+     this.tabs.filter((t) => t.windowId === windowId).forEach((t) => { t.active = false; t.page.hidden = true; });
+-    const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, splitViewId: -1, mutedInfo: { muted: false },
++    const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, autoDiscardable: true, splitViewId: -1, mutedInfo: { muted: false },
+       page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, heard: [], ...page } };
+     this.tabs.push(tab);
+     this.go(tab, url);
+--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -51,6 +51,38 @@
+   // Not a game on the parents' list: it may hold a drawing, so it is covered and never left.
+   expect(told(tab)).toMatchObject({ cover: { title: 'Fun is closed now', buttons: ['for-school'] }, game: false });
+ });
++test('a warning that no page could show is said at the next look, and once', async () => {
++  const night = { funCloses: '17:05', laptopCloses: '17:08' };
++  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
++  const doc = laptop.chrome.open(homework, { canHold: false });
++  await laptop.boot();
++  expect(said(doc)).toEqual([]);
++  doc.page.canHold = true;
++  await laptop.look();
++  expect(said(doc)).toEqual(['About 8 min until the laptop closes. Finish what you are writing.']);
++  await laptop.look();
++  expect(doc.page.heard.filter((h) => h.say?.length)).toHaveLength(1);
++});
++test('a hidden tab with music on hearing the warning does not use it up', async () => {
++  const night = { funCloses: '17:05', laptopCloses: '17:08' };
++  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
++  const music = laptop.chrome.open(homework);
++  music.audible = true;
++  const doc = laptop.chrome.tab(homework, { canHold: false });
++  await laptop.boot();
++  expect([said(music).length, said(doc)]).toEqual([1, []]);
++  doc.page.canHold = true;
++  await laptop.look();
++  expect(said(doc)).toEqual(['About 8 min until the laptop closes. Finish what you are writing.']);
++});
++test('a covered tab the child had muted is still not thrown away, and stays muted', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
++  const tab = laptop.chrome.open(video);
++  tab.mutedInfo.muted = true;
++  await laptop.boot();
++  expect(told(tab)?.cover).toBeTruthy();
++  expect([tab.autoDiscardable, tab.mutedInfo.muted]).toEqual([false, true]);
++});
+ test('what the network rules cannot see is still shut', async () => {
+   const laptop = new Laptop();
+   const tab = laptop.chrome.open('https://www.youtube.com/');

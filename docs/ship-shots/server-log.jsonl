@@ -1,0 +1,421 @@
+{"t":"+0:00:00.000","overview":["0.1.0",[]]}
+{"t":"+0:00:02.710","via":"updates","m":"GET","path":"/update/trial/update.xml","status":200,"bytes":0}
+{"t":"+0:00:32.754","via":"updates","m":"GET","path":"/health","status":200,"bytes":0}
+{"t":"+0:00:32.795","via":"family","m":"GET","path":"/health","status":200,"bytes":0}
+{"t":"+0:00:57.363","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.0.0.0%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+0:00:57.418","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.0.crx","status":200,"bytes":0}
+{"t":"+0:01:18.740","via":"family","m":"POST","path":"/api/pair","status":200,"bytes":115}
+{"t":"+0:01:18.824","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:01:18.841","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":146}
+{"t":"+0:01:19.794","overview":["0.1.0",[["Blue laptop","0.1.0","+0:01:18.823",null,0,false]]]}
+{"t":"+0:01:59.360","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:01:59.402","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29192}
+{"t":"+0:01:59.814","overview":["0.1.0",[["Blue laptop","0.1.0","+0:01:59.360","+0:01:58.463",1,false]]]}
+{"t":"+0:02:59.353","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:02:59.399","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":28968}
+{"t":"+0:02:59.847","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false]]]}
+{"t":"+0:03:18.641","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.0.0.0%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+0:04:31.889","via":"family","m":"POST","path":"/api/pair","status":200,"bytes":117}
+{"t":"+0:04:31.890","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0",null,null,0,false]]]}
+{"t":"+0:04:32.365","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:04:32.426","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30410}
+{"t":"+0:04:33.890","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:04:32.364","+0:04:31.357",1,false]]]}
+{"t":"+0:05:21.979","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:05:22.075","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56617}
+{"t":"+0:05:23.926","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:05:21.978","+0:05:20.570",1,false]]]}
+{"t":"+0:06:22.004","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:06:22.066","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56053}
+{"t":"+0:06:23.954","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:06:22.003","+0:06:20.539",1,false]]]}
+{"t":"+0:07:21.915","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:07:21.984","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:07:21.914","+0:06:20.539",1,false]]]}
+{"t":"+0:07:22.075","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56413}
+{"t":"+0:07:23.991","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:07:21.914","+0:07:20.539",1,false]]]}
+{"t":"+0:08:22.014","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:08:22.015","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:08:22.012","+0:07:20.539",1,false]]]}
+{"t":"+0:08:22.085","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56533}
+{"t":"+0:08:24.015","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:08:22.012","+0:08:20.539",1,false]]]}
+{"t":"+0:09:22.068","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:09:22.138","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55857}
+{"t":"+0:09:24.043","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:09:22.067","+0:09:20.536",1,false]]]}
+{"t":"+0:10:22.013","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:10:22.070","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:10:22.011","+0:09:20.536",1,false]]]}
+{"t":"+0:10:22.107","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56601}
+{"t":"+0:10:24.079","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:10:22.011","+0:10:20.566",1,false]]]}
+{"t":"+0:11:21.898","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:11:21.981","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56593}
+{"t":"+0:11:22.101","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:11:21.897","+0:11:20.526",1,false]]]}
+{"t":"+0:12:22.497","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:12:22.569","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56865}
+{"t":"+0:12:24.139","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:12:22.496","+0:12:20.549",1,false]]]}
+{"t":"+0:13:22.026","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:13:22.098","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56265}
+{"t":"+0:13:22.168","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:13:22.025","+0:13:20.544",1,false]]]}
+{"t":"+0:14:21.976","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:14:22.065","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56937}
+{"t":"+0:14:22.206","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:14:21.975","+0:14:20.562",1,false]]]}
+{"t":"+0:15:21.910","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:15:21.994","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57165}
+{"t":"+0:15:22.232","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:15:21.910","+0:15:20.527",1,false]]]}
+{"t":"+0:16:21.904","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:16:22.087","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56641}
+{"t":"+0:16:22.269","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:16:21.904","+0:16:20.552",1,false]]]}
+{"t":"+0:17:22.002","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:17:22.076","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56973}
+{"t":"+0:17:22.301","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:17:22.001","+0:17:20.555",1,false]]]}
+{"t":"+0:18:21.892","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:18:21.965","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57049}
+{"t":"+0:18:22.327","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:18:21.890","+0:18:20.507",1,false]]]}
+{"t":"+0:19:21.899","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:19:22.007","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56381}
+{"t":"+0:19:22.352","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:19:21.899","+0:19:20.549",1,false]]]}
+{"t":"+0:20:21.963","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:20:22.150","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57145}
+{"t":"+0:20:22.390","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:20:21.962","+0:20:20.546",1,false]]]}
+{"t":"+0:21:22.042","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:21:22.126","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57133}
+{"t":"+0:21:22.423","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:21:22.041","+0:21:20.563",1,false]]]}
+{"t":"+0:22:21.902","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:22:21.967","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57009}
+{"t":"+0:22:22.460","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:22:21.901","+0:22:20.549",1,false]]]}
+{"t":"+0:23:21.974","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:23:22.036","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56393}
+{"t":"+0:23:22.487","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:23:21.973","+0:23:20.557",1,false]]]}
+{"t":"+0:24:21.920","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:24:21.984","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57085}
+{"t":"+0:24:22.521","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:24:21.920","+0:24:20.546",1,false]]]}
+{"t":"+0:25:21.901","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:25:22.060","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57281}
+{"t":"+0:25:22.544","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:25:21.900","+0:25:20.552",1,false]]]}
+{"t":"+0:26:21.934","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:26:21.995","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":56773}
+{"t":"+0:26:22.601","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:26:21.934","+0:26:20.556",1,false]]]}
+{"t":"+0:27:21.914","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:27:21.982","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57089}
+{"t":"+0:27:22.683","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:27:21.913","+0:27:20.562",1,false]]]}
+{"t":"+0:27:28.687","overviewError":"TypeError: fetch failed"}
+{"t":"+0:28:21.920","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"+0:29:21.386","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"+0:30:21.390","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"+0:31:21.934","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"+0:31:55.581","via":"family","path":"/api/myDay","dead":"ECONNREFUSED"}
+{"t":"+0:32:21.200","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"+0:32:55.575","via":"family","path":"/api/myDay","dead":"ECONNREFUSED"}
+{"t":"+0:33:21.267","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"+0:33:30.932","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:27:21.913","+0:27:20.562",1,false]]]}
+{"t":"+0:33:55.588","via":"family","m":"POST","path":"/api/myDay","status":200,"bytes":18}
+{"t":"+0:33:55.795","via":"family","m":"GET","path":"/api/picture/378d11df-db16-4d7b-a582-3bf89db184ac/small","status":200,"bytes":0}
+{"t":"+0:33:55.809","via":"family","m":"GET","path":"/api/picture/61dda049-fcba-43a5-8b91-180ca2fff229/small","status":200,"bytes":0}
+{"t":"+0:33:55.818","via":"family","m":"GET","path":"/api/picture/7aa4cf9a-61d2-4507-92e2-046e74b44297/small","status":200,"bytes":0}
+{"t":"+0:33:55.820","via":"family","m":"GET","path":"/api/picture/5f65352e-edc5-414f-a258-7c3d114c534a/small","status":200,"bytes":0}
+{"t":"+0:33:55.822","via":"family","m":"GET","path":"/api/picture/c4f1ca12-5f5d-45df-923d-a7af0d3a06d3/small","status":200,"bytes":0}
+{"t":"+0:33:55.823","via":"family","m":"GET","path":"/api/picture/bea8b36d-ebbf-45f2-ac04-7ece0eddc663/small","status":200,"bytes":0}
+{"t":"+0:34:21.284","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:34:21.349","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57221}
+{"t":"+0:34:21.392","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30590}
+{"t":"+0:34:21.507","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30918}
+{"t":"+0:34:21.578","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":57173}
+{"t":"+0:34:21.613","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30514}
+{"t":"+0:34:21.652","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30242}
+{"t":"+0:34:21.723","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30562}
+{"t":"+0:34:22.935","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:34:21.283","+0:34:20.472",7,false]]]}
+{"t":"+0:35:21.896","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:35:21.982","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73079}
+{"t":"+0:35:22.962","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:35:21.895","+0:35:20.544",1,false]]]}
+{"t":"+0:36:22.067","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:36:22.125","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72507}
+{"t":"+0:36:22.987","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:36:22.066","+0:36:20.578",1,false]]]}
+{"t":"+0:37:21.921","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:37:22.052","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":71795}
+{"t":"+0:37:23.009","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:37:21.920","+0:37:20.570",1,false]]]}
+{"t":"+0:38:21.923","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:38:21.981","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72887}
+{"t":"+0:38:23.034","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:38:21.922","+0:38:20.557",1,false]]]}
+{"t":"+0:39:21.910","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:39:21.980","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73011}
+{"t":"+0:39:23.078","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:39:21.909","+0:39:20.557",1,false]]]}
+{"t":"+0:40:21.958","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:40:22.032","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73479}
+{"t":"+0:40:23.112","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:40:21.958","+0:40:20.596",1,false]]]}
+{"t":"+0:41:21.950","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:41:22.041","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73555}
+{"t":"+0:41:23.167","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:41:21.949","+0:41:20.531",1,false]]]}
+{"t":"+0:42:21.940","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:42:22.016","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72439}
+{"t":"+0:42:23.222","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:42:21.939","+0:42:20.581",1,false]]]}
+{"t":"+0:43:22.059","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:43:22.150","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72887}
+{"t":"+0:43:23.265","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:43:22.058","+0:43:20.544",1,false]]]}
+{"t":"+0:44:21.978","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:44:22.041","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74339}
+{"t":"+0:44:23.325","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:44:21.977","+0:44:20.537",1,false]]]}
+{"t":"+0:45:21.953","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:45:22.126","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73807}
+{"t":"+0:45:23.363","overview":["0.1.0",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:45:21.946","+0:45:20.557",1,false]]]}
+{"t":"+0:45:47.374","overview":["0.1.1",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:45:21.946","+0:45:20.557",1,false]]]}
+{"t":"+0:46:21.945","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:46:21.972","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.0%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+0:46:22.003","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.1.crx","status":200,"bytes":0}
+{"t":"+0:46:22.084","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73383}
+{"t":"+0:46:23.392","overview":["0.1.1",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.0","+0:46:21.944","+0:46:20.592",1,false]]]}
+{"t":"+0:47:22.122","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:47:22.199","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72651}
+{"t":"+0:47:23.417","overview":["0.1.1",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.1","+0:47:22.120","+0:47:20.726",1,false]]]}
+{"t":"+0:48:22.432","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:48:22.531","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73751}
+{"t":"+0:48:23.458","overview":["0.1.1",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.1","+0:48:22.431","+0:48:20.818",1,false]]]}
+{"t":"+0:49:22.036","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:49:22.200","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73763}
+{"t":"+0:49:23.487","overview":["0.1.1",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.1","+0:49:22.033","+0:49:20.698",1,false]]]}
+{"t":"+0:50:01.515","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.1","+0:49:22.033","+0:49:20.698",1,false]]]}
+{"t":"+0:50:22.127","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:50:22.171","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.1%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+0:50:22.269","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.2.crx","status":200,"bytes":0}
+{"t":"+0:50:22.346","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73943}
+{"t":"+0:50:23.539","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.1","+0:50:22.127","+0:50:20.717",1,false]]]}
+{"t":"+0:51:22.332","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:51:22.433","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74407}
+{"t":"+0:51:23.566","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.1","+0:51:22.328","+0:51:20.608",1,false]]]}
+{"t":"+0:52:22.138","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:52:22.313","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72443}
+{"t":"+0:52:23.664","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:52:22.137","+0:52:20.600",1,false]]]}
+{"t":"+0:53:22.376","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:53:22.509","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72919}
+{"t":"+0:53:23.699","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:53:22.371","+0:53:20.726",1,false]]]}
+{"t":"+0:54:22.294","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:54:22.393","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74383}
+{"t":"+0:54:23.726","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:54:22.293","+0:54:20.816",1,false]]]}
+{"t":"+0:55:22.156","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:55:22.270","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73855}
+{"t":"+0:55:23.774","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:55:22.154","+0:55:20.730",1,false]]]}
+{"t":"+0:56:22.259","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:56:22.339","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73467}
+{"t":"+0:56:23.797","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:56:22.258","+0:56:20.754",1,false]]]}
+{"t":"+0:57:22.179","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:57:22.260","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74223}
+{"t":"+0:57:23.824","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:57:22.179","+0:57:20.757",1,false]]]}
+{"t":"+0:58:22.224","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:58:22.297","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73559}
+{"t":"+0:58:23.874","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:58:22.223","+0:58:20.716",1,false]]]}
+{"t":"+0:59:22.288","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+0:59:22.368","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73251}
+{"t":"+0:59:23.924","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+0:59:22.287","+0:59:20.726",1,false]]]}
+{"t":"+1:00:22.081","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:00:22.270","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73691}
+{"t":"+1:00:23.968","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:00:22.081","+1:00:20.728",1,false]]]}
+{"t":"+1:01:22.090","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:01:22.168","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73763}
+{"t":"+1:01:24.017","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:01:22.089","+1:01:20.712",1,false]]]}
+{"t":"+1:02:22.111","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:02:22.232","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73535}
+{"t":"+1:02:24.064","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:02:22.109","+1:02:20.729",1,false]]]}
+{"t":"+1:03:22.081","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:03:22.125","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:03:22.081","+1:02:20.729",1,false]]]}
+{"t":"+1:03:22.172","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72283}
+{"t":"+1:03:24.128","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:03:22.081","+1:03:20.718",1,false]]]}
+{"t":"+1:04:22.160","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:04:22.173","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:04:22.159","+1:03:20.718",1,false]]]}
+{"t":"+1:04:22.269","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73427}
+{"t":"+1:04:24.175","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:04:22.159","+1:04:20.722",1,false]]]}
+{"t":"+1:05:22.164","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:05:22.225","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:05:22.163","+1:04:20.722",1,false]]]}
+{"t":"+1:05:22.301","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73243}
+{"t":"+1:05:24.227","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:05:22.163","+1:05:20.742",1,false]]]}
+{"t":"+1:06:22.067","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:06:22.145","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72651}
+{"t":"+1:06:22.283","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:06:22.066","+1:06:20.711",1,false]]]}
+{"t":"+1:07:22.218","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:07:22.320","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73587}
+{"t":"+1:07:22.336","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:07:22.217","+1:07:20.756",1,false]]]}
+{"t":"+1:08:22.071","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:08:22.141","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72907}
+{"t":"+1:08:22.382","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:08:22.070","+1:08:20.727",1,false]]]}
+{"t":"+1:09:22.127","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:09:22.288","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72679}
+{"t":"+1:09:22.444","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:09:22.126","+1:09:20.758",1,false]]]}
+{"t":"+1:10:22.159","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:10:22.275","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72883}
+{"t":"+1:10:22.492","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:10:22.158","+1:10:20.744",1,false]]]}
+{"t":"+1:11:22.091","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:11:22.179","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72931}
+{"t":"+1:11:22.538","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:11:22.090","+1:11:20.725",1,false]]]}
+{"t":"+1:12:22.148","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:12:22.230","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73715}
+{"t":"+1:12:22.584","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:12:22.148","+1:12:20.727",1,false]]]}
+{"t":"+1:13:22.141","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:13:22.204","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72535}
+{"t":"+1:13:22.638","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:13:22.140","+1:13:20.726",1,false]]]}
+{"t":"+1:14:22.139","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:14:22.207","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73659}
+{"t":"+1:14:22.689","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:14:22.138","+1:14:20.735",1,false]]]}
+{"t":"+1:15:22.122","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:15:22.214","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73071}
+{"t":"+1:15:22.738","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:15:22.122","+1:15:20.777",1,false]]]}
+{"t":"+1:16:22.044","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:16:22.099","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72723}
+{"t":"+1:16:22.788","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:16:22.044","+1:16:20.739",1,false]]]}
+{"t":"+1:17:22.164","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:17:22.279","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73467}
+{"t":"+1:17:22.837","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:17:22.163","+1:17:20.740",1,false]]]}
+{"t":"+1:18:22.325","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:18:22.439","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72979}
+{"t":"+1:18:22.892","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:18:22.324","+1:18:20.814",1,false]]]}
+{"t":"+1:19:22.247","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:19:22.338","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72803}
+{"t":"+1:19:22.949","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:19:22.247","+1:19:20.807",1,false]]]}
+{"t":"+1:20:22.217","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:20:22.282","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73315}
+{"t":"+1:20:22.988","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:20:22.217","+1:20:20.785",1,false]]]}
+{"t":"+1:21:22.370","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:21:22.530","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73303}
+{"t":"+1:21:23.019","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:21:22.370","+1:21:20.897",1,false]]]}
+{"t":"+1:22:22.127","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:22:22.311","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73699}
+{"t":"+1:22:23.063","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:22:22.127","+1:22:20.762",1,false]]]}
+{"t":"+1:23:22.200","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:23:22.283","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72975}
+{"t":"+1:23:23.088","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:23:22.199","+1:23:20.817",1,false]]]}
+{"t":"+1:24:22.090","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:24:22.173","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73819}
+{"t":"+1:24:23.121","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:24:22.089","+1:24:20.772",1,false]]]}
+{"t":"+1:25:22.165","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:25:22.268","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74059}
+{"t":"+1:25:23.152","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:25:22.164","+1:25:20.785",1,false]]]}
+{"t":"+1:26:22.066","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:26:22.136","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73535}
+{"t":"+1:26:23.186","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:26:22.065","+1:26:20.757",1,false]]]}
+{"t":"+1:27:22.164","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:27:22.260","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74243}
+{"t":"+1:27:23.215","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:27:22.163","+1:27:20.770",1,false]]]}
+{"t":"+1:28:22.159","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:28:22.256","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73687}
+{"t":"+1:28:23.242","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:28:22.158","+1:28:20.763",1,false]]]}
+{"t":"+1:29:22.392","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:29:22.472","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73599}
+{"t":"+1:29:23.266","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:29:22.391","+1:29:20.836",1,false]]]}
+{"t":"+1:30:22.177","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:30:22.253","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73695}
+{"t":"+1:30:23.292","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:30:22.176","+1:30:20.739",1,false]]]}
+{"t":"+1:31:22.034","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:31:22.105","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73711}
+{"t":"+1:31:23.319","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:31:22.033","+1:31:20.729",1,false]]]}
+{"t":"+1:32:22.085","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:32:22.205","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73391}
+{"t":"+1:32:23.350","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:32:22.085","+1:32:20.738",1,false]]]}
+{"t":"+1:33:22.327","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:33:22.427","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72071}
+{"t":"+1:33:23.380","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:33:22.327","+1:33:20.837",1,false]]]}
+{"t":"+1:34:22.287","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:34:22.426","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73127}
+{"t":"+1:34:23.408","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:34:22.286","+1:34:20.753",1,false]]]}
+{"t":"+1:35:22.114","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:35:22.244","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72919}
+{"t":"+1:35:23.438","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:35:22.114","+1:35:20.787",1,false]]]}
+{"t":"+1:36:22.187","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:36:22.267","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72763}
+{"t":"+1:36:23.479","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:36:22.186","+1:36:20.742",1,false]]]}
+{"t":"+1:37:22.059","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:37:22.138","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73447}
+{"t":"+1:37:23.503","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:37:22.058","+1:37:20.763",1,false]]]}
+{"t":"+1:38:22.220","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:38:22.308","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73251}
+{"t":"+1:38:23.530","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:38:22.219","+1:38:20.769",1,false]]]}
+{"t":"+1:39:22.057","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:39:22.122","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73067}
+{"t":"+1:39:23.556","overview":["0.1.2",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:39:22.056","+1:39:20.746",1,false]]]}
+{"t":"+1:39:31.563","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:39:22.056","+1:39:20.746",1,false]]]}
+{"t":"+1:40:22.060","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:40:22.078","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.2%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+1:40:22.113","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.3.crx","status":200,"bytes":0}
+{"t":"+1:40:22.314","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73363}
+{"t":"+1:40:23.590","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.2","+1:40:22.059","+1:40:20.758",1,false]]]}
+{"t":"+1:41:22.110","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:41:22.219","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73583}
+{"t":"+1:41:23.614","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:41:22.109","+1:41:20.762",1,false]]]}
+{"t":"+1:42:22.214","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:42:22.402","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73919}
+{"t":"+1:42:23.640","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:42:22.212","+1:42:20.883",1,false]]]}
+{"t":"+1:43:22.101","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:43:22.199","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":72831}
+{"t":"+1:43:23.664","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:43:22.100","+1:43:20.757",1,false]]]}
+{"t":"+1:44:21.569","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:44:21.607","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":144}
+{"t":"+1:44:21.691","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:44:21.565","+1:43:20.757",0,false]]]}
+{"t":"+1:45:21.652","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:45:21.672","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":144}
+{"t":"+1:45:21.717","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:45:21.652","+1:43:20.757",0,false]]]}
+{"t":"+1:46:21.577","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:46:21.595","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":144}
+{"t":"+1:46:21.739","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:46:21.576","+1:43:20.757",0,false]]]}
+{"t":"+1:47:22.087","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:47:22.283","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":74031}
+{"t":"+1:47:23.766","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:47:22.086","+1:47:20.757",1,false]]]}
+{"t":"+1:48:22.244","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:48:22.369","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":73487}
+{"t":"+1:48:23.801","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.3","+1:48:22.243","+1:48:20.898",1,false]]]}
+{"t":"+1:49:58.689","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.3%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+1:49:58.782","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.4.crx","status":200,"bytes":0}
+{"t":"+1:50:02.380","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:50:02.396","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":144}
+{"t":"+1:50:03.880","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:50:02.380","+1:48:20.898",0,false]]]}
+{"t":"+1:51:02.265","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:51:02.279","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":144}
+{"t":"+1:51:03.905","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:51:02.264","+1:48:20.898",0,false]]]}
+{"t":"+1:51:27.765","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.4%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+1:52:02.356","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:52:02.408","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29440}
+{"t":"+1:52:03.930","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:52:02.356","+1:52:01.298",1,false]]]}
+{"t":"+1:53:02.163","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:53:02.208","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29240}
+{"t":"+1:53:03.961","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:53:02.162","+1:53:01.391",1,false]]]}
+{"t":"+1:54:02.219","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:54:02.261","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29488}
+{"t":"+1:54:03.987","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:54:02.219","+1:54:01.398",1,false]]]}
+{"t":"+1:55:02.133","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:55:02.186","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29628}
+{"t":"+1:55:04.010","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:55:02.132","+1:55:01.389",1,false]]]}
+{"t":"+1:56:02.287","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:56:02.345","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29384}
+{"t":"+1:56:04.048","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:56:02.286","+1:56:01.390",1,false]]]}
+{"t":"+1:57:02.633","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:57:02.675","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29532}
+{"t":"+1:57:04.088","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:57:02.632","+1:57:01.405",1,false]]]}
+{"t":"+1:58:02.185","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:58:02.250","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29584}
+{"t":"+1:58:04.133","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:58:02.181","+1:58:01.386",1,false]]]}
+{"t":"+1:59:02.358","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+1:59:02.415","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29284}
+{"t":"+1:59:04.181","overview":["0.1.3",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:59:02.353","+1:59:01.407",1,false]]]}
+{"t":"+1:59:14.186","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+1:59:02.353","+1:59:01.407",1,false]]]}
+{"t":"+2:00:02.130","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:00:02.164","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.4%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+2:00:02.212","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.5.crx","status":200,"bytes":0}
+{"t":"+2:00:02.216","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+2:00:02.127","+1:59:01.407",1,false]]]}
+{"t":"+2:00:02.236","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29612}
+{"t":"+2:00:04.220","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.4","+2:00:02.127","+2:00:01.386",1,false]]]}
+{"t":"+2:01:02.208","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:01:02.253","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29600}
+{"t":"+2:01:02.256","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:01:02.207","+2:01:01.385",1,false]]]}
+{"t":"+2:02:02.088","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:02:02.133","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29701}
+{"t":"+2:02:02.309","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:02:02.087","+2:02:01.383",1,false]]]}
+{"t":"+2:09:06.413","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:09:06.426","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":274}
+{"t":"+2:09:06.479","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29709}
+{"t":"+2:09:06.758","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:09:06.411","+2:06:25.880",1,false]]]}
+{"t":"+2:10:06.489","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:10:06.511","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":140}
+{"t":"+2:10:06.811","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:10:06.485","+2:06:25.880",0,false]]]}
+{"t":"+2:19:32.110","via":"family","m":"GET","path":"/health","status":200,"bytes":0}
+{"t":"+2:19:52.052","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dmfninooijldjjkgojlggoddmhkbbcood%26v%3D0.1.5%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"+2:20:02.123","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:20:02.147","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":413}
+{"t":"+2:20:03.297","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:20:02.121","+2:06:25.880",0,false]]]}
+{"t":"+2:21:02.256","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:21:02.280","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":146}
+{"t":"+2:21:03.354","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:21:02.254","+2:06:25.880",0,false]]]}
+{"t":"+2:22:02.138","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:22:02.197","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30375}
+{"t":"+2:22:03.429","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:22:02.137","+2:22:01.384",1,false]]]}
+{"t":"+2:23:02.167","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":91}
+{"t":"+2:23:02.323","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30287}
+{"t":"+2:23:03.499","overview":["0.1.5",[["Blue laptop","0.1.0","+0:02:59.352","+0:02:58.464",1,false],["Purple laptop","0.1.5","+2:23:02.166","+2:23:01.475",1,false]]]}

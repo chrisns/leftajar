@@ -1,0 +1,86 @@
+diff --color -ruN -x node_modules -x dist -x shots -x .DS_Store base/INSTALL.md T22_1/INSTALL.md
+--- base/INSTALL.md	2026-12-23
++++ T22_1/INSTALL.md	2026-12-23
+@@ -30,9 +30,9 @@
+ 4. **Make the first release.** In `leftajar/`:
+    ```sh
+    cd release
+-   npm run release
++   npm run prove && npm run release
+    ```
+-   It runs every test first, some of them in a real browser, so allow a quarter of an hour. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
++   Allow about half an hour, and leave the release computer alone and unlocked. `prove` runs every test, many of them in a real browser, and ends with `Everything passed` or `NOT READY`. The release starts only if everything passed, and runs most of the tests again. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
+ 5. **Put the release on the server.** At home, open `https://FAMILY_HOST/health`. If it says `ok`, both servers are already running: **do not run anything in `deploy/`**. It could replace the picture key or move the servers. If it does not answer, see `deploy/README.md`. For the trial, put a made-up child in the household file, whose `updates` is `trial`. Then copy the release over, with the commands under "Each release of the extension" in that README.
+    - **Give each parent their own name and passphrase** in the household file, so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the only lock on the pictures.
+ 6. **Check from your phone, on the home Wi-Fi.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`, or a file that holds them. A sign-in page or an error means Chrome will fail too. Then open `https://FAMILY_HOST` and sign in: the name, and where the passphrase is, are under "Sign in" in that README. On mobile data neither should open. That is on purpose, so put the phone back on the home Wi-Fi.
+@@ -291,7 +291,7 @@
+ 
+ Do this before any real child depends on it.
+ 
+-1. In `release/`, run `npm run release`. It makes 0.1.1.
++1. In `release/`, run `npm run prove && npm run release`. It makes 0.1.1.
+ 2. Copy it to the server again, as before.
+ 3. Leave the laptop on, open and at home, and stay near it. The server tells it within a minute, and it asks Chrome to look. **It does not wait for a quiet moment**: Chrome usually puts the new version in within a minute of fetching it, while the laptop is in use. Nothing shows on the screen and nothing needs clicking. In the test machine it took one to two and a half minutes from publishing.
+ 
+@@ -325,7 +325,7 @@
+ 
+ | To | Run, in `release/` |
+ |---|---|
+-| Send a new version to the trial | `npm run release`, about a quarter of an hour, then `yes` and the passphrase |
++| Send a new version to the trial | `npm run prove && npm run release`, about half an hour, then `yes` and the passphrase |
+ | Give it to a child when the trial is happy | `npm run promote -- child-1` |
+ | Take a bad one back | `npm run undo -- 0.1.0`, then the passphrase. Not for a stolen key: see below |
+ | See who has what | `npm run status` |
+@@ -504,7 +504,7 @@
+    - For each child: a new Google password. Then Directory > Users > the child > Security > Sign-in cookies > **Reset**, and sign them out of the laptop by hand. In their Google account, remove connected apps and mail forwarding you do not know. New passwords for other sites they used in Chrome.
+    - If the computer was infected: the parents' Google passwords, a look through the list of admins, and new logins for the cluster, SSH, Cloudflare and GitHub.
+    - Tell the children what happened. It is not their fault.
+-4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run release` starts a new history.
++4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run prove && npm run release` starts a new history.
+ 5. **Clear the old laptops.** On the parent page choose **Cut off this laptop** for each. Take everything out of the releases folder before copying in the new `staged`. New passphrases for the parents. If the picture key may be known too, no command changes it. Either let the stored pictures run out their days with nobody able to reach the server, or clear them all and start with a new picture key.
+ 6. **Put the new one on.** In Google Admin, a new row with the new ID, as in step 4 of this guide. **Leave the old ID blocked for ever.** Join each laptop again.
+ 
+diff --color -ruN -x node_modules -x dist -x shots -x .DS_Store base/README.md T22_1/README.md
+--- base/README.md	2026-12-23
++++ T22_1/README.md	2026-12-23
+@@ -83,7 +83,7 @@
+ node proof/scripts/prove.ts       # only the parts together, about ten minutes
+ ```
+ 
+-`npm run prove` runs the checks, everything in `npm run browser`, and `proof/scripts/prove.ts`. It carries on after a failure and ends with `Everything passed` or `NOT READY`. Run it before a release: `npm run release` repeats all of it but `prove.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
++`npm run prove` runs the checks, everything in `npm run browser`, and `proof/scripts/prove.ts`. It carries on after a failure and ends with `Everything passed` or `NOT READY`. To release, run `npm run prove && npm run release` in `release/`: `npm run release` by itself repeats all of it but `prove.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
+ 
+ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
+ 
+diff --color -ruN -x node_modules -x dist -x shots -x .DS_Store base/release/package.json T22_1/release/package.json
+--- base/release/package.json	2026-12-22
++++ T22_1/release/package.json	2026-12-23
+@@ -5,6 +5,7 @@
+   "type": "module",
+   "exports": "./src/index.ts",
+   "scripts": {
++    "prove": "cd .. && npm run prove",
+     "release": "node src/cli.ts release",
+     "promote": "node src/cli.ts promote",
+     "undo": "node src/cli.ts undo",
+diff --color -ruN -x node_modules -x dist -x shots -x .DS_Store base/release/test/install-release.test.ts T22_1/release/test/install-release.test.ts
+--- base/release/test/install-release.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ T22_1/release/test/install-release.test.ts	2026-12-23
+@@ -0,0 +1,17 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// Release does not run proof/scripts/prove.ts, so a guide that leaves out the proof sends a child code nobody has seen work together.
++const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
++const commands = (path: string) => (JSON.parse(read(path)) as { scripts: Record<string, string> }).scripts;
++
++test('INSTALL.md never says to release without proving first', () => {
++  const said = read('INSTALL.md').split('\n').filter((line) => line.includes('npm run release') && !line.includes('`npm run release` refuses it'));
++  expect(said.length).toBeGreaterThanOrEqual(3); // the first one, the practice update and every one afterwards
++  for (const line of said) expect(line.replaceAll('npm run prove && npm run release', '')).not.toContain('npm run release');
++});
++
++test('both halves can be typed in release/, where INSTALL.md says to be, and prove is the whole of it', () => {
++  expect(commands('release/package.json')).toMatchObject({ prove: 'cd .. && npm run prove', release: 'node src/cli.ts release' });
++  expect(commands('package.json')['prove']).toContain('proof/scripts/all.ts');
++});

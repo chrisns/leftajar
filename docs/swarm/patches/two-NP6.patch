@@ -1,0 +1,234 @@
+--- a/contract/src/routes.ts
++++ b/contract/src/routes.ts
+@@ -76,7 +76,9 @@
+   takeBack: route('parent', z.object({ childId: Id, orderId: Id }), Nothing),
+   answerAsk: route('parent', AskAnswerInput, AskAnswer),
+   /** 'conflict' if somebody has saved since `basedOn`. From tomorrow unless a parent says today. */
+-  saveRules: route('parent', z.object({ childId: Id, basedOn: Count, from: z.enum(['today', 'tomorrow']), draft: RulesDraft }), Rules),
++  saveRules: route('parent', z.object({ childId: Id, basedOn: Count, from: z.enum(['today', 'tomorrow']), draft: RulesDraft,
++    /** Only with a draft for today, while others wait for tomorrow: what is to wait in their place. Both are saved or neither, and the reply is this one. */
++    tomorrow: RulesDraft.optional() }), Rules),
+   notes: route('parent', z.object({ childId: Id, localDate: LocalDate.nullable() }), DayNotes),
+   answer: route('parent', AnswerInput, Answer),
+   correct: route('parent', CorrectionInput, Correction),
+@@ -93,6 +95,6 @@
+ /** For bodyLimits in 0.1's server/src/family.ts. The rest fit in its 20 kB. */
+ export const addedBodyLimits: Record<string, number> = {
+   '/api/checkIn': 60_000, '/api/sendCounted': 200_000, '/api/sendClaims': 400_000, '/api/sendPageWords': mostWordsBytes,
+-  '/api/saveRules': 2_000_000, '/api/saveWords': 2_000_000,
++  '/api/saveRules': 4_000_000, '/api/saveWords': 2_000_000,
+ };
+ if (Object.values(addedBodyLimits).some((most) => most > limits.bodyBytes)) throw new Error('Bigger than the proxy in front lets through');
+--- a/parent/src/saving.ts
++++ b/parent/src/saving.ts
+@@ -11,18 +11,19 @@
+ };
+ 
+ /**
+- * The saves one change to the sites needs. The newest rules always win, so a change for today, made while others wait for
+- * tomorrow, needs two: today's rules with it, then tomorrow's with it. One save would bring tomorrow's forward, or lose them.
++ * The save one change to the sites needs. The newest rules always win, so a change for today, made while others wait for
++ * tomorrow, sends both: today's rules with it, and tomorrow's with it. In one call, so that tomorrow's cannot be lost half way.
+  */
+ export function siteSaves(call: Call, control: ChildControl, edits: readonly Edit[], from: 'today' | 'tomorrow'): Step[] {
+   const { childId, day } = control;
+-  let basedOn = newestRules(control)?.version ?? 0;
+-  const save = (rules: RulesDraft, when: 'today' | 'tomorrow'): Step => async () => { basedOn = (await call('saveRules', { childId, basedOn, from: when, draft: edited(rules, edits) })).version; };
++  const basedOn = newestRules(control)?.version ?? 0;
++  const save = (rules: RulesDraft, when: 'today' | 'tomorrow', next?: RulesDraft): Step => () =>
++    call('saveRules', { childId, basedOn, from: when, draft: edited(rules, edits), ...(next && { tomorrow: edited(next, edits) }) });
+   const [today, waiting] = [rulesFor(control.rules, day), waitingRules(control)];
+   if (!today && !waiting) throw new Error('Nothing is saved yet, so there is no list to change');
+   if (!waiting) return [save(today!, from)];
+   // With none in force today everything is open already, and a save for today would start tomorrow's limits early.
+-  return from === 'today' && today ? [save(today, 'today'), save(waiting, 'tomorrow')] : [save(waiting, 'tomorrow')];
++  return from === 'today' && today ? [save(today, 'today', waiting)] : [save(waiting, 'tomorrow')];
+ }
+ 
+ export const setSite = (site: { domain: string; path: string | null }, kind: SiteKind | null): Edit => (draft) => {
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -316,6 +316,7 @@
+   // The pretend server keeps one for today and one for tomorrow, as the contract says.
+   assert.deepEqual(home.kids['juniper']!.rules.map((r) => [r.startsOn, r.trustMinutes, has(r)]), [['2026-12-22', 30, true], ['2026-12-23', 5, true]]);
+   assert.ok(has(home.kids['rowan']!.rules[0]!));
++  assert.equal(said(home, 'saveRules').length, 2, 'one save for each child, never two');
+   await button(page, 'Remove timestables.example').click();
+   await button(page, 'Yes, remove').click();
+   await sheet(page).getByText('timestables.example', { exact: true }).waitFor({ state: 'detached' });
+--- a/parent/test/control-household.ts
++++ b/parent/test/control-household.ts
+@@ -112,16 +112,17 @@
+       if (open && !open.until) child.rules = [{ ...child.rules.at(-1)!, version: child.rules.at(-1)!.version + 1, sites: [...child.rules.at(-1)!.sites, { ...open.site, kind: open.as }] }];
+       return asked.answer = { askId, says, note, ...by };
+     },
+-    saveRules: async ({ childId, basedOn, from, draft }, { caller }) => {
++    saveRules: async ({ childId, basedOn, from, draft, tomorrow }, { caller }) => {
+       const child = find(childId);
+       const newest = Math.max(0, ...child.rules.map((r) => r.version));
+       if (basedOn !== newest) throw new ApiError('conflict', 'Saved by somebody else');
+-      const wrong = whatIsWrongWith(draft);
++      const wrong = whatIsWrongWith(draft) ?? (tomorrow ? whatIsWrongWith(tomorrow) : null);
+       if (wrong) throw new ApiError('bad-request', wrong);
+       const next = Rules.parse({ ...RulesDraft.parse(draft), childId, version: newest + 1, startsOn: from === 'today' ? day : addDays(day, 1), savedBy: caller.name, savedAt: now });
+       const inForce = child.rules.filter((r) => r.startsOn <= day).at(-1);
+       child.rules = from === 'today' || !inForce ? [next] : [inForce, next];
+-      return next;
++      if (tomorrow) child.rules.push(Rules.parse({ ...next, ...RulesDraft.parse(tomorrow), version: next.version + 1, startsOn: addDays(day, 1) }));
++      return child.rules.at(-1)!;
+     },
+     answer: async (input, { caller }) => {
+       const child = find(input.childId);
+--- a/parent/test/judge.test.ts
++++ b/parent/test/judge.test.ts
+@@ -67,14 +67,15 @@
+   const sent: Input<'saveRules'>[] = [];
+   const call = (async (_: string, input: Input<'saveRules'>) => { sent.push(input); return { ...input.draft, version: input.basedOn + 1 }; }) as unknown as Call;
+   for (const step of siteSaves(call, home.control('juniper'), [setSite({ domain: 'new.example', path: null }, 'school')], from)) await step();
+-  return sent.map((s) => [s.from, s.basedOn, s.draft.trustMinutes, s.draft.sites.some((x) => x.domain === 'new.example')]);
++  const has = (d: Input<'saveRules'>['draft']) => [d.trustMinutes, d.sites.some((x) => x.domain === 'new.example')];
++  return sent.map((s) => [s.from, s.basedOn, ...has(s.draft), ...(s.tomorrow ? ['and tomorrow', ...has(s.tomorrow)] : [])]);
+ };
+-test('one save if nothing waits for tomorrow, two if something does', async () => {
++test('always one save, with tomorrow\'s in it if something waits', async () => {
+   const home = pretendHousehold();
+   expect(await saves(home, 'today')).toEqual([['today', 1, 30, true]]);
+   const [first] = home.kids['juniper']!.rules;
+   home.kids['juniper']!.rules.push({ ...first!, version: 2, startsOn: '2026-12-23', trustMinutes: 5 });
+-  expect(await saves(home, 'today')).toEqual([['today', 2, 30, true], ['tomorrow', 3, 5, true]]);
++  expect(await saves(home, 'today')).toEqual([['today', 2, 30, true, 'and tomorrow', 5, true]]);
+   expect(await saves(home, 'tomorrow')).toEqual([['tomorrow', 2, 5, true]]);
+   home.kids['juniper']!.rules.shift();
+   expect(await saves(home, 'today'), 'first limits, starting tomorrow, are not started today').toEqual([['tomorrow', 2, 5, true]]);
+--- a/parent/test/mended-browser.ts
++++ b/parent/test/mended-browser.ts
+@@ -277,6 +277,17 @@
+   const t = (await p.getByRole('region', { name: 'Changed today' }).innerText()).replace(/\n+/g, ' | '); say(await time(p), '||', t);
+   assert.match(t, /tomorrow/i);
+ });
++await check('W a site for today, cut off, while the other parent\'s limits wait for tomorrow', () => home(eve), async (h) => {
++  await h.sam('saveRules', { childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: { ...structuredClone(draft), trustMinutes: 5 } });
++  const p = await h.open('Alex'); let calls = 0;
++  await p.route('**/api/saveRules', (r) => { calls += 1; return calls === 1 ? r.continue() : r.abort(); }); // the signal goes after the first
++  await btn(p, 'See and change the list').click(); await sheet(p).getByLabel('Address').fill('https://new.example/');
++  await sheet(p).getByRole('button', { name: 'Homework', exact: true }).click(); await sheet(p).getByRole('button', { name: 'Rowan', exact: true }).click();
++  await sheet(p).getByRole('button', { name: 'Save, from today' }).click(); await p.waitForTimeout(1000);
++  await sheet(p).getByRole('button', { name: 'Close' }).click();
++  const now = (await h.control()).rules.map((r) => [r.startsOn, r.trustMinutes, r.sites.some((s) => s.domain === 'new.example')]); say('calls:', calls, '| held:', now);
++  assert.deepEqual(now, [['2026-12-22', 30, true], ['2026-12-23', 5, true]], "Sam's limits for tomorrow are gone");
++});
+ await check('X given back with five minutes to go', () => home('2026-12-22T19:55:00Z', (d) => { d.days.holiday.funMinutes = 10; }), async (h) => {
+   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z')); await h.plays('2026-12-22T16:00:00Z', 10);
+   const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'School', exact: true }).click();
+--- a/server/src/control/rules.ts
++++ b/server/src/control/rules.ts
+@@ -33,19 +33,30 @@
+   return rows.filter((r, i) => rows.findIndex((other) => other.version === r.version) === i).map((r) => readRow(core, r));
+ }
+ 
+-export function saveRules(core: ControlCore, by: string, { childId, basedOn, from, draft }: Input<'saveRules'>): Rules {
++export function saveRules(core: ControlCore, by: string, { childId, basedOn, from, draft, tomorrow }: Input<'saveRules'>): Rules {
+   childNamed(core, childId);
+   mustBeRight(core, draft);
++  if (tomorrow) mustBeRight(core, tomorrow);
++  if (tomorrow && from !== 'today') throw new ApiError('bad-request', 'Two sets of rules are only for today and tomorrow');
+   return transaction(core.db, () => {
+-    const startsOn = from === 'today' ? dayNow(core) : addDays(dayNow(core), 1);
++    const [today, next] = [dayNow(core), addDays(dayNow(core), 1)];
++    const startsOn = from === 'today' ? today : next;
++    const inForce = tomorrow && rowOn(core, childId, today);
+     const newest = newestRow(core, childId);
+     if ((newest?.version ?? 0) !== basedOn) {
+       // The first reply may have been lost on its way to the phone.
+-      const again = newest?.saved_by === by && newest.based_on === basedOn && newest.starts_on === startsOn && isSame(draftOf(core, newest), draft);
+-      if (again) return readRow(core, newest);
++      const isMine = (row: Row | undefined, on: string, saved: RulesDraft): boolean =>
++        row?.saved_by === by && row.based_on === basedOn && row.starts_on === on && isSame(draftOf(core, row), saved);
++      const again = tomorrow ? isMine(inForce, today, draft) && isMine(newest, next, tomorrow) : isMine(newest, startsOn, draft);
++      if (newest && again) return readRow(core, newest);
+       throw new ApiError('conflict', 'Somebody has changed the rules since you opened them');
+     }
+-    return add(core, by, childId, basedOn, startsOn, draft, newest && draftOf(core, newest));
++    const before = newest && draftOf(core, newest);
++    if (!tomorrow) return add(core, by, childId, basedOn, startsOn, draft, before);
++    // A page left open while the day turned: what waited has begun, and its "today" is yesterday's.
++    if (!inForce || inForce.version === newest?.version) throw new ApiError('conflict', 'Nothing waits for tomorrow any more');
++    add(core, by, childId, basedOn, today, draft, draftOf(core, inForce));
++    return add(core, by, childId, basedOn, next, tomorrow, before);
+   });
+ }
+ 
+--- a/server/test/control/rules.test.ts
++++ b/server/test/control/rules.test.ts
+@@ -23,6 +23,61 @@
+   expect((await control()).rules.map((r) => r.version)).toEqual([4]);
+ });
+ 
++/** Sam's limits, 5 free minutes, wait for tomorrow as version 2. Alex adds a site from today: one call, with the site in both. */
++const added = (d: RulesDraft): RulesDraft => ({ ...d, sites: [...d.sites, { domain: 'new.example', path: null, kind: 'school' }] });
++const both = (more: Partial<Input<'saveRules'>> = {}): Input<'saveRules'> => save({ basedOn: 2, from: 'today', draft: added(trusting(30)), tomorrow: added(trusting(5)), ...more });
++async function waiting() {
++  const server = await ready();
++  await server.sam.call('saveRules', save({ draft: trusting(5) }));
++  const held = async () => (await server.blue.call('myRules', {})).rules.map((r) => [r.version, r.startsOn, r.trustMinutes, r.sites.some((s) => s.domain === 'new.example')]);
++  const before = [[1, '2026-12-08', 30, false], [2, '2026-12-09', 5, false]];
++  expect(await held()).toEqual(before);
++  return { ...server, held, before };
++}
++
++test('a site from today, while other limits wait for tomorrow, is one call that saves both', async () => {
++  const { alex, dataDir, held } = await waiting();
++  expect(await alex.call('saveRules', both())).toMatchObject({ version: 4, startsOn: '2026-12-09', trustMinutes: 5 });
++  const after = [[3, '2026-12-08', 30, true], [4, '2026-12-09', 5, true]];
++  expect(await held()).toEqual(after);
++  // The reply was lost, and the phone tries again.
++  expect((await alex.call('saveRules', both())).version).toBe(4);
++  expect(await held()).toEqual(after);
++  // Each is noted against the rules it stands in for, not today's against tomorrow's.
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const noted = db.prepare("SELECT detail FROM record WHERE did = 'saved-rules' ORDER BY seq DESC LIMIT 2").all().map((r) => r['detail']);
++  db.close();
++  expect(noted).toEqual(['version 4 from 2026-12-09: 1 site added', 'version 3 from 2026-12-08: 1 site added']);
++  // With either of the two different, it is not the same save.
++  await expect(alex.call('saveRules', both({ draft: added(trusting(29)) }))).rejects.toEqual(failsAs('conflict'));
++  await expect(alex.call('saveRules', both({ tomorrow: added(trusting(4)) }))).rejects.toEqual(failsAs('conflict'));
++});
++
++test('if either of the two cannot be saved, neither is', async () => {
++  const { alex, dataDir, held, before, onInternalError } = await waiting();
++  const help = { ...trusting(5), sites: [{ domain: 'childline.org.uk', path: null, kind: 'closed' as const }] };
++  await expect(alex.call('saveRules', both({ tomorrow: help }))).rejects.toEqual(failsAs('bad-request', 'help site'));
++  await expect(alex.call('saveRules', both({ basedOn: 1 }))).rejects.toEqual(failsAs('conflict'));
++  await expect(alex.call('saveRules', both({ from: 'tomorrow' }))).rejects.toEqual(failsAs('bad-request'));
++  expect(await held()).toEqual(before);
++  // The disk gives out between the first and the second.
++  const disk = (sql: string): void => { const db = openDatabase(join(dataDir, 'leftajar.sqlite')); try { db.exec(sql); } finally { db.close(); } };
++  disk("CREATE TRIGGER gives_out BEFORE INSERT ON rules WHEN NEW.version = 4 BEGIN SELECT RAISE(ABORT, 'gave out'); END");
++  await expect(alex.call('saveRules', both())).rejects.toEqual(failsAs('internal'));
++  expect(onInternalError).toHaveBeenCalledOnce();
++  onInternalError.mockClear();
++  expect(await held()).toEqual(before);
++  disk('DROP TRIGGER gives_out');
++  expect((await alex.call('saveRules', both())).version).toBe(4);
++});
++
++test('a page left open past four in the morning cannot bring yesterday\'s limits back', async () => {
++  const { alex, clock, control } = await waiting();
++  clock.now = Date.parse(at('04:00', '2026-12-09'));
++  await expect(alex.call('saveRules', both())).rejects.toEqual(failsAs('conflict'));
++  expect((await control()).rules.map((r) => [r.version, r.trustMinutes])).toEqual([[2, 5]]);
++});
++
+ test('at two in the morning, today is still the day before', async () => {
+   const { alex } = await ready({ at: Date.parse(at('02:00', '2026-12-09')) });
+   expect((await alex.call('saveRules', save())).startsOn).toBe('2026-12-09');
+@@ -52,6 +107,9 @@
+   const sites = Array.from({ length: 2000 }, (_, i) => ({ domain: `${'long-name-'.repeat(20)}${i}.example`, path: '/' + 'p'.repeat(300), kind: 'school' as const }));
+   await alex.call('saveRules', save({ from: 'today', draft: { ...drafts.juniper, sites } }));
+   expect((await blue.call('myRules', {})).rules[0]!.sites).toHaveLength(2000);
++  await alex.call('saveRules', save({ basedOn: 2, draft: { ...drafts.juniper, sites } }));
++  await alex.call('saveRules', save({ basedOn: 3, from: 'today', draft: { ...drafts.juniper, sites }, tomorrow: { ...drafts.juniper, sites } }));
++  expect((await blue.call('myRules', {})).rules.map((r) => r.sites.length)).toEqual([2000, 2000]);
+ });
+ 
+ test('after a restored backup the next save is above what any laptop holds', async () => {

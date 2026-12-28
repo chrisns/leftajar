@@ -1,0 +1,175 @@
+diff --color -ruN -x node_modules -x dist base/INSTALL.md RT11/INSTALL.md
+--- base/INSTALL.md	2026-12-22
++++ RT11/INSTALL.md	2026-12-22
+@@ -100,13 +100,23 @@
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
++| Safe Browsing protection | Standard protection | `SafeBrowsingProtectionLevel` | `1` | Warns of known scam pages, and the child cannot turn it off |
++| Safe Browsing warnings | Do not allow user to bypass Safe Browsing warning | `DisableSafeBrowsingProceedAnyway` | `true` | No way through the red warning page |
++| Download restrictions | Block malicious downloads | `DownloadRestrictions` | `4` | Files known to be harmful do not arrive. Ordinary homework files still should |
+ 
++The names in the last three rows are from Google's policy list, not from the console. If one is not where you look, search for the policy.
++
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+ 
+ Before a real child uses an account like this, also decide on `ForceGoogleSafeSearch` (`true`) and `ForceYouTubeRestrict` (`1` moderate, `2` strict). Google leaves both off outside schools.
+ 
++**Your choice, and not needed for the trial:**
++
++- **Location.** A site has to ask, and the child can choose Block. `DefaultGeolocationSetting` `2` stops the asking, but on a Chromebook it also turns location off for Android apps and the laptop itself.
++- **Camera and microphone.** `VideoCaptureAllowed` and `AudioCaptureAllowed` can be `false`, with the school's video call site in `VideoCaptureAllowedUrls` and `AudioCaptureAllowedUrls`. Ask the school for its list first: a site left out means a lesson with no camera or no sound.
++
+ ## 5. Add the pretend child to a laptop
+ 
+ Do this with the laptop's usual child out of the room, and their work saved.
+@@ -172,6 +182,16 @@
+ 
+ You should see 0.1.1 on your phone and at `chrome://extensions`, and the laptop still joined. If Chrome looked for updates recently it can refuse to look again for about five hours. Leave it overnight before calling it broken.
+ 
++## What to tell the children, and what to know yourselves
++
++Before real pictures start, **say this to each child, out loud:** "If a page shouts at you, says you have won, or asks for a password, shut the lid and come and find us. You are not in trouble." And: "Leftajar never asks for a passphrase on your laptop. Only a grown-up joining it types a code."
++
++**For the parents:**
++
++- **The pictures do not show everything.** A page can keep itself out of them, and a fake sign-in page always will. If something online asked for a password, money or a photo, the pictures may not show it. Ask your child to come and tell you. "Not pictured" does not mean that they did something wrong.
++- **The bold words over a picture are what the page calls itself.** Any page can call itself "Maths homework". Open the picture to see its real address.
++- **A picture shows what was on the screen, not who chose it.** Pages can open or change by themselves. Ask kindly first.
++
+ ## Afterwards
+ 
+ | To | Run, in `release/` |
+@@ -235,4 +255,5 @@
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
++- The settings for bad pages and downloads in step 4, and that homework files still download with them on.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+diff --color -ruN -x node_modules -x dist base/contract/src/address.ts RT11/contract/src/address.ts
+--- base/contract/src/address.ts	2026-12-22
++++ RT11/contract/src/address.ts	2026-12-22
+@@ -31,7 +31,9 @@
+ export function reportableUrl(url: string): string | null {
+   if (readAddress(url).kind !== 'web') return null;
+   const parsed = new URL(url.startsWith('blob:') ? url.slice(5) : url);
+-  return (parsed.origin + parsed.pathname).slice(0, 2000);
++  const text = parsed.origin + parsed.pathname;
++  // Cut just after "/..", an address means another place. Read again, so that what we send reads the same at the other end.
++  return text.length <= 2000 ? text : new URL(text.slice(0, 2000)).href;
+ }
+ 
+ /** The page in a picture. The path is kept because it says which document it was. */
+diff --color -ruN -x node_modules -x dist base/contract/test/contract.test.ts RT11/contract/test/contract.test.ts
+--- base/contract/test/contract.test.ts	2026-12-22
++++ RT11/contract/test/contract.test.ts	2026-12-22
+@@ -83,6 +83,18 @@
+   expect(Page.safeParse({ url: 'https://a.example/b?q=private', title: 'A' }).success).toBe(false);
+ });
+ 
++// Cut just after "/..", what is left would mean the folder above, and then no part of that minute could be sent.
++test('a very long address is cut to one that can be sent', () => {
++  const start = 'https://a.example/';
++  for (const left of ['/.', '/..', '/%2e', '/%2e%2e', '/%2E.', '/%2', '/%', '/', 'a']) {
++    const url = start + 'a'.repeat(2000 - start.length - left.length) + left + 'x/the-rest?q=private#x';
++    const page = describePage(url, 'A', []);
++    expect(Page.safeParse(page).success, left).toBe(true);
++    expect(page!.url.length, left).toBeLessThanOrEqual(2000);
++    expect(url.startsWith(page!.url), left).toBe(true);
++  }
++});
++
+ test('a minute that contradicts itself is refused', () => {
+   const minute = wire.laptopSends.sendMinute;
+   const [shown, unseen] = minute.windows;
+diff --color -ruN -x node_modules -x dist base/extension/src/minute.ts RT11/extension/src/minute.ts
+--- base/extension/src/minute.ts	2026-12-22
++++ RT11/extension/src/minute.ts	2026-12-22
+@@ -1,4 +1,4 @@
+-import { limits, type Area, type GapReason, type MinuteUpload, type PictureUpload } from '@leftajar/contract';
++import { limits, Page, type Area, type GapReason, type MinuteUpload, type PictureUpload } from '@leftajar/contract';
+ import { lookAt, turnsOf, type Look } from './page.ts';
+ import { minuteMs } from './shelf.ts';
+ import { newId, within, words } from './small.ts';
+@@ -114,6 +114,12 @@
+     if (!full) {
+       this.failed += 1;
+       tools.problem('Chrome could not take a picture: ' + why);
++      return null;
++    }
++    // One page that cannot be sent would take the whole minute with it, so only its own window is lost.
++    if (!Page.safeParse(after.verdict.page).success) {
++      this.failed += 1;
++      tools.problem('The address of a page could not be used');
+       return null;
+     }
+     const small = await tools.shrink(full);
+diff --color -ruN -x node_modules -x dist base/extension/test/unusable-address.test.ts RT11/extension/test/unusable-address.test.ts
+--- base/extension/test/unusable-address.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ RT11/extension/test/unusable-address.test.ts	2026-12-22
+@@ -0,0 +1,27 @@
++import { expect, it, vi } from 'vitest';
++import { signs } from '../src/sign.ts';
++import { homework, Laptop } from './laptop.ts';
++
++const odd = 'https://a.example/odd';
++/** An address that cannot be sent. None is known, so this stands in for the next one. */
++vi.mock('@leftajar/contract', async (original) => {
++  const contract = await original<typeof import('@leftajar/contract')>();
++  return { ...contract, describePage: (...page: Parameters<typeof contract.describePage>) => (page[0] === odd ? { url: odd + '?private', title: 'A secret' } : contract.describePage(...page)) };
++});
++
++it('loses one window and not the minute when an address cannot be used, and says so without naming it', async () => {
++  const l = await new Laptop().joined();
++  const beside = l.chrome.open(homework, {}, { width: 683 });
++  l.chrome.open(odd, {}, { left: 683, width: 683 });
++  await l.pass(3);
++  expect(l.server.minutes.slice(-3).map((m) => m.windows.map((w) => (w.pictured ? w.page.url : null)))).toEqual(Array(3).fill([null, homework]));
++  expect(l.saved.problems.map((p) => p.what)).toEqual(['The address of a page could not be used']);
++
++  // With nothing else on show, the ordinary alarm goes off after ten minutes.
++  l.chrome.close(beside);
++  l.server.gaps.clear();
++  await l.pass(10);
++  expect(l.gaps).toEqual(['failed 10']);
++  expect(l.chrome.title).toBe(signs.bad);
++  expect(l.server.sent.join() + JSON.stringify(l.saved.problems)).not.toMatch(/odd|secret/);
++});
+diff --color -ruN -x node_modules -x dist base/extension/test/worker.test.ts RT11/extension/test/worker.test.ts
+--- base/extension/test/worker.test.ts	2026-12-22
++++ RT11/extension/test/worker.test.ts	2026-12-22
+@@ -256,6 +256,18 @@
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+ });
+ 
++it('sends every window when one of them has a very long address', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework, {}, { width: 683 });
++  const start = 'https://a.example/';
++  l.chrome.open(start + 'a'.repeat(1997 - start.length) + '/..x', {}, { left: 683, width: 683 });
++  l.server.gaps.clear();
++  await l.pass(5);
++  expect(l.gaps).toEqual([]);
++  expect(l.server.minutes.slice(-5).map((m) => m.windows.filter((w) => w.pictured).length)).toEqual([2, 2, 2, 2, 2]);
++  expect(l.saved.problems).toEqual([]);
++});
++
+ it('waits once for a page that has only just appeared', async () => {
+   const l = await new Laptop().joined();
+   const tab = l.chrome.open(homework);
+diff --color -ruN -x node_modules -x dist base/release/test/install-web-pages.test.ts RT11/release/test/install-web-pages.test.ts
+--- base/release/test/install-web-pages.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ RT11/release/test/install-web-pages.test.ts	2026-12-22
+@@ -0,0 +1,10 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// These are typed into Google's console by hand, and only one value of each is right.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++
++test("Chrome's own guard against bad pages is on, and a child cannot turn it off or click past it", () => {
++  for (const [policy, value] of [['SafeBrowsingProtectionLevel', '1'], ['DisableSafeBrowsingProceedAnyway', 'true'], ['DownloadRestrictions', '4']])
++    expect(install.split('\n').filter((line) => line.startsWith('|') && line.includes(`| \`${policy}\` | \`${value}\` |`)), policy).toHaveLength(1);
++});

@@ -1,0 +1,150 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -185,7 +185,7 @@
+ 
+ Keep `release/history.json` and `release/kept/` with the project and in its backups. They are how a release knows which numbers are used and how an undo finds the old code. The last number is also noted beside the signing key, in `signing.last-version`, so that it is never used twice. Back that up with the key.
+ 
+-If a command says `NOT FINISHED`, the version is recorded but some channel still has the old one. Put right what it says and give the same command again.
++If a command says `NOT FINISHED`, the version is recorded but something after that failed, and a channel it names still has the old one. Put right what it says and run `npm run restage`. Do not give `release` again: that makes another version.
+ 
+ **For a real child**, once there are limits you are happy with. The order matters: the `child-1` address holds nothing until the first two are done, and nothing would install.
+ 
+--- a/release/src/cli.ts
++++ b/release/src/cli.ts
+@@ -50,7 +50,7 @@
+     case 'restage': {
+       const { failed } = restage(home);
+       status();
+-      if (failed.length > 0) throw new Error('These channels could not be staged, and the rest were:\n' + failed.map((f) => '  - ' + f).join('\n'));
++      if (failed.length > 0) throw new NotStaged('These could not be written, and the rest were', failed);
+       return;
+     }
+     case 'create-key': {
+--- a/release/src/records.ts
++++ b/release/src/records.ts
+@@ -39,10 +39,10 @@
+   channels: Record<string, { version: string; at: string }>;
+ };
+ 
+-/** The history says a channel has a version that its folder does not. Nothing is undone: the version exists, and staging is to be finished. */
++/** The version is recorded, and something after that failed. Nothing is undone: it exists, and is to be finished. */
+ export class NotStaged extends Error {
+-  constructor(version: string, failed: readonly string[]) {
+-    super(`${version} is recorded, but it is not staged everywhere:\n${failed.map((f) => '  - ' + f).join('\n')}\nPut that right, then give the same command again, or npm run restage. Until then the server has the old version for those.`);
++  constructor(what: string, failed: readonly string[]) {
++    super(`${what}:\n${failed.map((f) => '  - ' + f).join('\n')}\nPut that right, then npm run restage. Until then any channel named here has its old version.`);
+     this.name = 'NotStaged';
+   }
+ }
+--- a/release/src/release.ts
++++ b/release/src/release.ts
+@@ -125,14 +125,14 @@
+     if (unfinished.length === 0) throw new Error(`No channel is running anything newer than the code of ${code}`);
+     return stage(bench, find(history, history.channels[unfinished[0]!]!.version), unfinished);
+   }
+-  const version = nextVersion('patch', workspace.version(), last(bench));
++  const before = workspace.version();
++  const version = nextVersion('patch', before, last(bench));
+   const files = withManifest(trusted(records, good, settings), { version });
++  workspace.setVersion(version); // first, as in a release: once it is recorded, nothing else may fail
+   try {
+-    const made = publish(bench, files, version, code, channels, now);
+-    workspace.setVersion(version);
+-    return made;
++    return publish(bench, files, version, code, channels, now);
+   } catch (error) {
+-    if (error instanceof NotStaged) workspace.setVersion(version);
++    if (!(error instanceof NotStaged)) workspace.setVersion(before);
+     throw error;
+   }
+ }
+@@ -141,14 +141,24 @@
+ export function restage(home: string): { history: History; failed: string[] } {
+   const bench = open(home);
+   needsHistory(bench);
+-  return { history: bench.history, failed: bench.records.stage(bench.history, Object.keys(bench.history.channels)) };
++  return { history: bench.history, failed: [...note(bench), ...bench.records.stage(bench.history, Object.keys(bench.history.channels))] };
+ }
+ 
++/** Notes the last number, never a lower one. The release is recorded by now, so a failure here must not stop it going out. */
++function note(bench: Bench): string[] {
++  try {
++    const version = last(bench);
++    if (version !== null && version !== bench.records.lastVersion(bench.settings)) bench.records.noteLastVersion(bench.settings, version);
++    return [];
++  } catch (error) { return ['the note of the last number, beside the signing key: ' + (error instanceof Error ? error.message : String(error))]; }
++}
++
+ /** The channels that changed must be right. The rest are written again too, as they always were, but cannot hold this up. */
+-function stage({ records, history }: Bench, past: Past, channels: string[]): Made {
+-  const failed = records.stage(history, channels);
++function stage(bench: Bench, past: Past, channels: string[]): Made {
++  const { records, history } = bench;
++  const failed = [...note(bench), ...records.stage(history, channels)];
+   const warnings = records.stage(history, Object.keys(history.channels).filter((name) => !channels.includes(name)));
+-  if (failed.length > 0) throw new NotStaged(past.version, failed);
++  if (failed.length > 0) throw new NotStaged(`${past.version} is recorded, but this is not finished`, failed);
+   return { release: Release.parse(past), channels, warnings };
+ }
+ 
+@@ -172,7 +182,6 @@
+   history.releases.push(past);
+   for (const channel of channels) history.channels[channel] = { version, at };
+   records.save(history);
+-  records.noteLastVersion(settings, version);
+   return stage(bench, past, channels);
+ }
+ 
+--- a/release/test/release.test.ts
++++ b/release/test/release.test.ts
+@@ -1,7 +1,7 @@
+ import { generateKeyPairSync } from 'node:crypto';
+ import { Release } from '@leftajar/contract';
+ import { spawnSync } from 'node:child_process';
+-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
++import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+@@ -303,6 +303,41 @@
+     promote(home, 'child-1');
+     expect(inChannel('child-1').version).toBe('0.1.1');
+     expect(() => promote(home, 'child-1')).toThrow('already has');
++  });
++
++  test.each(['release', 'undo'])('after a %s is recorded, no failure is a plain refusal: the last number could not be noted beside the key', (command) => {
++    good_then_bad();
++    const act = (): unknown => (command === 'undo' ? undo(home, work, '0.1.0') : release(home, work, 'patch'));
++    expect(() => blocked('test.last-version.tmp', act)).toThrow(NotStaged);
++    expect(text('history.json')).toContain('leftajar-0.1.2.crx'); // it was recorded
++    expect(inChannel('trial').version).toBe('0.1.2'); // so it goes out all the same
++    expect(work.at).toBe('0.1.2');
++    expect(text('test.last-version')).toBe('0.1.1\n');
++    expect(restage(home).failed).toEqual([]);
++    expect(text('test.last-version')).toBe('0.1.2\n');
++  });
++
++  test('an undo that cannot set the version in the source is refused before anything is recorded', () => {
++    good_then_bad();
++    const before = everything();
++    work.setVersion = () => { throw new Error('disk full'); };
++    expect(() => undo(home, work, '0.1.0')).toThrow('disk full');
++    expect(everything()).toBe(before);
++  });
++
++  test('a restage that did only some of it does not say REFUSED', () => {
++    good_then_bad();
++    work.code = 'later';
++    release(home, work, 'patch');
++    rmSync(join(home, 'kept/leftajar-0.1.2.crx'));
++    rmSync(join(home, 'staged'), { recursive: true });
++    cpSync(new URL('../src', import.meta.url), join(home, 'src'), { recursive: true });
++    symlinkSync(new URL('../../node_modules', import.meta.url), join(home, 'node_modules'));
++    const { status, stderr } = spawnSync(process.execPath, ['src/cli.ts', 'restage'], { cwd: home, encoding: 'utf8' });
++    expect(status).toBe(1);
++    expect(inChannel('child-1').version).toBe('0.1.1');
++    expect(stderr).toMatch(/NOT FINISHED: .*trial: /s);
++    expect(stderr).not.toContain('REFUSED');
+   });
+ 
+   test('a lost package for the trial does not hold up an undo for a child', () => {

@@ -1,0 +1,82 @@
+--- a/deploy/README.md
++++ b/deploy/README.md
+@@ -30,8 +30,12 @@
+    ```
+ 5. `kubectl apply -k deploy`
+ 
+-A childId and a folder in `updates` are never a child's name. A changed secret needs `kubectl -n leftajar rollout restart deployment/family`.
++A childId and a folder in `updates` are never a child's name.
+ 
++To change one of the four files, or `cloudflared-config.yaml`, edit it and apply again. Only what reads it restarts. If `family` does not come back, `kubectl -n leftajar logs deployment/family` says why. Never change the picture key: a different one is refused.
++
++The old copy stays in the cluster, passphrase hashes and any old key included, until you delete it by hand. `kubectl -n leftajar get secret,configmap` lists them. The newest is the one in use, and holds the picture key: never delete that one.
++
+ ## Each release of the extension
+ 
+ ```sh
+--- a/deploy/kustomization.yaml
++++ b/deploy/kustomization.yaml
+@@ -27,6 +27,7 @@
+     files:
+       - config.yaml=cloudflared-config.yaml
+ 
++# Each name made here ends in a hash of its contents, so an edited file restarts what reads it. Leave that on.
+ # Two secrets, so that the public side is never handed the key to the pictures.
+ secretGenerator:
+   - name: family
+@@ -38,9 +39,6 @@
+     files:
+       - credentials.json
+ 
+-generatorOptions:
+-  disableNameSuffixHash: true
+-
+ replacements:
+   - source:
+       kind: ConfigMap
+--- a/server/test/deploy.test.ts
++++ b/server/test/deploy.test.ts
+@@ -0,0 +1,43 @@
++import { execFileSync, spawnSync } from 'node:child_process';
++import { appendFileSync, copyFileSync, cpSync, mkdtempSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { basename, join } from 'node:path';
++import { afterEach, beforeEach, expect, it } from 'vitest';
++
++const examples = {
++  'addresses.env': 'addresses.env.example',
++  'family.env': 'family.env.example',
++  'household.json': 'household.example.json',
++  'credentials.json': 'household.example.json',
++};
++const hasKubectl = spawnSync('kubectl', ['version', '--client']).status === 0;
++let folder: string;
++
++beforeEach(() => {
++  folder = mkdtempSync(join(tmpdir(), 'leftajar-deploy-'));
++  // Never the owner's own four files.
++  cpSync(join(import.meta.dirname, '../../deploy'), folder, { recursive: true, filter: (path) => !(basename(path) in examples) });
++  for (const [name, example] of Object.entries(examples)) copyFileSync(join(folder, example), join(folder, name));
++});
++afterEach(() => rmSync(folder, { recursive: true, force: true }));
++
++/** Each Deployment and its pod template: Kubernetes starts new pods when that changes. Only renders, and speaks to no cluster. */
++function pods(): Map<string, string> {
++  const rendered = execFileSync('kubectl', ['kustomize', folder], { encoding: 'utf8' });
++  expect(rendered).not.toContain('filled-in');
++  const deployments = rendered.split(/^---$/m).filter((part) => /^kind: Deployment$/m.test(part));
++  return new Map(deployments.map((part) => [/^ {2}name: (\S+)$/m.exec(part)![1]!, part.slice(part.indexOf('\n  template:'))]));
++}
++
++it.skipIf(!hasKubectl).each([
++  ['household.json', ['family']],
++  ['family.env', ['family']],
++  ['addresses.env', ['cloudflared', 'family', 'updates']],
++  ['credentials.json', ['cloudflared']],
++  ['cloudflared-config.yaml', ['cloudflared']],
++])('an edited %s restarts what reads it, and nothing else', (name, readers) => {
++  const before = pods();
++  appendFileSync(join(folder, name), name.endsWith('.env') ? '\nEDITED=yes\n' : '\n');
++  const changed = [...pods()].filter(([pod, template]) => template !== before.get(pod)).map(([pod]) => pod);
++  expect(changed.sort()).toEqual(readers);
++});

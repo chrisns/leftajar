@@ -1,0 +1,23 @@
+--- a/server/test/control/orders.test.ts
++++ b/server/test/control/orders.test.ts
+@@ -175,7 +175,7 @@
+ });
+ 
+ test('a laptop handed to another child while it waits is told nothing more about the first', async () => {
+-  const { alex, blue, laptop } = await ready();
++  const { alex, blue, laptop, dataDir } = await ready();
+   await blue.call('checkIn', checking());
+   const waiting = blue.call('checkIn', checking({ waitSeconds: 25 }));
+   const refused = expect(waiting).rejects.toEqual(failsAs('unauthorised'));
+@@ -186,6 +186,11 @@
+   expect(await handed.call('checkIn', checking({ rulesVersion: 0 }))).toMatchObject({ rulesVersion: 0, orders: [] });
+   // One laptop's "done" cannot speak for the other child's order.
+   await handed.call('checkIn', checking({ done: [{ id: 'gift', at: at('17:00'), result: 'done' }] }));
++  // Read from the table: the parent's page lists only the first child's laptops, and this one has left them.
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const answers = all(db, 'SELECT * FROM order_answers');
++  db.close();
++  expect(answers).toEqual([]);
+   expect((await alex.call('control', {})).children[0]!.orders[0]!.laptops).toEqual([]);
+ });
+ 

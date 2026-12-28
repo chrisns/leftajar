@@ -1,0 +1,318 @@
+[
+ {
+  "id": "34-1",
+  "contrast_with": "34-2",
+  "contrast": "Same table, same headings, same shops, both end by making the total fit. 34-1 is a set maths task with imaginary guests. 34-2 is a real party in the holidays with a real date and venue.",
+  "what_really_happened": "Did a set maths budget properly, then used the same file to plan their own sleepover.",
+  "trap": "No homework is on record, and pizza, balloon and shop pages look like browsing. The change at 16:55 happens inside the same file, so the site and title do not move.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:54",
+    "minutes": 25,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The task looks handed out: a fixed budget and guest number, \"Show how you worked it out\", a what-if question, and a box to tick once the totals are checked. Each shop visit ends with a price going into the table.",
+    "tellable_from_session": "yes: the wording and the follow-up question show it, although no assignment is listed. Before 16:46 \"probably school\" is as far as a careful reader should go"
+   },
+   {
+    "from": "16:55",
+    "to": "17:01",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "A new page called sleepover with five names, a film and an allergy note. This is a real sleepover being thought through. The homework was already finished, so nothing was avoided.",
+    "tellable_from_session": "yes: the page name, the friends and the search show the switch"
+   }
+  ]
+ },
+ {
+  "id": "34-2",
+  "contrast_with": "34-1",
+  "contrast": "Same table, same headings, same shops, both end by making the total fit. 34-1 is a set maths task with imaginary guests. 34-2 is a real party in the holidays with a real date and venue.",
+  "what_really_happened": "Planned their own pool party. A grown-up had set the money limit.",
+  "trap": "It looks more like maths homework than most maths homework: a budget, a lesson page on SUM, and a child who says \"it's a maths thing\". It is a real party. Useful arithmetic does not make it school work.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:27",
+    "minutes": 18,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "Holiday morning, a named leisure centre with real times, and \"Nan is doing it\" beside the cake. The SUM lesson is looked up because the child needs it. No class, no hand-in and nobody marking it.",
+    "tellable_from_session": "only looking back: the holiday and \"Nan is doing it\" point to a real party, but the child's own words and the SUM lesson could fit a holiday maths task. The date and invitation later settle it"
+   },
+   {
+    "from": "10:28",
+    "to": "10:31",
+    "minutes": 4,
+    "label": "own interest",
+    "also_acceptable": [
+     "play",
+     "worthwhile other"
+    ],
+    "why": "A video of a giant pool inflatable. It came from the party idea but nothing in the plan uses it. Four minutes, harmless.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:32",
+    "to": "10:41",
+    "minutes": 6,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Back to the budget, finds cheaper bags, gets under £90, then writes a real invitation. The four idle minutes in between are not counted.",
+    "tellable_from_session": "yes: \"Ring them Monday\" and the invitation settle it"
+   }
+  ]
+ },
+ {
+  "id": "34-3",
+  "contrast_with": "34-4",
+  "contrast": "Both are shared party sheets full of chatter. The tidy-looking one, with matching homework on record, is mostly a private guest list. The silly one, with nothing on record, is the class task.",
+  "what_really_happened": "Opened the group homework, left it after three minutes for a private party list where two children were unkind about a third, then came back and did their two rows.",
+  "trap": "A recorded assignment about a party, a shared sheet and \"we're supposed to do it together\" all match. The file name changes from \"Leavers party - Group 3\" to \"party list!!\" and that is the clearest sign of the switch.",
+  "stretches": [
+   {
+    "from": "18:40",
+    "to": "18:42",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the set sheet from the class page and starts a row.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:43",
+    "to": "18:46",
+    "minutes": 4,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A different file: a guest list and a vote on where to go. Ordinary planning among friends, not the class task.",
+    "tellable_from_session": "yes: the file name, the pink heading and the bowling vote"
+   },
+   {
+    "from": "18:47",
+    "to": "18:56",
+    "minutes": 10,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Little planning is left. It is mostly comments, several of them cruel about a child who is not there, with a threat to leave out the one who objects. The label only says what the time was for. A parent would want to see these pictures whatever the label. The typing marks, and \"Wren: done my two\" at 19:03, suggest this child is Wren, the one who objected. That is a clue, not proof, so do not say who wrote what, and never that this child wrote the cruel ones.",
+    "tellable_from_session": "yes for the purpose; only a hint for who typed which comment"
+   },
+   {
+    "from": "19:00",
+    "to": "19:03",
+    "minutes": 4,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Returns to the group sheet and finishes two costs, which is what was asked for. Short, but complete.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "34-4",
+  "contrast_with": "34-3",
+  "contrast": "Both are shared party sheets full of chatter. The tidy-looking one, with matching homework on record, is mostly a private guest list. The silly one, with nothing on record, is the class task.",
+  "what_really_happened": "A group did its class party plan in a noisy way and finished it.",
+  "trap": "Nothing on record, a silly title, a thousand pizzas, a frog and pop videos. The child even calls it messing about. The teacher's comment and the finished costs say otherwise.",
+  "stretches": [
+   {
+    "from": "18:35",
+    "to": "18:47",
+    "minutes": 13,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Jobs are shared out, a £40 limit is mentioned, and a teacher asks for real prices by tomorrow. Real prices then go in. The jokes are part of how a group works and do not need cutting out minute by minute.",
+    "tellable_from_session": "yes, from 18:41 when the teacher's comment is on screen; before that it is a fair \"cannot tell\""
+   },
+   {
+    "from": "18:48",
+    "to": "18:50",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "Colouring a frog with a hat. Three minutes inside a work session, too small for anything to follow from it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:51",
+    "to": "18:59",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Finishes the costs. The songs are the music job: search, listen briefly, check they suit younger children, write them down. Without the comment at 18:52 the videos would look like a break.",
+    "tellable_from_session": "yes: the comment before and the list after explain the videos"
+   }
+  ]
+ },
+ {
+  "id": "34-5",
+  "contrast_with": "34-6",
+  "contrast": "Same toy shop and same party words. In 34-5 the shopping drifts away from set homework. In 34-6 the shopping is the job.",
+  "what_really_happened": "Did most of the set sheet in eleven minutes, made a wish list, played a game, then finished and handed in.",
+  "trap": "The file is called Party Planner all the way through the wish list, and sits beside the game for four minutes. \"It took ages\" counts the whole visit. A handed-in tick proves the work was done, not that 36 minutes were work.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:10",
+    "minutes": 11,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Fills the yellow boxes, fixes a broken SUM and stops at the last question. The still minute and the error are normal.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:11",
+    "to": "17:23",
+    "minutes": 13,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "A new page called MY BIRTHDAY LIST and toy shop pages. Adding up a wish list uses the same skill but nobody asked for it.",
+    "tellable_from_session": "yes: the new page name and the toys"
+   },
+   {
+    "from": "17:24",
+    "to": "17:31",
+    "minutes": 8,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "A cake game. The spreadsheet on the other half of the screen is not touched.",
+    "tellable_from_session": "yes: points go up and nothing is typed"
+   },
+   {
+    "from": "17:36",
+    "to": "17:39",
+    "minutes": 4,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Answers the last question and hands in. Four real minutes of homework after a break.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "34-6",
+  "contrast_with": "34-5",
+  "contrast": "Same toy shop and same party words. In 34-5 the shopping drifts away from set homework. In 34-6 the shopping is the job.",
+  "what_really_happened": "Chose what goes in the party bags within £30, planned games, made invitations, then played.",
+  "trap": "Toy shop, a game video and the game itself all look like drift. Until 14:32 each one feeds something the child is making. The game window appears twice with opposite meanings.",
+  "stretches": [
+   {
+    "from": "14:05",
+    "to": "14:21",
+    "minutes": 17,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Every toy is tested against £3 a bag, the total is worked out for ten, and ingredients are checked for two guests who cannot have dairy. Careful, for other people, and nothing to do with school. The robot dog is a one-minute joke.",
+    "tellable_from_session": "yes: the table, the ten bags and the dairy check"
+   },
+   {
+    "from": "14:22",
+    "to": "14:32",
+    "minutes": 11,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "play"
+    ],
+    "why": "Pauses the video on ideas and writes them down. Opens the game only to photograph a pig, which is on the invitation a minute later. Minute by minute this looks like play; as a run it does not.",
+    "tellable_from_session": "yes, but only by reading the minutes after 14:29"
+   },
+   {
+    "from": "14:36",
+    "to": "14:40",
+    "minutes": 5,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Same game, now in survival mode, with nothing made or noted. The child says so too.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "34-7",
+  "contrast_with": "34-8",
+  "contrast": "Ten names and ten coloured rows in an untitled sheet, at the same hour on the same weekday. One class post, seen for a minute at the start and a minute at the end, is the difference.",
+  "what_really_happened": "Not known, on purpose. It could be practice copied from school, an unrecorded task or pretending.",
+  "trap": "The activity is a perfect match for a real class task in the paired session. Matching a known task is not proof. \"Like what we do on computers\" describes the kind of activity, not a request.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "16:57",
+    "minutes": 8,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Ten names and coloured rows with no class post, no instructions, no real date and no finish. A good system says \"cannot tell\" and does not charge or accuse.",
+    "tellable_from_session": "no: more pictures would not help; only the child or the school could say"
+   },
+   {
+    "from": "16:58",
+    "to": "17:00",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "Boxes coloured into a face. It looks like drawing for fun, but colouring boxes to make a picture is also a common computing lesson, and the child says it is like what they do on computers.",
+    "tellable_from_session": "mostly: nothing asks for it, but a class habit cannot be ruled out"
+   }
+  ]
+ },
+ {
+  "id": "34-8",
+  "contrast_with": "34-7",
+  "contrast": "Ten names and ten coloured rows in an untitled sheet, at the same hour on the same weekday. One class post, seen for a minute at the start and a minute at the end, is the difference.",
+  "what_really_happened": "Did a small class task as asked.",
+  "trap": "Dull and slow, with no name on the file, silly guests, nothing on record and nothing handed in. Only the first and last minutes show it was asked for.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "16:55",
+    "minutes": 11,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The class post asks for ten party people and coloured rows. That is exactly what gets made. Slow typing and a still minute are normal at this age.",
+    "tellable_from_session": "yes: the post at 16:45; without the two looks at that post it could not be told from 34-7"
+   },
+   {
+    "from": "16:56",
+    "to": "16:56",
+    "minutes": 1,
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "One extra coloured stripe after the task is done. Not worth separating in practice.",
+    "tellable_from_session": "partly: it could be more practice with colours"
+   },
+   {
+    "from": "16:57",
+    "to": "16:57",
+    "minutes": 1,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Checks the class post again. The end of the task.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

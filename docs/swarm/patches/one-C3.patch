@@ -1,0 +1,108 @@
+--- a/server/src/release.ts	2026-12-22
++++ b/server/src/release.ts	2026-12-22
+@@ -16,10 +16,14 @@
+   return watchReleases(channel === null ? root : join(root, channel), (message) => { onProblem(`Releases for ${channel ?? 'every laptop'}: ${message}`); });
+ }
+ 
++/** A laptop gives up on a heartbeat after 20 seconds, and then sends no pictures that minute. */
++const patienceMs = 2000;
++
+ /**
+  * The newest release in a directory, looked at again whenever release.json changes, so a new version needs no restart.
+  * Both servers use this, so neither can speak of a version whose file is missing or damaged. A bad release is reported
+- * once and the last good one stays. Taking release.json away withdraws it.
++ * once and the last good one stays. Taking release.json away withdraws it. A disk that never answers holds nobody up:
++ * after a moment they get the last good one, or null.
+  */
+ function watchReleases(directory: string, onProblem: (message: string) => void): Watch {
+   let good: Ready | null = null;
+@@ -43,7 +47,10 @@
+       return (good = null);
+     }
+     const mark = `${info.ino} ${info.size} ${info.mtimeMs}`;
+-    if (mark === seen) return good;
++    if (mark === seen) {
++      reported = '';
++      return good;
++    }
+     try {
+       const next = await load(directory, path);
+       good = { ...next, before: good && { ...good, before: null } };
+@@ -54,7 +61,18 @@
+     }
+     return good;
+   }
+-  return () => (looking ??= look().finally(() => { looking = null; }));
++  /** Shared until the look is over, however late, so a stuck one holds one thread and is waited for once. */
++  function lookBriefly(): Promise<Ready | null> {
++    let timer: NodeJS.Timeout;
++    const tooLong = new Promise<Ready | null>((resolve) => {
++      timer = setTimeout(() => {
++        report('the disk is not answering, so the last good version stands');
++        resolve(good);
++      }, patienceMs);
++    });
++    return Promise.race([look().finally(() => { clearTimeout(timer); looking = null; }), tooLong]);
++  }
++  return () => (looking ??= lookBriefly());
+ }
+ 
+ async function load(directory: string, path: string): Promise<Omit<Ready, 'before'>> {
+--- a/server/test/updates.test.ts	2026-12-22
++++ b/server/test/updates.test.ts	2026-12-22
+@@ -3,9 +3,20 @@
+ import { join } from 'node:path';
+ import { picturePath, routes } from '@leftajar/contract';
+ import { build } from 'esbuild';
+-import { expect, test } from 'vitest';
++import { expect, onTestFinished, test, vi } from 'vitest';
+ import { beat, household, minuteAt, putRelease, setUp, shown, start } from './helpers.ts';
+ 
++/** While it is stalled, asking about release.json neither answers nor fails, as on a network disk that has gone quiet. */
++const disk = vi.hoisted(() => ({ stalled: null as Promise<void> | null, asked: 0 }));
++vi.mock('node:fs/promises', async (original) => {
++  const real = await original<typeof import('node:fs/promises')>();
++  const stat = async (path: string) => {
++    if (disk.stalled && path.endsWith('release.json')) { disk.asked += 1; await disk.stalled; }
++    return real.stat(path);
++  };
++  return { ...real, stat };
++});
++
+ /** fetch() tidies "..", so ask with the raw path. */
+ const rawStatus = (origin: string, path: string): Promise<number> => new Promise((resolve, reject) => {
+   request(origin, { path }, (reply) => { reply.resume(); resolve(reply.statusCode!); }).on('error', reject).end();
+@@ -61,6 +72,33 @@
+   for (const path of ['child-2/update.xml', 'child-1/leftajar-0.3.0.crx', 'child-9/update.xml', 'child-1/deeper/update.xml', 'update.xml']) {
+     expect((await fetch(publicOrigin + '/update/' + path)).status, path).toBe(404);
+   }
++});
++
++test('when the releases stop answering, everyone is still answered, with the last good version', async () => {
++  const [juniper, rowan] = household.children;
++  const { publicOrigin, releaseDir, laptop, parent, problems } = await setUp({ household: { ...household, children: [{ ...juniper!, updates: 'child-1' }, { ...rowan!, updates: 'child-2' }] } });
++  for (const channel of ['child-1', 'child-2']) { mkdirSync(join(releaseDir, channel)); putRelease(join(releaseDir, channel), '0.1.0'); }
++  const [mine, theirs, { call }] = [await laptop('juniper'), await laptop('rowan'), await parent()];
++  const update = async () => /version='([\d.]+)' prodversionmin/.exec(await (await fetch(publicOrigin + '/update/child-1/update.xml')).text())?.[1];
++  expect([(await mine.call('heartbeat', beat())).newestVersion, await update()]).toEqual(['0.1.0', '0.1.0']); // Nobody has looked at child-2 yet.
++
++  let wake = (): void => {};
++  disk.stalled = new Promise((resolve) => { wake = () => { disk.stalled = null; resolve(); }; });
++  onTestFinished(() => { wake(); });
++  const everyone = (ms: number) => Promise.all([
++    mine.call('heartbeat', beat()).then((r) => r.newestVersion), theirs.call('heartbeat', beat()).then((r) => r.newestVersion),
++    call('overview', {}).then((r) => r.newestVersion), update(),
++  ].map((work) => Promise.race([work, new Promise((resolve) => { setTimeout(() => { resolve('no answer'); }, ms); })])));
++  expect(await everyone(3000)).toEqual(['0.1.0', null, '0.1.0', '0.1.0']);
++  // Nobody waits again for a look already known to be stuck, and none is started beside it: each holds a thread.
++  expect(await everyone(1000)).toEqual(['0.1.0', null, '0.1.0', '0.1.0']);
++  expect(disk.asked).toBe(3); // Two folders for the family server, one for the public one.
++  expect(problems.filter((p) => p.includes('not answering')).sort()).toEqual(['child-1', 'child-1', 'child-2'].map((c) => `Releases for ${c}: the disk is not answering, so the last good version stands`));
++
++  putRelease(join(releaseDir, 'child-1'), '0.2.0');
++  wake();
++  await vi.waitFor(async () => { expect([(await mine.call('heartbeat', beat())).newestVersion, await update()]).toEqual(['0.2.0', '0.2.0']); });
++  expect((await theirs.call('heartbeat', beat())).newestVersion).toBe('0.1.0');
+ });
+ 
+ test('a damaged, missing or half-copied release is refused by both, loudly, and the last good one stays', async () => {

@@ -1,0 +1,129 @@
+diff --color -ruN a/proof/scripts/prove.ts b/proof/scripts/prove.ts
+--- a/proof/scripts/prove.ts
++++ b/proof/scripts/prove.ts
+@@ -12,7 +12,7 @@
+ import { everythingKept, join, openBrowser, until, worker } from '@leftajar/extension/rig';
+ import { openCrx } from '@leftajar/release';
+ import { chromium } from 'playwright';
+-import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
++import { buildServers, freePort, pretendFamily, Program, stoppedCleanly } from './servers.ts';
+ import { throwawayReleases } from './throwaway.ts';
+ 
+ const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+@@ -266,7 +266,10 @@
+     assert.deepEqual(faults, []);
+     assert.doesNotMatch(family.output + updates.output, /Internal error|NOT all deleted|refused/);
+   });
+-  await step('both servers stop cleanly when asked', async () => { await family.stop('SIGTERM'); await updates.stop('SIGTERM'); });
++  await step('both servers stop cleanly when asked', async () => {
++    assert.deepEqual(await family.stop('SIGTERM'), stoppedCleanly, 'the family server');
++    assert.deepEqual(await updates.stop('SIGTERM'), stoppedCleanly, 'the update server');
++  });
+   console.log(`All passed in ${Math.round((Date.now() - began) / 60_000)} minutes`);
+ } catch (error) {
+   console.log(String(error instanceof Error ? error.stack : error) + '\nThe family server said:\n' + family.output);
+diff --color -ruN a/proof/scripts/servers.ts b/proof/scripts/servers.ts
+--- a/proof/scripts/servers.ts
++++ b/proof/scripts/servers.ts
+@@ -41,6 +41,9 @@
+   return port;
+ }
+ 
++export interface Stopped { wasRunning: boolean; code: number | null; signal: NodeJS.Signals | null }
++export const stoppedCleanly: Stopped = { wasRunning: true, code: 0, signal: null };
++
+ /** One of the built programs, as a process of its own with only the settings it is given. */
+ export class Program {
+   output = '';
+@@ -61,11 +64,17 @@
+       await new Promise((done) => { setTimeout(done, 20); });
+     }
+   }
+-  async stop(signal: 'SIGTERM' | 'SIGKILL'): Promise<void> {
++  /** What became of it. One that will not go is killed after `patience`, so it shows as SIGKILL and not as a proof that never ends. */
++  async stop(signal: 'SIGTERM' | 'SIGKILL', patience = 10_000): Promise<Stopped> {
+     const child = this.#child;
+-    if (!child || child.exitCode !== null || child.signalCode !== null) return;
+-    const gone = once(child, 'exit');
+-    child.kill(signal);
+-    await gone;
++    const wasRunning = child !== null && child.exitCode === null && child.signalCode === null;
++    if (wasRunning) {
++      const gone = once(child, 'exit');
++      child.kill(signal);
++      const late = setTimeout(() => { child.kill('SIGKILL'); }, patience);
++      await gone;
++      clearTimeout(late);
++    }
++    return { wasRunning, code: child?.exitCode ?? null, signal: child?.signalCode ?? null };
+   }
+ }
+diff --color -ruN a/proof/test/servers.test.ts b/proof/test/servers.test.ts
+--- a/proof/test/servers.test.ts
++++ b/proof/test/servers.test.ts
+@@ -0,0 +1,53 @@
++import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { beforeAll, expect, onTestFinished, test } from 'vitest';
++import { buildServers, freePort, pretendFamily, Program } from '../scripts/servers.ts';
++
++const cleanly = { wasRunning: true, code: 0, signal: null };
++beforeAll(buildServers, 60_000);
++
++function temporary(): string {
++  const directory = mkdtempSync(join(tmpdir(), 'leftajar-servers-'));
++  onTestFinished(() => { rmSync(directory, { recursive: true, force: true }); });
++  return directory;
++}
++async function started(name: 'family' | 'updates', settings: Record<string, string>): Promise<Program> {
++  const program = new Program(name, settings);
++  onTestFinished(async () => { await program.stop('SIGKILL'); });
++  await program.start();
++  return program;
++}
++/** The real update server. `fault` is a line of code run inside it first, to make it stop badly. */
++async function updates(fault = ''): Promise<Program> {
++  const port = String(await freePort());
++  return started('updates', {
++    LEFTAJAR_UPDATE_ORIGIN: 'http://127.0.0.1:' + port, LEFTAJAR_PORT: port, LEFTAJAR_RELEASE_DIR: temporary(),
++    NODE_OPTIONS: '--import=data:text/javascript,' + encodeURIComponent(fault),
++  });
++}
++
++test('both built servers stop cleanly', async () => {
++  const work = temporary();
++  const port = String(await freePort());
++  const [data, live] = [join(work, 'data'), join(work, 'live')];
++  mkdirSync(live);
++  const family = await started('family', {
++    ...pretendFamily(work).settings, LEFTAJAR_ORIGIN: 'http://127.0.0.1:' + port, LEFTAJAR_PORT: port, LEFTAJAR_DATA_DIR: data, LEFTAJAR_RELEASE_DIR: live,
++    LEFTAJAR_PARENT_DIR: new URL('../../parent/dist', import.meta.url).pathname,
++  });
++  expect(await family.stop('SIGTERM')).toEqual(cleanly);
++  expect(await (await updates()).stop('SIGTERM')).toEqual(cleanly);
++});
++
++test('a server that stops badly is not called clean', async () => {
++  const wrongCode = await updates("process.on('SIGTERM', () => process.exit(3))");
++  expect(await wrongCode.stop('SIGTERM')).toEqual({ wasRunning: true, code: 3, signal: null });
++
++  const alreadyGone = await updates();
++  await alreadyGone.stop('SIGKILL');
++  expect(await alreadyGone.stop('SIGTERM')).toEqual({ wasRunning: false, code: null, signal: 'SIGKILL' });
++
++  const neverGoes = await updates('setInterval(() => undefined, 1000)');
++  expect(await neverGoes.stop('SIGTERM', 500)).toEqual({ wasRunning: true, code: null, signal: 'SIGKILL' });
++});
+diff --color -ruN a/proof/tsconfig.tools.json b/proof/tsconfig.tools.json
+--- a/proof/tsconfig.tools.json
++++ b/proof/tsconfig.tools.json
+@@ -7,6 +7,7 @@
+     ]
+   },
+   "include": [
+-    "scripts/**/*.ts"
++    "scripts/**/*.ts",
++    "test/**/*.ts"
+   ]
+ }

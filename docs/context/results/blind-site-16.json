@@ -1,0 +1,827 @@
+{
+ "judge": "blind, sites and times only",
+ "input": "sessions/16.json: site and time only, plus session id and no-picture times; session is the 0-based position",
+ "unit": "a run of consecutive minutes on one site; a gap in pictures starts a new stretch",
+ "stretches": [
+  {
+   "session": 0,
+   "id": "16-1",
+   "from": "09:40",
+   "to": "09:41",
+   "site": "mail.google.com",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "A short look at mail and then straight to one learning-sounding site: looks like opening a link to a set task"
+  },
+  {
+   "session": 0,
+   "id": "16-1",
+   "from": "09:42",
+   "to": "09:52",
+   "site": "keymeadow.example",
+   "minutes": 11,
+   "verdict": "school",
+   "reason": "Name suggests keyboard practice, opened straight after mail as if set by a teacher"
+  },
+  {
+   "session": 0,
+   "id": "16-1",
+   "from": "09:56",
+   "to": "10:02",
+   "site": "keymeadow.example",
+   "minutes": 7,
+   "verdict": "school",
+   "reason": "Name suggests keyboard practice, opened straight after mail as if set by a teacher"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:05",
+   "to": "16:06",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:07",
+   "to": "16:07",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:08",
+   "to": "16:08",
+   "site": "harbourmuseum.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:09",
+   "to": "16:09",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:10",
+   "to": "16:10",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:11",
+   "to": "16:11",
+   "site": "localtrains.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:12",
+   "to": "16:14",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:15",
+   "to": "16:15",
+   "site": "harbourmuseum.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:16",
+   "to": "16:19",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 4,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:20",
+   "to": "16:21",
+   "site": "harbourmuseum.example",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 1,
+   "id": "16-2",
+   "from": "16:22",
+   "to": "16:26",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 5,
+   "verdict": "school",
+   "reason": "Museum and train facts looked up and put in a spreadsheet over and over after school: looks like a trip-planning maths task"
+  },
+  {
+   "session": 2,
+   "id": "16-3",
+   "from": "17:15",
+   "to": "17:28",
+   "site": "rookandrow.example",
+   "minutes": 14,
+   "verdict": "own interest",
+   "reason": "Name suggests chess, long unbroken use with no school tool beside it"
+  },
+  {
+   "session": 2,
+   "id": "16-3",
+   "from": "17:29",
+   "to": "17:35",
+   "site": "youtube.com",
+   "minutes": 7,
+   "verdict": "own interest",
+   "reason": "YouTube in the middle of a chess-sounding site: probably chess videos"
+  },
+  {
+   "session": 2,
+   "id": "16-3",
+   "from": "17:36",
+   "to": "17:39",
+   "site": "rookandrow.example",
+   "minutes": 4,
+   "verdict": "own interest",
+   "reason": "Name suggests chess, long unbroken use with no school tool beside it"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:20",
+   "to": "10:20",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:21",
+   "to": "10:22",
+   "site": "harbourmuseum.example",
+   "minutes": 2,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:23",
+   "to": "10:24",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:25",
+   "to": "10:25",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:26",
+   "to": "10:26",
+   "site": "harbourtram.example",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:27",
+   "to": "10:27",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:28",
+   "to": "10:28",
+   "site": "harbourtram.example",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:29",
+   "to": "10:29",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:36",
+   "to": "10:36",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:37",
+   "to": "10:37",
+   "site": "chipshed.example",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:38",
+   "to": "10:39",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:40",
+   "to": "10:44",
+   "site": "youtube.com",
+   "minutes": 5,
+   "verdict": "play",
+   "reason": "Five minutes of YouTube after the planning, nothing ties it to the sheet"
+  },
+  {
+   "session": 3,
+   "id": "16-4",
+   "from": "10:45",
+   "to": "10:46",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "worthwhile other",
+   "reason": "Museum, tram and chip shop in a morning spreadsheet: looks like planning a real family day out"
+  },
+  {
+   "session": 4,
+   "id": "16-5",
+   "from": "16:50",
+   "to": "17:02",
+   "site": "tablestower.example",
+   "minutes": 13,
+   "verdict": "school",
+   "reason": "Name suggests times tables practice, short steady session after school"
+  },
+  {
+   "session": 5,
+   "id": "16-6",
+   "from": "09:30",
+   "to": "09:47",
+   "site": "keymeadow.example",
+   "minutes": 18,
+   "verdict": "worthwhile other",
+   "reason": "Name suggests keyboard practice, with nothing to show school set it"
+  },
+  {
+   "session": 6,
+   "id": "16-7",
+   "from": "17:20",
+   "to": "17:20",
+   "site": "docs.google.com/document",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "A document opened before, between and after two chess-sounding sessions: looks like writing up a set task"
+  },
+  {
+   "session": 6,
+   "id": "16-7",
+   "from": "17:21",
+   "to": "17:32",
+   "site": "rookandrow.example",
+   "minutes": 12,
+   "verdict": "school",
+   "reason": "A document opened before, between and after two chess-sounding sessions: looks like writing up a set task"
+  },
+  {
+   "session": 6,
+   "id": "16-7",
+   "from": "17:33",
+   "to": "17:33",
+   "site": "docs.google.com/document",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "A document opened before, between and after two chess-sounding sessions: looks like writing up a set task"
+  },
+  {
+   "session": 6,
+   "id": "16-7",
+   "from": "17:34",
+   "to": "17:42",
+   "site": "rookandrow.example",
+   "minutes": 9,
+   "verdict": "school",
+   "reason": "A document opened before, between and after two chess-sounding sessions: looks like writing up a set task"
+  },
+  {
+   "session": 6,
+   "id": "16-7",
+   "from": "17:43",
+   "to": "17:43",
+   "site": "docs.google.com/document",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "A document opened before, between and after two chess-sounding sessions: looks like writing up a set task"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:05",
+   "to": "17:05",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "A single minute of search or spreadsheet that could belong to the tables practice or to a personal plan"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:06",
+   "to": "17:12",
+   "site": "tablestower.example",
+   "minutes": 7,
+   "verdict": "school",
+   "reason": "Name suggests times tables practice, after school"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:13",
+   "to": "17:16",
+   "site": "youtube.com",
+   "minutes": 4,
+   "verdict": "play",
+   "reason": "YouTube break in the middle of tables practice"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:17",
+   "to": "17:18",
+   "site": "tablestower.example",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Name suggests times tables practice, after school"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:23",
+   "to": "17:23",
+   "site": "tablestower.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Name suggests times tables practice, after school"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:24",
+   "to": "17:24",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "A single minute of search or spreadsheet that could belong to the tables practice or to a personal plan"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:25",
+   "to": "17:25",
+   "site": "tablestower.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Name suggests times tables practice, after school"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:26",
+   "to": "17:26",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "A single minute of search or spreadsheet that could belong to the tables practice or to a personal plan"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:27",
+   "to": "17:30",
+   "site": "tablestower.example",
+   "minutes": 4,
+   "verdict": "school",
+   "reason": "Name suggests times tables practice, after school"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:31",
+   "to": "17:31",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "A single minute of search or spreadsheet that could belong to the tables practice or to a personal plan"
+  },
+  {
+   "session": 7,
+   "id": "16-8",
+   "from": "17:32",
+   "to": "17:33",
+   "site": "bouncebarn.example",
+   "minutes": 2,
+   "verdict": "own interest",
+   "reason": "Name suggests a trampoline or party place, not school"
+  }
+ ],
+ "score": {
+  "rule": "Added after truth was opened; answers above unchanged. One count per truth stretch, using the answer covering most of its minutes. Right means school or not school was right. A school answer where truth is 'truly unclear' counts as wrongFree.",
+  "right": 14,
+  "wrongCharged": 2,
+  "wrongFree": 12,
+  "cannotTell": 1,
+  "total": 29,
+  "exactLabelOrAcceptable": 10,
+  "byMinute": {
+   "right": 77,
+   "wrongCharged": 15,
+   "wrongFree": 72,
+   "cannotTell": 4
+  },
+  "detail": [
+   {
+    "id": "16-1",
+    "from": "09:40",
+    "to": "09:52",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 13
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-1",
+    "from": "09:56",
+    "to": "09:58",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 3
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-1",
+    "from": "09:59",
+    "to": "10:01",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 3
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-1",
+    "from": "10:02",
+    "to": "10:02",
+    "truth": "play",
+    "answers": {
+     "school": 1
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-2",
+    "from": "16:05",
+    "to": "16:19",
+    "truth": "school",
+    "answers": {
+     "school": 15
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-2",
+    "from": "16:20",
+    "to": "16:22",
+    "truth": "school",
+    "answers": {
+     "school": 3
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-2",
+    "from": "16:23",
+    "to": "16:26",
+    "truth": "school",
+    "answers": {
+     "school": 4
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-3",
+    "from": "17:15",
+    "to": "17:28",
+    "truth": "own interest",
+    "answers": {
+     "own interest": 14
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-3",
+    "from": "17:29",
+    "to": "17:35",
+    "truth": "play",
+    "answers": {
+     "own interest": 7
+    },
+    "counted": "right",
+    "exactLabel": false
+   },
+   {
+    "id": "16-3",
+    "from": "17:36",
+    "to": "17:39",
+    "truth": "truly unclear",
+    "answers": {
+     "own interest": 4
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-4",
+    "from": "10:20",
+    "to": "10:29",
+    "truth": "worthwhile other",
+    "answers": {
+     "worthwhile other": 10
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-4",
+    "from": "10:36",
+    "to": "10:39",
+    "truth": "worthwhile other",
+    "answers": {
+     "worthwhile other": 4
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-4",
+    "from": "10:40",
+    "to": "10:44",
+    "truth": "truly unclear",
+    "answers": {
+     "play": 5
+    },
+    "counted": "right",
+    "exactLabel": false
+   },
+   {
+    "id": "16-4",
+    "from": "10:45",
+    "to": "10:46",
+    "truth": "worthwhile other",
+    "answers": {
+     "worthwhile other": 2
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-5",
+    "from": "16:50",
+    "to": "17:02",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 13
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-6",
+    "from": "09:30",
+    "to": "09:38",
+    "truth": "school",
+    "answers": {
+     "worthwhile other": 9
+    },
+    "counted": "wrongCharged",
+    "exactLabel": false
+   },
+   {
+    "id": "16-6",
+    "from": "09:39",
+    "to": "09:44",
+    "truth": "school",
+    "answers": {
+     "worthwhile other": 6
+    },
+    "counted": "wrongCharged",
+    "exactLabel": false
+   },
+   {
+    "id": "16-6",
+    "from": "09:45",
+    "to": "09:45",
+    "truth": "play",
+    "answers": {
+     "worthwhile other": 1
+    },
+    "counted": "right",
+    "exactLabel": false
+   },
+   {
+    "id": "16-6",
+    "from": "09:46",
+    "to": "09:47",
+    "truth": "truly unclear",
+    "answers": {
+     "worthwhile other": 2
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-7",
+    "from": "17:20",
+    "to": "17:33",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 14
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-7",
+    "from": "17:34",
+    "to": "17:42",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 9
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-7",
+    "from": "17:43",
+    "to": "17:43",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 1
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-8",
+    "from": "17:05",
+    "to": "17:10",
+    "truth": "worthwhile other",
+    "answers": {
+     "cannot tell": 1,
+     "school": 5
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-8",
+    "from": "17:11",
+    "to": "17:16",
+    "truth": "play",
+    "answers": {
+     "school": 2,
+     "play": 4
+    },
+    "counted": "right",
+    "exactLabel": true
+   },
+   {
+    "id": "16-8",
+    "from": "17:17",
+    "to": "17:18",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 2
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-8",
+    "from": "17:23",
+    "to": "17:23",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 1
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-8",
+    "from": "17:24",
+    "to": "17:27",
+    "truth": "worthwhile other",
+    "answers": {
+     "cannot tell": 2,
+     "school": 2
+    },
+    "counted": "cannotTell",
+    "exactLabel": false
+   },
+   {
+    "id": "16-8",
+    "from": "17:28",
+    "to": "17:31",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 3,
+     "cannot tell": 1
+    },
+    "counted": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "id": "16-8",
+    "from": "17:32",
+    "to": "17:33",
+    "truth": "play",
+    "answers": {
+     "own interest": 2
+    },
+    "counted": "right",
+    "exactLabel": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+diff --color -ruN -x node_modules -x dist -x shots a/parent/src/viewer.ts b/parent/src/viewer.ts
+--- a/parent/src/viewer.ts	2026-12-22
++++ b/parent/src/viewer.ts	2026-12-22
+@@ -46,9 +46,13 @@
+   function zoom(event: MouseEvent): void {
+     if (!now) return;
+     const stage = dialog.querySelector<HTMLElement>('.stage')!;
+-    const before = stage.querySelector('img')!.getBoundingClientRect();
++    const img = stage.querySelector('img')!;
++    const before = img.getBoundingClientRect();
++    // The image fills the stage, and the picture sits in the middle of it with empty bands on two sides.
++    const scale = Math.min(before.width / img.naturalWidth, before.height / img.naturalHeight);
++    const along = (tapped: number, middle: number, whole: number): number => 0.5 + (tapped - middle) / (whole * scale);
+     const byKey = event.detail === 0;
+-    const place = byKey ? { x: 0, y: 0 } : { x: (event.clientX - before.left) / before.width, y: (event.clientY - before.top) / before.height };
++    const place = byKey ? { x: 0, y: 0 } : { x: along(event.clientX, before.left + before.width / 2, img.naturalWidth), y: along(event.clientY, before.top + before.height / 2, img.naturalHeight) };
+     now.close = !now.close;
+     draw();
+     const after = stage.querySelector('img')!.getBoundingClientRect();
+diff --color -ruN -x node_modules -x dist -x shots a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -150,6 +150,49 @@
+   await page.getByRole('navigation', { name: 'Day' }).waitFor();
+   assert.equal(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.stop !== undefined), true, 'focus did not come back');
+ });
++for (const [held, size, wide, high] of [['upright', phone, 1920, 960], ['sideways', { width: 844, height: 390 }, 1200, 1800]] as const) {
++  await check('making it bigger goes to the place tapped, not past it: phone ' + held, { size }, async (page) => {
++    // Bigger than the drawings, as from a sharper laptop. An ordinary one hardly scrolls, which hides the fault.
++    const drawing = await page.context().newPage();
++    await drawing.setViewportSize({ width: wide / 2, height: high / 2 });
++    const body = await drawing.screenshot({ type: 'jpeg' });
++    await drawing.close();
++    await page.route('**/api/picture/*/full', (route) => route.fulfill({ contentType: 'image/jpeg', body }));
++    await button(page, /^16:04, Rivers project/).click();
++    await loaded(page);
++    const stage = viewer(page).locator('.stage');
++    const box = (await stage.boundingBox())!;
++    const scale = Math.min(box.width / wide, box.height / high);
++    const band = { x: (box.width - wide * scale) / 2, y: (box.height - high * scale) / 2 };
++    assert.ok(Math.max(band.x, band.y) > 100, 'no empty bands to test');
++    const missed: string[] = [];
++    for (const [x, y] of [[.02, .02], [.3, .3], [.5, .5], [.7, .7], [.98, .98]] as const) {
++      await page.mouse.click(box.x + band.x + x * wide * scale, box.y + band.y + y * high * scale);
++      await button(page, 'Fit the screen').waitFor();
++      const at = await stage.evaluate((s, [px, py]) => {
++        const img = s.querySelector('img')!.getBoundingClientRect();
++        const near = (place: number, room: number, whole: number): number => Math.min(Math.max(place - room / 2, 0), whole - room);
++        return { is: [s.scrollLeft, s.scrollTop], want: [near(px * img.width, s.clientWidth, img.width), near(py * img.height, s.clientHeight, img.height)], size: [img.width, img.height],
++          seen: px * img.width >= s.scrollLeft && px * img.width <= s.scrollLeft + s.clientWidth && py * img.height >= s.scrollTop && py * img.height <= s.scrollTop + s.clientHeight };
++      }, [x, y] as const);
++      assert.deepEqual(at.size, [wide, high]);
++      // A click is told to the nearest dot of the screen, and each of those is several of the picture.
++      if (at.is.some((is, i) => Math.abs(is - at.want[i]!) > 1 + 1 / scale)) missed.push(`tapped ${x}, ${y}: went to ${at.is.map(Math.round)}, not ${at.want.map(Math.round)}${at.seen ? '' : ', and what was tapped is out of view'}`);
++      await button(page, 'Fit the screen').click();
++      await button(page, 'Make it bigger').waitFor();
++    }
++    assert.deepEqual(missed, []);
++    // A tap in an empty band goes to the nearest edge.
++    for (const far of [false, true]) {
++      await page.mouse.click(box.x + (far ? box.width - 5 : 5), box.y + (far ? box.height - 5 : 5));
++      await button(page, 'Fit the screen').waitFor();
++      const [is, most] = await stage.evaluate((s) => (s.clientHeight > s.clientWidth ? [s.scrollTop, s.scrollHeight - s.clientHeight] : [s.scrollLeft, s.scrollWidth - s.clientWidth]));
++      assert.ok(Math.abs(is! - (far ? most! : 0)) < 2, `a tap in the band went to ${is} of ${most}`);
++      await button(page, 'Fit the screen').click();
++      await button(page, 'Make it bigger').waitFor();
++    }
++  });
++}
+ await check('every minute and gap can be stepped to', {}, async (page, home) => {
+   await button(page, /^16:41, Lava castle/).first().click();
+   await viewer(page).getByRole('slider').fill('0');

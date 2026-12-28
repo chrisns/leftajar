@@ -1,0 +1,46 @@
+diff --git a/parent/src/day.ts b/parent/src/day.ts
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -42,6 +42,7 @@
+     <p class="page">${group.page && html`<b>${group.page.title || siteOf(group.page.url)}</b>`}</p>
+-    <div class="frames">${group.stops.map((stop) => drawFrame(stop, timeZone, where))}</div></div>`;
++    <div class="frames">${group.stops.map((stop, i) => drawFrame(stop, timeZone, where, i ? -1 : 0))}</div></div>`;
+ }
+ 
+-function drawFrame(stop: Stop, timeZone: string, where: string): Html {
++/** By keyboard only the first of a page is stopped at (`tab` is 0). Open it, and the rest are an arrow key away. */
++function drawFrame(stop: Stop, timeZone: string, where: string, tab: 0 | -1): Html {
+   const time = clock(iso(stop.from), timeZone);
+@@ -49,3 +50,3 @@
+     const { short } = gapWords(stop.gap.reason);
+-    return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${short}">
++    return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" tabindex="${tab}" aria-label="${time}, ${short}">
+       <span class="empty">${short}</span><time>${time}</time></button>`;
+@@ -57,3 +58,3 @@
+   const front = other && 'In front: ' + gapWords(other).short;
+-  return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}${front && '. ' + front}">
++  return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" tabindex="${tab}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}${front && '. ' + front}">
+     ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${note && html`<small>${note}</small>`}</time>${front && html`<small class="front">${front}</small>`}</button>`;
+diff --git a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -125,2 +125,19 @@
+ await check('home on a desktop', { size: desktop }, async (page) => { await audit(page); await shot(page, 'home-desktop', true); });
++await check('by keyboard, one stop for each page visited, and the arrows reach the rest', { size: desktop }, async (page) => {
++  const pages = page.locator('.group');
++  const stops = await pages.evaluateAll((all) => all.map((g) => [...g.querySelectorAll<HTMLElement>('.frame')].filter((f) => f.tabIndex === 0).length));
++  console.log('      ' + stops.reduce((a, b) => a + b, 0) + ' stops for ' + await pages.locator('.frame').count() + ' pictures in the strips');
++  assert.ok(stops.length > 0 && stops.every((n) => n === 1), String(stops));
++  const long = page.locator('.group:has(.frame + .frame):has(+ .group)').first();
++  const at = (): Promise<string | undefined> => page.evaluate(() => (document.activeElement as HTMLElement).dataset.stop);
++  await long.locator('.frame').first().focus();
++  await page.keyboard.press('Tab');
++  assert.equal(await at(), await page.locator('.group:has(.frame + .frame) + .group').first().locator('.frame').first().getAttribute('data-stop'));
++  await page.keyboard.press('Shift+Tab');
++  await page.keyboard.press('Enter');
++  const slider = viewer(page).getByRole('slider');
++  const before = Number(await slider.inputValue());
++  await page.keyboard.press('ArrowRight');
++  assert.equal(Number(await slider.inputValue()), before + 1);
++});
+ await check('a phone in the dark', { dark: true }, async (page) => { await audit(page); await shot(page, 'home-phone-dark'); });

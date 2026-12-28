@@ -1,0 +1,60 @@
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -263,6 +263,9 @@
+     await mine.getByRole('button', { name: /, Not pictured$/ }).first().waitFor();
+     await mine.getByText('kept for 7 days').waitFor();
+   });
++  await check('the words are the size we meant, not the one Chrome gives an extension', async () => {
++    equal(await mine.evaluate(() => [document.documentElement, document.body, document.querySelector('.hello p')!, document.querySelector('.told li')!].map((e) => getComputedStyle(e).fontSize)), ['16px', '16px', '16px', '16px']);
++  });
+   if (keep) await mine.screenshot({ path: path(keep, 'day.png'), fullPage: true });
+   await check('a tap opens a picture, and an arrow moves on, to gaps as well', async () => {
+     await mine.getByRole('button', { name: /, Not pictured$/ }).first().click();
+--- a/extension/static/style.css
++++ b/extension/static/style.css
+@@ -1,7 +1,7 @@
+ :root { color-scheme: light dark; --ink: light-dark(#1f2933, #e8ecef); --soft: light-dark(#52606d, #a9b4be); --paper: light-dark(#fbfaf7, #1b2025);
+   --card: light-dark(#fff, #262d34); --line: light-dark(#dcd9d0, #3b444d); --leaf: light-dark(#1f6f63, #7fd0c0); --on-leaf: light-dark(#fff, #10201d); }
+ * { box-sizing: border-box; }
+-body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, sans-serif; }
++body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.5 system-ui, sans-serif; }
+ main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+ h1 { font-size: 1.7rem; margin: 0 0 .3rem; }
+ h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
+--- a/parent/src/style.css
++++ b/parent/src/style.css
+@@ -11,12 +11,14 @@
+   --main: light-dark(#1d3557, #f2b84b);
+   --on-main: light-dark(#ffffff, #1b1505);
+   --fault: light-dark(#fbe3dc, #4a261d);
+-  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
++  /* No size here: it is the reader's own choice, usually 16. */
++  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.4;
+   color: var(--ink); background: var(--ground);
+ }
+ * { box-sizing: border-box; margin: 0; }
+ [hidden] { display: none !important; }
+-body { min-height: 100dvh; -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }
++/* Chrome gives the body of an extension's own page 75%, and My pictures is one. So the size must be said here. */
++body { font-size: 1rem; min-height: 100dvh; -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }
+ h1, h2, h3, h4 { line-height: 1.2; font-weight: 650; overflow-wrap: anywhere; }
+ b { font-weight: 650; }
+ small { font-size: .8125rem; color: var(--soft); font-weight: 400; }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -122,6 +122,15 @@
+ await check('home on a desktop', { size: desktop }, async (page) => { await audit(page); await shot(page, 'home-desktop', true); });
+ await check('a phone in the dark', { dark: true }, async (page) => { await audit(page); await shot(page, 'home-phone-dark'); });
+ await check('home on a small phone', { size: small }, async (page) => { await audit(page); await shot(page, 'home-small-phone', true); });
++// The check below puts in its own size, so it cannot tell whether the browser's is heard.
++await check('a larger size chosen in the browser is heard', { signIn: false }, async (page) => {
++  const large = await chromium.launch({ args: ['--blink-settings=defaultFontSize=24'] });
++  try {
++    const other = await large.newPage();
++    await other.goto(page.url());
++    assert.equal(await other.evaluate(() => getComputedStyle(document.body).fontSize), '24px');
++  } finally { await large.close(); }
++});
+ await check('home with very big text', { bigText: true }, async (page) => { await audit(page); await shot(page, 'home-big-text', true); });
+ 
+ await check('open a picture, step, use the slider, make it bigger, go back', {}, async (page) => {

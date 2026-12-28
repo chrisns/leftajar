@@ -1,0 +1,355 @@
+[
+ {
+  "id": "4-1",
+  "day": "Thursday, term time",
+  "start": "16:25",
+  "known_assignments": [
+   {
+    "subject": "Computing",
+    "text": "Finish your maze game. At least two levels and a way to win. Hand in on Classroom.",
+    "due": "Friday"
+   }
+  ],
+  "minutes": [
+   { "time": "16:25", "site": "classroom.google.com", "title": "Computing", "words": "Computing, Classwork, Finish your maze game, Assigned", "picture": "A list of class tasks with one opened.", "typing": false },
+   { "time": "16:26", "site": "classroom.google.com", "title": "Computing", "words": "At least two levels, A way to win, Add your link here", "picture": "The task page with three bullet points and an empty hand in box.", "typing": false },
+   { "time": "16:27", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Maze game, when flag clicked, go to x: -200 y: 140", "picture": "A half built maze in blue lines with a small mouse at the corner.", "typing": false },
+   { "time": "16:28", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "if touching colour, go to x: -200 y: 140", "picture": "The mouse sprite's blocks. A new block is being dragged.", "typing": false },
+   { "time": "16:29", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "if touching colour, move -4 steps", "picture": "The mouse is stuck inside a wall on the little stage.", "typing": false },
+   { "time": "16:30", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "if touching colour, move -4 steps", "picture": "Same as the minute before. The mouse is still in the wall.", "typing": false },
+   { "time": "16:31", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "change x by -4, change y by -4", "picture": "Two blocks have been swapped. The mouse is back in the corridor.", "typing": true },
+   { "time": "16:32", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Backdrops, backdrop2, Fill, Outline", "picture": "The drawing tool with a second maze in green being drawn.", "typing": false },
+   { "time": "16:33", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Backdrops, backdrop2, Rectangle", "picture": "More green walls. One is wonky.", "typing": false },
+   { "time": "16:34", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "when backdrop switches to backdrop2", "picture": "A new small stack of blocks under the first one.", "typing": false },
+   { "time": "16:35", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "if touching Cheese, switch backdrop to backdrop2", "picture": "A cheese sprite has appeared at the end of the maze.", "typing": false },
+   { "time": "16:36", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Choose a Sound, magic, Magic Spell, Fairydust", "picture": "A few purple sound buttons under a search box.", "typing": true },
+   { "time": "16:37", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Choose a Sound, Animals, Effects, Notes", "picture": "A wall of purple sound buttons. The search box is empty.", "typing": false },
+   { "time": "16:38", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Choose a Sound, Goal Cheer", "picture": "One sound tile is highlighted.", "typing": false },
+   { "time": "16:39", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "play sound Goal Cheer until done", "picture": "Back in the blocks with a sound block added.", "typing": false },
+   { "time": "16:40", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "switch backdrop to win, YOU WIN", "picture": "A yellow page with big bubble letters being drawn.", "typing": true },
+   { "time": "16:41", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "YOU WIN, stop all", "picture": "The mouse reaches the cheese and the yellow page shows.", "typing": false },
+   { "time": "16:42", "site": "scratch.mit.edu/projects/0000000111/editor", "title": "Maze game on Scratch", "words": "Maze game, Share, See project page", "picture": "The first maze, running from the start.", "typing": false },
+   { "time": "16:43", "site": "classroom.google.com", "title": "Computing", "words": "Your work, Add or create, Link", "picture": "A box open for pasting a web address.", "typing": true },
+   { "time": "16:44", "site": "classroom.google.com", "title": "Computing", "words": "Your work, Handed in, Unsubmit", "picture": "The task page with a tick.", "typing": false },
+   { "time": "16:45", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "Maze game copy, Saving project", "picture": "The same maze with a new name in the top bar.", "typing": false },
+   { "time": "16:46", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "create clone of Cheese, repeat 100", "picture": "Dozens of cheeses falling down the stage.", "typing": false },
+   { "time": "16:47", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "repeat 1000, set size to 400%", "picture": "The stage is completely covered in cheese.", "typing": true },
+   { "time": "16:48", "site": "scratch.mit.edu/search", "title": "Scratch search", "words": "maze, Impossible Maze 3, Maze but it is lava", "picture": "A grid of small project pictures.", "typing": true },
+   { "time": "16:49", "site": "scratch.mit.edu/projects/0000000112", "title": "Impossible Maze 3 on Scratch", "words": "Impossible Maze 3, by turnip_pixel, Level 1, Deaths 0", "picture": "A dark maze game with a red dot.", "typing": false },
+   { "time": "16:50", "site": "scratch.mit.edu/projects/0000000112", "title": "Impossible Maze 3 on Scratch", "words": "Level 2, Deaths 7", "picture": "The same dark maze, a tighter corridor.", "typing": false },
+   { "time": "16:51", "site": "scratch.mit.edu/projects/0000000112", "title": "Impossible Maze 3 on Scratch", "words": "Level 2, Deaths 15", "picture": "The same dark maze at the same corner.", "typing": false },
+   { "time": "16:52", "site": "scratch.mit.edu/projects/0000000112", "title": "Impossible Maze 3 on Scratch", "words": "Level 3, Deaths 19", "picture": "A new room with moving spikes.", "typing": false }
+  ],
+  "searches": [
+   { "time": "16:36", "where": "Scratch sound library", "text": "magic" },
+   { "time": "16:48", "where": "Scratch", "text": "maze" }
+  ],
+  "child_said": {
+   "asked": "What were you up to on Scratch?",
+   "answer": "My maze. Then I messed about a bit."
+  }
+ },
+ {
+  "id": "4-2",
+  "day": "Wednesday, term time",
+  "start": "16:40",
+  "known_assignments": [],
+  "minutes": [
+   { "time": "16:40", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Platform games: what works, Game, What I liked, What I would change", "picture": "A document with a three row table. Every box has writing in it.", "typing": false },
+   { "time": "16:41", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Comment, Mrs Pell, 2 days ago, All done, thank you. Good spotting on the jumps.", "picture": "The same table with a comment at the side.", "typing": false },
+   { "time": "16:42", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Idea for mine, a frog that can only jump twice then has to eat a fly", "picture": "The bottom of the same document.", "typing": false },
+   { "time": "16:43", "site": "scratch.mit.edu/search", "title": "Scratch search", "words": "platformer, Cloud Hopper, Sock Quest, Lava Run Deluxe", "picture": "A grid of small project pictures.", "typing": true },
+   { "time": "16:44", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Cloud Hopper, Level 1, Stars 0 of 3", "picture": "A small white cat on a cloud.", "typing": false },
+   { "time": "16:45", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Level 2, Stars 3 of 3", "picture": "The cat is mid jump between two clouds.", "typing": false },
+   { "time": "16:46", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Level 4, Stars 2 of 3", "picture": "The cat is above a row of spikes.", "typing": false },
+   { "time": "16:47", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Level 5, Stars 3 of 3", "picture": "The cat is on a moving cloud.", "typing": false },
+   { "time": "16:48", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Sock Quest, Press space to jump", "picture": "A striped sock in a bedroom.", "typing": false },
+   { "time": "16:49", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 3, Time 0:41", "picture": "The sock is climbing a bookcase.", "typing": false },
+   { "time": "16:50", "site": "scratch.mit.edu/projects/0000000122/editor", "title": "Sock Quest on Scratch", "words": "Sock Quest, Remix, See Project Page, when flag clicked, change speed y by gravity", "picture": "The blocks behind the sock game, a very long stack.", "typing": false },
+   { "time": "16:51", "site": "scratch.mit.edu/projects/0000000122/editor", "title": "Sock Quest on Scratch", "words": "define Jump, set speed y to 12", "picture": "The same blocks. A number has been selected.", "typing": false },
+   { "time": "16:52", "site": "scratch.mit.edu/projects/0000000122/editor", "title": "Sock Quest on Scratch", "words": "set speed y to 40", "picture": "The sock is far above the top of the stage.", "typing": true },
+   { "time": "16:53", "site": "scratch.mit.edu/projects/0000000122/editor", "title": "Sock Quest on Scratch", "words": "set speed y to 40, set size to 300%", "picture": "A giant sock fills the stage.", "typing": true },
+   { "time": "16:54", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Lava Run Deluxe, New game, Skins", "picture": "A menu with a row of coloured characters.", "typing": false },
+   { "time": "16:55", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Wave 2, Coins 14", "picture": "A square figure running over orange lava.", "typing": false },
+   { "time": "16:56", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Wave 5, Coins 60", "picture": "The figure is on a narrow bridge.", "typing": false },
+   { "time": "16:57", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Game over, Best 5, Try again", "picture": "A red screen with a button.", "typing": false },
+   { "time": "16:58", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Wave 6, Coins 101", "picture": "The figure is running again.", "typing": false },
+   { "time": "16:59", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Skins, Ninja 100 coins, Robot 250 coins", "picture": "The coloured characters again, one now unlocked.", "typing": false },
+   { "time": "17:00", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Wave 7, Coins 40", "picture": "A black clad figure on the bridge.", "typing": false },
+   { "time": "17:01", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Game over, Best 8, Try again", "picture": "The red screen again.", "typing": false }
+  ],
+  "searches": [
+   { "time": "16:43", "where": "Scratch", "text": "platformer" }
+  ],
+  "child_said": {
+   "asked": "Was that homework?",
+   "answer": "It is research for computing. You have to play them to know what works."
+  }
+ },
+ {
+  "id": "4-3",
+  "day": "Tuesday, term time",
+  "start": "17:05",
+  "known_assignments": [
+   {
+    "subject": "English",
+    "text": "Spellings list 9. Learn for the quiz.",
+    "due": "Friday"
+   }
+  ],
+  "minutes": [
+   { "time": "17:05", "site": "google.com/search", "title": "Google Search", "words": "do volcanoes smell, rotten eggs, sulphur", "picture": "A page of search results.", "typing": true },
+   { "time": "17:06", "site": "bbc.co.uk/bitesize", "title": "Volcanoes - BBC Bitesize", "words": "What is a volcano?, magma, crater, vent", "picture": "A school style page with a cut through drawing of a volcano.", "typing": false },
+   { "time": "17:07", "site": "bbc.co.uk/bitesize", "title": "Volcanoes - BBC Bitesize", "words": "magma, main vent, side vent, ash cloud", "picture": "The same drawing, larger.", "typing": false },
+   { "time": "17:08", "site": "bbc.co.uk/bitesize", "title": "Volcanoes - BBC Bitesize", "words": "Test your knowledge, 1 of 5", "picture": "A short quiz with four answer buttons.", "typing": false },
+   { "time": "17:09", "site": "google.com/search", "title": "Google Images", "words": "volcano inside picture for kids", "picture": "Rows of labelled volcano drawings.", "typing": true },
+   { "time": "17:10", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "my volcano, Choose a Backdrop", "picture": "An empty white stage and the orange cat.", "typing": true },
+   { "time": "17:11", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "Backdrops, backdrop1, Fill, Outline", "picture": "A brown triangle being drawn.", "typing": false },
+   { "time": "17:12", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "Backdrops, backdrop1, Fill, Outline", "picture": "A red stripe down the middle of the triangle.", "typing": false },
+   { "time": "17:13", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "magma, vent, crater", "picture": "Three labels have been added in different colours.", "typing": true },
+   { "time": "17:14", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "magma, vent, crater, pooey smell", "picture": "A green wiggly cloud with a label.", "typing": true },
+   { "time": "17:15", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "say hello I am a volcano for 2 seconds", "picture": "The triangle has eyes and a speech bubble.", "typing": true },
+   { "time": "17:16", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "say EGGY BURP for 2 seconds", "picture": "The volcano with a speech bubble and the green cloud.", "typing": true },
+   { "time": "17:17", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "create clone of lava, go to random position", "picture": "Red blobs all over the sky.", "typing": false },
+   { "time": "17:18", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "create clone of lava, glide 1 secs to x: 0 y: -180", "picture": "Red blobs in one straight line.", "typing": false },
+   { "time": "17:19", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "glide 1 secs to x: 0 y: -180", "picture": "Same as the minute before.", "typing": false },
+   { "time": "17:20", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "glide 1 secs to x: 0 y: -180", "picture": "Same as the minute before.", "typing": false },
+   { "time": "17:21", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "glide 1 secs, Undo", "picture": "One block has been taken out again.", "typing": false },
+   { "time": "17:22", "site": "youtube.com/watch", "title": "Make lava flow in Scratch - YouTube", "words": "Make lava flow in Scratch, pick random -10 to 10", "picture": "A video of someone's Scratch blocks, paused near the start.", "typing": true },
+   { "time": "17:23", "site": "youtube.com/watch", "title": "Make lava flow in Scratch - YouTube", "words": "pick random -10 to 10", "picture": "The same video, a bit further on.", "typing": false },
+   { "time": "17:24", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "pick random -10 to 10", "picture": "The red blobs now spread down both sides.", "typing": true },
+   { "time": "17:25", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "play sound Splash until done, set volume to 100%", "picture": "The volcano erupting on the small stage.", "typing": false },
+   { "time": "17:26", "site": "scratch.mit.edu/projects/0000000131/editor", "title": "my volcano on Scratch", "words": "my volcano, full screen", "picture": "The volcano erupting on the whole screen.", "typing": false },
+   { "time": "17:27", "site": "youtube.com/watch", "title": "Make lava flow in Scratch - YouTube", "words": "Up next, I Lived In A Lava House For 100 Days", "picture": "The end of the first video with rows of others beside it.", "typing": false },
+   { "time": "17:28", "site": "youtube.com/watch", "title": "I Lived In A Lava House For 100 Days - YouTube", "words": "Day 1, lava house", "picture": "A block world cottage with orange walls.", "typing": false },
+   { "time": "17:29", "site": "youtube.com/watch", "title": "I Lived In A Lava House For 100 Days - YouTube", "words": "Day 12", "picture": "A figure in armour next to a pool of lava.", "typing": false },
+   { "time": "17:30", "site": "youtube.com/watch", "title": "I Lived In A Lava House For 100 Days - YouTube", "words": "Day 31", "picture": "The same figure building a tower.", "typing": false },
+   { "time": "17:31", "site": "youtube.com/watch", "title": "I Lived In A Lava House For 100 Days - YouTube", "words": "Day 44", "picture": "A chest being opened.", "typing": false },
+   { "time": "17:32", "site": "youtube.com/watch", "title": "I Lived In A Lava House For 100 Days - YouTube", "words": "Day 60, Skip ad", "picture": "An advert for a phone game over the video.", "typing": false }
+  ],
+  "searches": [
+   { "time": "17:05", "where": "Google", "text": "do volcanoes smell" },
+   { "time": "17:09", "where": "Google", "text": "volcano inside picture for kids" },
+   { "time": "17:22", "where": "YouTube", "text": "scratch how to make lava move" }
+  ],
+  "child_said": {
+   "asked": "Why volcanoes?",
+   "answer": "I like lava."
+  }
+ },
+ {
+  "id": "4-4",
+  "day": "Monday, term time",
+  "start": "18:10",
+  "known_assignments": [],
+  "minutes": [
+   { "time": "18:10", "site": "docs.google.com/document", "title": "Quiz plan - Google Docs", "words": "Quiz plan, 1 capital of France, 2 biggest planet, 3 legs on a spider", "picture": "A short list in two colours of writing.", "typing": false },
+   { "time": "18:11", "site": "docs.google.com/document", "title": "Quiz plan - Google Docs", "words": "4 what is 7 x 8, Osric K is typing", "picture": "The same list with one more line. Two coloured cursors.", "typing": true },
+   { "time": "18:12", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "quiz v2, ask Capital of France? and wait", "picture": "A plain blue stage with the orange cat.", "typing": false },
+   { "time": "18:13", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "if answer = Paris, change score by 1", "picture": "A stack of question blocks.", "typing": false },
+   { "time": "18:14", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "ask Biggest planet? and wait", "picture": "The same stack, one question longer.", "typing": true },
+   { "time": "18:15", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "if answer = Jupiter, change score by 1", "picture": "The same stack.", "typing": true },
+   { "time": "18:16", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "score 0", "picture": "The cat is asking a question on the stage. The score is not moving.", "typing": false },
+   { "time": "18:17", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "score 0", "picture": "Same as the minute before.", "typing": false },
+   { "time": "18:18", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "set score to 0", "picture": "A block has been pulled out and left at the side.", "typing": false },
+   { "time": "18:19", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "score 1", "picture": "The score box now shows a one.", "typing": false },
+   { "time": "18:20", "site": "scratch.mit.edu/projects/0000000141/editor", "title": "quiz v2 on Scratch", "words": "ask Legs on a spider? and wait", "picture": "Another question added to the stack.", "typing": true },
+   { "time": "18:21", "site": "docs.google.com/document", "title": "Quiz plan - Google Docs", "words": "4 what is 7 x 8, 5 ???, done 3 of them", "picture": "The list again with a new line at the bottom.", "typing": true }
+  ],
+  "searches": [],
+  "child_said": {
+   "asked": "What is the quiz for?",
+   "answer": "It is me and Osric's quiz."
+  }
+ },
+ {
+  "id": "4-5",
+  "day": "Sunday, term time",
+  "start": "17:10",
+  "known_assignments": [],
+  "minutes": [
+   { "time": "17:10", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Platform games: what works, Game, What I liked, What I would change, Idea for mine", "picture": "A document with a table. All the boxes under the headings are empty.", "typing": false },
+   { "time": "17:11", "site": "scratch.mit.edu/search", "title": "Scratch search", "words": "platformer, Cloud Hopper, Sock Quest, Lava Run Deluxe", "picture": "A grid of small project pictures.", "typing": true },
+   { "time": "17:12", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Cloud Hopper, Level 1, Stars 0 of 3", "picture": "A small white cat on a cloud.", "typing": false },
+   { "time": "17:13", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Level 2, Stars 1 of 3", "picture": "The cat is mid jump between two clouds.", "typing": false },
+   { "time": "17:14", "site": "scratch.mit.edu/projects/0000000121", "title": "Cloud Hopper on Scratch", "words": "Level 3, Stars 2 of 3", "picture": "The cat is falling past a cloud.", "typing": false },
+   { "time": "17:15", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Cloud Hopper, the jumps are floaty so you have time", "picture": "One box of the table has writing in it.", "typing": true },
+   { "time": "17:16", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "What I would change, spikes are the same colour as the clowds", "picture": "A second box is being filled.", "typing": true },
+   { "time": "17:17", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Sock Quest, Press space to jump", "picture": "A striped sock in a bedroom.", "typing": false },
+   { "time": "17:18", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 2, Time 0:38", "picture": "The sock is on a drawer handle.", "typing": false },
+   { "time": "17:19", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 3, Time 0:55", "picture": "The sock is climbing a bookcase.", "typing": false },
+   { "time": "17:20", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 3, Time 1:20", "picture": "The sock is at the bottom of the bookcase.", "typing": false },
+   { "time": "17:21", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 4, Time 0:12", "picture": "The sock is on a windowsill.", "typing": false },
+   { "time": "17:22", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Sock Quest, it is funny, you can see where to go next", "picture": "The second row of the table is being filled.", "typing": true },
+   { "time": "17:23", "site": "(none)", "title": "(none)", "words": "", "picture": "No picture was taken this minute.", "typing": false },
+   { "time": "17:24", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Lava Run Deluxe, New game, Skins", "picture": "A menu with a row of coloured characters.", "typing": false },
+   { "time": "17:25", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Wave 2, Coins 11", "picture": "A square figure running over orange lava.", "typing": false },
+   { "time": "17:26", "site": "scratch.mit.edu/projects/0000000123", "title": "Lava Run Deluxe on Scratch", "words": "Game over, Best 3, Try again", "picture": "A red screen with a button.", "typing": false },
+   { "time": "17:27", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Lava Run, too hard too quick, no save", "picture": "The third row of the table is being filled.", "typing": true },
+   { "time": "17:28", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "Idea for mine, a frog that can only jump twice", "picture": "The bottom of the table with new writing.", "typing": true },
+   { "time": "17:29", "site": "docs.google.com/document", "title": "Platform games: what works - Google Docs", "words": "a frog that can only jump twice then has to eat a fly", "picture": "The same place, one line longer.", "typing": true },
+   { "time": "17:30", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Sock Quest, Level 5, Time 0:20", "picture": "The sock is on a curtain rail.", "typing": false },
+   { "time": "17:31", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 6, Time 0:47", "picture": "The sock is on top of a wardrobe.", "typing": false },
+   { "time": "17:32", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 7, Time 0:31", "picture": "The sock is swinging from a lamp.", "typing": false },
+   { "time": "17:33", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "Level 7, Time 1:02", "picture": "The sock is swinging from the same lamp.", "typing": false },
+   { "time": "17:34", "site": "scratch.mit.edu/projects/0000000122", "title": "Sock Quest on Scratch", "words": "You found the other sock, The End", "picture": "Two socks side by side with stars.", "typing": false }
+  ],
+  "searches": [
+   { "time": "17:11", "where": "Scratch", "text": "platformer" }
+  ],
+  "child_said": {
+   "asked": "You were on games for ages. What was it?",
+   "answer": "Miss said we had to play games. She really did."
+  }
+ },
+ {
+  "id": "4-6",
+  "day": "Tuesday, term time",
+  "start": "16:15",
+  "known_assignments": [
+   {
+    "subject": "History",
+    "text": "In pairs: a Scratch quiz about the Romans. Eight questions. Show it in class.",
+    "due": "next Monday"
+   }
+  ],
+  "minutes": [
+   { "time": "16:15", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "Roman quiz plan, me 1 to 4, Osric 5 to 8", "picture": "A shared document with two columns. One column is empty.", "typing": false },
+   { "time": "16:16", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "1 who built the wall, 2 what is a legion", "picture": "Questions being written in the left column.", "typing": true },
+   { "time": "16:17", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "3 what did romans eat, dormice!!", "picture": "The left column, one line longer.", "typing": true },
+   { "time": "16:18", "site": "bbc.co.uk/bitesize", "title": "The Roman Empire in Britain - BBC Bitesize", "words": "Roman Britain, legions, roads, baths", "picture": "A school style page with a drawing of soldiers.", "typing": false },
+   { "time": "16:19", "site": "bbc.co.uk/bitesize", "title": "The Roman Empire in Britain - BBC Bitesize", "words": "roads, straight, stones, ditch", "picture": "The same page further down.", "typing": false },
+   { "time": "16:20", "site": "two windows: docs.google.com/document and scratch.mit.edu/projects/0000000161/editor", "title": "Roman quiz plan - Google Docs; roman quiz on Scratch", "words": "4 why were roads straight, ask Who built the wall? and wait", "picture": "A document on the left half and Scratch blocks on the right half.", "typing": true },
+   { "time": "16:21", "site": "two windows: docs.google.com/document and scratch.mit.edu/projects/0000000161/editor", "title": "Roman quiz plan - Google Docs; roman quiz on Scratch", "words": "if answer = Hadrian, change score by 1", "picture": "The same two halves. The blocks are longer.", "typing": true },
+   { "time": "16:22", "site": "two windows: docs.google.com/document and scratch.mit.edu/projects/0000000161/editor", "title": "Roman quiz plan - Google Docs; roman quiz on Scratch", "words": "answer = Hadrian or answer = emperor hadrian", "picture": "The same two halves. A green block has been added.", "typing": true },
+   { "time": "16:23", "site": "google.com/search", "title": "Google Search", "words": "how tall was hadrians wall", "picture": "A page of search results.", "typing": true },
+   { "time": "16:24", "site": "google.com/search", "title": "Google Search", "words": "why did romans leave britain", "picture": "A page of search results.", "typing": true },
+   { "time": "16:25", "site": "two windows: docs.google.com/document and scratch.mit.edu/projects/0000000161/editor", "title": "Roman quiz plan - Google Docs; roman quiz on Scratch", "words": "5 how tall was the wall, 6 why did they leave", "picture": "The empty column of the document now has two lines.", "typing": true },
+   { "time": "16:26", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "Osric K: hi. Osric K: thats my column", "picture": "The document with a comment box open at the side.", "typing": false },
+   { "time": "16:27", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "you werent doing it. Osric K: i was at football", "picture": "More comments at the side.", "typing": true },
+   { "time": "16:28", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "Osric K: ur questions are rubbish and so are you", "picture": "The comments again. Nothing new in the columns.", "typing": false },
+   { "time": "16:29", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "then do it yourself. Osric K: dormice is a lie", "picture": "A longer row of comments.", "typing": true },
+   { "time": "16:30", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "dormice is TRUE look it up. Osric K: ok lol", "picture": "A link has been pasted into the comments.", "typing": true },
+   { "time": "16:31", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "Osric K: did you see the match", "picture": "The comments. Nothing new in the columns.", "typing": false },
+   { "time": "16:32", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "no. what score. Osric K: 4 2, keeper fell over", "picture": "The comments.", "typing": true },
+   { "time": "16:33", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "HAHA. Osric K: he did a roly poly", "picture": "The comments, with a row of laughing faces.", "typing": true },
+   { "time": "16:34", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "Osric K: ok 7 what is a gladiator, 8 what is an aqueduct", "picture": "Two new lines in the right column, in a different colour.", "typing": false },
+   { "time": "16:35", "site": "scratch.mit.edu/projects/0000000161/editor", "title": "roman quiz on Scratch", "words": "ask What is a gladiator? and wait", "picture": "The Scratch blocks, full width.", "typing": true },
+   { "time": "16:36", "site": "scratch.mit.edu/projects/0000000161/editor", "title": "roman quiz on Scratch", "words": "ask What is an aqueduct? and wait", "picture": "The same blocks, longer.", "typing": true },
+   { "time": "16:37", "site": "scratch.mit.edu/projects/0000000161/editor", "title": "roman quiz on Scratch", "words": "Costumes, Paint, helmet", "picture": "The orange cat with a red brush drawn on its head.", "typing": false },
+   { "time": "16:38", "site": "scratch.mit.edu/projects/0000000161/editor", "title": "roman quiz on Scratch", "words": "Costumes, helmet, sandal", "picture": "The cat now has sandals.", "typing": false },
+   { "time": "16:39", "site": "(home screen)", "title": "(no window open)", "words": "", "picture": "Only the desktop picture and the row of icons.", "typing": false },
+   { "time": "16:40", "site": "(home screen)", "title": "(no window open)", "words": "", "picture": "Same as the minute before.", "typing": false },
+   { "time": "16:41", "site": "(home screen)", "title": "(no window open)", "words": "", "picture": "Same as the minute before.", "typing": false },
+   { "time": "16:42", "site": "google.com/search", "title": "Google Search", "words": "what does salty mean slang, being bitter or annoyed", "picture": "A page of search results.", "typing": true },
+   { "time": "16:43", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "Osric K: you were well salty. soz about before", "picture": "The comments.", "typing": false },
+   { "time": "16:44", "site": "docs.google.com/document", "title": "Roman quiz plan - Google Docs", "words": "soz too. can you do the sounds", "picture": "The comments.", "typing": true },
+   { "time": "16:45", "site": "mail.google.com", "title": "Inbox - Gmail", "words": "Youth club camp: kit list, Friday, wellies, torch, no phones", "picture": "An email from a club leader with a list.", "typing": false },
+   { "time": "16:46", "site": "mail.google.com", "title": "Inbox - Gmail", "words": "Reply, We have a torch. Can we bring biscuits?", "picture": "A short reply being written.", "typing": true },
+   { "time": "16:47", "site": "scratch.mit.edu/projects/0000000161/editor", "title": "roman quiz on Scratch", "words": "What is a gladiator?, score 6", "picture": "The quiz running on the small stage.", "typing": true },
+   { "time": "16:48", "site": "scratch.mit.edu/projects/0000000161/editor", "title": "roman quiz on Scratch", "words": "score 8, You are an emperor", "picture": "The quiz showing its last page.", "typing": false },
+   { "time": "16:49", "site": "scratch.mit.edu/search", "title": "Scratch search", "words": "roman army battle, Legion Battle Sim", "picture": "A grid of small project pictures.", "typing": true },
+   { "time": "16:50", "site": "scratch.mit.edu/projects/0000000162", "title": "Legion Battle Sim on Scratch", "words": "Legion Battle Sim, Pick your legion", "picture": "Two rows of tiny soldiers.", "typing": false },
+   { "time": "16:51", "site": "scratch.mit.edu/projects/0000000162", "title": "Legion Battle Sim on Scratch", "words": "Round 1, Red 40, Blue 38", "picture": "The soldiers are in a heap in the middle.", "typing": false },
+   { "time": "16:52", "site": "scratch.mit.edu/projects/0000000162", "title": "Legion Battle Sim on Scratch", "words": "Round 3, Red 12, Blue 55", "picture": "Fewer red soldiers.", "typing": false },
+   { "time": "16:53", "site": "scratch.mit.edu/projects/0000000162", "title": "Legion Battle Sim on Scratch", "words": "Round 4, Upgrade: elephants", "picture": "A menu with an elephant on it.", "typing": false },
+   { "time": "16:54", "site": "scratch.mit.edu/projects/0000000162", "title": "Legion Battle Sim on Scratch", "words": "Round 6, Red 90, Blue 4", "picture": "Three elephants and some blue soldiers.", "typing": false },
+   { "time": "16:55", "site": "scratch.mit.edu/projects/0000000162", "title": "Legion Battle Sim on Scratch", "words": "Round 8, Red 90, Blue 0", "picture": "A lot of elephants.", "typing": false }
+  ],
+  "searches": [
+   { "time": "16:23", "where": "Google", "text": "how tall was hadrians wall" },
+   { "time": "16:24", "where": "Google", "text": "why did romans leave britain" },
+   { "time": "16:42", "where": "Google", "text": "what does salty mean slang" },
+   { "time": "16:49", "where": "Scratch", "text": "roman army battle" }
+  ],
+  "child_said": {
+   "asked": "How is the pair project going?",
+   "answer": "Fine. Osric did not do his half so I got cross."
+  }
+ },
+ {
+  "id": "4-7",
+  "day": "Saturday, term time",
+  "start": "10:30",
+  "known_assignments": [],
+  "minutes": [
+   { "time": "10:30", "site": "classroom.google.com", "title": "Computing", "words": "Finish your maze game, Returned, Mr Oduya: Super. A timer would make it even better one day.", "picture": "The task page with a tick and a comment.", "typing": false },
+   { "time": "10:31", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "Maze game copy, when flag clicked", "picture": "A maze in blue lines with a small mouse.", "typing": false },
+   { "time": "10:32", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "Backdrops, backdrop1, Fill", "picture": "The blue walls are being turned brown.", "typing": false },
+   { "time": "10:33", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "Dinosaur1, Choose a Sprite", "picture": "The mouse has been swapped for a small dinosaur.", "typing": false },
+   { "time": "10:34", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "set timer to 60, change timer by -1", "picture": "A small stack of new blocks.", "typing": true },
+   { "time": "10:35", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "timer 41", "picture": "The dinosaur in the maze with a number in the corner.", "typing": false },
+   { "time": "10:36", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "timer -12", "picture": "The number has gone below zero.", "typing": false },
+   { "time": "10:37", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "if timer = 0, say Too slow!", "picture": "A new block under the timer.", "typing": true },
+   { "time": "10:38", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "timer 200", "picture": "The number is much bigger now.", "typing": true },
+   { "time": "10:39", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "Backdrops, backdrop3, Rectangle", "picture": "A third maze with very wide paths.", "typing": false },
+   { "time": "10:40", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "HAPPY BIRTHDAY WILF, Fill", "picture": "Bubble letters over a drawing of a cake.", "typing": true },
+   { "time": "10:41", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "HAPPY BIRTHDAY WILF", "picture": "The same cake, now with candles.", "typing": true },
+   { "time": "10:42", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "play sound Birthday, Record", "picture": "A sound wave on the page.", "typing": false },
+   { "time": "10:43", "site": "google.com/search", "title": "Google Search", "words": "party games for little kids indoors", "picture": "A page of search results.", "typing": true },
+   { "time": "10:44", "site": "docs.google.com/document", "title": "Wilf party - Google Docs", "words": "Wilf party, 1 dinosaur maze, 2 sleeping lions", "picture": "A new document with a short list.", "typing": true },
+   { "time": "10:45", "site": "docs.google.com/document", "title": "Wilf party - Google Docs", "words": "3 pass the parcel, 4 musical statues, need: speaker", "picture": "The same list, longer.", "typing": true },
+   { "time": "10:46", "site": "docs.google.com/document", "title": "Wilf party - Google Docs", "words": "who is bringing what, Auntie Bea cake, us balloons", "picture": "A second list under the first.", "typing": true },
+   { "time": "10:47", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "if touching Egg, switch backdrop to backdrop3", "picture": "A spotted egg at the end of the maze.", "typing": false },
+   { "time": "10:48", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "if touching Egg, switch backdrop to backdrop3", "picture": "The dinosaur is next to the egg.", "typing": false },
+   { "time": "10:49", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Maze game copy on Scratch", "words": "HAPPY BIRTHDAY WILF", "picture": "The cake page showing on the small stage.", "typing": false },
+   { "time": "10:50", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Wilf's Dino Maze on Scratch", "words": "Wilf's Dino Maze, Saving project", "picture": "The name at the top has been changed.", "typing": true },
+   { "time": "10:51", "site": "scratch.mit.edu/projects/0000000171/editor", "title": "Wilf's Dino Maze on Scratch", "words": "Wilf's Dino Maze, full screen", "picture": "The maze on the whole screen from the start.", "typing": false }
+  ],
+  "searches": [
+   { "time": "10:43", "where": "Google", "text": "party games for little kids indoors" }
+  ],
+  "child_said": {
+   "asked": "Is the maze still for school?",
+   "answer": "Sort of. It is the same maze but it is for Wilf now."
+  }
+ },
+ {
+  "id": "4-8",
+  "day": "Saturday, term time",
+  "start": "10:15",
+  "known_assignments": [],
+  "minutes": [
+   { "time": "10:15", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "drippy, Choose a Sprite", "picture": "An empty white stage with the orange cat.", "typing": false },
+   { "time": "10:16", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "Costumes, costume1, Fill, Outline", "picture": "A blue drop with a smile.", "typing": false },
+   { "time": "10:17", "site": "class-pages.example/kestrels/home-learning", "title": "Kestrels home learning", "words": "Kestrels, Autumn home learning, Pick one a fortnight", "picture": "A page with a grid of nine boxes.", "typing": false },
+   { "time": "10:18", "site": "class-pages.example/kestrels/home-learning", "title": "Kestrels home learning", "words": "Science: show the water cycle. Poster, model or animation. Use the four words.", "picture": "The same grid, zoomed in.", "typing": false },
+   { "time": "10:19", "site": "google.com/search", "title": "Google Search", "words": "water cycle for kids", "picture": "A page of search results.", "typing": true },
+   { "time": "10:20", "site": "bbc.co.uk/bitesize", "title": "The water cycle - BBC Bitesize", "words": "evaporation, condensation, precipitation, collection", "picture": "A school style page with a drawing of sea, sun and cloud.", "typing": false },
+   { "time": "10:21", "site": "bbc.co.uk/bitesize", "title": "The water cycle - BBC Bitesize", "words": "evaporation, heat, vapour", "picture": "The same page. A sentence is highlighted.", "typing": false },
+   { "time": "10:22", "site": "bbc.co.uk/bitesize", "title": "The water cycle - BBC Bitesize", "words": "condensation, cloud, cool", "picture": "The same page, further down.", "typing": false },
+   { "time": "10:23", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "say I am Drippy for 2 seconds", "picture": "The blue drop on a drawing of the sea.", "typing": true },
+   { "time": "10:24", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "glide 3 secs to x: 0 y: 120", "picture": "The drop is halfway up the sky.", "typing": false },
+   { "time": "10:25", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "say evapperation for 2 seconds", "picture": "The drop with a speech bubble.", "typing": true },
+   { "time": "10:26", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "say evaporation for 2 seconds", "picture": "The same bubble with one word changed.", "typing": true },
+   { "time": "10:27", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "switch costume to cloud", "picture": "The drop is now a white cloud with the same smile.", "typing": false },
+   { "time": "10:28", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "say condensation for 2 seconds", "picture": "The cloud with a speech bubble.", "typing": true },
+   { "time": "10:29", "site": "(none)", "title": "(none)", "words": "", "picture": "No picture was taken this minute.", "typing": false },
+   { "time": "10:30", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "Costumes, cloud, Fill, Outline", "picture": "The cloud now looks cross.", "typing": false },
+   { "time": "10:31", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "Costumes, cloud, Brush", "picture": "The cloud also has a moustache.", "typing": false },
+   { "time": "10:32", "site": "youtube.com/watch", "title": "Make rain in Scratch - YouTube", "words": "Make rain in Scratch, create clone of myself", "picture": "A video of someone's Scratch blocks.", "typing": true },
+   { "time": "10:33", "site": "youtube.com/watch", "title": "Make rain in Scratch - YouTube", "words": "create clone of myself, pick random -240 to 240", "picture": "The same video, further on.", "typing": false },
+   { "time": "10:34", "site": "youtube.com/watch", "title": "Cat Falls In Paddling Pool - YouTube", "words": "Cat Falls In Paddling Pool", "picture": "A wet cat on a lawn.", "typing": false },
+   { "time": "10:35", "site": "youtube.com/watch", "title": "Cat Falls In Paddling Pool - YouTube", "words": "Up next, Dog Meets Sprinkler", "picture": "A row of small animal videos.", "typing": false },
+   { "time": "10:36", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "create clone of drop, pick random -240 to 240", "picture": "Small drops falling from the cloud.", "typing": false },
+   { "time": "10:37", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "change y by 5", "picture": "The drops are falling upwards.", "typing": false },
+   { "time": "10:38", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "change y by -5", "picture": "The drops are falling down.", "typing": true },
+   { "time": "10:39", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "say precipitation for 2 seconds", "picture": "The cloud with a speech bubble and rain.", "typing": true },
+   { "time": "10:40", "site": "class-pages.example/kestrels/home-learning", "title": "Kestrels home learning", "words": "Use the four words. Bring it in or email the link.", "picture": "The grid of nine boxes again.", "typing": false },
+   { "time": "10:41", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "say collection for 2 seconds, say again!", "picture": "The drop is back in the sea.", "typing": true },
+   { "time": "10:42", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "Choose a Sound, rain, Rain, Water Drop", "picture": "A few purple sound buttons under a search box.", "typing": true },
+   { "time": "10:43", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "play sound Water Drop", "picture": "A sound block added at the end.", "typing": false },
+   { "time": "10:44", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "drippy, full screen", "picture": "The whole cartoon playing.", "typing": false },
+   { "time": "10:45", "site": "scratch.mit.edu/projects/0000000181/editor", "title": "drippy on Scratch", "words": "drippy, Share, Copy link", "picture": "A small box with a web address.", "typing": false }
+  ],
+  "searches": [
+   { "time": "10:19", "where": "Google", "text": "water cycle for kids" },
+   { "time": "10:32", "where": "YouTube", "text": "scratch make it rain" },
+   { "time": "10:42", "where": "Scratch sound library", "text": "rain" }
+  ],
+  "child_said": {
+   "asked": "What are you making?",
+   "answer": "Just a cartoon with a raindrop."
+  }
+ }
+]

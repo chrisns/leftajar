@@ -1,0 +1,199 @@
+diff --color -ruN -x node_modules -x dist -x shots a/parent/README.md b/parent/README.md
+--- a/parent/README.md	2026-12-22
++++ b/parent/README.md	2026-12-22
+@@ -27,4 +27,4 @@
+ 
+ - Both pages take their words for a gap from `src/words.ts`. Every page left out gets the same ones, in a strip, in a break and inside a minute.
+ - Pictures are joined by page address and time, never because they look alike. Every one can be reached.
+-- Times are the household's, and "now" is the server's. The phone's clock is not used.
++- Times are the household's, and "now" is the server's. The phone's clock is used only to count how long ago that was.
+diff --color -ruN -x node_modules -x dist -x shots a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -1,16 +1,16 @@
+-import { ApiError, isNewer, type Call, type DayView, type LaptopView, type Output, type Overview } from '@leftajar/contract';
++import { ApiError, isNewer, localDate, type Call, type DayView, type LaptopView, type Output, type Overview } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
+ import { html, show, type Html } from './html.ts';
+ import { createPictures, picture, type LoadPicture } from './pictures.ts';
+ import { latestMinute, siteOf } from './strips.ts';
+-import { clock, sayWhen } from './times.ts';
++import { clock, sayDay, sayWhen } from './times.ts';
+ import { createViewer, type Viewer } from './viewer.ts';
+ import { count, pageBroke } from './words.ts';
+ 
+ export type ParentPage = { root: HTMLElement; call: Call; loadPicture: LoadPicture; /** Said across the top. For the practice page. */ banner?: string };
+ type Child = Overview['children'][number];
+ type State = {
+-  overview: Overview; /** This page's own clock when the overview came, to count on from serverTime. */ fetched: number;
++  overview: Overview; /** The phone's clock when the overview came, only to count on from serverTime. performance.now() can stop while a phone sleeps. */ fetched: number;
+   /** null follows today, past midnight as well. */
+   date: string | null;
+   days: Map<string, DayView>; todays: Map<string, DayView>;
+@@ -70,16 +70,26 @@
+   function signedIn(overview: Overview): void {
+     const pictures = createPictures(options.loadPicture);
+     const viewer: Viewer = createViewer(root, pictures);
+-    const state: State = { overview, fetched: performance.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false };
++    const state: State = { overview, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false };
+     const ending = new AbortController();
+     const { signal } = ending;
+     let turn = 0;
+     stop = () => { ending.abort(); clearInterval(timer); viewer.remove(); pictures.forget(); if (joining.open) joining.close(); stop = () => undefined; };
+ 
+     const draw = (): void => {
+-      try { show(page, html`${bannerLine}${home(state)}`); pictures.fillIn(page); }
++      try { turnTheDay(); show(page, html`${bannerLine}${home(state)}`); pictures.fillIn(page); }
+       catch (error) { console.error(error); show(page, html`<main><p class="alarm" role="alert">${pageBroke}</p></main>`); }
+     };
++    /** Midnight passes with home out of reach too. What was today's is then yesterday's, here and in an open picture. */
++    function turnTheDay(): void {
++      const today = dateOf(nowOf(state), zoneOf(state));
++      for (const views of [state.days, state.todays]) for (const [childId, day] of views) {
++        if (day.today >= today) continue;
++        const older = { ...day, today };
++        views.set(childId, older);
++        viewer.refresh(older);
++      }
++    }
+     async function refresh(first = false): Promise<void> {
+       const mine = ++turn;
+       const { date } = state;
+@@ -90,7 +100,7 @@
+         const [days, todays] = await Promise.all([read(date), date ? read(null) : []]);
+         if (mine !== turn) return; // another day was asked for meanwhile
+         Object.assign(state, { overview: latest, lost: false, moving: false, days: new Map(latest.children.map((c, i) => [c.childId, days[i]!])) });
+-        if (!first) state.fetched = performance.now();
++        if (!first) state.fetched = Date.now();
+         const fresh = date ? todays : days;
+         state.todays = new Map(latest.children.map((c, i) => [c.childId, fresh[i]!]));
+         for (const day of [...days, ...todays]) viewer.refresh(day);
+@@ -103,7 +113,11 @@
+       draw();
+     }
+     const timer = setInterval(() => { if (!document.hidden) void refresh(); }, everyMinute);
+-    document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); }, { signal });
++    document.addEventListener('visibilitychange', () => {
++      if (document.hidden) return;
++      draw(); // so the ages are right before home answers
++      void refresh();
++    }, { signal });
+     draw();
+     void refresh(true);
+ 
+@@ -149,15 +163,23 @@
+ 
+ /** Every day comes with the household's. Before the first arrives, the phone's own will do. */
+ const zoneOf = ({ days }: State): string => [...days.values()][0]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
++/** The server's time, counted on by the phone's clock. */
++const nowOf = ({ overview, fetched }: State): number => Date.parse(overview.serverTime) + Date.now() - fetched;
++const dateOf = (ms: number, zone: string): string => localDate(new Date(ms).toISOString(), zone);
++/** "21:00", or "21:00 (Yesterday)" once that day is over. */
++const clockAndDay = (instant: string, today: string, zone: string): string => {
++  const date = localDate(instant, zone);
++  return clock(instant, zone) + (date === today ? '' : ` (${sayDay(date, today)})`);
++};
+ 
+ function home(state: State): Html {
+   const { overview, days, lost, moving } = state;
+-  const now = Date.parse(overview.serverTime) + performance.now() - state.fetched;
++  const now = nowOf(state);
+   const zone = zoneOf(state);
+   const views = [...days.values()];
+   const shown = views[0];
+   return html`<main>
+-    ${lost && html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${clock(overview.serverTime, zone)}. <button data-do="again">Try again</button></p>`}
++    ${lost && html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${clockAndDay(overview.serverTime, dateOf(now, zone), zone)}. <button data-do="again">Try again</button></p>`}
+     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
+     <div class="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+@@ -176,14 +198,15 @@
+ function nowCard(child: Child, { todays }: State, now: number, zone: string): Html {
+   const day = todays.get(child.childId);
+   const last = day && latestMinute(day);
++  const taken = last && clockAndDay(last.minute.at, day.today, zone);
+   const laptopId = last && day.laptops.find((l) => l.minutes.some((m) => m.id === last.key))?.deviceId;
+   const heard = child.laptops.map((l) => l.lastHeardAt).filter((t) => t !== null).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
+   return html`<section class="card" data-key="${child.childId}" aria-label="${child.name} now"><h1>${child.name}</h1>
+     <p class="heard">${child.laptops.length === 0 ? 'No laptop joined' : heard ? html`Last heard from <b>${sayWhen(heard, now, zone)}</b>` : 'Not heard from yet'}</p>
+     ${last && laptopId
+-      ? html`<button class="latest" data-do="open" data-today data-where="${child.childId}/${laptopId}" data-stop="${last.key}" aria-label="${child.name}'s latest picture, ${clock(last.minute.at, zone)}">
+-          ${picture(last.main.picture.id, 'full')}<span><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small><small>${clock(last.minute.at, zone)}</small></span></button>`
+-      : html`<p class="none">No pictures yet today</p>`}
++      ? html`<button class="latest" data-do="open" data-today data-where="${child.childId}/${laptopId}" data-stop="${last.key}" aria-label="${child.name}'s latest picture, ${taken}">
++          ${picture(last.main.picture.id, 'full')}<span><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small><small>${taken}</small></span></button>`
++      : html`<p class="none">${day && day.localDate !== day.today ? 'Pictures not loaded yet' : 'No pictures yet today'}</p>`}
+     ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are not working</p>`}</section>`;
+ }
+ 
+diff --color -ruN -x node_modules -x dist -x shots a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -281,6 +281,55 @@
+   await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
+   assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
+ });
++await check('the phone slept past midnight and home is out of reach: last night is not "Today"', {
++  before: (home) => { home.overview.serverTime = '2026-12-22T21:00:20Z'; for (const child of home.overview.children) child.laptops[0]!.lastHeardAt = '2026-12-22T21:00:01Z'; },
++  expect: /502/,
++}, async (page, home) => {
++  const juniper = page.getByRole('region', { name: 'Juniper now' });
++  await juniper.getByText('just now').waitFor();
++  await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
++  await button(page, /^16:41, Lava castle/).click(); // left open for the night
++  await viewer(page).getByText('Today').waitFor();
++  home.down = true;
++  // To 07:30 on the phone's clock and not at all on performance.now(), as on a phone asleep.
++  const words = await page.evaluate(() => {
++    const real = Date.now.bind(Date);
++    Date.now = () => real() + 10.5 * 3_600_000;
++    document.dispatchEvent(new Event('visibilitychange'));
++    return document.body.innerText;
++  });
++  assert.deepEqual(words.match(/.*(\btoday\b|just now).*/gi), null); // even before home fails to answer
++  await page.getByText('Cannot reach home. This is how things were at 21:00 (Yesterday).').waitFor();
++  await viewer(page).getByText('Yesterday').waitFor();
++  await button(page, 'Close').click();
++  await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
++  await juniper.getByText('Last heard from Yesterday at 21:00').waitFor();
++  await juniper.getByText('16:41 (Yesterday)').waitFor();
++  await page.getByRole('button', { name: "Juniper's latest picture, 16:41 (Yesterday)" }).waitFor();
++  assert.deepEqual((await page.locator('body').innerText()).match(/.*(\btoday\b|just now).*/gi), null);
++  await page.evaluate(() => { scrollTo(0, 0); });
++  await audit(page);
++  await shot(page, 'slept-phone');
++  // The way to today stays open, and it works once home is back.
++  home.down = false;
++  await button(page, 'Day after').click();
++  await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
++  assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
++});
++const bare = (home: Pretend): void => {
++  home.days = {};
++  for (const child of home.overview.children) child.laptops = [];
++  home.overview.children[1]!.laptops = [{ deviceId: 'new', name: 'New laptop', version: '0.1.0', lastHeardAt: null, lastPictureAt: null, waiting: 0, picturesFailing: false }];
++};
++await check('the phone slept past midnight on a day with no pictures', { before: bare, expect: /502/ }, async (page, home) => {
++  await page.getByText('No pictures yet today').first().waitFor();
++  home.down = true;
++  await page.evaluate(() => { const real = Date.now.bind(Date); Date.now = () => real() + 15 * 3_600_000; document.dispatchEvent(new Event('visibilitychange')); });
++  await page.getByText('Cannot reach home. This is how things were at 16:42 (Yesterday).').waitFor();
++  assert.equal(await page.getByText('Pictures not loaded yet').count(), 2);
++  assert.equal(await page.getByText('No pictures on this day.').count(), 2);
++  assert.equal(await page.getByText(/yet today/).count(), 0);
++});
+ await check('home is out of reach from the start', { signIn: false, before: (home) => { home.down = true; }, expect: /502/ }, async (page, home) => {
+   await page.getByRole('heading', { name: 'Cannot reach home' }).waitFor();
+   await audit(page);
+@@ -303,11 +352,6 @@
+   await button(page, /^16:41, /).first().click();
+   await viewer(page).getByText('This picture could not be opened').waitFor();
+ });
+-const bare = (home: Pretend): void => {
+-  home.days = {};
+-  for (const child of home.overview.children) child.laptops = [];
+-  home.overview.children[1]!.laptops = [{ deviceId: 'new', name: 'New laptop', version: '0.1.0', lastHeardAt: null, lastPictureAt: null, waiting: 0, picturesFailing: false }];
+-};
+ await check('the first evening, with nothing yet', { before: bare }, async (page) => {
+   await page.getByText('No laptop joined').waitFor();
+   await page.getByText('Not heard from yet').waitFor();

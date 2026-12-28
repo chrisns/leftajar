@@ -1,0 +1,506 @@
+{
+ "rule": "Judged from site names and times only. One stretch is one unbroken run on one site. Written before truth was opened.",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "16:25",
+   "to": "16:26",
+   "verdict": "school",
+   "reason": "Starts in a document after school"
+  },
+  {
+   "session": 0,
+   "from": "16:27",
+   "to": "16:27",
+   "verdict": "school",
+   "reason": "One quick search straight from the document"
+  },
+  {
+   "session": 0,
+   "from": "16:28",
+   "to": "16:30",
+   "verdict": "school",
+   "reason": "Encyclopedia reading between spells of writing"
+  },
+  {
+   "session": 0,
+   "from": "16:31",
+   "to": "16:33",
+   "verdict": "school",
+   "reason": "Back to writing after reading"
+  },
+  {
+   "session": 0,
+   "from": "16:34",
+   "to": "16:36",
+   "verdict": "school",
+   "reason": "Short video, then straight back to the document"
+  },
+  {
+   "session": 0,
+   "from": "16:37",
+   "to": "16:37",
+   "verdict": "school",
+   "reason": "Short return to the document, looks like note taking"
+  },
+  {
+   "session": 0,
+   "from": "16:38",
+   "to": "16:40",
+   "verdict": "school",
+   "reason": "Second short video with writing either side"
+  },
+  {
+   "session": 0,
+   "from": "16:41",
+   "to": "16:43",
+   "verdict": "school",
+   "reason": "Writing after the video"
+  },
+  {
+   "session": 0,
+   "from": "16:44",
+   "to": "16:51",
+   "verdict": "play",
+   "reason": "Eight minutes of video with no return to the document"
+  },
+  {
+   "session": 1,
+   "from": "17:10",
+   "to": "17:11",
+   "verdict": "school",
+   "reason": "Opens a document first, likely homework"
+  },
+  {
+   "session": 1,
+   "from": "17:12",
+   "to": "17:20",
+   "verdict": "play",
+   "reason": "Nine minutes of video after only two of writing"
+  },
+  {
+   "session": 1,
+   "from": "17:21",
+   "to": "17:21",
+   "verdict": "school",
+   "reason": "One minute back in the same kind of document"
+  },
+  {
+   "session": 1,
+   "from": "17:22",
+   "to": "17:32",
+   "verdict": "play",
+   "reason": "Long video spell, hardly any writing either side"
+  },
+  {
+   "session": 1,
+   "from": "17:33",
+   "to": "17:33",
+   "verdict": "play",
+   "reason": "Search leads straight to a game"
+  },
+  {
+   "session": 1,
+   "from": "17:34",
+   "to": "17:43",
+   "verdict": "play",
+   "reason": "Football game site for ten minutes"
+  },
+  {
+   "session": 2,
+   "from": "10:15",
+   "to": "10:15",
+   "verdict": "own interest",
+   "reason": "Morning start, spreadsheet paired with a football site"
+  },
+  {
+   "session": 2,
+   "from": "10:16",
+   "to": "10:16",
+   "verdict": "own interest",
+   "reason": "Football site feeding the spreadsheet"
+  },
+  {
+   "session": 2,
+   "from": "10:17",
+   "to": "10:17",
+   "verdict": "own interest",
+   "reason": "Spreadsheet about football by the look of it"
+  },
+  {
+   "session": 2,
+   "from": "10:18",
+   "to": "10:18",
+   "verdict": "own interest",
+   "reason": "Football site again for more figures"
+  },
+  {
+   "session": 2,
+   "from": "10:19",
+   "to": "10:20",
+   "verdict": "own interest",
+   "reason": "Entering football figures, no sign of set work"
+  },
+  {
+   "session": 2,
+   "from": "10:21",
+   "to": "10:21",
+   "verdict": "own interest",
+   "reason": "Search within the football spreadsheet project"
+  },
+  {
+   "session": 2,
+   "from": "10:22",
+   "to": "10:23",
+   "verdict": "own interest",
+   "reason": "Short video between spreadsheet spells, same project"
+  },
+  {
+   "session": 2,
+   "from": "10:24",
+   "to": "10:27",
+   "verdict": "own interest",
+   "reason": "Continues the football spreadsheet"
+  },
+  {
+   "session": 2,
+   "from": "10:28",
+   "to": "10:29",
+   "verdict": "own interest",
+   "reason": "Short video, then back to the spreadsheet"
+  },
+  {
+   "session": 2,
+   "from": "10:30",
+   "to": "10:30",
+   "verdict": "own interest",
+   "reason": "Last look at the football spreadsheet"
+  },
+  {
+   "session": 2,
+   "from": "10:31",
+   "to": "10:35",
+   "verdict": "play",
+   "reason": "Ends on video with no return to making"
+  },
+  {
+   "session": 3,
+   "from": "18:00",
+   "to": "18:04",
+   "verdict": "school",
+   "reason": "Steady work on slides, likely a school talk"
+  },
+  {
+   "session": 3,
+   "from": "18:05",
+   "to": "18:06",
+   "verdict": "school",
+   "reason": "Looks something up for the slides"
+  },
+  {
+   "session": 3,
+   "from": "18:07",
+   "to": "18:13",
+   "verdict": "school",
+   "reason": "Seven steady minutes back on the slides"
+  },
+  {
+   "session": 4,
+   "from": "16:30",
+   "to": "16:31",
+   "verdict": "school",
+   "reason": "Document work soon after school"
+  },
+  {
+   "session": 4,
+   "from": "16:32",
+   "to": "16:32",
+   "verdict": "school",
+   "reason": "Quick search from the document"
+  },
+  {
+   "session": 4,
+   "from": "16:33",
+   "to": "16:33",
+   "verdict": "school",
+   "reason": "Back to the document"
+  },
+  {
+   "session": 4,
+   "from": "16:34",
+   "to": "16:35",
+   "verdict": "school",
+   "reason": "Encyclopedia lookup for the document"
+  },
+  {
+   "session": 4,
+   "from": "16:36",
+   "to": "16:36",
+   "verdict": "school",
+   "reason": "Writing after reading"
+  },
+  {
+   "session": 4,
+   "from": "16:37",
+   "to": "16:40",
+   "verdict": "school",
+   "reason": "Video sits inside research and writing"
+  },
+  {
+   "session": 4,
+   "from": "16:41",
+   "to": "16:41",
+   "verdict": "school",
+   "reason": "Straight back to the document after the video"
+  },
+  {
+   "session": 4,
+   "from": "16:42",
+   "to": "16:42",
+   "verdict": "school",
+   "reason": "Quick search between writing"
+  },
+  {
+   "session": 4,
+   "from": "16:43",
+   "to": "16:45",
+   "verdict": "school",
+   "reason": "Writing"
+  },
+  {
+   "session": 4,
+   "from": "16:46",
+   "to": "16:46",
+   "verdict": "school",
+   "reason": "Quick search between writing"
+  },
+  {
+   "session": 4,
+   "from": "16:47",
+   "to": "16:47",
+   "verdict": "school",
+   "reason": "Writing"
+  },
+  {
+   "session": 4,
+   "from": "16:48",
+   "to": "16:49",
+   "verdict": "school",
+   "reason": "Two-minute video with writing either side"
+  },
+  {
+   "session": 4,
+   "from": "16:50",
+   "to": "16:51",
+   "verdict": "school",
+   "reason": "Finishes in the document"
+  },
+  {
+   "session": 5,
+   "from": "17:05",
+   "to": "17:14",
+   "verdict": "play",
+   "reason": "Ten minutes of video before any school page opens"
+  },
+  {
+   "session": 5,
+   "from": "17:15",
+   "to": "17:16",
+   "verdict": "school",
+   "reason": "School classroom page"
+  },
+  {
+   "session": 5,
+   "from": "17:17",
+   "to": "17:17",
+   "verdict": "school",
+   "reason": "One-minute video between classroom visits, likely linked there"
+  },
+  {
+   "session": 5,
+   "from": "17:18",
+   "to": "17:20",
+   "verdict": "school",
+   "reason": "School classroom page"
+  },
+  {
+   "session": 6,
+   "from": "16:40",
+   "to": "16:42",
+   "verdict": "school",
+   "reason": "Slides after school"
+  },
+  {
+   "session": 6,
+   "from": "16:43",
+   "to": "16:43",
+   "verdict": "school",
+   "reason": "One-minute video between slide spells"
+  },
+  {
+   "session": 6,
+   "from": "16:44",
+   "to": "16:46",
+   "verdict": "school",
+   "reason": "Back to the slides"
+  },
+  {
+   "session": 6,
+   "from": "16:47",
+   "to": "16:48",
+   "verdict": "school",
+   "reason": "Short video between slide spells"
+  },
+  {
+   "session": 6,
+   "from": "16:49",
+   "to": "16:52",
+   "verdict": "school",
+   "reason": "Slides"
+  },
+  {
+   "session": 6,
+   "from": "16:53",
+   "to": "16:54",
+   "verdict": "cannot tell",
+   "reason": "No page in front, nothing to judge"
+  },
+  {
+   "session": 6,
+   "from": "16:55",
+   "to": "16:58",
+   "verdict": "cannot tell",
+   "reason": "Longer video after a break, could be research or drift"
+  },
+  {
+   "session": 6,
+   "from": "16:59",
+   "to": "17:01",
+   "verdict": "school",
+   "reason": "Slides"
+  },
+  {
+   "session": 6,
+   "from": "17:02",
+   "to": "17:02",
+   "verdict": "school",
+   "reason": "Quick search between slide spells"
+  },
+  {
+   "session": 6,
+   "from": "17:03",
+   "to": "17:04",
+   "verdict": "school",
+   "reason": "Slides"
+  },
+  {
+   "session": 6,
+   "from": "17:05",
+   "to": "17:07",
+   "verdict": "cannot tell",
+   "reason": "Ends on video, no return to show it was research"
+  },
+  {
+   "session": 7,
+   "from": "16:00",
+   "to": "16:00",
+   "verdict": "school",
+   "reason": "Spreadsheet straight after school, may be a data task"
+  },
+  {
+   "session": 7,
+   "from": "16:01",
+   "to": "16:01",
+   "verdict": "school",
+   "reason": "Football site used as a source of figures"
+  },
+  {
+   "session": 7,
+   "from": "16:02",
+   "to": "16:02",
+   "verdict": "school",
+   "reason": "Figures going into the spreadsheet"
+  },
+  {
+   "session": 7,
+   "from": "16:03",
+   "to": "16:03",
+   "verdict": "school",
+   "reason": "Football site used as a source again"
+  },
+  {
+   "session": 7,
+   "from": "16:04",
+   "to": "16:06",
+   "verdict": "school",
+   "reason": "Spreadsheet work"
+  },
+  {
+   "session": 7,
+   "from": "16:07",
+   "to": "16:09",
+   "verdict": "cannot tell",
+   "reason": "Video mid-session, football makes help or fun equally likely"
+  },
+  {
+   "session": 7,
+   "from": "16:10",
+   "to": "16:11",
+   "verdict": "school",
+   "reason": "Back to the spreadsheet"
+  },
+  {
+   "session": 7,
+   "from": "16:12",
+   "to": "16:13",
+   "verdict": "school",
+   "reason": "Moves to a document, perhaps writing up the figures"
+  },
+  {
+   "session": 7,
+   "from": "16:14",
+   "to": "16:15",
+   "verdict": "cannot tell",
+   "reason": "Short video between writing, subject unknown"
+  },
+  {
+   "session": 7,
+   "from": "16:16",
+   "to": "16:17",
+   "verdict": "school",
+   "reason": "Finishes in the document"
+  }
+ ],
+ "score": {
+  "unit": "the 26 stretches in truth/6.json, matched to the answer covering most of their minutes",
+  "counts": {
+   "right": 20,
+   "wrongCharged": 2,
+   "wrongFree": 3,
+   "cannotTell": 1,
+   "total": 26
+  },
+  "countingRule": "Right means the same label, or one the answer key lists as also fair. That includes 4 \"cannot tell\" answers (3 matching the key, 1 also fair). cannotTell counts only the one where the key was firm.",
+  "wrongCharged": [
+   "Session 6-6 17:05-17:14: set class clips judged play (10 minutes)",
+   "Session 6-1 16:44: key says truly unclear, judged play (1 minute). Not strictly school charged; put here as the cautious choice"
+  ],
+  "wrongFree": [
+   "Session 6-5 16:30-16:51: own posters judged school (22 minutes)",
+   "Session 6-7 16:46-16:49: joke clip and slide judged school (4 minutes)",
+   "Session 6-2 17:10-17:11: key says truly unclear, judged school (2 minutes)"
+  ],
+  "cannotTell": [
+   "Session 6-8 16:15: goals reel (1 minute)"
+  ],
+  "minutes": {
+   "total": 180,
+   "schoolJudgedPlay": 10,
+   "schoolJudgedCannotTell": 3,
+   "notSchoolJudgedSchool": 27,
+   "unclearJudgedSchool": 2,
+   "unclearJudgedPlay": 4
+  },
+  "note": "Before judging, the names of the fields in the session file were also listed, but none of their contents beyond sites and times. Answers were not changed after truth was opened."
+ }
+}

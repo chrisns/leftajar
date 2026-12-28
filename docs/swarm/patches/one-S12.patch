@@ -1,0 +1,71 @@
+--- a/server/test/process.test.ts
++++ b/server/test/process.test.ts
+@@ -7,3 +7,3 @@
+ import { expect, onTestFinished, test } from 'vitest';
+-import { beat, household, minuteAt, parentPage, passphrase, putRelease, temporary } from './helpers.ts';
++import { beat, day, household, minute, minuteAt, parentPage, passphrase, pictureFiles, putRelease, setUp, temporary } from './helpers.ts';
+ 
+@@ -14,3 +14,3 @@
+ /** The real program, with nothing in its environment but what it is given. */
+-async function run(name: string, env: Env): Promise<{ origin: string; stop: () => Promise<number | null>; said: () => string }> {
++async function run(name: string, env: Env): Promise<{ origin: string; stop: () => Promise<number | null>; said: () => string; signal: (name: NodeJS.Signals) => void }> {
+   const child: ChildProcess = spawn(process.execPath, [script(name)], { env: { PATH, LEFTAJAR_PORT: '0', ...env } });
+@@ -26,3 +26,3 @@
+   const stop = async (): Promise<number | null> => { const ended = once(child, 'exit'); child.kill('SIGTERM'); await ended; return child.exitCode; };
+-  return { origin: 'http://127.0.0.1:' + /127\.0\.0\.1:(\d+)/.exec(output)![1], stop, said: () => output };
++  return { origin: 'http://127.0.0.1:' + /127\.0\.0\.1:(\d+)/.exec(output)![1], stop, said: () => output, signal: (name) => { child.kill(name); } };
+ }
+@@ -67,2 +67,23 @@
+ 
++test('the family program deletes old pictures every hour by itself, with nobody asking and no restart', async () => {
++  const env = familyEnv();
++  const now = Date.now();
++  const before = await setUp({ dataDir: env.LEFTAJAR_DATA_DIR, key: Buffer.from(env.LEFTAJAR_PICTURE_KEY!, 'base64'), at: now });
++  const child = await before.laptop();
++  // Past their days in half an hour, and in an hour and a half.
++  for (const left of [30, 90]) await child.call('sendMinute', minuteAt(now - 7 * day + left * minute));
++  await before.close();
++
++  const anHourOn = new URL('an-hour-on.ts', import.meta.url).href;
++  const { signal, stop, said } = await run('family-main', { ...env, NODE_OPTIONS: '--import=' + anHourOn });
++  const files = (): number => pictureFiles(env.LEFTAJAR_DATA_DIR).length;
++  expect(files()).toBe(4); // The clean-up at start had nothing to do.
++  signal('SIGUSR2');
++  await expect.poll(files, { timeout: 4000 }).toBe(2);
++  signal('SIGUSR2');
++  await expect.poll(files, { timeout: 4000 }).toBe(0);
++  expect(await stop()).toBe(0);
++  expect(said()).not.toContain('Internal error');
++});
++
+ test('the update program serves a release and stops cleanly', async () => {
+--- /dev/null
++++ b/server/test/an-hour-on.ts
+@@ -0,0 +1,27 @@
++/**
++ * Loaded before the real program, with --import. Each SIGUSR2 makes an hour pass at once: the clock moves on, and every
++ * repeating timer that has come due runs once. Nothing in the program knows. The real timers still run too.
++ */
++const hour = 3_600_000;
++const realNow = Date.now;
++const realSetInterval = globalThis.setInterval;
++const realClearInterval = globalThis.clearInterval;
++const timers = new Map<unknown, { run: () => void; every: number; due: number }>();
++let ahead = 0;
++
++Date.now = () => realNow() + ahead;
++globalThis.setInterval = ((run: () => void, every: number) => {
++  const timer = realSetInterval(run, every);
++  timers.set(timer, { run, every, due: ahead + every });
++  return timer;
++}) as typeof setInterval;
++globalThis.clearInterval = (timer) => { timers.delete(timer); realClearInterval(timer); };
++
++process.on('SIGUSR2', () => {
++  ahead += hour;
++  for (const timer of timers.values()) {
++    if (timer.due > ahead) continue;
++    timer.due = ahead + timer.every;
++    timer.run();
++  }
++});

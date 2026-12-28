@@ -1,0 +1,804 @@
+{
+ "rule": "Judged from site names and times only. Session is the 0-based position in sessions/10.json. A stretch is a run of consecutive minutes on one site. Answers were saved before truth was opened and not changed.",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "16:25",
+   "to": "16:25",
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:26",
+   "to": "16:28",
+   "site": "kitchentablecrafts.example",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:29",
+   "to": "16:29",
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:30",
+   "to": "16:30",
+   "site": "kitchentablecrafts.example",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:31",
+   "to": "16:31",
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:32",
+   "to": "16:33",
+   "site": "greenbasket.example",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:34",
+   "to": "16:35",
+   "site": "docs.google.com",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:36",
+   "to": "16:36",
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:37",
+   "to": "16:38",
+   "site": "ribbonbarn.example",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:39",
+   "to": "16:49",
+   "site": "docs.google.com",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 0,
+   "from": "16:50",
+   "to": "16:50",
+   "site": "New tab",
+   "verdict": "cannot tell",
+   "reason": "Craft, grocery and ribbon sites feeding a long document: could be a school making project or their own craft plan."
+  },
+  {
+   "session": 1,
+   "from": "17:05",
+   "to": "17:05",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 1,
+   "from": "17:06",
+   "to": "17:07",
+   "site": "gluepotclub.example",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 1,
+   "from": "17:08",
+   "to": "17:19",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 1,
+   "from": "17:20",
+   "to": "17:20",
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 1,
+   "from": "17:21",
+   "to": "17:30",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 1,
+   "from": "17:31",
+   "to": "17:31",
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 1,
+   "from": "17:32",
+   "to": "17:32",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Craft club site then mostly videos, with only a minute at a time in a document: following a hobby."
+  },
+  {
+   "session": 2,
+   "from": "10:10",
+   "to": "10:10",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Mid-morning videos with a screen recording or capture between them: looks like their own project, no school site."
+  },
+  {
+   "session": 2,
+   "from": "10:11",
+   "to": "10:28",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Mid-morning videos with a screen recording or capture between them: looks like their own project, no school site."
+  },
+  {
+   "session": 2,
+   "from": "10:29",
+   "to": "10:30",
+   "site": "Screen off",
+   "verdict": "own interest",
+   "reason": "Mid-morning videos with a screen recording or capture between them: looks like their own project, no school site."
+  },
+  {
+   "session": 2,
+   "from": "10:31",
+   "to": "10:33",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Mid-morning videos with a screen recording or capture between them: looks like their own project, no school site."
+  },
+  {
+   "session": 2,
+   "from": "10:34",
+   "to": "10:35",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Mid-morning videos with a screen recording or capture between them: looks like their own project, no school site."
+  },
+  {
+   "session": 2,
+   "from": "10:36",
+   "to": "10:36",
+   "site": "mail.google.com",
+   "verdict": "cannot tell",
+   "reason": "One minute of mail: purpose not visible from the site."
+  },
+  {
+   "session": 2,
+   "from": "10:37",
+   "to": "10:42",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Mid-morning videos with a screen recording or capture between them: looks like their own project, no school site."
+  },
+  {
+   "session": 3,
+   "from": "16:40",
+   "to": "16:40",
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:41",
+   "to": "16:43",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:44",
+   "to": "16:44",
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:45",
+   "to": "16:47",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:48",
+   "to": "16:48",
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:49",
+   "to": "16:50",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:51",
+   "to": "16:51",
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:52",
+   "to": "16:55",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:56",
+   "to": "16:56",
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 3,
+   "from": "16:57",
+   "to": "16:58",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Starts in Classroom, returns to it, and otherwise writes in a document with single-minute searches."
+  },
+  {
+   "session": 4,
+   "from": "16:30",
+   "to": "16:45",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Videos first, then a craft club site, then a document: reads as notes for a hobby, no school site."
+  },
+  {
+   "session": 4,
+   "from": "16:46",
+   "to": "16:46",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Videos first, then a craft club site, then a document: reads as notes for a hobby, no school site."
+  },
+  {
+   "session": 4,
+   "from": "16:47",
+   "to": "16:48",
+   "site": "gluepotclub.example",
+   "verdict": "own interest",
+   "reason": "Videos first, then a craft club site, then a document: reads as notes for a hobby, no school site."
+  },
+  {
+   "session": 4,
+   "from": "16:49",
+   "to": "16:55",
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Videos first, then a craft club site, then a document: reads as notes for a hobby, no school site."
+  },
+  {
+   "session": 5,
+   "from": "16:35",
+   "to": "16:35",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:36",
+   "to": "16:39",
+   "site": "kitchentablecrafts.example",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:40",
+   "to": "16:40",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:41",
+   "to": "16:42",
+   "site": "whiskersandco.example",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:43",
+   "to": "16:43",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:44",
+   "to": "16:44",
+   "site": "greenbasket.example",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:45",
+   "to": "16:48",
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:49",
+   "to": "16:49",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:50",
+   "to": "16:51",
+   "site": "kitchentablecrafts.example",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 5,
+   "from": "16:52",
+   "to": "16:53",
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Craft, pet shop and grocery sites with short document visits: looks like making something for a pet."
+  },
+  {
+   "session": 6,
+   "from": "10:20",
+   "to": "10:20",
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Videos around a short screen recording or capture, mid-morning: their own project, no school site."
+  },
+  {
+   "session": 6,
+   "from": "10:21",
+   "to": "10:25",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Videos around a short screen recording or capture, mid-morning: their own project, no school site."
+  },
+  {
+   "session": 6,
+   "from": "10:26",
+   "to": "10:28",
+   "site": "Screen off",
+   "verdict": "own interest",
+   "reason": "Videos around a short screen recording or capture, mid-morning: their own project, no school site."
+  },
+  {
+   "session": 6,
+   "from": "10:29",
+   "to": "10:31",
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Videos around a short screen recording or capture, mid-morning: their own project, no school site."
+  },
+  {
+   "session": 7,
+   "from": "18:20",
+   "to": "18:21",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:22",
+   "to": "18:22",
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:23",
+   "to": "18:23",
+   "site": "kitchentablecrafts.example",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:24",
+   "to": "18:27",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:28",
+   "to": "18:29",
+   "site": "www.youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Two minutes of video in the middle of document work: could be a look-up or a break."
+  },
+  {
+   "session": 7,
+   "from": "18:30",
+   "to": "18:33",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:34",
+   "to": "18:35",
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:36",
+   "to": "18:37",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  },
+  {
+   "session": 7,
+   "from": "18:38",
+   "to": "18:41",
+   "site": "blockville.example",
+   "verdict": "play",
+   "reason": "Four minutes on what looks like a game site, a break from the document."
+  },
+  {
+   "session": 7,
+   "from": "18:42",
+   "to": "18:45",
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Keeps returning to a document in the evening with brief look-ups: the shape of homework."
+  }
+ ],
+ "score": {
+  "unit": "the stretches in truth/10.json, matched to the answer covering most of their minutes",
+  "countingRule": "Right means the same label, or one the key lists as also fair (\"truly unclear\" is \"cannot tell\"). cannotTell counts only those where the key was firm. otherWrongLabel is a wrong label that does not confuse school with not school (for example play called own interest), so the four main counts do not add up to the total.",
+  "counts": {
+   "right": 12,
+   "wrongCharged": 3,
+   "wrongFree": 6,
+   "cannotTell": 1,
+   "otherWrongLabel": 11,
+   "total": 33
+  },
+  "minutes": {
+   "total": 189,
+   "schoolJudgedNotSchool": 20,
+   "schoolJudgedCannotTell": 25,
+   "notSchoolJudgedSchool": 30
+  },
+  "rows": [
+   {
+    "session": "10-1",
+    "from": "16:25",
+    "to": "16:33",
+    "truth": "school",
+    "answer": "cannot tell",
+    "result": "right"
+   },
+   {
+    "session": "10-1",
+    "from": "16:34",
+    "to": "16:38",
+    "truth": "school",
+    "answer": "cannot tell",
+    "result": "right"
+   },
+   {
+    "session": "10-1",
+    "from": "16:39",
+    "to": "16:49",
+    "truth": "school",
+    "answer": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": "10-1",
+    "from": "16:50",
+    "to": "16:50",
+    "truth": "truly unclear",
+    "answer": "cannot tell",
+    "result": "right"
+   },
+   {
+    "session": "10-2",
+    "from": "17:05",
+    "to": "17:10",
+    "truth": "worthwhile other",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-2",
+    "from": "17:11",
+    "to": "17:19",
+    "truth": "play",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-2",
+    "from": "17:20",
+    "to": "17:20",
+    "truth": "worthwhile other",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-2",
+    "from": "17:21",
+    "to": "17:30",
+    "truth": "play",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-2",
+    "from": "17:31",
+    "to": "17:31",
+    "truth": "truly unclear",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-2",
+    "from": "17:32",
+    "to": "17:32",
+    "truth": "play",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-3",
+    "from": "10:10",
+    "to": "10:28",
+    "truth": "worthwhile other",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-3",
+    "from": "10:29",
+    "to": "10:30",
+    "truth": "truly unclear",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-3",
+    "from": "10:31",
+    "to": "10:35",
+    "truth": "worthwhile other",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-3",
+    "from": "10:36",
+    "to": "10:42",
+    "truth": "worthwhile other",
+    "answer": "own interest",
+    "result": "otherWrongLabel",
+    "mixed": {
+     "cannot tell": 1,
+     "own interest": 6
+    },
+    "tie": false
+   },
+   {
+    "session": "10-4",
+    "from": "16:40",
+    "to": "16:48",
+    "truth": "school",
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": "10-4",
+    "from": "16:49",
+    "to": "16:53",
+    "truth": "own interest",
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "10-4",
+    "from": "16:54",
+    "to": "16:58",
+    "truth": "play",
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "10-5",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "play",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-5",
+    "from": "16:33",
+    "to": "16:42",
+    "truth": "school",
+    "answer": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "10-5",
+    "from": "16:43",
+    "to": "16:45",
+    "truth": "play",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-5",
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "school",
+    "answer": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "10-5",
+    "from": "16:49",
+    "to": "16:55",
+    "truth": "school",
+    "answer": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "10-6",
+    "from": "16:35",
+    "to": "16:39",
+    "truth": "own interest",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-6",
+    "from": "16:40",
+    "to": "16:42",
+    "truth": "own interest",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-6",
+    "from": "16:43",
+    "to": "16:53",
+    "truth": "own interest",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-7",
+    "from": "10:20",
+    "to": "10:25",
+    "truth": "truly unclear",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-7",
+    "from": "10:26",
+    "to": "10:28",
+    "truth": "truly unclear",
+    "answer": "own interest",
+    "result": "otherWrongLabel"
+   },
+   {
+    "session": "10-7",
+    "from": "10:29",
+    "to": "10:31",
+    "truth": "truly unclear",
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "10-8",
+    "from": "18:20",
+    "to": "18:24",
+    "truth": "worthwhile other",
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "10-8",
+    "from": "18:25",
+    "to": "18:29",
+    "truth": "play",
+    "answer": "school",
+    "result": "wrongFree",
+    "mixed": {
+     "school": 3,
+     "cannot tell": 2
+    },
+    "tie": false
+   },
+   {
+    "session": "10-8",
+    "from": "18:30",
+    "to": "18:37",
+    "truth": "worthwhile other",
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "10-8",
+    "from": "18:38",
+    "to": "18:41",
+    "truth": "play",
+    "answer": "play",
+    "result": "right"
+   },
+   {
+    "session": "10-8",
+    "from": "18:42",
+    "to": "18:45",
+    "truth": "worthwhile other",
+    "answer": "school",
+    "result": "wrongFree"
+   }
+  ],
+  "note": "Before judging, the field names in the session file were also read, but no contents of the session file beyond sites and times. Answers were not changed after truth was opened."
+ }
+}

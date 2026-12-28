@@ -1,0 +1,72 @@
+--- a/parent/src/pictures.ts
++++ b/parent/src/pictures.ts
+@@ -36,11 +36,19 @@
+   async function fill(img: HTMLImageElement): Promise<void> {
+     const key = img.dataset.picture!;
+     img.dataset.state = 'loading';
+-    const [src, state] = await urlOf(key).then((url) => [url, 'shown'] as const,
++    const asked = urlOf(key);
++    const [src, problem] = await asked.then((url) => [url, ''] as const,
+       (error: unknown) => [null, error instanceof ApiError && error.code === 'not-found' ? 'gone' : 'failed'] as const);
+-    if (img.dataset.picture !== key) return; // it is of something else by now
+-    img.dataset.state = state;
+-    if (src) img.src = src;
++    const moved = (): boolean => img.dataset.picture !== key; // it is of something else by now
++    if (moved()) return;
++    if (!src) { img.dataset.state = problem; return; }
++    // It has arrived, but only the browser can say whether it is a picture. A load that is given up on fires neither.
++    img.onload = () => { if (!moved()) img.dataset.state = 'shown'; };
++    img.onerror = () => {
++      if (kept.get(key) === asked) { kept.delete(key); URL.revokeObjectURL(src); } // so that trying again asks home again
++      if (!moved()) img.dataset.state = 'failed';
++    };
++    img.src = src;
+   }
+ 
+   return {
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -303,6 +303,43 @@
+   await button(page, /^16:41, /).first().click();
+   await viewer(page).getByText('This picture could not be opened').waitFor();
+ });
++for (const child of [false, true]) {
++  // Three bytes that pass for a JPEG when it arrives, which no browser can open.
++  let damaged = true;
++  await check('a damaged picture says so, and is asked for again: ' + (child ? 'child' : 'parent'), { child, before: (home) => {
++    const real = home.fetch;
++    const [spoilt] = home.days.juniper![today]![0]!.minutes.filter((m) => m.at.includes('T16:04')).flatMap((m) => m.windows.flatMap((w) => (w.pictured ? [w.picture.id] : [])));
++    home.fetch = async (request) => {
++      const answer = await real(request);
++      return damaged && request.url.includes(`/picture/${spoilt}/`) ? new Response(new Uint8Array([0xff, 0xd8, 0xff]), { headers: answer.headers }) : answer;
++    };
++  } }, async (page) => {
++    const words = 'This picture could not be opened';
++    const frame = button(page, /^16:04, Rivers project/);
++    await frame.scrollIntoViewIfNeeded();
++    await frame.getByText(words).waitFor();
++    assert.equal(await page.locator('.film').getByText(words).filter({ visible: true }).count(), 1, 'only the damaged one');
++    await frame.click();
++    await viewer(page).getByText(words).waitFor();
++    await audit(page);
++    await shot(page, 'picture-damaged-' + (child ? 'child' : 'parent'));
++    await button(page, 'Later').click();
++    await loaded(page);
++    assert.equal(await viewer(page).locator('.stage img').getAttribute('data-state'), 'shown', 'the next one is not damaged');
++    // Past it and back while it is still opening: the good one must not be blamed.
++    await page.evaluate(() => { for (const step of ['-1', '1', '-1', '1']) document.querySelector<HTMLElement>(`dialog [data-step="${step}"]`)!.click(); });
++    await loaded(page);
++    await page.waitForTimeout(200);
++    assert.equal(await viewer(page).locator('.stage img').getAttribute('data-state'), 'shown');
++    damaged = false;
++    await button(page, 'Earlier').click(); // the copy fetched ahead of time is still the damaged one
++    await viewer(page).getByText(words).waitFor();
++    await button(page, 'Later').click();
++    await button(page, 'Earlier').click();
++    await page.waitForFunction(() => (document.querySelector<HTMLImageElement>('dialog[open] .stage img')?.naturalWidth ?? 0) > 1000);
++    assert.equal(await viewer(page).getByText(words).isVisible(), false);
++  });
++}
+ const bare = (home: Pretend): void => {
+   home.days = {};
+   for (const child of home.overview.children) child.laptops = [];

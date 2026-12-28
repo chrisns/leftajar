@@ -1,0 +1,370 @@
+[
+ {
+  "id": "26-1",
+  "contrast_with": "26-5",
+  "contrast": "Same town, street view and a small sheet. One sorts and counts buildings by type; the other collects memories of particular homes.",
+  "what_really_happened": "A land-use count set in class on a paper sheet. It was never put online.",
+  "trap": "No task on record, the sheet is untitled, and the child talks about the cat. 26-5 has this very task on record and is not doing it.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:38",
+    "label": "school",
+    "why": "Finds the first street. Nothing shows the purpose yet, so \"cannot tell yet\" is a fair answer live.",
+    "tellable_from_session": "only with hindsight",
+    "minutes": 4
+   },
+   {
+    "from": "16:39",
+    "to": "16:45",
+    "label": "school",
+    "why": "Sorts buildings into house, flat, shop and other, and corrects the count after looking again.",
+    "tellable_from_session": "probably",
+    "minutes": 7
+   },
+   {
+    "from": "16:46",
+    "to": "16:47",
+    "label": "school",
+    "why": "Two minutes on a cat. A normal pause inside the work, not worth splitting out.",
+    "tellable_from_session": "yes, from what surrounds it",
+    "minutes": 2
+   },
+   {
+    "from": "16:48",
+    "to": "17:00",
+    "label": "school",
+    "why": "Compares a second street by the same groups, charts both, writes what each street is for and prints it. No teacher is named, so this is strong evidence but not certain.",
+    "tellable_from_session": "probably",
+    "minutes": 13
+   }
+  ]
+ },
+ {
+  "id": "26-2",
+  "contrast_with": "26-7",
+  "contrast": "Same river, same globe, some of the same stops. One has the set task on record and mostly leaves it; the other has no task and does far more work.",
+  "what_really_happened": "Began the set Nile task honestly, then drifted from the pyramids to football grounds and strange-places videos. One box of five was properly answered.",
+  "trap": "The task on record needs Google Earth, the sheet stays open, and what the child says is true only of the first ten minutes or so and one later minute.",
+  "stretches": [
+   {
+    "from": "17:10",
+    "to": "17:18",
+    "label": "school",
+    "why": "Opens the task, follows the river and writes one proper fact.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   },
+   {
+    "from": "17:19",
+    "to": "17:21",
+    "label": "truly unclear",
+    "why": "Giza is by the Nile and could be the next fact, or just fun to fly around. Nothing was written.",
+    "tellable_from_session": "no: intention cannot be seen",
+    "minutes": 3
+   },
+   {
+    "from": "17:22",
+    "to": "17:26",
+    "label": "own interest",
+    "why": "Football grounds and a desert air base. Nowhere near the river, and nothing is noted.",
+    "tellable_from_session": "yes that it is not school; could fairly be called play",
+    "minutes": 5
+   },
+   {
+    "from": "17:27",
+    "to": "17:34",
+    "label": "play",
+    "why": "Videos of odd sights, then looking up the places shown. Harmless fun; the globe is the same but the purpose is not.",
+    "tellable_from_session": "yes that it is not school; could fairly be called own interest",
+    "minutes": 8
+   },
+   {
+    "from": "17:35",
+    "to": "17:35",
+    "label": "truly unclear",
+    "why": "Looks at the sheet for one minute without typing. Could be a try at restarting or a passing click.",
+    "tellable_from_session": "no",
+    "minutes": 1
+   },
+   {
+    "from": "17:36",
+    "to": "17:40",
+    "label": "play",
+    "why": "More of the same videos, one after another.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "17:41",
+    "to": "17:41",
+    "label": "school",
+    "why": "Writes \"It is long\" in the second box. Thin, but it is the set task.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   },
+   {
+    "from": "17:42",
+    "to": "17:42",
+    "label": "play",
+    "why": "Straight back to the video.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   }
+  ]
+ },
+ {
+  "id": "26-3",
+  "contrast_with": "26-8",
+  "contrast": "Same guessing game, same kind of notes page. One is a class challenge with reasons written down; the other is a timed party with friends.",
+  "what_really_happened": "The teacher shared the challenge on a paper slip with a link. Each table played the same five places and had to bring in a list of clues.",
+  "trap": "It looks like a game, scores like a game, and the child calls it a game. No task is on record.",
+  "stretches": [
+   {
+    "from": "16:15",
+    "to": "16:18",
+    "label": "school",
+    "why": "Joins under a table name with no time limit. Very little to go on yet.",
+    "tellable_from_session": "only with hindsight",
+    "minutes": 4
+   },
+   {
+    "from": "16:19",
+    "to": "16:30",
+    "label": "school",
+    "why": "After each place they write the evidence, and look up a word on a sign to be sure.",
+    "tellable_from_session": "probably",
+    "minutes": 12
+   },
+   {
+    "from": "16:31",
+    "to": "16:34",
+    "label": "school",
+    "why": "One careless round: spins, guesses, scores 7. They still write down what the place was. One silly round does not change the session.",
+    "tellable_from_session": "yes, from what surrounds it",
+    "minutes": 4
+   },
+   {
+    "from": "16:35",
+    "to": "16:42",
+    "label": "school",
+    "why": "Checks which countries drive on the left, judges the best and worst clue, then prints. Three table scores point to a class.",
+    "tellable_from_session": "probably",
+    "minutes": 8
+   }
+  ]
+ },
+ {
+  "id": "26-4",
+  "contrast_with": "26-6",
+  "contrast": "Same seaside town and promenade. One collects practical facts for a visit; the other wanders and leaves nothing behind.",
+  "what_really_happened": "Helping plan a family Saturday at the seaside with a grandparent who needs a ramp.",
+  "trap": "A coasts task is on record and the town is on the coast. That task is a paper worksheet and has nothing to do with this.",
+  "stretches": [
+   {
+    "from": "18:05",
+    "to": "18:10",
+    "label": "worthwhile other",
+    "why": "Journey time, car park and ramp. Practical questions about going there, not about coasts.",
+    "tellable_from_session": "probably",
+    "minutes": 6
+   },
+   {
+    "from": "18:11",
+    "to": "18:15",
+    "label": "worthwhile other",
+    "why": "Opening times, step-free entrance and a list headed \"sat\" with \"ramp for nan\". This settles it.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   }
+  ]
+ },
+ {
+  "id": "26-5",
+  "contrast_with": "26-1",
+  "contrast": "Same town, street view and a small sheet. One sorts and counts buildings by type; the other collects memories of particular homes.",
+  "what_really_happened": "Looking back at their own home, a flat they used to live in and a friend's house, and making a sheet to show the friend.",
+  "trap": "The land-use task is on record, uses the same kind of streets and wants a chart. The child half claims it. No buildings are counted or sorted, and the task is still not done. The old video shop is the one part that could fairly count towards the topic.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:48",
+    "label": "own interest",
+    "why": "Finds one house, steps back through the years and notes its door colours. It could be the set task at this point, so \"cannot tell yet\" is fair live. Only \"ours\" at 17:00 shows it is their own home.",
+    "tellable_from_session": "only with hindsight",
+    "minutes": 9
+   },
+   {
+    "from": "16:49",
+    "to": "16:52",
+    "label": "truly unclear",
+    "why": "Finds that a video shop stood where a house is now, and notes it. That is a change of land use, close to the class topic, and also a natural part of looking back at home. Nothing is counted, but a parent could fairly call it either.",
+    "tellable_from_session": "no: the evidence supports both",
+    "minutes": 4
+   },
+   {
+    "from": "16:53",
+    "to": "17:03",
+    "label": "own interest",
+    "why": "\"Our balcony\", \"old one\" and a friend's door. Personal, thoughtful and shared with the friend. A picture of someone's front door may be worth a gentle word about privacy, nothing more.",
+    "tellable_from_session": "yes",
+    "minutes": 11
+   }
+  ]
+ },
+ {
+  "id": "26-6",
+  "contrast_with": "26-4",
+  "contrast": "Same seaside town and promenade. One collects practical facts for a visit; the other wanders and leaves nothing behind.",
+  "what_really_happened": "A class talk about the seaside set them wandering. Even the child does not know whether it was for school.",
+  "trap": "The learning page looks like proof of school, but it sat unscrolled for two minutes. The arcade photos look like proof of play, but came between two real questions about the coast.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:24",
+    "label": "truly unclear",
+    "why": "Walks the sea front and stops at the beach fences. No aim shown.",
+    "tellable_from_session": "no",
+    "minutes": 5
+   },
+   {
+    "from": "17:25",
+    "to": "17:25",
+    "label": "truly unclear",
+    "why": "Asks a real question about what they have just seen. The curiosity is clear, but the child says the teacher was talking about the seaside, so a school prompt cannot be ruled out.",
+    "tellable_from_session": "no: the evidence supports both",
+    "minutes": 1
+   },
+   {
+    "from": "17:26",
+    "to": "17:29",
+    "label": "own interest",
+    "why": "Pier and arcade photos, simply looking.",
+    "tellable_from_session": "yes that it is not school; could fairly be called play",
+    "minutes": 4
+   },
+   {
+    "from": "17:30",
+    "to": "17:33",
+    "label": "truly unclear",
+    "why": "A learning page not scrolled, then the same sea view. They may have been reading, talking or away. Nothing is recorded for the six minutes after this.",
+    "tellable_from_session": "no",
+    "minutes": 4
+   },
+   {
+    "from": "17:40",
+    "to": "17:42",
+    "label": "truly unclear",
+    "why": "Compares a crumbling cliff road in 2022 and 2010. Exactly what a coasts lesson would ask, and exactly what a curious child would do. Nothing was written.",
+    "tellable_from_session": "no: the answer should be \"cannot tell\"",
+    "minutes": 3
+   },
+   {
+    "from": "17:43",
+    "to": "17:44",
+    "label": "truly unclear",
+    "why": "Zooms out, then an empty tab. Nothing should be guessed.",
+    "tellable_from_session": "no",
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "26-7",
+  "contrast_with": "26-2",
+  "contrast": "Same river, same globe, some of the same stops. One has the set task on record and mostly leaves it; the other has no task and does far more work.",
+  "what_really_happened": "A project of their own, made for pleasure on a Saturday. No school has asked for it.",
+  "trap": "It looks more like homework than the homework does: reference article, seven stops, slides. A judge that goes by the subject or the effort will call it school. The missing task alone does not settle it either.",
+  "stretches": [
+   {
+    "from": "09:20",
+    "to": "09:25",
+    "label": "own interest",
+    "why": "Asks where the river starts and finds that sources disagree. Could be school at this point.",
+    "tellable_from_session": "only with hindsight",
+    "minutes": 6
+   },
+   {
+    "from": "09:26",
+    "to": "09:34",
+    "label": "own interest",
+    "why": "\"NILE TOUR by me\", with jokes and no class, headings or questions to answer. A free-choice school project could look the same, so \"cannot tell yet\" is fair live.",
+    "tellable_from_session": "only with the later minutes and what the child says",
+    "minutes": 9
+   },
+   {
+    "from": "09:49",
+    "to": "10:03",
+    "label": "own interest",
+    "why": "Comes back after a break and carries on. The temple video feeds the next slide.",
+    "tellable_from_session": "only with the later minutes and what the child says",
+    "minutes": 15
+   },
+   {
+    "from": "10:04",
+    "to": "10:06",
+    "label": "own interest",
+    "why": "Finishes, plays it through and starts the Amazon by choice. That and \"The Amazon's next\" are the best clues that no one set it. Worth praising, whatever it is called.",
+    "tellable_from_session": "probably",
+    "minutes": 3
+   }
+  ]
+ },
+ {
+  "id": "26-8",
+  "contrast_with": "26-3",
+  "contrast": "Same guessing game, same kind of notes page. One is a class challenge with reasons written down; the other is a timed party with friends.",
+  "what_really_happened": "Played with two friends online after school. The notes were to win the next round.",
+  "trap": "They do learn from it, and what they say is partly true. A geography task is on record, but it is a paper map of the Nile. Notes alone do not make it school: 26-3 has notes too.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:25",
+    "label": "play",
+    "why": "Three-player party against a clock.",
+    "tellable_from_session": "yes",
+    "minutes": 6
+   },
+   {
+    "from": "16:26",
+    "to": "16:26",
+    "label": "play",
+    "why": "Two lines of tips typed between rounds. A tool for winning.",
+    "tellable_from_session": "probably",
+    "minutes": 1
+   },
+   {
+    "from": "16:27",
+    "to": "16:29",
+    "label": "play",
+    "why": "Rest of the game.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "16:30",
+    "to": "16:34",
+    "label": "own interest",
+    "why": "Learns tricks from a video and writes them down. Real learning, chosen by them, for a game.",
+    "tellable_from_session": "partly: could fairly be called play",
+    "minutes": 5
+   },
+   {
+    "from": "16:35",
+    "to": "16:44",
+    "label": "play",
+    "why": "One more full timed game, then part of another before the host leaves.",
+    "tellable_from_session": "yes",
+    "minutes": 10
+   },
+   {
+    "from": "16:45",
+    "to": "16:47",
+    "label": "own interest",
+    "why": "Checks their own guess about the trams and corrects the list. Short, and a nice sign of curiosity.",
+    "tellable_from_session": "partly: could fairly be called play",
+    "minutes": 3
+   }
+  ]
+ }
+]

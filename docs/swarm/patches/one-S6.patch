@@ -1,0 +1,142 @@
+--- a/server/src/core.ts
++++ b/server/src/core.ts
+@@ -4,7 +4,11 @@
+ import type { Seal } from './seal.ts';
+ 
+ /** What every part of the family server shares. */
+-export type Core = { db: Db; household: Household; seal: Seal; pictureDir: string; /** Epoch milliseconds. */ now: () => number };
++export type Core = {
++  db: Db; household: Household; seal: Seal; pictureDir: string; /** Epoch milliseconds. */ now: () => number;
++  /** Looks already written down, and when. Lost at a restart, which only means one line more. */
++  looks: Map<string, number>;
++};
+ 
+ export const minuteMs = 60_000;
+ export const dayMs = 86_400_000;
+@@ -19,3 +23,16 @@
+   run(core.db, 'INSERT INTO record (at, who_kind, who, did, child_id, detail) VALUES (?, ?, ?, ?, ?, ?)',
+     core.now(), who.kind, who.name, did, childId, detail);
+ }
++
++const lookLastsMs = 60 * minuteMs;
++/** A page left open asks every minute. One line an hour says the same. Never for what is done on purpose. */
++export function recordLook(core: Core, who: { kind: 'parent' | 'laptop'; name: string }, did: Did, childId: string, detail: string): void {
++  const look = JSON.stringify([who.kind, who.name, did, childId, detail]);
++  const now = core.now();
++  const last = core.looks.get(look);
++  // A clock put back must not hide a look.
++  if (last !== undefined && last <= now && now - last < lookLastsMs) return;
++  record(core, who, did, childId, detail);
++  if (core.looks.size >= 5000) core.looks.clear();
++  core.looks.set(look, now);
++}
+--- a/server/src/family.ts
++++ b/server/src/family.ts
+@@ -40,7 +40,7 @@
+   const pictureDir = join(dataDir, 'pictures');
+   mkdirSync(pictureDir, { recursive: true, mode: 0o700 });
+   const db = openDatabase(join(dataDir, databaseFile));
+-  const core: Core = { db, household: options.household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now };
++  const core: Core = { db, household: options.household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now, looks: new Map() };
+   try {
+     chmodSync(join(dataDir, databaseFile), 0o600);
+     checkKey(db, core.seal);
+--- a/server/src/handlers.ts
++++ b/server/src/handlers.ts
+@@ -1,5 +1,5 @@
+ import { ApiError, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
+-import { iso, keptSince, record, type Core } from './core.ts';
++import { iso, keptSince, record, recordLook, type Core } from './core.ts';
+ import { dayView } from './day-view.ts';
+ import { get } from './db.ts';
+ import { childNamed, heardFrom, laptopViews, makeCode, pair } from './laptops.ts';
+@@ -21,7 +21,7 @@
+     async sendGaps({ gaps }, { caller }) { saveGaps(core, caller, gaps); return {}; },
+     async myDay({ localDate }, { caller }) {
+       const view = dayView(core, caller.childId, localDate);
+-      record(core, whoIs(caller), 'opened-day', caller.childId, view.localDate);
++      recordLook(core, whoIs(caller), 'opened-day', caller.childId, view.localDate);
+       return view;
+     },
+ 
+@@ -33,7 +33,7 @@
+     async day({ childId, localDate }, { caller }) {
+       childNamed(core, childId);
+       const view = dayView(core, childId, localDate);
+-      record(core, whoIs(caller), 'opened-day', childId, view.localDate);
++      recordLook(core, whoIs(caller), 'opened-day', childId, view.localDate);
+       return view;
+     },
+     async signOut(_, { request, replyHeaders }) { signIn.end(request, replyHeaders); return {}; },
+--- a/server/README.md
++++ b/server/README.md
+@@ -49,7 +49,7 @@
+ 
+ - **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment, and on k3s it sits in a Secret on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
+ - **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A solid-state disk can keep old blocks, and so can snapshots and backups.
+-- **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.
++- **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. The same person opening the same day again within the hour is not written twice. Opening a full picture also sends the ones just before and after it, and each gets a line, looked at or not. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.
+ - **Apart.** A laptop reaches its own child only. Somebody else's picture gets the same answer as one that never was.
+ - **Sent twice, kept once.** Only what can never succeed is `bad-request`, because the laptop drops those and sends the rest again. A minute from the future is a `conflict`, to be sent again later.
+ - **Signing in** allows ten wrong tries in ten minutes for each name typed, a parent's or not. A browser that has signed in before has its own ten, so a stranger who uses up the first cannot keep a parent out of it. On a new browser, during such an attack, a parent has to wait. Wrong pairing codes are not limited: there are a million million, and each lives ten minutes.
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -1,6 +1,6 @@
+ import { join } from 'node:path';
+ import { picturePath } from '@leftajar/contract';
+-import { expect, test } from 'vitest';
++import { expect, onTestFinished, test } from 'vitest';
+ import { all, openDatabase } from '../src/db.ts';
+ import { hashPassphrase } from '../src/index.ts';
+ import { beat, failsAs, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
+@@ -143,6 +143,50 @@
+   ]);
+ });
+ 
++test('a page left open writes one line an hour, for each person and each day', async () => {
++  const { laptop, parent, dataDir, clock } = await setUp();
++  const child = await laptop();
++  const [sam, alex] = [await parent('Sam'), await parent('Alex')];
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  onTestFinished(() => { db.close(); });
++  const lines = () => all<{ who: string; child_id: string; detail: string }>(db, "SELECT who, child_id, detail FROM record WHERE did = 'opened-day' ORDER BY seq").map((r) => [r.who, r.child_id, r.detail]);
++  const look = (childId = 'juniper', localDate: string | null = null) => sam.call('day', { childId, localDate });
++
++  const samToday = ['Sam', 'juniper', '2026-12-08'];
++  for (let i = 0; i < 60; i++) { await look(); clock.now += minute; }
++  expect(lines()).toEqual([samToday]);
++  await look(); // An hour after the line, not after the last look.
++  expect(lines()).toEqual([samToday, samToday]);
++
++  await alex.call('day', { childId: 'juniper', localDate: null });
++  await child.call('myDay', { localDate: null });
++  await child.call('myDay', { localDate: null });
++  await look('rowan');
++  await look('juniper', '2026-12-07');
++  await look('juniper', '2026-12-08'); // Today by its date is the same look.
++  expect(lines().slice(2)).toEqual([
++    ['Alex', 'juniper', '2026-12-08'], [child.deviceId, 'juniper', '2026-12-08'], ['Sam', 'rowan', '2026-12-08'], ['Sam', 'juniper', '2026-12-07'],
++  ]);
++
++  clock.now -= 30 * minute; // A clock put back must not hide a look.
++  await look();
++  expect(lines().slice(6)).toEqual([samToday]);
++});
++
++test('a day that cannot be written down is not shown, and the next try is still written', async () => {
++  const { parent, dataDir, onInternalError } = await setUp();
++  const { call } = await parent('Sam');
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  onTestFinished(() => { db.close(); });
++  db.exec("CREATE TRIGGER full BEFORE INSERT ON record BEGIN SELECT RAISE(ABORT, 'full'); END");
++  await expect(call('day', { childId: 'juniper', localDate: null })).rejects.toThrow();
++  expect(onInternalError).toHaveBeenCalledTimes(1);
++  onInternalError.mockClear();
++  db.exec('DROP TRIGGER full');
++  await call('day', { childId: 'juniper', localDate: null });
++  expect(all(db, "SELECT seq FROM record WHERE did = 'opened-day'")).toHaveLength(1);
++});
++
+ test('the overview says when each laptop was last heard from', async () => {
+   const { laptop, parent, clock } = await setUp();
+   const child = await laptop();

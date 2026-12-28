@@ -1,0 +1,29 @@
+--- a/rules/src/correct.ts
++++ b/rules/src/correct.ts
+@@ -21,11 +21,11 @@
+   const todays = rulesFor(rules, today);
+   const usual = (day: string): number => { const r = rulesFor(rules, day); return r ? planFor(r, day).funMinutes : 0; };
+ 
+-  /** Not already promised to minutes still in the pot, and not swallowed by an overspend on two laptops apart. A minute over is ordinary. */
++  /** A day with some play, given by hand or usual. Not already promised to minutes still in the pot, and not swallowed by an overspend on two laptops apart. A minute over is ordinary. */
+   const fitsToday = (r: Rules): boolean => {
+     const { funLeft, funSeconds } = pot(r, today, orders, used);
+     const over = used?.day === today ? used.funSeconds - funSeconds : 0;
+-    return over <= 60 && roomForFun({ rules: r, orders, now }) - funLeft >= minutes * 60;
++    return funSeconds > 0 && over <= 60 && roomForFun({ rules: r, orders, now }) - funLeft >= minutes * 60;
+   };
+   if (way === 'give-back') {
+     if (todays && fitsToday(todays)) return { day: today, minutes, letGo: 0 };
+--- a/rules/test/evening.test.ts
++++ b/rules/test/evening.test.ts
+@@ -215,6 +215,10 @@
+   test('never on a day with no play', () => {
+     const quiet: Rules = { ...juniper, days: { ...juniper.days, school: { ...juniper.days.school, funMinutes: 0 } } };
+     expect(whereItLands('give-back', 20, { ...now, rules: [quiet], now: T('19:10') })?.day).toBe('2026-12-12');
++    expect(whereItLands('give-back', 20, { ...now, rules: [quiet], used: used(0) })?.day).toBe('2026-12-12');
++    // Unless a parent has given some today: then it is a day with play.
++    const given = [order('g', { kind: 'give', day: D, minutes: 30 })];
++    expect(whereItLands('give-back', 20, { ...now, rules: [quiet], orders: given, used: used(30) })?.day).toBe(D);
+   });
+   const may: Rules = { ...juniper, mayTakeMinutes: true };
+   test('taking is off unless the parents chose it', () => expect(whereItLands('take', 9, now)).toBeNull());

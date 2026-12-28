@@ -1,0 +1,16 @@
+{
+  "name": "@leftajar/proof",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prove": "node scripts/prove.ts",
+    "stage-vm": "node scripts/stage-vm.ts"
+  },
+  "dependencies": {
+    "@leftajar/contract": "0.0.0",
+    "@leftajar/extension": "*",
+    "@leftajar/release": "0.0.0"
+  }
+}

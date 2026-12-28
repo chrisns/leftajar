@@ -1,0 +1,122 @@
+--- a/contract/src/views.ts
++++ b/contract/src/views.ts
+@@ -25,7 +25,13 @@
+ export type LaptopView = z.infer<typeof LaptopView>;
+ 
+ export const Overview = z.object({
+-  serverTime: Instant, newestVersion: Version.nullable(),
+-  children: z.array(z.object({ childId: Id, name: ShortText, laptops: z.array(LaptopView) })),
++  serverTime: Instant,
++  /** The newest that any child's laptops are offered. Only for a page or a server from before each child had their own. */
++  newestVersion: Version.nullable(),
++  children: z.array(z.object({
++    childId: Id, name: ShortText, laptops: z.array(LaptopView),
++    /** What this child's laptops are offered, null for nothing. Left out by an older server. */
++    newestVersion: Version.nullable().optional(),
++  })),
+ });
+ export type Overview = z.infer<typeof Overview>;
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -1,4 +1,4 @@
+-import { ApiError, isNewer, type Call, type DayView, type LaptopView, type Output, type Overview } from '@leftajar/contract';
++import { ApiError, isNewer, type Call, type DayView, type LaptopView, type Overview } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
+ import { html, show, type Html } from './html.ts';
+ import { createPictures, picture, type LoadPicture } from './pictures.ts';
+@@ -150,7 +150,8 @@
+ /** Every day comes with the household's. Before the first arrives, the phone's own will do. */
+ const zoneOf = ({ days }: State): string => [...days.values()][0]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+ 
+-function home(state: State): Html {
++/** The whole page once signed in. Exported for its test. */
++export function home(state: State): Html {
+   const { overview, days, lost, moving } = state;
+   const now = Date.parse(overview.serverTime) + performance.now() - state.fetched;
+   const zone = zoneOf(state);
+@@ -166,7 +167,7 @@
+     })}</div>${drawKey()}`}
+     <section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
+       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
+-        ${child.laptops.map((laptop) => laptopLine(laptop, overview, now, zone))}
++        ${child.laptops.map((laptop) => laptopLine(laptop, offered(child, overview), now, zone))}
+         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
+     </section>
+     <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
+@@ -187,7 +188,10 @@
+     ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are not working</p>`}</section>`;
+ }
+ 
+-function laptopLine(laptop: LaptopView, { newestVersion }: Output<'overview'>, now: number, zone: string): Html {
++/** Each child has their own folder of releases, so one can be tried before the rest. null means nothing is offered, so do not use ?? here. */
++const offered = (child: Child, { newestVersion }: Overview): string | null => (child.newestVersion === undefined ? newestVersion : child.newestVersion);
++
++function laptopLine(laptop: LaptopView, newestVersion: string | null, now: number, zone: string): Html {
+   const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -1,6 +1,7 @@
+ import { expect, test } from 'vitest';
+ import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
++import { home as drawHome } from '../src/parent-page.ts';
+ import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
+ import { desktop } from '../src/viewer.ts';
+@@ -102,6 +103,21 @@
+   const now = Date.parse('2026-12-22T16:42:00Z');
+   const said = ['2026-12-22T16:41:00Z', '2026-12-22T16:43:00Z', '2026-12-22T16:30:00Z', '2026-12-22T09:05:00Z', '2026-12-21T20:15:00Z', '2026-12-18T20:15:00Z'].map((t) => sayWhen(t, now, timeZone));
+   expect(said).toEqual(['just now', 'just now', '12 min ago', 'at 09:05', 'Yesterday at 20:15', 'Friday 18 December at 20:15']);
++});
++test("a laptop's version is measured against its own child's, not the newest that any child has", () => {
++  const { overview } = pretendHousehold(); // Juniper's laptop has 0.1.0 and Rowan's 0.0.9.
++  const said = (newest: string, ...own: (string | null | undefined)[]) => {
++    const children = overview.children.map((c, i) => ({ ...c, newestVersion: own[i] }));
++    const { text } = drawHome({ overview: { ...overview, newestVersion: newest, children }, fetched: performance.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false });
++    return [...text.matchAll(/<dt>Version<\/dt><dd>([^<]*)</g)].map((m) => m[1]);
++  };
++  const [upToDate, behind] = said('0.1.1', '0.1.0', '0.1.1');
++  expect(upToDate).toBe('0.1.0, the newest');
++  expect(behind).toMatch(/^0\.0\.9, .*0\.1\.1/);
++  // Nothing released for that child: no claim either way.
++  expect(said('0.1.1', null, null)).toEqual(['0.1.0', '0.0.9']);
++  // A server from before each child had their own.
++  expect(said('0.1.0', undefined, undefined)[0]).toBe('0.1.0, the newest');
+ });
+ test('a site is named without www or a path', () => { expect([siteOf('https://www.bbc.example/a/b'), siteOf('about:blank')]).toEqual(['bbc.example', '']); });
+ 
+--- a/server/src/handlers.ts
++++ b/server/src/handlers.ts
+@@ -27,7 +27,8 @@
+ 
+     overview: async () => ({
+       serverTime: iso(core.now()), newestVersion: await newestVersion(null),
+-      children: core.household.children.map(({ childId, name }) => ({ childId, name, laptops: laptopViews(core, childId) })),
++      children: await Promise.all(core.household.children.map(async ({ childId, name }) =>
++        ({ childId, name, newestVersion: await newestVersion(childId), laptops: laptopViews(core, childId) }))),
+     }),
+     makePairingCode: async ({ childId }, { caller }) => makeCode(core, caller.name, childId),
+     async day({ childId, localDate }, { caller }) {
+--- a/server/test/updates.test.ts
++++ b/server/test/updates.test.ts
+@@ -55,12 +55,17 @@
+   const newest = async (child: string) => (await (await laptop(child)).call('heartbeat', beat())).newestVersion;
+   expect([await newest('juniper'), await newest('rowan')]).toEqual(['0.2.0', null]);
+   expect(problems).toEqual(['Releases for child-2: there is no release.json, so laptops are offered no version']);
+-  expect((await (await parent()).call('overview', {})).newestVersion).toBe('0.2.0');
++  const overview = async () => (await parent()).call('overview', {});
++  expect((await overview()).children.map((c) => c.newestVersion)).toEqual(['0.2.0', null]);
+   expect(await (await fetch(publicOrigin + '/update/child-1/update.xml')).text()).toContain("codebase='https://updates.example.org/update/child-1/leftajar-0.2.0.crx'");
+   expect(Buffer.from(await (await fetch(publicOrigin + '/update/child-1/leftajar-0.2.0.crx')).arrayBuffer()).equals(crx)).toBe(true);
+   for (const path of ['child-2/update.xml', 'child-1/leftajar-0.3.0.crx', 'child-9/update.xml', 'child-1/deeper/update.xml', 'update.xml']) {
+     expect((await fetch(publicOrigin + '/update/' + path)).status, path).toBe(404);
+   }
++  putRelease(join(releaseDir, 'child-2'), '0.1.0');
++  const { newestVersion, children } = await overview();
++  expect(children.map((c) => c.newestVersion)).toEqual(['0.2.0', '0.1.0']);
++  expect(newestVersion).toBe('0.2.0'); // Still sent, for a parent page from before each child had their own.
+ });
+ 
+ test('a damaged, missing or half-copied release is refused by both, loudly, and the last good one stays', async () => {

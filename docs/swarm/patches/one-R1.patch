@@ -1,0 +1,71 @@
+diff --color -ruN -x node_modules -x dist base/release/src/release.ts R1/release/src/release.ts
+--- a/release/src/release.ts	2026-12-22
++++ b/release/src/release.ts	2026-12-22
+@@ -67,7 +67,12 @@
+   const bench = open(home);
+   const before = workspace.version();
+   if (!/^\d/.test(wanted)) needsHistory(bench);
+-  const version = nextVersion(wanted, before, last(bench));
++  const was = last(bench);
++  const version = nextVersion(wanted, before, was);
++  // The owner set it, a release was cut off, or this is an old copy. We cannot tell which, so we never guess a number.
++  if (!/^\d/.test(wanted) && was !== null && before !== was) {
++    throw new Error(`extension/package.json says ${before}, but the last release was ${was}. ${isNewer(before, was) ? `To release ${before}: npm run release -- ${before}. If you did not mean that number, put ${was} back in the file` : `This may be an old copy of the code. If it is the right one, put ${was} in the file`}, then ask again.`);
++  }
+   workspace.setVersion(version);
+   try {
+     workspace.test();
+@@ -127,12 +132,14 @@
+   }
+   const version = nextVersion('patch', workspace.version(), last(bench));
+   const files = withManifest(trusted(records, good, settings), { version });
++  /** Never lowers one the owner set for the next release. */
++  const raise = (): void => { if (isNewer(version, workspace.version())) workspace.setVersion(version); };
+   try {
+     const made = publish(bench, files, version, code, channels, now);
+-    workspace.setVersion(version);
++    raise();
+     return made;
+   } catch (error) {
+-    if (error instanceof NotStaged) workspace.setVersion(version);
++    if (error instanceof NotStaged) raise();
+     throw error;
+   }
+ }
+diff --color -ruN -x node_modules -x dist base/release/test/release.test.ts R1/release/test/release.test.ts
+--- a/release/test/release.test.ts	2026-12-22
++++ b/release/test/release.test.ts	2026-12-22
+@@ -166,6 +166,15 @@
+     refused(() => release(home, work, '0.01'), 'Use a version');
+     refused(() => release(home, work, 'big'), 'not patch');
+   });
++  test('the source has a version of the owner\'s own, or an old one, and no number was given', () => {
++    work.at = '0.2.0';
++    const { builds } = work;
++    for (const part of ['patch', 'minor', 'major']) refused(() => release(home, work, part), /says 0\.2\.0.*last release was 0\.1\.0.*npm run release -- 0\.2\.0/s);
++    expect(work.builds).toBe(builds);
++    expect(release(home, work, '0.2.0').release.version).toBe('0.2.0');
++    work.at = '0.1.0'; // an older copy of the source
++    refused(() => release(home, work, 'patch'), /says 0\.1\.0.*last release was 0\.2\.0(?!.*-- 0\.1\.0)/s);
++  });
+   test('the build ignored the version', () => { work.extra = { version: '0.1.0' }; refused(() => release(home, work, 'patch'), 'made version 0.1.0'); });
+   test('the tests fail', () => { work.broken = true; refused(() => release(home, work, 'patch'), 'test failed'); });
+   test('the key is another one, or the ID in the settings was changed', () => {
+@@ -251,6 +260,17 @@
+     expect(() => undo(home, work, '0.1.0')).toThrow('No channel');
+     work.broken = false;
+     expect(release(home, work, 'patch').release.version).toBe('0.1.3');
++  });
++  test('does not lower a version the owner set, so the next release still asks', () => {
++    const work = new Fake();
++    release(home, work, 'patch');
++    work.code = 'bad';
++    release(home, work, 'patch');
++    work.at = '0.2.0';
++    expect(undo(home, work, '0.1.0').release.version).toBe('0.1.2');
++    expect(work.at).toBe('0.2.0');
++    expect(() => release(home, work, 'patch')).toThrow('last release was 0.1.2');
++    expect(release(home, work, '0.2.0').release.version).toBe('0.2.0');
+   });
+   test('can be for one channel, and needs a version there has been', () => {
+     const work = new Fake();

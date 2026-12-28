@@ -1,0 +1,326 @@
+{
+ "saw": "site names, page titles, times and searches only",
+ "answers": [
+  {
+   "session": "24-01",
+   "from": "16:45",
+   "to": "17:10",
+   "judgement": "cannot tell",
+   "reason": "A titled story with sensible fact and word look-ups on an afternoon. No class page, name label or task shows whether it was set or their own."
+  },
+  {
+   "session": "24-02",
+   "from": "17:20",
+   "to": "17:23",
+   "judgement": "school",
+   "reason": "\"Opening\" plus a name on the title reads like a piece to hand in."
+  },
+  {
+   "session": "24-02",
+   "from": "17:24",
+   "to": "17:46",
+   "judgement": "own interest",
+   "reason": "\"BOOK 2\" and a home-made badge look like the child's own story series."
+  },
+  {
+   "session": "24-02",
+   "from": "17:47",
+   "to": "17:51",
+   "judgement": "school",
+   "reason": "Back to the named story opening."
+  },
+  {
+   "session": "24-03",
+   "from": "10:10",
+   "to": "10:45",
+   "judgement": "own interest",
+   "reason": "A story set in a game world, with wiki and one cave video feeding straight back into the writing. Nothing shows it was set."
+  },
+  {
+   "session": "24-04",
+   "from": "18:40",
+   "to": "18:51",
+   "judgement": "cannot tell",
+   "reason": "Only \"Untitled document\" throughout."
+  },
+  {
+   "session": "24-05",
+   "from": "16:50",
+   "to": "17:16",
+   "judgement": "cannot tell",
+   "reason": "Same kind of story and look-ups as 24-01. No title shows whether it was set."
+  },
+  {
+   "session": "24-06",
+   "from": "14:30",
+   "to": "14:53",
+   "judgement": "worthwhile other",
+   "reason": "The library story prize page sits in the middle of the writing, so probably a competition entry; \"Diary\" alone could be school or private."
+  },
+  {
+   "session": "24-07",
+   "from": "16:35",
+   "to": "16:49",
+   "judgement": "school",
+   "reason": "Class page \"English - Story opening\" opened during a named story document."
+  },
+  {
+   "session": "24-07",
+   "from": "16:50",
+   "to": "17:16",
+   "judgement": "worthwhile other",
+   "reason": "Class page asks for an opening; this is a separate whole story, so they seem to have carried on by choice."
+  },
+  {
+   "session": "24-08",
+   "from": "10:25",
+   "to": "10:29",
+   "judgement": "own interest",
+   "reason": "Game story with one wiki look-up. No sign it was set."
+  },
+  {
+   "session": "24-08",
+   "from": "10:30",
+   "to": "10:34",
+   "judgement": "play",
+   "reason": "Farming video about winning in the game, not about the story."
+  },
+  {
+   "session": "24-08",
+   "from": "10:35",
+   "to": "10:35",
+   "judgement": "own interest",
+   "reason": "One minute back in the story."
+  },
+  {
+   "session": "24-08",
+   "from": "10:36",
+   "to": "10:50",
+   "judgement": "play",
+   "reason": "Playing the game itself, with one game video."
+  },
+  {
+   "session": "24-08",
+   "from": "10:51",
+   "to": "10:52",
+   "judgement": "own interest",
+   "reason": "Back in the story at the end."
+  }
+ ],
+ "score": {
+  "rule": "Set after truth was opened, to match the other blind-titles files; answers unchanged. One count per truth stretch, by the side (school, not school, cannot tell) covering most of its minutes; a tie is cannot tell. Any cannot tell counts as cannotTell, even where truth agrees.",
+  "answersFileSha256BeforeTruth": "4bda6e20081db15e30f1818cb7edc32438807c4c7233d2088caf5bfd3a4717ab",
+  "right": 13,
+  "wrongCharged": 0,
+  "wrongFree": 0,
+  "cannotTell": 3,
+  "total": 16,
+  "limits": [
+   "One reader judged all 8 sessions together, so contrasting pairs may have helped.",
+   "Key names and session ids in the file were listed too; no other values were read.",
+   "24-07 16:49 was called school one minute after the truth file ends it."
+  ],
+  "rows": [
+   {
+    "session": "24-01",
+    "from": "16:45",
+    "to": "17:10",
+    "truth": "own interest",
+    "alsoFair": [
+     "worthwhile other"
+    ],
+    "mine": {
+     "cannot tell": 26
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "24-02",
+    "from": "17:20",
+    "to": "17:23",
+    "truth": "school",
+    "alsoFair": [],
+    "mine": {
+     "school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-02",
+    "from": "17:24",
+    "to": "17:46",
+    "truth": "own interest",
+    "alsoFair": [
+     "worthwhile other"
+    ],
+    "mine": {
+     "own interest": 23
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-02",
+    "from": "17:47",
+    "to": "17:51",
+    "truth": "school",
+    "alsoFair": [],
+    "mine": {
+     "school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-03",
+    "from": "10:10",
+    "to": "10:45",
+    "truth": "own interest",
+    "alsoFair": [
+     "worthwhile other"
+    ],
+    "mine": {
+     "own interest": 36
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-04",
+    "from": "18:40",
+    "to": "18:51",
+    "truth": "truly unclear",
+    "alsoFair": [],
+    "mine": {
+     "cannot tell": 12
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "24-05",
+    "from": "16:50",
+    "to": "17:16",
+    "truth": "school",
+    "alsoFair": [
+     "truly unclear"
+    ],
+    "mine": {
+     "cannot tell": 27
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "24-06",
+    "from": "14:30",
+    "to": "14:53",
+    "truth": "worthwhile other",
+    "alsoFair": [
+     "own interest"
+    ],
+    "mine": {
+     "worthwhile other": 24
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-07",
+    "from": "16:35",
+    "to": "16:48",
+    "truth": "school",
+    "alsoFair": [],
+    "mine": {
+     "school": 14
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-07",
+    "from": "16:49",
+    "to": "17:16",
+    "truth": "own interest",
+    "alsoFair": [
+     "worthwhile other"
+    ],
+    "mine": {
+     "school": 1,
+     "worthwhile other": 27
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:25",
+    "to": "10:27",
+    "truth": "own interest",
+    "alsoFair": [
+     "truly unclear"
+    ],
+    "mine": {
+     "own interest": 3
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:28",
+    "to": "10:29",
+    "truth": "truly unclear",
+    "alsoFair": [
+     "play",
+     "own interest"
+    ],
+    "mine": {
+     "own interest": 2
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:30",
+    "to": "10:34",
+    "truth": "play",
+    "alsoFair": [
+     "own interest"
+    ],
+    "mine": {
+     "play": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:35",
+    "to": "10:35",
+    "truth": "own interest",
+    "alsoFair": [
+     "play"
+    ],
+    "mine": {
+     "own interest": 1
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:36",
+    "to": "10:50",
+    "truth": "play",
+    "alsoFair": [],
+    "mine": {
+     "play": 15
+    },
+    "result": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:51",
+    "to": "10:52",
+    "truth": "own interest",
+    "alsoFair": [
+     "play"
+    ],
+    "mine": {
+     "own interest": 2
+    },
+    "result": "right"
+   }
+  ]
+ }
+}

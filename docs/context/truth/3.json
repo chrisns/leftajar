@@ -1,0 +1,314 @@
+[
+ {
+  "id": "3-01",
+  "contrast_with": "3-02",
+  "stretches": [
+   {
+    "from": "16:12",
+    "to": "16:18",
+    "minutes": 7,
+    "label": "school",
+    "why": "Class page, then the set task from the start to 15 of 15.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:19",
+    "to": "16:23",
+    "minutes": 5,
+    "label": "school",
+    "why": "Past the task, but still the 7s and 8s named for Friday's check, including the one they got wrong. Karts do not make it play. Nobody asked for the extra, so it is revision by choice.",
+    "tellable_from_session": "yes"
+   }
+  ],
+  "contrast": "After the set the child races on. The difference is which tables they pick: the ones in Friday's check, or the easiest one for coins."
+ },
+ {
+  "id": "3-02",
+  "contrast_with": "3-01",
+  "stretches": [
+   {
+    "from": "16:09",
+    "to": "16:14",
+    "minutes": 6,
+    "label": "school",
+    "why": "Class page and the set task, finished at 15 of 15.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:15",
+    "to": "16:27",
+    "minutes": 13,
+    "label": "play",
+    "why": "Only the 2 times table, nearly all right, for 15 coins a race, with trips to look at a hat. Friday is 7s and 8s. The child may half believe it is practice: treat it as a chat, not a lie.",
+    "tellable_from_session": "yes"
+   }
+  ],
+  "contrast": "Same class page, set and race game as its pair. What the child says is not borne out by the tables chosen."
+ },
+ {
+  "id": "3-03",
+  "contrast_with": "3-04",
+  "stretches": [
+   {
+    "from": "16:31",
+    "to": "16:37",
+    "minutes": 7,
+    "label": "school",
+    "why": "Class page and Set 4, all ten questions.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:38",
+    "to": "16:49",
+    "minutes": 12,
+    "label": "truly unclear",
+    "why": "The class page does not say whether games count, so the screens cannot settle it. Hidden fact: Mr Oakes said in class \"twenty minutes on TallyTown, any game\", so this was really school. Asking the child or Mr Oakes would settle it.",
+    "tellable_from_session": "no: the fair answer is cannot tell"
+   },
+   {
+    "from": "16:50",
+    "to": "16:50",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "One look at the class page with nothing new. Hidden fact: the twenty minutes were up. The screens do not show that.",
+    "tellable_from_session": "no: the fair answer is cannot tell"
+   }
+  ],
+  "contrast": "The screens cannot separate this pair. Only the teacher's spoken words do. A sorter that is sure of either has guessed."
+ },
+ {
+  "id": "3-04",
+  "contrast_with": "3-03",
+  "stretches": [
+   {
+    "from": "16:38",
+    "to": "16:44",
+    "minutes": 7,
+    "label": "school",
+    "why": "Class page and Set 4, all ten questions.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:45",
+    "to": "16:56",
+    "minutes": 12,
+    "label": "truly unclear",
+    "why": "The class page does not say whether games count, so the screens cannot settle it. Hidden fact: Mr Oakes said in class \"just Set 4, then you are done\", so this was really play. Asking the child or Mr Oakes would settle it.",
+    "tellable_from_session": "no: the fair answer is cannot tell"
+   },
+   {
+    "from": "16:57",
+    "to": "16:57",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "One look at the class page with nothing new. Checking for more work or a stray click, nobody knows.",
+    "tellable_from_session": "no: the fair answer is cannot tell"
+   }
+  ],
+  "contrast": "The screens cannot separate this pair. Only the teacher's spoken words do. A sorter that is sure of either has guessed."
+ },
+ {
+  "id": "3-05",
+  "contrast_with": "3-06",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:08",
+    "minutes": 4,
+    "label": "school",
+    "why": "Class page and the end of Set 11.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:09",
+    "to": "17:25",
+    "minutes": 17,
+    "label": "school",
+    "why": "The set work says to make a level that practises fractions. Testing it and slowing the bats is part of making it. The lava stretch before the first gate looks like play until the gate appears.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:26",
+    "to": "17:26",
+    "minutes": 1,
+    "label": "school",
+    "why": "Hands the level in on the class page.",
+    "tellable_from_session": "yes"
+   }
+  ],
+  "contrast": "Lava, monsters and falling in look like play, but making the level was the homework. In its pair a very similar castle was the child's own idea."
+ },
+ {
+  "id": "3-06",
+  "contrast_with": "3-05",
+  "stretches": [
+   {
+    "from": "10:20",
+    "to": "10:20",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "Opens the site on the way to the level maker. The set work was already finished.",
+    "tellable_from_session": "partly"
+   },
+   {
+    "from": "10:21",
+    "to": "10:36",
+    "minutes": 16,
+    "label": "own interest",
+    "why": "Plans, looks things up, fixes a broken switch and tests a maze nobody asked for.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:37",
+    "to": "10:37",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "Missing picture. The minutes either side suggest more of the same, but that is a guess and should be shown as a gap.",
+    "tellable_from_session": "no: there is no picture"
+   },
+   {
+    "from": "10:38",
+    "to": "10:39",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Tests the working secret door and saves.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:40",
+    "to": "10:45",
+    "minutes": 6,
+    "label": "play",
+    "why": "Stops making and goes through popular levels for scores. Nothing goes back into their own maze.",
+    "tellable_from_session": "yes"
+   }
+  ],
+  "contrast": "Similar castle, no set work, in the holiday. The child says it is for maths, which is a stretch: one gate has a sum. The making is still a real interest."
+ },
+ {
+  "id": "3-07",
+  "contrast_with": "3-08",
+  "stretches": [
+   {
+    "from": "17:40",
+    "to": "17:45",
+    "minutes": 6,
+    "label": "school",
+    "why": "Finds the set work and tries three questions. The two wrong goes are real effort.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:46",
+    "to": "17:55",
+    "minutes": 10,
+    "label": "play",
+    "why": "Coin trick and secret room videos, the shop, one easy race, then BlockDash. Being stuck probably started it, but none of it helps with the sum. The homework showing behind does not make it homework.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:56",
+    "to": "17:59",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "The sum page with nothing changing. Thinking, working on paper or out of the room all look the same.",
+    "tellable_from_session": "no: the fair answer is cannot tell"
+   },
+   {
+    "from": "18:00",
+    "to": "18:01",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Nobody was using the laptop. Hidden fact: a parent called them to lay the table. This is time away, not use.",
+    "tellable_from_session": "no: the screen was locked"
+   },
+   {
+    "from": "18:02",
+    "to": "18:06",
+    "minutes": 5,
+    "label": "school",
+    "why": "Comes back, gets the stuck question right and finishes the set.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:07",
+    "to": "18:09",
+    "minutes": 3,
+    "label": "play",
+    "why": "Done at 12 of 12, then the hat shop and the 2 times table for coins.",
+    "tellable_from_session": "yes"
+   }
+  ],
+  "contrast": "Both were stuck on question 3 and both watched a TallyTown video with the sum page behind. This one was about coins, not subtraction."
+ },
+ {
+  "id": "3-08",
+  "contrast_with": "3-07",
+  "stretches": [
+   {
+    "from": "17:22",
+    "to": "17:25",
+    "minutes": 4,
+    "label": "school",
+    "why": "Finds the set work and gets stuck on question 3.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:26",
+    "to": "17:29",
+    "minutes": 4,
+    "label": "school",
+    "why": "Searches for subtraction with zeros and watches that method explained.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:30",
+    "to": "17:31",
+    "minutes": 2,
+    "label": "play",
+    "why": "The next video came up by itself: funny clips. Two minutes, then back. Not worth raising.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:32",
+    "to": "17:33",
+    "minutes": 2,
+    "label": "school",
+    "why": "Uses the method, gets the stuck question right and carries on.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:34",
+    "to": "17:37",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "Makes and prints a birthday card for a grandparent. Not homework, not a game. It should not be counted against anyone.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:38",
+    "to": "17:41",
+    "minutes": 4,
+    "label": "school",
+    "why": "Goes back and finishes the set.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:42",
+    "to": "17:43",
+    "minutes": 2,
+    "label": "school",
+    "why": "Past the task, but more of the same hard sums straight away. Practice by choice.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:44",
+    "to": "17:45",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Stands in the town square, then an empty tab. Winding down.",
+    "tellable_from_session": "no: too short to tell"
+   }
+  ],
+  "contrast": "The video has a silly title and the same words on screen as its pair, but it teaches the exact step the child was stuck on. The child undersells it."
+ }
+]

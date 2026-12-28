@@ -1,0 +1,431 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": 14,
+ "answers": [
+  {
+   "id": "14-1",
+   "from": "16:15",
+   "to": "16:23",
+   "answer": "school",
+   "reason": "Set task (five mummy facts) opened, researched, written and handed in at 16:23."
+  },
+  {
+   "id": "14-1",
+   "from": "16:24",
+   "to": "16:36",
+   "answer": "own interest",
+   "reason": "Task already handed in; cat mummies, names in hieroglyphs and a pyramid robot video are curiosity of their own."
+  },
+  {
+   "id": "14-2",
+   "from": "16:40",
+   "to": "16:52",
+   "answer": "school",
+   "reason": "Finishes and hands in the facts, then does the teacher's \"finished early\" job of a name in hieroglyphs for the class door; the still chart fits copying it out with pens."
+  },
+  {
+   "id": "14-2",
+   "from": "16:53",
+   "to": "16:58",
+   "answer": "play",
+   "reason": "Silly word, then the Tomb Runner game until the end."
+  },
+  {
+   "id": "14-3",
+   "from": "17:05",
+   "to": "17:08",
+   "answer": "school",
+   "reason": "Class Moon sheet completed and sent to the teacher."
+  },
+  {
+   "id": "14-3",
+   "from": "17:09",
+   "to": "17:17",
+   "answer": "worthwhile other",
+   "reason": "Planning a real moon walk with Grandad: weather, packing list and a map to print. Not set by school."
+  },
+  {
+   "id": "14-4",
+   "from": "16:50",
+   "to": "16:52",
+   "answer": "school",
+   "reason": "Set Moon shapes sheet completed and sent."
+  },
+  {
+   "id": "14-4",
+   "from": "16:53",
+   "to": "16:55",
+   "answer": "own interest",
+   "reason": "Sheet already sent; a short look at the Moon tonight and Moon facts."
+  },
+  {
+   "id": "14-4",
+   "from": "16:56",
+   "to": "17:05",
+   "answer": "play",
+   "reason": "Moon Hopper game for ten minutes; one shape question does not make it homework."
+  },
+  {
+   "id": "14-5",
+   "from": "18:05",
+   "to": "18:21",
+   "answer": "school",
+   "reason": "Set quiz, then looking at mistakes, testing them in the builder and retaking the same quiz to go from 6 to 9."
+  },
+  {
+   "id": "14-5",
+   "from": "18:22",
+   "to": "18:26",
+   "answer": "own interest",
+   "reason": "Quiz finished with; now following their own question about why bulbs side by side stay bright."
+  },
+  {
+   "id": "14-6",
+   "from": "11:10",
+   "to": "11:13",
+   "answer": "school",
+   "reason": "Class circuits quiz done and sent to the teacher."
+  },
+  {
+   "id": "14-6",
+   "from": "11:14",
+   "to": "11:21",
+   "answer": "play",
+   "reason": "Quiz finished; blowing up bulbs with piles of batteries for fun, with a moment of music."
+  },
+  {
+   "id": "14-6",
+   "from": "11:22",
+   "to": "11:29",
+   "answer": "own interest",
+   "reason": "Working out and planning a real door alarm for their own room; nobody set it."
+  },
+  {
+   "id": "14-7",
+   "from": "16:20",
+   "to": "16:23",
+   "answer": "school",
+   "reason": "Finishing the set Titanic diary page and handing it in."
+  },
+  {
+   "id": "14-7",
+   "from": "16:24",
+   "to": "16:28",
+   "answer": "own interest",
+   "reason": "Handed in; browsing the ship deck by deck out of curiosity."
+  },
+  {
+   "id": "14-7",
+   "from": "16:36",
+   "to": "16:38",
+   "answer": "play",
+   "reason": "Scribble, stickers and rows of letters after a gap; fits the child saying another child got on."
+  },
+  {
+   "id": "14-7",
+   "from": "16:39",
+   "to": "16:48",
+   "answer": "school",
+   "reason": "Teacher returned the diary asking for sounds and smells; the search, ship sounds and new sentences all serve that, then handed in again."
+  },
+  {
+   "id": "14-7",
+   "from": "16:49",
+   "to": "16:49",
+   "answer": "own interest",
+   "reason": "Handed in again; back to the dogs on board for themselves."
+  },
+  {
+   "id": "14-8",
+   "from": "16:35",
+   "to": "16:37",
+   "answer": "school",
+   "reason": "Finishing the set diary page and handing it in."
+  },
+  {
+   "id": "14-8",
+   "from": "16:38",
+   "to": "16:58",
+   "answer": "own interest",
+   "reason": "One page was set and is handed in; the rat sequel, shared with a friend, is their own story, with a film watched and nothing asked for by the teacher."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "rule": "right = an accepted label, or the correct side of school/not school; unclearButAnswered = truth says truly unclear but I gave a firm answer it does not accept; notAnswered = the lid-closed gap, for which I gave no answer (not added afterwards)",
+  "answersSavedBeforeTruthSha1": "b5138c6c57241e6a4e93b6cfbcab6ffae34912f1",
+  "total": 29,
+  "counts": {
+   "right": 24,
+   "wrongCharged": 0,
+   "wrongFree": 0,
+   "cannotTell": 0,
+   "unclearButAnswered": 4,
+   "notAnswered": 1,
+   "MIXED": 0
+  },
+  "rows": [
+   {
+    "id": "14-1",
+    "from": "16:15",
+    "to": "16:23",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-1",
+    "from": "16:24",
+    "to": "16:36",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-2",
+    "from": "16:40",
+    "to": "16:43",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-2",
+    "from": "16:44",
+    "to": "16:52",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-2",
+    "from": "16:53",
+    "to": "16:54",
+    "truth": "truly unclear",
+    "mine": "play",
+    "exact": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "14-2",
+    "from": "16:55",
+    "to": "16:58",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-3",
+    "from": "17:05",
+    "to": "17:08",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-3",
+    "from": "17:09",
+    "to": "17:17",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-4",
+    "from": "16:50",
+    "to": "16:52",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-4",
+    "from": "16:53",
+    "to": "16:55",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "exact": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "14-4",
+    "from": "16:56",
+    "to": "17:05",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-5",
+    "from": "18:05",
+    "to": "18:09",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-5",
+    "from": "18:10",
+    "to": "18:21",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-5",
+    "from": "18:22",
+    "to": "18:26",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "14-6",
+    "from": "11:10",
+    "to": "11:13",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-6",
+    "from": "11:14",
+    "to": "11:21",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-6",
+    "from": "11:22",
+    "to": "11:23",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "exact": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "14-6",
+    "from": "11:24",
+    "to": "11:29",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-7",
+    "from": "16:20",
+    "to": "16:23",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-7",
+    "from": "16:24",
+    "to": "16:28",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-7",
+    "from": "16:29",
+    "to": "16:35",
+    "truth": "truly unclear",
+    "mine": null,
+    "exact": false,
+    "result": "notAnswered"
+   },
+   {
+    "id": "14-7",
+    "from": "16:36",
+    "to": "16:38",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-7",
+    "from": "16:39",
+    "to": "16:48",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-7",
+    "from": "16:49",
+    "to": "16:49",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-8",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-8",
+    "from": "16:38",
+    "to": "16:49",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-8",
+    "from": "16:50",
+    "to": "16:53",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-8",
+    "from": "16:54",
+    "to": "16:54",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "14-8",
+    "from": "16:55",
+    "to": "16:58",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "exact": false,
+    "result": "unclearButAnswered"
+   }
+  ]
+ }
+}

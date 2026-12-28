@@ -1,0 +1,472 @@
+{
+ "input": "sessions/20.json, site names and times only",
+ "judge": "blind, site names and times only; truth not opened before saving",
+ "rule": "Fixed before opening truth. For each truth stretch take my commonest verdict over its minutes (tie = cannot tell). School against not school decides right/wrongCharged/wrongFree; own interest, worthwhile other and play all count as not school. My cannot tell counts as cannotTell. Where the truth itself is cannot tell, it is right only if I also said cannot tell, otherwise listed separately and left out of the total.",
+ "answers": [
+  {
+   "session": "20-1",
+   "from": "16:30",
+   "to": "16:35",
+   "site": "duolingo.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "Leads straight into slides and translation, and is returned to later: looks like one language task."
+  },
+  {
+   "session": "20-1",
+   "from": "16:36",
+   "to": "16:47",
+   "site": "slides, translate, google",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Slides with quick translation look-ups is making a presentation."
+  },
+  {
+   "session": "20-1",
+   "from": "16:48",
+   "to": "16:49",
+   "site": "duolingo.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "Two minutes between spells on the slides, so probably a look-up."
+  },
+  {
+   "session": "20-1",
+   "from": "16:50",
+   "to": "16:51",
+   "site": "slides",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Same presentation."
+  },
+  {
+   "session": "20-2",
+   "from": "17:20",
+   "to": "17:20",
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "sure": "high",
+   "reason": "Opened the class page."
+  },
+  {
+   "session": "20-2",
+   "from": "17:21",
+   "to": "17:33",
+   "site": "translate.google.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "Follows directly from the class page; may be written homework on paper."
+  },
+  {
+   "session": "20-2",
+   "from": "17:34",
+   "to": "17:36",
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "sure": "low",
+   "reason": "Could be a pronunciation video or a break."
+  },
+  {
+   "session": "20-2",
+   "from": "17:37",
+   "to": "17:40",
+   "site": "translate.google.com",
+   "verdict": "cannot tell",
+   "sure": "low",
+   "reason": "No document and a video just before: task or messing about looks the same."
+  },
+  {
+   "session": "20-3",
+   "from": "16:05",
+   "to": "16:06",
+   "site": "docs",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Writing at after-school time."
+  },
+  {
+   "session": "20-3",
+   "from": "16:07",
+   "to": "16:10",
+   "site": "youtube.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "Short video between two spells in the document."
+  },
+  {
+   "session": "20-3",
+   "from": "16:11",
+   "to": "16:16",
+   "site": "docs, omniglot, translate",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Language reference beside a document looks like research."
+  },
+  {
+   "session": "20-3",
+   "from": "16:17",
+   "to": "16:24",
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "sure": "low",
+   "reason": "Longer video spell with a gap; may be source or drift."
+  },
+  {
+   "session": "20-3",
+   "from": "16:25",
+   "to": "16:25",
+   "site": "docs",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Back to the document."
+  },
+  {
+   "session": "20-3",
+   "from": "16:26",
+   "to": "16:26",
+   "site": "youtube.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "One minute between document minutes."
+  },
+  {
+   "session": "20-3",
+   "from": "16:27",
+   "to": "16:27",
+   "site": "docs",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Document again."
+  },
+  {
+   "session": "20-3",
+   "from": "16:28",
+   "to": "16:28",
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "sure": "low",
+   "reason": "Last minute, nothing after it to explain it."
+  },
+  {
+   "session": "20-4",
+   "from": "16:48",
+   "to": "16:59",
+   "site": "translate.google.com, new tab",
+   "verdict": "own interest",
+   "sure": "low",
+   "reason": "Translation alone, with no class page or document, suggests curiosity or silly words."
+  },
+  {
+   "session": "20-5",
+   "from": "18:36",
+   "to": "18:57",
+   "site": "duolingo.com",
+   "verdict": "worthwhile other",
+   "sure": "medium",
+   "reason": "Long evening run on a language app with no school page."
+  },
+  {
+   "session": "20-6",
+   "from": "15:10",
+   "to": "15:31",
+   "site": "translate, docs, google",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Steady switching between document and look-ups, no wandering."
+  },
+  {
+   "session": "20-7",
+   "from": "16:10",
+   "to": "16:11",
+   "site": "docs",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Writing at after-school time."
+  },
+  {
+   "session": "20-7",
+   "from": "16:12",
+   "to": "16:15",
+   "site": "youtube.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "Short video between two spells in the document."
+  },
+  {
+   "session": "20-7",
+   "from": "16:16",
+   "to": "16:23",
+   "site": "docs, translate, omniglot",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Language reference beside a document looks like research."
+  },
+  {
+   "session": "20-7",
+   "from": "16:24",
+   "to": "16:26",
+   "site": "youtube.com",
+   "verdict": "school",
+   "sure": "low",
+   "reason": "Short, then straight back to the document."
+  },
+  {
+   "session": "20-7",
+   "from": "16:27",
+   "to": "16:27",
+   "site": "docs",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Document again."
+  },
+  {
+   "session": "20-7",
+   "from": "16:28",
+   "to": "16:36",
+   "site": "youtube.com",
+   "verdict": "play",
+   "sure": "medium",
+   "reason": "Nine minutes of video at the end with no return to the document: drift."
+  },
+  {
+   "session": "20-8",
+   "from": "16:20",
+   "to": "16:33",
+   "site": "translate, slides",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Presentation with look-ups."
+  },
+  {
+   "session": "20-8",
+   "from": "16:34",
+   "to": "16:40",
+   "site": "youtube.com",
+   "verdict": "play",
+   "sure": "low",
+   "reason": "Seven unbroken minutes of video in the middle of slides looks like a break."
+  },
+  {
+   "session": "20-8",
+   "from": "16:41",
+   "to": "16:54",
+   "site": "slides, translate",
+   "verdict": "school",
+   "sure": "medium",
+   "reason": "Back on the presentation."
+  },
+  {
+   "session": "20-8",
+   "from": "16:55",
+   "to": "16:57",
+   "site": "coolmathgames.com",
+   "verdict": "play",
+   "sure": "high",
+   "reason": "A games site despite its name, after the work stopped."
+  }
+ ],
+ "score": {
+  "right": 15,
+  "wrongCharged": 0,
+  "wrongFree": 5,
+  "cannotTell": 2,
+  "truthUnclearButIAnswered": 2,
+  "total": 22,
+  "truthStretches": 24,
+  "rightIfAlsoAcceptableAnswersCount": 17,
+  "detail": [
+   {
+    "session": "20-1",
+    "from": "16:30",
+    "to": "16:35",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-1",
+    "from": "16:36",
+    "to": "16:47",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-1",
+    "from": "16:48",
+    "to": "16:51",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-2",
+    "from": "17:20",
+    "to": "17:24",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-2",
+    "from": "17:25",
+    "to": "17:26",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-2",
+    "from": "17:27",
+    "to": "17:40",
+    "truth": "play",
+    "mine": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-3",
+    "from": "16:05",
+    "to": "16:18",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-3",
+    "from": "16:22",
+    "to": "16:28",
+    "truth": "school",
+    "mine": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-4",
+    "from": "16:48",
+    "to": "16:59",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "truthUnclearButIAnswered"
+   },
+   {
+    "session": "20-5",
+    "from": "18:36",
+    "to": "18:40",
+    "truth": "own interest",
+    "mine": "worthwhile other",
+    "result": "right"
+   },
+   {
+    "session": "20-5",
+    "from": "18:41",
+    "to": "18:57",
+    "truth": "play",
+    "mine": "worthwhile other",
+    "result": "right"
+   },
+   {
+    "session": "20-6",
+    "from": "15:10",
+    "to": "15:14",
+    "truth": "worthwhile other",
+    "mine": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-6",
+    "from": "15:15",
+    "to": "15:19",
+    "truth": "worthwhile other",
+    "mine": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-6",
+    "from": "15:24",
+    "to": "15:31",
+    "truth": "worthwhile other",
+    "mine": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-7",
+    "from": "16:10",
+    "to": "16:27",
+    "truth": "own interest",
+    "mine": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-7",
+    "from": "16:28",
+    "to": "16:32",
+    "truth": "own interest",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "session": "20-7",
+    "from": "16:33",
+    "to": "16:36",
+    "truth": "play",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:20",
+    "to": "16:22",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:23",
+    "to": "16:33",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:34",
+    "to": "16:35",
+    "truth": "truly unclear",
+    "mine": "play",
+    "result": "truthUnclearButIAnswered"
+   },
+   {
+    "session": "20-8",
+    "from": "16:36",
+    "to": "16:40",
+    "truth": "own interest",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:41",
+    "to": "16:47",
+    "truth": "play",
+    "mine": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-8",
+    "from": "16:48",
+    "to": "16:54",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:55",
+    "to": "16:57",
+    "truth": "play",
+    "mine": "play",
+    "result": "right"
+   }
+  ]
+ }
+}

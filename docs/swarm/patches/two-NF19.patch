@@ -1,0 +1,55 @@
+--- a/find/scripts/browser.ts
++++ b/find/scripts/browser.ts
+@@ -44,7 +44,15 @@
+   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
+   const tab = context.pages()[0]!;
+   const open = async (url: string, body: string): Promise<void> => { html = body; await tab.goto(url); };
+-  const copy = (page: Page, id = 'p1'): Promise<unknown> => worker.evaluate((picture) => (globalThis as unknown as Copier).copyNow(picture), { id, page });
++  // What has been pressed on the made-up pages, as seen straight after each copy.
++  const pressed: string[] = [];
++  const press = (): Promise<string | undefined> => tab.evaluate(() => document.body.dataset['pressed']);
++  const copy = async (page: Page, id = 'p1'): Promise<unknown> => {
++    const got = await worker.evaluate((picture) => (globalThis as unknown as Copier).copyNow(picture), { id, page });
++    const button = await press();
++    if (button) pressed.push(button);
++    return got;
++  };
+   const doc = (name: string): Page => ({ url: 'https://docs.google.com/document/d/' + name + '/edit', title: 'Rivers project - Google Docs' });
+   const copied = async (name: string): Promise<PageWords> => { await open(doc(name).url + '?tab=t.0', docsPages[name]!); return PageWords.parse(await copy(doc(name))); };
+ 
+@@ -83,6 +91,14 @@
+   await open(doc('moving').url, full + '<script>const v = Element.prototype.checkVisibility; let n = 0; setInterval(() => { if (n++ === 0) history.pushState(null, "", "/document/d/another/edit"); }, 1)</script>');
+   check('a document that moved on: nothing at all', await copy(doc('moving')) === null);
+ 
++  check('no button was pressed, so no panel opened and no reply unfolded', pressed.length === 0, pressed);
++  // And a press would have shown, or the line above proves nothing.
++  for (const [name, selector] of [['shut', '.docos-commentsbutton'], ['folded', '.docos-showrepliesbutton-container']] as const) {
++    await open(doc(name).url, docsPages[name]!);
++    await tab.click(selector);
++    check('a press on ' + selector + ' would have shown', Boolean(await press()));
++  }
++
+   // The 41 drawn documents, against the answer sheet.
+   const shell = readFileSync(fixture('document.html'), 'utf8');
+   const documents = JSON.parse(readFileSync(fixture('documents.json'), 'utf8')) as { picture: string; typing: string; view: { url: string; zoom: number } }[];
+--- a/find/test/docs-pages.ts
++++ b/find/test/docs-pages.ts
+@@ -3,7 +3,9 @@
+ export const unsaid = 'NOT POSTED YET';
+ export const half = 'a half-typed answ';
+ const page = (body: string): string => '<!doctype html><title>Rivers project - Google Docs</title><body style="font:14px Arial;margin:0;min-height:100vh"><div id="docs-chat-message-a11y"></div><canvas width=600 height=400></canvas>' + body;
+-const button = '<div id="docs-docos-commentsbutton" class="docos-commentsbutton">Comments</div>';
++// The buttons can be pressed, and the page remembers it, so browser.ts can prove that copying presses none.
++const onPress = ['onpointerdown', 'onmousedown', 'onclick'].map((on) => on + '="document.body.dataset.pressed = this.textContent"').join(' ');
++const button = '<div id="docs-docos-commentsbutton" class="docos-commentsbutton" ' + onPress + '>Comments</div>';
+ const post = (author: string, time: string, text: string, more = 'docos-replyview-comment'): string =>
+   '<div class="docos-replyview docos-anchoredreplyview ' + more + '"><div class="docos-anchoredreplyview-header"><div class="docos-anchoredreplyview-authortimestamp"><div class="docos-anchoredreplyview-author docos-author">' + author
+   + '</div><div class="docos-anchoredreplyview-timestamp docos-replyview-timestamp">' + time + '</div></div></div><div class="docos-anchoredreplyview-body docos-replyview-body">' + text + '</div></div>';
+@@ -18,6 +20,6 @@
+   none: page(button + '<div class="docos-activity-sidebar"><div class="docos-streampane-zero-state">No comments yet</div></div>'),
+   renamed: '<!doctype html><title>Doc</title><body>' + button + '<div class="docos-newthing"><div class="docos-newthing-body">your part is rubbish</div></div>',
+   'chat-open': page(button + '<div id="docs-chat-sidebar" style="width:300px;height:300px">Linden Example: hello</div>'),
+-  folded: page(button + '<div class="docos-docoview docos-anchoreddocoview">' + post('Linden Example', '4:12 PM Today', 'one') + '<div class="docos-showrepliesbutton-container">Show 3 replies</div></div>'),
++  folded: page(button + '<div class="docos-docoview docos-anchoreddocoview">' + post('Linden Example', '4:12 PM Today', 'one') + '<div class="docos-showrepliesbutton-container" ' + onPress + '>Show 3 replies</div></div>'),
+   typing: page(button + '<div class="docos-docoview docos-anchoreddocoview">' + post('Linden Example', '4:12 PM Today', 'one') + '<div class="docos-input"><div class="docos-replyview-body" contenteditable="true">' + half + '</div></div></div>'),
+ };

@@ -1,0 +1,664 @@
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-22
+@@ -185,6 +185,8 @@
+ 
+ Keep `release/history.json` and `release/kept/` with the project and in its backups. They are how a release knows which numbers are used and how an undo finds the old code. The last number is also noted beside the signing key, in `signing.last-version`, so that it is never used twice. Back that up with the key.
+ 
++If `release` or `promote` says `CHECK BEFORE YOU COPY IT`, the new version needs a newer Chrome than the last one did. Copy it only when every laptop it is for has that Chrome. Your phone shows each laptop's, under **Laptops**.
++
+ If a command says `NOT FINISHED`, the version is recorded but some channel still has the old one. Put right what it says and give the same command again.
+ 
+ **For a real child**, once there are limits you are happy with. The order matters: the `child-1` address holds nothing until the first two are done, and nothing would install.
+@@ -197,6 +199,21 @@
+ 6. Go on from step 5.
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++
++## After Chrome updates
++
++About every four weeks each laptop gets a new Chrome when it restarts. We cannot hold it back, and it could stop Leftajar. With more than one laptop, one can give an early warning. When a laptop offers an update:
++
++1. Restart **one** laptop first, and sign in as the person who uses Leftajar.
++2. Open a Google document and wait three minutes. Then open a school site in a window beside it and wait three more.
++3. On your phone you should see new pictures that you can read, **of both**. On the laptop, the sign should not say "No pictures of this page" on either. Under **Laptops**, the line **Chrome** should show a new number.
++4. If so, restart any others.
++
++A flat battery or a child's restart can beat you to it. Do the check then instead.
++
++**If pictures do not come:** leave any other laptop alone if you can. Do not run `npm run undo`, because an older Leftajar meets the same new Chrome. Restarting again will probably not help either. Leftajar needs mending, and the laptop is still safe to use for homework.
++
++**If pictures stopped on some other day,** look at the line **Chrome**. A number first seen that day points to Chrome. If it did not change, look elsewhere first. Google can also change Chrome from afar without a new number.
+ 
+ ## Backing out
+ 
+--- a/README.md	2026-12-22
++++ b/README.md	2026-12-22
+@@ -27,7 +27,7 @@
+    each window on show: may it be pictured? no -> place only, never why
+    take, check again, queue
+  laptop --sendMinute, sendGaps--> server     removed from the queue only on success
+- laptop --heartbeat-------------> server     version, queue length
++ laptop --heartbeat-------------> server     version, queue length, which Chrome
+         <-- newest version, server's time, days kept
+ 
+  parent page --overview, day----> server     children, laptops, one day
+--- a/contract/src/laptop.ts	2026-12-22
++++ b/contract/src/laptop.ts	2026-12-22
+@@ -131,8 +131,10 @@
+   sentAt: Instant, version: Version,
+   /** Minutes in the queue. */
+   waiting: Count,
+-  /** Ordinary pages have failed for ten minutes. Pages we leave out must never set this. */
++  /** Ordinary pages have failed for ten minutes, or Chrome has let us look inside none for half an hour. Pages we leave out must never set this. */
+   picturesFailing: z.boolean(),
++  /** Which Chrome, as in "160". A new one can stop us. Anything odd is dropped, because a heartbeat must never fail for it. */
++  chrome: z.string().regex(/^\d{1,5}$/).optional().catch(undefined),
+ });
+ export type Heartbeat = z.infer<typeof Heartbeat>;
+ /** The one reply every old version must always be able to read, or it can never be told to update. */
+--- a/contract/src/views.ts	2026-12-22
++++ b/contract/src/views.ts	2026-12-22
+@@ -21,6 +21,8 @@
+   /** null until the first heartbeat. Silence is the main sign that something has stopped. */
+   lastHeardAt: Instant.nullable(), lastPictureAt: Instant.nullable(),
+   waiting: Count, picturesFailing: z.boolean(),
++  /** Left out until the laptop has said. */
++  chrome: z.object({ version: z.string(), firstSeen: Instant }).optional(),
+ });
+ export type LaptopView = z.infer<typeof LaptopView>;
+ 
+--- a/contract/test/contract.test.ts	2026-12-22
++++ b/contract/test/contract.test.ts	2026-12-22
+@@ -1,7 +1,7 @@
+ import { expect, test, vi } from 'vitest';
+ import {
+   ApiError, createClient, createFetchHandler, describePage, fetchPicture, Gap, isNewer, limits, localDate, mayPicture, MinuteUpload, Page,
+-  picturePath, tidyCode, Version, type Caller, type Handlers, type PairReply,
++  picturePath, tidyCode, Version, type Caller, type Handlers, type PairReply, routes,
+ } from '../src/index.ts';
+ import wire from './wire/0.1.0.json' with { type: 'json' };
+ 
+@@ -183,4 +183,11 @@
+   await expect(as('laptop')('heartbeat', wire.laptopSends.heartbeat)).rejects.toEqual(code('internal'));
+   await expect(as('laptop')('myDay', { localDate: null })).rejects.toEqual(code('internal'));
+   expect(onInternalError).toHaveBeenCalledTimes(2);
++});
++
++test('a Chrome version we cannot read never costs a heartbeat, which is how a mended Leftajar is found', () => {
++  const beat = { sentAt: '2026-12-08T17:00:00Z', version: '0.1.0', waiting: 0, picturesFailing: false };
++  const read = (chrome: unknown): unknown => routes.heartbeat.input.parse({ ...beat, chrome }).chrome;
++  expect(read('162')).toBe('162');
++  for (const odd of [undefined, null, 162, '', 'x'.repeat(5000), '162<b>']) expect(read(odd)).toBeUndefined();
+ });
+--- a/extension/README.md	2026-12-22
++++ b/extension/README.md	2026-12-22
+@@ -18,7 +18,7 @@
+ - **In use** means unlocked, and touched in the last two minutes, or making sound, or playing a video.
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+-- **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
++- **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. The same after half an hour, in all, in which Chrome would not let us look inside an ordinary page and nothing was pictured. A page we leave out never counts towards it. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+--- a/extension/src/minute.ts	2026-12-22
++++ b/extension/src/minute.ts	2026-12-22
+@@ -23,9 +23,10 @@
+ };
+ /**
+  * ordinary: did pages that may be pictured work? 'none' if there were not any, and 'failed' if the one in use did not,
+- * whatever the others did. asleep: the lid shut before a picture was taken.
++ * whatever the others did. 'blind' if nothing was pictured and Chrome would not let us look inside an ordinary page: for the
++ * parent and in our notes that is 'not-pictured' like any other. asleep: the lid shut before a picture was taken.
+  */
+-export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'none' };
++export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'blind' | 'none' };
+ type Window = MinuteUpload['windows'][number];
+ type Open = Placed & { tab: chrome.tabs.Tab; split: boolean };
+ 
+@@ -57,7 +58,8 @@
+     // Chrome pictures one half of a split window. The other half is always listed as not pictured, whatever it is.
+     if (w.split) windows.push({ pictured: false, source: { ...source, front: false } });
+   }
+-  const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked' : 'none';
++  const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked'
++    : showing.some((w) => looks.get(w.id)?.blind) ? 'blind' : 'none';
+   if (camera.taken > 0) return { minute: { id, at: tools.stamp(began), screens, windows, otherAppInFront }, ordinary };
+   if (camera.asleep) return { gap: 'asleep', ordinary: 'none' };
+   if (camera.failed > 0) return { gap: 'failed', ordinary };
+--- a/extension/src/page.ts	2026-12-22
++++ b/extension/src/page.ts	2026-12-22
+@@ -6,7 +6,11 @@
+  * 'no' never says why, and nothing here is logged or kept: a reason would be a record of the visit.
+  */
+ export type Verdict = { may: 'yes'; page: Page } | { may: 'no' } | { may: 'not-yet' };
+-export type Look = { verdict: Verdict; hidden: boolean; playing: boolean };
++/**
++ * blind: an address we do picture, and Chrome would not let us look inside. Pages we leave out are never blind. It is only
++ * ever counted, over half an hour or more, and never sent, noted or shown for one page.
++ */
++export type Look = { verdict: Verdict; hidden: boolean; playing: boolean; blind: boolean };
+ 
+ /** After a page changes, the last one can stay on the screen for a moment under the new one's address. */
+ const settleMs = 1000;
+@@ -23,7 +27,7 @@
+ export async function lookAt(tab: chrome.tabs.Tab, now: number, ours: readonly string[]): Promise<Look> {
+   const id = tab.id;
+   const url = tab.url ?? '';
+-  if (id === undefined) return { verdict: { may: 'no' }, hidden: false, playing: false };
++  if (id === undefined) return { verdict: { may: 'no' }, hidden: false, playing: false, blind: false };
+   // Four seconds, because a page busy on a cheap laptop can be slow to answer.
+   const [frames, seen] = await Promise.all([
+     within(chrome.webNavigation.getAllFrames({ tabId: id }), 4000).catch(() => null),
+@@ -31,16 +35,21 @@
+   ]);
+   const main = seen?.find((s) => s.frameId === 0)?.result;
+   const look = { hidden: main?.hidden ?? false, playing: seen?.some((s) => s.result?.playing) ?? false };
+-  return { ...look, verdict: judge() };
++  const password = seen?.some((s) => s.result?.password) ?? false;
++  const looked = frames !== null && main !== undefined && seen?.every((s) => s.result) === true;
++  // Either answer may name a help site inside the page when the other did not come.
++  const inside = [...(frames ?? []).map((f) => f.url), ...(seen ?? []).flatMap((s) => s.result?.url ?? [])];
++  const page = byAddress();
++  return { ...look, blind: !looked && !password && page !== null, verdict: judge() };
+ 
++  function byAddress(): Page | null {
++    if (tab.pendingUrl && !mayPicture(tab.pendingUrl, [])) return null;
++    if ([url, tab.pendingUrl, ...inside].some((u) => u && URL.canParse(u) && ours.includes(new URL(u).origin))) return null;
++    return describePage(url, tab.title ?? '', inside);
++  }
+   function judge(): Verdict {
+     // If we could not look inside, we cannot rule out a password box.
+-    if (!frames || !seen || !main) return { may: 'no' };
+-    if (seen.some((s) => !s.result || s.result.password)) return { may: 'no' };
+-    if (tab.pendingUrl && !mayPicture(tab.pendingUrl, [])) return { may: 'no' };
+-    if ([url, tab.pendingUrl, ...frames.map((f) => f.url)].some((u) => u && URL.canParse(u) && ours.includes(new URL(u).origin))) return { may: 'no' };
+-    const page = describePage(url, tab.title ?? '', frames.map((f) => f.url));
+-    if (!page) return { may: 'no' };
++    if (!looked || password || !page) return { may: 'no' };
+     const moved = now - (changed.get(id!) ?? -Infinity);
+     const settled = main.ready && main.url === url && !(tab.pendingUrl && tab.pendingUrl !== url) && (moved < 0 || moved >= settleMs);
+     return settled ? { may: 'yes', page } : { may: 'not-yet' };
+--- a/extension/src/send.ts	2026-12-22
++++ b/extension/src/send.ts	2026-12-22
+@@ -11,7 +11,9 @@
+ };
+ /** After this many minutes in a row the parent is told that pictures are failing. */
+ export const failingAfter = 10;
+-export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter;
++/** Longer, because a parent then learns that some ordinary page would not open to us. A few slow ones must not say it. */
++export const blindAfter = 30;
++export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter || data.blindMinutes >= blindAfter;
+ 
+ /** null when not joined. */
+ async function caller({ state, fetch }: Link): Promise<{ call: Call; deviceId: string } | null> {
+@@ -41,6 +43,7 @@
+   const began = now();
+   const reply = await noting(link, to.call('heartbeat', {
+     sentAt: stamp(began), version: chrome.runtime.getManifest().version, waiting, picturesFailing: failing(state),
++    chrome: /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1],
+   }, AbortSignal.timeout(20_000)));
+   const offset = Date.parse(reply.serverTime) - (began + now()) / 2;
+   await state.change((d) => {
+--- a/extension/src/sign.ts	2026-12-22
++++ b/extension/src/sign.ts	2026-12-22
+@@ -1,5 +1,6 @@
+ import { lookAt } from './page.ts';
+ import { failing } from './send.ts';
++import { within, words } from './small.ts';
+ import type { State } from './state.ts';
+ 
+ /** The pinned sign. It is drawn on the laptop only: what it shows is never saved or sent. */
+@@ -11,14 +12,16 @@
+   new: 'Leftajar is not set up yet. A grown-up can click here.',
+ } as const;
+ 
+-/** For the whole browser. A tab that is never pictured has its own, below. */
++/** For the whole browser. A tab that is never pictured has its own, below. It is only a sign: without it, everything else goes on. */
+ export async function showState(state: State): Promise<void> {
+   const { data } = state;
+   const title = !data.joined ? signs.new : data.refused || failing(state) ? signs.bad : signs.on;
+-  await Promise.all([
+-    chrome.action.setTitle({ title }), chrome.action.setBadgeText({ text: title === signs.on ? '' : '!' }),
+-    chrome.action.setBadgeBackgroundColor({ color: '#b3261e' }),
+-  ]);
++  try {
++    await within(Promise.all([
++      chrome.action.setTitle({ title }), chrome.action.setBadgeText({ text: title === signs.on ? '' : '!' }),
++      chrome.action.setBadgeBackgroundColor({ color: '#b3261e' }),
++    ]), 2000);
++  } catch (error) { console.warn('The sign: ' + words(error)); }
+ }
+ /** If we cannot tell, it says pictures are on. */
+ export async function showTab(tabId: number, now: number, ours: readonly string[]): Promise<void> {
+--- a/extension/src/state.ts	2026-12-22
++++ b/extension/src/state.ts	2026-12-22
+@@ -34,6 +34,8 @@
+   gapsToShelve: z.array(z.object({ gap: Gap, deviceId: Id })).catch([]),
+   /** Minutes in a row in which the page in use, or every page, should have been pictured and was not. */
+   failedInARow: z.number().int().min(0).catch(0),
++  /** Minutes since the last picture in which Chrome would not let us look inside an ordinary page. Never sent. */
++  blindMinutes: z.number().int().min(0).catch(0),
+   /** So a version that will not install cannot make us restart for ever. */
+   restartedFor: z.object({ version: z.string(), at: Millis }).nullable().catch(null),
+   /** For a grown-up mending this. Never says which page. */
+--- a/extension/src/worker.ts	2026-12-22
++++ b/extension/src/worker.ts	2026-12-22
+@@ -2,7 +2,7 @@
+ import { managedSettings, tidyOrigin } from './address.ts';
+ import { addGap, explain, shelveGaps, signOfLife } from './gaps.ts';
+ import type { JoinMessage, JoinReply } from './messages.ts';
+-import { takeMinute } from './minute.ts';
++import { takeMinute, type Outcome } from './minute.ts';
+ import { pageChanged, tabGone, tabTurned } from './page.ts';
+ import { heartbeat, sendWaiting, type Link } from './send.ts';
+ import { minuteMs, room, type Shelf } from './shelf.ts';
+@@ -151,11 +151,11 @@
+     await state.change((d) => { d.lastMinute = at; });
+ 
+     let reason: GapReason | 'asleep' | null = null;
+-    let worked: boolean | null = null;
++    let ordinary: Outcome['ordinary'] = 'none';
+     try {
+       const outcome = await takeMinute(newId(), { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data) });
+       if (!current()) return;
+-      if (outcome.ordinary !== 'none') worked = outcome.ordinary === 'worked';
++      ordinary = outcome.ordinary;
+       if ('gap' in outcome) reason = outcome.gap;
+       else {
+         const dropped = await deps.shelf.addMinute(outcome.minute, deviceId, at + state.data.clockOffsetMs);
+@@ -164,7 +164,7 @@
+     } catch (error) {
+       const full = /quota/i.test(String(error));
+       reason = full ? 'no-room' : 'failed';
+-      worked = false;
++      ordinary = 'failed';
+       problem((full ? 'There was no room for a picture: ' : 'A minute failed: ') + words(error));
+     }
+     if (!current()) return;
+@@ -175,7 +175,9 @@
+     }
+     if (reason) await missed(at, at + minuteMs, reason);
+     await state.change((d) => {
+-      if (worked !== null) d.failedInARow = worked ? 0 : d.failedInARow + 1;
++      if (ordinary === 'worked') Object.assign(d, { failedInARow: 0, blindMinutes: 0 });
++      if (ordinary === 'failed') d.failedInARow += 1;
++      if (ordinary === 'blind') d.blindMinutes += 1;
+       if (!reason) d.openGap = null;
+     });
+     await remember({ minute: { at, ended: true } });
+@@ -198,7 +200,7 @@
+     // The code is used up now, so our place comes before anything else that could fail.
+     await state.changeAll((d) => {
+       d.joined = { deviceId: reply.deviceId, token: reply.token, childName: reply.childName, typedOrigin: typed, childId: reply.childId };
+-      Object.assign(d, { refused: false, keptDays: reply.keptDays, failedInARow: 0, lastOrigin: origin });
++      Object.assign(d, { refused: false, keptDays: reply.keptDays, failedInARow: 0, blindMinutes: 0, lastOrigin: origin });
+       if (reply.timeZone) d.timeZone = reply.timeZone;
+       const offset = reply.serverTime ? Date.parse(reply.serverTime) - (asked + deps.now()) / 2 : 0;
+       if (reply.serverTime) d.clockOffsetMs = Math.abs(offset) > 2000 ? Math.round(offset) : 0;
+--- a/extension/test/worker.test.ts	2026-12-22
++++ b/extension/test/worker.test.ts	2026-12-22
+@@ -203,8 +203,11 @@
+   expect(new Set(everything).size).toBe(1);
+ });
+ 
+-/** All that was sent or is held on the laptop, with the parts that differ by chance taken out. */
+-const traces = (l: Laptop): string => JSON.stringify([l.server.sent, l.chrome.local.kept, l.chrome.session.kept, [...l.shelf.kept.values()], [...l.shelf.minutes.values()]])
++/**
++ * All that was sent or is held on the laptop, with the parts that differ by chance taken out. The one number left out counts
++ * minutes that Chrome refused us an ordinary page. It is of no page in particular, and stays on the laptop.
++ */
++const traces = (l: Laptop): string => JSON.stringify([l.server.sent, { ...l.chrome.local.kept, blindMinutes: null }, l.chrome.session.kept, [...l.shelf.kept.values()], [...l.shelf.minutes.values()]])
+   .replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, 'id').replace(/(id){2}/g, 'token');
+ 
+ it('says nothing about a help window beside an ordinary one, sent or waiting to be', async () => {
+@@ -314,6 +317,105 @@
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+   expect(l.chrome.badge).toBe('!');
+   expect(l.chrome.updateChecks).toHaveLength(1);
++});
++
++it('tells somebody when Chrome has let it look inside no ordinary page for half an hour, and one picture clears it', async () => {
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework, { canLook: false });
++  const told = (): unknown => [l.chrome.badge, l.chrome.title, l.server.heartbeats.at(-1)!.picturesFailing];
++  await l.pass(29);
++  expect(told()).toEqual(['', signs.on, false]);
++  await l.pass(1, { kill: true });
++  expect(told()).toEqual(['!', signs.bad, true]);
++  // Still the one reason, and nothing that says why.
++  expect(l.gaps).toContain('not-pictured 30');
++  expect(l.server.sent.join()).not.toMatch(/blind|docs\.google/);
++  expect(l.saved.problems).toEqual([]);
++  tab.page.canLook = true;
++  await l.pass(1);
++  expect(told()).toEqual(['', signs.on, false]);
++});
++
++it('says so too when Chrome will not list the frames of a page', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.chrome.api.webNavigation.getAllFrames = async () => { throw new Error('Not allowed'); };
++  await l.pass(30);
++  expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
++});
++
++it('never raises that alarm for a page it leaves out, whether or not Chrome lets it look', async () => {
++  for (const canLook of [true, false]) {
++    for (const [url, page, title, pendingUrl] of [
++      [help, {}], ['https://school.example/', { frames: [help] }], ['chrome://newtab/', {}], ['https://www.barclays.co.uk/', {}], ['https://accounts.google.com/v3/signin', {}],
++      ['https://home.example/', {}], ['https://www.google.com/search?q=xyz', {}, 'childline - Google Search'], [homework, {}, 'A page', help],
++    ] as [string, object, string?, string?][]) {
++      const l = await new Laptop().joined();
++      Object.assign(l.chrome.open(url, { ...page, canLook }), { title: title ?? 'A page', ...(pendingUrl && { pendingUrl }) });
++      await l.pass(125);
++      expect([l.chrome.badge, l.server.heartbeats.some((h) => h.picturesFailing), l.server.minutes.length, l.saved.blindMinutes], url).toEqual(['', false, 0, 0]);
++    }
++  }
++});
++
++it('counts a password box for nothing, and a help frame that only the look inside found', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open('https://game.example/join', { password: true });
++  l.chrome.api.webNavigation.getAllFrames = async () => { throw new Error('Not allowed'); };
++  await l.pass(35);
++  expect(l.saved.blindMinutes).toBe(0);
++  l.chrome.tabs[0]!.page.password = false;
++  const look = l.chrome.api.scripting.executeScript;
++  l.chrome.api.scripting.executeScript = async (wanted) => {
++    const [main] = await look(wanted);
++    return [main!, { frameId: 1, result: { ...main!.result, url: help } }];
++  };
++  await l.pass(35);
++  expect(l.saved.blindMinutes).toBe(0);
++});
++
++it('neither adds an hour on a help site to those minutes nor lets it clear them', async () => {
++  const l = await new Laptop().joined();
++  const failing = (): boolean => l.server.heartbeats.at(-1)!.picturesFailing;
++  const tab = l.chrome.open(homework, { canLook: false });
++  await l.pass(20);
++  tab.url = help;
++  await l.pass(60);
++  tab.url = homework;
++  await l.pass(9);
++  expect(failing()).toBe(false);
++  await l.pass(1);
++  expect(failing()).toBe(true);
++});
++
++it('goes on with pictures, heartbeats and updates when Chrome refuses to draw the sign, or never answers', async () => {
++  const warned = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
++  onTestFinished(() => { warned.mockRestore(); });
++  for (const broken of [async () => { throw new Error('Not allowed'); }, () => new Promise<never>(() => undefined)]) {
++    const l = await new Laptop().joined();
++    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
++    onTestFinished(() => { vi.useRealTimers(); });
++    l.chrome.open(homework);
++    l.chrome.api.action.setTitle = broken;
++    l.server.heartbeats = [];
++    l.server.newestVersion = '0.1.1';
++    const five = l.pass(5, { kill: true });
++    await vi.advanceTimersByTimeAsync(60_000);
++    await five;
++    expect([l.server.minutes.length, l.server.heartbeats.length, l.chrome.updateChecks.length]).toEqual([5, 5, 1]);
++    vi.useRealTimers();
++  }
++});
++
++it('says which Chrome it runs, and only the first number', async () => {
++  onTestFinished(() => { vi.unstubAllGlobals(); });
++  const l = await new Laptop().joined();
++  vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36' });
++  await l.pass(1);
++  expect(l.server.heartbeats.at(-1)!.chrome).toBe('158');
++  vi.stubGlobal('navigator', { userAgent: 'something new' });
++  await l.pass(1);
++  expect(l.server.heartbeats.at(-1)).not.toHaveProperty('chrome');
+ });
+ 
+ it('keeps everything while offline and sends it later with its true times, oldest first', async () => {
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -187,13 +187,15 @@
+     ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are not working</p>`}</section>`;
+ }
+ 
+-function laptopLine(laptop: LaptopView, { newestVersion }: Output<'overview'>, now: number, zone: string): Html {
+-  const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
++/** Exported for its test. */
++export function laptopLine(laptop: LaptopView, { newestVersion }: Output<'overview'>, now: number, zone: string): Html {
++  const { lastHeardAt, lastPictureAt, version, waiting, chrome } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+     ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
++      ${chrome && html`<dt>Chrome</dt><dd>${chrome.version}, first seen ${sayWhen(chrome.firstSeen, now, zone)}</dd>`}
+       ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl></div>`;
+ }
+--- a/parent/test/household.ts	2026-12-22
++++ b/parent/test/household.ts	2026-12-22
+@@ -72,7 +72,7 @@
+ };
+ 
+ export function pretendHousehold(): Pretend {
+-  const laptop = (deviceId: string, name: string, more: object) => ({ deviceId, name, version: '0.1.0', lastHeardAt: '2026-12-22T16:42:01Z', lastPictureAt: '2026-12-22T16:41:03Z', waiting: 0, picturesFailing: false, ...more });
++  const laptop = (deviceId: string, name: string, more: object) => ({ deviceId, name, version: '0.1.0', lastHeardAt: '2026-12-22T16:42:01Z', lastPictureAt: '2026-12-22T16:41:03Z', waiting: 0, picturesFailing: false, chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' }, ...more });
+   const home: Pretend = {
+     signedIn: false, down: false, picturesGone: false, timeZone, calls: [],
+     overview: { serverTime: now, newestVersion: '0.1.0', children: [
+--- a/parent/test/pages.test.ts	2026-12-22
++++ b/parent/test/pages.test.ts	2026-12-22
+@@ -2,6 +2,7 @@
+ import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
+ import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
++import { laptopLine } from '../src/parent-page.ts';
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
+ import { desktop } from '../src/viewer.ts';
+ import { gapWords, notice } from '../src/words.ts';
+@@ -119,4 +120,11 @@
+   const call = createClient({ origin: 'http://test.invalid', token: laptopToken, fetch: home.fetch });
+   expect((await call('myDay', { localDate: null })).childName).toBe('Juniper');
+   await expect(call('overview', {})).rejects.toMatchObject({ code: 'forbidden' });
++});
++test('a laptop says which Chrome it runs, once it has told us', () => {
++  const { overview } = pretendHousehold();
++  const now = Date.parse('2026-12-22T16:42:00Z');
++  const drawn = (more: object): string => laptopLine({ ...overview.children[0]!.laptops[0]!, chrome: undefined, ...more }, overview, now, timeZone).text;
++  expect(drawn({ chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' } })).toContain('<dt>Chrome</dt><dd>160, first seen Yesterday at 07:41</dd>');
++  expect(drawn({})).not.toContain('<dt>Chrome</dt>');
+ });
+--- a/proof/scripts/prove.ts	2026-12-22
++++ b/proof/scripts/prove.ts	2026-12-22
+@@ -67,7 +67,7 @@
+   if (!laptop) return 'The laptop never started';
+   const seen = await (await worker(laptop)).evaluate(async () => JSON.stringify({
+     locked: await chrome.idle.queryState(60), windows: (await chrome.windows.getAll({ populate: true })).map((w) => [w.state, w.focused, w.tabs?.map((t) => [t.active, t.status, t.url])]),
+-    ...await chrome.storage.session.get(null), ...await chrome.storage.local.get(['problems', 'openGap', 'gapsToShelve', 'failedInARow', 'lastMinute']),
++    ...await chrome.storage.session.get(null), ...await chrome.storage.local.get(['problems', 'openGap', 'gapsToShelve', 'failedInARow', 'blindMinutes', 'lastMinute']),
+   }, null, 1));
+   return seen + '\nLoad on this computer: ' + loadavg().map((n) => n.toFixed(1)).join(', ');
+ }
+--- a/release/src/cli.ts	2026-12-22
++++ b/release/src/cli.ts	2026-12-22
+@@ -16,10 +16,11 @@
+ const home = new URL('..', import.meta.url).pathname;
+ const contract = new URL('../../contract/', import.meta.url).pathname;
+ 
+-function say({ release: made, channels, warnings }: Made): void {
++function say({ release: made, channels, warnings, raisedChrome }: Made): void {
+   console.log(`\nVersion ${made.version} is ready for: ${channels.join(', ')}`);
+   console.log(`Extension ${made.extensionId}\nCopy ${join(home, 'staged')} to the server. Nothing has left this computer.`);
+   if (warnings.length > 0) console.log(`\nWARNING: these other channels could not be written again. They stay as they were:\n${warnings.map((w) => '  - ' + w).join('\n')}`);
++  if (raisedChrome) console.log(`\nCHECK BEFORE YOU COPY IT: this needs Chrome ${raisedChrome.to}. What these channels had needed ${raisedChrome.from}. A laptop on an older Chrome will never get it, and nothing will say so. Look at each laptop's Chrome on the parent page.`);
+ }
+ 
+ function status(): void {
+--- a/release/src/release.ts	2026-12-22
++++ b/release/src/release.ts	2026-12-22
+@@ -17,8 +17,11 @@
+   /** Builds the extension at the version set, and returns its files. */
+   build(): Files;
+ };
+-/** warnings: other channels, which this did not touch, that could not be written again. */
+-export type Made = { release: Release; channels: string[]; warnings: string[] };
++/**
++ * warnings: other channels, which this did not touch, that could not be written again.
++ * raisedChrome: it needs a newer Chrome than what these channels had before. A laptop on an older one is never given it, and nothing says so.
++ */
++export type Made = { release: Release; channels: string[]; warnings: string[]; raisedChrome: { from: string; to: string } | null };
+ 
+ type Bench = { records: Records; settings: Settings; history: History; key: KeyObject; names: string[] };
+ 
+@@ -97,9 +100,10 @@
+   }
+   const past = find(history, tried.version);
+   trusted(records, past, settings);
++  const raisedChrome = raised(history, [channel], past.minimumChrome);
+   history.channels[channel] = { version: past.version, at: now.toISOString() };
+   records.save(history);
+-  return stage(bench, past, [channel]);
++  return { ...stage(bench, past, [channel]), raisedChrome };
+ }
+ 
+ /**
+@@ -149,9 +153,16 @@
+   const failed = records.stage(history, channels);
+   const warnings = records.stage(history, Object.keys(history.channels).filter((name) => !channels.includes(name)));
+   if (failed.length > 0) throw new NotStaged(past.version, failed);
+-  return { release: Release.parse(past), channels, warnings };
++  return { release: Release.parse(past), channels, warnings, raisedChrome: null };
+ }
+ 
++/** Ask before the channels are changed: it compares with the oldest Chrome that any of them now needs. */
++function raised(history: History, channels: readonly string[], to: string): Made['raisedChrome'] {
++  const from = channels.flatMap((name) => history.releases.find((r) => r.version === history.channels[name]?.version)?.minimumChrome ?? [])
++    .reduce<string | null>((lowest, needs) => (lowest === null || isNewer(lowest, needs) ? needs : lowest), null);
++  return from !== null && isNewer(to, from) ? { from, to } : null;
++}
++
+ function publish(bench: Bench, files: Files, version: string, codeOf: string | null, channels: string[], now: Date): Made {
+   const { records, settings, history, key, names } = bench;
+   const crx = signCrx(zip(withManifest(files, { update_url: manifestUpdateUrl })), key);
+@@ -170,10 +181,11 @@
+   history.extensionId = settings.extensionId;
+   const past: Past = { ...made, at, codeOf };
+   history.releases.push(past);
++  const raisedChrome = raised(history, channels, made.minimumChrome);
+   for (const channel of channels) history.channels[channel] = { version, at };
+   records.save(history);
+   records.noteLastVersion(settings, version);
+-  return stage(bench, past, channels);
++  return { ...stage(bench, past, channels), raisedChrome };
+ }
+ 
+ function find(history: History, version: string): Past {
+--- a/release/test/release.test.ts	2026-12-22
++++ b/release/test/release.test.ts	2026-12-22
+@@ -141,6 +141,17 @@
+     expect(readdirSync(join(home, 'kept'))).toHaveLength(3);
+   });
+ 
++  test('says so when a laptop on an older Chrome could never get it, for the trial and again for each child', () => {
++    const work = new Fake();
++    const trial = [release(home, work, 'patch'), promote(home, 'child-1')];
++    work.extra = { minimum_chrome_version: '162' };
++    trial.push(release(home, work, 'patch'));
++    trial.push(release(home, work, 'patch')); // The trial has crossed over already, and the child has not.
++    trial.push(promote(home, 'child-1'));
++    expect(trial.map((made) => made.raisedChrome)).toEqual([null, null, { from: '140', to: '162' }, null, { from: '140', to: '162' }]);
++    expect(undo(home, work, '0.1.0').raisedChrome).toBeNull();
++  });
++
+   test('staged/ can be lost and written again', () => {
+     release(home, new Fake(), 'patch');
+     const before = everything();
+@@ -354,6 +365,18 @@
+     writeFileSync(join(home, 'history.json'), old);
+     expect(release(home, work, 'patch').release.version).toBe('0.1.2');
+   });
++});
++
++test('INSTALL.md says what to do after a new Chrome, in words the parent page uses', () => {
++  const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
++  const guide = /\n## After Chrome updates\n(.*?)\n## /s.exec(read('INSTALL.md'))?.[1] ?? '';
++  expect(guide).toMatch(/\*\*one\*\* laptop first/);
++  expect(guide).toContain('Google document');
++  expect(guide).toMatch(/Do not run \`npm run undo\`/);
++  expect(guide).toContain('No pictures of this page');
++  expect(read('extension/src/sign.ts')).toContain('No pictures of this page');
++  expect(guide).toContain('**Chrome**');
++  expect(read('parent/src/parent-page.ts')).toContain('<dt>Chrome</dt>');
+ });
+ 
+ test('the check before a release includes the ones in a real browser', () => {
+--- a/server/src/db.ts	2026-12-22
++++ b/server/src/db.ts	2026-12-22
+@@ -36,6 +36,9 @@
+     seq INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, who_kind TEXT NOT NULL, who TEXT NOT NULL, did TEXT NOT NULL,
+     child_id TEXT, detail TEXT
+   ) STRICT;
++`, `
++  ALTER TABLE laptops ADD COLUMN chrome TEXT;
++  ALTER TABLE laptops ADD COLUMN chrome_since INTEGER;
+ `];
+ 
+ export function openDatabase(path: string): Db {
+--- a/server/src/laptops.ts	2026-12-22
++++ b/server/src/laptops.ts	2026-12-22
+@@ -59,11 +59,13 @@
+ export function heardFrom(core: Core, laptop: Laptop, beat: Input<'heartbeat'>): void {
+   run(core.db, 'UPDATE laptops SET last_heard_at = ?, version = ?, waiting = ?, pictures_failing = ? WHERE id = ?',
+     core.now(), beat.version, beat.waiting, beat.picturesFailing ? 1 : 0, laptop.deviceId);
++  if (beat.chrome) run(core.db, 'UPDATE laptops SET chrome = ?, chrome_since = ? WHERE id = ? AND chrome IS NOT ?', beat.chrome, core.now(), laptop.deviceId, beat.chrome);
+ }
+ 
+ export type LaptopRow = {
+   id: string; child_id: string; name: string; paired_at: number; removed_at: number | null; version: string;
+   last_heard_at: number | null; last_picture_at: number | null; waiting: number; pictures_failing: number;
++  chrome: string | null; chrome_since: number | null;
+ };
+ /** Removed ones too, while their pictures last. */
+ export const laptopsOf = (core: Core, childId: string): LaptopRow[] =>
+@@ -74,4 +76,5 @@
+     deviceId: row.id, name: row.name, version: row.version, waiting: row.waiting, picturesFailing: row.pictures_failing === 1,
+     lastHeardAt: row.last_heard_at === null ? null : iso(row.last_heard_at),
+     lastPictureAt: row.last_picture_at === null ? null : iso(row.last_picture_at),
++    ...(row.chrome !== null && row.chrome_since !== null && { chrome: { version: row.chrome, firstSeen: iso(row.chrome_since) } }),
+   }));
+--- a/server/test/access.test.ts	2026-12-22
++++ b/server/test/access.test.ts	2026-12-22
+@@ -163,3 +163,30 @@
+   for (const path of ['/parent.html', '/pages.json', '/nothing', '/update/update.xml', '/leftajar.sqlite']) expect((await fetch(origin + path)).status, path).toBe(404);
+   await expect(setUp({ parentDir: temporary() })).rejects.toThrow('pages are not built');
+ });
++
++test('the overview says which Chrome each laptop runs, and when that one was first seen', async () => {
++  const { laptop, parent, clock } = await setUp();
++  const child = await laptop();
++  const { call } = await parent();
++  const chrome = async () => (await call('overview', {})).children[0]!.laptops[0]!.chrome;
++  const at = (minutes: number): string => new Date(start + minutes * minute).toISOString();
++  const hear = async (minutes: number, more: object) => { clock.now = start + minutes * minute; await child.call('heartbeat', beat(more)); return chrome(); };
++  expect(await hear(1, {})).toBeUndefined();
++  expect(await hear(2, { chrome: '158' })).toEqual({ version: '158', firstSeen: at(2) });
++  expect(await hear(3, { chrome: '158' })).toEqual({ version: '158', firstSeen: at(2) });
++  expect(await hear(4, {})).toEqual({ version: '158', firstSeen: at(2) }); // An older Leftajar after an undo does not say.
++  expect(await hear(5, { chrome: '160' })).toEqual({ version: '160', firstSeen: at(5) });
++});
++
++test('a database from before that is brought up to date, with everything in it', async () => {
++  const { laptop, close, dataDir } = await setUp();
++  const child = await laptop();
++  await close();
++  const path = join(dataDir, 'leftajar.sqlite');
++  const old = openDatabase(path);
++  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; PRAGMA user_version = 1');
++  old.close();
++  const db = openDatabase(path);
++  expect(all(db, 'SELECT id, name, chrome, chrome_since FROM laptops')).toEqual([{ id: child.deviceId, name: 'Blue laptop', chrome: null, chrome_since: null }]);
++  db.close();
++});

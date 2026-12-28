@@ -1,0 +1,42 @@
+--- /dev/null
++++ b/extension/test/enforce/homework-hours.test.ts
+@@ -0,0 +1,39 @@
++import type { Call } from '@leftajar/contract';
++import { exampleRules } from '@leftajar/contract/example';
++import { expect, onTestFinished, test } from 'vitest';
++import { draftOf, openHome } from './home.ts';
++import { Laptop } from './laptop.ts';
++
++// TEST-PLAN.md U52. Home must not save it, and a laptop must not obey a home that did.
++test.each(['04:00', '08:00', '16:00', '18:59', '19:00', null])('U52: homework that shuts at %s', async (laptopCloses) => {
++  const laptop = new Laptop({});
++  const home = await openHome(() => laptop.time);
++  onTestFinished(async () => { await home.close(); expect(home.problems).toEqual([]); });
++  const [place, alex] = [await home.join(), await home.parent()];
++  const shown = async () => (await alex('control', {})).children[0]!;
++  laptop.line = async () => place;
++  // Fun shuts early too, so that the hour homework shuts is all that is wrong at 16:00 and 18:59.
++  const closing = (time: string | null) => ({ ...exampleRules.juniper, nights: { beforeSchool: { funCloses: '16:00', laptopCloses: time }, other: { funCloses: '16:00', laptopCloses: time } } });
++  const save = (basedOn: number, time: string | null) => alex('saveRules', { childId: 'child-1', basedOn, from: 'today', draft: draftOf(closing(time)) });
++  await save(0, null);
++  await laptop.boot();
++  await laptop.pass(30);
++  expect(laptop.saved.rules.map((r) => r.version)).toEqual([1]);
++
++  const why = expect.stringContaining('Homework cannot shut before');
++  const refused = laptopCloses !== null && laptopCloses < '19:00';
++  if (refused) await expect(save(1, laptopCloses)).rejects.toMatchObject({ code: 'bad-request', message: why });
++  else await save(1, laptopCloses);
++  expect((await shown()).rules.at(-1)!.version).toBe(refused ? 1 : 2);
++
++  // The same home, but it hands these hours out whatever it was told.
++  const falseHome = async (name: string, input: unknown, signal?: AbortSignal): Promise<unknown> => {
++    if (name === 'myRules') return { rules: [{ ...closing(laptopCloses), version: 2 }] };
++    const reply = await place.call(name as 'checkIn', input as never, signal);
++    return name === 'checkIn' ? { ...reply, rulesVersion: 2 } : reply;
++  };
++  laptop.line = async () => ({ ...place, call: falseHome as Call });
++  await laptop.pass(120);
++  expect(laptop.saved.rules.map((r) => [r.version, r.nights.other.laptopCloses])).toEqual([refused ? [1, null] : [2, laptopCloses]]);
++  expect((await shown()).laptops[0]!.rulesRefused, 'the parents are told').toEqual(refused ? why : null);
++});

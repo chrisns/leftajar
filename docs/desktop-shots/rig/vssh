@@ -1,0 +1,3 @@
+#!/bin/bash
+# run a command inside the ChromiumOS VM: vssh 'cmd'
+printf '%s' "$1" | ssh -o BatchMode=yes vm-host.example "docker exec -i cros-test sshpass -p test0000 ssh -p 2222 -o ConnectTimeout=10 -o LogLevel=ERROR -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no root@127.0.0.1 bash -s"

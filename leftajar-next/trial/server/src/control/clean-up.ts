@@ -1,0 +1,29 @@
+import { answerDays } from './asks.ts';
+import { cleanRules } from './rules.ts';
+import { dayNow, type ControlCore } from './shared.ts';
+import { dayMs, keptSince } from '../core.ts';
+import { recordDays } from '../clean-up.ts';
+import { run, transaction } from '../db.ts';
+
+/**
+ * Must run BEFORE 0.1's own, which ends by emptying the write-ahead log: deleted rows also sit there. Words copied from a
+ * page need nothing here, as they go with the row of their picture. Every read checks the age too, so nothing shows while it waits.
+ */
+export function cleanUpControl(core: ControlCore): void {
+  const [oldest, now] = [keptSince(core), core.now()];
+  transaction(core.db, () => {
+    const { db } = core;
+    run(db, 'DELETE FROM counted WHERE at <= ?', oldest);
+    run(db, 'DELETE FROM claims WHERE to_at <= ?', oldest);
+    run(db, 'DELETE FROM answers WHERE to_at <= ?', oldest);
+    // One for a day still to come counts towards the most that may be taken from it.
+    run(db, 'DELETE FROM corrections WHERE to_at <= ? AND day < ?', oldest, dayNow(core));
+    run(db, 'DELETE FROM orders WHERE ends_at <= ?', oldest);
+    run(db, 'DELETE FROM asks WHERE at <= ?', oldest);
+    run(db, 'DELETE FROM ask_answers WHERE at <= ?', now - answerDays * dayMs);
+    run(db, 'DELETE FROM searches WHERE at <= ?', oldest);
+    // Never one that no parent has opened.
+    run(db, 'DELETE FROM flags WHERE about_at <= ? AND seen_at IS NOT NULL', oldest);
+    cleanRules(core, now - recordDays * dayMs);
+  });
+}

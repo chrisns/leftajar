@@ -1,0 +1,19 @@
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -413,7 +413,16 @@
+   home.down = true;
+   await aMinuteLater(page);
+   await page.getByText(/Cannot reach home/).waitFor();
++  assert.equal(await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).count(), 1);
+ });
++await check('only the time cannot be read: the last numbers stay, and it says so', { expect: /502/ }, async (page, home) => {
++  await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).waitFor();
++  home.loses.push('control');
++  await aMinuteLater(page);
++  await card(page, 'Juniper').getByText('Time left could not be read just now.').waitFor();
++  assert.equal(await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).count(), 1);
++  assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
++});
+ await check('dark, small and big text', { dark: true }, async (page) => { await shot(page, 'home-dark'); await audit(page); await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click(); await shot(page, 'session-dark'); await audit(page); });
+ await check('small phone', { size: small }, async (page) => {
+   await shot(page, 'home-small', true); await audit(page);

@@ -1,0 +1,32 @@
+{
+  "name": "leftajar",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "contract",
+    "extension",
+    "server",
+    "parent",
+    "release",
+    "proof"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "node scripts/typecheck.mjs",
+    "check": "npm run typecheck && npm test",
+    "browser": "node extension/scripts/browser.ts && node extension/scripts/known-page.ts && node parent/test/browser.ts && node parent/test/with-server.ts",
+    "prove": "npm run check && node proof/scripts/all.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

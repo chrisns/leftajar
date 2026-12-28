@@ -1,0 +1,51 @@
+--- a/server/test/pictures.test.ts
++++ b/server/test/pictures.test.ts
+@@ -46,8 +46,8 @@
+   expect(pictureFiles(dataDir)).toHaveLength(2);
+ });
+ 
+-test('the full size the contract allows gets through, and one that is too big is a bad request', async () => {
+-  const { laptop, post, origin } = await setUp();
++test('the full size the contract allows gets through', async () => {
++  const { laptop } = await setUp();
+   const child = await laptop();
+   const big = shown();
+   big.picture.full = '/9j/' + 'A'.repeat(limits.picture - 4);
+@@ -56,13 +56,30 @@
+   const sent = minuteAt(start, [big, ...rest]);
+   expect(JSON.stringify(sent).length).toBeGreaterThan(16_000_000);
+   await child.call('sendMinute', sent);
+-  const bearer = { authorization: 'Bearer ' + child.token };
+-  const tooBig = await post('sendMinute', { padding: 'A'.repeat(limits.bodyBytes) }, bearer);
+-  expect([tooBig.status, ((await tooBig.json()) as { error: { code: string } }).error.code]).toEqual([400, 'bad-request']);
+-  // A body that does not say how long it is.
+-  const chunks = new ReadableStream<Uint8Array>({ start(c) { for (let i = 0; i < 30; i++) c.enqueue(new Uint8Array(10_000)); c.close(); } });
+-  const unsaid = await fetch(origin + '/api/heartbeat', { method: 'POST', body: chunks, duplex: 'half', headers: { ...bearer, 'content-type': 'application/json' } } as RequestInit);
+-  expect(unsaid.status).toBe(400);
++});
++
++/** Good JSON, made exactly this long with spaces, so that only its size can be wrong with it. */
++const padded = (body: object, bytes: number): Blob => {
++  const json = JSON.stringify(body);
++  return new Blob([json, ' '.repeat(bytes - Buffer.byteLength(json))]);
++};
++const mostBytes = [
++  { name: 'sendMinute', body: minuteAt(start), most: limits.bodyBytes },
++  { name: 'sendGaps', body: { gaps: [gap(start - minute, start)] }, most: 200_000 },
++  { name: 'heartbeat', body: wire.laptopSends.heartbeat, most: 20_000 },
++];
++test.for(mostBytes.flatMap((row) => [{ ...row, size: 'said' }, { ...row, size: 'not said' }]))('$name takes the most bytes allowed and refuses one more, with the size $size', async ({ name, body, most, size }) => {
++  const { laptop, origin } = await setUp();
++  const headers = { authorization: 'Bearer ' + (await laptop()).token, 'content-type': 'application/json' };
++  const send = async (bytes: number) => {
++    const whole = padded(body, bytes);
++    const reply = await fetch(`${origin}/api/${name}`, { method: 'POST', body: size === 'said' ? whole : whole.stream(), duplex: 'half', headers } as RequestInit);
++    return [reply.status, ((await reply.json()) as { error?: unknown }).error];
++  };
++  expect(await send(most)).toEqual([200, undefined]);
++  // Without a size it is cut off part way, so all the server can say is that it is not JSON.
++  // Sent last: a refused body can be left unread, and would hold up the next call on its connection.
++  expect(await send(most + 1)).toEqual([400, { code: 'bad-request', message: size === 'said' ? 'Too big' : 'Body is not JSON' }]);
+ });
+ 
+ test('a stranger sending a large minute is told so, not cut off', async () => {

@@ -1,0 +1,248 @@
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -20,7 +20,8 @@
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+-- **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
++- **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap. After a restart nothing goes for its age until home has answered once, because the date may be wrong: away for longer than that, pictures can wait for more than 7 days, and those are cleared before the rest are sent.
++- **A clock put back** while home is away: we carry on from the last minute, so pictures stay in order. Home puts the time right when it next answers.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+ - **An update** goes in as soon as our worker stops, which is Chrome's doing, usually within a minute and in the middle of use. If something keeps the worker awake, we restart it ourselves when nobody has touched the laptop for a minute, or after an hour.
+ - **After an undo** this version may meet what a newer one saved. It leaves what it cannot read as it was, and opens a bigger database as it is.
+--- a/extension/src/send.ts
++++ b/extension/src/send.ts
+@@ -2,7 +2,7 @@
+ import { connection } from './address.ts';
+ import type { Shelf } from './shelf.ts';
+ import { within } from './small.ts';
+-import type { State } from './state.ts';
++import { remember, type State } from './state.ts';
+ 
+ export type Link = {
+   state: State; shelf: Shelf; now: () => number; stamp: (ms: number) => string;
+@@ -49,6 +49,7 @@
+     d.keptDays = reply.keptDays;
+     if (reply.timeZone) d.timeZone = reply.timeZone;
+   });
++  await remember({ heardHome: true }).catch(() => undefined);
+   return reply.newestVersion;
+ }
+ 
+--- a/extension/src/shelf-database.ts
++++ b/extension/src/shelf-database.ts
+@@ -68,7 +68,7 @@
+     stores.gaps.put({ id: 'lost-' + waiting.id, deviceId: waiting.deviceId, gap: gapFor(waiting, reason) } satisfies KeptGap);
+   }
+ 
+-  addMinute(minute: MinuteUpload, deviceId: string, now: number): Promise<number> {
++  addMinute(minute: MinuteUpload, deviceId: string, now: number | null): Promise<number> {
+     return this.#step('readwrite', async (stores) => {
+       const added = describe(minute, deviceId);
+       const going = overflow([...await this.#waiting(stores, deviceId), added], now);
+--- a/extension/src/shelf.ts
++++ b/extension/src/shelf.ts
+@@ -2,8 +2,8 @@
+ 
+ /** Minutes and gaps waiting to be sent. Each belongs to the laptop's place at the time, so one child's never go to another. */
+ export type Shelf = {
+-  /** Makes room by dropping the oldest. What is dropped becomes a gap in the same step. Tells how many went. */
+-  addMinute(minute: MinuteUpload, deviceId: string, now: number): Promise<number>;
++  /** Makes room by dropping the oldest. What is dropped becomes a gap in the same step. Tells how many went. now: null if the date may be wrong, and then nothing goes for its age. */
++  addMinute(minute: MinuteUpload, deviceId: string, now: number | null): Promise<number>;
+   /** The same id again replaces the gap. */
+   addGap(gap: Gap, deviceId: string): Promise<void>;
+   nextMinute(deviceId: string): Promise<MinuteUpload | null>;
+@@ -41,13 +41,13 @@
+ /** A time far ahead comes from a wrong clock, and would otherwise wait for ever. */
+ export const tooOld = (w: Waiting, now: number, days: number): boolean => Math.abs(now - w.at) > days * 86_400_000;
+ /** What has to go, oldest first. */
+-export function overflow(waiting: readonly Waiting[], now: number, limits = room): Waiting[] {
++export function overflow(waiting: readonly Waiting[], now: number | null, limits = room): Waiting[] {
+   let pictures = 0;
+   let characters = 0;
+   return waiting.toSorted((a, b) => b.at - a.at).filter((w) => {
+     pictures += w.pictures;
+     characters += w.characters;
+-    return pictures > limits.pictures || characters > limits.characters || tooOld(w, now, limits.days);
++    return pictures > limits.pictures || characters > limits.characters || (now !== null && tooOld(w, now, limits.days));
+   }).reverse();
+ }
+ export const sendingOrder = (a: Waiting, b: Waiting): number => a.tries - b.tries || a.at - b.at;
+--- a/extension/src/state.ts
++++ b/extension/src/state.ts
+@@ -128,6 +128,8 @@
+   slept: Span[];
+   /** The timer was found missing or stuck, so missed time was our fault and not sleep. */
+   timerLost: boolean;
++  /** Home has told us the time since the browser started. Until it does, the date may be wrong: a restart lets anybody set it. */
++  heardHome: boolean;
+   /** Window ids, last used first. */
+   windowOrder: number[];
+   updateWaiting: { version: string; since: number };
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -78,10 +78,22 @@
+     await chrome.alarms.create(timer, { when: Math.max(now + 1000, due), periodInMinutes: 1 });
+   }
+ 
++  /** The clock went back. Ask home the time. If home is away, carry on from the last minute. */
++  async function ifClockWentBack(worker: Worker): Promise<void> {
++    const wentBack = ({ lastMinute }: Saved): boolean => lastMinute !== null && lastMinute > deps.now() + minuteMs;
++    if (!wentBack(worker.state.data)) return;
++    await heartbeat(worker).catch(() => worker.state.change((d) => {
++      if (!wentBack(d)) return;
++      d.clockOffsetMs += d.lastMinute! + minuteMs - deps.now();
++      d.lastMinute = deps.now() - minuteMs; // the same moment by the new clock, so that this is done once
++    }));
++  }
++
+   async function everyMinute(worker: Worker): Promise<void> {
+     const { state } = worker;
+     await Promise.all([keepTime(state), ordering]);
+     if (!state.data.joined) return restartIfQuiet(worker);
++    await ifClockWentBack(worker); // before anything is judged too old
+     await dropOld(worker);
+     if (picturing && Math.abs(deps.now() - picturing.at) < stuckMs) {
+       // The alarm can also follow close on the minute taken at joining, and then nothing was missed.
+@@ -101,6 +113,7 @@
+     await showState(state);
+     try {
+       await askForUpdate(await heartbeat(worker), deps.now(), worker.problem);
++      await dropOld(worker); // home has told us the time, so what waited too long goes now and is not sent
+       if (!sending) {
+         sending = true;
+         try { await within(sendWaiting(worker), sendingMs); } finally { sending = false; }
+@@ -114,8 +127,12 @@
+     await restartIfQuiet(worker);
+   }
+ 
+-  /** Whatever the laptop is doing, so that nothing here outlives the days the child was told. */
++  /**
++   * Whatever the laptop is doing, so that nothing here outlives the days the child was told. The one exception: after a
++   * restart, until home has told us the time. A clock put forward would otherwise delete everything that waits.
++   */
+   async function dropOld({ state, problem }: Worker): Promise<void> {
++    if (!await recall('heardHome')) return;
+     const days = Math.min(room.days, state.data.keptDays ?? room.days);
+     const dropped = await within(deps.shelf.dropOld(deps.now() + state.data.clockOffsetMs, days), 5000).catch((error: unknown) => { problem('Clearing old pictures: ' + words(error)); return 0; });
+     if (dropped > 0) problem('Some pictures waited too long to be sent, so they were dropped.');
+@@ -158,7 +175,7 @@
+       if (outcome.ordinary !== 'none') worked = outcome.ordinary === 'worked';
+       if ('gap' in outcome) reason = outcome.gap;
+       else {
+-        const dropped = await deps.shelf.addMinute(outcome.minute, deviceId, at + state.data.clockOffsetMs);
++        const dropped = await deps.shelf.addMinute(outcome.minute, deviceId, await recall('heardHome') ? at + state.data.clockOffsetMs : null);
+         if (dropped > 0) problem('Too many pictures were waiting, so the oldest were dropped.');
+       }
+     } catch (error) {
+--- /dev/null
++++ b/extension/test/away.test.ts
+@@ -0,0 +1,79 @@
++import { expect, it } from 'vitest';
++import { homework, Laptop } from './laptop.ts';
++
++/** TEST-PLAN.md U10 to U12: a laptop out of reach of home, whose clock anybody can set after a restart. */
++const hour = 3_600_000;
++const week = 7 * 24 * hour;
++/** Joined, on a page, and then out of reach. What is waiting afterwards was all taken away from home. */
++async function away(): Promise<Laptop> {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.server.minutes = [];
++  l.server.gaps.clear();
++  l.online = false;
++  return l;
++}
++/** Chrome counts pictures by a steady clock, so ones from before the restart are long past. */
++async function restart(l: Laptop, wrongBy = l.wrongBy): Promise<void> {
++  l.wrongBy = wrongBy;
++  l.chrome.captures = [];
++  l.chrome.restartBrowser();
++  l.boot();
++  l.chrome.events.onStartup.emit();
++  await l.worker.settled();
++}
++/** In the order they were taken, not sorted: the shelf sorts what it sends, which would hide a wrong time. */
++const waiting = (l: Laptop): number[] => [...l.shelf.minutes.values()].map((m) => m.waiting.at);
++
++it('keeps five pictures in true order when the clock is put back 5 hours between them (U10)', async () => {
++  const l = await away();
++  const began = l.time;
++  await l.pass(3);
++  await restart(l, -5 * hour);
++  await l.pass(2);
++  const minutes = waiting(l).map((at) => (at - began) / 60_000);
++  expect(minutes).toHaveLength(5);
++  minutes.forEach((m, i) => { expect(Math.abs(m - i), 'picture ' + (i + 1) + ', minutes since the first: ' + m).toBeLessThan(1.5); });
++  expect(minutes).toEqual(minutes.toSorted((a, b) => a - b));
++  const ids = [...l.shelf.minutes.keys()];
++  l.online = true;
++  await l.pass(1);
++  expect(l.server.minutes.slice(0, 5).map((m) => m.id)).toEqual(ids);
++});
++
++it('deletes nothing that waits when the clock is put forward 8 days, and sends it when home is back (U11)', async () => {
++  const l = await away();
++  await l.pass(10);
++  const before = [...l.shelf.minutes.keys()];
++  expect(before).toHaveLength(10);
++  await restart(l, 8 * 24 * hour);
++  await l.pass(1);
++  expect(l.shelf.minutes.size).toBe(11);
++  l.online = true;
++  await l.pass(1);
++  expect(l.server.minutes.map((m) => m.id)).toEqual(expect.arrayContaining(before));
++  expect(l.gaps.filter((g) => g.startsWith('no-room'))).toEqual([]);
++});
++
++it.each([['restarted each day', true, 1680], ['only shut each day', false, 840]])('sends the last week of a fortnight away, at its true times, when %s (U12)', async (_words, restarts, waits) => {
++  const l = await away();
++  const taken: number[] = [];
++  l.chrome.capture = async () => { taken.push(l.time); return 'QUJD'; };
++  for (let day = 0; day < 14; day += 1) {
++    await l.pass(120);
++    if (restarts) { l.time += 22 * hour; await restart(l); } else await l.sleep(22 * 60);
++  }
++  expect(Math.abs(taken.length - 1680)).toBeLessThan(20);
++  expect(Math.abs(l.shelf.minutes.size - waits), String(l.shelf.minutes.size) + ' waiting').toBeLessThan(20);
++  const back = l.time;
++  l.online = true;
++  await l.pass(2);
++  const arrived = l.server.minutes.flatMap((m) => m.windows.flatMap((w) => (w.pictured ? [Date.parse(w.picture.takenAt)] : [])));
++  const oldest = back - week;
++  expect(Math.min(...l.server.minutes.map((m) => Date.parse(m.at)))).toBeGreaterThanOrEqual(oldest);
++  expect(Math.abs(arrived.length - 840), String(arrived.length) + ' arrived').toBeLessThan(20);
++  expect(arrived).toEqual(taken.filter((t) => t >= arrived[0]!)); // each at its true time, oldest first, with none missing
++  expect(arrived[0]! - oldest).toBeLessThan(3 * 60_000);
++  expect(l.shelf.minutes.size).toBe(0);
++});
+--- a/extension/test/memory-shelf.ts
++++ b/extension/test/memory-shelf.ts
+@@ -14,7 +14,7 @@
+     this.minutes.delete(waiting.id);
+     this.kept.set('lost-' + waiting.id, { gap: gapFor(waiting, reason), deviceId: waiting.deviceId });
+   }
+-  async addMinute(minute: MinuteUpload, deviceId: string, now: number): Promise<number> {
++  async addMinute(minute: MinuteUpload, deviceId: string, now: number | null): Promise<number> {
+     if (this.full) throw new Error('QuotaExceededError');
+     this.minutes.set(minute.id, { minute: structuredClone(minute), waiting: describe(minute, deviceId) });
+     const going = overflow(this.#of(deviceId), now, this.limits);
+--- a/extension/test/parts.test.ts
++++ b/extension/test/parts.test.ts
+@@ -33,11 +33,13 @@
+ it('drops by number, by size and by age, oldest first', () => {
+   const day = 86_400_000;
+   const all = [3, 1, 2].map((n) => ({ id: 'w' + n, deviceId: 'd', at: n, pictures: 2, characters: 100, tries: 0 }));
+-  const drop = (now: number, limits: { pictures: number; characters: number; days: number }): string[] => overflow(all, now, limits).map((w) => w.id);
++  const drop = (now: number | null, limits: { pictures: number; characters: number; days: number }): string[] => overflow(all, now, limits).map((w) => w.id);
+   expect(drop(3, { pictures: 9, characters: 999, days: 7 })).toEqual([]);
+   expect(drop(3, { pictures: 3, characters: 999, days: 7 })).toEqual(['w1', 'w2']);
+   expect(drop(3, { pictures: 9, characters: 250, days: 7 })).toEqual(['w1']);
+   expect(drop(7 * day + 3, { pictures: 9, characters: 999, days: 7 })).toEqual(['w1', 'w2']);
++  expect(drop(null, { pictures: 9, characters: 999, days: 0 })).toEqual([]); // the date may be wrong
++  expect(drop(null, { pictures: 3, characters: 999, days: 0 })).toEqual(['w1', 'w2']);
+ });
+ 
+ it('reads a typed address and takes addresses out of notes', () => {

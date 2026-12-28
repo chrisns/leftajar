@@ -1,0 +1,211 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -28,7 +28,14 @@
+    ```
+    You should see `Version 0.1.0 is ready for: trial`. If you see `REFUSED`, it says why and has changed nothing.
+ 5. **Put both servers up.** Follow `deploy/README.md`. Set them up with a made-up child in the household file whose `updates` is `trial`. Copy what is inside `release/staged` to the releases folder that both servers read.
++   - **Give each parent their own name and passphrase** in the household file, so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the only lock on the pictures.
+ 6. **Check from a phone on mobile data.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`. A sign-in page or an error means Chrome will fail too.
++7. **Check that strangers cannot reach the family server.** It is for home only: never forward a port on the router to it, and never put it through a tunnel. Pictures taken away from home wait on the laptop. To check, find the home's internet address on the router's own page. Then, on a computer using a phone's hotspot, with the home Wi-Fi off:
++   ```sh
++   curl -m 10 --resolve "FAMILY_HOST:443:HOME_ADDRESS" https://FAMILY_HOST/health
++   ```
++   You should see an error. **If it says `ok`, stop:** the router is letting strangers in. Try it on the home Wi-Fi as well, with the server's own home number for `HOME_ADDRESS`: that should say `ok`, which shows you typed it right. If the server has a public IPv6 address of its own, try that too, in square brackets, from a network that has IPv6. The family address should not open on any guest Wi-Fi either.
++8. **Protect the domain name.** Turn on two-step sign-in and automatic renewal for the account it was bought from, and two-step sign-in for Cloudflare. Whoever controls the name can pose as the family server and be sent the pictures. They could also change limits and write to a child in your name.
+ 
+ ## 1. Turn automatic licensing off
+ 
+@@ -139,9 +146,9 @@
+ 
+ ## 7. Join the laptop
+ 
+-The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
++The laptop must be on the home Wi-Fi.
+ 
+-1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
++1. On your phone, at home, open `https://FAMILY_HOST` and save it as a bookmark. Always open it from there. Sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+@@ -183,6 +190,18 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++## If a passphrase may be known, or a parent's phone is lost
++
++Do all of it, in order. A new passphrase alone does not stop a laptop that a stranger has joined, and that laptop can see the child's pictures.
++
++1. Make a new passphrase for that parent, get its hash with `kubectl -n leftajar exec -it deployment/family -- node admin.mjs passphrase`, put that in the household file, apply it and restart the family server, as `deploy/README.md` says. They are now signed out everywhere.
++2. Wait ten minutes, so that any joining code already made has run out.
++3. List the laptops with `kubectl -n leftajar exec deployment/family -- node admin.mjs laptops`. The parent page says when each one first joined, in the same order. Run the same command with `remove-laptop <id>` in place of `laptops` for any you cannot point to. If in doubt, remove them all and join your own again, each to the same child. Pictures waiting on your own laptops are kept.
++4. Run the same command with `record` in place of `laptops`. It shows who signed in, what was opened, and which laptops joined and when. It also shows each change to the limits, each press and each answer.
++5. Look through the limits, the sites opened, the words you look for and the answers given on the parent page, and put back what neither of you did. A new passphrase undoes none of it. Fun minutes that a removed laptop reported still count, so give some more time if they were not real. Tell the child if a note was not from you.
++
++"Too many tries" when you have made none may be somebody else guessing. Wait ten minutes and try again.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+--- a/contract/src/views.ts
++++ b/contract/src/views.ts
+@@ -16,6 +16,8 @@
+ 
+ export const LaptopView = z.object({
+   deviceId: Id, name: ShortText,
++  /** When it first joined. One that nobody remembers joining should be removed. */
++  joinedAt: Instant.optional(),
+   /** The version running when last heard from. */
+   version: Version,
+   /** null until the first heartbeat. Silence is the main sign that something has stopped. */
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -205,12 +205,13 @@
+ }
+ 
+ function laptopLine(laptop: LaptopView, { newestVersion }: Output<'overview'>, now: number, zone: string): Html {
+-  const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
++  const { joinedAt, lastHeardAt, lastPictureAt, version, waiting } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+     ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
++      ${joinedAt && html`<dt>First joined</dt><dd>${sayWhen(joinedAt, now, zone)}</dd>`}
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
+       ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl></div>`;
+ }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -267,6 +267,12 @@
+   await loaded(page);
+   const fetched = home.calls.filter((c) => c.startsWith('picture')).length - before;
+   assert.ok(fetched <= 2, fetched + ' pictures fetched again');
++});
++await check('each laptop says when it first joined', { before: (home) => { home.overview.children[0]!.laptops[0]!.joinedAt = '2026-12-18T20:15:00Z'; } }, async (page) => {
++  await page.getByRole('region', { name: 'Laptops' }).waitFor();
++  assert.deepEqual(await page.locator('.laptop').evaluateAll((all) => all.map((one) => /First joined\s*(.*)/.exec((one as HTMLElement).innerText)?.[1] ?? null)), ['Friday 18 December at 20:15', null]);
++  await audit(page);
++  await page.locator('.laptops').screenshot({ path: shots + 'laptops-joined.png' });
+ });
+ await check('home is out of reach, then back', { expect: /502|HTTP 502/ }, async (page, home) => {
+   home.down = true;
+--- a/server/src/laptops.ts
++++ b/server/src/laptops.ts
+@@ -73,7 +73,7 @@
+ 
+ export const laptopViews = (core: Core, childId: string): LaptopView[] =>
+   laptopsOf(core, childId).filter((row) => row.removed_at === null).map((row) => ({
+-    deviceId: row.id, name: row.name, version: row.version, waiting: row.waiting, picturesFailing: row.pictures_failing === 1,
++    deviceId: row.id, name: row.name, joinedAt: iso(row.paired_at), version: row.version, waiting: row.waiting, picturesFailing: row.pictures_failing === 1,
+     lastHeardAt: row.last_heard_at === null ? null : iso(row.last_heard_at),
+     lastPictureAt: row.last_picture_at === null ? null : iso(row.last_picture_at),
+   }));
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -3,7 +3,7 @@
+ import { expect, test } from 'vitest';
+ import { all, openDatabase } from '../src/db.ts';
+ import { hashPassphrase } from '../src/index.ts';
+-import { beat, failsAs, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
++import { beat, day, failsAs, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
+ 
+ const cookieOf = (reply: Response): string => reply.headers.get('set-cookie') ?? '';
+ 
+@@ -115,13 +115,26 @@
+   const child = await laptop();
+   const { call } = await parent();
+   const look = async () => (await call('overview', {})).children[0]!.laptops[0];
+-  expect(await look()).toEqual({ deviceId: child.deviceId, name: 'Blue laptop', version: '0.1.0', lastHeardAt: null, lastPictureAt: null, waiting: 0, picturesFailing: false });
++  expect(await look()).toEqual({ deviceId: child.deviceId, name: 'Blue laptop', joinedAt: new Date(start).toISOString(), version: '0.1.0', lastHeardAt: null, lastPictureAt: null, waiting: 0, picturesFailing: false });
+   await child.call('sendMinute', minuteAt(start - minute));
+   await child.call('sendMinute', minuteAt(start - 5 * minute));
+   clock.now += minute;
+   await child.call('heartbeat', beat({ version: '0.1.1', waiting: 3, picturesFailing: true }));
+   expect(await look()).toMatchObject({ version: '0.1.1', waiting: 3, picturesFailing: true, lastHeardAt: new Date(start + minute).toISOString(), lastPictureAt: new Date(start - minute).toISOString() });});
+ 
++test('the overview says when each laptop first joined, so that one nobody remembers stands out', async () => {
++  const { laptop, parent, clock } = await setUp();
++  await laptop('juniper', 'install-1');
++  clock.now += 2 * day;
++  const stranger = await laptop('juniper', 'install-2');
++  clock.now += day;
++  const again = await laptop('juniper', 'install-1'); // Joining again does not make an old one look new.
++  const [juniper] = (await (await parent()).call('overview', {})).children;
++  expect(juniper!.laptops.map((l) => [l.deviceId, l.joinedAt])).toEqual([
++    [again.deviceId, new Date(start).toISOString()], [stranger.deviceId, new Date(start + 2 * day).toISOString()],
++  ]);
++});
++
+ test('the pages are served with the headers they were built with, and nothing beside them', async () => {
+   const { origin } = await setUp({ parentDir: parentPage() });
+   const page = await fetch(origin + '/');
+--- a/server/test/control/migration.test.ts
++++ b/server/test/control/migration.test.ts
+@@ -55,7 +55,10 @@
+   // Both ways of opening it must promise the same.
+   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
+   db.close();
+-  expect(await old.seen(now)).toEqual(old.before); // The same cookie and token, and the same laptops, days, pictures and gaps.
++  // 0.1 kept when each laptop joined, but did not say. Nothing else may differ.
++  const joined = new Map((rows['laptops'] as { id: string; paired_at: number }[]).map((l) => [l.id, new Date(l.paired_at).toISOString()]));
++  const children = old.before.overview.children.map((c) => ({ ...c, laptops: c.laptops.map((l) => ({ ...l, joinedAt: joined.get(l.deviceId)! })) }));
++  expect(await old.seen(now)).toEqual({ ...old.before, overview: { ...old.before.overview, children } }); // The same cookie and token, and the same laptops, days, pictures and gaps.
+   for (const id of ['held-1', 'held-299', 'two-days-ago', 'before-handing-on']) {
+     const reply = await now.withCookie(old.alex.cookie).get(picturePath(id, 'full'));
+     expect(Buffer.from(await reply.arrayBuffer()).equals(pixels('PIXELWORDS ')), id).toBe(true);
+--- /dev/null
++++ b/server/test/http.test.ts
+@@ -0,0 +1,53 @@
++import { once } from 'node:events';
++import { connect } from 'node:net';
++import { expect, onTestFinished, test } from 'vitest';
++import { setUp } from './helpers.ts';
++
++/** One connection, kept open and used again, as Traefik does. fetch() hides that. */
++async function connection(origin: string): Promise<(message: string, body?: Buffer) => Promise<string>> {
++  const socket = connect(Number(new URL(origin).port), '127.0.0.1');
++  onTestFinished(() => { socket.destroy(); });
++  let got = '';
++  socket.on('data', (chunk: Buffer) => { got += chunk.toString('latin1'); });
++  await once(socket, 'connect');
++  return async (message, body = Buffer.alloc(0)) => {
++    got = '';
++    socket.write(`${message} HTTP/1.1\r\nhost: server.test\r\ncontent-type: application/json\r\nauthorization: Bearer made-up\r\ncontent-length: ${body.length}\r\n\r\n`);
++    socket.write(body);
++    const deadline = Date.now() + 2000;
++    while (!got.includes('\r\n\r\n') && Date.now() < deadline) await new Promise((resolve) => setTimeout(resolve, 10));
++    return got.split('\r\n')[0]! || 'no answer';
++  };
++}
++
++test('a body refused unread does not hold up the next call on the same connection', async () => {
++  const { origin, publicOrigin } = await setUp();
++  for (const size of [30_000, 300_000, 1_000_000, 4_000_000]) {
++    const body = Buffer.alloc(size, 'x');
++    for (const [server, path, refusal, next] of [
++      [origin, '/api/signIn', '400 Bad Request', '/health'], // Too big.
++      [origin, '/api/sendMinute', '401 Unauthorized', '/health'], // Nobody we know.
++      [publicOrigin, '/update/update.xml', '405 Method Not Allowed', '/update/update.xml'],
++    ] as const) {
++      const ask = await connection(server);
++      const about = `${path}, ${size} bytes`;
++      expect(await ask('POST ' + path, body), about).toBe('HTTP/1.1 ' + refusal);
++      expect(await ask('GET ' + next), 'after ' + about).toBe(next === '/health' ? 'HTTP/1.1 200 OK' : 'HTTP/1.1 404 Not Found');
++    }
++  }
++});
++
++test('uploads cut off half way do no harm', async () => {
++  const { origin } = await setUp(); // It also checks that nothing was reported as our own fault.
++  await Promise.all(['/api/signIn', '/api/sendMinute', '/health'].flatMap((path) => [10_000, 1_000_000].map(async (size) => {
++    const socket = connect(Number(new URL(origin).port), '127.0.0.1');
++    socket.on('error', () => undefined);
++    await once(socket, 'connect');
++    socket.write(`POST ${path} HTTP/1.1\r\nhost: server.test\r\ncontent-type: application/json\r\ncontent-length: ${size}\r\n\r\n`);
++    socket.write(Buffer.alloc(size / 2, 'x'));
++    await new Promise((resolve) => setTimeout(resolve, 50));
++    socket.destroy();
++    await once(socket, 'close');
++  })));
++  expect((await fetch(origin + '/health')).status).toBe(200);
++});

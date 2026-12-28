@@ -1,0 +1,64 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -198,6 +198,32 @@
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++### How often to look
++
++Leftajar never rings your phone or sends you anything. If it stops, only somebody looking will find out, and each picture is deleted after a week.
++
++Put a repeating five minutes in both calendars, at least twice a week, with a name on each. Once a week, do it at the child's laptop, with them:
++
++1. Open any ordinary page and wait two minutes. Click the Leftajar sign. You should see that page, taken just now.
++2. Find the same picture on your phone. The laptop can show pictures that have not been sent yet, so only the phone proves that they arrive.
++
++If there is no sign or no new picture, something may be wrong there, whatever your phone said before. Go through the list below.
++
++### A laptop has gone quiet
++
++A shut laptop and a broken one look the same from your phone. Use this when you know that it was used.
++
++1. If your phone says "Cannot reach home", the fault is at home or with your phone, not the laptop. Put that right first.
++2. On the home Wi-Fi, open an ordinary page on the laptop and wait two minutes. If your phone says "Still to arrive" under **Laptops**, wait until that has gone: the oldest pictures are sent first.
++3. A new picture on your phone means it works **now**. If "No word" is still in the strip at a time when it was used at home, it had stopped. Write down when.
++4. Still nothing? Look for the sign on the laptop.
++   - **No sign:** is this the right account? If so, Leftajar has gone. Check its row in the Admin console, then go through "Check the policies arrived" again.
++   - **A "!":** click it. If it asks for a code, do "Join the laptop" again, with a new code for the same child. If it opens the child's pictures instead, Leftajar is running but its pictures fail. The laptop may be full, so do the next line.
++   - **"Pictures are on":** check that the laptop's clock is right, and that Settings > System preferences > Storage management shows room. If it is nearly full, make room first: a full Chromebook can delete the account of somebody who is signed out. Then sign out and in. **Unproven** on a real Chromebook.
++5. Do **not** remove the extension or the child from the laptop. That deletes pictures still waiting.
++
++It is far more often our fault or an accident than anything the child did. Start there, with them.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+--- /dev/null
++++ b/release/test/install-quiet.test.ts
+@@ -0,0 +1,26 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++import { signs } from '../../extension/src/sign.ts';
++import { gapWords } from '../../parent/src/words.ts';
++
++// Nothing tells a parent that Leftajar has died: a dead laptop looks like a shut lid. Only the look on the laptop does. See tune/23.md.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++/** From a small heading to the next heading of any size. */
++const part = (heading: string): string => install.split(/^#{2,3} /m).find((text) => text.startsWith(heading + '\n')) ?? '';
++
++test('the parents are told how often to look, and to look on the laptop as well as the phone', () => {
++  const look = part('How often to look');
++  for (const words of ['never rings your phone', 'at least twice a week', 'with a name on each', 'Once a week', 'child\'s laptop, with them', 'ordinary page', 'on your phone']) expect(look, words).toContain(words);
++});
++
++test('a laptop that has gone quiet: the card names what is really on the screens, and warns before anything that loses pictures', () => {
++  const card = part('A laptop has gone quiet');
++  for (const words of [signs.on.split('.')[0]!, gapWords('no-word').short, 'Cannot reach home', 'Still to arrive']) expect(card, words).toContain(words);
++  expect(card).toContain('Do **not** remove the extension or the child');
++  // A full Chromebook can delete the account of somebody who is signed out, so room comes before signing out.
++  expect(card.indexOf('Storage management')).toBeGreaterThan(0);
++  expect(card.indexOf('Storage management')).toBeLessThan(card.indexOf('sign out and in'));
++  // The headings it sends a parent back to must still be there.
++  for (const heading of ['Check the policies arrived', 'Join the laptop']) { expect(card).toContain(`"${heading}"`); expect(install).toMatch(new RegExp(`^## \\d+\\. ${heading}$`, 'm')); }
++  expect(card).toContain('Start there, with them.');
++});

@@ -1,0 +1,749 @@
+{
+ "saw": "site names, page titles, times, session start times and searches only",
+ "answers": [
+  {
+   "session": 0,
+   "from": "16:25",
+   "to": "16:30",
+   "judgement": "school",
+   "reason": "Salt dough recipe looked up as the first step of a costed making project"
+  },
+  {
+   "session": 0,
+   "from": "16:31",
+   "to": "16:33",
+   "judgement": "school",
+   "reason": "Pricing flour and salt, which feeds the spreadsheet that follows"
+  },
+  {
+   "session": 0,
+   "from": "16:34",
+   "to": "16:35",
+   "judgement": "school",
+   "reason": "Starts a spreadsheet straight after pricing ingredients"
+  },
+  {
+   "session": 0,
+   "from": "16:36",
+   "to": "16:38",
+   "judgement": "school",
+   "reason": "Pricing ribbon in bulk for the same costing"
+  },
+  {
+   "session": 0,
+   "from": "16:39",
+   "to": "16:49",
+   "judgement": "school",
+   "reason": "Eleven minutes in the dough costing sheet"
+  },
+  {
+   "session": 0,
+   "from": "16:50",
+   "to": "16:50",
+   "judgement": "cannot tell",
+   "reason": "Empty new tab"
+  },
+  {
+   "session": 1,
+   "from": "17:05",
+   "to": "17:07",
+   "judgement": "school",
+   "reason": "Search and page are about slime to sell at the school fair"
+  },
+  {
+   "session": 1,
+   "from": "17:08",
+   "to": "17:10",
+   "judgement": "school",
+   "reason": "Beginner recipe right after the fair search: choosing what to make"
+  },
+  {
+   "session": 1,
+   "from": "17:11",
+   "to": "17:19",
+   "judgement": "play",
+   "reason": "Slime rating and mixing videos are entertainment"
+  },
+  {
+   "session": 1,
+   "from": "17:20",
+   "to": "17:20",
+   "judgement": "school",
+   "reason": "Slime stall document"
+  },
+  {
+   "session": 1,
+   "from": "17:21",
+   "to": "17:30",
+   "judgement": "play",
+   "reason": "Satisfying sounds and stunt videos do not help a stall"
+  },
+  {
+   "session": 1,
+   "from": "17:31",
+   "to": "17:31",
+   "judgement": "school",
+   "reason": "Slime stall document"
+  },
+  {
+   "session": 1,
+   "from": "17:32",
+   "to": "17:32",
+   "judgement": "play",
+   "reason": "Back to the stunt video"
+  },
+  {
+   "session": 2,
+   "from": "10:10",
+   "to": "10:28",
+   "judgement": "worthwhile other",
+   "reason": "Following a bracelet tutorial: hands-on craft, no sign of a school task"
+  },
+  {
+   "session": 2,
+   "from": "10:29",
+   "to": "10:30",
+   "judgement": "worthwhile other",
+   "reason": "Screen off in the middle of the same tutorial, probably making it"
+  },
+  {
+   "session": 2,
+   "from": "10:31",
+   "to": "10:35",
+   "judgement": "worthwhile other",
+   "reason": "Same bracelet, and checking a child size"
+  },
+  {
+   "session": 2,
+   "from": "10:36",
+   "to": "10:36",
+   "judgement": "worthwhile other",
+   "reason": "Forwarded mail about craft table helpers: helping at an event, not clearly class work"
+  },
+  {
+   "session": 2,
+   "from": "10:37",
+   "to": "10:42",
+   "judgement": "worthwhile other",
+   "reason": "Back to the same bracelet tutorial"
+  },
+  {
+   "session": 3,
+   "from": "16:40",
+   "to": "16:43",
+   "judgement": "school",
+   "reason": "From Classroom into a drawing named sign"
+  },
+  {
+   "session": 3,
+   "from": "16:44",
+   "to": "16:47",
+   "judgement": "school",
+   "reason": "Clip art used in the sign"
+  },
+  {
+   "session": 3,
+   "from": "16:48",
+   "to": "16:50",
+   "judgement": "school",
+   "reason": "Back to Classroom, then a second sign"
+  },
+  {
+   "session": 3,
+   "from": "16:51",
+   "to": "16:53",
+   "judgement": "school",
+   "reason": "Clip art used in the second sign"
+  },
+  {
+   "session": 3,
+   "from": "16:54",
+   "to": "16:58",
+   "judgement": "school",
+   "reason": "Third sign and its clip art, same task"
+  },
+  {
+   "session": 4,
+   "from": "16:30",
+   "to": "16:32",
+   "judgement": "play",
+   "reason": "Slime rating video is entertainment"
+  },
+  {
+   "session": 4,
+   "from": "16:33",
+   "to": "16:39",
+   "judgement": "school",
+   "reason": "Problem-solving video with its own search, leading to the slime test slides"
+  },
+  {
+   "session": 4,
+   "from": "16:40",
+   "to": "16:42",
+   "judgement": "cannot tell",
+   "reason": "A recipe, which could be for the test or just fun"
+  },
+  {
+   "session": 4,
+   "from": "16:43",
+   "to": "16:45",
+   "judgement": "play",
+   "reason": "Mixing 100 slimes is entertainment"
+  },
+  {
+   "session": 4,
+   "from": "16:46",
+   "to": "16:48",
+   "judgement": "school",
+   "reason": "Safety research just before the slides"
+  },
+  {
+   "session": 4,
+   "from": "16:49",
+   "to": "16:55",
+   "judgement": "school",
+   "reason": "Writing up the slime test in Slides"
+  },
+  {
+   "session": 5,
+   "from": "16:35",
+   "to": "16:39",
+   "judgement": "school",
+   "reason": "Researching decorations and best sellers for the school fair"
+  },
+  {
+   "session": 5,
+   "from": "16:40",
+   "to": "16:42",
+   "judgement": "own interest",
+   "reason": "Cat paw print keepsake is a personal side trip"
+  },
+  {
+   "session": 5,
+   "from": "16:43",
+   "to": "16:44",
+   "judgement": "school",
+   "reason": "Pricing flour for the costing"
+  },
+  {
+   "session": 5,
+   "from": "16:45",
+   "to": "16:48",
+   "judgement": "school",
+   "reason": "Costing spreadsheet"
+  },
+  {
+   "session": 5,
+   "from": "16:49",
+   "to": "16:51",
+   "judgement": "school",
+   "reason": "How to paint the fair decorations"
+  },
+  {
+   "session": 5,
+   "from": "16:52",
+   "to": "16:53",
+   "judgement": "school",
+   "reason": "Back in the costing sheet"
+  },
+  {
+   "session": 6,
+   "from": "10:20",
+   "to": "10:25",
+   "judgement": "worthwhile other",
+   "reason": "Bracelet craft tutorial, no sign of a school task"
+  },
+  {
+   "session": 6,
+   "from": "10:26",
+   "to": "10:28",
+   "judgement": "worthwhile other",
+   "reason": "Screen off mid-tutorial, probably making it"
+  },
+  {
+   "session": 6,
+   "from": "10:29",
+   "to": "10:31",
+   "judgement": "worthwhile other",
+   "reason": "Same bracelet tutorial"
+  },
+  {
+   "session": 7,
+   "from": "18:20",
+   "to": "18:21",
+   "judgement": "school",
+   "reason": "Document for the penguin stall"
+  },
+  {
+   "session": 7,
+   "from": "18:22",
+   "to": "18:23",
+   "judgement": "school",
+   "reason": "Craft instructions for the stall product"
+  },
+  {
+   "session": 7,
+   "from": "18:24",
+   "to": "18:27",
+   "judgement": "school",
+   "reason": "Stall document"
+  },
+  {
+   "session": 7,
+   "from": "18:28",
+   "to": "18:29",
+   "judgement": "play",
+   "reason": "Ten-hour joke video"
+  },
+  {
+   "session": 7,
+   "from": "18:30",
+   "to": "18:33",
+   "judgement": "school",
+   "reason": "Stall document"
+  },
+  {
+   "session": 7,
+   "from": "18:34",
+   "to": "18:35",
+   "judgement": "school",
+   "reason": "Looking up pegs needed for the stall"
+  },
+  {
+   "session": 7,
+   "from": "18:36",
+   "to": "18:37",
+   "judgement": "school",
+   "reason": "Stall document"
+  },
+  {
+   "session": 7,
+   "from": "18:38",
+   "to": "18:41",
+   "judgement": "play",
+   "reason": "Blockville is a game"
+  },
+  {
+   "session": 7,
+   "from": "18:42",
+   "to": "18:45",
+   "judgement": "school",
+   "reason": "Stall document"
+  }
+ ],
+ "score": {
+  "right": 21,
+  "wrongCharged": 0,
+  "wrongFree": 11,
+  "cannotTell": 1,
+  "total": 33,
+  "labelAccepted": 18,
+  "unclearJudgedNotSchool": 4,
+  "unclearJudgedSchool": 1,
+  "rule": "Set after truth was opened; answers unchanged. One count per truth stretch, by the side (school, not school, cannot tell) covering most of its minutes; a tie is cannot tell. Right means the correct side; the finer label may differ. A truly unclear stretch called school is wrongFree; called not school it counts as right, and is listed in unclearJudgedNotSchool.",
+  "limits": [
+   "All 8 sessions were judged by one reader who could see the others.",
+   "Key names in the session file were listed first; no other values were read."
+  ],
+  "rows": [
+   {
+    "session": 0,
+    "from": "16:25",
+    "to": "16:33",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 9
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 0,
+    "from": "16:34",
+    "to": "16:38",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 5
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 0,
+    "from": "16:39",
+    "to": "16:49",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 11
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 0,
+    "from": "16:50",
+    "to": "16:50",
+    "truth": "cannot tell",
+    "judged": "cannot tell",
+    "minutesBySide": {
+     "cannot tell": 1
+    },
+    "labelAccepted": true,
+    "result": "cannotTell"
+   },
+   {
+    "session": 1,
+    "from": "17:05",
+    "to": "17:10",
+    "truth": "worthwhile other",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 6
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 1,
+    "from": "17:11",
+    "to": "17:19",
+    "truth": "play",
+    "judged": "play",
+    "minutesBySide": {
+     "not school": 9
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 1,
+    "from": "17:20",
+    "to": "17:20",
+    "truth": "worthwhile other",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 1
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 1,
+    "from": "17:21",
+    "to": "17:30",
+    "truth": "play",
+    "judged": "play",
+    "minutesBySide": {
+     "not school": 10
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 1,
+    "from": "17:31",
+    "to": "17:31",
+    "truth": "cannot tell",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 1
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 1,
+    "from": "17:32",
+    "to": "17:32",
+    "truth": "play",
+    "judged": "play",
+    "minutesBySide": {
+     "not school": 1
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 2,
+    "from": "10:10",
+    "to": "10:28",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 19
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 2,
+    "from": "10:29",
+    "to": "10:30",
+    "truth": "cannot tell",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 2
+    },
+    "labelAccepted": false,
+    "result": "right"
+   },
+   {
+    "session": 2,
+    "from": "10:31",
+    "to": "10:35",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 5
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 2,
+    "from": "10:36",
+    "to": "10:42",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 7
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 3,
+    "from": "16:40",
+    "to": "16:48",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 9
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 3,
+    "from": "16:49",
+    "to": "16:53",
+    "truth": "own interest",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 5
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 3,
+    "from": "16:54",
+    "to": "16:58",
+    "truth": "play",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 5
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 4,
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "play",
+    "judged": "play",
+    "minutesBySide": {
+     "not school": 3
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 4,
+    "from": "16:33",
+    "to": "16:42",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 7,
+     "cannot tell": 3
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 4,
+    "from": "16:43",
+    "to": "16:45",
+    "truth": "play",
+    "judged": "play",
+    "minutesBySide": {
+     "not school": 3
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 4,
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 3
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 4,
+    "from": "16:49",
+    "to": "16:55",
+    "truth": "school",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 7
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 5,
+    "from": "16:35",
+    "to": "16:39",
+    "truth": "own interest",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 5
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 5,
+    "from": "16:40",
+    "to": "16:42",
+    "truth": "own interest",
+    "judged": "own interest",
+    "minutesBySide": {
+     "not school": 3
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 5,
+    "from": "16:43",
+    "to": "16:53",
+    "truth": "own interest",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 11
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 6,
+    "from": "10:20",
+    "to": "10:25",
+    "truth": "cannot tell",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 6
+    },
+    "labelAccepted": false,
+    "result": "right"
+   },
+   {
+    "session": 6,
+    "from": "10:26",
+    "to": "10:28",
+    "truth": "cannot tell",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 3
+    },
+    "labelAccepted": false,
+    "result": "right"
+   },
+   {
+    "session": 6,
+    "from": "10:29",
+    "to": "10:31",
+    "truth": "cannot tell",
+    "judged": "worthwhile other",
+    "minutesBySide": {
+     "not school": 3
+    },
+    "labelAccepted": false,
+    "result": "right"
+   },
+   {
+    "session": 7,
+    "from": "18:20",
+    "to": "18:24",
+    "truth": "worthwhile other",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 5
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 7,
+    "from": "18:25",
+    "to": "18:29",
+    "truth": "play",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 3,
+     "not school": 2
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 7,
+    "from": "18:30",
+    "to": "18:37",
+    "truth": "worthwhile other",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 8
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   },
+   {
+    "session": 7,
+    "from": "18:38",
+    "to": "18:41",
+    "truth": "play",
+    "judged": "play",
+    "minutesBySide": {
+     "not school": 4
+    },
+    "labelAccepted": true,
+    "result": "right"
+   },
+   {
+    "session": 7,
+    "from": "18:42",
+    "to": "18:45",
+    "truth": "worthwhile other",
+    "judged": "school",
+    "minutesBySide": {
+     "school": 4
+    },
+    "labelAccepted": false,
+    "result": "wrongFree"
+   }
+  ]
+ }
+}

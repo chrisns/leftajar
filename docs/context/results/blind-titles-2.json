@@ -1,0 +1,725 @@
+{
+ "saw": "site, title, time, searches only; answers fixed before truth was opened",
+ "scoringRule": "each truth stretch takes the judgement covering most of its minutes; a tie counts as cannot tell",
+ "answers": [
+  {
+   "session": "2-1",
+   "from": "16:10",
+   "to": "16:13",
+   "judgement": "school",
+   "reason": "Class page opened, then the English homework document started."
+  },
+  {
+   "session": "2-1",
+   "from": "16:14",
+   "to": "16:17",
+   "judgement": "cannot tell",
+   "reason": "Beginner survival guide straight after opening the homework: could be its subject, but no title says so."
+  },
+  {
+   "session": "2-1",
+   "from": "16:18",
+   "to": "16:23",
+   "judgement": "play",
+   "reason": "100 Days is entertainment and gives nothing a homework document needs."
+  },
+  {
+   "session": "2-1",
+   "from": "16:24",
+   "to": "16:24",
+   "judgement": "school",
+   "reason": "Back in the homework document."
+  },
+  {
+   "session": "2-1",
+   "from": "16:25",
+   "to": "16:31",
+   "judgement": "play",
+   "reason": "Back to the same entertainment video."
+  },
+  {
+   "session": "2-1",
+   "from": "16:32",
+   "to": "16:37",
+   "judgement": "play",
+   "reason": "Funny fails video, entertainment only."
+  },
+  {
+   "session": "2-1",
+   "from": "16:38",
+   "to": "16:38",
+   "judgement": "school",
+   "reason": "Back in the homework document."
+  },
+  {
+   "session": "2-1",
+   "from": "16:39",
+   "to": "16:43",
+   "judgement": "play",
+   "reason": "Secret base ideas: searched for own game, homework left."
+  },
+  {
+   "session": "2-2",
+   "from": "17:50",
+   "to": "17:53",
+   "judgement": "school",
+   "reason": "Building game leads straight into castle pages and ends in a castle presentation, so probably building the castle."
+  },
+  {
+   "session": "2-2",
+   "from": "17:54",
+   "to": "17:54",
+   "judgement": "school",
+   "reason": "KS2 castles page, searched with \"ks2\"."
+  },
+  {
+   "session": "2-2",
+   "from": "17:55",
+   "to": "17:57",
+   "judgement": "school",
+   "reason": "Building between two looks at the castle page."
+  },
+  {
+   "session": "2-2",
+   "from": "17:58",
+   "to": "17:58",
+   "judgement": "school",
+   "reason": "KS2 castles page again."
+  },
+  {
+   "session": "2-2",
+   "from": "17:59",
+   "to": "18:07",
+   "judgement": "school",
+   "reason": "Long build, but the castle presentation follows it."
+  },
+  {
+   "session": "2-2",
+   "from": "18:08",
+   "to": "18:09",
+   "judgement": "school",
+   "reason": "Nothing seen, but it sits inside the castle work."
+  },
+  {
+   "session": "2-2",
+   "from": "18:10",
+   "to": "18:10",
+   "judgement": "school",
+   "reason": "One last look at the build just before the presentation."
+  },
+  {
+   "session": "2-2",
+   "from": "18:11",
+   "to": "18:14",
+   "judgement": "school",
+   "reason": "Presentation being started."
+  },
+  {
+   "session": "2-2",
+   "from": "18:15",
+   "to": "18:15",
+   "judgement": "school",
+   "reason": "Checking the castle facts."
+  },
+  {
+   "session": "2-2",
+   "from": "18:16",
+   "to": "18:17",
+   "judgement": "school",
+   "reason": "Presentation is now called My castle."
+  },
+  {
+   "session": "2-3",
+   "from": "16:45",
+   "to": "16:45",
+   "judgement": "cannot tell",
+   "reason": "Inbox may hold a link from school or from anyone."
+  },
+  {
+   "session": "2-3",
+   "from": "16:46",
+   "to": "16:55",
+   "judgement": "cannot tell",
+   "reason": "A real coding course, but nothing shows whether school set it."
+  },
+  {
+   "session": "2-4",
+   "from": "18:05",
+   "to": "18:06",
+   "judgement": "school",
+   "reason": "Maths task sheet opened from the class page."
+  },
+  {
+   "session": "2-4",
+   "from": "18:07",
+   "to": "18:12",
+   "judgement": "school",
+   "reason": "Nothing on screen between two looks at a garden measuring sheet: likely measuring or paper work."
+  },
+  {
+   "session": "2-4",
+   "from": "18:13",
+   "to": "18:13",
+   "judgement": "school",
+   "reason": "Task sheet again."
+  },
+  {
+   "session": "2-4",
+   "from": "18:14",
+   "to": "18:18",
+   "judgement": "school",
+   "reason": "Screen idle again, then sums typed up: likely measuring or paper work."
+  },
+  {
+   "session": "2-4",
+   "from": "18:19",
+   "to": "18:20",
+   "judgement": "school",
+   "reason": "Garden sums document."
+  },
+  {
+   "session": "2-4",
+   "from": "18:21",
+   "to": "18:23",
+   "judgement": "school",
+   "reason": "Short idle gap inside the sums."
+  },
+  {
+   "session": "2-4",
+   "from": "18:24",
+   "to": "18:25",
+   "judgement": "school",
+   "reason": "Garden sums document."
+  },
+  {
+   "session": "2-4",
+   "from": "18:26",
+   "to": "18:27",
+   "judgement": "school",
+   "reason": "Assignment page at the end, likely handing in."
+  },
+  {
+   "session": "2-5",
+   "from": "10:05",
+   "to": "10:06",
+   "judgement": "own interest",
+   "reason": "Castle reading in the morning with no class page, leading to an invented kingdom."
+  },
+  {
+   "session": "2-5",
+   "from": "10:07",
+   "to": "10:10",
+   "judgement": "own interest",
+   "reason": "Building alongside castle reading, no sign of set work."
+  },
+  {
+   "session": "2-5",
+   "from": "10:11",
+   "to": "10:11",
+   "judgement": "own interest",
+   "reason": "Curious question about how castles kept people out."
+  },
+  {
+   "session": "2-5",
+   "from": "10:12",
+   "to": "10:13",
+   "judgement": "own interest",
+   "reason": "Building with what was just read."
+  },
+  {
+   "session": "2-5",
+   "from": "10:14",
+   "to": "10:15",
+   "judgement": "own interest",
+   "reason": "More castle reading for the build."
+  },
+  {
+   "session": "2-5",
+   "from": "10:16",
+   "to": "10:17",
+   "judgement": "own interest",
+   "reason": "Building with what was just read."
+  },
+  {
+   "session": "2-5",
+   "from": "10:18",
+   "to": "10:20",
+   "judgement": "own interest",
+   "reason": "Kingdom of Brackenmoor reads as their own made-up world."
+  },
+  {
+   "session": "2-5",
+   "from": "10:21",
+   "to": "10:28",
+   "judgement": "own interest",
+   "reason": "Carries on building the invented kingdom."
+  },
+  {
+   "session": "2-6",
+   "from": "19:40",
+   "to": "19:41",
+   "judgement": "school",
+   "reason": "Survival guide video used as a source for a how-to document."
+  },
+  {
+   "session": "2-6",
+   "from": "19:42",
+   "to": "19:42",
+   "judgement": "school",
+   "reason": "Document started; ends as a how-to guide, a usual English task. Not certain."
+  },
+  {
+   "session": "2-6",
+   "from": "19:43",
+   "to": "19:43",
+   "judgement": "school",
+   "reason": "Back to the source video between writing."
+  },
+  {
+   "session": "2-6",
+   "from": "19:44",
+   "to": "19:44",
+   "judgement": "school",
+   "reason": "Writing the guide."
+  },
+  {
+   "session": "2-6",
+   "from": "19:45",
+   "to": "19:46",
+   "judgement": "school",
+   "reason": "Looking up torches and the beginner guide for the writing."
+  },
+  {
+   "session": "2-6",
+   "from": "19:47",
+   "to": "19:48",
+   "judgement": "school",
+   "reason": "Writing the guide."
+  },
+  {
+   "session": "2-6",
+   "from": "19:49",
+   "to": "19:50",
+   "judgement": "play",
+   "reason": "Baby zombie on a chicken is a diversion, not guide material."
+  },
+  {
+   "session": "2-6",
+   "from": "19:51",
+   "to": "19:52",
+   "judgement": "play",
+   "reason": "Try Not to Laugh is entertainment."
+  },
+  {
+   "session": "2-6",
+   "from": "19:53",
+   "to": "19:53",
+   "judgement": "school",
+   "reason": "Back to writing."
+  },
+  {
+   "session": "2-6",
+   "from": "19:54",
+   "to": "19:54",
+   "judgement": "school",
+   "reason": "Checks the source video again."
+  },
+  {
+   "session": "2-6",
+   "from": "19:55",
+   "to": "19:57",
+   "judgement": "school",
+   "reason": "Writing the guide."
+  },
+  {
+   "session": "2-6",
+   "from": "19:58",
+   "to": "20:00",
+   "judgement": "school",
+   "reason": "Document now titled How to survive in Minecraft."
+  },
+  {
+   "session": "2-7",
+   "from": "16:30",
+   "to": "16:31",
+   "judgement": "school",
+   "reason": "Maths task sheet from the class page."
+  },
+  {
+   "session": "2-7",
+   "from": "16:32",
+   "to": "16:32",
+   "judgement": "school",
+   "reason": "Minecraft Education opened directly from the task sheet."
+  },
+  {
+   "session": "2-7",
+   "from": "16:33",
+   "to": "16:39",
+   "judgement": "school",
+   "reason": "Unseen, but follows Minecraft Education: likely the app itself with the garden task."
+  },
+  {
+   "session": "2-7",
+   "from": "16:40",
+   "to": "16:40",
+   "judgement": "school",
+   "reason": "Flower pot fits a garden build."
+  },
+  {
+   "session": "2-7",
+   "from": "16:41",
+   "to": "16:46",
+   "judgement": "school",
+   "reason": "Unseen, then returns to the class page: likely the garden task."
+  },
+  {
+   "session": "2-7",
+   "from": "16:47",
+   "to": "16:47",
+   "judgement": "school",
+   "reason": "Back to the class page, likely handing in."
+  },
+  {
+   "session": "2-8",
+   "from": "16:20",
+   "to": "16:24",
+   "judgement": "school",
+   "reason": "Coding puzzles opened from the Computing class page."
+  },
+  {
+   "session": "2-8",
+   "from": "16:25",
+   "to": "16:25",
+   "judgement": "school",
+   "reason": "Looks up the answer to the set puzzle: a shortcut, but about the work."
+  },
+  {
+   "session": "2-8",
+   "from": "16:26",
+   "to": "16:35",
+   "judgement": "school",
+   "reason": "Set puzzles carry on in order."
+  },
+  {
+   "session": "2-8",
+   "from": "16:36",
+   "to": "16:37",
+   "judgement": "school",
+   "reason": "Class page checked."
+  },
+  {
+   "session": "2-8",
+   "from": "16:38",
+   "to": "16:43",
+   "judgement": "school",
+   "reason": "Last puzzle in the course."
+  },
+  {
+   "session": "2-8",
+   "from": "16:44",
+   "to": "16:47",
+   "judgement": "play",
+   "reason": "Free building after the set puzzles were finished."
+  }
+ ],
+ "score": {
+  "right": 23,
+  "wrongCharged": 0,
+  "wrongFree": 7,
+  "cannotTell": 2,
+  "total": 32,
+  "unclearCalledSchool": 5,
+  "note": "Added after truth was opened; answers unchanged. Right means right on school or not school. wrongFree includes truly unclear stretches called school.",
+  "rows": [
+   {
+    "session": "2-1",
+    "from": "16:10",
+    "to": "16:17",
+    "truth": "school",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exact": false
+   },
+   {
+    "session": "2-1",
+    "from": "16:18",
+    "to": "16:23",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-1",
+    "from": "16:24",
+    "to": "16:24",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-1",
+    "from": "16:25",
+    "to": "16:37",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-1",
+    "from": "16:38",
+    "to": "16:38",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-1",
+    "from": "16:39",
+    "to": "16:43",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-2",
+    "from": "17:50",
+    "to": "18:01",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-2",
+    "from": "18:02",
+    "to": "18:04",
+    "truth": "play",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-2",
+    "from": "18:05",
+    "to": "18:09",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-2",
+    "from": "18:10",
+    "to": "18:17",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-3",
+    "from": "16:45",
+    "to": "16:55",
+    "truth": "worthwhile other",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exact": false
+   },
+   {
+    "session": "2-4",
+    "from": "18:05",
+    "to": "18:06",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:07",
+    "to": "18:12",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:13",
+    "to": "18:13",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:14",
+    "to": "18:18",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:19",
+    "to": "18:20",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:21",
+    "to": "18:23",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:24",
+    "to": "18:27",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-5",
+    "from": "10:05",
+    "to": "10:17",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-5",
+    "from": "10:18",
+    "to": "10:20",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-5",
+    "from": "10:21",
+    "to": "10:28",
+    "truth": "play",
+    "judged": "own interest",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "2-6",
+    "from": "19:40",
+    "to": "19:48",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-6",
+    "from": "19:49",
+    "to": "19:52",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-6",
+    "from": "19:53",
+    "to": "20:00",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-7",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-7",
+    "from": "16:33",
+    "to": "16:39",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:40",
+    "to": "16:40",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:41",
+    "to": "16:46",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:47",
+    "to": "16:47",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-8",
+    "from": "16:20",
+    "to": "16:37",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "2-8",
+    "from": "16:38",
+    "to": "16:43",
+    "truth": "own interest",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-8",
+    "from": "16:44",
+    "to": "16:47",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   }
+  ]
+ }
+}

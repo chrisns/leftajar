@@ -1,0 +1,297 @@
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -17,7 +17,9 @@
+ 
+ - **In use** means unlocked, and touched in the last two minutes, or making sound, or playing a video.
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+-- **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
++- **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, if the timer was lost, or if home had not answered just before, we say nothing and the server shows `no-word`: away from the internet anybody can set the clock, and a clock put forward looks just like sleep.
++- **A wrong clock** is put right by the heartbeat. A picture or gap ahead of home's time and of the laptop's own was made while the clock was wrong, so it is dropped and shows as `no-word`.
++- **Joining a full laptop** does not use up the code. It tries a small save first, and says to make room.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+--- a/extension/package.json
++++ b/extension/package.json
+@@ -15,5 +15,8 @@
+   "dependencies": {
+     "@leftajar/contract": "0.0.0",
+     "@leftajar/parent": "0.0.0"
++  },
++  "devDependencies": {
++    "@leftajar/server": "0.0.0"
+   }
+ }
+--- a/extension/src/send.ts
++++ b/extension/src/send.ts
+@@ -2,13 +2,15 @@
+ import { connection } from './address.ts';
+ import type { Shelf } from './shelf.ts';
+ import { within } from './small.ts';
+-import type { State } from './state.ts';
++import { remember, type State } from './state.ts';
+ 
+ export type Link = {
+   state: State; shelf: Shelf; now: () => number; stamp: (ms: number) => string;
+   fetch: (request: Request) => Promise<Response>;
+   problem: (what: string) => void;
+ };
++/** Further ahead than the server takes, so that nothing it would have taken is dropped here. */
++const aheadMs = 10 * 60_000;
+ /** After this many minutes in a row the parent is told that pictures are failing. */
+ export const failingAfter = 10;
+ export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter;
+@@ -38,6 +40,8 @@
+   if (!to) return null;
+   // Broken storage must not stop this. The failing pictures are reported below.
+   const waiting = await within(shelf.count(to.deviceId), 5000).catch(() => 0);
++  const answered = (homeAnswered: boolean): Promise<void> => remember({ homeAnswered }).catch(() => undefined);
++  await answered(false);
+   const began = now();
+   const reply = await noting(link, to.call('heartbeat', {
+     sentAt: stamp(began), version: chrome.runtime.getManifest().version, waiting, picturesFailing: failing(state),
+@@ -49,6 +53,7 @@
+     d.keptDays = reply.keptDays;
+     if (reply.timeZone) d.timeZone = reply.timeZone;
+   });
++  await answered(true);
+   return reply.newestVersion;
+ }
+ 
+@@ -61,9 +66,13 @@
+   // A slow line can take longer over one minute than Chrome lets a worker sit still.
+   const awake = setInterval(() => { if (now() < stopAt + 4 * 60_000) void chrome.runtime.getPlatformInfo(); }, 20_000);
+   try {
+-    // After this laptop's clock was wrong, a gap may be from a time that has not come yet. It goes when it has.
++    // Ahead of home and of our own clock too, so ours was wrong then. Kept until its time comes, it would be filed at a false time.
++    const neverWas = (time: string): boolean => Date.parse(time) > Math.max(now(), Date.parse(link.stamp(now()))) + aheadMs;
++    const gaps = await shelf.gaps(to.deviceId, 500);
++    await shelf.removeGaps(gaps.filter((g) => neverWas(g.to)));
++    // Ahead of home alone, and home's clock may be the slow one. It goes when its time has come.
+     const time = Date.parse(link.stamp(now()));
+-    await sendGaps(link, to.call, (await shelf.gaps(to.deviceId, 500)).filter((g) => Date.parse(g.from) <= time));
++    await sendGaps(link, to.call, gaps.filter((g) => Date.parse(g.from) <= time && !neverWas(g.to)));
+     let misses = 0;
+     while (now() < stopAt) {
+       const minute = await shelf.nextMinute(to.deviceId);
+@@ -72,6 +81,11 @@
+       if (!routes.sendMinute.input.safeParse(minute).success) {
+         await shelf.loseMinute(minute.id, 'failed');
+         problem('A saved minute could not be read, so it was dropped.');
++        continue;
++      }
++      if (neverWas(minute.at)) {
++        await shelf.removeMinute(minute.id);
++        problem('A picture was dropped, because the clock was wrong when it was taken.');
+         continue;
+       }
+       try {
+--- a/extension/src/state.ts
++++ b/extension/src/state.ts
+@@ -128,6 +128,8 @@
+   slept: Span[];
+   /** The timer was found missing or stuck, so missed time was our fault and not sleep. */
+   timerLost: boolean;
++  /** The last try to reach home worked. Until it does, a jump in the time may be the clock and not sleep. */
++  homeAnswered: boolean;
+   /** Window ids, last used first. */
+   windowOrder: number[];
+   updateWaiting: { version: string; since: number };
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -147,7 +147,9 @@
+         await state.change((d) => { d.failedInARow += 1; });
+       }
+     }
+-    if (before && !lost) for (const span of explain({ from, to: at }, slept)) await missed(span.from, span.to, span.reason);
++    // Out of touch with home, anybody can set the clock, and that looks just like sleep. Then say nothing.
++    const sure = await recall('homeAnswered') === true;
++    if (before && !lost) for (const span of explain({ from, to: at }, slept)) if (sure || span.reason !== 'not-in-use') await missed(span.from, span.to, span.reason);
+     await state.change((d) => { d.lastMinute = at; });
+ 
+     let reason: GapReason | 'asleep' | null = null;
+@@ -191,6 +193,10 @@
+     if (!laptopName) throw new Error('Give the laptop a name.');
+     const origin = managed ? tidyOrigin(managed) : typed!;
+     const call = createClient({ origin, token: null, fetch });
++    // The code works once, so find out first whether Chrome can save our place. A new value each time, in case Chrome skips one it has already.
++    await within(chrome.storage.local.set({ roomCheck: deps.now() }), 10_000).catch(() => {
++      throw new Error('This laptop has not joined, because Chrome could not save anything. It may be full. Delete something in Files first, then restart it and try again.');
++    });
+     const asked = deps.now();
+     const reply = await call('pair', { code, laptopName, installId: state.data.installId, version: chrome.runtime.getManifest().version }, AbortSignal.timeout(20_000));
+     const old = state.data.joined;
+--- a/extension/test/real-server.test.ts
++++ b/extension/test/real-server.test.ts
+@@ -0,0 +1,159 @@
++import { randomBytes, randomUUID } from 'node:crypto';
++import { mkdtempSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { createClient, type Output } from '@leftajar/contract';
++import { hashPassphrase, openFamily } from '@leftajar/server';
++import { expect, it, onTestFinished } from 'vitest';
++import { homework, Laptop } from './laptop.ts';
++
++// TEST-PLAN.md U7, U8 and U9. The pretend Chrome against the real server, so what a parent would see is what is checked.
++const minute = 60_000;
++const hour = 60 * minute;
++const jpeg = '/9j/4AAQ';
++const passphrase = randomUUID();
++const passphraseHash = await hashPassphrase(passphrase);
++
++/** A laptop not yet joined, its server at home and a parent signed in. slowBy: how far behind the server's clock is. */
++async function home() {
++  const dataDir = mkdtempSync(join(tmpdir(), 'leftajar-laptop-'));
++  const l = new Laptop();
++  l.chrome.capture = async () => jpeg;
++  l.shrink = async () => jpeg;
++  const clock = { slowBy: 0 };
++  const errors: unknown[] = [];
++  const family = await openFamily({
++    dataDir, releaseDir: dataDir, parentDir: null, pictureKey: randomBytes(32), now: () => l.time - clock.slowBy,
++    household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash }], children: [{ childId: 'juniper', name: 'Juniper', updates: null }] },
++    onInternalError: (error) => { errors.push(error); }, onProblem: () => undefined,
++  });
++  onTestFinished(async () => { await l.worker.settled(); await family.close(); rmSync(dataDir, { recursive: true, force: true }); expect(errors).toEqual([]); });
++  Object.assign(l.server, { fetch: family.fetch });
++
++  let cookie = '';
++  const parent = createClient({ origin: 'https://home.example', token: null, fetch: async (request) => {
++    request.headers.set('cookie', cookie);
++    const reply = await family.fetch(request);
++    cookie ||= reply.headers.get('set-cookie')?.split(';')[0] ?? '';
++    return reply;
++  } });
++  await parent('signIn', { name: 'Alex', passphrase });
++  const { code } = await parent('makePairingCode', { childId: 'juniper' });
++  const day = async (): Promise<Output<'day'>['laptops'][number]> => (await parent('day', { childId: 'juniper', localDate: null })).laptops[0]!;
++  return { l, clock, code, parent, day };
++}
++/** Joined, two minutes of homework, and then out of touch for one more, so the laptop knows that it is. */
++async function away() {
++  const { l, clock, code, day } = await home();
++  l.boot();
++  l.chrome.open(homework);
++  expect(await l.chrome.join({ code })).toEqual({ ok: true });
++  await l.pass(2.05); // the first alarm comes too soon after joining, and is ignored
++  l.online = false;
++  await l.pass(1);
++  expect([(await day()).minutes.length, l.shelf.minutes.size]).toEqual([3, 1]);
++  return { l, clock, day };
++}
++/** Somebody sets the clock on. Chrome rings a timer that is long past at once, and then starts a fresh minute. */
++async function clockForward(l: Laptop, by: number): Promise<void> {
++  l.time += minute;
++  l.wrongBy = by;
++  l.chrome.alarm!.scheduledTime = l.now();
++  await l.ring();
++}
++/** ChromeOS puts the clock right when it is back online. Chrome's timers then stall until it is restarted. */
++async function clockRight(l: Laptop): Promise<void> {
++  l.online = true;
++  l.wrongBy = 0;
++  l.chrome.captures = []; // Chrome counts these by a steady clock, so the ones from "later" are long past
++  l.chrome.restartBrowser();
++  l.boot();
++  await l.worker.settled();
++}
++const when = (times: readonly string[]): number[] => times.map((time) => Date.parse(time));
++
++it('U7: does not use up the code on a laptop with no room to remember its place', async () => {
++  const { l, code, parent, day } = await home();
++  const laptops = async (): Promise<number> => (await parent('overview', {})).children[0]!.laptops.length;
++  l.boot();
++  await l.worker.settled();
++  const { set } = l.chrome.local;
++  l.chrome.local.set = async () => { throw new Error('IO error: No space left on device'); };
++  expect(await l.chrome.join({ code })).toEqual({ ok: false, message: expect.stringMatching(/has not joined.*may be full/) });
++  expect(await laptops()).toBe(0);
++
++  l.chrome.local.set = set;
++  l.chrome.open(homework);
++  expect(await l.chrome.join({ code })).toEqual({ ok: true });
++  await l.worker.settled();
++  expect(await laptops()).toBe(1);
++  expect((await day()).minutes).toHaveLength(1);
++});
++
++it('U8: a clock put forward while out of touch reads "no word", never "not in use"', async () => {
++  const { l, day } = await away();
++  const jumped = l.time;
++  await clockForward(l, 2 * hour);
++  // Back online with the clock right. Three hours on, the false time has come and gone.
++  l.online = true;
++  l.wrongBy = 0;
++  await l.pass(180);
++  const { gaps } = await day();
++  expect(gaps.map((g) => g.reason)).toEqual(['no-word']);
++  const [from, to] = when([gaps[0]!.from, gaps[0]!.to]);
++  expect(Math.abs(from! - jumped)).toBeLessThanOrEqual(minute);
++  expect(to! - from!).toBeGreaterThan(1.9 * hour);
++  expect([l.shelf.kept.size, l.saved.gapsToShelve]).toEqual([0, []]);
++});
++
++it('U8: a lid shut at home still reads "not in use", though the Wi-Fi is slow to come back', async () => {
++  const { l, day } = await away();
++  l.online = true;
++  await l.pass(1);
++  l.online = false;
++  await l.sleep(45);
++  l.online = true;
++  await l.pass(1);
++  expect((await day()).gaps.map((g) => [g.reason, Math.round((Date.parse(g.to) - Date.parse(g.from)) / minute)])).toEqual([['not-in-use', 44]]);
++});
++
++it('U9a: a picture that waits while the server is half an hour slow is kept, and arrives later at its true time', async () => {
++  const { l, clock, day } = await away();
++  const [id, { waiting }] = [...l.shelf.minutes.entries()][0]!;
++  clock.slowBy = 30 * minute;
++  l.online = true;
++  await l.pass(1);
++  expect(l.shelf.minutes.has(id)).toBe(true);
++  expect((await day()).minutes.map((m) => m.id)).not.toContain(id);
++  expect(JSON.stringify(l.saved.problems)).not.toContain('dropped');
++  clock.slowBy = 0;
++  await l.pass(1);
++  expect(l.shelf.minutes.has(id)).toBe(false);
++  expect(when((await day()).minutes.filter((m) => m.id === id).map((m) => m.at))).toEqual([waiting.at]);
++});
++
++it('U9b: what was made while this laptop was two hours fast is dropped with a note, and never filed', async () => {
++  const { l, day } = await away();
++  await clockForward(l, 2 * hour);
++  l.chrome.idle = 'locked'; // a true reason, at a false time
++  await l.pass(5);
++  const latest = Math.max(...[...l.shelf.minutes.values()].map((m) => m.waiting.at));
++  expect(latest - l.time).toBeGreaterThan(hour);
++  expect(l.shelf.kept.size).toBeGreaterThan(0);
++
++  await clockRight(l);
++  l.chrome.idle = 'active';
++  await l.pass(1);
++  expect([l.shelf.minutes.size, l.shelf.kept.size]).toEqual([0, 0]);
++  expect(l.saved.problems.map((p) => p.what)).toEqual(['A picture was dropped, because the clock was wrong when it was taken.']);
++  const now = await day();
++  expect(Math.max(...when([...now.minutes.map((m) => m.at), ...now.gaps.map((g) => g.to)]))).toBeLessThanOrEqual(l.time);
++  // The one taken just before the clock was changed was true, and arrives.
++  expect(now.minutes).toHaveLength(5);
++
++  // Nor when the false time comes round.
++  await l.pass(150);
++  const { minutes, gaps } = await day();
++  expect(minutes).toHaveLength(155);
++  expect(gaps.map((g) => g.reason)).toEqual(['no-word']);
++});
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -38,6 +38,9 @@
+       "dependencies": {
+         "@leftajar/contract": "0.0.0",
+         "@leftajar/parent": "0.0.0"
++      },
++      "devDependencies": {
++        "@leftajar/server": "0.0.0"
+       }
+     },
+     "node_modules/@esbuild/aix-ppc64": {

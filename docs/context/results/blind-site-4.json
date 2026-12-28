@@ -1,0 +1,501 @@
+{
+ "input": "site names and times only (plus day and start time)",
+ "judged": [
+  {
+   "session": 0,
+   "from": "16:25",
+   "to": "16:26",
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 0,
+   "from": "16:27",
+   "to": "16:42",
+   "site": "scratch.mit.edu/projects/0000000111/editor",
+   "verdict": "school",
+   "reason": "Long making straight after the class page"
+  },
+  {
+   "session": 0,
+   "from": "16:43",
+   "to": "16:44",
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Back to the class page, probably handing in or next task"
+  },
+  {
+   "session": 0,
+   "from": "16:45",
+   "to": "16:47",
+   "site": "scratch.mit.edu/projects/0000000171/editor",
+   "verdict": "school",
+   "reason": "New project opened straight from the class page"
+  },
+  {
+   "session": 0,
+   "from": "16:48",
+   "to": "16:48",
+   "site": "scratch.mit.edu/search",
+   "verdict": "play",
+   "reason": "Searching for other projects after work ended"
+  },
+  {
+   "session": 0,
+   "from": "16:49",
+   "to": "16:52",
+   "site": "scratch.mit.edu/projects/0000000112",
+   "verdict": "play",
+   "reason": "Playing a found project, not making"
+  },
+  {
+   "session": 1,
+   "from": "16:40",
+   "to": "16:42",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Document on a school afternoon"
+  },
+  {
+   "session": 1,
+   "from": "16:43",
+   "to": "16:43",
+   "site": "scratch.mit.edu/search",
+   "verdict": "play",
+   "reason": "Left the document to look for projects"
+  },
+  {
+   "session": 1,
+   "from": "16:44",
+   "to": "16:47",
+   "site": "scratch.mit.edu/projects/0000000121",
+   "verdict": "play",
+   "reason": "Playing a found project, no return to the document"
+  },
+  {
+   "session": 1,
+   "from": "16:48",
+   "to": "16:49",
+   "site": "scratch.mit.edu/projects/0000000122",
+   "verdict": "play",
+   "reason": "Second found project"
+  },
+  {
+   "session": 1,
+   "from": "16:50",
+   "to": "16:53",
+   "site": "scratch.mit.edu/projects/0000000122/editor",
+   "verdict": "own interest",
+   "reason": "Looking inside a found project, no sign of a task"
+  },
+  {
+   "session": 1,
+   "from": "16:54",
+   "to": "17:01",
+   "site": "scratch.mit.edu/projects/0000000123",
+   "verdict": "play",
+   "reason": "Eight minutes on a third project, never back to the document"
+  },
+  {
+   "session": 2,
+   "from": "17:05",
+   "to": "17:05",
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Search leading to Bitesize"
+  },
+  {
+   "session": 2,
+   "from": "17:06",
+   "to": "17:08",
+   "site": "bbc.co.uk/bitesize",
+   "verdict": "school",
+   "reason": "Learning site"
+  },
+  {
+   "session": 2,
+   "from": "17:09",
+   "to": "17:09",
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Search between Bitesize and making"
+  },
+  {
+   "session": 2,
+   "from": "17:10",
+   "to": "17:21",
+   "site": "scratch.mit.edu/projects/0000000131/editor",
+   "verdict": "school",
+   "reason": "Making straight after looking up a topic"
+  },
+  {
+   "session": 2,
+   "from": "17:22",
+   "to": "17:23",
+   "site": "youtube.com/watch",
+   "verdict": "school",
+   "reason": "Short video then back to the same project, looks like a how-to"
+  },
+  {
+   "session": 2,
+   "from": "17:24",
+   "to": "17:26",
+   "site": "scratch.mit.edu/projects/0000000131/editor",
+   "verdict": "school",
+   "reason": "Same project"
+  },
+  {
+   "session": 2,
+   "from": "17:27",
+   "to": "17:32",
+   "site": "youtube.com/watch",
+   "verdict": "play",
+   "reason": "Long video at the end with no return to work"
+  },
+  {
+   "session": 3,
+   "from": "18:10",
+   "to": "18:11",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Document before making"
+  },
+  {
+   "session": 3,
+   "from": "18:12",
+   "to": "18:20",
+   "site": "scratch.mit.edu/projects/0000000141/editor",
+   "verdict": "school",
+   "reason": "Making between two visits to a document"
+  },
+  {
+   "session": 3,
+   "from": "18:21",
+   "to": "18:21",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Back to the document"
+  },
+  {
+   "session": 4,
+   "from": "17:10",
+   "to": "17:10",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Document"
+  },
+  {
+   "session": 4,
+   "from": "17:11",
+   "to": "17:11",
+   "site": "scratch.mit.edu/search",
+   "verdict": "school",
+   "reason": "Search between document visits"
+  },
+  {
+   "session": 4,
+   "from": "17:12",
+   "to": "17:14",
+   "site": "scratch.mit.edu/projects/0000000121",
+   "verdict": "school",
+   "reason": "Short look, then back to the document, like a review"
+  },
+  {
+   "session": 4,
+   "from": "17:15",
+   "to": "17:16",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Writing after looking"
+  },
+  {
+   "session": 4,
+   "from": "17:17",
+   "to": "17:21",
+   "site": "scratch.mit.edu/projects/0000000122",
+   "verdict": "school",
+   "reason": "Same look then write pattern"
+  },
+  {
+   "session": 4,
+   "from": "17:22",
+   "to": "17:22",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Writing after looking"
+  },
+  {
+   "session": 4,
+   "from": "17:23",
+   "to": "17:23",
+   "site": "(none)",
+   "verdict": "cannot tell",
+   "reason": "No site recorded"
+  },
+  {
+   "session": 4,
+   "from": "17:24",
+   "to": "17:26",
+   "site": "scratch.mit.edu/projects/0000000123",
+   "verdict": "school",
+   "reason": "Third look then write"
+  },
+  {
+   "session": 4,
+   "from": "17:27",
+   "to": "17:29",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Writing after looking"
+  },
+  {
+   "session": 4,
+   "from": "17:30",
+   "to": "17:34",
+   "site": "scratch.mit.edu/projects/0000000122",
+   "verdict": "play",
+   "reason": "Return to one project at the end, no more writing"
+  },
+  {
+   "session": 5,
+   "from": "16:15",
+   "to": "16:17",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Document"
+  },
+  {
+   "session": 5,
+   "from": "16:18",
+   "to": "16:19",
+   "site": "bbc.co.uk/bitesize",
+   "verdict": "school",
+   "reason": "Learning site"
+  },
+  {
+   "session": 5,
+   "from": "16:20",
+   "to": "16:22",
+   "site": "two windows: docs.google.com/document and scratch.mit.edu/projects/0000000161/editor",
+   "verdict": "school",
+   "reason": "Making beside a document"
+  },
+  {
+   "session": 5,
+   "from": "16:23",
+   "to": "16:24",
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Search in the middle of the work"
+  },
+  {
+   "session": 5,
+   "from": "16:25",
+   "to": "16:25",
+   "site": "two windows: docs.google.com/document and scratch.mit.edu/projects/0000000161/editor",
+   "verdict": "school",
+   "reason": "Making beside a document"
+  },
+  {
+   "session": 5,
+   "from": "16:26",
+   "to": "16:34",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Long writing"
+  },
+  {
+   "session": 5,
+   "from": "16:35",
+   "to": "16:38",
+   "site": "scratch.mit.edu/projects/0000000161/editor",
+   "verdict": "school",
+   "reason": "Same project as beside the document"
+  },
+  {
+   "session": 5,
+   "from": "16:39",
+   "to": "16:41",
+   "site": "(home screen)",
+   "verdict": "cannot tell",
+   "reason": "Nothing open"
+  },
+  {
+   "session": 5,
+   "from": "16:42",
+   "to": "16:42",
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Search leading back to the document"
+  },
+  {
+   "session": 5,
+   "from": "16:43",
+   "to": "16:44",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Document"
+  },
+  {
+   "session": 5,
+   "from": "16:45",
+   "to": "16:46",
+   "site": "mail.google.com",
+   "verdict": "school",
+   "reason": "Mail between document and project, probably sending work"
+  },
+  {
+   "session": 5,
+   "from": "16:47",
+   "to": "16:48",
+   "site": "scratch.mit.edu/projects/0000000161/editor",
+   "verdict": "school",
+   "reason": "Same project"
+  },
+  {
+   "session": 5,
+   "from": "16:49",
+   "to": "16:49",
+   "site": "scratch.mit.edu/search",
+   "verdict": "play",
+   "reason": "Looking for other projects after work ended"
+  },
+  {
+   "session": 5,
+   "from": "16:50",
+   "to": "16:55",
+   "site": "scratch.mit.edu/projects/0000000162",
+   "verdict": "play",
+   "reason": "Playing a found project"
+  },
+  {
+   "session": 6,
+   "from": "10:30",
+   "to": "10:30",
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 6,
+   "from": "10:31",
+   "to": "10:42",
+   "site": "scratch.mit.edu/projects/0000000171/editor",
+   "verdict": "school",
+   "reason": "Making straight after the class page"
+  },
+  {
+   "session": 6,
+   "from": "10:43",
+   "to": "10:43",
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Search between project and document"
+  },
+  {
+   "session": 6,
+   "from": "10:44",
+   "to": "10:46",
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Document"
+  },
+  {
+   "session": 6,
+   "from": "10:47",
+   "to": "10:51",
+   "site": "scratch.mit.edu/projects/0000000171/editor",
+   "verdict": "school",
+   "reason": "Same project after the document"
+  },
+  {
+   "session": 7,
+   "from": "10:15",
+   "to": "10:16",
+   "site": "scratch.mit.edu/projects/0000000181/editor",
+   "verdict": "school",
+   "reason": "Same project later worked on beside the class page"
+  },
+  {
+   "session": 7,
+   "from": "10:17",
+   "to": "10:18",
+   "site": "class-pages.example/kestrels/home-learning",
+   "verdict": "school",
+   "reason": "Class home learning page"
+  },
+  {
+   "session": 7,
+   "from": "10:19",
+   "to": "10:19",
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Search leading to Bitesize"
+  },
+  {
+   "session": 7,
+   "from": "10:20",
+   "to": "10:22",
+   "site": "bbc.co.uk/bitesize",
+   "verdict": "school",
+   "reason": "Learning site"
+  },
+  {
+   "session": 7,
+   "from": "10:23",
+   "to": "10:28",
+   "site": "scratch.mit.edu/projects/0000000181/editor",
+   "verdict": "school",
+   "reason": "Making after class page and Bitesize"
+  },
+  {
+   "session": 7,
+   "from": "10:29",
+   "to": "10:29",
+   "site": "(none)",
+   "verdict": "cannot tell",
+   "reason": "No site recorded"
+  },
+  {
+   "session": 7,
+   "from": "10:30",
+   "to": "10:31",
+   "site": "scratch.mit.edu/projects/0000000181/editor",
+   "verdict": "school",
+   "reason": "Same project"
+  },
+  {
+   "session": 7,
+   "from": "10:32",
+   "to": "10:35",
+   "site": "youtube.com/watch",
+   "verdict": "school",
+   "reason": "Video between spells on the same project, looks like a how-to"
+  },
+  {
+   "session": 7,
+   "from": "10:36",
+   "to": "10:39",
+   "site": "scratch.mit.edu/projects/0000000181/editor",
+   "verdict": "school",
+   "reason": "Same project"
+  },
+  {
+   "session": 7,
+   "from": "10:40",
+   "to": "10:40",
+   "site": "class-pages.example/kestrels/home-learning",
+   "verdict": "school",
+   "reason": "Checking the class page"
+  },
+  {
+   "session": 7,
+   "from": "10:41",
+   "to": "10:45",
+   "site": "scratch.mit.edu/projects/0000000181/editor",
+   "verdict": "school",
+   "reason": "Same project after checking the class page"
+  }
+ ]
+}

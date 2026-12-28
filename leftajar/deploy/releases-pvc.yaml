@@ -1,0 +1,13 @@
+# Signed packages only, all of them public. Both servers mount it, so it needs storage that two pods can share.
+# The database and pictures are NOT here: see family.yaml.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: releases
+spec:
+  accessModes:
+  - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: nfs # the name of your shared storage class

@@ -1,0 +1,136 @@
+diff --color -ruN a/parent/src/sheets/give.ts b/parent/src/sheets/give.ts
+--- a/parent/src/sheets/give.ts	2026-12-22
++++ b/parent/src/sheets/give.ts	2026-12-23
+@@ -15,11 +15,13 @@
+   let chosen = given.minutes ?? 15;
+   let later = false;
+   let checking = false;
++  // Home has taken the gift. Set by the step after it, which only runs once that is so. From then on the sheet only moves closing time.
++  let through = false;
+   const look = () => {
+     const at = host.now();
+     const fun = funNow(heldOf(host, childId), at);
+     if (!fun) return null;
+-    const willBe = withMore(heldOf(host, childId), fun, chosen, at);
++    const willBe = withMore(heldOf(host, childId), fun, through ? 0 : chosen, at); // once through, home's numbers have it
+     const tight = willBe > fun.room;
+     // What does not fit goes on after fun shuts: up to the next five minutes, and never past the end of the day of play.
+     const from = Math.max(Date.parse(at), Date.parse(fun.shuts));
+@@ -37,8 +39,9 @@
+       const { fun, willBe, tight, mayMove, needed, fits, at } = now;
+       const zone = host.timeZone();
+       const recent = ofKind(heldOf(host, childId).orders, 'give').filter((o) => Date.parse(at) - Date.parse(o.at) < 10 * minute).at(-1);
+-      return html`${recent && html`<p class="heads-up">${recent.by} gave ${minutesOf(recent.what.minutes)} at ${clockAt(recent.at, zone)}. This would be on top.</p>`}
+-        ${chips('minutes', 'How much more?', [...new Set([...amounts, chosen])].sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) })), String(chosen))}
++      return html`${through && html`<p class="heads-up">${minutesOf(chosen)} given. It will not be given again.</p>`}
++        ${!through && recent && html`<p class="heads-up">${recent.by} gave ${minutesOf(recent.what.minutes)} at ${clockAt(recent.at, zone)}. This would be on top.</p>`}
++        ${!through && chips('minutes', 'How much more?', [...new Set([...amounts, chosen])].sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) })), String(chosen))}
+         ${mayMove && chips('later', `Fun shuts at ${clockAt(fun.shuts, zone)}`, [{ value: '', words: 'Leave it at ' + clockAt(fun.shuts, zone) }, { value: 'yes', words: 'Move it to ' + clockAt(needed, zone) }], later ? 'yes' : '')}
+         ${well(`${name} will have ${minutes(willBe)} left today.`,
+           tight && !(later && mayMove) && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
+@@ -46,7 +49,13 @@
+         <p class="soft">Only for today. Homework never uses it.</p>
+         ${control.laptops.some((l) => !l.canObey) && html`<p class="soft">A laptop that is too old will not hear this.</p>`}`;
+     },
+-    main: () => (look() ? { off: checking, words: checking ? 'Sending' : `Give ${minutesOf(chosen)}${later && look()!.mayMove ? ', until ' + clockAt(look()!.needed, host.timeZone()) : ''}` } : null),
++    main: () => {
++      const now = look();
++      if (!now) return null;
++      const until = later && now.mayMove && clockAt(now.needed, host.timeZone());
++      const words = through ? (until ? 'Move fun to ' + until : 'Done') : `Give ${minutesOf(chosen)}${until ? ', until ' + until : ''}`;
++      return { off: checking, words: checking ? 'Sending' : words };
++    },
+     tap: (what, value) => { if (what === 'minutes') chosen = Number(value); else later = value === 'yes'; },
+     async press() {
+       if (!look()) return false;
+@@ -66,8 +75,8 @@
+       const steps: Step[] = [askId
+         ? () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes: chosen, open: null })
+         : () => host.call('press', { childId, id: first, press: { kind: 'give', minutes: chosen } })];
+-      if (later && now.mayMove) steps.push(() => host.call('press', { childId, id: second, press: { kind: 'fun-until', to: now.needed } }));
+-      return sender.start(steps);
++      if (later && now.mayMove) steps.push(() => { through = true; return host.call('press', { childId, id: second, press: { kind: 'fun-until', to: now.needed } }); });
++      return sender.start(through ? steps.slice(1) : steps);
+     },
+     after: () => host.refresh(),
+     sender,
+diff --color -ruN a/parent/test/give.test.ts b/parent/test/give.test.ts
+--- a/parent/test/give.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/parent/test/give.test.ts	2026-12-23
+@@ -0,0 +1,76 @@
++// The sheet for more fun, on a made-up page: what a refusal after the gift leaves behind.
++import { expect, test, vi } from 'vitest';
++import { ApiError, type Call, type ChildControl, type Order } from '@leftajar/contract';
++import { exampleRules } from '@leftajar/contract/example';
++import type { Host } from '../src/host.ts';
++import { giveSheet } from '../src/sheets/give.ts';
++
++vi.spyOn(console, 'warn').mockImplementation(() => undefined);
++
++/** All of today's fun is used. It shuts at 17:00 and it is 16:42, so 30 minutes more do not all fit. The first move of closing time never arrives. */
++function page() {
++  const rules = structuredClone(exampleRules.juniper);
++  rules.nights.other.funCloses = '17:00';
++  let at = '2026-12-22T16:42:00Z';
++  const orders: Order[] = [];
++  const sent: { id: string; kind: string; to?: string }[] = [];
++  let moves = 0;
++  const call = (async (name: string, input: { id: string; press: { kind: string; minutes?: number; to?: string }; minutes: number }) => {
++    if (name === 'answerAsk') { // home makes the gift's id
++      sent.push({ id: 'home-made', kind: 'give' });
++      orders.push({ id: 'home-made', by: 'Alex', at, what: { kind: 'give', day: '2026-12-22', minutes: input.minutes } });
++      return {};
++    }
++    const { id, press } = input;
++    sent.push({ id, ...press });
++    if (press.kind === 'give') orders.push({ id, by: 'Alex', at, what: { kind: 'give', day: '2026-12-22', minutes: press.minutes! } });
++    else {
++      moves += 1;
++      if (moves === 1) throw new Error('no reply');
++      if (Date.parse(press.to!) <= Date.parse(at)) throw new ApiError('bad-request', 'That time has passed');
++      orders.push({ id, by: 'Alex', at, what: { kind: 'fun-until', from: at, to: press.to! } });
++    }
++    return {};
++  }) as unknown as Call;
++  const control = (): ChildControl => ({ childId: 'juniper', day: '2026-12-22', rules: [rules], used: { day: '2026-12-22', funSeconds: exampleRules.juniper.days.holiday.funMinutes * 60, trustSeconds: 0 }, asks: [], unseenFlags: [], laptops: [], orders: orders.map((order) => ({ order, laptops: [] })) });
++  const host = {
++    call, sheets: { draw: () => undefined }, now: () => at, timeZone: () => 'Europe/London', me: () => 'Alex',
++    child: () => ({ childId: 'juniper', name: 'Juniper', laptops: [], control: control() }), refresh: async () => undefined,
++    signedOut: () => undefined, gave: () => undefined, // NP4's, so that the two patches can be joined
++  } as unknown as Host;
++  return { host, sent, later: (time: string) => { at = time; } };
++}
++/** Fun is moved, the reply is lost, and by the next try that time has gone by. */
++async function refusedAfterTheGift(askId?: string) {
++  const { host, sent, later } = page();
++  const sheet = giveSheet(host, 'juniper', { minutes: 30, ...(askId ? { askId } : {}) });
++  sheet.tap!('later', 'yes');
++  expect(await sheet.press()).toBe(false);
++  expect(sheet.sender!.state).toBe('lost');
++  later('2026-12-22T19:00:00Z');
++  expect(await sheet.sender!.again()).toBe(false);
++  expect(sheet.sender!.state).toBe('refused');
++  return { sheet, sent };
++}
++const gifts = (sent: { kind: string }[]) => sent.filter((s) => s.kind === 'give').length;
++
++test.each([['a gift', undefined], ['a yes to an ask', 'ask-1']])('after %s, pressing again when the closing time was refused moves it, and does not give twice', async (_, askId) => {
++  const { sheet, sent } = await refusedAfterTheGift(askId);
++  const [body, words] = [sheet.body().text, sheet.main()!.words];
++  expect(await sheet.press()).toBe(true);
++  expect(gifts(sent)).toBe(1);
++  expect(body).toContain('30 min given. It will not be given again.');
++  expect(words).toBe('Move fun to 19:30');
++  const moved = sent.at(-1)!;
++  expect(moved.kind).toBe('fun-until');
++  expect(moved.to).toBe('2026-12-22T19:30:00.000Z'); // the 30 given, counted once, from the time it is now
++});
++
++test('and left where it was, pressing again sends nothing', async () => {
++  const { sheet, sent } = await refusedAfterTheGift();
++  sheet.tap!('later', '');
++  const before = sent.length;
++  expect(sheet.main()!.words).toBe('Done');
++  expect(await sheet.press()).toBe(true);
++  expect(sent.length).toBe(before);
++});

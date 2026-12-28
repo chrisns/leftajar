@@ -1,0 +1,229 @@
+--- a/extension/scripts/mended-browser.ts
++++ b/extension/scripts/mended-browser.ts
+@@ -35,12 +35,16 @@
+ await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+ 
+ await buildExtension({ out, updateUrl: null });
++const built = readFileSync(path(out, 'worker.js'), 'utf8');
++/** The same worker, with a way for this script to break the rules under it. */
++const breakable = built.replace(/if \((\w+)\.broken\) throw/, 'if ($1.broken || globalThis.testBroken) throw');
++if (breakable === built) throw new Error('The worker has changed: no place found to break the rules');
+ writeFileSync(path(out, 'worker.js'), [
+   'chrome.idle.queryState = async () => (await chrome.storage.session.get("testIdle")).testIdle ?? "active";',
+   // Told apart from a real one, which would end this check.
+   'chrome.runtime.reload = () => { void chrome.storage.local.get("testReloads").then((s) => chrome.storage.local.set({ testReloads: (s.testReloads ?? 0) + 1 })); };',
+   'chrome.storage.local.get("testDead").then((s) => { if (s.testDead) for (;;); });',
+-  readFileSync(path(out, 'worker.js'), 'utf8')].join('\n'));
++  breakable].join('\n'));
+ const context = await chromium.launchPersistentContext(path(work, 'profile'), {
+   channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
+   args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
+@@ -78,6 +82,28 @@
+     return until('the words are kept', 10, async () => { const said = await reads(page, 'leftajar-strip'); return said.includes('For school: worried about Mu') && said; });
+   });
+ 
++  await check('the rules break: a page inside its time keeps playing with its sound on', async () => {
++    const playing = await context.newPage();
++    await go(playing, 'https://games.example/');
++    await until('its strip', 20, () => reads(playing, 'leftajar-strip'));
++    await playing.evaluate(() => { const [c, v] = [document.createElement('canvas'), document.createElement('video')]; const d = c.getContext('2d')!; let n = 0; setInterval(() => { d.fillStyle = 'hsl(' + n++ + ' 70% 45%)'; d.fillRect(0, 0, 300, 150); }, 40); v.id = 'v'; v.muted = true; v.srcObject = c.captureStream(25); document.body.append(v); return v.play(); });
++    const how = async (): Promise<unknown> => [await (await worker(context)).evaluate(async () => (await chrome.tabs.query({ url: 'https://games.example/*' }))[0]?.mutedInfo?.muted), await playing.evaluate('v.paused'), await reads(playing, 'leftajar-cover')];
++    await (await worker(context)).evaluate(() => { (globalThis as { testBroken?: boolean }).testBroken = true; });
++    try {
++      await until('the fault is noticed', 40, async () => String(await saved('enforce.trouble')).includes('could not be used'));
++      await pause(25_000);
++      equal(await how(), [false, false, '']);
++      // One that opens now was given no time, so it is shut.
++      const late = await context.newPage();
++      await go(late, 'https://hamsters.example/care');
++      await until('a new page is shut', 20, async () => isNotOpen(late.url()) || await reads(late, 'leftajar-cover'));
++      await late.close();
++    } finally { await (await worker(context)).evaluate(() => { (globalThis as { testBroken?: boolean }).testBroken = false; }); }
++    await playing.close();
++    await page.bringToFront();
++    await until('the strip is back', 40, () => reads(page, 'leftajar-strip'));
++  });
++
+   await check('a new version waits while a page holds half-typed words, and goes in once it does not', async () => {
+     await page.locator('#t').click();
+     await page.keyboard.type('Hamsters sleep all d');
+--- a/extension/src/enforce/deliver.ts
++++ b/extension/src/enforce/deliver.ts
+@@ -43,7 +43,7 @@
+ /** The last thing each tab was told, so that a page with nothing new is left alone. In memory: after a restart all are told again. */
+ export type Told = Map<number, string>;
+ 
+-/** Gives every tab its orders at once. Safe to repeat. True for a page that heard. */
++/** Gives every tab its orders at once. Safe to repeat. Returns the pages that heard and did as they were told. */
+ export async function deliver(state: State, seen: Seen, orders: ReadonlyMap<number, ForPage>, lastTold: Told): Promise<ReadonlySet<number>> {
+   const heard = new Set<number>();
+   await Promise.all(seen.tabs.map(async (tab) => {
+@@ -53,9 +53,12 @@
+     if (!order) return giveSoundBack(state, tab);
+     const key = tab.shown + JSON.stringify({ ...order, stop: order.stop?.cover.title });
+     if (order.stop === null && order.say.length === 0 && lastTold.get(tab.id) === key) return;
+-    if (order.cover) await silence(state, tab);
+-    if (await tell(tab, order)) { heard.add(tab.id); lastTold.set(tab.id, key); }
+-    if (!order.cover) await giveSoundBack(state, tab);
++    if (order.cover && !order.cover.fault) await silence(state, tab);
++    const took = await tell(tab, order);
++    if (took) { heard.add(tab.id); lastTold.set(tab.id, key); }
++    // Our own fault silences only a page that says it is covered. One still inside its time plays on, and is told again at the next look.
++    if (order.cover?.fault && took) await silence(state, tab);
++    if (!order.cover || took === false) await giveSoundBack(state, tab);
+   }));
+   const open = new Set(seen.tabs.map((t) => t.id));
+   state.data.muted = state.data.muted.filter((id) => open.has(id));
+@@ -63,17 +66,20 @@
+   return heard;
+ }
+ 
+-async function tell(tab: OpenTab, order: ForPage): Promise<boolean> {
+-  const send = async (): Promise<true> => { await chrome.tabs.sendMessage(tab.id, order, { frameId: 0 }); return true; };
+-  if (await within(send(), 2000)) return true;
++/** false: it heard, and carries on inside the time it had. null: no answer. */
++async function tell(tab: OpenTab, order: ForPage): Promise<boolean | null> {
++  const send = async (): Promise<boolean> => await chrome.tabs.sendMessage<ForPage, boolean>(tab.id, order, { frameId: 0 }) !== false;
++  const first = await within(send(), 2000);
++  if (first !== null) return first;
+   // Open since before we were installed or updated, so it has no script of ours, or an old one that hears nothing.
+   const put = await within(chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['page.js'], injectImmediately: true }), 2000);
+-  if (put && await within(send(), 2000)) return true;
+-  if (!order.cover) return false;
++  const second = put && await within(send(), 2000);
++  if (second !== null) return second;
++  if (!order.cover) return null;
+   // A page that cannot hold our script, such as data:, cannot be typed in through us either. Moved off, unless it has gone by itself.
+   const current = await chrome.tabs.get(tab.id).catch(() => null);
+   if (put === null && current?.url === tab.shown && !/^https?:/.test(tab.shown)) await chrome.tabs.update(tab.id, { url: notOpenPage(tab.url === elsewhere ? tab.shown : tab.url) }).catch(() => undefined);
+-  return false;
++  return null;
+ }
+ 
+ /** A cover hides a page and does not quieten it. Frames keep their own videos, and a floating one would stay above everything. */
+--- a/extension/src/enforce/page/main.ts
++++ b/extension/src/enforce/page/main.ts
+@@ -36,18 +36,20 @@
+   const curtain = new Curtain(typed, act, signal);
+   const corner = new Corner(act, signal);
+ 
+-  function hear(next: ForPage | null): void {
+-    if (signal.aborted) return;
+-    if (next === null) { order = null; wasOpen = true; curtain.lift(); corner.clear(); return; }
++  /** False: not done, because the page is still inside its time. The worker then leaves its sound alone. */
++  function hear(next: ForPage | null): boolean {
++    if (signal.aborted) return false;
++    if (next === null) { order = null; wasOpen = true; curtain.lift(); corner.clear(); return true; }
+     // Our own fault must not end the time this page was given.
+     const running = order?.stop && timeLeft() > 0 && !order.cover;
+-    if (next.cover?.fault && running) return;
++    if (next.cover?.fault && running) return false;
+     order = next;
+     heardAt = performance.now();
+     if (next.cover) shut(next.cover, next.game); else { wasOpen = true; curtain.lift(); }
+     corner.show(next.cover ? null : next.strip);
+     corner.forget(next.stop?.warnings.map((w) => w.id) ?? []);
+     for (const say of next.say) corner.say(say);
++    return true;
+   }
+ 
+   /** Nothing a child made is ever thrown away: a page is left only if it was never open, or is on the parents' list of games and holds no typed words. */
+@@ -84,7 +86,7 @@
+ 
+   chrome.runtime.onMessage.addListener((message: ForPage | { kind: 'leftajar-typed' }, _sender, reply: (r: boolean) => void) => {
+     if (signal.aborted) return;
+-    if (message.kind === 'leftajar-page') { hear(message); reply(true); } else if (message.kind === 'leftajar-typed') reply(typed.holdsWords());
++    if (message.kind === 'leftajar-page') reply(hear(message)); else if (message.kind === 'leftajar-typed') reply(typed.holdsWords());
+   });
+   typed.listen(signal);
+   addEventListener('pageshow', (event) => { if (event.persisted) void hello(2); }, { signal }); // from the back button's memory
+--- a/extension/test/enforce/fake-chrome.ts
++++ b/extension/test/enforce/fake-chrome.ts
+@@ -10,6 +10,10 @@
+   opener: string; frames: string[];
+   /** Can hold our script, and has it. */
+   canHold: boolean; script: boolean; typed: boolean;
++  /** Until when it was last told it may stay open. As page/main.ts does, it ignores a fault of ours until then. */
++  until: number;
++  /** Shows an alert, so it answers nothing. */
++  stuck: boolean;
+   /** Everything our worker told it. */
+   heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
+ };
+@@ -125,7 +129,10 @@
+         const { page } = this.#tab(id);
+         if (!page.script || !page.canHold) throw new Error('Could not establish connection. Receiving end does not exist.');
+         if (message.kind === 'leftajar-typed') return page.typed;
++        if (page.stuck) return new Promise<never>(() => undefined);
+         page.heard.push(copy(message));
++        if (message.cover?.fault && page.until > this.clock()) return false;
++        page.until = message.cover ? 0 : this.clock() + (message.stop?.inMs ?? 0);
+         return true;
+       },
+     },
+@@ -142,7 +149,7 @@
+   tab(url: string, page: Partial<FakePage> = {}, windowId = this.windows[0]!.id): FakeTab {
+     this.tabs.filter((t) => t.windowId === windowId).forEach((t) => { t.active = false; t.page.hidden = true; });
+     const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, splitViewId: -1, mutedInfo: { muted: false },
+-      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, heard: [], ...page } };
++      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, until: 0, stuck: false, heard: [], ...page } };
+     this.tabs.push(tab);
+     this.go(tab, url);
+     return tab;
+@@ -161,7 +168,7 @@
+     return best?.action.type === 'redirect' ? best.action.redirect!.regexSubstitution!.replace('\\0', () => url) : url;
+   }
+   /** An ordinary navigation. */
+-  go(tab: FakeTab, url: string): void { this.slip(tab, this.routed(url)); }
++  go(tab: FakeTab, url: string): void { tab.page.until = 0; this.slip(tab, this.routed(url)); }
+   /** One that Chrome's rules never see: a move inside a page, or a page served from the site's own store. */
+   slip(tab: FakeTab, url: string): void {
+     tab.url = url;
+--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -1,7 +1,7 @@
+ import { helpSites } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+ import { matches } from './fake-chrome.ts';
+-import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, told, video } from './laptop.ts';
++import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, start, told, video } from './laptop.ts';
+ 
+ const notOpen = (url: string): string => 'chrome-extension://fake/not-open.html#' + url;
+ const drive = 'https://drive.google.com/drive/my-drive';
+@@ -114,6 +114,36 @@
+   expect([laptop.chrome.routed(hamsters), laptop.chrome.routed(homework), laptop.chrome.routed('https://sums.example/'), laptop.chrome.routed(help)]).toEqual([notOpen(hamsters), homework, 'https://sums.example/', help]);
+   expect(laptop.saved.trouble).toContain('(address)');
+ });
++test('the rules engine breaks: an open game keeps its sound until its own deadline, and is silenced then', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(50) });
++  const tab = laptop.chrome.open(cloudgame, { playing: true });
++  await laptop.boot();
++  laptop.decide = () => { throw new Error('broken'); };
++  const state = (): unknown => [tab.mutedInfo.muted, tab.page.playing];
++  for (let minutes = 7; minutes < 50; minutes += 7) { await laptop.pass(7 * 60); expect(state(), minutes + ' min').toEqual([false, true]); }
++  await laptop.pass(2 * 60);
++  expect(state()).toEqual([true, false]);
++});
++test('news is kept while a page ignores our fault, and is not taken for said', async () => {
++  const laptop = new Laptop({ rules: [juniper], news: [{ id: 'n', at: start, text: 'Alex said yes', said: false }] });
++  laptop.chrome.open(cloudgame).page.until = start + 60_000;
++  laptop.decide = () => { throw new Error('broken'); };
++  await laptop.boot();
++  expect(laptop.saved.news[0]?.said).toBe(false);
++  await laptop.pass(90);
++  expect(laptop.saved.news[0]?.said).toBe(true);
++});
++test('a page that answers nothing is silenced when its time is up, and not for a fault of ours', async () => {
++  for (const [fault, muted] of [[true, false], [false, true]] as const) {
++    const laptop = new Laptop();
++    const tab = laptop.chrome.open(cloudgame, { playing: true });
++    await laptop.boot();
++    tab.page.stuck = true;
++    if (fault) { laptop.decide = () => { throw new Error('broken'); }; await laptop.look(); }
++    else { laptop.chrome.killWorker(); laptop.chrome.local.kept['enforce.used'] = leaving(0); await laptop.boot(); }
++    expect([tab.mutedInfo.muted, tab.page.playing], fault ? 'a fault' : 'no time left').toEqual([muted, !muted]);
++  }
++}, 40_000);
+ test('saved rules that cannot be read are not the same as none', async () => {
+   const laptop = new Laptop({ rules: [{ ...juniper, trustMinutes: 'lots' } as never] });
+   const doc = laptop.chrome.open('https://sums.example/7');

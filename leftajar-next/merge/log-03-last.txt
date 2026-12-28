@@ -1,0 +1,57 @@
+=== npm run check minute 0
+> node scripts/typecheck.mjs
+
+contract/tsconfig.json: ok
+contract/tsconfig.tools.json: ok
+rules/tsconfig.json: ok
+rules/tsconfig.tools.json: ok
+find/tsconfig.json: ok
+find/tsconfig.tools.json: ok
+extension/tsconfig.json: ok
+extension/tsconfig.tools.json: ok
+server/tsconfig.json: ok
+server/tsconfig.tools.json: ok
+parent/tsconfig.json: ok
+parent/tsconfig.tools.json: ok
+release/tsconfig.json: ok
+release/tsconfig.tools.json: ok
+proof/tsconfig.tools.json: ok
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 leftajar-next/trial
+
+
+ Test Files  36 passed (36)
+      Tests  513 passed (513)
+   Start at  minute 0
+   Duration  82.06s (tests 94%, import 5%, transform 1%)
+
+=== extension/scripts/browser.ts minute 1
+Chromium 151.0.7922.34
+PASS  opens the setup page by itself when first installed
+PASS  joins through the setup page
+PASS  pictures arrive a minute apart with the worker stopped between each: 60.0, 60.0, 60.0 seconds apart, stopped 3 times
+PASS  a document with a hidden sign-in frame is pictured, with no query sent: 186391 bytes, small copy 10140
+PASS  with seven windows on show, only the two that may be are pictured
+PASS  nothing sent names a page that was left out
+PASS  a window behind the others is not pictured
+PASS  a help site alone is a gap like any other
+PASS  with the server gone, a minute waits on the laptop
+PASS  and the child can still see it
+PASS  within seconds, if home takes the question and never answers
+PASS  after a browser restart it is still joined and the timer runs by itself
+PASS  after moving to a new version it is still joined, runs by itself and sends what was waiting
+PASS  the child sees their day: pictures, gaps and the notice
+PASS  a tap opens a picture, and an arrow moves on, to gaps as well
+PASS  the real database passes the same checks as the stand-in: 15 checks
+PASS  the real database opens what version 0.1.0 left
+PASS  the real database opens what version 0.2.0 left
+PASS  no notes of trouble, and none on the server
+All passed
+=== exit 0 minute 9
+=== npm run evening minute 9
+=== exit 1 minute 16
+ALLDONE

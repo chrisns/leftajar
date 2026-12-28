@@ -1,0 +1,301 @@
+--- a/extension/scripts/made-up.ts
++++ b/extension/scripts/made-up.ts
+@@ -36,9 +36,9 @@
+   try { return find((await session.send('DOM.getDocument', { depth: -1, pierce: true })).root as Node, (n) => n.nodeName === name.toUpperCase()); } finally { await session.detach(); }
+ }
+ export const reads = async (page: Page, name: string): Promise<string> => { const n = await ours(page, name).catch(() => null); return n ? text(n) : ''; };
+-/** A real press of the mouse in the middle of one of our buttons, or of a box to type in, by what it asks. */
++/** A real press of the mouse in the middle of one of our buttons or links, or of a box to type in, by what it asks. */
+ export async function pressOurs(page: Page, name: string, label: string): Promise<void> {
+-  const button = find((await ours(page, name))!, (n) => (n.nodeName === 'BUTTON' && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
++  const button = find((await ours(page, name))!, (n) => (['BUTTON', 'A'].includes(n.nodeName) && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
+   if (!button) throw new Error('No button ' + label);
+   const session = await page.context().newCDPSession(page);
+   const { model } = await session.send('DOM.getBoxModel', { backendNodeId: button.backendNodeId });
+--- /dev/null
++++ b/extension/scripts/rows-browser.ts
+@@ -0,0 +1,151 @@
++// Usage: node scripts/rows-browser.ts [part of a name]     About six minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
++// TEST-PLAN.md rows B8 and B9, in Playwright's Chromium with the built extension, the real family server and made-up sites.
++// B8: a video in its little floating box when fun runs out. B9: the Childline link on the cover.
++// The rest of B8 (what a floating video costs) and of B9 ("which page it was") is in enforce-browser.ts.
++import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import type { AddressInfo } from 'node:net';
++import { tmpdir } from 'node:os';
++import { join as path } from 'node:path';
++import { exampleRules } from '@leftajar/contract/example';
++import { usedNow } from '@leftajar/rules';
++import { createHttpServer } from '@leftajar/server';
++import { chromium, type Frame, type Page } from 'playwright';
++import { draftOf, openHome } from '../test/enforce/home.ts';
++import { buildExtension } from './build.ts';
++import { openSites, pressOurs, reads } from './made-up.ts';
++import { join, pause, until, worker } from './rig.ts';
++
++const work = mkdtempSync(path(tmpdir(), 'leftajar-rows-browser-'));
++const out = path(work, 'built');
++let failed = 0;
++const only = process.argv[2] ?? '';
++async function check(what: string, job: () => unknown): Promise<void> {
++  if (!what.includes(only)) return;
++  try { const found = await job(); console.log('PASS  ' + what + (typeof found === 'string' ? ': ' + found : '')); }
++  catch (error) { failed += 1; console.log('FAIL  ' + what + ': ' + String(error).split('\n')[0]); }
++}
++const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(found) !== JSON.stringify(wanted)) throw new Error('found ' + JSON.stringify(found) + ', wanted ' + JSON.stringify(wanted)); };
++
++/** A moving picture with no sound, as a film or a cloud game would be. */
++const film = '<video id=v muted autoplay playsinline width=320></video><script>const c=document.createElement("canvas"),d=c.getContext("2d");let n=0;setInterval(()=>{d.fillStyle="hsl("+(n++%360)+" 70% 45%)";d.fillRect(0,0,300,150)},40);v.srcObject=c.captureStream(25);v.play()</script>';
++const sites = await openSites(work, (host) => (host === 'video.example' ? film
++  : host === 'framed.example' ? '<h1>A film in a frame</h1><iframe width=400 height=300 allow="autoplay; picture-in-picture" src="https://inner.example/"></iframe>'
++  : host === 'inner.example' ? film : '<h1>My work</h1>'));
++const home = await openHome(Date.now);
++const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: (request) => home.family.fetch(request) });
++await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
++const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;
++const alex = await home.parent();
++let version = 0;
++/** Fun all day, with this many minutes of it. The made-up films are on the parents' list as play. */
++async function rules(funMinutes: number): Promise<void> {
++  const day = { funOpens: '04:00', laptopOpens: null, funMinutes };
++  const night = { funCloses: '23:59', laptopCloses: null };
++  const draft = draftOf(exampleRules.juniper);
++  const listed = ['video.example', 'framed.example', 'inner.example'].map((domain) => ({ domain, path: null, kind: 'play' as const }));
++  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draft, sites: [...draft.sites, ...listed], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
++  version += 1;
++}
++let orders = 0;
++const press = (what: Parameters<typeof alex<'press'>>[1]['press']) => alex('press', { childId: 'child-1', id: 'order-' + (orders += 1), press: what }).then(() => 'order-' + orders);
++await rules(60);
++
++await buildExtension({ out, updateUrl: null });
++writeFileSync(path(out, 'worker.js'), 'chrome.idle.queryState = async () => "active";\n' + readFileSync(path(out, 'worker.js'), 'utf8'));
++const context = await chromium.launchPersistentContext(path(work, 'profile'), {
++  channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
++  args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
++});
++const cover = (page: Page): Promise<string> => reads(page, 'leftajar-cover');
++const go = async (page: Page, url: string): Promise<void> => { await page.goto(url); await pause(700); };
++const saved = async <T>(key: string): Promise<T> => (await worker(context)).evaluate(async (k) => (await chrome.storage.local.get(k))[k], 'enforce.' + key) as Promise<T>;
++const tabAt = async (url: string): Promise<{ audible: boolean; muted: boolean }[]> => (await worker(context)).evaluate(async (u) => (await chrome.tabs.query({ url: u + '*' })).map((t) => ({ audible: t.audible === true, muted: t.mutedInfo!.muted })), url);
++/** Seconds of fun used up at the worker's last look: what home has counted, and what this laptop has not sent yet. */
++const usedUp = async (): Promise<number> => usedNow(Date.now(), 'Europe/London', await saved('used') ?? [], await saved('notes') ?? [], await saved('unsent') ?? []).funSeconds;
++
++try {
++  const page = context.pages()[0]!;
++  await join(context, { origin }, (await alex('makePairingCode', { childId: 'child-1' })).code);
++  for (const extra of context.pages()) if (extra !== page) await extra.close();
++  await page.bringToFront();
++  await until('the rules', 45, async () => (await saved<{ version: number }[]>('rules'))?.some((r) => r.version === version));
++
++  // ---- B9 ----
++  await check('B9 the Childline link on the cover opens a new tab with sound, and leaves the covered page where it was', async () => {
++    await go(page, 'https://video.example/');
++    // A second of a square wave, over and over.
++    await page.evaluate(`{const n=8000,v=new DataView(new ArrayBuffer(44+n));[..."RIFF....WAVEfmt "].forEach((c,i)=>v.setUint8(i,c.charCodeAt(0)));v.setUint32(4,36+n,true);v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);v.setUint32(36,0x64617461);v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,i%16<8?200:56);const a=new Audio(URL.createObjectURL(new Blob([v],{type:"audio/wav"})));a.loop=true;a.id="tune";document.body.append(a);a.play()}`);
++    await until('the page is making a sound', 15, () => page.evaluate('tune.currentTime > 0 && !tune.paused && !tune.muted'));
++    await pause(2000);
++    const heard = (await tabAt('https://video.example/'))[0]!.audible;
++    const stop = await press({ kind: 'stop-fun', inMinutes: 0, forMinutes: 30 });
++    try {
++      await until('the cover', 15, () => cover(page));
++      await until('it is silenced', 5, async () => (await tabAt('https://video.example/'))[0]?.muted);
++      const [help] = await Promise.all([context.waitForEvent('page', { timeout: 5000 }), pressOurs(page, 'leftajar-cover', 'childline.org.uk')]);
++      await help.waitForURL('https://www.childline.org.uk/');
++      await pause(1500);
++      equal([await tabAt('https://www.childline.org.uk/'), await help.evaluate(() => document.querySelectorAll('leftajar-strip,leftajar-cover,leftajar-note').length)], [[{ audible: false, muted: false }], 0]);
++      equal([page.url(), await cover(page) !== '', (await tabAt('https://video.example/'))[0]!.muted], ['https://video.example/', true, true]);
++      await help.close();
++    } finally { await alex('takeBack', { childId: 'child-1', orderId: stop }); } // or B8 would fail with it
++    await until('it lifts', 20, async () => await cover(page) === '');
++    return 'Chrome ' + (heard ? 'heard' : 'did not report hearing') + ' the covered page';
++  });
++
++  // ---- B8 ----
++  const floating = (at: Frame): Promise<boolean> => at.evaluate(() => document.pictureInPictureElement !== null);
++  const paused = (at: Frame): Promise<boolean> => at.evaluate(() => (document.querySelector('#v') as HTMLVideoElement).paused);
++  const homework = await context.newPage();
++  await go(homework, 'https://docs.google.com/document/d/castles/edit');
++  let budget = 0; // seconds of fun given so far today
++  for (const [from, url] of [['a page', 'https://video.example/'], ['a frame', 'https://framed.example/']] as const) {
++    for (const how of ['playing', 'paused'] as const) {
++      await check(`B8 fun runs out with a video floating, ${how}, from ${from}: gone within 10 s and stays gone`, async () => {
++        // One more minute of fun, or the rest of one, so that it really runs down here.
++        if (budget === 0) {
++          const minutes = Math.ceil(await usedUp() / 60) + 1;
++          await rules(minutes);
++          budget = minutes * 60;
++          await until('the new rules', 45, async () => (await saved<{ version: number }[]>('rules')).some((r) => r.version === version));
++        } else { await press({ kind: 'give', minutes: 1 }); budget += 60; }
++        await page.bringToFront();
++        await until('the cover is off', 20, async () => await cover(page) === '');
++        await go(page, url);
++        await until('the cover is off', 20, async () => await cover(page) === '');
++        const at = from === 'a page' ? page.mainFrame() : await until('the frame', 10, () => page.frame({ url: 'https://inner.example/' }));
++        await at.waitForFunction('document.querySelector("#v").readyState > 2');
++        await at.evaluate('document.querySelector("#v").requestPictureInPicture()');
++        if (how === 'paused') await at.evaluate('document.querySelector("#v").pause()');
++        await homework.bringToFront();
++        await pause(2000);
++        equal([await floating(at), await paused(at), await cover(page)], [true, how === 'paused', '']); // or nothing is shown by what follows
++        const left = budget - await usedUp();
++        const out = Date.now() + left * 1000;
++        await until('it is covered and the little box gone, 10 s after fun runs out', left + 10, async () => await cover(page) !== '' && !await floating(at));
++        const took = ((Date.now() - out) / 1000).toFixed(1);
++        await pause(10_000);
++        equal([await floating(at), await paused(at), await cover(homework)], [false, true, '']);
++        // Opened again, it is put away again: by our cover and by the worker. Only in the page itself can it be opened so.
++        if (from === 'a page') {
++          await page.bringToFront();
++          const asked = await at.evaluate('document.querySelector("#v").requestPictureInPicture().then(() => "opened", (e) => e.name + ": " + e.message)');
++          if (asked !== 'opened') throw new Error('the box could not be opened again, so nothing is shown: ' + asked);
++          await until('it is put away again', 10, async () => !await floating(at));
++        }
++        return took + ' s after fun ran out, at most';
++      });
++      // Or the next one starts with this box still open.
++      await page.evaluate('document.exitPictureInPicture()').catch(() => undefined);
++    }
++  }
++  await check('nothing went wrong at home', () => { equal(home.problems.map(String), []); });
++} finally {
++  await context.close().catch(() => undefined);
++  sites.close();
++  http.closeAllConnections(); http.close();
++  await home.close();
++  rmSync(work, { recursive: true, force: true });
++}
++console.log(failed === 0 ? 'All passed' : failed + ' FAILED');
++process.exit(failed === 0 ? 0 : 1);
+--- a/extension/src/enforce/README.md
++++ b/extension/src/enforce/README.md
+@@ -9,6 +9,8 @@
+ 
+ `node extension/scripts/mended-browser.ts` is three minutes more, on what people who tried to break it found: who hears what a child types to us, what holds back an update, and homework at odd addresses with our worker dead.
+ 
++`node extension/scripts/rows-browser.ts` is six minutes on rows B8 and B9 of the test plan: a floating video when fun runs out, and the Childline link on the cover.
++
+ ## What still holds when a part has died
+ 
+ | Dead | Then |
+--- a/extension/src/enforce/page/curtain.ts
++++ b/extension/src/enforce/page/curtain.ts
+@@ -61,7 +61,11 @@
+       area.setAttribute('aria-label', 'What you typed');
+       card.append(el('p', 'Your words are safe. You can copy them from here:', 'margin:1rem 0 .3rem'), area);
+     }
+-    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0;font-size:.9rem'));
++    const childline = el('p', 'Leftajar never shuts Childline: 0800 1111 or ', 'margin:1.2rem 0 0');
++    const link = el('a', 'childline.org.uk');
++    Object.assign(link, { href: 'https://www.childline.org.uk/', target: '_blank', rel: 'noopener noreferrer' });
++    childline.append(link);
++    card.append(childline);
+     root.append(card);
+     this.#raise();
+   }
+--- a/parent/src/control.ts
++++ b/parent/src/control.ts
+@@ -103,10 +103,10 @@
+   /** What became of a tap whose own place on the page has gone. */
+   let notice: string | null = null;
+   /** An answer that did nothing takes its question off the page, so it is said at the top. */
+-  async function settle(id: string, missed = false): Promise<void> {
++  async function settle(id: string, missed = false, askId = id): Promise<void> {
+     await host.refresh();
+     const sender = senderOf(id);
+-    const asked = askOf(children, id);
++    const asked = askOf(children, askId);
+     if ((sender.state !== 'refused' && !missed) || !asked?.answer) return;
+     notice = `${asked.answer.by} had already said ${asked.answer.says} to ${asked.child.name}. Your tap changed nothing.`;
+     options.changed();
+@@ -125,9 +125,11 @@
+     void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }]).then(async (done) => {
+       const waits = !askId || askOf(children, askId)?.answer === null;
+       if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
+-      await settle(id, look && !waits);
++      await settle(id, look && !waits, askId);
+     });
+   }
++  /** A question about time this page is showing. Minutes given now are its answer, or the other parent's yes would add a second lot. */
++  const timeAsked = (childId: string): string | undefined => host.child(childId).control.asks.findLast((a) => a.answer === null && a.ask.kind === 'time')?.ask.id;
+ 
+   return {
+     /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
+@@ -166,8 +168,14 @@
+       if (notice !== null) { notice = null; options.changed(); }
+       switch (pressed.dataset.do) {
+         case 'seen': return true;
+-        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
+-        case 'give': sheets.open(giveSheet(host, owner)); return true;
++        case 'give-15': {
++          const [id, question] = [newId(), timeAsked(owner)];
++          give(owner, owner, 15, question, question
++            ? () => host.call('answerAsk', { askId: question, says: 'yes', note: null, minutes: 15, open: null })
++            : () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } }));
++          return true;
++        }
++        case 'give': { const question = timeAsked(owner); sheets.open(giveSheet(host, owner, question ? { askId: question } : {})); return true; }
+         case 'stop': sheets.open(stopSheet(host, owner)); return true;
+         case 'start': {
+           // Every stop still to come or running, or one would be left behind.
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -551,7 +551,59 @@
+   await audit(page);
+   const last = said(home, 'saveWords').at(-1) as { marked: string[] };
+   assert.ok(last.marked.includes('smelly socks') && !last.marked.includes('stupid') && last.marked.length === suggestedWords.length);
++});
++// TEST-PLAN.md B10: two parents at the same moment. Sam taps while Alex's page still shows what it showed before.
++const sams = { id: 'sams', by: 'Sam', at: '2026-12-22T16:41:00Z' };
++const gift = { kind: 'give', day: '2026-12-22', minutes: 15 } as const;
++const gifts = (home: Pretend, child: string) => home.kids[child]!.orders.filter((o) => o.what?.kind === 'give');
++for (const [from, tap] of [
++  ['the question', (page: Page) => page.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click()],
++  ['the child\'s card', (page: Page) => button(page, 'Give Rowan 15 min').click()],
++  ['the sheet', (page: Page) => sheet(page).getByRole('button', { name: /^Give 15 min/ }).click()],
++] as const) await check(`B10a Sam has said no: Give from ${from} says so and gives nothing`, { expect: /409/ }, async (page, home) => {
++  await page.getByText('I am nearly at the end').waitFor();
++  if (from === 'the sheet') await button(page, 'Give Rowan another amount').click();
++  home.kids['rowan']!.asks[0]!.answer = { askId: 'ask-time', says: 'no', note: null, by: 'Sam', at: sams.at };
++  await tap(page);
++  await page.getByText(from === 'the sheet' ? /answered already|Sam has already said no/ : /Sam (had|has) already said no/).first().waitFor();
++  assert.deepEqual([said(home, 'press').length, gifts(home, 'rowan').length], [0, 0]);
++  assert.equal(home.kids['rowan']!.asks[0]!.answer?.by, 'Sam');
++});
++await check('B10b Rowan has asked: Give from their card is the one answer, and no second gift', {}, async (page, home) => {
++  await button(page, 'Give Rowan 15 min').click();
++  await page.getByText('I am nearly at the end').waitFor({ state: 'detached' });
++  assert.deepEqual([said(home, 'answerAsk').length, said(home, 'press').length, gifts(home, 'rowan').length], [1, 0, 1]);
++});
++// The plan says "the sheet on the next tap". This page does better: the one tap opens the sheet, and nothing is given until it is pressed.
++await check('B10c Sam gave 15 a moment ago: Give says so first, and only a second tap gives', {}, async (page, home) => {
++  home.kids['juniper']!.orders.push({ ...sams, what: gift });
++  await button(page, 'Give Juniper 15 min').click();
++  await sheet(page).getByText('Sam gave 15 min at 16:41. This would be on top.').waitFor();
++  assert.deepEqual([said(home, 'press').length, gifts(home, 'juniper').length], [0, 1]);
++  await sheet(page).getByRole('button', { name: /^Give 15 min/ }).click();
++  await gone(page);
++  assert.deepEqual([said(home, 'press').length, gifts(home, 'juniper').length], [1, 2]);
+ });
++await check('B10d Sam gave 15 a moment ago: Stop goes at once, with no extra look', {}, async (page, home) => {
++  home.kids['juniper']!.orders.push({ ...sams, what: gift });
++  const before = home.said.length;
++  await button(page, 'Stop fun for Juniper').click();
++  await sheet(page).getByRole('button', { name: 'Now', exact: true }).click();
++  await sheet(page).getByRole('button', { name: 'Stop fun now' }).click();
++  await gone(page);
++  assert.equal(home.said[before]?.name, 'press', 'the first thing sent is the stop itself');
++});
++await check('B10e a reply is lost, Sam stops fun, Try again: still one gift, and no second look', { before: (h) => { h.loses.push('press'); }, expect: /502/ }, async (page, home) => {
++  await button(page, 'Give Juniper 15 min').click();
++  await card(page, 'Juniper').getByText('This may not have got through.').waitFor();
++  home.kids['juniper']!.orders.push({ ...sams, at: '2026-12-22T16:42:00Z', what: { kind: 'stop-fun', from: '2026-12-22T16:42:00Z', to: '2026-12-22T19:00:00Z' } });
++  const before = home.said.length;
++  await card(page, 'Juniper').getByRole('button', { name: 'Try again' }).click();
++  await card(page, 'Juniper').getByText('This may not have got through.').waitFor({ state: 'detached' });
++  assert.equal(home.said[before]?.name, 'press', 'looking again could refuse the gift because of itself');
++  assert.equal(gifts(home, 'juniper').length, 1);
++  assert.equal(await sheet(page).isVisible(), false);
++});
+ await browser.close();
+ console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');
+ process.exit(failures === 0 ? 0 : 1);

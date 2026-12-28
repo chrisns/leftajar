@@ -1,0 +1,172 @@
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -15,8 +15,11 @@
+   date: string | null;
+   days: Map<string, DayView>; todays: Map<string, DayView>;
+   showAll: Set<string>; lost: boolean; moving: boolean;
++  /** Children with a day that could not be read this time. */ unread: Set<string>;
+ };
+ const everyMinute = 60_000;
++/** Never "none" for a day that has not been read. */
++const notLoaded = 'Pictures not loaded yet';
+ 
+ export function startParentPage(options: ParentPage): void {
+   const { root, call, banner } = options;
+@@ -70,7 +73,7 @@
+   function signedIn(overview: Overview): void {
+     const pictures = createPictures(options.loadPicture);
+     const viewer: Viewer = createViewer(root, pictures);
+-    const state: State = { overview, fetched: performance.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false };
++    const state: State = { overview, fetched: performance.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false, unread: new Set() };
+     const ending = new AbortController();
+     const { signal } = ending;
+     let turn = 0;
+@@ -85,15 +88,32 @@
+       const { date } = state;
+       try {
+         const latest = first ? overview : await call('overview', {}, signal);
+-        const read = (localDate: string | null) => Promise.all(latest.children.map(({ childId }) => call('day', { childId, localDate }, signal)));
++        const unread = new Set<string>();
++        let fault: unknown;
++        // One child's day that fails must not hide the other's.
++        const read = async (localDate: string | null): Promise<Map<string, DayView>> => new Map((await Promise.all(latest.children.map(async ({ childId }): Promise<[string, DayView][]> => {
++          try { return [[childId, await call('day', { childId, localDate }, signal)]]; }
++          catch (error) {
++            if (error instanceof ApiError && error.code === 'unauthorised') throw error;
++            fault = error;
++            unread.add(childId);
++            return [];
++          }
++        }))).flat());
+         // Today as well, for the latest picture at the top.
+-        const [days, todays] = await Promise.all([read(date), date ? read(null) : []]);
+-        if (mine !== turn) return; // another day was asked for meanwhile
+-        Object.assign(state, { overview: latest, lost: false, moving: false, days: new Map(latest.children.map((c, i) => [c.childId, days[i]!])) });
++        const [days, todays] = await Promise.all([read(date), date ? read(null) : null]);
++        if (mine !== turn || signal.aborted) return; // another day was asked for meanwhile
++        const [came] = days.values();
++        if (unread.size > 0) {
++          if (!came) throw fault;
++          console.error(fault);
++        }
++        /** What was there before stands in for a day that failed, but only under its own date. It goes last: what came knows best what today is. */
++        const fill = (fresh: Map<string, DayView>, old: Map<string, DayView>, localDate: string | undefined) =>
++          new Map([...fresh, ...[...old].filter(([childId, day]) => unread.has(childId) && !fresh.has(childId) && day.localDate === localDate)]);
++        Object.assign(state, { overview: latest, lost: false, moving: false, unread, days: fill(days, state.days, came?.localDate), todays: fill(todays ?? days, state.todays, came?.today) });
+         if (!first) state.fetched = performance.now();
+-        const fresh = date ? todays : days;
+-        state.todays = new Map(latest.children.map((c, i) => [c.childId, fresh[i]!]));
+-        for (const day of [...days, ...todays]) viewer.refresh(day);
++        for (const day of [...days.values(), ...(todays?.values() ?? [])]) viewer.refresh(day);
+       } catch (error) {
+         if (mine !== turn || signal.aborted) return;
+         if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }
+@@ -162,7 +182,7 @@
+     <div class="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+       const day = days.get(childId);
+-      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day && drawDay(day, { owner: childId, showAll: state.showAll.has(childId) })}</section>`;
++      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}</section>`;
+     })}</div>${drawKey()}`}
+     <section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
+       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
+@@ -173,17 +193,18 @@
+ }
+ 
+ /** The first thing seen: every child, side by side, as they are now. */
+-function nowCard(child: Child, { todays }: State, now: number, zone: string): Html {
++function nowCard(child: Child, { todays, unread }: State, now: number, zone: string): Html {
+   const day = todays.get(child.childId);
+   const last = day && latestMinute(day);
+   const laptopId = last && day.laptops.find((l) => l.minutes.some((m) => m.id === last.key))?.deviceId;
+   const heard = child.laptops.map((l) => l.lastHeardAt).filter((t) => t !== null).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
+   return html`<section class="card" data-key="${child.childId}" aria-label="${child.name} now"><h1>${child.name}</h1>
++    ${unread.has(child.childId) && html`<p class="alarm" role="alert">Pictures could not be read.${day && ' These may be old.'} <button data-do="again">Try again</button></p>`}
+     <p class="heard">${child.laptops.length === 0 ? 'No laptop joined' : heard ? html`Last heard from <b>${sayWhen(heard, now, zone)}</b>` : 'Not heard from yet'}</p>
+     ${last && laptopId
+       ? html`<button class="latest" data-do="open" data-today data-where="${child.childId}/${laptopId}" data-stop="${last.key}" aria-label="${child.name}'s latest picture, ${clock(last.minute.at, zone)}">
+           ${picture(last.main.picture.id, 'full')}<span><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small><small>${clock(last.minute.at, zone)}</small></span></button>`
+-      : html`<p class="none">No pictures yet today</p>`}
++      : html`<p class="none">${day ? 'No pictures yet today' : notLoaded}</p>`}
+     ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are not working</p>`}</section>`;
+ }
+ 
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -279,8 +279,76 @@
+   home.down = false;
+   await button(page, 'Try again').click();
+   await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
++  assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
++});
++/** The server answers for one child's day, and not for the other's. */
++const dayFails = (page: Page, childId: string, status = 500): Promise<unknown> => page.route('**/api/day', (route) =>
++  ((route.request().postDataJSON() as { childId: string }).childId !== childId ? route.fallback()
++    : route.fulfill({ status, json: { error: { code: status === 401 ? 'unauthorised' : 'internal', message: 'No' } } })));
++const already = { signIn: false, before: (home: Pretend) => { home.signedIn = true; } };
++async function reload(page: Page): Promise<void> {
++  await page.context().addCookies([{ name: 'session', value: 'practice', url: page.url() }]);
++  await page.reload();
++}
++await check('a day not read yet is not a day with no pictures', already, async (page) => {
++  await page.route('**/api/day', () => undefined); // taken, and never answered
++  await reload(page);
++  await page.getByRole('region', { name: 'Rowan now' }).waitFor();
++  assert.equal(await page.getByText('No pictures yet today').count(), 0, 'says there are none');
++  assert.equal(await page.getByText('Pictures not loaded yet').count(), 2);
++});
++await check("one child's day cannot be read: says so, and shows the other's", { ...already, expect: /status of 500|ApiError: No/ }, async (page) => {
++  await dayFails(page, 'juniper');
++  await reload(page);
++  const [juniper, rowan] = [page.getByRole('region', { name: 'Juniper now' }), page.getByRole('region', { name: 'Rowan now' })];
++  await rowan.getByText('Kart Cup').waitFor();
++  await day(page, 'Rowan').locator('.strip').first().waitFor();
++  await juniper.getByText('Pictures could not be read.').waitFor();
++  await day(page, 'Juniper').getByText('Pictures not loaded yet').waitFor();
++  assert.equal(await page.getByText(/No pictures yet today/).count(), 0);
+   assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
++  assert.equal(await rowan.locator('.alarm').count(), 0);
++  await audit(page);
++  await shot(page, 'one-day-unread-phone');
++  await page.unroute('**/api/day');
++  await juniper.getByRole('button', { name: 'Try again' }).click();
++  await juniper.getByText('Lava castle').waitFor();
++  await day(page, 'Juniper').locator('.strip').first().waitFor();
++  assert.equal(await page.getByText('Pictures could not be read.').count(), 0);
+ });
++await check('a day that fails later keeps what was there, but never under another date', { expect: /status of 500|ApiError: No/ }, async (page, home) => {
++  await page.clock.install();
++  await page.reload();
++  await page.getByRole('navigation', { name: 'Day' }).waitFor();
++  const film = day(page, 'Juniper').locator('.film').first();
++  await film.evaluate((f) => { f.scrollLeft = 200; });
++  await dayFails(page, 'juniper');
++  home.days.rowan![today]![0]!.minutes.push(...minutes('16:41', 1, ['sums']));
++  await page.clock.runFor(61_000);
++  const juniper = page.getByRole('region', { name: 'Juniper now' });
++  await page.getByRole('region', { name: 'Rowan now' }).getByText('Times tables practice').waitFor();
++  await juniper.getByText('Pictures could not be read. These may be old.').waitFor();
++  await juniper.getByText('Lava castle').waitFor();
++  assert.equal(await film.evaluate((f) => f.scrollLeft), 200, 'the strip lost its place');
++  await audit(page);
++  await button(page, 'Day before').click();
++  await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
++  await day(page, 'Juniper').getByText('Pictures not loaded yet').waitFor();
++  assert.equal(await day(page, 'Juniper').locator('.strip').count(), 0, "today's strips are under Yesterday");
++  await juniper.getByText('Lava castle').waitFor(); // still the latest seen
++});
++await check('no day can be read at all', { ...already, expect: /status of 500|ApiError: No/ }, async (page) => {
++  await dayFails(page, 'juniper');
++  await dayFails(page, 'rowan');
++  await reload(page);
++  await page.getByText(/Cannot reach home/).waitFor();
++  assert.equal(await page.getByText('Pictures not loaded yet').count(), 2);
++});
++await check('signed out between two days', already, async (page) => {
++  await dayFails(page, 'rowan', 401);
++  await reload(page);
++  await page.getByText('You have been signed out. Sign in again.').waitFor();
++});
+ await check('home is out of reach from the start', { signIn: false, before: (home) => { home.down = true; }, expect: /502/ }, async (page, home) => {
+   await page.getByRole('heading', { name: 'Cannot reach home' }).waitFor();
+   await audit(page);

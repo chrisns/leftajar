@@ -1,0 +1,54 @@
+diff --color -ruN -x node_modules -x dist -x shots a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -127,10 +127,13 @@
+       }
+     }, { signal });
+ 
++    let opening = 0;
+     async function join(childId: string): Promise<void> {
+       const child = state.overview.children.find((c) => c.childId === childId);
+       if (!child) return;
+-      const say = (inside: Html): void => { show(joining, html`<h2>Join a laptop for ${child.name}</h2>${inside}<button class="wide" data-done>Done</button>`); };
++      const mine = ++opening;
++      // A late reply must not put one child's code where the other's is showing: that laptop's pictures would be kept under the wrong name.
++      const say = (inside: Html): void => { if (mine === opening) show(joining, html`<h2>Join a laptop for ${child.name}</h2>${inside}<button class="wide" data-done>Done</button>`); };
+       say(html`<p>Making a code</p>`);
+       joining.showModal();
+       joining.querySelector('button')!.onclick = () => { joining.close(); void refresh(); };
+diff --color -ruN -x node_modules -x dist -x shots a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -252,6 +252,32 @@
+   await shot(page, 'join-phone');
+   await button(page, 'Done').click();
+ });
++for (const late of ['answered', 'failed']) {
++  await check('a joining code for one child, ' + late + ' late, leaves the other child\'s on screen', { expect: /502/ }, async (page) => {
++    let release = (): void => undefined;
++    const held = new Promise<void>((go) => { release = go; });
++    await page.route('**/api/makePairingCode', async (route) => {
++      if (!route.request().postData()!.includes('juniper')) { await route.continue(); return; }
++      await held;
++      if (late === 'failed') { await route.fulfill({ status: 502, body: 'Bad gateway' }); return; }
++      const reply = await route.fetch();
++      await route.fulfill({ response: reply, body: (await reply.text()).replace('KTRM4827', 'JNPR2345') });
++    });
++    const joining = page.locator('dialog.joining');
++    const reply = page.waitForResponse((r) => !!r.request().postData()?.includes('juniper') && r.url().endsWith('/makePairingCode'));
++    await button(page, 'Join another laptop').first().click();
++    await joining.getByText('Making a code').waitFor();
++    await button(page, 'Done').click();
++    await button(page, 'Join another laptop').last().click();
++    await joining.getByText('KTRM-4827').waitFor();
++    const rowans = await joining.innerText();
++    assert.match(rowans, /^Join a laptop for Rowan/);
++    release();
++    await (await reply).finished();
++    await page.waitForTimeout(300); // long enough for the page to have used it
++    assert.equal(await joining.innerText(), rowans);
++  });
++}
+ await check('a minute later: new pictures, same place', {}, async (page, home) => {
+   await page.clock.install();
+   await page.reload();

@@ -1,0 +1,83 @@
+diff --color -ruN -x node_modules -x dist -x build base/server/test/control/orders.test.ts NC15/server/test/control/orders.test.ts
+--- base/server/test/control/orders.test.ts	2026-12-22
++++ NC15/server/test/control/orders.test.ts	2026-12-22
+@@ -1,11 +1,12 @@
+ import { join } from 'node:path';
+-import { readable } from '@leftajar/contract';
++import { picturePath, readable } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+ import { openDatabase } from '../../src/db.ts';
+ import type { ControlCore } from '../../src/control/shared.ts';
+ import { createNews } from '../../src/control/news.ts';
++import type { Did } from '../../src/core.ts';
+ import { all } from '../../src/db.ts';
+-import { at, beat, checking, day, drafts, failsAs, give, minute, pause, ready, setUp, start } from './helpers.ts';
++import { at, beat, checking, claim, counts, day, drafts, failsAs, give, minute, pause, pictured, ready, setUp, start } from './helpers.ts';
+ 
+ const soon = async <T>(work: Promise<T>, ms = 1500): Promise<T> => Promise.race([work, pause(ms).then(() => { throw new Error('Took too long'); })]);
+ 
+@@ -219,6 +220,64 @@
+     ['Sam', 'pressed', 'open-site as play until 2026-12-08T20:00:00.000Z'],
+     ['Alex', 'saved-rules', 'version 2 from 2026-12-09: days.school.funMinutes 60 > 45, trustMinutes 30 > 20, 1 site added, 1 site removed'],
+   ]);
++});
++
++test('every kind of entry is written down with no site and nobody\'s words', async () => {
++  const { alex, blue, laptop, dataDir } = await ready({ maySearch: true });
++  // "quokka" is in every place where a page, a child or a parent can put words.
++  const lava = { domain: 'quokka.example', path: '/lava' };
++  const juniper = { childId: 'juniper' };
++  await laptop('rowan');
++  await blue.call('heartbeat', beat('0.3.0'));
++  await blue.call('checkIn', checking({ rulesRefused: 'This would shut homework: quokka.example' }));
++  await blue.call('sendMinute', pictured(start - minute, 'https://quokka.example/lava', 'Quokka', 'p1'));
++  await blue.call('sendPageWords', { pages: [{ pictureId: 'p1', chat: { state: 'shut' }, comments: { state: 'read', cutShort: false, messages: [{ kind: 'comment', author: 'Quokka', timeShown: null, text: 'quokka' }] } }] });
++  await blue.call('sendClaims', { claims: [claim({ words: 'quokka', page: { url: 'https://quokka.example/lava', title: 'Quokka' } })] });
++  await blue.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun', { claimId: 'claim-1' }) });
++  await blue.call('raiseFlag', { id: 'from-child', at: at('16:59'), pictureId: 'p1', what: 'something-else' });
++  const ask = { kind: 'site' as const, at: at('16:59'), words: 'quokka', url: 'https://quokka.example/lava', title: 'Quokka' };
++  for (const id of ['tonight', 'always', 'no']) await blue.call('ask', { ...ask, id });
++
++  await alex.call('saveRules', { childId: 'rowan', basedOn: 0, from: 'today', draft: { ...drafts.rowan, sites: [...drafts.rowan.sites, { ...lava, kind: 'closed' }] } });
++  await alex.call('press', { ...juniper, id: 'site', press: { kind: 'open-site', site: lava, as: 'play', to: at('20:00') } });
++  await alex.call('takeBack', { ...juniper, orderId: 'site' });
++  await alex.call('press', { ...juniper, id: 'stop', press: { kind: 'stop-fun', inMinutes: 5, forMinutes: 30 } });
++  await alex.call('press', { ...juniper, id: 'late', press: { kind: 'fun-until', to: at('20:30') } });
++  await alex.call('answerAsk', { askId: 'tonight', says: 'yes', note: 'quokka', minutes: 10, open: { site: lava, as: 'play', until: at('20:00') } });
++  await alex.call('answerAsk', { askId: 'always', says: 'yes', note: 'quokka', minutes: null, open: { site: lava, as: 'play', until: null } });
++  await alex.call('answerAsk', { askId: 'no', says: 'no', note: 'quokka', minutes: null, open: null });
++  await alex.call('saveRules', { ...juniper, basedOn: 2, from: 'tomorrow', draft: {
++    ...drafts.juniper, sites: [...drafts.juniper.sites, { ...lava, kind: 'closed' }],
++    calendar: { ...drafts.juniper.calendar, daysOff: [...drafts.juniper.calendar.daysOff, { name: 'Quokka', dates: { from: '2026-12-11', to: '2026-12-11' } }] },
++  } });
++  const span = { ...juniper, deviceId: blue.deviceId, from: at('16:00'), to: at('16:20') };
++  await alex.call('answer', { ...span, id: 'answer-1', says: 'school' });
++  await alex.call('correct', { ...span, id: 'correction-1', answerId: 'answer-1', way: 'give-back', minutes: 10, day: '2026-12-08' });
++  await alex.call('saveWords', { marked: ['quokka'], topics: ['quokka', 'quokkas'] });
++  await alex.call('flagPicture', { ...juniper, id: 'from-parent', pictureId: 'p1', words: 'quokka' });
++  await alex.call('sawFlag', { ...juniper, flagId: 'from-child' });
++  await alex.call('search', { ...juniper, words: 'quokka' });
++  await alex.call('day', { ...juniper, localDate: null });
++  await alex.call('notes', { ...juniper, localDate: null });
++  await blue.call('myNotes', { localDate: null });
++  for (const size of ['small', 'full'] as const) expect((await alex.get(picturePath('p1', size))).status).toBe(200);
++
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const record = all<{ did: Did; detail: string | null }>(db, 'SELECT * FROM record ORDER BY seq');
++  db.close();
++  expect(JSON.stringify(record)).not.toMatch(/quokka/i);
++  // One line for each kind there is: a new kind does not pass the type check until it is done above and written here.
++  const written: Record<Did, (string | null)[]> = {
++    'signed-in': [null, null, null, null], 'made-code': [null, null], 'joined-laptop': [null, null],
++    'opened-day': ['2026-12-08'], 'opened-small': ['p1'], 'opened-full': ['p1'], 'opened-notes': ['2026-12-08', '2026-12-08'],
++    'saved-rules': ['version 1 from 2026-12-08: the first', 'version 1 from 2026-12-08: the first', 'version 2 from 2026-12-08: 1 site added', 'version 3 from 2026-12-09: 1 site changed, the calendar'],
++    pressed: ['open-site as play until 2026-12-08T20:00:00.000Z', 'stop-fun from 17:05 to 17:35', 'fun-until from 17:00 to 20:30'],
++    'took-back': ['open-site as play until 2026-12-08T20:00:00.000Z'],
++    'answered-ask': ['yes, 10 minutes, a site as play, until 2026-12-08T20:00:00.000Z', 'yes, a site as play, always', 'no'],
++    'answered-time': ['school, 2026-12-08T16:00:00.000Z to 2026-12-08T16:20:00.000Z'], corrected: ['give-back 10 minutes for 2026-12-08'],
++    'saved-words': ['1 marked, 2 topics'], flagged: ['p1'], 'saw-flag': ['from-child'], searched: [null],
++  };
++  expect(Object.fromEntries(Object.keys(written).map((did) => [did, record.filter((r) => r.did === did).map((r) => r.detail)]))).toEqual(written);
+ });
+ 
+ test('over a night when the clocks change, a stop still ends at 04:00 at home', async () => {

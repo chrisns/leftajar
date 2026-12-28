@@ -1,0 +1,76 @@
+diff --color -ruN -x node_modules -x dist base/extension/scripts/enforce-browser.ts NE20/extension/scripts/enforce-browser.ts
+--- base/extension/scripts/enforce-browser.ts	2026-12-22
++++ NE20/extension/scripts/enforce-browser.ts	2026-12-23
+@@ -1,4 +1,4 @@
+-// Usage: node scripts/enforce-browser.ts [--keep directory]     About six minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
++// Usage: node scripts/enforce-browser.ts [--keep directory]     About seven minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
+ // The joined extension in Playwright's Chromium, with the real family server and made-up sites, all on this computer.
+ // --keep writes pictures of what a child sees.
+ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+@@ -6,6 +6,7 @@
+ import { tmpdir } from 'node:os';
+ import { join as path } from 'node:path';
+ import { parseArgs } from 'node:util';
++import type { MinuteUpload } from '@leftajar/contract';
+ import { exampleRules } from '@leftajar/contract/example';
+ import { createHttpServer } from '@leftajar/server';
+ import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
+@@ -40,13 +41,19 @@
+ 
+ // ---- Home ----
+ const home = await openHome(Date.now);
+-const heard: { name: string; at: number }[] = [];
++/** Every minute home took: when its picture was begun, and which pages are in it. */
++const minutes: { at: number; pages: string[] }[] = [];
+ /** Everything the laptop sent, as it came. Pictures are left out: in base64 they could spell anything. */
+ const bodies: string[] = [];
+ const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: async (request) => {
+-  heard.push({ name: new URL(request.url).pathname.slice(5), at: Date.now() });
+-  bodies.push(decodeURIComponent(request.url) + ' ' + (await request.clone().text()).replace(/"(full|small)":"[^"]*"/g, ''));
+-  return home.family.fetch(request);
++  const body = await request.clone().text();
++  bodies.push(decodeURIComponent(request.url) + ' ' + body.replace(/"(full|small)":"[^"]*"/g, ''));
++  const reply = await home.family.fetch(request);
++  if (reply.ok && request.url.endsWith('/api/sendMinute')) {
++    const { at, windows } = JSON.parse(body) as MinuteUpload;
++    minutes.push({ at: Date.parse(at), pages: windows.flatMap((w) => (w.pictured ? [w.page.url] : [])) });
++  }
++  return reply;
+ } });
+ await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
+ const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;
+@@ -105,6 +112,11 @@
+ const cover = (page: Page): Promise<string> => reads(page, 'leftajar-cover');
+ const shot = async (page: Page, name: string): Promise<void> => { if (keep) await page.screenshot({ path: path(keep, name + '.png') }); };
+ const go = async (page: Page, url: string): Promise<string> => { await page.goto(url).catch(() => undefined); await pause(700); return page.url(); };
++/** A picture of this page, begun after now and taken by home. One from earlier in the run, or already on its way, proves nothing. */
++async function newPicture(url: string): Promise<void> {
++  const from = Date.now();
++  await until('a new picture of ' + url, 75, () => minutes.some((m) => m.at > from && m.pages.includes(url)));
++}
+ const isNotOpen = (url: string): boolean => url.includes('/not-open.html#');
+ 
+ const [cloudgame, doc, hamsters, tube, bitesize, childline] = ['https://cloudgame.example/game/race', 'https://docs.google.com/document/d/castles/edit', 'https://hamsters.example/care', 'https://www.youtube.com/', 'https://www.bbc.co.uk/bitesize/', 'https://www.childline.org.uk/'];
+@@ -233,6 +245,10 @@
+     equal(await typing.evaluate(() => document.elementFromPoint(300, 300)?.localName), 'leftajar-cover');
+     await typing.evaluate(() => { document.querySelector('#theirs')!.remove(); });
+   });
++  await check('a covered page is still pictured, with fun stopped', async () => {
++    await newPicture(hamsters);
++    if (await cover(typing) === '') throw new Error('it was not covered');
++  });
+   await check('nothing new opens, and homework and help do', async () => {
+     const more = await context.newPage();
+     const found = [];
+@@ -292,10 +308,7 @@
+   // ---- Our worker dead ----
+   await page.bringToFront();
+   await go(page, cloudgame);
+-  await check('0.1 still takes its pictures beside us', async () => {
+-    const from = Date.now();
+-    await until('a minute at home', 75, () => heard.some((h) => h.name === 'sendMinute' && h.at > from));
+-  });
++  await check('0.1 still takes its pictures beside us, with fun open', () => newPicture(cloudgame));
+   // The next whole minute of fun after about 45 seconds from now. Alex has given five of them.
+   const left = Math.max(0, Math.ceil((await fun() + 45) / 60) * 60 - 5 * 60);
+   await rules(left / 60);

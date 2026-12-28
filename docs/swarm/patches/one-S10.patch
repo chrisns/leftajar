@@ -1,0 +1,44 @@
+--- a/server/test/pictures.test.ts
++++ b/server/test/pictures.test.ts
+@@ -3,6 +3,9 @@
+ import { limits, picturePath } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+ import wire from '../../contract/test/wire/0.1.0.json' with { type: 'json' };
++import { all, openDatabase } from '../src/db.ts';
++import { aboutMinute } from '../src/minutes.ts';
++import { createSeal } from '../src/seal.ts';
+ import { day, everything, failsAs, gap, minute, minuteAt, pictureFiles, pixels, setUp, shown, start, unseen } from './helpers.ts';
+ 
+ test('a minute goes up, is seen by the parent and the child, and comes back byte for byte', async () => {
+@@ -72,10 +75,12 @@
+ });
+ 
+ test('the server refuses private pages again, says all is well, and leaves no trace of them', async () => {
+-  const { laptop, dataDir, clock } = await setUp();
++  const { laptop, dataDir, clock, key } = await setUp();
+   const child = await laptop();
+   const secret = 'https://www.childline.org.uk/get-support';
+-  await child.call('sendMinute', minuteAt(start, [shown(secret, 'Someone to talk to', 'HELPSITE '), shown('https://a.example/', 'Plain', 'x ', 2)]));
++  const [refused, plain] = [shown(secret, 'Someone to talk to', 'HELPSITE '), shown('https://a.example/', 'Plain', 'x ', 2)];
++  const mixed = minuteAt(start, [refused, plain]);
++  await child.call('sendMinute', mixed);
+   const onlySecret = minuteAt(start + minute, [shown(secret, 'Someone to talk to', 'HELPSITE ')]);
+   await child.call('sendMinute', onlySecret);
+   await child.call('sendMinute', onlySecret);
+@@ -87,6 +92,16 @@
+   expect(seen!.gaps).toEqual([{ from: new Date(start + minute).toISOString(), to: new Date(start + 3 * minute).toISOString(), reason: 'not-pictured' }]);
+   expect(pictureFiles(dataDir)).toHaveLength(2);
+   expect(everything(dataDir).includes('childline')).toBe(false);
++
++  // The disk shows only sealed bytes and the reply drops extra fields, so open every kept minute and look inside.
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const rows = all<{ id: string; sealed: Uint8Array }>(db, 'SELECT id, sealed FROM minutes');
++  db.close();
++  const { mime, full, small, ...reference } = plain.picture;
++  expect(rows.map(({ id, sealed }) => JSON.parse(createSeal(key).open(sealed, aboutMinute(child.deviceId, id)).toString()) as unknown)).toEqual([{
++    at: mixed.at, screens: mixed.screens, otherAppInFront: false,
++    windows: [{ pictured: false, source: refused.source }, { ...plain, picture: { ...reference, hasSmall: true } }],
++  }]);
+ });
+ 
+ test('nothing readable is on the disk, and a file moved into another place does not open', async () => {

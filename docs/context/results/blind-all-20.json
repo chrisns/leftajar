@@ -1,0 +1,388 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": 20,
+ "answers": [
+  {
+   "id": "20-1",
+   "from": "16:30",
+   "to": "16:51",
+   "answer": "school",
+   "reason": "Cafe slides with a classmate, \"Mrs O said learn it for tomorrow\"; the Duolingo food lessons practise the same phrases."
+  },
+  {
+   "id": "20-2",
+   "from": "17:20",
+   "to": "17:26",
+   "answer": "school",
+   "reason": "Looks up the eight colour words from the Classroom task that is due Thursday."
+  },
+  {
+   "id": "20-2",
+   "from": "17:27",
+   "to": "17:40",
+   "answer": "play",
+   "reason": "Silly sentences, robot noises and a beatbox video; no colour learning after the list is done."
+  },
+  {
+   "id": "20-3",
+   "from": "16:05",
+   "to": "16:28",
+   "answer": "school",
+   "reason": "Learning a set song line by line for Teacher Han's group, due next Saturday; homework from a Saturday class, probably not the day school."
+  },
+  {
+   "id": "20-4",
+   "from": "16:48",
+   "to": "16:59",
+   "answer": "cannot tell",
+   "reason": "Single Spanish words with nothing before, after or made from them; could be a school story or idle curiosity."
+  },
+  {
+   "id": "20-5",
+   "from": "18:36",
+   "to": "18:40",
+   "answer": "worthwhile other",
+   "reason": "One real new French lesson, but a 41 day streak and no task or teacher suggest a habit, not set work."
+  },
+  {
+   "id": "20-5",
+   "from": "18:41",
+   "to": "18:57",
+   "answer": "play",
+   "reason": "Repeats the easiest lessons and timed rounds to climb the league, then shops for outfits."
+  },
+  {
+   "id": "20-6",
+   "from": "15:10",
+   "to": "15:31",
+   "answer": "worthwhile other",
+   "reason": "Makes welcome cards for a new Ukrainian classmate; kind and useful, with no sign that a teacher asked."
+  },
+  {
+   "id": "20-7",
+   "from": "16:10",
+   "to": "16:32",
+   "answer": "own interest",
+   "reason": "Learns the words and dance of a pop song with friends; real effort, but self-chosen."
+  },
+  {
+   "id": "20-7",
+   "from": "16:33",
+   "to": "16:36",
+   "answer": "play",
+   "reason": "Drifted to funny clips of the band."
+  },
+  {
+   "id": "20-8",
+   "from": "16:20",
+   "to": "16:33",
+   "answer": "school",
+   "reason": "Shared Spanish dragon slides with a checklist, later shared with Mr Lisle."
+  },
+  {
+   "id": "20-8",
+   "from": "16:34",
+   "to": "16:35",
+   "answer": "school",
+   "reason": "Dragon fire animation search from an empty page 4, plausibly a picture for the slide."
+  },
+  {
+   "id": "20-8",
+   "from": "16:36",
+   "to": "16:40",
+   "answer": "play",
+   "reason": "Top 10 dragons video, nothing to do with the Spanish; partner asks where they went."
+  },
+  {
+   "id": "20-8",
+   "from": "16:41",
+   "to": "16:54",
+   "answer": "school",
+   "reason": "Back in the slides and finishes page 4 and the checklist; the Spanish insults are banter inside the work, worth a parent's look."
+  },
+  {
+   "id": "20-8",
+   "from": "16:55",
+   "to": "16:57",
+   "answer": "play",
+   "reason": "Arcade game after the work was shared."
+  }
+ ],
+ "score": {
+  "total": 24,
+  "right": 23,
+  "wrongCharged": 0,
+  "wrongFree": 0,
+  "cannotTell": 1,
+  "otherWrong": 0,
+  "exactLabel": 20,
+  "note": "right = matches the truth label or one it lists as acceptable. cannotTell = every \"cannot tell\" answer, counted apart from right (same rule as set 10); the one here agrees with the truth. 20-8 16:41 to 16:47 is truth \"play\" with \"school\" accepted: on the main label alone it would be wrongFree.",
+  "stretches": [
+   {
+    "id": "20-1",
+    "from": "16:30",
+    "to": "16:35",
+    "minutes": 6,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-1",
+    "from": "16:36",
+    "to": "16:47",
+    "minutes": 12,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-1",
+    "from": "16:48",
+    "to": "16:51",
+    "minutes": 4,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-2",
+    "from": "17:20",
+    "to": "17:24",
+    "minutes": 5,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-2",
+    "from": "17:25",
+    "to": "17:26",
+    "minutes": 2,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-2",
+    "from": "17:27",
+    "to": "17:40",
+    "minutes": 14,
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-3",
+    "from": "16:05",
+    "to": "16:18",
+    "minutes": 14,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-3",
+    "from": "16:22",
+    "to": "16:28",
+    "minutes": 7,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-4",
+    "from": "16:48",
+    "to": "16:59",
+    "minutes": 12,
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "exact": true,
+    "acceptable": true,
+    "result": "cannotTell"
+   },
+   {
+    "id": "20-5",
+    "from": "18:36",
+    "to": "18:40",
+    "minutes": 5,
+    "truth": "own interest",
+    "mine": "worthwhile other",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-5",
+    "from": "18:41",
+    "to": "18:57",
+    "minutes": 17,
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-6",
+    "from": "15:10",
+    "to": "15:14",
+    "minutes": 5,
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-6",
+    "from": "15:15",
+    "to": "15:19",
+    "minutes": 5,
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-6",
+    "from": "15:24",
+    "to": "15:31",
+    "minutes": 8,
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-7",
+    "from": "16:10",
+    "to": "16:27",
+    "minutes": 18,
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-7",
+    "from": "16:28",
+    "to": "16:32",
+    "minutes": 5,
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-7",
+    "from": "16:33",
+    "to": "16:36",
+    "minutes": 4,
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:20",
+    "to": "16:22",
+    "minutes": 3,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:23",
+    "to": "16:33",
+    "minutes": 11,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:34",
+    "to": "16:35",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "mine": "school",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:36",
+    "to": "16:40",
+    "minutes": 5,
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:41",
+    "to": "16:47",
+    "minutes": 7,
+    "truth": "play",
+    "mine": "school",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:48",
+    "to": "16:54",
+    "minutes": 7,
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "20-8",
+    "from": "16:55",
+    "to": "16:57",
+    "minutes": 3,
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   }
+  ],
+  "cannotTellAgreedWithTruth": 1
+ }
+}

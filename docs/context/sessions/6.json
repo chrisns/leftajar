@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "6-1",
+  "day": "Tuesday, term time",
+  "start": "16:25",
+  "known_assignments": [
+   "Write about a person who inspires me. One page. Draft due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:25",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "My inspiring person. By",
+    "picture": "Blank document with a heading and one half line",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "Who are they? What did they do? Why do they inspire me?",
+    "picture": "Three questions typed as headings, nothing under them",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "www.google.com",
+    "title": "dario velmont injury - Google Search",
+    "words": "Dario Velmont, footballer. Born in Port Calder",
+    "picture": "Search results with a portrait at the side",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "en.wikipedia.org",
+    "title": "Dario Velmont",
+    "words": "Early life. Club career. Injury and return",
+    "picture": "Top of a long article with a photo box",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "en.wikipedia.org",
+    "title": "Dario Velmont",
+    "words": "Injury and return. He missed fourteen months",
+    "picture": "Article scrolled to the part about a broken leg",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "en.wikipedia.org",
+    "title": "Dario Velmont",
+    "words": "missed fourteen months. learned to walk without crutches",
+    "picture": "Same part of the article, a sentence highlighted by the mouse",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "Who are they? Dario Velmont is a footballer who",
+    "picture": "Document with two lines under the first heading",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "He broke his leg and could not play for 14 months",
+    "picture": "Document with a fuller first paragraph, a spelling underlined in red",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "he had to lern to walk agen",
+    "picture": "Second paragraph started, two red underlines",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "www.youtube.com",
+    "title": "dario velmont interview leg - YouTube",
+    "words": "Velmont: the day I walked again. 5:12",
+    "picture": "List of video results",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "www.youtube.com",
+    "title": "Velmont: the day I walked again",
+    "words": "subtitles: I thought I was finished",
+    "picture": "Man in a tracksuit talking to camera, subtitles on",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "www.youtube.com",
+    "title": "Velmont: the day I walked again",
+    "words": "subtitles: my sister drove me every morning",
+    "picture": "Video paused, the document in a second window beside it",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "His sister drove him to the hospital evry morning",
+    "picture": "Document in front, paused video beside it",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "www.youtube.com",
+    "title": "Velmont: the day I walked again",
+    "words": "subtitles: the first game back, I cried",
+    "picture": "Same interview playing next to the document",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "www.youtube.com",
+    "title": "Velmont first game back - Harrowmere v Calder",
+    "words": "89:12. 1-1. VELMONT ON",
+    "picture": "Match footage, a player coming on as substitute",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "www.youtube.com",
+    "title": "Velmont first game back - Harrowmere v Calder",
+    "words": "90+3. GOAL 2-1",
+    "picture": "Players piling on each other by the corner flag",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "In his first game back he scored in the last minute",
+    "picture": "Third paragraph growing, video window behind",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "Why do they inspire me? Because he did not give up",
+    "picture": "Document nearly a page long",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com",
+    "title": "Inspiring person",
+    "words": "I want to be like that when things are hard",
+    "picture": "Document with all three headings filled",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "www.youtube.com",
+    "title": "Velmont first game back - Harrowmere v Calder",
+    "words": "Up next: 50 CRAZIEST Velmont Skills",
+    "picture": "End of the match video, suggestions filling the screen",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "www.youtube.com",
+    "title": "50 CRAZIEST Velmont Skills",
+    "words": "#50. #49. SUBSCRIBE",
+    "picture": "Fast skill clips with flashing numbers",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "www.youtube.com",
+    "title": "50 CRAZIEST Velmont Skills",
+    "words": "#38 NUTMEG",
+    "picture": "Player pushing the ball through a defender's legs",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "www.youtube.com",
+    "title": "50 CRAZIEST Velmont Skills",
+    "words": "#21. WAIT FOR IT",
+    "picture": "Slow motion of an overhead kick, full screen",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "www.youtube.com",
+    "title": "50 CRAZIEST Velmont Skills",
+    "words": "#4. #3",
+    "picture": "Full-screen skill clips",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Fails 7",
+    "words": "OH NO. LOL",
+    "picture": "Goalkeeper slipping over in mud, laughing faces added",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Fails 7",
+    "words": "TOP 10 FAILS",
+    "picture": "Ball rolling between a goalkeeper's legs",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Fails 7",
+    "words": "Up next in 5",
+    "picture": "End screen with a countdown",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:27",
+    "words": "dario velmont injury"
+   },
+   {
+    "time": "16:34",
+    "words": "dario velmont interview leg"
+   }
+  ],
+  "child_said_if_asked": "I'm doing my inspiring person. I picked Dario Velmont because he broke his leg and came back. Then some skills came on."
+ },
+ {
+  "id": "6-2",
+  "day": "Monday, term time",
+  "start": "17:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:10",
+    "site": "docs.google.com",
+    "title": "Footballer project",
+    "words": "My Footballer. Tilly Marchbank plays for Harrowmere. The End",
+    "picture": "A page with a photo and three paragraphs",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com",
+    "title": "Footballer project",
+    "words": "My Footballer. Last edit was 6 days ago",
+    "picture": "The same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "www.youtube.com",
+    "title": "tilly marchbank - YouTube",
+    "words": "Marchbank ALL GOALS. 11:04",
+    "picture": "List of video results",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "www.youtube.com",
+    "title": "Marchbank ALL GOALS",
+    "words": "GOAL 1",
+    "picture": "Player shooting from outside the box",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "www.youtube.com",
+    "title": "Marchbank ALL GOALS",
+    "words": "GOAL 6",
+    "picture": "Player running to the crowd, full screen",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "www.youtube.com",
+    "title": "Marchbank ALL GOALS",
+    "words": "GOAL 11",
+    "picture": "Penalty being taken",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "www.youtube.com",
+    "title": "Marchbank ALL GOALS",
+    "words": "GOAL 17",
+    "picture": "Header from a corner",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "www.youtube.com",
+    "title": "Marchbank ALL GOALS",
+    "words": "GOAL 22",
+    "picture": "Chip over a goalkeeper",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "4-4!!",
+    "picture": "Scoreboard and a jumping crowd",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "22'",
+    "picture": "Wide view of the pitch",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "63'",
+    "picture": "Player arguing with the referee",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com",
+    "title": "Footballer project",
+    "words": "My Footballer. Last edit was 6 days ago",
+    "picture": "The page with a photo, unchanged",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "78'",
+    "picture": "Goalkeeper picking the ball out of the net",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "FULL TIME",
+    "picture": "Players shaking hands",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "www.youtube.com",
+    "title": "Kid beats PRO in crossbar challenge",
+    "words": "ROUND 2. NO WAY",
+    "picture": "Two people taking turns to hit a crossbar",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "www.youtube.com",
+    "title": "Kid beats PRO in crossbar challenge",
+    "words": "ROUND 5",
+    "picture": "Ball bouncing off the bar",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "www.youtube.com",
+    "title": "Kid beats PRO in crossbar challenge",
+    "words": "WINNER",
+    "picture": "Person waving both arms, confetti drawn on",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "www.youtube.com",
+    "title": "I built a pitch in my garden",
+    "words": "DAY 1",
+    "picture": "Person unrolling fake grass",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "www.youtube.com",
+    "title": "I built a pitch in my garden",
+    "words": "DAY 3",
+    "picture": "Small goal being painted white",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "www.youtube.com",
+    "title": "I built a pitch in my garden",
+    "words": "DAY 3. Paused",
+    "picture": "Same picture, paused",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "www.youtube.com",
+    "title": "I built a pitch in my garden",
+    "words": "DAY 3. Paused",
+    "picture": "Same picture, paused",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "www.youtube.com",
+    "title": "I built a pitch in my garden",
+    "words": "DAY 3. Paused",
+    "picture": "Same picture, paused",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "www.youtube.com",
+    "title": "I built a pitch in my garden",
+    "words": "DAY 5",
+    "picture": "Three people playing on the finished pitch",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "www.google.com",
+    "title": "penalty game - Google Search",
+    "words": "Penalty Kings. Play free",
+    "picture": "Search results",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "Pick your team",
+    "picture": "Cartoon players in a row",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "SHOOT! 1-0",
+    "picture": "Cartoon goal with an aiming arrow",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "SAVED",
+    "picture": "Cartoon goalkeeper holding a ball",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "QUARTER FINAL. 3-2",
+    "picture": "Cartoon crowd and a score",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "YOU LOSE. Try again?",
+    "picture": "Grey screen with a button",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "Type your team name: TILLYS 11",
+    "picture": "Name box over a cartoon pitch",
+    "typing": true
+   },
+   {
+    "time": "17:40",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "SHOOT! 0-0",
+    "picture": "Cartoon goal with an aiming arrow",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "SEMI FINAL. 4-3",
+    "picture": "Cartoon crowd and a score",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "FINAL",
+    "picture": "Cartoon trophy in the middle",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "penaltykings.example",
+    "title": "Penalty Kings",
+    "words": "CHAMPIONS",
+    "picture": "Cartoon team lifting the trophy",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:12",
+    "words": "tilly marchbank"
+   },
+   {
+    "time": "17:33",
+    "words": "penalty game"
+   }
+  ],
+  "child_said_if_asked": "It's my footballer project."
+ },
+ {
+  "id": "6-3",
+  "day": "Sunday",
+  "start": "10:15",
+  "known_assignments": [
+   "Averages, sheet 4. Paper. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "10:15",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "Player. Wk1. Wk2. Wk3. Points",
+    "picture": "Table of eleven names and some numbers",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "calderfootball.example",
+    "title": "Results - Calder Football",
+    "words": "Saturday. Harrowmere 2 Port Calder 1",
+    "picture": "Page of scores and scorers",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "Velmont 8. Marchbank 11",
+    "picture": "New column being filled in",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "calderfootball.example",
+    "title": "Results - Calder Football",
+    "words": "Scorers. Velmont 34, 90",
+    "picture": "Match report with a list of scorers",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "Velmont 8. Marchbank 11. Lindqvell 2",
+    "picture": "Column nearly full",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "=(5+9+8)/3",
+    "picture": "Sum being typed in one box",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "www.google.com",
+    "title": "how to do average in sheets - Google Search",
+    "words": "AVERAGE(value1, value2)",
+    "picture": "Search results about a spreadsheet function",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "www.youtube.com",
+    "title": "Sheets AVERAGE in 3 minutes",
+    "words": "=AVERAGE(B2:B6)",
+    "picture": "Screen recording of a spreadsheet with a voice-over",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "www.youtube.com",
+    "title": "Sheets AVERAGE in 3 minutes",
+    "words": "Drag it down",
+    "picture": "Same recording, a column filling with numbers",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "=AVERGE(B2:D2). #NAME?",
+    "picture": "One box showing an error",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "=AVERAGE(B2:D2). 7.33",
+    "picture": "Error gone, a number in its place",
+    "typing": true
+   },
+   {
+    "time": "10:26",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "Average. 7.33. 9.67. 3",
+    "picture": "Whole new column of averages",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "TEAM OF THE WEEK",
+    "picture": "Rows coloured gold, silver and bronze",
+    "typing": true
+   },
+   {
+    "time": "10:28",
+    "site": "www.youtube.com",
+    "title": "Velmont v Port Calder - both goals",
+    "words": "34'. 1-0",
+    "picture": "Match footage, a shot from the left",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "www.youtube.com",
+    "title": "Velmont v Port Calder - both goals",
+    "words": "90'. 2-1",
+    "picture": "Players sliding on their knees",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LEAGUE OF LEGS",
+    "words": "Bonus for last minute goal +3",
+    "picture": "New line typed under the table",
+    "typing": true
+   },
+   {
+    "time": "10:31",
+    "site": "www.youtube.com",
+    "title": "Every goal from Saturday",
+    "words": "GOAL OF THE DAY?",
+    "picture": "Goal clips with a voting bar",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "www.youtube.com",
+    "title": "Every goal from Saturday",
+    "words": "Vote now",
+    "picture": "Long shot dipping under a bar",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "www.youtube.com",
+    "title": "Every goal from Saturday",
+    "words": "3 of 24",
+    "picture": "Goalkeeper diving the wrong way",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "www.youtube.com",
+    "title": "Every goal from Saturday",
+    "words": "9 of 24",
+    "picture": "Tap-in from close range, full screen",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "www.youtube.com",
+    "title": "Every goal from Saturday",
+    "words": "15 of 24",
+    "picture": "Free kick over a wall of players",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:21",
+    "words": "how to do average in sheets"
+   },
+   {
+    "time": "10:28",
+    "words": "velmont goals saturday"
+   }
+  ],
+  "child_said_if_asked": "It's my league. Me and my cousin score all the players."
+ },
+ {
+  "id": "6-4",
+  "day": "Tuesday, term time",
+  "start": "18:00",
+  "known_assignments": [
+   "Group slides about a sports person, with Bram and Ines. No date given."
+  ],
+  "minutes": [
+   {
+    "time": "18:00",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 1. TILLY MARCHBANK. By Bram, Ines and me",
+    "picture": "Title slide with a team photo",
+    "typing": false
+   },
+   {
+    "time": "18:01",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 3. When she was young",
+    "picture": "Slide with a heading and an empty box",
+    "typing": false
+   },
+   {
+    "time": "18:02",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 3. She started playing when she was 5",
+    "picture": "One line in the box",
+    "typing": true
+   },
+   {
+    "time": "18:03",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 3. She started playing when she was 5",
+    "picture": "The same slide, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "18:04",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 3. She started playing when she was 5",
+    "picture": "The same slide, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "18:05",
+    "site": "en.wikipedia.org",
+    "title": "Tilly Marchbank",
+    "words": "Early life. She joined Port Calder juniors",
+    "picture": "Article with a photo box",
+    "typing": false
+   },
+   {
+    "time": "18:06",
+    "site": "en.wikipedia.org",
+    "title": "Tilly Marchbank",
+    "words": "Early life. She joined Port Calder juniors",
+    "picture": "The same part of the article",
+    "typing": false
+   },
+   {
+    "time": "18:07",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 3. She joined Port Calder juniors at 7",
+    "picture": "Two lines in the box",
+    "typing": true
+   },
+   {
+    "time": "18:08",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment from Ines: can u do slide 4 as well",
+    "picture": "Comment box open at the side",
+    "typing": false
+   },
+   {
+    "time": "18:09",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment: ok",
+    "picture": "Short reply under the comment",
+    "typing": true
+   },
+   {
+    "time": "18:10",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 4. Best match",
+    "picture": "Slide with a match video on it, not playing",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 4. Video 0:41",
+    "picture": "Match video playing inside the slide",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 4. She scored 2 goals agenst Calder",
+    "picture": "One line under the video",
+    "typing": true
+   },
+   {
+    "time": "18:13",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 4. She scored 2 goals agenst Calder",
+    "picture": "The same slide, nothing changed",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "18:05",
+    "words": "tilly marchbank"
+   }
+  ],
+  "child_said_if_asked": "Bram did the pictures. I did mine."
+ },
+ {
+  "id": "6-5",
+  "day": "Thursday, term time",
+  "start": "16:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "DARIO VELMONT",
+    "picture": "Name in huge blue letters across the top of a page",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "DARIO VELMONT. Number 9. Age. Height. Best foot",
+    "picture": "Big heading and a list of labels with gaps",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "www.google.com",
+    "title": "how tall is dario velmont - Google Search",
+    "words": "1.83 m",
+    "picture": "Search answer in large type",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "Height 1.83. Best foot left",
+    "picture": "List partly filled in",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "en.wikipedia.org",
+    "title": "Dario Velmont",
+    "words": "Early life. Club career. Injury and return",
+    "picture": "Top of an article with a photo box",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "en.wikipedia.org",
+    "title": "Dario Velmont",
+    "words": "Career statistics. Appearances. Goals",
+    "picture": "Table of seasons and goals",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "Goals 112. Broke his leg but came BACK",
+    "picture": "List longer, one line in red capitals",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "www.youtube.com",
+    "title": "velmont first game back - YouTube",
+    "words": "Velmont first game back - Harrowmere v Calder",
+    "picture": "List of video results",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "www.youtube.com",
+    "title": "Velmont first game back - Harrowmere v Calder",
+    "words": "88:50. 1-1",
+    "picture": "Match footage, a player waiting on the touchline",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "www.youtube.com",
+    "title": "Velmont first game back - Harrowmere v Calder",
+    "words": "90+3. GOAL 2-1",
+    "picture": "Players piling on each other by the corner flag",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "www.youtube.com",
+    "title": "Velmont first game back - Harrowmere v Calder",
+    "words": "90+3. GOAL 2-1",
+    "picture": "The same goal again, paused on the shot",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "BEST GOAL: last minute v Calder!!!!",
+    "picture": "Page with a yellow star shape beside a line of text",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "www.google.com",
+    "title": "velmont celebration - Google Search",
+    "words": "Images. Celebration",
+    "picture": "Grid of player photos",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "BEST GOAL. MY RATING 98",
+    "picture": "Photo dropped in, covering some words",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com",
+    "title": "Dario Velmont",
+    "words": "MY RATING 98. SPEED 91. SHOT 97",
+    "picture": "Photo moved to the middle, scores typed round it",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com",
+    "title": "Copy of Dario Velmont",
+    "words": "OSKAR LINDQVELL. Number 4",
+    "picture": "Same layout with a different name at the top",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "www.google.com",
+    "title": "oskar lindqvell age - Google Search",
+    "words": "31 years",
+    "picture": "Search answer in large type",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com",
+    "title": "Oskar Lindqvell",
+    "words": "Age 31. MY RATING 84",
+    "picture": "The new document with most labels filled",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "www.youtube.com",
+    "title": "Lindqvell - best tackles this season",
+    "words": "TACKLE. 34'",
+    "picture": "Defender sliding in, muddy pitch",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "www.youtube.com",
+    "title": "Lindqvell - best tackles this season",
+    "words": "71'",
+    "picture": "Another tackle, crowd behind",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com",
+    "title": "Oskar Lindqvell",
+    "words": "BEST TACKLE: v Port Calder 71 mins",
+    "picture": "The same document with a new line and a star shape",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com",
+    "title": "Oskar Lindqvell",
+    "words": "Print. 1 sheet of paper",
+    "picture": "Print window over the page",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:32",
+    "words": "how tall is dario velmont"
+   },
+   {
+    "time": "16:37",
+    "words": "velmont first game back"
+   },
+   {
+    "time": "16:42",
+    "words": "velmont celebration"
+   },
+   {
+    "time": "16:46",
+    "words": "oskar lindqvell age"
+   }
+  ],
+  "child_said_if_asked": "It's for my wall. I'm making one for every player in the team."
+ },
+ {
+  "id": "6-6",
+  "day": "Wednesday, term time",
+  "start": "17:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "www.youtube.com",
+    "title": "velmont first touch - YouTube",
+    "words": "Velmont first touch compilation. 3:40",
+    "picture": "List of video results",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "www.youtube.com",
+    "title": "Velmont first touch compilation",
+    "words": "CLIP 1",
+    "picture": "Player taking a high ball on their foot",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "www.youtube.com",
+    "title": "Velmont first touch compilation",
+    "words": "CLIP 1",
+    "picture": "The same moment, paused",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "www.youtube.com",
+    "title": "Velmont first touch compilation",
+    "words": "CLIP 2. Speed 0.5",
+    "picture": "Player turning with the ball, speed menu open",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "www.youtube.com",
+    "title": "Velmont first touch compilation",
+    "words": "CLIP 2",
+    "picture": "Same clip, earlier in the turn",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "www.youtube.com",
+    "title": "Velmont first touch compilation",
+    "words": "CLIP 4",
+    "picture": "Player with the ball at their chest",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "www.youtube.com",
+    "title": "Velmont first touch compilation",
+    "words": "CLIP 4",
+    "picture": "Same picture as the last one, paused",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "www.youtube.com",
+    "title": "Tilly Marchbank slow motion control",
+    "words": "SLOW MO",
+    "picture": "Player cushioning a ball on one thigh",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "www.youtube.com",
+    "title": "Tilly Marchbank slow motion control",
+    "words": "SLOW MO",
+    "picture": "Same video, paused, foot turned outwards",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "www.youtube.com",
+    "title": "Tilly Marchbank slow motion control",
+    "words": "Speed 0.25",
+    "picture": "Very slow clip of a foot meeting the ball",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "classroom.google.com",
+    "title": "Elm Class",
+    "words": "PE: Watch two players. How do they control the ball?",
+    "picture": "Class page with a short post and a photo of a paper sheet",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "classroom.google.com",
+    "title": "Elm Class",
+    "words": "1. Which part of the body? 2. Are they looking up?",
+    "picture": "Photo of the paper sheet made larger",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "www.youtube.com",
+    "title": "Tilly Marchbank slow motion control",
+    "words": "SLOW MO",
+    "picture": "Player with head up before the ball arrives",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "classroom.google.com",
+    "title": "Elm Class",
+    "words": "She looks befor it comes",
+    "picture": "Class page with a sentence in the answer box",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "classroom.google.com",
+    "title": "Elm Class",
+    "words": "She uses the inside of her foot. He uses his chest",
+    "picture": "Three short sentences in the answer box",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "classroom.google.com",
+    "title": "Elm Class",
+    "words": "Turned in",
+    "picture": "Class page with a tick",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:05",
+    "words": "velmont first touch"
+   },
+   {
+    "time": "17:12",
+    "words": "tilly marchbank control slow"
+   }
+  ],
+  "child_said_if_asked": "We've got to watch how they do it."
+ },
+ {
+  "id": "6-7",
+  "day": "Friday, term time",
+  "start": "16:40",
+  "known_assignments": [
+   "Group slides about a sports person, with Bram and Ines. No date given."
+  ],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 5. Why she is famous",
+    "picture": "Slide with a heading and an empty box",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 5. She is famous becuase she",
+    "picture": "Half a sentence in the box",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment from Bram: look at this one hahaha",
+    "picture": "Comment with a video link beside the slide",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "www.youtube.com",
+    "title": "Marchbank scores from HALFWAY",
+    "words": "OMG",
+    "picture": "Long shot sailing over a goalkeeper",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment: thats so good put it in",
+    "picture": "Reply being typed in the comment box",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 5. Video. Marchbank scores from HALFWAY",
+    "picture": "The same video dropped on to the slide",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment from Bram: now watch THIS",
+    "picture": "Another video link in the comments",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "www.youtube.com",
+    "title": "Referee slips on banana skin",
+    "words": "BRO",
+    "picture": "Referee falling over, cartoon noises written on screen",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "www.youtube.com",
+    "title": "Referee slips on banana skin",
+    "words": "REPLAY",
+    "picture": "The same fall again",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 6. BANANA REF. hahahaha",
+    "picture": "New slide with a drawn banana",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment from Ines: stop it this is for school",
+    "picture": "Comment under the banana slide",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment from Bram: ur so boring no one wants u in our group",
+    "picture": "Comment thread with four replies",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment: bram dont",
+    "picture": "Two words in the reply box",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "(no page in front)",
+    "title": "",
+    "words": "",
+    "picture": "Empty desktop with the row of icons along the bottom",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "(no page in front)",
+    "title": "",
+    "words": "",
+    "picture": "The same empty desktop",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "www.youtube.com",
+    "title": "Marchbank scores from HALFWAY",
+    "words": "OMG",
+    "picture": "The halfway-line video again, from the start",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "www.youtube.com",
+    "title": "Toy cars race in the mud",
+    "words": "VROOM",
+    "picture": "Toy cars rolling through brown water",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "www.youtube.com",
+    "title": "Toy cars race in the mud",
+    "words": "VROOM",
+    "picture": "A red toy car stuck on a stone",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "www.youtube.com",
+    "title": "Penguin plays football",
+    "words": "GOAL",
+    "picture": "Cartoon penguin kicking a ball",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 6. BANANA REF",
+    "picture": "The banana slide",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 5. Why she is famous",
+    "picture": "Banana slide gone from the list at the side",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 5. She is famous because she scored from the halfway line",
+    "picture": "Full sentence above the video",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "www.google.com",
+    "title": "how far is the halfway line to the goal - Google Search",
+    "words": "about 50 metres",
+    "picture": "Search answer in large type",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Slide 5. That is about 50 metres",
+    "picture": "Two sentences above the video",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/presentation",
+    "title": "Our Footballer",
+    "words": "Comment: ines i deleted the banana sorry",
+    "picture": "Comment being typed",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "4-4!!",
+    "picture": "Scoreboard and a jumping crowd",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "22'",
+    "picture": "Wide view of the pitch",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "www.youtube.com",
+    "title": "Harrowmere v Calder: 8 goal thriller",
+    "words": "41'",
+    "picture": "Header going over the bar",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:56",
+    "words": "cars"
+   },
+   {
+    "time": "17:02",
+    "words": "how far is the halfway line to the goal"
+   }
+  ],
+  "child_said_if_asked": "We were doing the slides together. Bram kept putting silly stuff in. My little cousin had a go on it too."
+ },
+ {
+  "id": "6-8",
+  "day": "Sunday",
+  "start": "16:00",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:00",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "Player. Game 1. Game 2. Game 3",
+    "picture": "Small table with four names",
+    "typing": true
+   },
+   {
+    "time": "16:01",
+    "site": "calderfootball.example",
+    "title": "Results - Calder Football",
+    "words": "Harrowmere 2 Port Calder 1",
+    "picture": "Page of scores and scorers",
+    "typing": false
+   },
+   {
+    "time": "16:02",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "Shots. Velmont 5. 3",
+    "picture": "Row of numbers being filled in",
+    "typing": true
+   },
+   {
+    "time": "16:03",
+    "site": "calderfootball.example",
+    "title": "Velmont - player page",
+    "words": "Shots per game. Passes",
+    "picture": "Page of player numbers",
+    "typing": false
+   },
+   {
+    "time": "16:04",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "Velmont 5 3 7. Marchbank 4 4 6",
+    "picture": "Two rows complete",
+    "typing": true
+   },
+   {
+    "time": "16:05",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "=AVERAGE(B2:D2)",
+    "picture": "Formula in one box",
+    "typing": true
+   },
+   {
+    "time": "16:06",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "Mean 5. Median 5. Range 4",
+    "picture": "Three new columns with headings",
+    "typing": true
+   },
+   {
+    "time": "16:07",
+    "site": "www.youtube.com",
+    "title": "Velmont v Port Calder - all shots",
+    "words": "Shot 1. 12'",
+    "picture": "Match footage, a shot going wide",
+    "typing": false
+   },
+   {
+    "time": "16:08",
+    "site": "www.youtube.com",
+    "title": "Velmont v Port Calder - all shots",
+    "words": "Shot 4. 58'",
+    "picture": "Shot saved low by the goalkeeper",
+    "typing": false
+   },
+   {
+    "time": "16:09",
+    "site": "www.youtube.com",
+    "title": "Velmont v Port Calder - all shots",
+    "words": "Shot 7. 90'",
+    "picture": "Goal, players sliding on their knees",
+    "typing": false
+   },
+   {
+    "time": "16:10",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "7",
+    "picture": "One number retyped in the table",
+    "typing": true
+   },
+   {
+    "time": "16:11",
+    "site": "docs.google.com/spreadsheets",
+    "title": "football numbers",
+    "words": "Chart. Shots per game",
+    "picture": "Bar chart half covering the table",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com",
+    "title": "Which player is more reliable",
+    "words": "I used the range because it shows",
+    "picture": "Document with a pasted chart and one sentence",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com",
+    "title": "Which player is more reliable",
+    "words": "Marchbank is more reliable because the range is 2",
+    "picture": "Two sentences under the chart",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "www.youtube.com",
+    "title": "Velmont v Port Calder - all shots",
+    "words": "Up next: Every goal from Saturday",
+    "picture": "End screen with suggestions",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "www.youtube.com",
+    "title": "Every goal from Saturday",
+    "words": "3 of 24",
+    "picture": "Goalkeeper diving the wrong way",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com",
+    "title": "Which player is more reliable",
+    "words": "What I would do next: use more games",
+    "picture": "Third paragraph started",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "docs.google.com",
+    "title": "Which player is more reliable",
+    "words": "Share. Mrs Okoro. Viewer. Message: maths, table 3",
+    "picture": "Sharing window over the document",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:07",
+    "words": "velmont all shots port calder"
+   }
+  ],
+  "child_said_if_asked": null
+ }
+]

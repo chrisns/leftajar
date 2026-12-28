@@ -1,0 +1,159 @@
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -150,6 +150,7 @@
+     const mine = await context.newPage();
+     await mine.goto(home + 'day.html');
+     await mine.getByText('still waiting to go home').waitFor({ timeout: 25_000 });
++    await mine.getByText('Your grown-ups cannot see new ones just now.').waitFor();
+     await mine.getByRole('button', { name: /, Page at news.example$/ }).click();
+     await mine.waitForFunction(() => (document.querySelector<HTMLImageElement>('dialog[open] .stage img')?.naturalWidth ?? 0) > 1000);
+     if (keep) await mine.screenshot({ path: path(keep, 'day-offline.png') });
+--- a/extension/src/sign.ts
++++ b/extension/src/sign.ts
+@@ -9,11 +9,12 @@
+   off: 'No pictures of this page.',
+   bad: 'Pictures are not working. It is not your fault.',
+   new: 'Leftajar is not set up yet. A grown-up can click here.',
++  forgotten: 'Pictures are on, but home has forgotten this laptop. A grown-up can click here.',
+ } as const;
+ 
+ /** For the whole browser. A tab that is never pictured has its own, below. */
+ export async function showState({ data }: State): Promise<void> {
+-  const title = !data.joined ? signs.new : data.refused || data.failedInARow >= failingAfter ? signs.bad : signs.on;
++  const title = !data.joined ? signs.new : data.failedInARow >= failingAfter ? signs.bad : data.refused ? signs.forgotten : signs.on;
+   await Promise.all([
+     chrome.action.setTitle({ title }), chrome.action.setBadgeText({ text: title === signs.on ? '' : '!' }),
+     chrome.action.setBadgeBackgroundColor({ color: '#b3261e' }),
+--- a/extension/test/enforce/home.test.ts
++++ b/extension/test/enforce/home.test.ts
+@@ -121,6 +121,24 @@
+   // An order from the future is answered, and spoils nothing.
+   expect(said_.flatMap((s) => (s as { done: { id: string; result: string }[] }).done)).toEqual([expect.objectContaining({ id: 'odd', result: 'cannot' })]);
+ });
++test("home's disk died: joined again for the same child, the limits stay and what was played still arrives", async () => {
++  const { laptop, home, alex, place } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  home.net.online = false;
++  await laptop.pass(61 * 60);
++  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
++  const rebuilt = await openHome(() => laptop.time);
++  onTestFinished(async () => { await rebuilt.close(); expect(rebuilt.problems).toEqual([]); });
++  const again = await rebuilt.join('child-1', place.installId);
++  laptop.line = async () => again;
++  await laptop.pass(90);
++  expect(laptop.saved.rules.map((r) => r.version)).toEqual([1]);
++  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
++  expect(laptop.saved).toMatchObject({ unsent: [], trouble: null });
++  expect((await (await rebuilt.parent())('control', {})).children[0]!.used.funSeconds).toBeGreaterThan(3590);
++});
+ test('joining for a brother or sister takes everything of the last child with it, out of Chrome too', async () => {
+   const { laptop, home, alex, place } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -370,13 +370,27 @@
+   const before = l.server.minutes.length;
+   l.server.places[0]!.token = 'gone';
+   await l.pass(3);
+-  expect(l.chrome.title).toBe(signs.bad);
++  // They are still taken and kept, so the sign must not say that they are not working.
++  expect(l.chrome.title).toBe('Pictures are on, but home has forgotten this laptop. A grown-up can click here.');
++  expect(l.chrome.badge).toBe('!');
+   l.server.codes.set('NEWC2345', 'juniper');
+   expect(await l.chrome.join({ code: 'NEWC2345' })).toEqual({ ok: true });
+   await l.worker.settled();
+   await l.pass(1);
+   expect(l.server.places).toHaveLength(1);
+   expect(l.server.minutes.length).toBeGreaterThanOrEqual(before + 4);
++});
++
++it('says pictures are failing first, even when the server has forgotten it too', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.server.places[0]!.token = 'gone';
++  await l.pass(1);
++  l.chrome.capture = async () => { throw new Error('no'); };
++  await l.pass(10);
++  expect(l.saved.refused).toBe(true);
++  expect(l.chrome.title).toBe(signs.bad);
+ });
+ 
+ it("never sends one child's pictures as another's", async () => {
+--- a/parent/src/child-page.ts
++++ b/parent/src/child-page.ts
+@@ -36,7 +36,7 @@
+   function drawPage(): void {
+     show(page, html`${banner && html`<p class="banner">${banner}</p>`}<main>
+       <header class="hello"><h1>${day ? `${day.childName}'s pictures` : 'My pictures'}</h1>
+-        <p>Your laptop takes a picture each minute while you use it. Your grown-ups can see them. These are the same ones.</p></header>
++        <p>Your laptop takes a picture each minute while you use it. ${problem ? 'Your grown-ups cannot see new ones just now. If something is wrong, please tell one.' : 'Your grown-ups can see them. These are the same ones.'}</p></header>
+       ${time?.draw()}
+       ${problem && html`<p class="alarm" role="alert">${problem} <button data-do="again">Try again</button></p>`}
+       ${!day && !problem && html`<p class="loading">One moment</p>`}
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -366,10 +366,15 @@
+ });
+ await check("the child's page when home is out of reach", { child: true, before: (home) => { home.down = true; }, expect: /502/ }, async (page, home) => {
+   await page.getByText(/It is not your fault/).waitFor();
++  // A child who is being hurt must not think that somebody has seen it.
++  await page.getByText('Your grown-ups cannot see new ones just now. If something is wrong, please tell one.').waitFor();
++  assert.equal(await page.getByText('Your grown-ups can see them.').count(), 0);
+   await audit(page);
+   home.down = false;
+   await button(page, 'Try again').click();
+   await page.getByRole('heading', { name: "Juniper's pictures" }).waitFor();
++  await page.getByText('Your grown-ups can see them.').waitFor();
++  assert.equal(await page.getByText('Your grown-ups cannot see').count(), 0);
+ });
+ await check('parent and child see one day in the same words', { size: desktop }, async (page, home) => {
+   const words = (): Promise<string> => page.locator('section.day').first().locator('.rows').innerText();
+--- a/server/src/laptops.ts
++++ b/server/src/laptops.ts
+@@ -1,4 +1,3 @@
+-import { randomUUID } from 'node:crypto';
+ import { ApiError, type Input, type Laptop, type LaptopView, type Output } from '@leftajar/contract';
+ import { iso, minuteMs, record, type Core } from './core.ts';
+ import { all, get, run, transaction } from './db.ts';
+@@ -36,6 +35,12 @@
+   };
+ }
+ 
++/**
++ * The same laptop and child give the same id on any server, even one rebuilt with an empty database: a laptop throws away
++ * its waiting pictures and its limits when its id changes. Not a secret: the token is that. No Id holds a ":".
++ */
++const placeOf = (installId: string, childId: string): string => hash(`place:${installId}:${childId}`);
++
+ function join(core: Core, input: Input<'pair'>): Output<'pair'> | null {
+   const { db, household } = core;
+   const code = get<{ child_id: string }>(db, 'DELETE FROM codes WHERE code_hash = ? AND expires_at > ? RETURNING child_id', hash(input.code), core.now());
+@@ -47,7 +52,7 @@
+   const token = newToken();
+   const { id } = get<{ id: string }>(db, `INSERT INTO laptops (id, install_id, child_id, name, token_hash, paired_at, version) VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (install_id, child_id) DO UPDATE SET name = excluded.name, token_hash = excluded.token_hash, version = excluded.version, removed_at = NULL
+-    RETURNING id`, randomUUID(), input.installId, child.childId, input.laptopName, hash(token), core.now(), input.version)!;
++    RETURNING id`, placeOf(input.installId, child.childId), input.installId, child.childId, input.laptopName, hash(token), core.now(), input.version)!;
+   record(core, { kind: 'laptop', name: id }, 'joined-laptop', child.childId, null);
+   return { deviceId: id, token, childName: child.name, keptDays: household.keptDays };
+ }
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -73,6 +73,14 @@
+   expect((await call('day', { childId: 'juniper', localDate: null })).laptops[0]!.minutes).toHaveLength(1);
+ });
+ 
++test('a server rebuilt with an empty database gives a laptop its old place, and another child a different one', async () => {
++  const before = await (await setUp()).laptop('juniper', 'install-1');
++  const rebuilt = await setUp();
++  expect((await rebuilt.laptop('juniper', 'install-1')).deviceId).toBe(before.deviceId);
++  const others = [await rebuilt.laptop('juniper', 'install-2'), await rebuilt.laptop('rowan', 'install-1')].map((l) => l.deviceId);
++  expect(new Set([before.deviceId, ...others]).size).toBe(3);
++});
++
+ test('a child cannot reach a brother or sister, and cannot tell that a picture exists', async () => {
+   const { laptop, origin } = await setUp();
+   const [mine, theirs] = [await laptop('juniper'), await laptop('rowan')];

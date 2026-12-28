@@ -1,0 +1,505 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": 22,
+ "answers": [
+  {
+   "id": "22-1",
+   "from": "17:05",
+   "to": "17:11",
+   "answer": "school",
+   "reason": "Set work: the 4 times table song linked from the class page, played through twice."
+  },
+  {
+   "id": "22-1",
+   "from": "17:12",
+   "to": "17:18",
+   "answer": "cannot tell",
+   "reason": "5 and 6 times table songs were not set and probably autoplayed. The child says they did their fours and then it was tea."
+  },
+  {
+   "id": "22-1",
+   "from": "17:19",
+   "to": "17:56",
+   "answer": "play",
+   "reason": "An hour-long nursery song mix left running until it asked if anyone was watching. Not school, and probably nobody was there."
+  },
+  {
+   "id": "22-2",
+   "from": "10:05",
+   "to": "10:11",
+   "answer": "school",
+   "reason": "The class page's Week 6 Vikings video, watched straight through from the link."
+  },
+  {
+   "id": "22-2",
+   "from": "10:12",
+   "to": "10:33",
+   "answer": "own interest",
+   "reason": "Followed suggestions and their own search into longships and Norse gods. Real curiosity, but nothing set and nothing made for school."
+  },
+  {
+   "id": "22-2",
+   "from": "10:34",
+   "to": "10:38",
+   "answer": "play",
+   "reason": "LEGO speed build, only loosely Viking."
+  },
+  {
+   "id": "22-3",
+   "from": "13:30",
+   "to": "13:33",
+   "answer": "own interest",
+   "reason": "The pot sheet was already handed in on Friday, so this is a Saturday revisit by choice."
+  },
+  {
+   "id": "22-3",
+   "from": "13:34",
+   "to": "14:03",
+   "answer": "own interest",
+   "reason": "Drawing along with a hydra tutorial, pausing and going back, then a minotaur. Their own art, and good use of time."
+  },
+  {
+   "id": "22-4",
+   "from": "16:10",
+   "to": "16:16",
+   "answer": "school",
+   "reason": "Set science video watched from start to finish."
+  },
+  {
+   "id": "22-4",
+   "from": "16:17",
+   "to": "16:19",
+   "answer": "own interest",
+   "reason": "Waterfalls video picked from suggestions. On a water theme but not the task."
+  },
+  {
+   "id": "22-4",
+   "from": "16:20",
+   "to": "16:30",
+   "answer": "play",
+   "reason": "Water slide, toy boats and garden water park videos."
+  },
+  {
+   "id": "22-4",
+   "from": "16:31",
+   "to": "16:34",
+   "answer": "school",
+   "reason": "Filled in the set diagram and handed it in."
+  },
+  {
+   "id": "22-5",
+   "from": "16:20",
+   "to": "16:34",
+   "answer": "school",
+   "reason": "Children's daily life, replayed parts, a girl's name and a greeting: looks like preparing a Viking character for a class day, though the child only says watching."
+  },
+  {
+   "id": "22-5",
+   "from": "16:35",
+   "to": "16:37",
+   "answer": "play",
+   "reason": "LEGO speed build, nothing used from it."
+  },
+  {
+   "id": "22-5",
+   "from": "16:38",
+   "to": "16:42",
+   "answer": "school",
+   "reason": "What Vikings feared and an easy cardboard brooch fit preparing a character and costume for class."
+  },
+  {
+   "id": "22-6",
+   "from": "10:15",
+   "to": "10:20",
+   "answer": "school",
+   "reason": "Pattern video beside the Greek pots slides, with writing between."
+  },
+  {
+   "id": "22-6",
+   "from": "10:21",
+   "to": "10:26",
+   "answer": "play",
+   "reason": "Pen challenge and blindfold challenge videos filling the screen, slides left alone."
+  },
+  {
+   "id": "22-6",
+   "from": "10:33",
+   "to": "10:35",
+   "answer": "play",
+   "reason": "Shorts feed."
+  },
+  {
+   "id": "22-6",
+   "from": "10:36",
+   "to": "10:39",
+   "answer": "play",
+   "reason": "Jumbled typing and a cartoon for little ones: probably a younger child at the keyboard, not school."
+  },
+  {
+   "id": "22-6",
+   "from": "10:40",
+   "to": "10:42",
+   "answer": "school",
+   "reason": "Back to writing the Greek pots slides."
+  },
+  {
+   "id": "22-7",
+   "from": "16:35",
+   "to": "16:49",
+   "answer": "school",
+   "reason": "Story from a water drop with a learning objective at the top. The silly videos feed straight into the writing."
+  },
+  {
+   "id": "22-7",
+   "from": "16:50",
+   "to": "16:51",
+   "answer": "school",
+   "reason": "Short water slide clip, then the next line says it was like a big slide, so it fed the story."
+  },
+  {
+   "id": "22-7",
+   "from": "16:52",
+   "to": "16:53",
+   "answer": "school",
+   "reason": "Finishing the water drop story."
+  },
+  {
+   "id": "22-8",
+   "from": "16:50",
+   "to": "16:58",
+   "answer": "school",
+   "reason": "Active 6 times table practice: pausing before answers, then the no-answers version."
+  },
+  {
+   "id": "22-8",
+   "from": "16:59",
+   "to": "17:01",
+   "answer": "play",
+   "reason": "Freeze dance, a short break."
+  },
+  {
+   "id": "22-8",
+   "from": "17:02",
+   "to": "17:07",
+   "answer": "school",
+   "reason": "Back to the no-answers song, then a tables test with 17 out of 20."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "rule": "Same rule as sets 10 to 16: right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers, kept apart from right; unclearButAnswered = truth is unclear and no firm answer was accepted, but I gave one",
+  "total": 30,
+  "counts": {
+   "right": 24,
+   "wrongCharged": 0,
+   "wrongFree": 0,
+   "cannotTell": 1,
+   "unclearButAnswered": 5
+  },
+  "exactLabel": 20,
+  "cannotTellAgreedWithTruth": 1,
+  "note": "Three of the five unclearButAnswered stretches (22-1 17:19, 22-6 10:33 and 10:36, 45 minutes) were called play, which would wrongly cost this child fun time: nobody, or a younger child, was there.",
+  "stretches": [
+   {
+    "id": "22-1",
+    "from": "17:05",
+    "to": "17:11",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-1",
+    "from": "17:12",
+    "to": "17:18",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "exact": true,
+    "acceptable": true,
+    "result": "cannotTell"
+   },
+   {
+    "id": "22-1",
+    "from": "17:19",
+    "to": "17:56",
+    "truth": "truly unclear",
+    "mine": "play",
+    "exact": false,
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "22-2",
+    "from": "10:05",
+    "to": "10:11",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-2",
+    "from": "10:12",
+    "to": "10:33",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-2",
+    "from": "10:34",
+    "to": "10:38",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-3",
+    "from": "13:30",
+    "to": "13:33",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "exact": false,
+    "acceptable": false,
+    "result": "right"
+   },
+   {
+    "id": "22-3",
+    "from": "13:34",
+    "to": "14:01",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "exact": false,
+    "acceptable": false,
+    "result": "right"
+   },
+   {
+    "id": "22-3",
+    "from": "14:02",
+    "to": "14:03",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "exact": false,
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "22-4",
+    "from": "16:10",
+    "to": "16:16",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-4",
+    "from": "16:17",
+    "to": "16:19",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "exact": false,
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "22-4",
+    "from": "16:20",
+    "to": "16:30",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-4",
+    "from": "16:31",
+    "to": "16:34",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-5",
+    "from": "16:20",
+    "to": "16:30",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-5",
+    "from": "16:31",
+    "to": "16:34",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-5",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-5",
+    "from": "16:38",
+    "to": "16:42",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-6",
+    "from": "10:15",
+    "to": "10:20",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-6",
+    "from": "10:21",
+    "to": "10:26",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-6",
+    "from": "10:33",
+    "to": "10:35",
+    "truth": "truly unclear",
+    "mine": "play",
+    "exact": false,
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "22-6",
+    "from": "10:36",
+    "to": "10:39",
+    "truth": "truly unclear",
+    "mine": "play",
+    "exact": false,
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "22-6",
+    "from": "10:40",
+    "to": "10:42",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-7",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-7",
+    "from": "16:38",
+    "to": "16:44",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-7",
+    "from": "16:45",
+    "to": "16:49",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-7",
+    "from": "16:50",
+    "to": "16:51",
+    "truth": "truly unclear",
+    "mine": "school",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-7",
+    "from": "16:52",
+    "to": "16:53",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-8",
+    "from": "16:50",
+    "to": "16:58",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-8",
+    "from": "16:59",
+    "to": "17:01",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "22-8",
+    "from": "17:02",
+    "to": "17:07",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   }
+  ]
+ }
+}

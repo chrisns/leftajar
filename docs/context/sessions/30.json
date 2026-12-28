@@ -1,0 +1,3308 @@
+[
+ {
+  "id": "30-1",
+  "day": "Tuesday, term time",
+  "start": "16:20",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 212 watching. Barn Owl Box, Reedmarsh",
+    "where": "whole screen",
+    "picture": "One owl on a ledge, grey night-camera picture",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:21",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 214 watching",
+    "where": "whole screen",
+    "picture": "Same owl, not moving",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "Time. What is it doing? Why do you think so?",
+    "where": "left half",
+    "picture": "Table with three headings and five empty rows on the left, owl on the right",
+    "typing": false,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 214 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:23. siting down",
+    "where": "left half",
+    "picture": "First row being filled in",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 209 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:23. sitting still. it is asleep becuase its day",
+    "where": "left half",
+    "picture": "First row filled in, owl unchanged",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 209 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:25",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 211 watching",
+    "where": "right half",
+    "picture": "Both windows as before, owl has its eyes shut",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:23. sitting still. it is asleep becuase its day",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:26",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 211 watching",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:23. sitting still. it is asleep becuase its day",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:27",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 205 watching",
+    "where": "right half",
+    "picture": "Nothing has changed except the number watching",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:23. sitting still. it is asleep becuase its day",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:28",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:28. still asleep",
+    "where": "left half",
+    "picture": "Second row started",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 205 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:29",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 207 watching",
+    "where": "right half",
+    "picture": "Owl has turned its head to the wall",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:28. still asleep",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:30",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 207 watching",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:28. still asleep",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:31",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 210 watching. mia_h: is it real",
+    "where": "right half",
+    "picture": "Chat box open under the stream, three short messages",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:28. still asleep",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:32",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 210 watching",
+    "where": "right half",
+    "picture": "Chat closed again, owl facing the wall",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:28. still asleep",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:33. it moved its head. it heard a noise maybe",
+    "where": "left half",
+    "picture": "Third row filled in",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 210 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:34",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 210 watching",
+    "where": "right half",
+    "picture": "Owl facing the camera",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:33. it moved its head. it heard a noise maybe",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:35",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 198 watching",
+    "where": "right half",
+    "picture": "Owl standing up",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:33. it moved its head. it heard a noise maybe",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:36",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 198 watching",
+    "where": "right half",
+    "picture": "Owl stretching one wing, a little blurred",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:33. it moved its head. it heard a noise maybe",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:37",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 201 watching",
+    "where": "right half",
+    "picture": "Owl with its head low and to one side",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:33. it moved its head. it heard a noise maybe",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:38",
+    "site": "google.com/search",
+    "title": "why do owls bob their heads - Google Search",
+    "words": "Owls cannot move their eyes. They bob to judge distance",
+    "where": "left half",
+    "picture": "Search results on the left, owl on the right",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 201 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:38. bobing its head. to see how far things are",
+    "where": "left half",
+    "picture": "Fourth row filled in",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 203 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:40",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 203 watching",
+    "where": "right half",
+    "picture": "Owl sitting again",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:38. bobing its head. to see how far things are",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:41",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 199 watching",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:38. bobing its head. to see how far things are",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:42",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 199 watching",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Animal watch - Tamsin",
+     "words": "16:38. bobing its head. to see how far things are",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:43. asleep agen. it is noctonal",
+    "where": "left half",
+    "picture": "Fifth row filled in, red lines under two words",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 196 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:43. asleep again. it is nocturnal",
+    "where": "left half",
+    "picture": "Spelling menu open over the last row",
+    "typing": false,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 196 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "Animal watch - Tamsin",
+    "words": "16:43. asleep again. it is nocturnal",
+    "where": "whole screen",
+    "picture": "Finished table, the bird page has gone",
+    "typing": false,
+    "other_window": null
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:38",
+    "where": "Google",
+    "words": "why do owls bob their heads"
+   }
+  ],
+  "child_said_if_asked": "\"You have to look at it and put what it does. It didn't really do anything.\""
+ },
+ {
+  "id": "30-2",
+  "day": "Wednesday, term time",
+  "start": "16:35",
+  "known_assignments": [
+   "Spelling sentences, list 7. Eight sentences. Due Thursday."
+  ],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "List 7. guard, guess, guide, disguise",
+    "where": "whole screen",
+    "picture": "Eight words in a column with space beside each",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "1. The guard stood by the gate.",
+    "where": "whole screen",
+    "picture": "First sentence typed",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "2. Guess what is in the box.",
+    "where": "whole screen",
+    "picture": "Second sentence typed",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "2. Guess what is in the box.",
+    "where": "left half",
+    "picture": "Screen now in two halves, an owl on four white eggs at the right",
+    "typing": false,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 1,840 watching. Barn Owl Box, Reedmarsh",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:39",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 1,902 watching. First crack seen 3.10pm",
+    "where": "right half",
+    "picture": "Owl on eggs, notice across the bottom of the stream",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "List 7 sentences",
+     "words": "2. Guess what is in the box.",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:40",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 1,902 watching. First crack seen 3.10pm",
+    "where": "right half",
+    "picture": "Owl has stood up, eggs in view",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "List 7 sentences",
+     "words": "2. Guess what is in the box.",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:41",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 1,955 watching. olly77: its the left one",
+    "where": "right half",
+    "picture": "Chat open beside the eggs",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "List 7 sentences",
+     "words": "2. Guess what is in the box.",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:42",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 1,955 watching",
+    "where": "right half",
+    "picture": "Close view of the eggs, sentences unchanged on the left",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "List 7 sentences",
+     "words": "2. Guess what is in the box.",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:43",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 2,010 watching",
+    "where": "right half",
+    "picture": "Owl sitting on the eggs again",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "List 7 sentences",
+     "words": "2. Guess what is in the box.",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "Owl names. Egg 1 Pip. Egg 2",
+    "where": "left half",
+    "picture": "New document on the left with a short list",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,010 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "owl diary",
+    "words": "Egg 1 Pip. Egg 2 Biscuit. Egg 3 Sir Hoots",
+    "where": "left half",
+    "picture": "List of names, a picture of an owl added at the top",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,010 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "owl diary",
+    "words": "Day 1. 4.46 crack is biger",
+    "where": "left half",
+    "picture": "New line in the diary, eggs in view at the right",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,133 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:47",
+    "site": "google.com/search",
+    "title": "how long do barn owl eggs take to hatch - Google Search",
+    "words": "About 30 days. Chicks hatch 2 to 3 days apart",
+    "where": "left half",
+    "picture": "Search results on the left, stream on the right",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,133 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "owl diary",
+    "words": "Pip will be first. then 2 days then Biscuit",
+    "where": "left half",
+    "picture": "Another line in the diary",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,133 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:49",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 2,150 watching",
+    "where": "right half",
+    "picture": "Owl shuffling round on the eggs",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "owl diary",
+     "words": "Day 1. Pip will be first",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:50",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 2,204 watching",
+    "where": "whole screen",
+    "picture": "Stream fills the screen, one egg has a dark hole",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:51",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 2,298 watching",
+    "where": "whole screen",
+    "picture": "Same egg, the hole a little larger",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:52",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 2,310 watching",
+    "where": "whole screen",
+    "picture": "Owl has sat down and the eggs cannot be seen",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "2. Guess what is in the box. 3. The guide",
+    "where": "left half",
+    "picture": "Sentences back on the left, third one begun",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,260 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "3. The guide showed us the owl. 4. The owl was in disguise",
+    "where": "left half",
+    "picture": "Two more sentences typed",
+    "typing": true,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,260 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/document",
+    "title": "List 7 sentences",
+    "words": "4. The owl was in disguise.",
+    "where": "left half",
+    "picture": "Four sentences done, four words with none",
+    "typing": false,
+    "other_window": {
+     "site": "birdcams.example",
+     "title": "Barn Owl Box - LIVE",
+     "words": "LIVE. 2,241 watching",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:56",
+    "site": "birdcams.example",
+    "title": "Barn Owl Box - LIVE",
+    "words": "LIVE. 2,241 watching",
+    "where": "right half",
+    "picture": "Pointer on the stream, sentences unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "List 7 sentences",
+     "words": "4. The owl was in disguise.",
+     "where": "left half"
+    }
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:47",
+    "where": "Google",
+    "words": "how long do barn owl eggs take to hatch"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing my spellings. The egg might hatch though.\""
+ },
+ {
+  "id": "30-3",
+  "day": "Thursday, term time",
+  "start": "16:05",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:05",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Kart Comets. Play. You are in the queue: 4 min",
+    "where": "whole screen",
+    "picture": "Game page with a big purple button and a waiting message",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:06",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Set 4. From: Mrs Aldous. 12 questions",
+    "where": "left half",
+    "picture": "Maths page on the left, waiting message on the right",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "You are in the queue: 3 min",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:07",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q1 of 12. 1/2 + 1/4 =",
+    "where": "left half",
+    "picture": "One sum and an answer box",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "You are in the queue: 3 min",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:08",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q2 of 12. 2/3 + 1/6 =",
+    "where": "left half",
+    "picture": "Second sum, green tick beside the first",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "You are in the queue: 1 min",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:09",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Kart Comets. Press any key",
+    "where": "right half",
+    "picture": "Title screen of a racing game, music symbol lit",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q2 of 12. 2/3 + 1/6 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:10",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Garage. Choose your kart",
+    "where": "right half",
+    "picture": "Row of cartoon karts, an orange one picked",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q2 of 12. 2/3 + 1/6 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:11",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "PAUSED. Resume. Quit",
+    "where": "right half",
+    "picture": "Grey pause box over a race track",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q2 of 12. 2/3 + 1/6 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:12",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q3 of 12. 3/4 - 1/8 =",
+    "where": "left half",
+    "picture": "Third sum, answer box empty, game paused",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:13",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q3 of 12. Not quite. Try again",
+    "where": "left half",
+    "picture": "Red message under the answer box",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:14",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q4 of 12. 5/6 - 1/3 =",
+    "where": "left half",
+    "picture": "Fourth sum, pause box unchanged",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:15",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q5 of 12. Shade 3/8 of the shape",
+    "where": "left half",
+    "picture": "Circle in eight parts, two coloured in",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:16",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q6 of 12. 1/5 of 40 =",
+    "where": "left half",
+    "picture": "Sixth sum, pause box unchanged",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:17",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q6 of 12. 1/5 of 40 =",
+    "where": "left half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:18",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Still there? Your game will close in 60 seconds",
+    "where": "right half",
+    "picture": "Message over the paused game",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q6 of 12. 1/5 of 40 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:19",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 6th",
+    "where": "right half",
+    "picture": "Orange kart at the start of a track",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q6 of 12. 1/5 of 40 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:20",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "PAUSED. Resume. Quit",
+    "where": "right half",
+    "picture": "Pause box again, kart a little further on",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q6 of 12. 1/5 of 40 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:21",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q7 of 12. 3/10 of 50 =",
+    "where": "left half",
+    "picture": "Seventh sum",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:22",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q8 of 12. Which is bigger, 4/9 or 1/2?",
+    "where": "left half",
+    "picture": "Two bars, one part coloured",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:23",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q9 of 12. 2/7 + 3/7 =",
+    "where": "left half",
+    "picture": "Ninth sum",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:24",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q10 of 12. Ravi eats 1/4 of a cake",
+    "where": "left half",
+    "picture": "Short word problem with a drawing of a cake",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:25",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q10 of 12. Ravi eats 1/4 of a cake",
+    "where": "left half",
+    "picture": "Same word problem, answer box empty",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:26",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q11 of 12. 7/8 - 1/2 =",
+    "where": "left half",
+    "picture": "Eleventh sum",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:27",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q12 of 12. Put in order: 1/2, 3/8, 3/4",
+    "where": "left half",
+    "picture": "Three boxes to drag, message over the paused game on the right",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "Still there? Your game will close in 60 seconds",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:28",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Set 4 finished. 10 of 12. Sent to Mrs Aldous",
+    "where": "left half",
+    "picture": "Score page with a yellow ladder",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:29",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Look at the ones you missed: Q3, Q10",
+    "where": "left half",
+    "picture": "Two sums with the working shown",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "PAUSED. Resume. Quit",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:30",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 5th",
+    "where": "whole screen",
+    "picture": "Racing game over the whole screen",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:31",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 3 of 3. 3rd",
+    "where": "whole screen",
+    "picture": "Orange kart in a tunnel",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:32",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "3rd! +40 coins",
+    "where": "whole screen",
+    "picture": "Results board",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:33",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Garage. New wheels 120 coins",
+    "where": "whole screen",
+    "picture": "Shop page for kart parts",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:34",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 2 of 3. 2nd",
+    "where": "whole screen",
+    "picture": "Kart jumping a gap",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:35",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "2nd! +60 coins",
+    "where": "whole screen",
+    "picture": "Results board",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:36",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 4th",
+    "where": "whole screen",
+    "picture": "New track with snow",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:37",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 2 of 3. 1st",
+    "where": "whole screen",
+    "picture": "Kart ahead of the others",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:38",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "1st! Cup won",
+    "where": "whole screen",
+    "picture": "Gold cup and fireworks",
+    "typing": false,
+    "other_window": null
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I had it ready for after. You have to wait ages if you close it.\""
+ },
+ {
+  "id": "30-4",
+  "day": "Thursday, term time",
+  "start": "16:05",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:05",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Set 4. From: Mrs Aldous. 12 questions",
+    "where": "whole screen",
+    "picture": "Maths page with a yellow ladder",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:06",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q1 of 12. 1/2 + 1/4 =",
+    "where": "whole screen",
+    "picture": "One sum and an answer box",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "16:07",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q2 of 12. 2/3 + 1/6 =",
+    "where": "whole screen",
+    "picture": "Second sum, green tick beside the first",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "16:08",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Kart Comets. You are in the queue: 2 min",
+    "where": "right half",
+    "picture": "Maths on the left, waiting message on the right",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q2 of 12. 2/3 + 1/6 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:09",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q3 of 12. 3/4 - 1/8 =",
+    "where": "left half",
+    "picture": "Third sum, waiting message on the right",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "You are in the queue: 1 min",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:10",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Garage. Choose your kart",
+    "where": "right half",
+    "picture": "Row of cartoon karts, a green one picked",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q3 of 12. 3/4 - 1/8 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:11",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 7th",
+    "where": "right half",
+    "picture": "Green kart at the back of a race",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q3 of 12. 3/4 - 1/8 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:12",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 2 of 3. 4th",
+    "where": "right half",
+    "picture": "Green kart on a bridge, same sum on the left",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q3 of 12. 3/4 - 1/8 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:13",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "4th. +20 coins",
+    "where": "right half",
+    "picture": "Results board on the right",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q3 of 12. 3/4 - 1/8 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:14",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 5th",
+    "where": "right half",
+    "picture": "Desert track",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q3 of 12. 3/4 - 1/8 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:15",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 3 of 3. 2nd",
+    "where": "right half",
+    "picture": "Two karts side by side",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q3 of 12. 3/4 - 1/8 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:16",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q3 of 12. 3/4 - 1/8 =",
+    "where": "left half",
+    "picture": "Maths window in front, answer box still empty",
+    "typing": false,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "2nd! +60 coins. Next race in 20",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:17",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q4 of 12. 5/6 - 1/3 =",
+    "where": "left half",
+    "picture": "Fourth sum, results board on the right",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "Next race in 5",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:18",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 3rd",
+    "where": "right half",
+    "picture": "Snow track",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. 5/6 - 1/3 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:19",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 2 of 3. 3rd",
+    "where": "right half",
+    "picture": "Green kart in a snowstorm",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. 5/6 - 1/3 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:20",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "1st! +80 coins",
+    "where": "right half",
+    "picture": "Fireworks on the right, same sum on the left",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. 5/6 - 1/3 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:21",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Garage. New wheels 120 coins. Buy",
+    "where": "right half",
+    "picture": "Shop page, wheels turning",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. 5/6 - 1/3 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:22",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 2nd",
+    "where": "right half",
+    "picture": "Harbour track",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. 5/6 - 1/3 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:23",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 3 of 3. 1st",
+    "where": "right half",
+    "picture": "Green kart crossing a line",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. 5/6 - 1/3 =",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:24",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q4 of 12. Not quite. Try again",
+    "where": "left half",
+    "picture": "Red message on the left, results board on the right",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "1st! +80 coins",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:25",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q4 of 12. Not quite. Try again",
+    "where": "left half",
+    "picture": "Same red message",
+    "typing": true,
+    "other_window": {
+     "site": "cloudgame.example",
+     "title": "Kart Comets - Cloudgame",
+     "words": "Next race in 10",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "16:26",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 2 of 3. 6th",
+    "where": "right half",
+    "picture": "Kart upside down in water",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. Not quite. Try again",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:27",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 3 of 3. 5th",
+    "where": "right half",
+    "picture": "Harbour track",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. Not quite. Try again",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:28",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "5th. +10 coins",
+    "where": "right half",
+    "picture": "Results board",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. Not quite. Try again",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:29",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 1 of 3. 2nd",
+    "where": "right half",
+    "picture": "Desert track again",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. Not quite. Try again",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:30",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "Lap 2 of 3. 1st",
+    "where": "right half",
+    "picture": "Green kart ahead",
+    "typing": true,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. Not quite. Try again",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:31",
+    "site": "cloudgame.example",
+    "title": "Kart Comets - Cloudgame",
+    "words": "1st! Cup won",
+    "where": "right half",
+    "picture": "Gold cup, same red message on the left",
+    "typing": false,
+    "other_window": {
+     "site": "mathsladder.example",
+     "title": "Fractions Set 4 - Maths Ladder",
+     "words": "Q4 of 12. Not quite. Try again",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "16:32",
+    "site": "mathsladder.example",
+    "title": "Fractions Set 4 - Maths Ladder",
+    "words": "Q5 of 12. Shade 3/8 of the shape",
+    "where": "whole screen",
+    "picture": "Game window gone, circle in eight parts",
+    "typing": true,
+    "other_window": null
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I'm doing my maths. Look, it's there.\""
+ },
+ {
+  "id": "30-5",
+  "day": "Saturday, term time",
+  "start": "12:55",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "12:55",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "LIVE 25'. Harbour Town 0 Eastmoor 0",
+    "where": "whole screen",
+    "picture": "Football match over the whole screen",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "12:56",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "26'. 0-0",
+    "where": "whole screen",
+    "picture": "Players waiting for a throw-in",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "12:57",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "Headline. By. Who what where when why. Something somebody said",
+    "where": "left half",
+    "picture": "Document with five printed prompts on the left, match on the right",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "27'. 0-0",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "12:58",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "By Jonah Tibbs, sports reporter",
+    "where": "left half",
+    "picture": "One prompt filled in",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "28'. 0-0",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "12:59",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "29'. 0-0",
+    "where": "right half",
+    "picture": "Match in front, a corner being taken",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "By Jonah Tibbs, sports reporter",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:00",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "30'. 0-0",
+    "where": "right half",
+    "picture": "Crowd in blue scarves",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "By Jonah Tibbs, sports reporter",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:01",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "31'. 0-0",
+    "where": "right half",
+    "picture": "Midfield play, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "By Jonah Tibbs, sports reporter",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:02",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "32'. GOAL! Harbour Town 1 Eastmoor 0. Prior",
+    "where": "right half",
+    "picture": "Players hugging",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "By Jonah Tibbs, sports reporter",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:03",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "32 mins Prior scored. left foot. everyone went mad",
+    "where": "left half",
+    "picture": "New line at the bottom of the document, replay on the right",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "33'. 1-0. Replay",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:04",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "34'. 1-0",
+    "where": "right half",
+    "picture": "Kick-off after the goal",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "32 mins Prior scored. left foot. everyone went mad",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:05",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "35'. 1-0",
+    "where": "right half",
+    "picture": "Match in front, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "32 mins Prior scored. left foot. everyone went mad",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:06",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "36'. 1-0",
+    "where": "right half",
+    "picture": "Player on the ground, others round them",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "32 mins Prior scored. left foot. everyone went mad",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:07",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "36 number 6 hurt leg came off",
+    "where": "left half",
+    "picture": "Another short line",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "37'. 1-0. Substitution",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:08",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "38'. 1-0",
+    "where": "right half",
+    "picture": "Match in front",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "36 number 6 hurt leg came off",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:09",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "39'. 1-0",
+    "where": "right half",
+    "picture": "Goalkeeper holding the ball",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "36 number 6 hurt leg came off",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:10",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "40'. 1-0",
+    "where": "right half",
+    "picture": "Match in front, nothing new in the document",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "36 number 6 hurt leg came off",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:11",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "41'. GOAL! Harbour Town 1 Eastmoor 1. Okafor",
+    "where": "right half",
+    "picture": "Players in yellow running to a corner",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "36 number 6 hurt leg came off",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:12",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "41 Okafor header 1-1. bad marking",
+    "where": "left half",
+    "picture": "Another short line",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "42'. 1-1",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:13",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "43'. 1-1",
+    "where": "right half",
+    "picture": "Match in front",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "41 Okafor header 1-1. bad marking",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:14",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "44'. 1-1",
+    "where": "right half",
+    "picture": "Shot going over the bar",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "41 Okafor header 1-1. bad marking",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:15",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "45+1'. 1-1",
+    "where": "right half",
+    "picture": "Referee looking at a watch",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "41 Okafor header 1-1. bad marking",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:16",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "HALF TIME 1-1",
+    "where": "right half",
+    "picture": "Two people at a desk talking",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "41 Okafor header 1-1. bad marking",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:17",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "HALF TIME. Manager: we switched off for a second",
+    "where": "right half",
+    "picture": "Manager holding a microphone",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "41 Okafor header 1-1. bad marking",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:18",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "\"We switched off for a second\" said the manager",
+    "where": "left half",
+    "picture": "Quotation typed under the last prompt",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:19",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "PRIOR ENGAGEMENT!",
+    "where": "left half",
+    "picture": "Large heading at the top",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:20",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "Harbour Town played Eastmoor at home on Saturday",
+    "where": "left half",
+    "picture": "First full sentence under the heading",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:21",
+    "site": "google.com/search",
+    "title": "another word for kicked - Google Search",
+    "words": "booted, struck, fired",
+    "where": "left half",
+    "picture": "Search results on the left",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:22",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "Prior struck the ball with her left foot in the 32nd minute",
+    "where": "left half",
+    "picture": "Paragraph growing, notes still at the bottom",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:23",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "The crowd went wild. But the joy did not last",
+    "where": "left half",
+    "picture": "Second paragraph begun",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:24",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "The crowd went wild. But the joy did not last",
+    "where": "left half",
+    "picture": "Advert for crisps on the right, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME. Advert",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:25",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "Nine minutes later Okafor headed Eastmoor level",
+    "where": "left half",
+    "picture": "Second paragraph longer",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:26",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "Defender Lowe limped off with a leg injury",
+    "where": "left half",
+    "picture": "Third paragraph",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:27",
+    "site": "docs.google.com/document",
+    "title": "REPORT - Jonah",
+    "words": "Defender Lowe limped off with a leg injury",
+    "where": "left half",
+    "picture": "Notes being deleted one line at a time",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Harbour Town Women v Eastmoor Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:28",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "Teams coming out",
+    "where": "right half",
+    "picture": "Words \"Final score\" with a gap after, players walking out of the tunnel",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "Final score:",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:29",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "Teams coming out",
+    "where": "right half",
+    "picture": "Players lining up, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "Final score:",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:30",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "46'. 1-1",
+    "where": "right half",
+    "picture": "Second half started, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "REPORT - Jonah",
+     "words": "Final score:",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:31",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "47'. 1-1",
+    "where": "whole screen",
+    "picture": "Match over the whole screen",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "13:32",
+    "site": "matchday.example",
+    "title": "Harbour Town Women v Eastmoor Women - LIVE",
+    "words": "48'. 1-1",
+    "where": "whole screen",
+    "picture": "Match over the whole screen",
+    "typing": false,
+    "other_window": null
+   }
+  ],
+  "searches": [
+   {
+    "time": "13:21",
+    "where": "Google",
+    "words": "another word for kicked"
+   }
+  ],
+  "child_said_if_asked": "\"I am working. It has to be about something that really happened.\""
+ },
+ {
+  "id": "30-6",
+  "day": "Sunday, term time",
+  "start": "12:58",
+  "known_assignments": [],
+  "no_picture": [
+   {
+    "from": "13:05",
+    "to": "13:09",
+    "what": "The right half of the picture came out plain black."
+   }
+  ],
+  "minutes": [
+   {
+    "time": "12:58",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "1. Why does Bram hide the key? 2. How do you know Ada is cross?",
+    "where": "left half",
+    "picture": "Six questions on the left with no answers, match on the right",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "28'. Eastmoor 0 Penhallow 1",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "12:59",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "1. Because",
+    "where": "left half",
+    "picture": "One word typed under the first question",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "29'. 0-1",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:00",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "30'. 0-1",
+    "where": "right half",
+    "picture": "Match in front, free kick",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:01",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "31'. 0-1",
+    "where": "right half",
+    "picture": "Match in front, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:02",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "32'. 0-1",
+    "where": "right half",
+    "picture": "Player in yellow with the ball",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:03",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "33'. 0-1. Chat: refs blind",
+    "where": "right half",
+    "picture": "Chat open beside the match",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:04",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "34'. 0-1",
+    "where": "right half",
+    "picture": "Chat closed, corner being taken",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:05",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "(nothing readable)",
+    "where": "right half",
+    "picture": "Document on the left, right half plain black",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:06",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "(nothing readable)",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:07",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "(nothing readable)",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:08",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "(nothing readable)",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:09",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "(nothing readable)",
+    "where": "right half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:10",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "40'. Eastmoor 1 Penhallow 1",
+    "where": "right half",
+    "picture": "Match showing again, score has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:11",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "41'. 1-1. Replay",
+    "where": "right half",
+    "picture": "Replay of a goal",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:12",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "1. Because",
+    "where": "left half",
+    "picture": "Document in front, pointer beside the first question",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "42'. 1-1",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:13",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "43'. 1-1",
+    "where": "right half",
+    "picture": "Match in front",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:14",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "44'. 1-1",
+    "where": "right half",
+    "picture": "Goalkeeper shouting",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:15",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "45'. 1-1",
+    "where": "right half",
+    "picture": "Match in front, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:16",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "45+1'. 1-1",
+    "where": "right half",
+    "picture": "Players near the halfway line",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:17",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "HALF TIME 1-1",
+    "where": "right half",
+    "picture": "Two people at a desk talking",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "1. Because",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:18",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "1. Because he thinks Mr Vane will take the clock",
+    "where": "left half",
+    "picture": "First answer finished",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:19",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "2. She slams the drawer and doesnt answer him",
+    "where": "left half",
+    "picture": "Second answer",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:20",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "3. Find a word that means shiny. gleaming",
+    "where": "left half",
+    "picture": "Third answer, one word",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:21",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "4. What does reluctant tell you about the dog?",
+    "where": "left half",
+    "picture": "Fourth question, no answer yet",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:22",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "4. What does reluctant tell you about the dog?",
+    "where": "left half",
+    "picture": "Same as the minute before",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:23",
+    "site": "google.com/search",
+    "title": "reluctant meaning - Google Search",
+    "words": "not wanting to do something",
+    "where": "left half",
+    "picture": "Meaning in large letters on the left, adverts on the right",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:24",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "4. It doesnt want to go in the cellar because it knows",
+    "where": "left half",
+    "picture": "Fourth answer",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:25",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "5. What do you think will happen next?",
+    "where": "left half",
+    "picture": "Fifth question",
+    "typing": false,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:26",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "5. I think the dog will find the key and Ada will",
+    "where": "left half",
+    "picture": "Fifth answer, two lines",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:27",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "5. I think the dog will find the key and Ada will",
+    "where": "left half",
+    "picture": "Fifth answer finished",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "HALF TIME",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:28",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "Teams coming out",
+    "where": "right half",
+    "picture": "Players walking out of the tunnel, sixth question with no answer",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "6. Would you like to live in the clock shop? Explain",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:29",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "Teams coming out",
+    "where": "right half",
+    "picture": "Players lining up, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "6. Would you like to live in the clock shop? Explain",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:30",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "46'. 1-1",
+    "where": "right half",
+    "picture": "Second half started, document unchanged",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "Reading questions ch 6 - The Clockmaker's Dog",
+     "words": "6. Would you like to live in the clock shop? Explain",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "13:31",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "47'. 1-1",
+    "where": "whole screen",
+    "picture": "Match over the whole screen",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "13:32",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "48'. 1-1",
+    "where": "whole screen",
+    "picture": "Match over the whole screen",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "13:33",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "49'. GOAL! Eastmoor 2 Penhallow 1",
+    "where": "whole screen",
+    "picture": "Players in a heap",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "13:34",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "50'. 2-1. Replay",
+    "where": "whole screen",
+    "picture": "Replay of the goal",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "13:35",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "51'. 2-1",
+    "where": "whole screen",
+    "picture": "Match over the whole screen",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "13:36",
+    "site": "docs.google.com/document",
+    "title": "Reading questions ch 6 - The Clockmaker's Dog",
+    "words": "6. yes because it is cool",
+    "where": "left half",
+    "picture": "Short answer to the last question, match on the right",
+    "typing": true,
+    "other_window": {
+     "site": "matchday.example",
+     "title": "Eastmoor Women v Penhallow Women - LIVE",
+     "words": "52'. 2-1",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "13:37",
+    "site": "matchday.example",
+    "title": "Eastmoor Women v Penhallow Women - LIVE",
+    "words": "53'. 2-1",
+    "where": "whole screen",
+    "picture": "Match over the whole screen",
+    "typing": false,
+    "other_window": null
+   }
+  ],
+  "searches": [
+   {
+    "time": "13:23",
+    "where": "Google",
+    "words": "reluctant meaning"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing my reading questions and watching the football. Both.\""
+ },
+ {
+  "id": "30-7",
+  "day": "Sunday, term time",
+  "start": "10:30",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "10:30",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "LIVE. Felt mouse. You need: grey felt, thread, 2 buttons",
+    "where": "whole screen",
+    "picture": "Hands holding grey cloth over a table",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "10:31",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "felt. thred. 2 buttons. stuffing",
+    "where": "left half",
+    "picture": "Short list on the left, stream on the right",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse LIVE",
+     "words": "LIVE. You need: grey felt, thread, 2 buttons",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "10:32",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+    "where": "left half",
+    "picture": "List one line longer",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse LIVE",
+     "words": "LIVE. You need: grey felt, thread, 2 buttons",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "10:33",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "LIVE. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Paper shape pinned to grey cloth",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:34",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Stream stopped on the paper shape",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:35",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:36",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:37",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:38",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "Step 2. Pin the ears on first",
+    "where": "right half",
+    "picture": "Hands pinning a pink circle",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:39",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 2. Pin the ears on first",
+    "where": "right half",
+    "picture": "Stream stopped, list on the left",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:40",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 2. Pin the ears on first",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "felt. thread. 2 buttons. stuffing. pink for ears",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:41",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "for the card. happy 70th Nana love from Posy and mouse",
+    "where": "left half",
+    "picture": "Large curly letters under the list",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse LIVE",
+     "words": "PAUSED. Step 2. Pin the ears on first",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "10:42",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "happy 70th Nana love from Posy and Squeak",
+    "where": "left half",
+    "picture": "One word changed, letters now purple",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse LIVE",
+     "words": "PAUSED. Step 2. Pin the ears on first",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "10:43",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "Step 3. Little stitches all the way round",
+    "where": "right half",
+    "picture": "Needle and white thread, very close",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "happy 70th Nana love from Posy and Squeak",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:44",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 3. Little stitches all the way round",
+    "where": "right half",
+    "picture": "Stream stopped on the stitches",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "happy 70th Nana love from Posy and Squeak",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:45",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 3. Little stitches all the way round",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "happy 70th Nana love from Posy and Squeak",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:46",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "PAUSED. Step 3. Little stitches all the way round",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "happy 70th Nana love from Posy and Squeak",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:47",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse LIVE",
+    "words": "Step 3. Leave a gap for the stuffing",
+    "where": "right half",
+    "picture": "Hands pushing white fluff into the cloth",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "happy 70th Nana love from Posy and Squeak",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "10:48",
+    "site": "youtube.com",
+    "title": "mouse stealing cheese funny - YouTube",
+    "words": "Mouse v Biscuit. Tiny Thief. 2:10",
+    "where": "whole screen",
+    "picture": "List of mouse videos",
+    "typing": true,
+    "other_window": null
+   },
+   {
+    "time": "10:49",
+    "site": "youtube.com",
+    "title": "Tiny Thief!",
+    "words": "0:40 / 2:10",
+    "where": "whole screen",
+    "picture": "Mouse dragging a biscuit twice its size",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "10:50",
+    "site": "youtube.com",
+    "title": "Mouse v Biscuit 2",
+    "words": "0:25 / 3:00",
+    "where": "whole screen",
+    "picture": "Mouse on a kitchen worktop",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "10:51",
+    "site": "youtube.com",
+    "title": "Hamster Maze Escape",
+    "words": "0:30 / 8:44",
+    "where": "whole screen",
+    "picture": "Hamster in a cardboard maze",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "10:52",
+    "site": "youtube.com",
+    "title": "Hamster Maze Escape",
+    "words": "1:31 / 8:44",
+    "where": "whole screen",
+    "picture": "Hamster on a small ladder",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "10:53",
+    "site": "youtube.com",
+    "title": "Hamster Maze Escape",
+    "words": "2:32 / 8:44",
+    "where": "whole screen",
+    "picture": "Hamster by a paper flag",
+    "typing": false,
+    "other_window": null
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:48",
+    "where": "YouTube",
+    "words": "mouse stealing cheese funny"
+   }
+  ],
+  "child_said_if_asked": "\"It's a secret. Don't tell Nana.\""
+ },
+ {
+  "id": "30-8",
+  "day": "Tuesday, term time",
+  "start": "17:10",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "17:10",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "Felt mouse. You need: grey felt, thread, 2 buttons",
+    "where": "whole screen",
+    "picture": "Hands holding grey cloth over a table",
+    "typing": false,
+    "other_window": null
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "need by thursday. felt. thread. 2 buttons",
+    "where": "left half",
+    "picture": "Short list on the left, video on the right",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse (replay)",
+     "words": "Felt mouse. You need: grey felt, thread, 2 buttons",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "need by thursday. felt (ask). thread. 2 buttons",
+    "where": "left half",
+    "picture": "One word added to the list",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse (replay)",
+     "words": "Felt mouse. You need: grey felt, thread, 2 buttons",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "17:13",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Paper shape pinned to grey cloth",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "need by thursday. felt (ask). thread. 2 buttons",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:14",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Video stopped on the paper shape",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "need by thursday. felt (ask). thread. 2 buttons",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:15",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "need by thursday. felt (ask). thread. 2 buttons",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:16",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "PAUSED. Step 1. Cut two teardrops 10 cm long",
+    "where": "right half",
+    "picture": "Nothing has changed",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "need by thursday. felt (ask). thread. 2 buttons",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:17",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "Step 2. Pin the ears on first",
+    "where": "right half",
+    "picture": "Hands pinning a pink circle",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "need by thursday. felt (ask). thread. 2 buttons",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:18",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "Step 3. Little stitches all the way round",
+    "where": "right half",
+    "picture": "Needle and white thread, very close",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "need by thursday. felt (ask). thread. 2 buttons",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:19",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "1 cut. 2 ears. 3 sew",
+    "where": "left half",
+    "picture": "Three short lines under the list",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse (replay)",
+     "words": "PAUSED. Step 3. Little stitches all the way round",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "17:20",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "Step 4. Stuff it, then sew up the gap",
+    "where": "right half",
+    "picture": "Hands pushing white fluff into the cloth",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "1 cut. 2 ears. 3 sew",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:21",
+    "site": "youtube.com",
+    "title": "Sew Along With Bea: Felt Mouse (replay)",
+    "words": "Step 5. Buttons for eyes. Ask a grown-up to help",
+    "where": "right half",
+    "picture": "Two black buttons on a grey nose",
+    "typing": false,
+    "other_window": {
+     "site": "docs.google.com/document",
+     "title": "mouse",
+     "words": "1 cut. 2 ears. 3 sew",
+     "where": "left half"
+    }
+   },
+   {
+    "time": "17:22",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "1 cut. 2 ears. 3 sew. 4 stuff. 5 eyes LAST",
+    "where": "left half",
+    "picture": "Two more lines added, a grey mouse with a string tail on the right",
+    "typing": true,
+    "other_window": {
+     "site": "youtube.com",
+     "title": "Sew Along With Bea: Felt Mouse (replay)",
+     "words": "Finished! Show me yours",
+     "where": "right half"
+    }
+   },
+   {
+    "time": "17:23",
+    "site": "docs.google.com/document",
+    "title": "mouse",
+    "words": "1 cut. 2 ears. 3 sew. 4 stuff. 5 eyes LAST",
+    "where": "whole screen",
+    "picture": "Document on its own, print box open",
+    "typing": false,
+    "other_window": null
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"It's for Thursday.\""
+ }
+]

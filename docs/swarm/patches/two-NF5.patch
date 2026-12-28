@@ -1,0 +1,73 @@
+--- a/find/src/in-docs.ts
++++ b/find/src/in-docs.ts
+@@ -20,7 +20,8 @@
+   const time = '.docos-replyview-timestamp, .docos-anchoredreplyview-timestamp, .docos-streamreplyview-timestamp, .docos-streamdocoview-timestamp';
+ 
+   function comments(): unknown {
+-    const messages = new Map<string, unknown>();
++    // Each message's copies in the margin and in the side panel, kept apart.
++    const seen = new Map<string, [unknown[], unknown[]]>();
+     let missed = false;
+     const bodies = all(body).filter((b) => !typing(b) && b.parentElement?.closest(body) == null);
+     for (const b of bodies) {
+@@ -36,12 +37,17 @@
+       };
+       if (message.author === null) missed = true;
+       if (text.length > longest) missed = true;
+-      messages.set(JSON.stringify([message.author, message.timeShown, message.text]), message); // The same thread can show in the margin and the side panel.
++      const key = JSON.stringify([message.author, message.timeShown, message.text]);
++      const views = seen.get(key) ?? [[], []];
++      views[thread.matches('.docos-streamdocoview') ? 1 : 0].push(message);
++      seen.set(key, views);
+     }
+     // Something that looks like a message, under a name we do not know.
+     if (all('[class*="docos-"][class*="body"]').some((e) => words(e) !== '' && !typing(e) && !bodies.some((b) => b.contains(e) || e.contains(b)))) missed = true;
+     const folded = all('.docos-showrepliesbutton-container, .docos-collapsed-replyview, .docos-show-more').length > 0;
+-    if (messages.size > 0) return { state: 'read', messages: [...messages.values()].slice(0, most), cutShort: missed || folded || messages.size > most };
++    // The same thread can show in both places, so the two are never added: the place showing more copies gives them all.
++    const messages = [...seen.values()].flatMap(([margin, panel]) => (panel.length > margin.length ? panel : margin));
++    if (messages.length > 0) return { state: 'read', messages: messages.slice(0, most), cutShort: missed || folded || messages.length > most };
+     if (missed) return { state: 'unreadable' };
+     if (all('.docos-streampane-zero-state').length > 0) return { state: 'read', messages: [], cutShort: false };
+     // Only said when the comment button is where we expect it, which shows this is still the page we know.
+--- a/find/test/docs-pages.ts
++++ b/find/test/docs-pages.ts
+@@ -10,7 +10,15 @@
+ const thread = (...posts: string[]): string => '<div class="docos-docoview docos-anchoreddocoview"><div class="docos-anchoreddocoview-content">' + posts.join('')
+   + '</div><div class="docos-docoview-input-pane docos-input"><div class="docos-input-contenteditable" contenteditable="true">' + unsaid + '</div></div></div>';
+ 
++const panelled = (...posts: string[]): string => '<div class="docos-activity-sidebar"><div class="docos-docoview docos-streamdocoview">' + posts.join('').replaceAll('anchoredreplyview', 'streamreplyview') + '</div></div>';
++const tenTimes = Array.from({ length: 10 }, () => post('Linden Example', '4:12 PM Today', 'you are rubbish'));
++const once = post('Nell Example', '4:13 PM Today', 'that is not kind');
++
+ export const docsPages: Record<string, string> = {
++  repeated: page(button + thread(...tenTimes)),
++  // The same threads in the margin and the side panel. The margin of the last page shows only two of the ten.
++  'both-places': page(button + thread(...tenTimes) + thread(once) + panelled(...tenTimes) + panelled(once)),
++  'panel-has-more': page(button + thread(...tenTimes.slice(0, 2)) + panelled(...tenTimes)),
+   comments: page(button
+     + thread(post('Linden Example', '4:12 PM Today', 'your part is rubbish, go away'), post('Nell Example', '4:13 PM Today', 'that is not kind'))
+     + thread(post('Rowan Example', '4:14 PM Today', 'Add: "a very silly river"', 'docos-replyview-suggest'))),
+--- a/find/scripts/browser.ts
++++ b/find/scripts/browser.ts
+@@ -53,6 +53,20 @@
+     { kind: 'comment', author: 'Linden Example', timeShown: '4:12 PM Today', text: 'your part is rubbish, go away' },
+     { kind: 'reply', author: 'Nell Example', timeShown: '4:13 PM Today', text: 'that is not kind' },
+     { kind: 'suggestion', author: 'Rowan Example', timeShown: '4:14 PM Today', text: 'Add: "a very silly river"' }], cutShort: false }), said.comments);
++  const counted = async (name: string): Promise<string> => {
++    const panel = (await copied(name)).comments;
++    const times = new Map<string, number>();
++    for (const m of panel.state === 'read' ? panel.messages : []) times.set(m.text, (times.get(m.text) ?? 0) + 1);
++    return JSON.stringify([...times]);
++  };
++  for (const [name, what, want] of [
++    ['repeated', 'the same words ten times at one time are ten', [['you are rubbish', 10]]],
++    ['both-places', 'a thread in the margin and the side panel is counted once', [['you are rubbish', 10], ['that is not kind', 1]]],
++    ['panel-has-more', 'the place that shows more gives the number', [['you are rubbish', 10]]],
++  ] as const) {
++    const got = await counted(name);
++    check(what, got === JSON.stringify(want), got);
++  }
+   check('half-typed words are not copied', !JSON.stringify(said).includes(unsaid), said);
+   check('a shut panel is shut', (await copied('shut')).comments.state === 'shut');
+   check('no comments is read, with none', JSON.stringify((await copied('none')).comments) === JSON.stringify({ state: 'read', messages: [], cutShort: false }));

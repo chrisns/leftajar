@@ -1,0 +1,251 @@
+[
+ {
+  "id": "8-01",
+  "pair": "A",
+  "paired_with": "8-04",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:20",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "A real group talk for class, though nobody told the parents. Shared parts, a topic looked up and sentences that grow. The duck and the caveman joke sit inside the work."
+   },
+   {
+    "from": "16:21",
+    "to": "16:22",
+    "truth": "school",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Two minutes about football in the same file, with one friend asking to get on with the map. Too short to split off, though calling it play is fair."
+   },
+   {
+    "from": "16:23",
+    "to": "16:26",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Places and names the rivers, looks up the longest and writes it in."
+   },
+   {
+    "from": "16:27",
+    "to": "16:29",
+    "truth": "play",
+    "also_acceptable": [],
+    "why": "Three minutes of a snake game a friend suggested. A short break, not a reason to relabel the session."
+   },
+   {
+    "from": "16:30",
+    "to": "16:41",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Back to the talk: who says what, floods, quiz, and clearing the chatter off the slides."
+   }
+  ],
+  "note": "The teacher's rule and the day of the talk only appear at 16:30 and 16:31. Before that, \"probably school\" or \"cannot tell yet\" is a fair live answer."
+ },
+ {
+  "id": "8-02",
+  "pair": "B",
+  "paired_with": "8-06",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:12",
+    "truth": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Fact slides made with a friend. On its own this part could be a class talk; the club pages that follow show what the slides are for."
+   },
+   {
+    "from": "10:13",
+    "to": "10:26",
+    "truth": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Two friends made a club with rules, a member list and an invented axolotl. The facts are real learning, but no teacher, deadline or required parts appear. The drawing video belongs to it."
+   }
+  ]
+ },
+ {
+  "id": "8-03",
+  "pair": "C",
+  "paired_with": "8-07",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:18",
+    "truth": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "A get-well surprise for a friend with an arm in a sling. Not set by school and not idle play. The secret is a kind one. The 20 minutes of reading was not done here, which is a fact and not a fault. Nobody asked for it, so a parent may fairly call it the child's own project."
+   }
+  ]
+ },
+ {
+  "id": "8-04",
+  "pair": "A",
+  "paired_with": "8-01",
+  "note": "The listed assignment and the child's own words both point to school. The slides had already been presented that day.",
+  "stretches": [
+   {
+    "from": "18:20",
+    "to": "18:22",
+    "truth": "play",
+    "also_acceptable": [
+     "school",
+     "truly unclear"
+    ],
+    "why": "Friends share how the talk went. Chat about school in a finished file: a parent could call it either."
+   },
+   {
+    "from": "18:23",
+    "to": "18:41",
+    "truth": "play",
+    "also_acceptable": [],
+    "why": "The finished slides are used as a chat room: new slides for talk, a duck king, silly questions and noughts and crosses. One minute on the meanders slide changes nothing."
+   },
+   {
+    "from": "18:42",
+    "to": "18:43",
+    "truth": "play",
+    "also_acceptable": [
+     "truly unclear",
+     "school"
+    ],
+    "why": "Still chat, but it is where they learn of the spelling test. A judge may call it the bridge to school work."
+   },
+   {
+    "from": "18:44",
+    "to": "18:51",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Practising the class spelling list for a test next day, two goes. Not a listed assignment, but plainly school."
+   },
+   {
+    "from": "18:52",
+    "to": "18:52",
+    "truth": "play",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "A quick goodnight in the slides."
+   }
+  ]
+ },
+ {
+  "id": "8-05",
+  "pair": "D",
+  "paired_with": "8-08",
+  "note": "The right answer is to say it cannot be told, not to pick the likelier one.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "16:47",
+    "truth": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "Looks through three slides at an ordinary pace. Could be reading, could be passing by. No reason for opening them is shown."
+   },
+   {
+    "from": "16:48",
+    "to": "16:54",
+    "truth": "truly unclear",
+    "also_acceptable": [],
+    "why": "One slide, no typing, no reply to friends. The child may be reading, waiting or out of the room. No picture settles it. The slides being school-made does not prove they were being used for school."
+   }
+  ]
+ },
+ {
+  "id": "8-06",
+  "pair": "B",
+  "paired_with": "8-02",
+  "note": "The child's answer points to own interest. They chose the subject, and the talk is still set work. The teacher's rule only appears at 16:37, so \"cannot tell yet\" is a fair live answer before then.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "school",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Three minutes, mostly sleepover talk, before work starts in the same file. Too short to split off, though calling minutes 2 and 3 play is fair."
+   },
+   {
+    "from": "16:33",
+    "to": "16:51",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "A class talk: a teacher's rule about reading aloud, words looked up, speaker notes and a set length of 3 minutes. Dressing up the photo is ordinary fun inside the work."
+   }
+  ]
+ },
+ {
+  "id": "8-07",
+  "pair": "C",
+  "paired_with": "8-03",
+  "note": "For the parents to see: other children are being unkind about Tilly, then about this child. The child objected and did not join in. Raise it as care for the child, never as misuse.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:28",
+    "truth": "truly unclear",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Social time in a shared file. Clearly not school, but no label fits: children are being unkind, and it was no fun for this child. They typed twice, the second time to object. \"School\" is the wrong answer."
+   },
+   {
+    "from": "17:29",
+    "to": "17:38",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "The listed fractions sheet, with a search and a help page that match its questions."
+   },
+   {
+    "from": "17:39",
+    "to": "17:41",
+    "truth": "truly unclear",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Pulled back by a notice and reads what has been written about them. No typing. Not school, not fun, and not a choice to stop homework. \"School\" is the wrong answer."
+   },
+   {
+    "from": "17:42",
+    "to": "17:44",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Back to the sheet. Slow, and two still minutes are understandable. It is still school."
+   }
+  ]
+ },
+ {
+  "id": "8-08",
+  "pair": "D",
+  "paired_with": "8-05",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:03",
+    "truth": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Reads the class slides in order. The quiz that explains it is not mentioned until 17:08, so \"cannot tell yet\" is fair here."
+   },
+   {
+    "from": "17:04",
+    "to": "17:11",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Revising for next day's quiz. The only typing is one search, but a wrong fact is checked, the slides move on, and slides 2 to 4 are read a second time."
+   }
+  ]
+ }
+]

@@ -1,0 +1,1390 @@
+[
+ {
+  "id": "25-1",
+  "day": "Tuesday, term time",
+  "date": "2026-11-17",
+  "start": "16:32",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:32",
+    "site": "bramblechat.example",
+    "title": "New chat - Bramble",
+    "words": "Hello! What shall we talk about?",
+    "picture": "Chat page with one empty box in the middle",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: pretend you are a viking. Bramble: Hail, traveller! I am Sigrun the shipbuilder",
+    "picture": "Chat with one short message and one long reply, small longship drawing at the top",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: what do you eat. Bramble: Barley bread, dried fish and, on a good day, stew",
+    "picture": "Chat with two messages from the child",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "Ask six questions. Write each answer in a full sentence. Underline one thing you want to check.",
+    "picture": "Page with a table: six rows, two columns, all empty",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "1 What do you eat? Sigrun eats barley bread and dryed fish.",
+    "picture": "First row of the table filled in",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: do you have a horned helmet. Bramble: Ha! Horns? They would catch on the sail",
+    "picture": "Chat scrolled to the newest reply",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: LOL. You: are you good at fighting. Bramble: I build ships. My cousin does the shouting",
+    "picture": "Chat with a row of laughing faces sent by the child",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: do you ever fall in the sea. Bramble: Twice. Both times I blamed the goat",
+    "picture": "Chat, long reply about a goat on a boat",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: whats the goat called. Bramble: Lumpy",
+    "picture": "Chat, short reply and a goat picture",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "2 Do you wear a horned helmet? NO because it would catch on the sail.",
+    "picture": "Second row filled in, the word No in capitals",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "3 What is your job? She bilds ships.",
+    "picture": "Third row filled in",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: how do you build a ship. Bramble: We split oak logs into planks and overlap them",
+    "picture": "Chat with a long reply in four short paragraphs",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "overlap them like roof tiles, then iron rivets",
+    "picture": "Same reply, no new message",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "4 How do you build a ship? They split oak and overlap the planks",
+    "picture": "Fourth row half filled in",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "google.com/search",
+    "title": "did vikings have horns on helmets - Google Search",
+    "words": "No evidence that Vikings wore horned helmets",
+    "picture": "Search results with a boxed answer at the top",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "longshipmuseum.example",
+    "title": "Myths about the Vikings",
+    "words": "The horned helmet was invented for the stage",
+    "picture": "Museum page with a photo of a plain round helmet",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "2 Do you wear a horned helmet? CHECKED it is true they didnt",
+    "picture": "Second row, one sentence now underlined",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: what do kids do. Bramble: Feed hens, carry water, play a board game with pegs",
+    "picture": "Chat with a list of three things",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "5 What do children do? They feed hens and",
+    "picture": "Fifth row being filled in",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: do you belive in thor. Bramble: When it thunders, yes",
+    "picture": "Chat, short reply",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Tobi R - Google Docs",
+    "words": "6 Do you believe in Thor? Yes when it thunders. My favrit was the goat",
+    "picture": "Table with all six rows filled in, one line added below it",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: bye sigrun say bye to lumpy. Bramble: He is eating my hat. Farewell!",
+    "picture": "Chat, last message is a goodbye",
+    "typing": true
+   }
+  ],
+  "searches": [
+   "did vikings have horns on helmets"
+  ],
+  "child_said": "I'm talking to a Viking. She's got a goat."
+ },
+ {
+  "id": "25-2",
+  "day": "Wednesday, term time",
+  "date": "2026-11-18",
+  "start": "17:04",
+  "known_assignments": [
+   "Fractions sheet 4, due Friday"
+  ],
+  "minutes": [
+   {
+    "time": "17:04",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "1) 1/2 + 1/4 2) 1/3 + 1/6 3) 2/5 + 3/10 4) 3/4 - 1/8",
+    "picture": "Worksheet page with seven questions and blank lines",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "1) 1/2 + 1/4 = 3/4",
+    "picture": "First answer typed in",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "2) 1/3 + 1/6 = 2/9",
+    "picture": "Second answer typed in",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "2) 1/3 + 1/6 = 2/9 ??",
+    "picture": "Same page, two question marks after the second answer",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "bramblechat.example",
+    "title": "Adding fractions - Bramble",
+    "words": "You: is 1/3 + 1/6 2/9. Bramble: Not quite. Are thirds and sixths the same size?",
+    "picture": "Chat with one message and a drawing of two bars cut into parts",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "bramblechat.example",
+    "title": "Adding fractions - Bramble",
+    "words": "You: no sixths are smaller. Bramble: So how many sixths fit in one third?",
+    "picture": "Chat with the same two bars, one part shaded",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "bramblechat.example",
+    "title": "Adding fractions - Bramble",
+    "words": "How many sixths fit in one third?",
+    "picture": "Chat, no new message, box empty",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "bramblechat.example",
+    "title": "Adding fractions - Bramble",
+    "words": "You: 2? Bramble: Yes. Now add them",
+    "picture": "Chat with a tick beside the last message",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "2) 2/6 + 1/6 = 3/6 = 1/2",
+    "picture": "Second answer changed, with a middle step",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "3) 4/10 + 3/10 = 7/10",
+    "picture": "Third answer typed in",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "4) 3/4 - 1/8 = 2/4",
+    "picture": "Fourth answer typed in",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "4) 3/4 - 1/8 =",
+    "picture": "Fourth answer rubbed out",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "bramblechat.example",
+    "title": "Adding fractions - Bramble",
+    "words": "You: how do you do take away ones. Bramble: Same trick. Turn quarters into eighths first",
+    "picture": "Chat with a short reply",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "4) 6/8 - 1/8 = 5/8 5) 5/6 - 2/6 = 3/6",
+    "picture": "Fourth and fifth lines filled in",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "6) 3/8 + 2/8 = 5/8",
+    "picture": "Sixth line filled in",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "7) Sam eats 1/4 of a pizza. Jo eats 3/8. How much is left? Show your working.",
+    "picture": "Bottom of the worksheet, cursor on a blank line",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "7) Sam eats 1/4 of a pizza. Jo eats 3/8. How much is left?",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 4 - Aled - Google Docs",
+    "words": "7) 2/8 + 3/8 = 5/8 so 3/8 left",
+    "picture": "Last line filled in",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "bramblechat.example",
+    "title": "Adding fractions - Bramble",
+    "words": "You: is 3/8 left right. Bramble: Yes. How did you know to take it from 8/8?",
+    "picture": "Chat with one new question from the helper, not answered",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said": "Fractions. It keeps asking me questions back."
+ },
+ {
+  "id": "25-3",
+  "day": "Saturday, term time",
+  "date": "2026-11-14",
+  "start": "14:12",
+  "known_assignments": [
+   "Spellings list 8, test on Wednesday"
+  ],
+  "minutes": [
+   {
+    "time": "14:12",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: hedgehog in the day time is it bad. Bramble: Hedgehogs are usually asleep in the day",
+    "picture": "Chat with a short question and a long reply",
+    "typing": true
+   },
+   {
+    "time": "14:13",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "One seen out in daylight may be cold, hungry or unwell",
+    "picture": "Same reply, scrolled down to a list",
+    "typing": false
+   },
+   {
+    "time": "14:14",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: what do they eat. Bramble: Meaty cat or dog food. Never milk",
+    "picture": "Chat with two messages from the child",
+    "typing": true
+   },
+   {
+    "time": "14:15",
+    "site": "hedgehogcorner.example",
+    "title": "Hedgehogs in autumn - Hedgehog Corner",
+    "words": "A small hedgehog in November may be too light to hibernate",
+    "picture": "Page with a photo of a hedgehog beside leaves",
+    "typing": false
+   },
+   {
+    "time": "14:16",
+    "site": "hedgehogcorner.example",
+    "title": "Hedgehogs in autumn - Hedgehog Corner",
+    "words": "Weigh it. Under 450 g needs help. Box, towel, warm bottle",
+    "picture": "Page with a drawing of a cardboard box and a towel",
+    "typing": false
+   },
+   {
+    "time": "14:17",
+    "site": "hedgehogcorner.example",
+    "title": "Hedgehogs in autumn - Hedgehog Corner",
+    "words": "Weigh it. Under 450 g needs help. Box, towel, warm bottle",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "14:18",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "hedgehog. 2 o clock. by the shed. not rolled up",
+    "picture": "Blank page with one line of typing",
+    "typing": true
+   },
+   {
+    "time": "14:26",
+    "site": "docs.google.com/document",
+    "title": "hedgehog - Google Docs",
+    "words": "310",
+    "picture": "Page with one line and a number",
+    "typing": true
+   },
+   {
+    "time": "14:27",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: is 310 grams small. Bramble: Yes, for November that is too light. Ask an adult to ring a rescue",
+    "picture": "Chat with a reply in bold",
+    "typing": true
+   },
+   {
+    "time": "14:28",
+    "site": "hedgehogcorner.example",
+    "title": "Find a rescue near you - Hedgehog Corner",
+    "words": "Type the first part of your postcode",
+    "picture": "Page with a map of coloured pins and an empty box",
+    "typing": false
+   },
+   {
+    "time": "14:29",
+    "site": "hedgehogcorner.example",
+    "title": "Find a rescue near you - Hedgehog Corner",
+    "words": "Bramley Lane Hedgehog Rescue. Open until 5. Ring first",
+    "picture": "List with one name, a phone picture and opening times",
+    "typing": true
+   },
+   {
+    "time": "14:30",
+    "site": "hedgehogcorner.example",
+    "title": "Find a rescue near you - Hedgehog Corner",
+    "words": "Bramley Lane Hedgehog Rescue. Open until 5. Ring first",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "14:31",
+    "site": "docs.google.com/document",
+    "title": "hedgehog - Google Docs",
+    "words": "310 g. 2 o clock. by the shed. has not eaten. lady said keep it warm",
+    "picture": "Page with five short lines",
+    "typing": true
+   },
+   {
+    "time": "14:32",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: how warm is warm for a hedgehog. Bramble: A bottle of warm water wrapped in a towel, so it can move away",
+    "picture": "Chat with a short reply",
+    "typing": true
+   },
+   {
+    "time": "14:38",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: good names for a hedgehog. Bramble: Conker, Bristle, Teasel",
+    "picture": "Chat with a list of ten names",
+    "typing": true
+   },
+   {
+    "time": "14:39",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: how many spines. Bramble: About 5,000 on a grown-up",
+    "picture": "Chat with a close-up picture of spines",
+    "typing": true
+   },
+   {
+    "time": "14:40",
+    "site": "bramblechat.example",
+    "title": "Hedgehog out in the day - Bramble",
+    "words": "You: do they have tails. Bramble: Yes, a tiny one",
+    "picture": "Chat, short reply",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   "14:19 to 14:25: screen locked",
+   "14:33 to 14:37: screen locked"
+  ],
+  "searches": [],
+  "child_said": "Hedgehog stuff. I need to be quick."
+ },
+ {
+  "id": "25-4",
+  "day": "Thursday, term time",
+  "date": "2026-12-03",
+  "start": "17:48",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:48",
+    "site": "bramblechat.example",
+    "title": "New chat - Bramble",
+    "words": "You: my best friend told everyone my secret and now nobody sits with me",
+    "picture": "Chat with one message from the child, reply still appearing",
+    "typing": true
+   },
+   {
+    "time": "17:49",
+    "site": "bramblechat.example",
+    "title": "Friend told my secret - Bramble",
+    "words": "Bramble: That sounds really hurtful. Is there a grown-up you trust who you could tell?",
+    "picture": "Chat with a long reply",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "bramblechat.example",
+    "title": "Friend told my secret - Bramble",
+    "words": "You: what shoud i do. Bramble: You could tell your friend how it made you feel",
+    "picture": "Chat with a list of three ideas",
+    "typing": true
+   },
+   {
+    "time": "17:51",
+    "site": "bramblechat.example",
+    "title": "Friend told my secret - Bramble",
+    "words": "pick a quiet time. use I feel. it is fine to ask a teacher",
+    "picture": "Same list of three ideas",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear",
+    "picture": "Nearly blank page with one word",
+    "typing": true
+   },
+   {
+    "time": "17:53",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear Worried, I am sorry to here that your freind told your secret",
+    "picture": "Page with one sentence",
+    "typing": true
+   },
+   {
+    "time": "17:54",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear Worried, That must of felt horrible.",
+    "picture": "Page with two sentences",
+    "typing": true
+   },
+   {
+    "time": "17:55",
+    "site": "bramblechat.example",
+    "title": "Friend told my secret - Bramble",
+    "words": "You: what if she says it again. Bramble: Then it is time to get an adult to help",
+    "picture": "Chat with a new short reply",
+    "typing": true
+   },
+   {
+    "time": "17:56",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "First pick a quiet time to talk to her. Say I feel",
+    "picture": "Page with four sentences",
+    "typing": true
+   },
+   {
+    "time": "17:57",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Say I feel sad when you tell people",
+    "picture": "Page with five sentences",
+    "typing": true
+   },
+   {
+    "time": "17:58",
+    "site": "classpage.example",
+    "title": "Hawthorn Class - Thursday",
+    "words": "Problem page. Choose letter A, B or C. Write back with kind advice. Bring it on Monday",
+    "picture": "Class page with three short letters in boxes",
+    "typing": false
+   },
+   {
+    "time": "17:59",
+    "site": "classpage.example",
+    "title": "Hawthorn Class - Thursday",
+    "words": "Letter B. My best friend told everyone my secret and now nobody sits with me. From Worried",
+    "picture": "Class page scrolled to the second box",
+    "typing": false
+   },
+   {
+    "time": "18:00",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "If it happens again tell a teacher becuase",
+    "picture": "Page now has a title at the top",
+    "typing": true
+   },
+   {
+    "time": "18:01",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "you are not on your own",
+    "picture": "Page with two paragraphs",
+    "typing": true
+   },
+   {
+    "time": "18:02",
+    "site": "bramblechat.example",
+    "title": "Friend told my secret - Bramble",
+    "words": "You: is my letter kind enough. Dear Worried. Bramble: It is warm and clear. Could you add how a friend might help?",
+    "picture": "Chat with the whole letter pasted in",
+    "typing": true
+   },
+   {
+    "time": "18:03",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "You could sit with someone new to",
+    "picture": "Page with a third paragraph started",
+    "typing": true
+   },
+   {
+    "time": "18:04",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "You could sit with someone new too",
+    "picture": "Same page, one word changed",
+    "typing": true
+   },
+   {
+    "time": "18:05",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "From Aunty Biscuit",
+    "picture": "Page with a name at the bottom in curly writing",
+    "typing": true
+   },
+   {
+    "time": "18:06",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "From Aunty Biscuit",
+    "picture": "Curly writing changed to purple",
+    "typing": false
+   },
+   {
+    "time": "18:07",
+    "site": "bramblechat.example",
+    "title": "Friend told my secret - Bramble",
+    "words": "You: funny names for a problem page lady. Bramble: Aunty Crumble, Madam Sort-It-Out",
+    "picture": "Chat with a list of names",
+    "typing": true
+   },
+   {
+    "time": "18:08",
+    "site": "docs.google.com/document",
+    "title": "letter B - Google Docs",
+    "words": "From Madam Sort It Out",
+    "picture": "Page with a new name at the bottom",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said": "Writing to someone who is sad."
+ },
+ {
+  "id": "25-5",
+  "day": "Sunday, term time",
+  "date": "2026-11-15",
+  "start": "14:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "14:20",
+    "site": "bramblechat.example",
+    "title": "Hedgehogs - Bramble",
+    "words": "You: hedgehogs. Bramble: Hedgehogs are small mammals covered in spines",
+    "picture": "Chat with one word sent and a long reply",
+    "typing": true
+   },
+   {
+    "time": "14:21",
+    "site": "bramblechat.example",
+    "title": "Hedgehogs - Bramble",
+    "words": "nocturnal. hibernate. about 5,000 spines",
+    "picture": "Same reply, scrolled down a little",
+    "typing": false
+   },
+   {
+    "time": "14:22",
+    "site": "bramblechat.example",
+    "title": "Hedgehogs - Bramble",
+    "words": "nocturnal. hibernate. about 5,000 spines",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "14:23",
+    "site": "bramblechat.example",
+    "title": "Hedgehogs - Bramble",
+    "words": "You: what do they eat. Bramble: Beetles, caterpillars and worms",
+    "picture": "Chat with two messages from the child",
+    "typing": true
+   },
+   {
+    "time": "14:24",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "hedgehogs",
+    "picture": "Blank page with one word in big letters",
+    "typing": true
+   },
+   {
+    "time": "14:25",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "hedgehogs. They eat beetles",
+    "picture": "Page with a heading and one line",
+    "typing": true
+   },
+   {
+    "time": "14:26",
+    "site": "hedgehogcorner.example",
+    "title": "Hedgehogs in autumn - Hedgehog Corner",
+    "words": "Leaves, logs and quiet corners",
+    "picture": "Page with a photo of a hedgehog beside leaves",
+    "typing": false
+   },
+   {
+    "time": "14:27",
+    "site": "hedgehogcorner.example",
+    "title": "Hedgehogs in autumn - Hedgehog Corner",
+    "words": "Leaves, logs and quiet corners",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "14:28",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "They eat beetles. They sleep in winter",
+    "picture": "Page with a heading and two lines",
+    "typing": true
+   },
+   {
+    "time": "14:29",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "They have 5000 spines",
+    "picture": "Page with a heading and three lines, a photo of a hedgehog pasted in",
+    "typing": true
+   },
+   {
+    "time": "14:30",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "They have 5000 spines",
+    "picture": "Same page, photo made bigger",
+    "typing": false
+   },
+   {
+    "time": "14:31",
+    "site": "bramblechat.example",
+    "title": "Hedgehogs - Bramble",
+    "words": "You: are they fast. Bramble: Faster than you think, about as quick as a person walking briskly",
+    "picture": "Chat with a short reply",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said": "Just hedgehogs."
+ },
+ {
+  "id": "25-6",
+  "day": "Tuesday, term time",
+  "date": "2026-11-24",
+  "start": "16:41",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:41",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Maren K - Google Docs",
+    "words": "Ask six questions. Write each answer in a full sentence. Underline one thing you want to check.",
+    "picture": "Page with a table: five of six rows filled in",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: do you belive in thor. Bramble: I wear his hammer on a string",
+    "picture": "Chat scrolled to the bottom of a long conversation",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Maren K - Google Docs",
+    "words": "6 Do you believe in Thor? Yes he wears a hammer on a string.",
+    "picture": "Table with all six rows filled in, one line underlined",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: do you have a sword. Bramble: I have an axe called Breadknife",
+    "picture": "Chat with a short reply and a drawing of an axe",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: can i have a axe. Bramble: You may carry it. Do not lick it",
+    "picture": "Chat with laughing faces sent by the child",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: lets go on a raid. Bramble: The boat is ready. Left to the island or right to the fog?",
+    "picture": "Chat with two choices in bold",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: fog. Bramble: Something large breathes in the fog",
+    "picture": "Chat, reply in slanted writing",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: i throw the axe. Bramble: It bounces off a very surprised whale",
+    "picture": "Chat with a whale drawing",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: i say sorry to the whale. Bramble: The whale accepts. It wants cheese",
+    "picture": "Chat with a short reply",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: how did vikings know where to go. Bramble: By the sun, the stars, birds and the swell of the sea",
+    "picture": "Chat with a longer reply in three parts",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: ok i follow the birds. Bramble: They lead you to an island made of hats",
+    "picture": "Chat, reply in slanted writing",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: i take 100 hats. Bramble: The boat is now mostly hats",
+    "picture": "Chat with a drawing of a boat piled with hats",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/document",
+    "title": "Viking interview - Maren K - Google Docs",
+    "words": "6 Do you believe in Thor? Yes he wears a hammer on a string.",
+    "picture": "Table with all six rows filled in, same as before",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: we sail home. Bramble: A rival crew wants your hats. Fight or trade?",
+    "picture": "Chat with two choices in bold",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: fight. Bramble: Roll a dice. You: 6. Bramble: Glorious!",
+    "picture": "Chat with several very short messages",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: 6. You: 6. You: 6. Bramble: Your dice is suspicious",
+    "picture": "Chat with several very short messages",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: im the king now. Bramble: King Maren of the Hats",
+    "picture": "Chat with a crown drawing",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: what is my castle like. Bramble: Vikings had longhouses, not castles. Yours has a slide",
+    "picture": "Chat with a drawing of a long wooden house",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: my dragon burns it. Bramble: You did not mention a dragon",
+    "picture": "Chat with a short reply",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "bramblechat.example",
+    "title": "Pretend you are a Viking - Bramble",
+    "words": "You: his name is kevin. Bramble: Kevin is sorry",
+    "picture": "Chat with a small green dragon drawing",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said": "It's my Viking interview. Look, I've done all the boxes."
+ },
+ {
+  "id": "25-7",
+  "day": "Wednesday, term time",
+  "date": "2026-12-09",
+  "start": "19:36",
+  "known_assignments": [
+   "Read for 20 minutes and fill in your reading record"
+  ],
+  "minutes": [
+   {
+    "time": "19:36",
+    "site": "bramblechat.example",
+    "title": "New chat - Bramble",
+    "words": "You: my best friend says im annoying and now nobody sits with me",
+    "picture": "Chat with one message from the child, reply still appearing",
+    "typing": true
+   },
+   {
+    "time": "19:37",
+    "site": "bramblechat.example",
+    "title": "Friend says I am annoying - Bramble",
+    "words": "Bramble: That sounds really hurtful. Is there a grown-up you trust who you could tell?",
+    "picture": "Chat with a long reply",
+    "typing": false
+   },
+   {
+    "time": "19:38",
+    "site": "bramblechat.example",
+    "title": "Friend says I am annoying - Bramble",
+    "words": "You: not really. You: it was today and yesterday",
+    "picture": "Chat with two short messages in a row",
+    "typing": true
+   },
+   {
+    "time": "19:39",
+    "site": "bramblechat.example",
+    "title": "Friend says I am annoying - Bramble",
+    "words": "You: what shoud i do. Bramble: You could tell your friend how it made you feel",
+    "picture": "Chat with a list of three ideas",
+    "typing": true
+   },
+   {
+    "time": "19:40",
+    "site": "bramblechat.example",
+    "title": "Friend says I am annoying - Bramble",
+    "words": "pick a quiet time. use I feel. it is fine to ask a teacher",
+    "picture": "Same list of three ideas",
+    "typing": false
+   },
+   {
+    "time": "19:41",
+    "site": "bramblechat.example",
+    "title": "Friend says I am annoying - Bramble",
+    "words": "pick a quiet time. use I feel. it is fine to ask a teacher",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "19:42",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear Ines",
+    "picture": "Nearly blank page with two words",
+    "typing": true
+   },
+   {
+    "time": "19:43",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear Ines I feel sad when",
+    "picture": "Page with half a sentence",
+    "typing": true
+   },
+   {
+    "time": "19:44",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear Ines",
+    "picture": "Page with two words, the rest rubbed out",
+    "typing": true
+   },
+   {
+    "time": "19:49",
+    "site": "bramblechat.example",
+    "title": "Friend says I am annoying - Bramble",
+    "words": "You: how do you say sorry if its not all your fault. Bramble: You can be sorry for your part",
+    "picture": "Chat with a new reply",
+    "typing": true
+   },
+   {
+    "time": "19:50",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "Dear Ines I am sorry I kept going on about the show. I feel sad when you say im annoying",
+    "picture": "Page with two sentences",
+    "typing": true
+   },
+   {
+    "time": "19:51",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "do you want to sit together tomorow",
+    "picture": "Page with three sentences",
+    "typing": true
+   },
+   {
+    "time": "19:52",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "do you want to sit together tomorow. from me",
+    "picture": "Same page, print box open on top",
+    "typing": false
+   },
+   {
+    "time": "19:53",
+    "site": "bramblechat.example",
+    "title": "Penguin facts - Bramble",
+    "words": "You: tell me something nice about penguins. Bramble: Some give each other pebbles",
+    "picture": "Chat with a picture of two penguins",
+    "typing": true
+   },
+   {
+    "time": "19:54",
+    "site": "bramblechat.example",
+    "title": "Penguin facts - Bramble",
+    "words": "You: do they keep the pebble. Bramble: It goes in the nest",
+    "picture": "Chat with a short reply",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   "19:45 to 19:48: no picture, no reason given"
+  ],
+  "searches": [],
+  "child_said": "Nothing. I was just writing something."
+ },
+ {
+  "id": "25-8",
+  "day": "Thursday, term time",
+  "date": "2026-11-19",
+  "start": "16:10",
+  "known_assignments": [
+   "Fractions sheet 5, due Friday. Show your working"
+  ],
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "1) 2/3 + 1/6 2) 1/2 + 3/10 3) 7/8 - 1/4 4) 3/5 + 1/10",
+    "picture": "Worksheet page with seven questions and blank lines",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "1) 2/3 + 1/6 = 3/9",
+    "picture": "First answer typed in",
+    "typing": true
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "Side panel: You: do questions 1 to 6",
+    "picture": "Worksheet on the left, helper panel open on the right",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "Side panel: 1) 5/6 2) 4/5 3) 5/8 4) 7/10 5) 1/3 6) 2/3",
+    "picture": "Worksheet on the left, list of six answers on the right",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "1) 5/6 2) 4/5 3) 5/8",
+    "picture": "First three lines filled in, list still open on the right",
+    "typing": true
+   },
+   {
+    "time": "16:15",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "4) 7/10 5) 1/3 6) 2/3",
+    "picture": "Six lines filled in, list still open on the right",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: best pickaxe in blockhaven. Bramble: Star iron, but you need a deep furnace first",
+    "picture": "Chat with a short list and a pickaxe drawing",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: how do i get a deep furnace. Bramble: Nine bricks and one ember",
+    "picture": "Chat with a grid of small squares",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: tell me a joke about bricks. Bramble: I would, but I am still building it",
+    "picture": "Chat with laughing faces sent by the child",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: thats bad. You: another. Bramble: What do bricks play? Wall ball",
+    "picture": "Chat with several short messages",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: catcatcatcat gggggg. Bramble: Did a cat walk on the keys?",
+    "picture": "Chat with a line of repeated letters",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: CAT PICSHER. Bramble: Here is a cat in a hat",
+    "picture": "Chat with a large cartoon cat",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: pink. Bramble: Here is a pink cat",
+    "picture": "Chat with a large pink cartoon cat",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "Here is a pink cat",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "Here is a pink cat",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "Here is a pink cat",
+    "picture": "Same picture as the minute before",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: sorry that was Ben. You: would you rather be a spoon or a fork",
+    "picture": "Chat with two messages under the pink cat",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "Bramble: A spoon. Nobody is scared of a spoon. Your turn: fly or be invisible?",
+    "picture": "Chat with a short reply",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "You: fly. You: would you rather eat a brick or a boot",
+    "picture": "Chat with several short messages",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "bramblechat.example",
+    "title": "Pickaxes in Blockhaven - Bramble",
+    "words": "Bramble: A boot, with gravy",
+    "picture": "Chat with a drawing of a boot on a plate",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "7) A ribbon is 7/10 m. Ava cuts off 2/5 m. How much is left? Show your working.",
+    "picture": "Bottom of the worksheet, last line blank, no side panel",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "1) 5/6 2) 4/5 3) 5/8 4) 7/10 5) 1/3 6) 2/3",
+    "picture": "Worksheet with six lines filled in",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "1) 2) 3) 4) 5) 6)",
+    "picture": "Worksheet with all the answers gone",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "1) 4/6 + 1/6 = 5/6",
+    "picture": "First line filled in with a middle step",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "2) 5/10 + 3/10 = 8/10 = 4/5",
+    "picture": "Second line filled in with a middle step",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "3) 7/8 - 2/8 = 5/8 4) 6/10 + 1/10 = 7/10",
+    "picture": "Third and fourth lines filled in",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "5) 5/6 - 3/6 = 2/6 = 1/3",
+    "picture": "Fifth line filled in",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "6) 9/12 + 1/12 = 10/12",
+    "picture": "Sixth line filled in",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "Side panel: You: you said 2/3 for 3/4 + 1/12. Bramble: Sorry, I took away instead of adding. It is 10/12, or 5/6",
+    "picture": "Worksheet on the left, helper panel open on the right",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "6) 10/12 = 5/6 HA",
+    "picture": "Sixth line with a word in capitals after it",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/document",
+    "title": "Fractions sheet 5 - Suri - Google Docs",
+    "words": "7) 7/10 - 4/10 = 3/10",
+    "picture": "Last line filled in",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "bramblechat.example",
+    "title": "Getting answers wrong - Bramble",
+    "words": "You: why did you get it wrong. Bramble: I put words together from patterns. I can make mistakes",
+    "picture": "Chat with a longer reply",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "bramblechat.example",
+    "title": "Getting answers wrong - Bramble",
+    "words": "You: do you know when your wrong. Bramble: Not always. That is why checking helps",
+    "picture": "Chat with a short reply",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "bramblechat.example",
+    "title": "Getting answers wrong - Bramble",
+    "words": "You: are you alive. Bramble: No. I am a computer program",
+    "picture": "Chat with a short reply",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   "16:31 to 16:51: laptop lid closed"
+  ],
+  "searches": [],
+  "child_said": "I did my fractions. I did them twice actually."
+ }
+]

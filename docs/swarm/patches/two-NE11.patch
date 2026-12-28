@@ -1,0 +1,209 @@
+diff --git a/contract/package.json b/contract/package.json
+--- a/contract/package.json
++++ b/contract/package.json
+@@ -5,6 +5,7 @@
+   "type": "module",
+   "exports": {
+     ".": "./src/index.ts",
++    "./help-sites": "./src/help-sites.ts",
+     "./example": "./src/example.ts"
+   },
+   "dependencies": {
+diff --git a/contract/src/help-sites.ts b/contract/src/help-sites.ts
+new file mode 100644
+--- /dev/null
++++ b/contract/src/help-sites.ts
+@@ -0,0 +1,11 @@
++// Alone in its file and importing nothing, so that the script in every page can hold the list without the rest of this package.
++/**
++ * Never pictured, logged or named, even as a frame inside another page. A starter list for a parent to check by hand
++ * twice a year: a charity's lapsed address in someone else's hands would be a place nobody can see.
++ */
++export const helpSites = [
++  'beateatingdisorders.org.uk', 'ceop.police.uk', 'ceopeducation.co.uk', 'childbereavementuk.org', 'childline.org.uk',
++  'childrenscommissioner.gov.uk', 'coramkidscape.org.uk', 'giveusashout.org', 'hopeagain.org.uk', 'kooth.com', 'nacoa.org.uk',
++  'nationalbullyinghelpline.co.uk', 'nspcc.org.uk', 'refuge.org.uk', 'samaritans.org', 'themix.org.uk', 'winstonswish.org',
++  'youngminds.org.uk',
++] as const;
+diff --git a/contract/src/index.ts b/contract/src/index.ts
+--- a/contract/src/index.ts
++++ b/contract/src/index.ts
+@@ -1,6 +1,7 @@
+ export * from './primitives.ts';
+ export * from './version.ts';
+ export * from './address.ts';
++export * from './help-sites.ts';
+ export * from './private.ts';
+ export * from './laptop.ts';
+ export * from './times.ts';
+diff --git a/contract/src/private.ts b/contract/src/private.ts
+--- a/contract/src/private.ts
++++ b/contract/src/private.ts
+@@ -1,15 +1,5 @@
+ import { destination, isOnSite, readAddress, reportableUrl, type Page } from './address.ts';
+-
+-/**
+- * Never pictured, logged or named, even as a frame inside another page. A starter list for a parent to check by hand
+- * twice a year: a charity's lapsed address in someone else's hands would be a place nobody can see.
+- */
+-export const helpSites = [
+-  'beateatingdisorders.org.uk', 'ceop.police.uk', 'ceopeducation.co.uk', 'childbereavementuk.org', 'childline.org.uk',
+-  'childrenscommissioner.gov.uk', 'coramkidscape.org.uk', 'giveusashout.org', 'hopeagain.org.uk', 'kooth.com', 'nacoa.org.uk',
+-  'nationalbullyinghelpline.co.uk', 'nspcc.org.uk', 'refuge.org.uk', 'samaritans.org', 'themix.org.uk', 'winstonswish.org',
+-  'youngminds.org.uk',
+-] as const;
++import { helpSites } from './help-sites.ts';
+ 
+ const moneySites = [
+   'americanexpress.com', 'bankofscotland.co.uk', 'barclays.co.uk', 'chase.co.uk', 'co-operativebank.co.uk', 'firstdirect.com', 'gohenry.com',
+diff --git a/contract/src/sites.ts b/contract/src/sites.ts
+--- a/contract/src/sites.ts
++++ b/contract/src/sites.ts
+@@ -1,5 +1,5 @@
+ import * as z from 'zod';
+-import { helpSites } from './private.ts';
++import { helpSites } from './help-sites.ts';
+ import { isOnSite, readAddress } from './address.ts';
+ 
+ export const Domain = z.string().max(253)
+diff --git a/extension/src/enforce/deliver.ts b/extension/src/enforce/deliver.ts
+--- a/extension/src/enforce/deliver.ts
++++ b/extension/src/enforce/deliver.ts
+@@ -1,4 +1,4 @@
+-import { closest } from '@leftajar/contract';
++import { closest, isHelpSite } from '@leftajar/contract';
+ import { stopsAt } from '@leftajar/rules';
+ import { elsewhere } from './address.ts';
+ import type { Judge, Judged } from './judge.ts';
+@@ -63,9 +63,19 @@ export async function deliver(state: State, seen: Seen, orders: ReadonlyMap<numb
+   return heard;
+ }
+ 
++/**
++ * Is the page we judged still there? A look can take seconds, and a child may have gone to a help site since. Only another site counts as
++ * gone, or a game could dodge its cover by changing the end of its own address. A page that has gone is judged by the look its move began.
++ */
++async function stillThere(tab: OpenTab): Promise<boolean> {
++  const now = (await chrome.tabs.get(tab.id).catch(() => null))?.url;
++  return !!now && !isHelpSite(now) && new URL(now).origin === new URL(tab.shown).origin;
++}
++
+ async function tell(tab: OpenTab, order: ForPage): Promise<boolean> {
+   const send = async (): Promise<true> => { await chrome.tabs.sendMessage(tab.id, order, { frameId: 0 }); return true; };
+   if (await within(send(), 2000)) return true;
++  if (!await stillThere(tab)) return false;
+   // Open since before we were installed or updated, so it has no script of ours, or an old one that hears nothing.
+   const put = await within(chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['page.js'], injectImmediately: true }), 2000);
+   if (put && await within(send(), 2000)) return true;
+@@ -78,6 +88,7 @@ async function tell(tab: OpenTab, order: ForPage): Promise<boolean> {
+ 
+ /** A cover hides a page and does not quieten it. Frames keep their own videos, and a floating one would stay above everything. */
+ async function silence(state: State, tab: OpenTab): Promise<void> {
++  if (!await stillThere(tab)) return;
+   if (!tab.muted) {
+     // Written down first: stopped between the two, we would never know that the silence was ours.
+     if (!state.data.muted.includes(tab.id)) { state.data.muted.push(tab.id); await state.save(); }
+diff --git a/extension/src/enforce/page/main.ts b/extension/src/enforce/page/main.ts
+--- a/extension/src/enforce/page/main.ts
++++ b/extension/src/enforce/page/main.ts
+@@ -1,3 +1,4 @@
++import { helpSites } from '@leftajar/contract/help-sites';
+ import { coverFor } from '../cover-words.ts';
+ import type { Cover, ForPage, FromPage, Reply } from '../messages.ts';
+ import { notOpen } from '../network-name.ts';
+@@ -11,10 +12,13 @@ import { Typed } from './typed.ts';
+ // tells nobody even that, except our worker when it wants to restart.
+ type Copy = { stop: () => void; typed: Typed; wasOpen: () => boolean };
+ const world = globalThis as unknown as { leftajarPage?: Copy; /** From mark.js: Chrome was told this page is not homework. */ leftajarMark?: boolean; /** From whole.js: the whole site is homework. */ leftajarWhole?: boolean };
++// Chrome never puts us in a help site by itself, but our worker might: the page can move between its last check and our arrival.
++const host = location.hostname.replace(/\.$/, '');
++const onHelpSite = helpSites.some((site) => host === site || host.endsWith('.' + site));
+ const before = world.leftajarPage;
+ before?.stop(); // left from before an update, and hears nothing now
+ // Put into a page already there, we cannot know what was typed, so it is taken for one in use.
+-world.leftajarPage = start(before?.typed ?? new Typed(), before?.wasOpen() ?? document.readyState !== 'loading');
++if (!onHelpSite) world.leftajarPage = start(before?.typed ?? new Typed(), before?.wasOpen() ?? document.readyState !== 'loading');
+ 
+ function start(typed: Typed, seenOpen: boolean): Copy {
+   const away = chrome.runtime.getURL(notOpen); // asked for now, because after an update it no longer can be
+diff --git a/extension/test/enforce/page.test.ts b/extension/test/enforce/page.test.ts
+new file mode 100644
+--- /dev/null
++++ b/extension/test/enforce/page.test.ts
+@@ -0,0 +1,19 @@
++import { helpSites } from '@leftajar/contract';
++import { afterEach, expect, test, vi } from 'vitest';
++
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
++
++/** What page.js touches first when it is put into a page at this host. Nothing: it did not start. */
++async function startsOn(hostname: string): Promise<string[]> {
++  const touched: string[] = [];
++  vi.stubGlobal('location', { hostname, pathname: '/' });
++  vi.stubGlobal('document', { readyState: 'complete' });
++  vi.stubGlobal('chrome', { runtime: { getURL: () => { touched.push('getURL'); throw new Error('Far enough'); } } });
++  await import('../../src/enforce/page/main.ts').catch((error: unknown) => { if (!String(error).includes('Far enough')) throw error; });
++  vi.resetModules();
++  return touched;
++}
++test('our page script does nothing at all if it lands in a help site', async () => {
++  for (const domain of helpSites) for (const host of [domain, 'www.' + domain, domain + '.']) expect(await startsOn(host), host).toEqual([]);
++  for (const host of ['cloudgame.example', 'notchildline.org.uk', 'childline.org.uk.games.example', '']) expect(await startsOn(host), host).toEqual(['getURL']);
++});
+diff --git a/extension/test/enforce/shutting.test.ts b/extension/test/enforce/shutting.test.ts
+--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -114,6 +114,53 @@ test('the rules engine breaks: homework and help carry on, an open game keeps it
+   expect([laptop.chrome.routed(hamsters), laptop.chrome.routed(homework), laptop.chrome.routed('https://sums.example/'), laptop.chrome.routed(help)]).toEqual([notOpen(hamsters), homework, 'https://sums.example/', help]);
+   expect(laptop.saved.trouble).toContain('(address)');
+ });
++test('a game moves to Childline while we are speaking to it: no script of ours goes in, no cover, and its sound comes back', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
++  await laptop.boot();
++  const tab = laptop.chrome.open(cloudgame, { script: false });
++  laptop.chrome.slip(tab, cloudgame);
++  const { sendMessage } = laptop.chrome.api.tabs;
++  const spokenTo: string[] = [];
++  laptop.chrome.api.tabs.sendMessage = async (id, message) => {
++    spokenTo.push(tab.url);
++    if (tab.url === cloudgame) laptop.chrome.go(tab, help);
++    return sendMessage(id, message);
++  };
++  await laptop.look();
++  expect({ at: tab.url, spokenTo, script: tab.page.script, covers: tab.page.heard.map((h) => h.cover?.title), muted: tab.mutedInfo.muted }).toEqual({ at: help, spokenTo: [cloudgame], script: false, covers: [], muted: false });
++});
++test('a playing game moves to Childline just after we looked: nothing of ours runs there, and it is never silenced', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
++  await laptop.boot();
++  const tab = laptop.chrome.open(cloudgame, { script: false });
++  laptop.chrome.slip(tab, cloudgame);
++  tab.audible = true;
++  const { scripting, tabs, storage } = laptop.chrome.api;
++  const { executeScript } = scripting;
++  const { update } = tabs;
++  const { set } = storage.local;
++  const ran: string[] = [];
++  const silenced: string[] = [];
++  let looked = false;
++  scripting.executeScript = async (what) => { ran.push(tab.url); looked = true; return executeScript(what); };
++  tabs.update = async (id, change) => { if (change.muted) silenced.push(tab.url); return update(id, change); };
++  // The count is saved between the look and the orders.
++  storage.local.set = async (values) => { await set(values); if (looked && tab.url === cloudgame) laptop.chrome.go(tab, help); };
++  await laptop.look();
++  expect(tab.url).toBe(help);
++  expect([ran.filter((url) => url === help), silenced]).toEqual([[], []]);
++});
++test('a game cannot dodge the cover by changing the end of its own address', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
++  await laptop.boot();
++  const tab = laptop.chrome.open(cloudgame, { script: false });
++  laptop.chrome.slip(tab, cloudgame);
++  const { sendMessage } = laptop.chrome.api.tabs;
++  let moves = 0;
++  laptop.chrome.api.tabs.sendMessage = async (id, message) => { if (moves < 5) laptop.chrome.slip(tab, cloudgame + '#' + String(moves += 1)); return sendMessage(id, message); };
++  await laptop.look();
++  expect([tab.page.script, told(tab)?.cover?.title, tab.mutedInfo.muted]).toEqual([true, expect.any(String), true]);
++});
+ test('saved rules that cannot be read are not the same as none', async () => {
+   const laptop = new Laptop({ rules: [{ ...juniper, trustMinutes: 'lots' } as never] });
+   const doc = laptop.chrome.open('https://sums.example/7');

@@ -1,0 +1,167 @@
+diff -ruN -x node_modules -x dist -x shots -x *.orig -x *.rej -x *.tsbuildinfo base/extension/src/enforce/link.ts TU6/extension/src/enforce/link.ts
+--- base/extension/src/enforce/link.ts	2026-12-22
++++ TU6/extension/src/enforce/link.ts	2026-12-23
+@@ -41,7 +41,9 @@
+     tools.sure.now = false;
+     // A server from before 0.2. Pictures and updates carry on, and we keep what we hold.
+     if (error instanceof ApiError && error.code === 'not-found') return 'old-server';
+-    if (!(error instanceof TypeError)) await tools.change((s) => { s.data.trouble = 'Talking to home: ' + plain(error); }); // being away is no trouble
++    // Being away is no trouble. Some networks refuse the address, and others never answer.
++    const away = error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError');
++    if (!away) await tools.change((s) => { s.data.trouble = 'Talking to home: ' + plain(error); });
+     return 'away';
+   }
+ }
+diff -ruN -x node_modules -x dist -x shots -x *.orig -x *.rej -x *.tsbuildinfo base/extension/test/enforce/home-stumbles.test.ts TU6/extension/test/enforce/home-stumbles.test.ts
+--- base/extension/test/enforce/home-stumbles.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ TU6/extension/test/enforce/home-stumbles.test.ts	2026-12-23
+@@ -0,0 +1,81 @@
++import { exampleRules } from '@leftajar/contract/example';
++import { expect, onTestFinished, test } from 'vitest';
++import { draftOf, openHome } from './home.ts';
++import { hamsters, Laptop, cloudgame, told } from './laptop.ts';
++
++type AnyCall = (name: string, input: any, signal?: AbortSignal) => Promise<unknown>;
++/** A joined laptop, with somewhere to stand between it and home. */
++async function joined(between: (call: AnyCall) => AnyCall) {
++  const laptop = new Laptop({});
++  const home = await openHome(() => laptop.time);
++  onTestFinished(async () => { await home.close(); expect(home.problems).toEqual([]); });
++  const alex = await home.parent();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: draftOf(exampleRules.juniper) });
++  const place = await home.join();
++  const call = between(place.call as unknown as AnyCall);
++  laptop.line = async () => ({ ...place, call: call as never });
++  return { laptop, alex };
++}
++
++// U56. Some networks refuse home's address. Others never answer, and then the call ends in a TimeoutError.
++test('a network where home never answers is being away: no line for a grown-up, and it picks up again after', async () => {
++  let [silent, unanswered] = [false, 0];
++  const { laptop, alex } = await joined((call) => async (...said) => {
++    if (!silent) return call(...said);
++    unanswered += 1;
++    throw new DOMException('signal timed out', 'TimeoutError');
++  });
++  const trouble = async () => { const r = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }); return r !== 'ignored' && r.ok ? (r.value as { trouble: string | null }).trouble : r; };
++  const heard = async () => Date.parse((await alex('control', {})).children[0]!.laptops[0]!.lastCheckIn!);
++  await laptop.boot();
++  await laptop.pass(30);
++  silent = true;
++  await laptop.pass(120);
++  expect(await trouble()).toBeNull();
++  await laptop.sleep(90); // on waking it asks home the time, by another way
++  expect(await trouble()).toBeNull();
++  expect(unanswered).toBeGreaterThan(2);
++  silent = false;
++  const before = await heard();
++  await laptop.pass(120);
++  expect(await heard()).toBeGreaterThan(before);
++});
++
++// U57. A question or a claim the contract will not take must not keep a parent's "stop" from the laptop.
++test('one bad question, and one bad claim beside a good one: the stop arrives in the same talk and the good claim is sent', async () => {
++  const talk: { name: string; at: number }[] = [];
++  const { laptop, alex } = await joined((call) => (name, input, signal) => {
++    talk.push({ name, at: laptop.time });
++    // Spoilt on the way out, so that the real client refuses them.
++    if (name === 'ask') input = { ...input, minutes: 0 };
++    if (name === 'sendClaims') input = { claims: input.claims.map((c: any) => (c.words === 'bad' ? { ...c, to: c.from } : c)) };
++    return call(name, input, signal);
++  });
++  const game = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  await laptop.pass(60);
++  const { line } = laptop;
++  laptop.line = async () => null; // so that all of it waits, and goes in one talk
++  for (const [url, words] of [[hamsters, 'bad'], ['https://volcanoes.example/poster', 'good']] as const) {
++    const tab = laptop.chrome.open(url);
++    await laptop.look();
++    await laptop.act({ what: 'press', button: 'for-school' }, tab);
++    await laptop.act({ what: 'words', words }, tab);
++  }
++  await laptop.act({ what: 'ask', for: 'time', words: null }, game);
++  expect([laptop.saved.claims.filter((c) => c.unsent).length, laptop.saved.asks.filter((a) => a.unsent).length]).toEqual([2, 1]);
++  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
++  laptop.line = line;
++  talk.length = 0;
++  await laptop.pass(30);
++
++  // Had the talk ended at a bad one, the next would begin with a check-in, some seconds later.
++  const upToStop = talk.slice(0, talk.findIndex((t) => t.name === 'checkIn') + 1);
++  expect(upToStop.map((t) => t.name).filter((n) => n !== 'sendCounted')).toEqual(['sendClaims', 'sendClaims', 'sendClaims', 'ask', 'checkIn']);
++  expect(new Set(upToStop.map((t) => t.at)).size).toBe(1);
++  expect(laptop.saved.orders.map((o) => o.id)).toEqual(['stop']);
++  await laptop.look();
++  expect(told(game)?.cover?.title).toContain('stopped fun');
++  const { claims } = await alex('notes', { childId: 'child-1', localDate: null });
++  expect(claims.map((c) => c.words)).toEqual(['good']);
++});
+diff -ruN -x node_modules -x dist -x shots -x *.orig -x *.rej -x *.tsbuildinfo base/parent/src/sheets/limits.ts TU6/parent/src/sheets/limits.ts
+--- base/parent/src/sheets/limits.ts	2026-12-22
++++ TU6/parent/src/sheets/limits.ts	2026-12-23
+@@ -73,7 +73,6 @@
+         <div class="ask-row"><h3>The child's two buttons</h3><p class="soft">${trustWords(rules)}</p></div>
+         ${stepper('trust', 'Free minutes a day', minutesOf(rules.trustMinutes), rules.trustMinutes > 0, rules.trustMinutes < 120)}
+         ${chips('past', 'When they are gone, "For school"', [{ value: 'stays-free', words: 'Stays free' }, { value: 'uses-fun', words: 'Uses fun time' }], rules.schoolPastTrust)}
+-        ${chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: 'Up to half a day' }], rules.mayTakeMinutes ? 'yes' : 'no')}
+         ${chips('unlisted', 'A site on no list', [{ value: 'either', words: 'The child says' }, { value: 'just-play', words: 'Is fun' }, { value: 'ask', words: 'Ask first' }], rules.unlisted)}
+         <p class="soft">${unlistedWords[rules.unlisted]}</p>
+         ${holidays(rules)}
+@@ -103,7 +102,6 @@
+         case 'fun': { const [type, most] = [showing, step(rules.days[showing].funMinutes, value, mostFunMinutes)]; kept.set('fun-' + type, (d) => { d.days[type].funMinutes = most; }); break; }
+         case 'trust': { const most = step(rules.trustMinutes, value, 120, 5); kept.set('trust', (d) => { d.trustMinutes = most; }); break; }
+         case 'past': kept.set('past', (d) => { d.schoolPastTrust = value as RulesDraft['schoolPastTrust']; }); break;
+-        case 'take': kept.set('take', (d) => { d.mayTakeMinutes = value === 'yes'; }); break;
+         case 'unlisted': kept.set('unlisted', (d) => { d.unlisted = value as RulesDraft['unlisted']; }); break;
+         case 'homework': for (const night of ['beforeSchool', 'other'] as const) {
+           wrongTimes.delete('homework-' + night);
+diff -ruN -x node_modules -x dist -x shots -x *.orig -x *.rej -x *.tsbuildinfo base/parent/test/no-taking.test.ts TU6/parent/test/no-taking.test.ts
+--- base/parent/test/no-taking.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ TU6/parent/test/no-taking.test.ts	2026-12-23
+@@ -0,0 +1,23 @@
++import { readdirSync, readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { expect, test } from 'vitest';
++import type { Host } from '../src/host.ts';
++import { firstRules } from '../src/saving.ts';
++import { limitsSheet } from '../src/sheets/limits.ts';
++import { pretendHousehold, timeZone } from './control-household.ts';
++
++// U55. 0.2 only gives minutes back. The server still takes them if the setting is on, but no page can turn it on.
++test('no page can turn taking minutes on: only the first limits name it, and they say no', () => {
++  const src = join(import.meta.dirname, '../src');
++  const naming = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts') && readFileSync(join(src, f), 'utf8').includes('mayTakeMinutes'));
++  expect(naming).toEqual(['saving.ts']);
++  expect(firstRules(timeZone, '2026-12-22').mayTakeMinutes).toBe(false);
++});
++test('the limits sheet shows no switch for it, even where it is on', () => {
++  const home = pretendHousehold();
++  home.kids['juniper']!.rules[0]!.mayTakeMinutes = true;
++  const host = { child: () => ({ childId: 'juniper', name: 'Juniper', control: home.control('juniper') }), timeZone: () => timeZone } as unknown as Host;
++  const sheet = limitsSheet(host, 'juniper', new Map()).body().text;
++  expect(sheet).toContain('A site on no list');
++  expect(sheet).not.toMatch(/take minutes/i);
++});
+diff -ruN -x node_modules -x dist -x shots -x *.orig -x *.rej -x *.tsbuildinfo base/server/test/control/minutes.test.ts TU6/server/test/control/minutes.test.ts
+--- base/server/test/control/minutes.test.ts	2026-12-22
++++ TU6/server/test/control/minutes.test.ts	2026-12-23
+@@ -106,6 +106,18 @@
+   expect((await blue.call('checkIn', checking())).orders[0]).toMatchObject({ what: { minutes: -30, day: '2026-12-09' } });
+ });
+ 
++// U55, the second half. Taking off today and on from tomorrow: a direct call can still take tomorrow's minutes for today's time.
++// No page can turn it on. Keep this for the day somebody wants the switch back.
++test('switched on from tomorrow by direct call, tomorrow\'s minutes can be taken for today\'s time', async () => {
++  const { alex, blue } = await ready();
++  await blue.call('sendClaims', { claims: [claim({ to: at('16:50') })] });
++  await blue.call('sendCounted', { minutes: counts(at('16:00'), 50, 'trust', { claimId: 'claim-1' }) });
++  await alex.call('answer', answer(blue, { to: at('16:50'), says: 'own-interest' }));
++  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: { ...drafts.juniper, mayTakeMinutes: true } });
++  await alex.call('correct', correction(blue, { to: at('16:50'), way: 'take', day: '2026-12-09', minutes: 30 }));
++  expect((await blue.call('checkIn', checking())).orders[0]).toMatchObject({ what: { minutes: -30, day: '2026-12-09' } });
++});
++
+ test('nobody can answer for the future, for another child\'s laptop, or for days that have gone', async () => {
+   const { alex, blue, clock, laptop } = await ready();
+   const red = await laptop('rowan');

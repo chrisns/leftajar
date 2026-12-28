@@ -1,0 +1,19 @@
+--- a/find/test/find.test.ts
++++ b/find/test/find.test.ts
+@@ -57,8 +57,15 @@
+       expect(found.messages).toEqual([{ page: rivers, messages: [], notRead: 3 }]);
+       expect(found.toLookAt[0]).toMatchObject({ kind: 'messages', why: 'Messages on “Rivers project” could not be copied. Not read in 3 pictures, so look at them' });
+     }
+-    expect(find(dayOf([on(0, site('classroom.google.com', 'Class page'))])).messages[0]!.notRead).toBe(1);
+   });
++  test('a messaging site we cannot copy from says "not read", whether or not its picture could be read', () => {
++    for (const host of ['classroom.google.com', 'chat.google.com', 'mail.google.com']) {
++      for (const pictures of [new Map<string, PictureWords>(), said({ state: 'could-not-read' }, 0)]) {
++        const found = find(dayOf([on(0, site(host, 'Class page'))], { pictures }));
++        expect(found.messages, host).toMatchObject([{ messages: [], notRead: 1 }]);
++      }
++    }
++  });
+   test('one read with nothing there, and a site where nobody writes, are not listed', () => {
+     expect(find(dayOf([on(0, rivers, read([])), on(1, volcano)])).messages).toEqual([]);
+   });

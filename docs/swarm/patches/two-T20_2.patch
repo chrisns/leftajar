@@ -1,0 +1,179 @@
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/scripts/enforce-browser.ts b/extension/scripts/enforce-browser.ts
+--- a/extension/scripts/enforce-browser.ts	2026-12-22
++++ b/extension/scripts/enforce-browser.ts	2026-12-23
+@@ -11,7 +11,7 @@
+ import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
+ import { draftOf, openHome } from '../test/enforce/home.ts';
+ import { buildExtension } from './build.ts';
+-import { cloudgamePage, openSites, pressOurs, reads } from './made-up.ts';
++import { highOurs, cloudgamePage, openSites, pressOurs, reads } from './made-up.ts';
+ 
+ const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+ if (keep) mkdirSync(keep, { recursive: true });
+@@ -36,7 +36,9 @@
+ // ---- The sites ----
+ const plain = `<video id=v muted autoplay playsinline width=320></video><script>const c=document.createElement('canvas'),d=c.getContext('2d');let n=0;setInterval(()=>{d.fillStyle='hsl('+(n++%360)+' 70% 45%)';d.fillRect(0,0,300,150)},40);v.srcObject=c.captureStream(25);v.play()</script>`;
+ const essay = '<h1>My work</h1><textarea id=t rows=6 cols=60></textarea>';
+-const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : host.endsWith('youtube.com') ? plain : essay));
++// 10 pixels to the rem, as on YouTube: our boxes must not take their size from it.
++const small = '<style>html{font-size:62.5%}</style>';
++const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : small + (host.endsWith('youtube.com') ? plain : essay)));
+ 
+ // ---- Home ----
+ const home = await openHome(Date.now);
+@@ -168,6 +170,12 @@
+ 
+   // ---- The child's buttons ----
+   await go(page, hamsters);
++  await check('our strip keeps its size on a site with small sizes of its own', async () => {
++    await until('the buttons', 10, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out'));
++    const high = await highOurs(page, 'leftajar-strip', 'For school');
++    if (high < 43.5) throw new Error('the button is ' + high + ' high');
++    return high + ' high';
++  });
+   await check('For school: free from the press on', async () => {
+     await until('the buttons', 10, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out'));
+     await shot(page, 'strip');
+@@ -224,6 +232,11 @@
+     await typing.keyboard.type('XX');
+     equal([await typing.locator('#t').inputValue(), words.includes('Your words are safe'), await cover(homework), await homework.locator('#t').inputValue()], ['Hamsters sleep all day', true, '', 'The keep had four floors']);
+   });
++  await check('and Childline on the cover is as big as the rest', async () => {
++    const high = await highOurs(typing, 'leftajar-cover', 'Childline');
++    if (high < 26.5) throw new Error('the line is ' + high + ' high');
++    return high + ' high';
++  });
+   await check('a page that tears the cover down gets it back', async () => {
+     await typing.evaluate(() => { document.querySelector('leftajar-cover')!.remove(); document.body.inert = false; });
+     await pause(600);
+@@ -255,6 +268,8 @@
+   await check('My time: the child asks from it, with a reason, and reads the answer there', async () => {
+     const mine = await context.newPage();
+     await mine.goto(base + 'not-open.html');
++    await mine.getByRole('heading', { name: 'My time' }).waitFor();
++    equal(await mine.getByLabel('Say why, if you like').evaluate((e) => getComputedStyle(e, '::placeholder').color), 'rgb(82, 96, 109)');
+     await mine.getByLabel('Say why, if you like').fill('one more race');
+     await mine.getByRole('button', { name: 'Ask for 15 more minutes' }).click();
+     const ask = await until('it reaches home', 10, async () => (await control()).asks[0]?.ask);
+@@ -346,6 +361,7 @@
+     equal(found, [true, true, true, false, false, false, false]);
+     await go(more, cloudgame);
+     await more.getByText('Leftajar is not answering').waitFor({ timeout: 10_000 });
++    equal(await more.title(), await more.locator('h1').textContent()); // the tab says what the page says, never the site
+     await shot(more, 'not-open-no-worker');
+   });
+   await check('nothing went wrong at home, and no help page was ever sent', async () => {
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/scripts/made-up.ts b/extension/scripts/made-up.ts
+--- a/extension/scripts/made-up.ts	2026-12-22
++++ b/extension/scripts/made-up.ts	2026-12-23
+@@ -36,6 +36,15 @@
+   try { return find((await session.send('DOM.getDocument', { depth: -1, pierce: true })).root as Node, (n) => n.nodeName === name.toUpperCase()); } finally { await session.detach(); }
+ }
+ export const reads = async (page: Page, name: string): Promise<string> => { const n = await ours(page, name).catch(() => null); return n ? text(n) : ''; };
++/** How high one of our buttons or lines is, edge to edge. */
++export async function highOurs(page: Page, name: string, starts: string): Promise<number> {
++  const found = find((await ours(page, name))!, (n) => ['BUTTON', 'P'].includes(n.nodeName) && text(n).startsWith(starts));
++  if (!found) throw new Error('Nothing starts with ' + starts);
++  const session = await page.context().newCDPSession(page);
++  const { model } = await session.send('DOM.getBoxModel', { backendNodeId: found.backendNodeId });
++  await session.detach();
++  return model.border[5]! - model.border[1]!;
++}
+ /** A real press of the mouse in the middle of one of our buttons, or of a box to type in, by what it asks. */
+ export async function pressOurs(page: Page, name: string, label: string): Promise<void> {
+   const button = find((await ours(page, name))!, (n) => (n.nodeName === 'BUTTON' && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/src/enforce/our-page.ts b/extension/src/enforce/our-page.ts
+--- a/extension/src/enforce/our-page.ts	2026-12-22
++++ b/extension/src/enforce/our-page.ts	2026-12-23
+@@ -55,6 +55,8 @@
+   if (key === drawn || (document.activeElement instanceof HTMLInputElement && document.activeElement.value !== '')) return;
+   drawn = key;
+ 
++  const title = v.cover?.title ?? (!wanted ? 'My time' : mayGo ? 'This page should be open now' : 'This page cannot open just now');
++  document.title = title;
+   const status = statusLine();
+   const wants = v.cover?.ask ?? (wanted ? null : 'time');
+   const why = document.createElement('input');
+@@ -68,7 +70,7 @@
+   childline.append(link);
+   const parts: (HTMLElement | null | false)[] = [
+     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
+-    p(v.cover?.title ?? (!wanted ? 'My time' : mayGo ? 'This page should be open now' : 'This page cannot open just now'), 'h1'),
++    p(title, 'h1'),
+     v.cover ? p(v.cover.body) : null, v.opens ? p('It opens at ' + v.opens + '.') : null,
+     v.fun === null ? p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for finding out: ${v.trust}.`),
+     ...(v.cover?.buttons ?? []).map((b) => button(buttonWords[b], async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/src/enforce/page/box.ts b/extension/src/enforce/page/box.ts
+--- a/extension/src/enforce/page/box.ts	2026-12-22
++++ b/extension/src/enforce/page/box.ts	2026-12-23
+@@ -1,4 +1,6 @@
+-export const hardened = (css: string): string => ('all:initial;' + css).replaceAll(';', '!important;') + '!important';
++/** A rem is the site's, not ours: 10 pixels on YouTube, 18 on some. Ours is always 16. */
++const px = (css: string): string => css.replace(/([\d.]+)rem/g, (_, n: string) => Number(n) * 16 + 'px');
++export const hardened = (css: string): string => ('all:initial;' + px(css)).replaceAll(';', '!important;') + '!important';
+ const ours = new WeakSet<EventTarget>();
+ /**
+  * What a child types into a box of ours is not for the page to hear. Called before the page has run, so ours is the first listener on the
+@@ -20,12 +22,12 @@
+ export function el<K extends keyof HTMLElementTagNameMap>(name: K, text = '', css = ''): HTMLElementTagNameMap[K] {
+   const made = document.createElement(name);
+   made.textContent = text;
+-  made.style.cssText = css;
++  made.style.cssText = px(css);
+   return made;
+ }
+ /** Only a real press: a page must not press for the child. It says what happened, and never leaves a failure unspoken. */
+ export function button(label: string, job: () => Promise<string>, status: HTMLElement): HTMLButtonElement {
+-  const made = el('button', label, 'font:inherit;padding:.5rem 1rem;margin:.2rem;border:0;border-radius:.6rem;background:#1f6f63;color:#fff;cursor:pointer');
++  const made = el('button', label, 'font:inherit;padding:.625rem 1rem;margin:.2rem;border:0;border-radius:.6rem;background:#1f6f63;color:#fff;cursor:pointer');
+   made.addEventListener('click', (event) => {
+     if (!event.isTrusted) return;
+     made.disabled = true;
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/src/enforce/page/corner.ts b/extension/src/enforce/page/corner.ts
+--- a/extension/src/enforce/page/corner.ts	2026-12-22
++++ b/extension/src/enforce/page/corner.ts	2026-12-23
+@@ -46,7 +46,7 @@
+     if (!strip || !document.documentElement) return;
+     const { host, root } = box('leftajar-strip', 'inset:auto 1rem 1rem auto;padding:.4rem .8rem;border-radius:.8rem;background:#fbfaf7;font-size:16px;box-shadow:0 1px 8px #0006;max-width:20rem');
+     const status = statusLine();
+-    const time = el('button', '', 'all:unset;cursor:pointer;font-weight:600');
++    const time = el('button', '', 'all:unset;outline:revert;cursor:pointer;font-weight:600');
+     time.addEventListener('click', () => { this.#folded = !this.#folded; this.#draw(); });
+     this.#time = (text) => { time.textContent = text; };
+     this.#time(strip.time);
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/src/enforce/page/curtain.ts b/extension/src/enforce/page/curtain.ts
+--- a/extension/src/enforce/page/curtain.ts	2026-12-22
++++ b/extension/src/enforce/page/curtain.ts	2026-12-23
+@@ -61,7 +61,7 @@
+       area.setAttribute('aria-label', 'What you typed');
+       card.append(el('p', 'Your words are safe. You can copy them from here:', 'margin:1rem 0 .3rem'), area);
+     }
+-    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0;font-size:.9rem'));
++    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0'));
+     root.append(card);
+     this.#raise();
+   }
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/static/style.css b/extension/static/style.css
+--- a/extension/static/style.css	2026-12-22
++++ b/extension/static/style.css	2026-12-23
+@@ -15,5 +15,6 @@
+ input { display: block; width: 100%; max-width: 26rem; margin-top: .2rem; padding: .55rem .7rem; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--soft); border-radius: 8px; }
+ button { font: inherit; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; cursor: pointer; }
+ button.main { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
++::placeholder { color: var(--soft); opacity: 1; }
+ :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+ [role="status"] { min-height: 1.5em; font-weight: 600; }
+diff --color -ruN -x node_modules -x dist -x built -x build -x .git a/extension/test/enforce/own-sizes.test.ts b/extension/test/enforce/own-sizes.test.ts
+--- a/extension/test/enforce/own-sizes.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/extension/test/enforce/own-sizes.test.ts	2026-12-23
+@@ -0,0 +1,10 @@
++// A rem inside our boxes would be the site's: 10 pixels on YouTube. So none may reach the page.
++import { expect, test, vi } from 'vitest';
++import { el, hardened } from '../../src/enforce/page/box.ts';
++
++test('our sizes do not follow the site: every rem of ours is said as 16 pixels', () => {
++  vi.stubGlobal('document', { createElement: () => ({ style: {} }) });
++  expect(hardened('margin:1.2rem 0 0;font-size:.9rem')).toBe('all:initial!important;margin:19.2px 0 0!important;font-size:14.4px!important');
++  expect(el('div', '', 'padding:.5rem 1rem;min-height:1.5em').style.cssText).toBe('padding:8px 16px;min-height:1.5em');
++  vi.unstubAllGlobals();
++});

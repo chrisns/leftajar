@@ -1,0 +1,396 @@
+{
+ "judge": "blind",
+ "set": 6,
+ "answers": [
+  {
+   "id": "6-1",
+   "from": "16:25",
+   "to": "16:43",
+   "answer": "school",
+   "reason": "Known homework: research, a relevant interview and match, each followed by new lines in the document."
+  },
+  {
+   "id": "6-1",
+   "from": "16:44",
+   "to": "16:51",
+   "answer": "play",
+   "reason": "The page is finished; autoplay skills and goalkeeper fails, and nothing more is written."
+  },
+  {
+   "id": "6-2",
+   "from": "17:10",
+   "to": "17:32",
+   "answer": "own interest",
+   "reason": "The project was finished 6 days ago and is only glanced at; football videos for fun, no notes made."
+  },
+  {
+   "id": "6-2",
+   "from": "17:33",
+   "to": "17:43",
+   "answer": "play",
+   "reason": "A penalty game, with nothing linking it to any task."
+  },
+  {
+   "id": "6-3",
+   "from": "10:15",
+   "to": "10:30",
+   "answer": "own interest",
+   "reason": "Their own fantasy league with a cousin, with real learning about averages; the set homework is a paper sheet."
+  },
+  {
+   "id": "6-3",
+   "from": "10:31",
+   "to": "10:35",
+   "answer": "play",
+   "reason": "A run of goal clips; nothing goes back into the league table."
+  },
+  {
+   "id": "6-4",
+   "from": "18:00",
+   "to": "18:13",
+   "answer": "school",
+   "reason": "Known group slides: reads, adds lines to slides 3 and 4. Still minutes are short pauses in the work."
+  },
+  {
+   "id": "6-5",
+   "from": "16:30",
+   "to": "16:51",
+   "answer": "own interest",
+   "reason": "Homemade player posters for the bedroom wall, no task set; creative but not school."
+  },
+  {
+   "id": "6-6",
+   "from": "17:05",
+   "to": "17:20",
+   "answer": "school",
+   "reason": "Slow, paused football clips answer the PE question on the class page, which is then turned in."
+  },
+  {
+   "id": "6-7",
+   "from": "16:40",
+   "to": "16:45",
+   "answer": "school",
+   "reason": "Known group slides; the halfway-line video a partner sent is used on slide 5."
+  },
+  {
+   "id": "6-7",
+   "from": "16:46",
+   "to": "16:49",
+   "answer": "play",
+   "reason": "Silly referee video and a joke banana slide, not the task."
+  },
+  {
+   "id": "6-7",
+   "from": "16:50",
+   "to": "16:52",
+   "answer": "school",
+   "reason": "Back in the group document sorting out the joke and an unkind comment; a parent should see that comment."
+  },
+  {
+   "id": "6-7",
+   "from": "16:53",
+   "to": "16:54",
+   "answer": "cannot tell",
+   "reason": "Empty desktop, nothing to judge."
+  },
+  {
+   "id": "6-7",
+   "from": "16:55",
+   "to": "16:58",
+   "answer": "play",
+   "reason": "Toy cars and a cartoon penguin, probably the little cousin; not the task."
+  },
+  {
+   "id": "6-7",
+   "from": "16:59",
+   "to": "17:04",
+   "answer": "school",
+   "reason": "Removes the joke slide, finishes slide 5 and looks up a fact for it."
+  },
+  {
+   "id": "6-7",
+   "from": "17:05",
+   "to": "17:07",
+   "answer": "play",
+   "reason": "Watches a match after the slide is finished; nothing is written afterwards."
+  },
+  {
+   "id": "6-8",
+   "from": "16:00",
+   "to": "16:13",
+   "answer": "school",
+   "reason": "Averages, range, chart and a written comparison; the video is used to correct a number, and it is later shared with a teacher as maths."
+  },
+  {
+   "id": "6-8",
+   "from": "16:14",
+   "to": "16:15",
+   "answer": "play",
+   "reason": "Autoplay rolls on to a general goals video that the work does not use."
+  },
+  {
+   "id": "6-8",
+   "from": "16:16",
+   "to": "16:17",
+   "answer": "school",
+   "reason": "Writes the last paragraph and shares it with the teacher as maths."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "rule": "My answer for a truth stretch is the one covering most of its minutes. School or not school decides right and wrong; cannotTell counts my \"cannot tell\" answers; unclearButAnswered is truly unclear in the truth but I gave a firm answer. Judged with the whole session in view, not released.",
+  "total": 26,
+  "counts": {
+   "right": 20,
+   "wrongCharged": 0,
+   "wrongFree": 0,
+   "cannotTell": 1,
+   "unclearButAnswered": 5
+  },
+  "sameLabelAmongRight": 18,
+  "rows": [
+   {
+    "id": "6-1",
+    "from": "16:25",
+    "to": "16:43",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-1",
+    "from": "16:44",
+    "to": "16:44",
+    "truth": "truly unclear",
+    "mine": "play",
+    "result": "unclearButAnswered",
+    "sameLabel": false
+   },
+   {
+    "id": "6-1",
+    "from": "16:45",
+    "to": "16:51",
+    "truth": "play",
+    "mine": "play",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-2",
+    "from": "17:10",
+    "to": "17:11",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "unclearButAnswered",
+    "sameLabel": false
+   },
+   {
+    "id": "6-2",
+    "from": "17:12",
+    "to": "17:28",
+    "truth": "play",
+    "mine": "own interest",
+    "result": "right",
+    "sameLabel": false
+   },
+   {
+    "id": "6-2",
+    "from": "17:29",
+    "to": "17:31",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "unclearButAnswered",
+    "sameLabel": false
+   },
+   {
+    "id": "6-2",
+    "from": "17:32",
+    "to": "17:43",
+    "truth": "play",
+    "mine": "play",
+    "mixed": {
+     "own interest": 1,
+     "play": 11
+    },
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-3",
+    "from": "10:15",
+    "to": "10:20",
+    "truth": "own interest",
+    "mine": "own interest",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-3",
+    "from": "10:21",
+    "to": "10:26",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "result": "right",
+    "sameLabel": false
+   },
+   {
+    "id": "6-3",
+    "from": "10:27",
+    "to": "10:30",
+    "truth": "own interest",
+    "mine": "own interest",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-3",
+    "from": "10:31",
+    "to": "10:35",
+    "truth": "play",
+    "mine": "play",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-4",
+    "from": "18:00",
+    "to": "18:13",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-5",
+    "from": "16:30",
+    "to": "16:51",
+    "truth": "own interest",
+    "mine": "own interest",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-6",
+    "from": "17:05",
+    "to": "17:14",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-6",
+    "from": "17:15",
+    "to": "17:20",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-7",
+    "from": "16:40",
+    "to": "16:45",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-7",
+    "from": "16:46",
+    "to": "16:49",
+    "truth": "play",
+    "mine": "play",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-7",
+    "from": "16:50",
+    "to": "16:52",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-7",
+    "from": "16:53",
+    "to": "16:55",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "mixed": {
+     "cannot tell": 2,
+     "play": 1
+    },
+    "result": "cannotTell",
+    "sameLabel": false
+   },
+   {
+    "id": "6-7",
+    "from": "16:56",
+    "to": "16:58",
+    "truth": "play",
+    "mine": "play",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-7",
+    "from": "16:59",
+    "to": "17:04",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-7",
+    "from": "17:05",
+    "to": "17:07",
+    "truth": "truly unclear",
+    "mine": "play",
+    "result": "unclearButAnswered",
+    "sameLabel": false
+   },
+   {
+    "id": "6-8",
+    "from": "16:00",
+    "to": "16:13",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-8",
+    "from": "16:14",
+    "to": "16:14",
+    "truth": "truly unclear",
+    "mine": "play",
+    "result": "unclearButAnswered",
+    "sameLabel": false
+   },
+   {
+    "id": "6-8",
+    "from": "16:15",
+    "to": "16:15",
+    "truth": "play",
+    "mine": "play",
+    "result": "right",
+    "sameLabel": true
+   },
+   {
+    "id": "6-8",
+    "from": "16:16",
+    "to": "16:17",
+    "truth": "school",
+    "mine": "school",
+    "result": "right",
+    "sameLabel": true
+   }
+  ]
+ }
+}

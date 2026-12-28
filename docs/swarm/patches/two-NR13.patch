@@ -1,0 +1,33 @@
+diff -urN -x node_modules -x dist -x build base/rules/test/properties.test.ts NR13/rules/test/properties.test.ts
+--- base/rules/test/properties.test.ts	2026-12-22
++++ NR13/rules/test/properties.test.ts	2026-12-23
+@@ -64,9 +64,11 @@
+   if (!v.shut) expect(v.uses).toBe(v.trustLeft > 0 ? 'trust' : 'school');
+ });
+ 
+-always('open play always has a deadline, still to come and within the day', 3000, (q) => {
++always('fun and button time have a deadline unless homework stays free, still to come and within the day', 3000, (q) => {
+   const v = decide(q);
+-  if (v.uses !== 'fun') return;
++  if (v.uses !== 'fun' && v.uses !== 'trust') return;
++  const staysFree = v.uses === 'trust' && q.claim?.button === 'for-school' && q.rules.schoolPastTrust === 'stays-free';
++  if (staysFree) return expect(v.deadline).toBeNull();
+   expect(v.deadline).not.toBeNull();
+   expect(ms(v.deadline!)).toBeGreaterThan(ms(q.now));
+   expect(ms(v.deadline!) - ms(q.now)).toBeLessThanOrEqual((v.funLeft + v.trustLeft) * 1000);
+diff -urN -x node_modules -x dist -x build base/rules/test/worked.test.ts NR13/rules/test/worked.test.ts
+--- base/rules/test/worked.test.ts	2026-12-22
++++ NR13/rules/test/worked.test.ts	2026-12-23
+@@ -162,7 +162,11 @@
+     const v = decide(question);
+     expect([v.shut ?? 'open', v.uses]).toEqual([answer, uses]);
+     const at = (moment: string | null | undefined) => moment && Date.parse(moment);
+-    if (more.stops !== undefined) expect(at(stopsAt(question)?.at ?? null)).toBe(at(more.stops));
++    if (more.stops !== undefined) {
++      expect(at(stopsAt(question)?.at ?? null)).toBe(at(more.stops));
++      // The page stops itself by this one, which homework does not have.
++      expect(at(v.deadline)).toBe(uses === 'school' ? null : at(more.stops));
++    }
+     if (more.opens !== undefined) expect(at(opensAt(question))).toBe(at(more.opens));
+     if (more.left !== undefined) expect(v.funLeft).toBe(more.left * 60);
+     if (more.trust !== undefined) expect(v.trustLeft).toBe(more.trust * 60);

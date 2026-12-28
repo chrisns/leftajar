@@ -1,0 +1,54 @@
+--- a/extension/src/gaps.ts
++++ b/extension/src/gaps.ts
+@@ -31,7 +31,9 @@
+   }
+   if (to - at > jitterMs) found.push({ from: at, to, reason: 'failed' });
+   else if (found.length > 0) found.at(-1)!.to = to;
+-  return found.filter((g) => g.to - g.from > jitterMs);
++  // A clock put right looks just like sleep. So never days of it: past the limit we say nothing, and the server shows 'no-word'.
++  return found.filter((g) => g.to - g.from > jitterMs)
++    .map((g) => (g.reason === 'not-in-use' ? { ...g, to: Math.min(g.to, g.from + longestGapMs) } : g));
+ }
+ 
+ type Tools = { state: State; shelf: Shelf; stamp: (ms: number) => string; problem: (what: string) => void };
+--- a/extension/test/minutes.test.ts
++++ b/extension/test/minutes.test.ts
+@@ -92,7 +92,7 @@
+   await l.pass(3);
+   for (const m of l.server.minutes) for (const w of m.windows) if (w.pictured) expect(Math.abs(Date.parse(w.picture.takenAt) - Date.parse(m.at))).toBeLessThan(60_000);
+   expect(l.server.minutes.length).toBeGreaterThanOrEqual(3);
+-  expect(l.gaps).toEqual(['not-in-use 540']);
++  expect(l.gaps).toEqual(['not-in-use 360']); // nine hours, and it says so for six
+ });
+ 
+ it('calls it sleep when the lid shut halfway through a minute that never came back', async () => {
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -75,6 +75,27 @@
+   expect(l.server.minutes).toHaveLength(before + 1);
+ });
+ 
++it('calls no more than six hours of a jump not in use, since it may be the clock put right', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(3);
++  l.server.gaps.clear();
++  const before = l.server.minutes.length;
++  const jumped = l.now();
++  l.online = false;
++  l.wrongBy = 3 * 24 * 3_600_000;
++  l.chrome.alarm!.scheduledTime = l.now(); // it was due long ago, so it rings at once
++  await l.ring();
++  await l.pass(2);
++  const [gap, ...more] = [...l.shelf.kept.values()].map((kept) => kept.gap);
++  expect(more).toEqual([]);
++  expect(gap!.reason).toBe('not-in-use');
++  expect(Math.abs(Date.parse(gap!.from) - jumped)).toBeLessThan(65_000);
++  expect(Date.parse(gap!.to) - Date.parse(gap!.from)).toBe(6 * 3_600_000);
++  expect(l.shelf.minutes.size).toBe(3);
++  expect(l.server.minutes).toHaveLength(before);
++});
++
+ it('does not explain time when the browser was shut, and carries on after a restart', async () => {
+   const l = await new Laptop().joined();
+   l.chrome.open(homework);

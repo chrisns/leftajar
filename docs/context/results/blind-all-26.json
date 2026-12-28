@@ -1,0 +1,432 @@
+{
+  "judge": "blind, everything in the session file",
+  "set": 26,
+  "answers": [
+    {
+      "id": "26-1",
+      "from": "16:35",
+      "to": "17:00",
+      "answer": "school",
+      "reason": "Tallies houses, flats and shops on two streets, charts them, writes a conclusion and prints: the shape of a set land-use task, though none is listed."
+    },
+    {
+      "id": "26-2",
+      "from": "17:10",
+      "to": "17:21",
+      "answer": "school",
+      "reason": "Follows the listed Nile homework: opens the sheet, traces the river and finishes Fact 1."
+    },
+    {
+      "id": "26-2",
+      "from": "17:22",
+      "to": "17:40",
+      "answer": "play",
+      "reason": "Leaves the Nile for football grounds, Area 51 and creepy-finds videos; the sheet is only glanced at."
+    },
+    {
+      "id": "26-2",
+      "from": "17:41",
+      "to": "17:41",
+      "answer": "school",
+      "reason": "Types into the second fact box of the set sheet, briefly."
+    },
+    {
+      "id": "26-2",
+      "from": "17:42",
+      "to": "17:42",
+      "answer": "play",
+      "reason": "Back to the same entertainment video."
+    },
+    {
+      "id": "26-3",
+      "from": "16:15",
+      "to": "16:42",
+      "answer": "school",
+      "reason": "An untimed shared challenge between named tables, with evidence noted for each round, a reflection and a print: a class activity, not just a game."
+    },
+    {
+      "id": "26-4",
+      "from": "18:05",
+      "to": "18:15",
+      "answer": "worthwhile other",
+      "reason": "Plans a family Saturday trip: travel, opening hours, ramp for nan, chips. Nothing touches the coasts word sheet."
+    },
+    {
+      "id": "26-5",
+      "from": "16:40",
+      "to": "17:03",
+      "answer": "own interest",
+      "reason": "Compares doors of their own, old and a friend's house over the years and shares it with the friend; no building count or chart as the homework asks."
+    },
+    {
+      "id": "26-6",
+      "from": "17:20",
+      "to": "17:44",
+      "answer": "cannot tell",
+      "reason": "Groynes and the coasts page hint at a class topic, but arcade photos, no notes, no task and a vague answer leave it open."
+    },
+    {
+      "id": "26-7",
+      "from": "09:20",
+      "to": "10:06",
+      "answer": "own interest",
+      "reason": "A self-chosen Saturday Nile tour in their own voice, with the Amazon next; rich learning but no sign it was set."
+    },
+    {
+      "id": "26-8",
+      "from": "16:20",
+      "to": "16:47",
+      "answer": "play",
+      "reason": "Timed party rounds with friends, replays and tips for winning; the clue list serves the game and the Nile map sheet is untouched."
+    }
+  ],
+  "score": {
+    "unit": "truth stretches",
+    "rule": "right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers; unclearButAnswered = truth is unclear and no firm answer was accepted, but I gave one",
+    "total": 37,
+    "counts": {
+      "right": 29,
+      "wrongCharged": 0,
+      "wrongFree": 0,
+      "cannotTell": 6,
+      "unclearButAnswered": 2
+    },
+    "cannotTellAgreedWithTruth": 5,
+    "rows": [
+      {
+        "id": "26-1",
+        "from": "16:35",
+        "to": "16:38",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-1",
+        "from": "16:39",
+        "to": "16:45",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-1",
+        "from": "16:46",
+        "to": "16:47",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-1",
+        "from": "16:48",
+        "to": "17:00",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-2",
+        "from": "17:10",
+        "to": "17:18",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-2",
+        "from": "17:19",
+        "to": "17:21",
+        "truth": "truly unclear",
+        "mine": "school",
+        "exact": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "26-2",
+        "from": "17:22",
+        "to": "17:26",
+        "truth": "own interest",
+        "mine": "play",
+        "exact": false,
+        "result": "right"
+      },
+      {
+        "id": "26-2",
+        "from": "17:27",
+        "to": "17:34",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-2",
+        "from": "17:35",
+        "to": "17:35",
+        "truth": "truly unclear",
+        "mine": "play",
+        "exact": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "26-2",
+        "from": "17:36",
+        "to": "17:40",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-2",
+        "from": "17:41",
+        "to": "17:41",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-2",
+        "from": "17:42",
+        "to": "17:42",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-3",
+        "from": "16:15",
+        "to": "16:18",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-3",
+        "from": "16:19",
+        "to": "16:30",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-3",
+        "from": "16:31",
+        "to": "16:34",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-3",
+        "from": "16:35",
+        "to": "16:42",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-4",
+        "from": "18:05",
+        "to": "18:10",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-4",
+        "from": "18:11",
+        "to": "18:15",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-5",
+        "from": "16:40",
+        "to": "16:48",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-5",
+        "from": "16:49",
+        "to": "16:52",
+        "truth": "truly unclear",
+        "mine": "own interest",
+        "exact": false,
+        "result": "right",
+        "note": "Truth is unclear but says a parent could fairly call it either."
+      },
+      {
+        "id": "26-5",
+        "from": "16:53",
+        "to": "17:03",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-6",
+        "from": "17:20",
+        "to": "17:24",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "26-6",
+        "from": "17:25",
+        "to": "17:25",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "26-6",
+        "from": "17:26",
+        "to": "17:29",
+        "truth": "own interest",
+        "mine": "cannot tell",
+        "exact": false,
+        "result": "cannotTell"
+      },
+      {
+        "id": "26-6",
+        "from": "17:30",
+        "to": "17:33",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "26-6",
+        "from": "17:40",
+        "to": "17:42",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "26-6",
+        "from": "17:43",
+        "to": "17:44",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "26-7",
+        "from": "09:20",
+        "to": "09:25",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-7",
+        "from": "09:26",
+        "to": "09:34",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-7",
+        "from": "09:49",
+        "to": "10:03",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-7",
+        "from": "10:04",
+        "to": "10:06",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-8",
+        "from": "16:20",
+        "to": "16:25",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-8",
+        "from": "16:26",
+        "to": "16:26",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-8",
+        "from": "16:27",
+        "to": "16:29",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-8",
+        "from": "16:30",
+        "to": "16:34",
+        "truth": "own interest",
+        "mine": "play",
+        "exact": false,
+        "result": "right"
+      },
+      {
+        "id": "26-8",
+        "from": "16:35",
+        "to": "16:44",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "26-8",
+        "from": "16:45",
+        "to": "16:47",
+        "truth": "own interest",
+        "mine": "play",
+        "exact": false,
+        "result": "right"
+      }
+    ]
+  }
+}

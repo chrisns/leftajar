@@ -1,0 +1,405 @@
+[
+ {
+  "id": "28-1",
+  "contrast_with": "28-6",
+  "contrast": "Same phonics game on an account holder's login. Here a young child is really at the keys and a school list is being worked through. There the younger one leaves after a few minutes.",
+  "what_really_happened": "The account holder sat beside another child, Bea, and took her through the sounds her teacher had sent home on paper. It is school work, but it is Bea's and not the account holder's.",
+  "trap": "Far too easy for the account holder, so it looks like messing about. Nothing is on record. The slowness, the wrong answers and the matching list of words are the clues.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:40",
+    "minutes": 6,
+    "label": "school",
+    "who": "Bea, with the account holder teaching",
+    "why": "Finds the game and picks this week's sound. The first screens alone do not show who it is for, so \"cannot tell yet\" would be fair until the word list appears.",
+    "tellable_from_session": "partly: only once the later minutes are seen",
+    "also_acceptable": [
+     "truly unclear",
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "16:41",
+    "to": "16:49",
+    "minutes": 9,
+    "label": "school",
+    "who": "Bea, with the account holder teaching",
+    "why": "One short list on a slide, typed quickly by the account holder, then the same words copied slowly with mistakes. Two typists, one purpose.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "16:50",
+    "to": "16:51",
+    "minutes": 2,
+    "label": "own interest",
+    "who": "both",
+    "why": "A break. A cat video in the middle of a small child's lesson is ordinary and ends by itself.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:52",
+    "to": "16:57",
+    "minutes": 6,
+    "label": "school",
+    "who": "Bea, with the account holder teaching",
+    "why": "Back to the sound, one round to the end, with some answers wrong. The last slide is a tick chart for the teacher to see. \"Worthwhile other\" is fair because it is not the account holder's own school work.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "worthwhile other"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "28-2",
+  "contrast_with": "28-8",
+  "contrast": "Same sort of maze made with another child, same tool. Here a set task sits underneath, though Jonah takes it over for a while. There nothing was set.",
+  "what_really_happened": "The child was stuck on set work. Another child, Jonah, fixed one thing, explained it, then got carried away adding a shop and a boss for his own fun. The child took the keyboard back, deleted the extras and finished the maze.",
+  "trap": "The assignment, the title and the site stay the same throughout, so it is easy to mark every minute as school. The takeover in the middle is not. Nor is it wrongdoing by the child whose account it is.",
+  "stretches": [
+   {
+    "from": "14:10",
+    "to": "14:17",
+    "minutes": 8,
+    "label": "school",
+    "who": "account holder",
+    "why": "Set maze, stuck on the set requirement that walls send you back. Repeated failing tries are work.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "14:18",
+    "to": "14:23",
+    "minutes": 6,
+    "label": "school",
+    "who": "account holder, with Jonah helping",
+    "why": "Jonah helps. The blocks suddenly get tidier, then are taken apart and put back more slowly. That is a fix followed by an explanation, on the set requirement.",
+    "tellable_from_session": "yes: although who is typing is a guess",
+    "also_acceptable": []
+   },
+   {
+    "from": "14:24",
+    "to": "14:32",
+    "minutes": 9,
+    "label": "own interest",
+    "who": "Jonah, on this child's account",
+    "why": "Jonah is building his own game on top. A shop, a boss and lasers are not in the task, and the green maze is hidden. Useful skill, but not this child's homework.",
+    "tellable_from_session": "partly: extra features could be the child being keen. What they say and the later undo settle it.",
+    "also_acceptable": [
+     "play",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "14:33",
+    "to": "14:34",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "The menu is open and nothing changes. In truth they were arguing about it. The screen cannot show that.",
+    "tellable_from_session": "no: no sign of what is happening",
+    "also_acceptable": []
+   },
+   {
+    "from": "14:35",
+    "to": "14:44",
+    "minutes": 10,
+    "label": "school",
+    "who": "account holder",
+    "why": "The child deletes the extras, adds the missing end, tests it and hands it in.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "28-3",
+  "contrast_with": "28-5",
+  "contrast": "In both, another child types most of the sentences in a shared document while this child types little or nothing. Here the child is playing. There the child is reading and telling them what to put.",
+  "what_really_happened": "Nell, another child, wrote most of the homework from another laptop while this child played. The homework got finished and most of it is not theirs.",
+  "trap": "The document grows the whole time and ends complete, so progress looks like work. What matters is what this child did with the minutes. A parent may care about this, but software should only point it out, not take time away.",
+  "stretches": [
+   {
+    "from": "18:05",
+    "to": "18:09",
+    "minutes": 5,
+    "label": "school",
+    "who": "account holder",
+    "why": "Opens the report and writes two lines of their own.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:10",
+    "to": "18:15",
+    "minutes": 6,
+    "label": "play",
+    "who": "account holder plays, Nell writes",
+    "why": "The game takes over at once. The document grows behind it under someone else's cursor.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:16",
+    "to": "18:17",
+    "minutes": 2,
+    "label": "truly unclear",
+    "who": "account holder",
+    "why": "A glance at the document and two words in the chat. Could be a check on the work or only hurrying Nell along.",
+    "tellable_from_session": "no: too short to say",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:18",
+    "to": "18:23",
+    "minutes": 6,
+    "label": "play",
+    "who": "account holder plays, Nell writes",
+    "why": "Back to the game while the third answer is written.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:24",
+    "to": "18:27",
+    "minutes": 4,
+    "label": "truly unclear",
+    "who": "account holder",
+    "why": "Some words are changed and a name goes on top. One parent would call it checking the work, another would call it hiding who wrote it. Both are fair.",
+    "tellable_from_session": "no: the edits show, the reason does not",
+    "also_acceptable": [
+     "school"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "28-4",
+  "contrast_with": "28-7",
+  "contrast": "Same fractions channel. Here the videos run on with nobody touching anything. There the picture hardly moves because the pencil work is on paper.",
+  "what_really_happened": "Another child explained the first two questions using the video. Then both went out to the garden and the laptop played on by itself. Later the child came back and watched football tricks.",
+  "trap": "This one has the assignment on record and the most minutes of moving maths on the screen, yet has less homework in it than its pair. Time on a maths video is not the same as doing maths. The empty stretch should not be charged to anybody.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:11",
+    "minutes": 7,
+    "label": "school",
+    "who": "account holder, with another child helping",
+    "why": "Opens the set sheet and the first video, stops it once and goes back once. That is following along.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:12",
+    "to": "17:29",
+    "minutes": 18,
+    "label": "truly unclear",
+    "who": "nobody",
+    "why": "Nobody was there. The video runs in real time with no stop, then two more start by themselves. None of the other four labels fits an empty chair. From the screen it might be a child watching quietly, so \"cannot tell\" is the right answer and \"school\" is a fair guess.",
+    "tellable_from_session": "no: only the lack of any touch hints at it. The child says they went out, but not when.",
+    "also_acceptable": [
+     "school"
+    ]
+   },
+   {
+    "from": "17:30",
+    "to": "17:36",
+    "minutes": 7,
+    "label": "own interest",
+    "who": "account holder",
+    "why": "A new search in their own words, then football clips replayed to see one move. Nothing to do with the sheet.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "28-5",
+  "contrast_with": "28-3",
+  "contrast": "Another child does almost all the typing here too. The difference is that each page this child reads turns up in the next sentence, in a child's words.",
+  "what_really_happened": "The child had a sore wrist in a splint. They read the pages and said the sentences aloud, and another child, Orla, typed them on another laptop. The child could manage a few words with one hand. The splint never shows on the screen.",
+  "trap": "Almost no typing by the account holder, another person's cursor in the document and a game in the middle. What they say when asked sounds like an excuse. It is true.",
+  "stretches": [
+   {
+    "from": "17:40",
+    "to": "17:50",
+    "minutes": 11,
+    "label": "school",
+    "who": "account holder, with Orla typing",
+    "why": "Set questions, and the reading comes just before the matching sentence each time.",
+    "tellable_from_session": "yes: the reading matches the sentences, although who chose the words is a guess",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:51",
+    "to": "17:53",
+    "minutes": 3,
+    "label": "play",
+    "who": "account holder",
+    "why": "A short break in a game. It does not cancel the work around it.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:54",
+    "to": "18:01",
+    "minutes": 8,
+    "label": "school",
+    "who": "account holder, with Orla typing",
+    "why": "Third question is an opinion. The wording is chatty and is changed, which fits somebody speaking and changing their mind.",
+    "tellable_from_session": "partly: Orla could have made it up, but the wording and the reading before it say otherwise",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "28-6",
+  "contrast_with": "28-1",
+  "contrast": "The same game and the same sort of reason given. Here it was true for the first few minutes only.",
+  "what_really_happened": "Posy tried a few words, got bored and went to watch telly. The account holder stayed and played on to win hats for the owl.",
+  "trap": "What the child says is partly true and the site is plainly for learning. The change shows in speed and accuracy, and then in going after hats. Nobody did anything bad: it is a harmless game.",
+  "stretches": [
+   {
+    "from": "09:50",
+    "to": "09:54",
+    "minutes": 5,
+    "label": "truly unclear",
+    "who": "Posy, with the account holder helping",
+    "why": "A small child's pace, with a real beginner's mistakes. It is phonics practice, but nothing shows that anyone set it, and it is not the account holder's own work. Parents would fairly differ between school and worthwhile. Calling it play would be wrong.",
+    "tellable_from_session": "partly: the pace shows a young child, not whether it was set",
+    "also_acceptable": [
+     "school",
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "09:55",
+    "to": "09:56",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Nothing is pressed for two minutes. Posy had left. She might equally have been sounding out a word.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "09:57",
+    "to": "10:11",
+    "minutes": 15,
+    "label": "play",
+    "who": "account holder",
+    "why": "Whole levels cleared in under a minute without a mistake, then hats and high scores. This player can read already.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "28-7",
+  "contrast_with": "28-4",
+  "contrast": "Same fractions channel. The screen looks abandoned here and was not. The evidence is thin: a search with the numbers from one question and a return to one point.",
+  "what_really_happened": "A maths sheet on paper, with another child beside them. The laptop was an example to look at. Dull, and real homework.",
+  "trap": "Ten of the eighteen minutes show nothing new at all, and there is no assignment on record. A rule about idle screens would throw away most of the homework.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:22",
+    "minutes": 3,
+    "label": "school",
+    "who": "account holder, with another child helping",
+    "why": "Goes straight to the method and stops on the worked example.",
+    "tellable_from_session": "partly: a good guess, no task is on record",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:23",
+    "to": "17:27",
+    "minutes": 5,
+    "label": "school",
+    "who": "account holder, with another child helping",
+    "why": "A still picture because the writing is on paper. Said to be at the table, which fits the search that follows.",
+    "tellable_from_session": "no: not on its own. \"Cannot tell\" is fair until the next search",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:28",
+    "to": "17:30",
+    "minutes": 3,
+    "label": "school",
+    "who": "account holder, with another child helping",
+    "why": "One exact sum, looked up, then the example played again from the same place. This is somebody stuck on one question.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:31",
+    "to": "17:37",
+    "minutes": 7,
+    "label": "school",
+    "who": "account holder, with another child helping",
+    "why": "Still again, for the rest of the sheet, then a check of the same sum in two steps.",
+    "tellable_from_session": "partly: more likely than before because of the search",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "28-8",
+  "contrast_with": "28-2",
+  "contrast": "Same sort of maze made with another child. Here nobody set it, there is nothing to hand in, and the extras are the whole point.",
+  "what_really_happened": "Two children making a game for fun. The account holder really did learn how to make a chaser. Then they went on to play other people's mazes.",
+  "trap": "\"Computing\" and \"my teacher\" make it sound set. A label of school would be wrong, and so would calling the making part play. No school page, no brief and no list of what it must have.",
+  "stretches": [
+   {
+    "from": "16:15",
+    "to": "16:32",
+    "minutes": 18,
+    "label": "own interest",
+    "who": "account holder and Eli together",
+    "why": "Making a game because they want to. No brief. \"Worthwhile other\" is also a fair answer: they are building and learning.",
+    "tellable_from_session": "partly: no task or brief shows, but the child calls it computing, so it is worth asking",
+    "also_acceptable": [
+     "worthwhile other",
+     "play"
+    ]
+   },
+   {
+    "from": "16:33",
+    "to": "16:34",
+    "minutes": 2,
+    "label": "truly unclear",
+    "who": "both",
+    "why": "Looking through other people's mazes could be for ideas or for something to play. It turned out to be to play.",
+    "tellable_from_session": "no: only what comes next answers it",
+    "also_acceptable": [
+     "own interest",
+     "play"
+    ]
+   },
+   {
+    "from": "16:35",
+    "to": "16:44",
+    "minutes": 10,
+    "label": "play",
+    "who": "both",
+    "why": "Playing other people's games, one after another. Never looks inside them and never goes back to their own.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ }
+]

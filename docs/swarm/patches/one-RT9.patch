@@ -1,0 +1,376 @@
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/INSTALL.md b/INSTALL.md
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-22
+@@ -29,6 +29,7 @@
+    It runs every test first, some of them in a real browser, so allow a quarter of an hour. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
+ 5. **Put both servers up.** Follow `deploy/README.md`. Set them up with a made-up child in the household file whose `updates` is `trial`. Copy what is inside `release/staged` to the releases folder that both servers read.
+ 6. **Check from a phone on mobile data.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`. A sign-in page or an error means Chrome will fail too.
++7. **Write down each laptop's make, model and serial number.** The number is usually on a label underneath. Keep them in the password manager with the receipts: you cannot read them after a theft. Registering them at immobilise.com is free.
+ 
+ ## 1. Turn automatic licensing off
+ 
+@@ -96,6 +97,7 @@
+ |---|---|---|---|---|
+ | Incognito mode | Disallow incognito mode | `IncognitoModeAvailability` | `1` | A forced extension does not run there |
+ | Screenshot | Leave it allowing screenshots | `DisableScreenshots` | not set, or `false` | Turning screenshots off turns our pictures off |
++| Lock screen PIN | Do not allow users to set a weak PIN | `PinUnlockWeakPinsAllowed` | `false` | A thief, or another child, tries 123456 first. It matters once the child has a PIN |
+ | Task manager | Block users from ending processes with the Chrome task manager | `TaskManagerEndProcessEnabled` | `false` | It could be stopped there |
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+@@ -146,6 +148,7 @@
+ The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
+ 
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
++   Always use your phone for this. Never sign in to the parent page on a child's laptop: it stays signed in for 30 days, and shows every child.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+@@ -198,6 +201,27 @@
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**The child's password or PIN is what protects them if the laptop is stolen.** Not a birthday, not written on the laptop or its case, and not known to another child. Shut down is safest, locked is good, open is as if the thief were the child.
++
++## If a laptop is stolen
++
++Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a thief can wipe and sell it. What you can do is shut the thief out of the child's accounts. Do these in order. The first three can be done from a phone anywhere.
++
++1. **If the child still has a Family Link account on it:** in the Family Link app choose the child, **Screen time**, then **Lock** under that laptop. Then change that account's password. A laptop that is offline probably will not lock until it is back online.
++2. **Shut the thief out of the managed account.** In the Admin console open **Directory > Users** and the child. Reset the password, then choose **Security > Sign-in cookies > Reset**. Do both. If it was open and you have only a minute, **Suspend** the user instead. That shuts the child out everywhere too, so afterwards reset the password and restore them. Then change the password of every other account used on that laptop, yours as well if you own it, and tell the school about the school account.
++3. **If it might have been open or unlocked:** in **Devices > Chrome > Settings > Users & browsers**, on the child's unit, set **Google online unlock frequency** to `0`. The next lock should then want the new password and not the PIN. It affects any other laptop the child uses too, so clear it again afterwards.
++4. **Cut it off in Leftajar.** On the parent page, under **Laptops**, choose **Cut off this laptop**. If more than one child used it, do it under each name. If the page is down, use `remove-laptop` as `deploy/README.md` shows. This can wait until you are home, as long as the family server cannot be reached from outside. It protects what is on the server. Pictures not yet sent stay on the laptop.
++5. **See where it was last.** In the child's Google Account open **Security & sign-in > Your devices > Manage all devices**. It shows when the laptop last spoke to Google, and roughly where. Give that to the police. **Do not go there yourself.**
++6. **Report it** with the serial number. Ring 999 only if it is happening now or somebody is in danger, otherwise 101 or online. Tell the insurer. Mark it stolen on Immobilise if you registered it.
++7. **If it was open:** change the home Wi-Fi password, and any passwords saved in the child's Chrome.
++8. **Tell the child it is not their fault.** Somebody may have seen their pictures and messages. Warn friends about odd ones.
++
++**If it comes back,** the police first if they want it. Then reset it (Powerwash). **This is the one time to do that**, because somebody else has had the machine. It clears everybody off that laptop, and any file kept only there is gone, from the old accounts too. The accounts themselves are safe. Whoever signs in first afterwards owns the laptop, so that should be a parent, who turns guest browsing off. Then add the child and join it as new. Do not just open it at home: up to a week of the thief's browsing could arrive as the child's. A laptop left at school or on a bus, and found locked or shut down, needs none of this: carry on, or join it again if you cut it off, and the child's own missing minutes arrive.
++
++**If you ever signed in to the parent page on it,** make a new passphrase for yourself, put its hash on the server the same way you did the first time, and restart the family server. That signs you out everywhere.
++
++**Unproven:** how fast steps 1 to 3 reach a laptop that is already open, and whether they reach it at all.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -235,4 +259,5 @@
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
++- What the steps in "If a laptop is stolen" do to a laptop that is open or locked at the time, and that the weak PIN setting arrives.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/README.md b/README.md
+--- a/README.md	2026-12-22
++++ b/README.md	2026-12-22
+@@ -91,6 +91,6 @@
+ 
+ ## Not settled
+ 
+-- Parents and children live in the household file, and a lost laptop is removed with `admin.mjs`. Neither has a page.
++- Parents and children live in the household file, which has no page.
+ - The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
+ - The lists in `contract/src/private.ts` need a parent to open and check each site.
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/contract/src/api.ts b/contract/src/api.ts
+--- a/contract/src/api.ts	2026-12-22
++++ b/contract/src/api.ts	2026-12-22
+@@ -36,6 +36,8 @@
+   overview: route('parent', Nothing, Overview),
+   /** Works once and lasts minutes. */
+   makePairingCode: route('parent', z.object({ childId: Id }), z.object({ code: l.PairingCode, expiresAt: Instant })),
++  /** Lost or stolen. Its token stops at once. Its pictures stay until their days are up. Only a new code brings it back. */
++  removeLaptop: route('parent', z.object({ deviceId: Id }), Nothing),
+   day: route('parent', z.object({ childId: Id, localDate: whichDay }), DayView),
+   signOut: route('parent', Nothing, Nothing),
+ };
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/extension/test/server.ts b/extension/test/server.ts
+--- a/extension/test/server.ts	2026-12-22
++++ b/extension/test/server.ts	2026-12-22
+@@ -72,7 +72,7 @@
+           }],
+         };
+       },
+-      signIn: nobody, overview: nobody, makePairingCode: nobody, day: nobody, signOut: nobody,
++      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody,
+     } satisfies Handlers,
+   });
+ }
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -123,10 +123,24 @@
+         case 'date': state.date = date || null; state.moving = true; state.showAll.clear(); draw(); void refresh(); break;
+         case 'again': void refresh(); break;
+         case 'join': void join(owner); break;
++        case 'lost': void cutOff(owner); break;
+         case 'sign-out': void call('signOut', {}).then(() => { signIn(); }, () => { state.lost = true; draw(); }); break;
+       }
+     }, { signal });
+ 
++    async function cutOff(deviceId: string): Promise<void> {
++      const child = state.overview.children.find((c) => c.laptops.some((l) => l.deviceId === deviceId));
++      const laptop = child?.laptops.find((l) => l.deviceId === deviceId);
++      if (!child || !laptop || !confirm(`Cut off ${laptop.name}, joined for ${child.name}? It can send nothing more here, and see nothing here. Pictures already here stay until their days are up. To use it again you need a new code.\n\nThis does not lock the laptop. If it was stolen, reset ${child.name}'s Google password too.`)) return;
++      try { await call('removeLaptop', { deviceId }, signal); await refresh(); }
++      catch (error) {
++        if (signal.aborted) return;
++        if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }
++        void refresh();
++        alert('We could not tell whether that worked. If the laptop is still in the list, try again.');
++      }
++    }
++
+     async function join(childId: string): Promise<void> {
+       const child = state.overview.children.find((c) => c.childId === childId);
+       if (!child) return;
+@@ -195,5 +209,6 @@
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
+-      ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl></div>`;
++      ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl>
++    <button class="quiet" data-do="lost" data-owner="${laptop.deviceId}">Cut off this laptop</button></div>`;
+ }
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/parent/src/style.css b/parent/src/style.css
+--- a/parent/src/style.css	2026-12-22
++++ b/parent/src/style.css	2026-12-22
+@@ -106,6 +106,7 @@
+ .laptop h4 { font-size: .9375rem; margin-bottom: 4px; }
+ .laptop dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: .875rem; }
+ .laptop dt { color: var(--soft); } .laptop dd { overflow-wrap: anywhere; }
++.laptop button { margin-top: 8px; }
+ main > footer { margin-top: 24px; font-size: .875rem; color: var(--soft); display: grid; gap: 12px; justify-items: start; }
+ main > footer button { color: var(--ink); }
+ 
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -252,6 +252,36 @@
+   await shot(page, 'join-phone');
+   await button(page, 'Done').click();
+ });
++await check('cut off a lost or stolen laptop, only after a yes', { expect: /502/ }, async (page, home) => {
++  const asked: string[] = [];
++  let yes = false;
++  page.on('dialog', (d) => { asked.push(d.message()); void (yes || d.type() === 'alert' ? d.accept() : d.dismiss()); });
++  const calls = (): number => home.calls.filter((c) => c === 'removeLaptop').length;
++  const lost = page.locator('.laptop', { hasText: "Juniper's laptop" }).getByRole('button', { name: 'Cut off this laptop' });
++  await lost.click();
++  assert.match(asked[0]!, /^Cut off Juniper's laptop, joined for Juniper\?/);
++  assert.match(asked[0]!, /This does not lock the laptop/);
++  await page.waitForTimeout(200);
++  assert.equal(calls(), 0, 'cut off without a yes');
++  await lost.waitFor();
++
++  yes = true;
++  home.down = true;
++  await lost.click();
++  await page.getByText(/Cannot reach home/).waitFor();
++  assert.match(asked[2]!, /could not tell whether that worked/);
++  home.down = false;
++  await lost.click();
++  await page.getByRole('region', { name: 'Juniper now' }).getByText('No laptop joined').waitFor();
++  assert.equal(await lost.count(), 0);
++  assert.equal(calls(), 2);
++  assert.equal(await button(page, 'Cut off this laptop').count(), 1, 'the other laptop stays');
++  await button(page, /^16:04, Rivers project/).waitFor(); // its pictures too
++
++  home.signedIn = false;
++  await button(page, 'Cut off this laptop').click();
++  await page.getByText('You have been signed out. Sign in again.').waitFor();
++});
+ await check('a minute later: new pictures, same place', {}, async (page, home) => {
+   await page.clock.install();
+   await page.reload();
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/parent/test/household.ts b/parent/test/household.ts
+--- a/parent/test/household.ts	2026-12-22
++++ b/parent/test/household.ts	2026-12-22
+@@ -106,6 +106,12 @@
+       day: async ({ childId, localDate: date }) => day(childId, date),
+       myDay: async ({ localDate: date }, { caller }) => day(caller.childId, date),
+       makePairingCode: async () => ({ code: 'KTRM4827', expiresAt: '2026-12-22T16:52:20Z' }),
++      removeLaptop: async ({ deviceId }) => {
++        const child = home.overview.children.find((c) => c.laptops.some((l) => l.deviceId === deviceId));
++        if (!child) throw new ApiError('not-found', 'No such laptop');
++        child.laptops = child.laptops.filter((l) => l.deviceId !== deviceId);
++        return {};
++      },
+       pair: notHere, heartbeat: notHere, sendMinute: notHere, sendGaps: notHere,
+     },
+     identify: async ({ headers }): Promise<Caller | null> => (headers.get('authorization') === 'Bearer ' + laptopToken ? { kind: 'laptop', deviceId: 'juniper-laptop', childId: 'juniper' }
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/README.md b/server/README.md
+--- a/server/README.md	2026-12-22
++++ b/server/README.md	2026-12-22
+@@ -43,7 +43,7 @@
+ 
+ ## Jobs with no page yet
+ 
+-`node admin.mjs` lists laptops, removes a lost one, and prints who looked at what. It works while the server runs.
++`node admin.mjs` lists laptops, prints who looked at what, and removes a lost laptop when the parent page is down (**Cut off this laptop** does it there). It works while the server runs.
+ 
+ ## What it promises
+ 
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/src/admin.ts b/server/src/admin.ts
+--- a/server/src/admin.ts	2026-12-22
++++ b/server/src/admin.ts	2026-12-22
+@@ -3,12 +3,13 @@
+ import { createInterface } from 'node:readline';
+ import { Writable } from 'node:stream';
+ import { recordDays } from './clean-up.ts';
+-import { all, databaseFile, openDatabase, run, type Db } from './db.ts';
++import { all, databaseFile, openDatabase, type Db } from './db.ts';
++import { removeLaptop } from './laptops.ts';
+ import { newPictureKey } from './seal.ts';
+ import { hashPassphrase } from './secrets.ts';
+ import { need } from './settings.ts';
+ 
+-/** What the contract has no call for yet. Being able to run this on the server is what proves you may. */
++/** What no page does, and removing a laptop for when the page is down. Being able to run this on the server is what proves you may. */
+ const usage = `node admin.mjs new-key                  a new picture key
+ node admin.mjs passphrase               type one, get the passphraseHash for the household file
+ node admin.mjs laptops                  every laptop, removed ones too
+@@ -25,9 +26,7 @@
+     }
+   }); break;
+   case 'remove-laptop': withDatabase((db) => {
+-    if (run(db, 'UPDATE laptops SET token_hash = NULL, removed_at = ? WHERE id = ? AND removed_at IS NULL', Date.now(), argument ?? '') === 0) {
+-      throw new Error('No such laptop, or it is already removed');
+-    }
++    removeLaptop({ db, now: Date.now }, { kind: 'server', name: 'admin.mjs' }, argument ?? '');
+     console.log('Removed. It can only come back with a new pairing code.');
+   }); break;
+   case 'record': withDatabase((db) => {
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/src/core.ts b/server/src/core.ts
+--- a/server/src/core.ts	2026-12-22
++++ b/server/src/core.ts	2026-12-22
+@@ -13,9 +13,11 @@
+ /** Anything at or before this moment is past its days. Every read checks it too, so nothing shows while it waits for clean-up. */
+ export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
+ 
+-export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'opened-day' | 'opened-full' | 'opened-small';
++export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'removed-laptop' | 'opened-day' | 'opened-full' | 'opened-small';
++/** 'server' is somebody at the server itself, whose name we cannot know. */
++export type Who = { kind: 'parent' | 'laptop' | 'server'; name: string };
+ /** Who did what. Never put a site or a title in it: it outlives the pictures. */
+-export function record(core: Core, who: { kind: 'parent' | 'laptop'; name: string }, did: Did, childId: string | null, detail: string | null): void {
++export function record(core: Pick<Core, 'db' | 'now'>, who: Who, did: Did, childId: string | null, detail: string | null): void {
+   run(core.db, 'INSERT INTO record (at, who_kind, who, did, child_id, detail) VALUES (?, ?, ?, ?, ?, ?)',
+     core.now(), who.kind, who.name, did, childId, detail);
+ }
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/src/handlers.ts b/server/src/handlers.ts
+--- a/server/src/handlers.ts	2026-12-22
++++ b/server/src/handlers.ts	2026-12-22
+@@ -2,7 +2,7 @@
+ import { iso, keptSince, record, type Core } from './core.ts';
+ import { dayView } from './day-view.ts';
+ import { get } from './db.ts';
+-import { childNamed, heardFrom, laptopViews, makeCode, pair } from './laptops.ts';
++import { childNamed, heardFrom, laptopViews, makeCode, pair, removeLaptop } from './laptops.ts';
+ import { saveGaps, saveMinute } from './minutes.ts';
+ import { readPicture } from './picture-files.ts';
+ import { createSignIn } from './sign-in.ts';
+@@ -30,6 +30,7 @@
+       children: core.household.children.map(({ childId, name }) => ({ childId, name, laptops: laptopViews(core, childId) })),
+     }),
+     makePairingCode: async ({ childId }, { caller }) => makeCode(core, caller.name, childId),
++    async removeLaptop({ deviceId }, { caller }) { removeLaptop(core, whoIs(caller), deviceId); return {}; },
+     async day({ childId, localDate }, { caller }) {
+       childNamed(core, childId);
+       const view = dayView(core, childId, localDate);
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/src/laptops.ts b/server/src/laptops.ts
+--- a/server/src/laptops.ts	2026-12-22
++++ b/server/src/laptops.ts	2026-12-22
+@@ -1,6 +1,6 @@
+ import { randomUUID } from 'node:crypto';
+ import { ApiError, type Input, type Laptop, type LaptopView, type Output } from '@leftajar/contract';
+-import { iso, minuteMs, record, type Core } from './core.ts';
++import { iso, minuteMs, record, type Core, type Who } from './core.ts';
+ import { all, get, run, transaction } from './db.ts';
+ import { hash, newCode, newToken } from './secrets.ts';
+ 
+@@ -22,6 +22,16 @@
+     record(core, { kind: 'parent', name: parent }, 'made-code', childId, null);
+   });
+   return { code, expiresAt: iso(expiresAt) };
++}
++
++/** Lost, stolen or given away. What is already on the laptop stays there: this protects what the server holds. */
++export function removeLaptop(core: Pick<Core, 'db' | 'now'>, who: Who, deviceId: string): void {
++  transaction(core.db, () => {
++    const row = get<{ child_id: string }>(core.db,
++      'UPDATE laptops SET token_hash = NULL, removed_at = ? WHERE id = ? AND removed_at IS NULL RETURNING child_id', core.now(), deviceId);
++    if (!row) throw new ApiError('not-found', 'No such laptop, or it is already removed');
++    record(core, who, 'removed-laptop', row.child_id, deviceId);
++  });
+ }
+ 
+ /**
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/test/access.test.ts b/server/test/access.test.ts
+--- a/server/test/access.test.ts	2026-12-22
++++ b/server/test/access.test.ts	2026-12-22
+@@ -3,7 +3,7 @@
+ import { expect, test } from 'vitest';
+ import { all, openDatabase } from '../src/db.ts';
+ import { hashPassphrase } from '../src/index.ts';
+-import { beat, failsAs, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
++import { beat, failsAs, gap, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
+ 
+ const cookieOf = (reply: Response): string => reply.headers.getSetCookie()[0] ?? '';
+ 
+@@ -104,6 +104,45 @@
+   const { call } = await parent();
+   expect((await call('overview', {})).children.map((c) => c.laptops.length)).toEqual([0, 1]);
+   expect((await call('day', { childId: 'juniper', localDate: null })).laptops[0]!.minutes).toHaveLength(1);
++});
++
++test('a parent cuts off a lost or stolen laptop: it can send and see nothing, and nothing else changes', async () => {
++  const { laptop, parent, clock, dataDir } = await setUp();
++  const lost = await laptop('juniper', 'install-lost');
++  const kept = await laptop('juniper', 'install-kept');
++  const window = shown();
++  await lost.call('sendMinute', minuteAt(start, [window]));
++  const { call, get } = await parent('Sam');
++  await expect(kept.call('removeLaptop', { deviceId: lost.deviceId })).rejects.toEqual(failsAs('forbidden'));
++  clock.now += minute;
++  await call('removeLaptop', { deviceId: lost.deviceId });
++
++  for (const refused of [
++    lost.call('heartbeat', beat()), lost.call('sendMinute', minuteAt(start + minute)), lost.call('sendGaps', { gaps: [gap(start - minute, start)] }), lost.call('myDay', { localDate: null }),
++  ]) await expect(refused).rejects.toEqual(failsAs('unauthorised'));
++  expect((await lost.get(picturePath(window.picture.id, 'full'))).status).toBe(401);
++  await kept.call('heartbeat', beat());
++  expect((await call('overview', {})).children[0]!.laptops.map((l) => l.deviceId)).toEqual([kept.deviceId]);
++
++  // Its pictures stay, and its silence from then on is not "no word".
++  clock.now += 60 * minute;
++  const day = (await call('day', { childId: 'juniper', localDate: null })).laptops.find((l) => l.deviceId === lost.deviceId)!;
++  expect(day.minutes).toHaveLength(1);
++  expect(day.gaps.filter((g) => Date.parse(g.to) > start + minute)).toEqual([]);
++  expect((await get(picturePath(window.picture.id, 'full'))).status).toBe(200);
++
++  // Twice is refused and written down once.
++  await expect(call('removeLaptop', { deviceId: lost.deviceId })).rejects.toEqual(failsAs('not-found'));
++  await expect(call('removeLaptop', { deviceId: 'never-was' })).rejects.toEqual(failsAs('not-found'));
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const rows = all<{ who_kind: string; who: string; child_id: string; detail: string }>(db, "SELECT who_kind, who, child_id, detail FROM record WHERE did = 'removed-laptop'");
++  db.close();
++  expect(rows.map((r) => [r.who_kind, r.who, r.child_id, r.detail])).toEqual([['parent', 'Sam', 'juniper', lost.deviceId]]);
++
++  const back = await laptop('juniper', 'install-lost'); // Found again: only a new code brings it back.
++  expect(back.deviceId).toBe(lost.deviceId);
++  await back.call('heartbeat', beat());
++  await expect(lost.call('heartbeat', beat())).rejects.toEqual(failsAs('unauthorised'));
+ });
+ 
+ test('a child cannot reach another child, and cannot tell that a picture exists', async () => {
+diff --color -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/test/process.test.ts b/server/test/process.test.ts
+--- a/server/test/process.test.ts	2026-12-22
++++ b/server/test/process.test.ts	2026-12-22
+@@ -61,6 +61,8 @@
+   expect(admin(env.LEFTAJAR_DATA_DIR, ['laptops'])).toContain(joined.deviceId);
+   expect(admin(env.LEFTAJAR_DATA_DIR, ['record'])).toMatch(/parent {2}Alex {2}signed-in/);
+   admin(env.LEFTAJAR_DATA_DIR, ['remove-laptop', joined.deviceId]); // While the server runs.
++  expect(() => admin(env.LEFTAJAR_DATA_DIR, ['remove-laptop', joined.deviceId])).toThrow();
++  expect(admin(env.LEFTAJAR_DATA_DIR, ['record']).split('\n').filter((line) => line.includes('removed-laptop'))).toEqual([expect.stringContaining(`server  admin.mjs  removed-laptop  juniper  ${joined.deviceId}`)]);
+   await expect(laptop('heartbeat', beat())).rejects.toEqual(expect.objectContaining({ code: 'unauthorised' }));
+   expect(await second.stop()).toBe(0);
+ });

@@ -1,0 +1,99 @@
+{
+  "databaseVersion": 1,
+  "local": {
+    "clockOffsetMs": 0,
+    "enforce.answered": [],
+    "enforce.asks": [],
+    "enforce.claims": [],
+    "enforce.clock": {
+      "offsetMs": 0,
+      "run": "2cd45642-3d6c-4625-b066-e8fc880496c7",
+      "steady": 155009.5,
+      "wall": 1797963170368
+    },
+    "enforce.deviceId": "laptop-1",
+    "enforce.inUse": null,
+    "enforce.muted": [],
+    "enforce.news": [],
+    "enforce.notes": [],
+    "enforce.orders": [],
+    "enforce.refusedVersion": 0,
+    "enforce.rules": [],
+    "enforce.rulesRefused": null,
+    "enforce.toAnswer": [],
+    "enforce.told": null,
+    "enforce.trouble": null,
+    "enforce.unsent": [],
+    "enforce.used": [],
+    "failedInARow": 0,
+    "installId": "b493fdb9-8872-455c-88ba-f96b9136c192",
+    "joined": {
+      "childName": "Juniper",
+      "deviceId": "laptop-1",
+      "token": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+      "typedOrigin": "https://home.example"
+    },
+    "keptDays": 7,
+    "lastMinute": 1797963168969,
+    "lastOrigin": "https://home.example",
+    "openGap": null,
+    "problems": [],
+    "refused": false,
+    "restartedFor": null,
+    "schema": 1,
+    "unfinished": null
+  },
+  "minutes": [
+    {
+      "id": "b726ee7e-8f1e-4373-984c-f59a779dfb5d",
+      "at": "2026-12-22T18:12:48.977Z",
+      "screens": [
+        {
+          "left": 0,
+          "top": 0,
+          "width": 1366,
+          "height": 768
+        }
+      ],
+      "windows": [
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 879922361,
+            "area": {
+              "left": 0,
+              "top": 0,
+              "width": 1366,
+              "height": 768
+            },
+            "front": true
+          },
+          "page": {
+            "url": "https://news.example/",
+            "title": "Page at news.example"
+          },
+          "picture": {
+            "id": "977ce81e-da0a-4723-aaf8-3bbf4e7bb686",
+            "takenAt": "2026-12-22T18:12:49.005Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
+          }
+        }
+      ],
+      "otherAppInFront": false
+    }
+  ],
+  "waiting": [
+    {
+      "id": "b726ee7e-8f1e-4373-984c-f59a779dfb5d",
+      "deviceId": "laptop-1",
+      "at": 1797963168977,
+      "tries": 0,
+      "pictures": 1,
+      "characters": 151208
+    }
+  ],
+  "gaps": []
+}

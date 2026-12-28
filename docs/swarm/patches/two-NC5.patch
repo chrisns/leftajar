@@ -1,0 +1,76 @@
+diff --color -ruN --exclude=node_modules --exclude=dist base/server/src/control/rules.ts NC5/server/src/control/rules.ts
+--- a/server/src/control/rules.ts
++++ b/server/src/control/rules.ts
+@@ -1,10 +1,10 @@
+ import {
+-  addDays, ApiError, builtInSites, closest, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
++  addDays, ApiError, builtInSites, closest, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
+ } from '@leftajar/contract';
+ import { close, dayNow, isSame, open, parent, type ControlCore } from './shared.ts';
+ import { all, get, run, transaction } from '../db.ts';
+ import { childNamed } from '../laptops.ts';
+-import { iso, record } from '../core.ts';
++import { iso, keptSince, record } from '../core.ts';
+ 
+ type Row = { child_id: string; version: number; based_on: number; starts_on: string; saved_by: string; saved_at: number; sealed: Uint8Array };
+ /** No parent will save a thousand million times. A fault that reports more must not use up the numbers. */
+@@ -111,10 +111,10 @@
+     (typeof inner === 'object' && inner !== null && !Array.isArray(inner) ? leaves(inner, path + key + '.') : [[path + key, String(inner)]]));
+ }
+ 
+-/** Versions in the record's days, and any a laptop should still hold. */
++/** Keeps the versions in the record's days, the one in force on the oldest day still held, and all later ones: a laptop's are among them. */
+ export function cleanRules(core: ControlCore, savedBefore: number): void {
+   for (const { child_id: childId } of all<{ child_id: string }>(core.db, 'SELECT DISTINCT child_id FROM rules')) {
+-    const [today, newest] = [rowOn(core, childId, dayNow(core)), newestRow(core, childId)];
+-    run(core.db, 'DELETE FROM rules WHERE child_id = ? AND saved_at <= ? AND version NOT IN (?, ?)', childId, savedBefore, today?.version ?? 0, newest?.version ?? 0);
++    const oldest = rowOn(core, childId, playDay(iso(keptSince(core)), core.household.timeZone));
++    run(core.db, 'DELETE FROM rules WHERE child_id = ? AND saved_at <= ? AND version < ?', childId, savedBefore, oldest?.version ?? 0);
+   }
+ }
+diff --color -ruN --exclude=node_modules --exclude=dist base/server/test/control/rules.test.ts NC5/server/test/control/rules.test.ts
+--- a/server/test/control/rules.test.ts
++++ b/server/test/control/rules.test.ts
+@@ -1,8 +1,8 @@
+ import { join } from 'node:path';
+-import type { Input, RulesDraft } from '@leftajar/contract';
++import type { FindInput, Input, RulesDraft } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+ import { openDatabase } from '../../src/db.ts';
+-import { at, checking, day, drafts, everything, failsAs, ready, setUp, start } from './helpers.ts';
++import { at, checking, day, drafts, everything, failsAs, minute, pictured, ready, setUp, start } from './helpers.ts';
+ 
+ const save = (more: Partial<Input<'saveRules'>> = {}): Input<'saveRules'> => ({ childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: drafts.juniper, ...more });
+ const trusting = (trustMinutes: number): RulesDraft => ({ ...drafts.juniper, trustMinutes });
+@@ -89,4 +89,31 @@
+   await close();
+   await setUp({ dataDir, key, at: start + 900 * day });
+   expect(versions()).toEqual([3]);
++});
++
++test('changing rules over 90 days old keeps them for the days still held, and no longer', async () => {
++  const given: FindInput[] = [];
++  const nothingFound = { messages: [], marks: [], suggestions: [], toLookAt: [], notShown: [], reading: { on: true, notReadYet: 0, couldNotRead: 0 } };
++  const { blue, clock, family, parent } = await ready({ findInDay: (input) => { given.push(input); return nothingFound; } });
++  const yesterday = '2027-03-17';
++  clock.now = start + 99 * day;
++  await blue.call('sendMinute', pictured(clock.now - minute));
++  clock.now = start + 100 * day;
++  const alex = await parent('Alex');
++  await alex.call('saveRules', save({ from: 'today', draft: trusting(5) }));
++  const usedFor = async (localDate: string) => {
++    await alex.call('notes', { childId: 'juniper', localDate });
++    return given.at(-1)!.rules?.version;
++  };
++  expect(await usedFor(yesterday)).toBe(1);
++  await family.cleanUp();
++  expect(await usedFor(yesterday)).toBe(1);
++  expect((await blue.call('myRules', {})).rules.map((r) => r.version)).toEqual([2]); // The laptop is sent no more than before.
++  // The day before the change is the oldest one held, and then it is not.
++  clock.now = start + 106 * day;
++  await family.cleanUp();
++  expect(await usedFor(yesterday)).toBe(1);
++  clock.now = start + 107 * day;
++  await family.cleanUp();
++  expect(await usedFor(yesterday)).toBeUndefined();
+ });

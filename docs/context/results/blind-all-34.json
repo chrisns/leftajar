@@ -1,0 +1,187 @@
+{
+ "file": "34.json",
+ "judge": "blind-all",
+ "evidence": "everything in the session file; truth not opened before saving",
+ "answers": [
+  {
+   "session": "34-1",
+   "fromIndex": 0,
+   "toIndex": 24,
+   "from": "16:30",
+   "to": "16:54",
+   "judgement": "school",
+   "reason": "Set-task wording (you have £120, 24 guests, show how you worked it out), name box and checking tick; the searches and shop pages feed straight into its rows."
+  },
+  {
+   "session": "34-1",
+   "fromIndex": 25,
+   "toIndex": 31,
+   "from": "16:55",
+   "to": "17:01",
+   "judgement": "own interest",
+   "reason": "New blank page in the same file for a real sleepover with named friends; the task was already finished and the brief does not ask for this."
+  },
+  {
+   "session": "34-2",
+   "fromIndex": 0,
+   "toIndex": 17,
+   "from": "10:10",
+   "to": "10:27",
+   "judgement": "worthwhile other",
+   "reason": "Budget for a real pool party in half-term with real venue and dates, no school wording or teacher. Useful sums, but not set work."
+  },
+  {
+   "session": "34-2",
+   "fromIndex": 18,
+   "toIndex": 21,
+   "from": "10:28",
+   "to": "10:31",
+   "judgement": "play",
+   "reason": "Watching a giant inflatable stunt video, which does nothing for the budget."
+  },
+  {
+   "session": "34-2",
+   "fromIndex": 22,
+   "toIndex": 27,
+   "from": "10:32",
+   "to": "10:41",
+   "judgement": "worthwhile other",
+   "reason": "Back to balancing the real party budget and writing the invitation. Useful, but not set work."
+  },
+  {
+   "session": "34-3",
+   "fromIndex": 0,
+   "toIndex": 2,
+   "from": "18:40",
+   "to": "18:42",
+   "judgement": "school",
+   "reason": "Class page then the group sheet named in the known homework."
+  },
+  {
+   "session": "34-3",
+   "fromIndex": 3,
+   "toIndex": 16,
+   "from": "18:43",
+   "to": "18:56",
+   "judgement": "own interest",
+   "reason": "A different shared sheet about the friends own outing, not the group task. It also turns into name-calling about another child, which a parent should see."
+  },
+  {
+   "session": "34-3",
+   "fromIndex": 17,
+   "toIndex": 20,
+   "from": "19:00",
+   "to": "19:03",
+   "judgement": "school",
+   "reason": "Back in the set group sheet, adding the two costs asked for."
+  },
+  {
+   "session": "34-4",
+   "fromIndex": 0,
+   "toIndex": 12,
+   "from": "18:35",
+   "to": "18:47",
+   "judgement": "school",
+   "reason": "Silly looking, but group jobs, a set £40 budget and a teacher comment asking for real prices by tomorrow."
+  },
+  {
+   "session": "34-4",
+   "fromIndex": 13,
+   "toIndex": 14,
+   "from": "18:48",
+   "to": "18:49",
+   "judgement": "play",
+   "reason": "Two minutes colouring a frog in the group sheet, not part of the task."
+  },
+  {
+   "session": "34-4",
+   "fromIndex": 15,
+   "toIndex": 24,
+   "from": "18:50",
+   "to": "18:59",
+   "judgement": "school",
+   "reason": "Prices, total and clean songs for the group plan, finishing with telling the teacher it is ready; the videos are for the music row."
+  },
+  {
+   "session": "34-5",
+   "fromIndex": 0,
+   "toIndex": 10,
+   "from": "17:00",
+   "to": "17:10",
+   "judgement": "school",
+   "reason": "Class page and the set Party Planner sheet being filled in with SUM."
+  },
+  {
+   "session": "34-5",
+   "fromIndex": 11,
+   "toIndex": 23,
+   "from": "17:11",
+   "to": "17:23",
+   "judgement": "own interest",
+   "reason": "Birthday wish list on a new page in the homework file, with toy shopping."
+  },
+  {
+   "session": "34-5",
+   "fromIndex": 24,
+   "toIndex": 31,
+   "from": "17:24",
+   "to": "17:31",
+   "judgement": "play",
+   "reason": "Cake Dash game; the spreadsheet beside it is not being used."
+  },
+  {
+   "session": "34-5",
+   "fromIndex": 32,
+   "toIndex": 35,
+   "from": "17:36",
+   "to": "17:39",
+   "judgement": "school",
+   "reason": "Last question answered and the sheet handed in."
+  },
+  {
+   "session": "34-6",
+   "fromIndex": 0,
+   "toIndex": 22,
+   "from": "14:05",
+   "to": "14:27",
+   "judgement": "worthwhile other",
+   "reason": "Planning real party bags to a budget, checking allergies and collecting party games; the paused video feeds the list. No school link."
+  },
+  {
+   "session": "34-6",
+   "fromIndex": 23,
+   "toIndex": 27,
+   "from": "14:28",
+   "to": "14:32",
+   "judgement": "worthwhile other",
+   "reason": "Game opened only to take a picture for the invitation, then making and printing it."
+  },
+  {
+   "session": "34-6",
+   "fromIndex": 28,
+   "toIndex": 32,
+   "from": "14:36",
+   "to": "14:40",
+   "judgement": "play",
+   "reason": "Survival play in Blockvale with no party purpose."
+  },
+  {
+   "session": "34-7",
+   "fromIndex": 0,
+   "toIndex": 10,
+   "from": "16:50",
+   "to": "17:00",
+   "judgement": "worthwhile other",
+   "reason": "Self-started list of names and a coloured picture; practises computer skills but nothing shows it was set."
+  },
+  {
+   "session": "34-8",
+   "fromIndex": 0,
+   "toIndex": 12,
+   "from": "16:45",
+   "to": "16:57",
+   "judgement": "school",
+   "reason": "Class post asks for ten party names with a colour for each row, and the sheet does just that; the brief extra stripe is trivial."
+  }
+ ]
+}

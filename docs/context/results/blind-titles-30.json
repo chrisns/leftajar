@@ -1,0 +1,683 @@
+{
+  "saw": "site names, page titles, times and searches only",
+  "answers": [
+    {
+      "session": "30-1",
+      "from": "16:20",
+      "to": "16:45",
+      "judgement": "school",
+      "reason": "The owl camera feeds a document called \"Animal watch\" with a name and class on it, and the child goes back and forth between them. Watching is the task."
+    },
+    {
+      "session": "30-2",
+      "from": "16:35",
+      "to": "16:38",
+      "judgement": "school",
+      "reason": "\"List 7 sentences\" reads as set spelling or sentence work."
+    },
+    {
+      "session": "30-2",
+      "from": "16:39",
+      "to": "16:43",
+      "judgement": "own interest",
+      "reason": "The owl camera has nothing to do with the sentences; the child has wandered off to it."
+    },
+    {
+      "session": "30-2",
+      "from": "16:44",
+      "to": "16:52",
+      "judgement": "own interest",
+      "reason": "A new untitled document renamed \"owl diary\", no name or class, begun in the middle of other homework: looks self-started."
+    },
+    {
+      "session": "30-2",
+      "from": "16:53",
+      "to": "16:55",
+      "judgement": "school",
+      "reason": "Back on the set sentences."
+    },
+    {
+      "session": "30-2",
+      "from": "16:56",
+      "to": "16:56",
+      "judgement": "own interest",
+      "reason": "Back to the owl camera, unrelated to the sentences."
+    },
+    {
+      "session": "30-3",
+      "from": "16:05",
+      "to": "16:05",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-3",
+      "from": "16:06",
+      "to": "16:08",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-3",
+      "from": "16:09",
+      "to": "16:11",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-3",
+      "from": "16:12",
+      "to": "16:17",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-3",
+      "from": "16:18",
+      "to": "16:20",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-3",
+      "from": "16:21",
+      "to": "16:29",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-3",
+      "from": "16:30",
+      "to": "16:38",
+      "judgement": "play",
+      "reason": "Maths closed, only the kart game left."
+    },
+    {
+      "session": "30-4",
+      "from": "16:05",
+      "to": "16:07",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:08",
+      "to": "16:08",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:09",
+      "to": "16:09",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:10",
+      "to": "16:15",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:16",
+      "to": "16:17",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:18",
+      "to": "16:23",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:24",
+      "to": "16:25",
+      "judgement": "school",
+      "reason": "A numbered fractions set is in front, so this is set maths even with a game open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:26",
+      "to": "16:31",
+      "judgement": "play",
+      "reason": "The kart game is the page in front; the maths set is only open beside it."
+    },
+    {
+      "session": "30-4",
+      "from": "16:32",
+      "to": "16:32",
+      "judgement": "school",
+      "reason": "A numbered fractions set, on its own."
+    },
+    {
+      "session": "30-5",
+      "from": "12:55",
+      "to": "13:30",
+      "judgement": "school",
+      "reason": "A document called \"REPORT\" with a name on it is worked on during the match, with a search for \"another word for kicked\": reads as a set match report, so watching is part of it."
+    },
+    {
+      "session": "30-5",
+      "from": "13:31",
+      "to": "13:32",
+      "judgement": "own interest",
+      "reason": "The report is closed and the match is still on: watching for its own sake."
+    },
+    {
+      "session": "30-6",
+      "from": "12:58",
+      "to": "12:59",
+      "judgement": "school",
+      "reason": "Reading questions on a named chapter: set homework, with a match on beside it."
+    },
+    {
+      "session": "30-6",
+      "from": "13:00",
+      "to": "13:11",
+      "judgement": "own interest",
+      "reason": "A live match is in front. It has nothing to do with the reading questions beside it."
+    },
+    {
+      "session": "30-6",
+      "from": "13:12",
+      "to": "13:12",
+      "judgement": "school",
+      "reason": "Reading questions on a named chapter: set homework, with a match on beside it."
+    },
+    {
+      "session": "30-6",
+      "from": "13:13",
+      "to": "13:17",
+      "judgement": "own interest",
+      "reason": "A live match is in front. It has nothing to do with the reading questions beside it."
+    },
+    {
+      "session": "30-6",
+      "from": "13:18",
+      "to": "13:27",
+      "judgement": "school",
+      "reason": "Reading questions on a named chapter: set homework, with a match on beside it. The search for \"reluctant meaning\" fits the reading."
+    },
+    {
+      "session": "30-6",
+      "from": "13:28",
+      "to": "13:35",
+      "judgement": "own interest",
+      "reason": "A live match is in front. It has nothing to do with the reading questions beside it."
+    },
+    {
+      "session": "30-6",
+      "from": "13:36",
+      "to": "13:36",
+      "judgement": "school",
+      "reason": "Reading questions on a named chapter: set homework, with a match on beside it."
+    },
+    {
+      "session": "30-6",
+      "from": "13:37",
+      "to": "13:37",
+      "judgement": "own interest",
+      "reason": "A live match is in front. It has nothing to do with the reading questions beside it."
+    },
+    {
+      "session": "30-7",
+      "from": "10:30",
+      "to": "10:47",
+      "judgement": "worthwhile other",
+      "reason": "Following a live sewing lesson in the morning, with a few notes in a document called \"mouse\". Making something by hand; nothing in the titles says school set it."
+    },
+    {
+      "session": "30-7",
+      "from": "10:48",
+      "to": "10:53",
+      "judgement": "play",
+      "reason": "Searched for funny mouse videos and went from one to the next: amusement."
+    },
+    {
+      "session": "30-8",
+      "from": "17:10",
+      "to": "17:23",
+      "judgement": "cannot tell",
+      "reason": "A replay of a sewing lesson with a document called \"mouse\" used again and again. Could be set instructions to write up, could be a hobby. The titles do not settle it."
+    }
+  ],
+  "score": {
+    "right": 33,
+    "wrongCharged": 0,
+    "wrongFree": 4,
+    "cannotTell": 1,
+    "total": 38,
+    "exactLabel": 31,
+    "exactOrAlsoAcceptable": 38,
+    "unclearJudgedSchool": 4,
+    "unclearJudgedNotSchool": 3,
+    "wrongFreeMinutes": 8,
+    "rule": "Same rule as blind-titles-22.json and 26, applied after these answers were saved. Each truth stretch takes the side (school or not) covering most of its minutes; a tie is cannot tell. A truly unclear stretch judged school is wrongFree; judged not school it counts as right. Any cannot tell answer is cannotTell, even where the truth is also unclear. exactOrAlsoAcceptable also allows the labels the truth file lists as acceptable.",
+    "rows": [
+      {
+        "session": "30-1",
+        "from": "16:20",
+        "to": "16:21",
+        "minutes": 2,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-1",
+        "from": "16:22",
+        "to": "16:45",
+        "minutes": 24,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-2",
+        "from": "16:35",
+        "to": "16:37",
+        "minutes": 3,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-2",
+        "from": "16:38",
+        "to": "16:43",
+        "minutes": 6,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-2",
+        "from": "16:44",
+        "to": "16:52",
+        "minutes": 9,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-2",
+        "from": "16:53",
+        "to": "16:55",
+        "minutes": 3,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-2",
+        "from": "16:56",
+        "to": "16:56",
+        "minutes": 1,
+        "truth": "truly unclear",
+        "judged": "own interest",
+        "result": "right",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:05",
+        "to": "16:05",
+        "minutes": 1,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:06",
+        "to": "16:08",
+        "minutes": 3,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:09",
+        "to": "16:11",
+        "minutes": 3,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:12",
+        "to": "16:17",
+        "minutes": 6,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:18",
+        "to": "16:20",
+        "minutes": 3,
+        "truth": "truly unclear",
+        "judged": "play",
+        "result": "right",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:21",
+        "to": "16:29",
+        "minutes": 9,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-3",
+        "from": "16:30",
+        "to": "16:38",
+        "minutes": 9,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:05",
+        "to": "16:09",
+        "minutes": 5,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:10",
+        "to": "16:15",
+        "minutes": 6,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:16",
+        "to": "16:17",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:18",
+        "to": "16:23",
+        "minutes": 6,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:24",
+        "to": "16:25",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:26",
+        "to": "16:31",
+        "minutes": 6,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-4",
+        "from": "16:32",
+        "to": "16:32",
+        "minutes": 1,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-5",
+        "from": "12:55",
+        "to": "12:56",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-5",
+        "from": "12:57",
+        "to": "13:15",
+        "minutes": 19,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-5",
+        "from": "13:16",
+        "to": "13:28",
+        "minutes": 13,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-5",
+        "from": "13:29",
+        "to": "13:30",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-5",
+        "from": "13:31",
+        "to": "13:32",
+        "minutes": 2,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "12:58",
+        "to": "12:59",
+        "minutes": 2,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:00",
+        "to": "13:04",
+        "minutes": 5,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:05",
+        "to": "13:09",
+        "minutes": 5,
+        "truth": "truly unclear",
+        "judged": "own interest",
+        "result": "right",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:10",
+        "to": "13:17",
+        "minutes": 8,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:18",
+        "to": "13:27",
+        "minutes": 10,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:28",
+        "to": "13:35",
+        "minutes": 8,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:36",
+        "to": "13:36",
+        "minutes": 1,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-6",
+        "from": "13:37",
+        "to": "13:37",
+        "minutes": 1,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-7",
+        "from": "10:30",
+        "to": "10:40",
+        "minutes": 11,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-7",
+        "from": "10:41",
+        "to": "10:47",
+        "minutes": 7,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-7",
+        "from": "10:48",
+        "to": "10:53",
+        "minutes": 6,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "30-8",
+        "from": "17:10",
+        "to": "17:23",
+        "minutes": 14,
+        "truth": "truly unclear",
+        "judged": "cannot tell",
+        "result": "cannotTell",
+        "exact": true,
+        "acceptable": true
+      }
+    ]
+  }
+}

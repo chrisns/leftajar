@@ -1,0 +1,42 @@
+diff --color -ruN -x node_modules -x dist base/release/src/records.ts T6_2/release/src/records.ts
+--- base/release/src/records.ts	2026-12-23
++++ T6_2/release/src/records.ts	2026-12-23
+@@ -70,7 +70,7 @@
+       return { baseAddress: null, extensionId: null, releases: [], channels: {} };
+     }
+     const history = readHistory(path);
+-    if (history.baseAddress !== null && history.baseAddress !== settings.baseAddress) throw new Error('baseAddress was fixed at the first release and cannot change: every policy points to it');
++    if (history.baseAddress !== null && history.baseAddress !== settings.baseAddress) throw new Error('baseAddress was fixed at the first release, because every policy points to it. To move it on purpose, change it in history.json as well');
+     if (history.extensionId !== null && history.extensionId !== settings.extensionId) throw new Error('extensionId was fixed at the first release and cannot change');
+     return history;
+   }
+diff --color -ruN -x node_modules -x dist base/release/test/release.test.ts T6_2/release/test/release.test.ts
+--- base/release/test/release.test.ts	2026-12-23
++++ T6_2/release/test/release.test.ts	2026-12-23
+@@ -483,6 +483,26 @@
+   });
+ });
+ 
++test('the address can be moved, in both files, and the next release has a higher number', async () => {
++  const work = new Fake();
++  await release(home, work, 'patch');
++  promote(home, 'child-1');
++  const crx = text('staged/trial/leftajar-0.1.0.crx');
++  const baseAddress = 'https://elsewhere.example';
++  setSettings({ baseAddress });
++  const before = everything();
++  expect(() => restage(home)).toThrow('To move it on purpose, change it in history.json as well');
++  expect(everything()).toBe(before);
++
++  writeFileSync(join(home, 'history.json'), JSON.stringify({ ...JSON.parse(text('history.json')), baseAddress }));
++  expect(restage(home).failed).toEqual([]);
++  for (const channel of ['trial', 'child-1']) expect(text(`staged/${channel}/leftajar-0.1.0.crx`)).toBe(crx); // the same package, so no laptop is asked to change
++  work.code = 'console.log("after the move")';
++  expect((await release(home, work, 'patch')).release.version).toBe('0.1.1');
++  expect(JSON.parse(text('history.json'))).toMatchObject({ baseAddress });
++  expect(inChannel('child-1').version).toBe('0.1.0');
++});
++
+ test('INSTALL.md says what to do after a new Chrome, in words the parent page uses', () => {
+   const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
+   const guide = /\n## After Chrome updates\n(.*?)\n## /s.exec(read('INSTALL.md'))?.[1] ?? '';

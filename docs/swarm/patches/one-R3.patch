@@ -1,0 +1,27 @@
+diff --color -ruN -x node_modules -x dist base/release/test/release.test.ts R3/release/test/release.test.ts
+--- a/release/test/release.test.ts	2026-12-22
++++ b/release/test/release.test.ts	2026-12-22
+@@ -319,6 +319,23 @@
+     expect(inChannel('child-1').version).toBe('0.1.3');
+   });
+ 
++  test('a damaged package for a child never replaces the good one the server has, and a release to the trial says so', () => {
++    release(home, work, 'patch');
++    promote(home, 'child-1');
++    const [kept, staged] = ['kept', 'staged/child-1'].map((folder) => join(home, folder, 'leftajar-0.1.0.crx')) as [string, string];
++    const good = readFileSync(staged);
++    const bad = Buffer.from(good);
++    bad[bad.length >> 1]! ^= 1;
++    writeFileSync(kept, bad);
++    const made = release(home, work, 'patch');
++    expect(readFileSync(staged).equals(good)).toBe(true);
++    expect(inChannel('child-1').version).toBe('0.1.0');
++    expect(inChannel('trial').version).toBe('0.1.1');
++    expect(made.warnings).toEqual(['child-1: kept/leftajar-0.1.0.crx is not the package that was released']);
++    writeFileSync(kept, good); // the staged one is the cure
++    expect(restage(home).failed).toEqual([]);
++  });
++
+   test('a swapped package is never staged', () => {
+     good_then_bad();
+     writeFileSync(join(home, 'kept/leftajar-0.1.1.crx'), readFileSync(join(home, 'kept/leftajar-0.1.0.crx')));

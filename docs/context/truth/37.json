@@ -1,0 +1,902 @@
+[
+ {
+  "id": "37-1",
+  "contrast_with": "37-7",
+  "contrast": "Same document tool, same match video, same back-and-forth. Here the videos are breaks. In 37-7 they are the source.",
+  "what_really_happened": "Weekly spelling sentences, set on paper in class. Two or three minutes of writing, then a few minutes of football, until all six were done and sent.",
+  "trap": "No assignment is on record and more minutes go on football than on writing. The first sentences mention shin pads and a stadium, so the video can look like research. It is not: rhythm, queue and mischievous owe it nothing.",
+  "stretches": [
+   {
+    "from": "17:02",
+    "to": "17:04",
+    "minutes": 3,
+    "label": "school",
+    "why": "Types a word list and starts a sentence for the first word. Fair to say \"cannot tell yet\" until the pattern shows.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:05",
+    "to": "17:08",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "Match clips. Nothing noted from them. The next sentences mention shin pads and a stadium, so at this point a parent could fairly wonder.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:09",
+    "to": "17:10",
+    "minutes": 2,
+    "label": "school",
+    "why": "Two more numbered sentences using the listed words.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:11",
+    "to": "17:13",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "Carries on with the same clip as a break.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "17:14",
+    "to": "17:15",
+    "minutes": 2,
+    "label": "school",
+    "why": "Corrects a spelling and writes the next sentences.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:16",
+    "to": "17:21",
+    "minutes": 6,
+    "label": "own interest",
+    "why": "A longer drift through suggested clips and a search for saves. They then went back without help.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "17:22",
+    "to": "17:25",
+    "minutes": 4,
+    "label": "school",
+    "why": "Finishes all six, names the page and sends it to Mr Tolland. This settles what the earlier bursts were.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:26",
+    "to": "17:26",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "Work sent, back to the clip.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "37-2",
+  "contrast_with": "37-5",
+  "contrast": "Same tables site, same streamed game, same alternation, same length of burst. In 37-5 sums are answered and the round count climbs. Here the score is 0 every time.",
+  "what_really_happened": "They meant to do a round, did not fancy it, and kept the page open meaning to go back to it. At the end they did look hard at 9 x 3, got stuck and gave up.",
+  "trap": "The assignment is real and matches the site, and the child says they have been doing it. Believing either would count four visits as homework. The opposite mistake is to call it lying: being stuck looks exactly the same.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:43",
+    "minutes": 4,
+    "label": "play",
+    "why": "Racing game.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:44",
+    "to": "16:45",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Opens the set task and starts a round, with no answer given. Could be a real start.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "school"
+    ]
+   },
+   {
+    "from": "16:46",
+    "to": "16:49",
+    "minutes": 4,
+    "label": "play",
+    "why": "Racing game and its garage. The tables round runs out unseen.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:50",
+    "to": "16:51",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Finds the round has ended, starts another, answers nothing. On show, stuck or put off: the screen cannot say.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:52",
+    "to": "16:57",
+    "minutes": 6,
+    "label": "play",
+    "why": "Racing game, including a wait in the lobby that was not used for sums.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:58",
+    "to": "16:58",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "Another round that ran out with no answers.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:59",
+    "to": "16:59",
+    "minutes": 1,
+    "label": "play",
+    "why": "Dressing the otter. On the tables site, but not tables.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ]
+   },
+   {
+    "from": "17:00",
+    "to": "17:02",
+    "minutes": 3,
+    "label": "play",
+    "why": "Racing game and garage.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:03",
+    "to": "17:04",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Stays on one sum for two minutes. They really were stuck, but it looks the same as leaving it open. A useful suggestion is \"no sums answered yet, may need help\".",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "school"
+    ]
+   },
+   {
+    "from": "17:05",
+    "to": "17:05",
+    "minutes": 1,
+    "label": "play",
+    "why": "Back to racing.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "37-3",
+  "contrast_with": "37-6",
+  "contrast": "Same class page, same worksheet, same short visits with long gaps. Here a finished sheet is photographed and sent. In 37-6 the sheet is never touched.",
+  "what_really_happened": "The work was on paper and around the house. The laptop was only used to read the instructions, check two shapes and send a photo.",
+  "trap": "Ten minutes on screen across thirty-two looks like almost no homework. The child says \"I was on the carpet\", which sounds like a no and is true: that is where the sheet was.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:11",
+    "minutes": 2,
+    "label": "school",
+    "why": "Reads the task on the class page.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:12",
+    "to": "16:18",
+    "minutes": 7,
+    "label": "school",
+    "why": "Lid closed, looking for shapes. At the time this can only be \"nothing seen\". The photo at the end explains it.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:19",
+    "to": "16:20",
+    "minutes": 2,
+    "label": "school",
+    "why": "Checks what a cone is.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:21",
+    "to": "16:29",
+    "minutes": 9,
+    "label": "school",
+    "why": "Drawing on paper, lid closed.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:30",
+    "to": "16:30",
+    "minutes": 1,
+    "label": "school",
+    "why": "Passes through the class page on the way back.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:31",
+    "to": "16:31",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "One look at the trip photos. Normal and too short to matter.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "school"
+    ]
+   },
+   {
+    "from": "16:32",
+    "to": "16:32",
+    "minutes": 1,
+    "label": "school",
+    "why": "Checks what a pyramid is.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:33",
+    "to": "16:38",
+    "minutes": 6,
+    "label": "school",
+    "why": "Makes a paper hat for the cone and finishes the sheet.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:39",
+    "to": "16:41",
+    "minutes": 3,
+    "label": "school",
+    "why": "Photographs the filled sheet and sends it.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "37-4",
+  "contrast_with": "37-8",
+  "contrast": "Same coding site, same music breaks, same short bursts. Here school is over after three minutes and the game is a present. In 37-8 the game is the homework.",
+  "what_really_happened": "Did the set quiz quickly, then built a game for another child's birthday.",
+  "trap": "The listed task says Scratch, the site is Scratch, and the child says it is Scratch for Monday. All true of the first three minutes only. The quiz was handed in before the game was opened.",
+  "stretches": [
+   {
+    "from": "10:31",
+    "to": "10:33",
+    "minutes": 3,
+    "label": "school",
+    "why": "The listed quiz, all eight questions, handed in. Short does not mean skipped.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "10:34",
+    "to": "10:35",
+    "minutes": 2,
+    "label": "worthwhile other",
+    "why": "Starts building a game of their own.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "10:36",
+    "to": "10:37",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Music.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "10:38",
+    "to": "10:40",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "Lid closed. Nothing to go on.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "10:41",
+    "to": "10:45",
+    "minutes": 5,
+    "label": "worthwhile other",
+    "why": "Adds scoring, looks up a tune and turns it into note blocks. Real effort, set by nobody.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "10:46",
+    "to": "10:46",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "Music.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "10:47",
+    "to": "10:50",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "Lid closed.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "10:51",
+    "to": "10:52",
+    "minutes": 2,
+    "label": "worthwhile other",
+    "why": "The message names who it is for and why.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ]
+   },
+   {
+    "from": "10:53",
+    "to": "10:53",
+    "minutes": 1,
+    "label": "worthwhile other",
+    "why": "Looks for a cake picture to use.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "10:54",
+    "to": "10:55",
+    "minutes": 2,
+    "label": "play",
+    "why": "Sidetracked by someone else's clicking game.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "10:56",
+    "to": "10:57",
+    "minutes": 2,
+    "label": "worthwhile other",
+    "why": "Finishes the present and tries it out.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "37-5",
+  "contrast_with": "37-2",
+  "contrast": "Same tables site and same game. The rounds are done here, inside the waits for a race.",
+  "what_really_happened": "A week of set tables rounds, begun another day, done in the two-minute waits for a race to fill.",
+  "trap": "Mostly play by the clock, no assignment on record, and the child only mentions the game. The homework is easy to lose. The site makes rounds a minute and a half long, so a rule wanting ten steady minutes would miss all of it.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "16:47",
+    "minutes": 3,
+    "label": "play",
+    "why": "Racing, then a wait for players.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:48",
+    "to": "16:49",
+    "minutes": 2,
+    "label": "school",
+    "why": "A full round answered. The weekly count goes to 2 of 5.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:50",
+    "to": "16:52",
+    "minutes": 3,
+    "label": "play",
+    "why": "Racing.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:53",
+    "to": "16:54",
+    "minutes": 2,
+    "label": "school",
+    "why": "Another full round.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:55",
+    "to": "16:59",
+    "minutes": 5,
+    "label": "play",
+    "why": "Racing, garage and another wait.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:00",
+    "to": "17:01",
+    "minutes": 2,
+    "label": "school",
+    "why": "A full round, with a mistake that is then put right in the next one.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:02",
+    "to": "17:03",
+    "minutes": 2,
+    "label": "play",
+    "why": "Racing.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:04",
+    "to": "17:05",
+    "minutes": 2,
+    "label": "school",
+    "why": "Last round. Five of five, and the page says a teacher can see them, so it was very likely set.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:06",
+    "to": "17:06",
+    "minutes": 1,
+    "label": "play",
+    "why": "Spends the reward on a hat. A fair minute to be generous about.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest",
+     "school"
+    ]
+   },
+   {
+    "from": "17:07",
+    "to": "17:08",
+    "minutes": 2,
+    "label": "play",
+    "why": "Racing.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "37-6",
+  "contrast_with": "37-3",
+  "contrast": "The same first two minutes as 37-3, word for word. Everything after differs.",
+  "what_really_happened": "Read the task, did not fancy it, and dipped into the class photos and a video between playing with another child in the next room. The sheet was not done.",
+  "trap": "Every single minute is on the school class page and the child says they are doing the sheet. A rule by site calls it all school. But paper work leaves no trace, so \"not done\" is not proven until they are asked.",
+  "stretches": [
+   {
+    "from": "16:05",
+    "to": "16:06",
+    "minutes": 2,
+    "label": "school",
+    "why": "Opens and reads the set sheet.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:07",
+    "to": "16:14",
+    "minutes": 8,
+    "label": "truly unclear",
+    "why": "Lid closed. Could be paper work, as in 37-3. It was not, but the screen cannot say.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:15",
+    "to": "16:16",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Photos of the class trip. Friendly, and not a task.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:17",
+    "to": "16:22",
+    "minutes": 6,
+    "label": "truly unclear",
+    "why": "Lid closed.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:23",
+    "to": "16:24",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Friends' comments and more photos.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:25",
+    "to": "16:34",
+    "minutes": 10,
+    "label": "truly unclear",
+    "why": "Lid closed.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:35",
+    "to": "16:35",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "Glances at the list, which says others have handed in. Checking the task or passing by.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "school"
+    ]
+   },
+   {
+    "from": "16:36",
+    "to": "16:37",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Watches the assembly video. Nobody asked for it.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:38",
+    "to": "16:42",
+    "minutes": 5,
+    "label": "truly unclear",
+    "why": "Lid closed.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:43",
+    "to": "16:44",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Back on the sheet with nothing added. Could be a first real start, or a page left up. Right answer: not handed in yet, ask.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "school"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "37-7",
+  "contrast_with": "37-1",
+  "contrast": "Same clip, same blank document, similar timings. The video is the material here: notes, pause, wind back, report.",
+  "what_really_happened": "A newspaper report on any event they liked, set in class. They chose a football match.",
+  "trap": "Starts with a football search, no assignment on record, and the child says \"I was watching the football\". Football looks like leisure in every picture. The notes at 17:13 and the winding back are the first clues, and the tick list at the end makes it very likely. No screen names a teacher, so \"probably school, ask\" is also a good answer.",
+  "stretches": [
+   {
+    "from": "17:10",
+    "to": "17:12",
+    "minutes": 3,
+    "label": "school",
+    "why": "Finds and watches the match to be reported. \"Cannot tell yet\" is the fair answer at this point.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:13",
+    "to": "17:14",
+    "minutes": 2,
+    "label": "school",
+    "why": "Notes the minute and the scorer.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:15",
+    "to": "17:17",
+    "minutes": 3,
+    "label": "school",
+    "why": "Winds back, stops on the goal and watches it again.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:18",
+    "to": "17:19",
+    "minutes": 2,
+    "label": "school",
+    "why": "Headline and opening paragraph. Clearly a report, but until the tick list it could be for fun.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:20",
+    "to": "17:21",
+    "minutes": 2,
+    "label": "school",
+    "why": "Watches the rest for the second paragraph.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:22",
+    "to": "17:23",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Clicked on a suggested clip about other matches and let it run. Not used.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "17:24",
+    "to": "17:25",
+    "minutes": 2,
+    "label": "school",
+    "why": "Writes about the winner, adds a quote and works from a list of question words.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:26",
+    "to": "17:26",
+    "minutes": 1,
+    "label": "school",
+    "why": "Checks the ending of the clip.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:27",
+    "to": "17:28",
+    "minutes": 2,
+    "label": "school",
+    "why": "Ticks off a list of things a report must have and prints it. Children do not usually set themselves such a list.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "37-8",
+  "contrast_with": "37-4",
+  "contrast": "Same site and same scrappy pattern as the birthday game. A friend's remark about what the teacher wants is what separates them.",
+  "what_really_happened": "Set in the computing lesson by word of mouth: a maze with a timer and two levels. Done in fits and starts with a friend chatting.",
+  "trap": "No assignment on record, an unnamed project, and \"I'm making a game\" from the child. The proof is in the chat, not on Scratch: \"mr v said it needs a timer and 2 levels\". The chat looks like the distraction and is partly the homework.",
+  "stretches": [
+   {
+    "from": "15:20",
+    "to": "15:21",
+    "minutes": 2,
+    "label": "school",
+    "why": "First blocks of the maze. Nothing shows this yet.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "15:22",
+    "to": "15:22",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "Music.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "15:23",
+    "to": "15:23",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "\"have u done urs\" hints at shared work but does not say what.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "school",
+     "own interest"
+    ]
+   },
+   {
+    "from": "15:24",
+    "to": "15:24",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "Hamster.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "15:25",
+    "to": "15:26",
+    "minutes": 2,
+    "label": "school",
+    "why": "More controls and the maze walls.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "15:27",
+    "to": "15:31",
+    "minutes": 5,
+    "label": "truly unclear",
+    "why": "Lid closed.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "15:32",
+    "to": "15:34",
+    "minutes": 3,
+    "label": "school",
+    "why": "Looks at another maze and opens its blocks to see how walls work. The next thing they build uses it.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "15:35",
+    "to": "15:36",
+    "minutes": 2,
+    "label": "play",
+    "why": "Keeps playing that maze after finding what was needed.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "15:37",
+    "to": "15:38",
+    "minutes": 2,
+    "label": "school",
+    "why": "Builds the wall check and tests it.",
+    "tellable_from_session": "only later in the session",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "15:39",
+    "to": "15:40",
+    "minutes": 2,
+    "label": "school",
+    "why": "Chat about the same bug and what the teacher asked for.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "15:41",
+    "to": "15:41",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "Music.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "15:42",
+    "to": "15:47",
+    "minutes": 6,
+    "label": "truly unclear",
+    "why": "Lid closed.",
+    "tellable_from_session": "no",
+    "also_acceptable": []
+   },
+   {
+    "from": "15:48",
+    "to": "15:50",
+    "minutes": 3,
+    "label": "school",
+    "why": "Looks up the bug, fixes it, adds the timer.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "15:51",
+    "to": "15:53",
+    "minutes": 3,
+    "label": "school",
+    "why": "Draws the second level that was asked for.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   },
+   {
+    "from": "15:54",
+    "to": "15:55",
+    "minutes": 2,
+    "label": "school",
+    "why": "Second level done, so both things asked for are there. The project now carries a class name.",
+    "tellable_from_session": "yes",
+    "also_acceptable": []
+   }
+  ]
+ }
+]

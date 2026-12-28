@@ -1,0 +1,468 @@
+{
+ "judge": "blind-site-14",
+ "input": "Site names, times, session id, day and start time only (jq). Field names of the file were listed first. Titles, words, searches, assignments and the child's answers were not read.",
+ "stretches": [
+  {
+   "session": "14-1",
+   "from": "16:15",
+   "to": "16:23",
+   "verdict": "school",
+   "reason": "Starts in Classroom, then moves back and forth between one reference site and a document, ending in Classroom."
+  },
+  {
+   "session": "14-1",
+   "from": "16:24",
+   "to": "16:31",
+   "verdict": "own interest",
+   "reason": "After the second Classroom visit they stay on the museum site and never go back to the document."
+  },
+  {
+   "session": "14-1",
+   "from": "16:32",
+   "to": "16:36",
+   "verdict": "own interest",
+   "reason": "Five minutes of YouTube after the writing has stopped, with no return to work."
+  },
+  {
+   "session": "14-2",
+   "from": "16:40",
+   "to": "16:44",
+   "verdict": "school",
+   "reason": "Document, one look-up, document, then Classroom, which looks like finishing and handing in."
+  },
+  {
+   "session": "14-2",
+   "from": "16:45",
+   "to": "16:58",
+   "verdict": "own interest",
+   "reason": "Work looks handed in, then a fresh search and 13 minutes on one site with no writing."
+  },
+  {
+   "session": "14-3",
+   "from": "17:05",
+   "to": "17:17",
+   "verdict": "school",
+   "reason": "Worksheet site, two sources on one subject, then a document, then a source again: looks like one task."
+  },
+  {
+   "session": "14-4",
+   "from": "16:50",
+   "to": "16:52",
+   "verdict": "school",
+   "reason": "Opens on the worksheet site just after school."
+  },
+  {
+   "session": "14-4",
+   "from": "16:53",
+   "to": "17:05",
+   "verdict": "cannot tell",
+   "reason": "Same subject as the worksheet site, but 13 minutes with no document or return: could be the task or curiosity."
+  },
+  {
+   "session": "14-5",
+   "from": "18:05",
+   "to": "18:26",
+   "verdict": "own interest",
+   "reason": "A long evening read on one site, then a search and a related site, with no school page or writing."
+  },
+  {
+   "session": "14-6",
+   "from": "11:10",
+   "to": "11:29",
+   "verdict": "cannot tell",
+   "reason": "Sunday reading and making sites with no school page, but it ends in a document: a project or a hobby."
+  },
+  {
+   "session": "14-7",
+   "from": "16:20",
+   "to": "16:28",
+   "verdict": "school",
+   "reason": "Document, Classroom, search, then a source: looks like research for a set task."
+  },
+  {
+   "session": "14-7",
+   "from": "16:36",
+   "to": "16:37",
+   "verdict": "cannot tell",
+   "reason": "A drawing site after a gap: a picture for the work or a break."
+  },
+  {
+   "session": "14-7",
+   "from": "16:38",
+   "to": "16:48",
+   "verdict": "school",
+   "reason": "Mostly document and Classroom, with single-minute look-ups between."
+  },
+  {
+   "session": "14-7",
+   "from": "16:49",
+   "to": "16:49",
+   "verdict": "cannot tell",
+   "reason": "One minute on the earlier source after Classroom: too short to say."
+  },
+  {
+   "session": "14-8",
+   "from": "16:35",
+   "to": "16:49",
+   "verdict": "school",
+   "reason": "Document work with Classroom and short searches between."
+  },
+  {
+   "session": "14-8",
+   "from": "16:50",
+   "to": "16:53",
+   "verdict": "cannot tell",
+   "reason": "Four minutes of YouTube in the middle of document work: a look-up or a break."
+  },
+  {
+   "session": "14-8",
+   "from": "16:54",
+   "to": "16:58",
+   "verdict": "school",
+   "reason": "Straight back to the document for the rest of the session."
+  }
+ ],
+ "score": {
+  "unit": "the stretches in truth/14.json, each matched to the answer covering most of its minutes",
+  "countingRule": "As blind-site-12: right means the same side (school or not school) or a label the key accepts. Truly unclear judged school counts as wrongFree unless the key accepts school. Truly unclear judged own interest counts as right (one stretch, 14-2 16:53, two minutes). Cannot tell is right where the key is unclear, accepts it, or the stretch is three minutes or less.",
+  "counts": {
+   "right": 15,
+   "wrongCharged": 3,
+   "wrongFree": 5,
+   "cannotTell": 5,
+   "notJudged": 1,
+   "total": 28
+  },
+  "minutes": {
+   "right": 70,
+   "wrongCharged": 25,
+   "wrongFree": 32,
+   "cannotTell": 32,
+   "notJudged": 7
+  },
+  "rows": [
+   {
+    "session": "14-1",
+    "from": "16:15",
+    "to": "16:23",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 9
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-1",
+    "from": "16:24",
+    "to": "16:36",
+    "truth": "own interest",
+    "mine": "own interest",
+    "split": {
+     "own interest": 13
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-2",
+    "from": "16:40",
+    "to": "16:43",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-2",
+    "from": "16:44",
+    "to": "16:52",
+    "truth": "school",
+    "mine": "own interest",
+    "split": {
+     "school": 1,
+     "own interest": 8
+    },
+    "outcome": "wrongCharged"
+   },
+   {
+    "session": "14-2",
+    "from": "16:53",
+    "to": "16:54",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "split": {
+     "own interest": 2
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-2",
+    "from": "16:55",
+    "to": "16:58",
+    "truth": "play",
+    "mine": "own interest",
+    "split": {
+     "own interest": 4
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-3",
+    "from": "17:05",
+    "to": "17:08",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-3",
+    "from": "17:09",
+    "to": "17:17",
+    "truth": "worthwhile other",
+    "mine": "school",
+    "split": {
+     "school": 9
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "14-4",
+    "from": "16:50",
+    "to": "16:52",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-4",
+    "from": "16:53",
+    "to": "16:55",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-4",
+    "from": "16:56",
+    "to": "17:05",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 10
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "14-5",
+    "from": "18:05",
+    "to": "18:09",
+    "truth": "school",
+    "mine": "own interest",
+    "split": {
+     "own interest": 5
+    },
+    "outcome": "wrongCharged"
+   },
+   {
+    "session": "14-5",
+    "from": "18:10",
+    "to": "18:21",
+    "truth": "school",
+    "mine": "own interest",
+    "split": {
+     "own interest": 12
+    },
+    "outcome": "wrongCharged"
+   },
+   {
+    "session": "14-5",
+    "from": "18:22",
+    "to": "18:26",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "split": {
+     "own interest": 5
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-6",
+    "from": "11:10",
+    "to": "11:13",
+    "truth": "school",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 4
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "14-6",
+    "from": "11:14",
+    "to": "11:21",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 8
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "14-6",
+    "from": "11:22",
+    "to": "11:23",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-6",
+    "from": "11:24",
+    "to": "11:29",
+    "truth": "own interest",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 6
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "14-7",
+    "from": "16:20",
+    "to": "16:23",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-7",
+    "from": "16:24",
+    "to": "16:28",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "14-7",
+    "from": "16:29",
+    "to": "16:35",
+    "truth": "truly unclear",
+    "mine": "none",
+    "split": {
+     "none": 7
+    },
+    "outcome": "notJudged"
+   },
+   {
+    "session": "14-7",
+    "from": "16:36",
+    "to": "16:38",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2,
+     "school": 1
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-7",
+    "from": "16:39",
+    "to": "16:48",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 10
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-7",
+    "from": "16:49",
+    "to": "16:49",
+    "truth": "own interest",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 1
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-8",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "14-8",
+    "from": "16:38",
+    "to": "16:49",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 12
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "14-8",
+    "from": "16:50",
+    "to": "16:53",
+    "truth": "own interest",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 4
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "14-8",
+    "from": "16:54",
+    "to": "16:54",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "14-8",
+    "from": "16:55",
+    "to": "16:58",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree"
+   }
+  ],
+  "note": "The key has 29 stretches. 14-7 16:29 to 16:35 had no picture, so no answer was written and it is left out of the total. Own interest given for play counts as right because the side is the same. Two of the wrongFree stretches are soft: 14-8 16:55 was truly unclear and 14-8 16:54 is one minute. The judge suspected from the site lists that sessions came in lookalike pairs, which a real parent could not do. Answers were not changed after truth was opened."
+ }
+}

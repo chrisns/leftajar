@@ -1,0 +1,20 @@
+--- a/extension/package.json
++++ b/extension/package.json
+@@ -4,7 +4,6 @@
+   "private": true,
+   "type": "module",
+   "exports": {
+-    ".": "./src/index.ts",
+     "./build": "./scripts/build.ts",
+     "./rig": "./scripts/rig.ts"
+   },
+--- a/extension/src/state.ts
++++ b/extension/src/state.ts
+@@ -9,7 +9,6 @@
+   /** So that joining again for the same child keeps what is waiting. Missing if an older server did not say. */
+   childId: Id.optional().catch(undefined),
+ });
+-export type Joined = z.infer<typeof Joined>;
+ const Millis = z.number().finite();
+ 
+ /** Each part falls back alone, so one bad value cannot cost a laptop its place. */

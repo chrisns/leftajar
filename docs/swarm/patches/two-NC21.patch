@@ -1,0 +1,19 @@
+diff --git a/server/test/control/mended.test.ts b/server/test/control/mended.test.ts
+--- a/server/test/control/mended.test.ts
++++ b/server/test/control/mended.test.ts
+@@ -62,12 +62,12 @@ test('the family\'s words: two parents at once do not undo each other, and a sec
+   expect((await alex.call('notes', { childId: 'juniper', localDate: null })).words.marked).toEqual(['smelly', 'loser']);
+ });
+ test('an order taken back is said to be on the laptop still, until the laptop has been in touch', async () => {
+-  const { alex, blue, clock, control } = await ready();
++  const { alex, sam, blue, clock, control } = await ready();
+   await blue.call('checkIn', checking());
+   await alex.call('press', { childId: 'juniper', id: 'g1', press: { kind: 'give', minutes: 15 } });
+   clock.now += 1000;
+-  await alex.call('takeBack', { childId: 'juniper', orderId: 'g1' });
+-  expect((await control()).takenBack).toMatchObject([{ order: { id: 'g1' }, by: 'Alex', waiting: [blue.deviceId] }]);
++  await sam.call('takeBack', { childId: 'juniper', orderId: 'g1' });
++  expect((await control()).takenBack).toMatchObject([{ order: { id: 'g1', by: 'Alex' }, by: 'Sam', waiting: [blue.deviceId] }]);
+   clock.now += 1000;
+   await blue.call('checkIn', checking());
+   expect((await control()).takenBack).toBeUndefined();

@@ -1,0 +1,40 @@
+diff --color -ruN -x n base/find/src/look.ts NF12/find/src/look.ts
+--- base/find/src/look.ts	2026-12-22
++++ NF12/find/src/look.ts	2026-12-23
+@@ -32,12 +32,13 @@
+   };
+ 
+   for (const { raised, seen, deviceId, pictureId, at } of input.flags) {
+-    // A child may flag an old picture hours later. Then it is the picture's time that matters.
+-    const from = (pictureId !== null && byId.get(pictureId)?.at) || at;
+-    const near = sights.filter((s) => s.deviceId === deviceId && Math.abs(Date.parse(s.at) - Date.parse(from)) <= nearMs);
++    // A child may flag an old picture hours later, or from the other laptop. Then it is the picture's time and laptop that matter.
++    const flagged = pictureId === null ? undefined : byId.get(pictureId);
++    const from = flagged?.at ?? at, laptop = flagged?.deviceId ?? deviceId;
++    const near = sights.filter((s) => s.deviceId === laptop && Math.abs(Date.parse(s.at) - Date.parse(from)) <= nearMs);
+     const said = raised.who === 'child' ? childName + ' told you: ' + troubles[raised.what] : raised.by + ' flagged this: ' + raised.words;
+     const opened = seen ? '. Opened by ' + seen.by : '. Nobody has opened it yet';
+-    rows.push({ kind: 'flag', why: short(said, 300 - Math.min(opened.length, 200)) + short(opened, 200), deviceId, from, to: minuteAfter(from), pictureIds: near.map((s) => s.pictureId) });
++    rows.push({ kind: 'flag', why: short(said, 300 - Math.min(opened.length, 200)) + short(opened, 200), deviceId: laptop, from, to: minuteAfter(from), pictureIds: near.map((s) => s.pictureId) });
+   }
+ 
+   for (const page of messages) for (const deviceId of new Set(sights.map((s) => s.deviceId))) {
+diff --color -ruN -x n base/find/test/find.test.ts NF12/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF12/find/test/find.test.ts	2026-12-23
+@@ -198,6 +198,15 @@
+     expect(toLookAt[0]!.pictureIds).toContain('p1');
+     expect(new Set(toLookAt.flatMap((r) => r.pictureIds)).size).toBe(taken.length);
+   });
++  test('a picture from one laptop flagged on another is the one shown, under its own laptop', () => {
++    const elsewhere: Taken = { ...on(2, game), deviceId: 'laptop-2' };
++    const [row] = find(dayOf([on(1, volcano), elsewhere], { flags: [flag({ deviceId: 'laptop-2' })] })).toLookAt;
++    expect(row).toMatchObject({ kind: 'flag', deviceId: 'laptop-1', from: T(1), pictureIds: ['p1'] });
++  });
++  test('a flag whose picture is not here keeps the laptop it was raised on, and its own time', () => {
++    const [row] = find(dayOf([{ ...on(29, game), deviceId: 'laptop-2' }], { flags: [flag({ deviceId: 'laptop-2', pictureId: 'not-here' })] })).toLookAt;
++    expect(row).toMatchObject({ kind: 'flag', deviceId: 'laptop-2', from: T(30), pictureIds: ['p29'] });
++  });
+   test('a flag about a day with no picture is still shown', () => expect(find(dayOf([], { flags: [flag({ pictureId: null })] })).toLookAt).toMatchObject([{ kind: 'flag', pictureIds: [] }]));
+   test('a claim a parent has answered is not asked again. "Not sure" leaves it', () => {
+     const answer = (says: Answer['says']): Answer => ({ id: 'a', childId: 'child-1', deviceId: 'laptop-1', from: T(0), to: T(6), says, by: 'Alex', at: T(90) });

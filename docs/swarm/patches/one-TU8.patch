@@ -1,0 +1,506 @@
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/deploy/README.md b/deploy/README.md
+--- a/deploy/README.md	2026-12-22
++++ b/deploy/README.md	2026-12-22
+@@ -47,6 +47,7 @@
+ kubectl -n leftajar exec deployment/family -- node admin.mjs laptops
+ kubectl -n leftajar exec deployment/family -- node admin.mjs remove-laptop <id>
+ kubectl -n leftajar exec deployment/family -- node admin.mjs record
++kubectl -n leftajar exec deployment/family -- node admin.mjs forget <childId> 2026-12-08T17:05 2026-12-08T17:15   # deletes those pictures for good
+ ```
+ 
+ ## Each release of the server
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/extension/test/full-day.test.ts b/extension/test/full-day.test.ts
+--- a/extension/test/full-day.test.ts	1970-01-01
++++ b/extension/test/full-day.test.ts	2026-12-22
+@@ -0,0 +1,20 @@
++import { ApiError } from '@leftajar/contract';
++import { expect, it } from 'vitest';
++import { homework, Laptop } from './laptop.ts';
++
++it('keeps its pictures while home has had too many, and loses none when there is room again', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(2);
++  const before = l.server.minutes.length;
++  l.server.gaps.clear(); // from joining, before any page was open
++  l.server.refuse = () => new ApiError('too-many', 'Too many minutes today');
++  await l.pass(25 * 60);
++  expect(l.server.minutes).toHaveLength(before);
++  expect(l.shelf.minutes.size).toBe(25 * 60);
++  l.server.refuse = () => null;
++  await l.pass(60);
++  expect(l.shelf.minutes.size).toBe(0);
++  expect(l.server.minutes).toHaveLength(before + 26 * 60);
++  expect(l.gaps).toEqual([]);
++}, 60_000);
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/README.md b/server/README.md
+--- a/server/README.md	2026-12-22
++++ b/server/README.md	2026-12-22
+@@ -45,9 +45,12 @@
+ 
+ `node admin.mjs` lists laptops, removes a lost one, and prints who looked at what. It works while the server runs.
+ 
++`node admin.mjs forget <childId> <from> <to>` deletes pictures early, with their titles and addresses, for when something was pictured that should not have been. It leaves an ordinary "Not pictured" and one line in the record. It cannot be undone, and it cannot reach pictures still waiting on the laptop, so run it again when they have arrived.
++
+ ## What it promises
+ 
+ - **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment, and on k3s it sits in a Secret on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
++- **Told first.** Raising `keptDays` also keeps pictures the child was told would go. Tell them, wait the old number of days, then change the file.
+ - **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A solid-state disk can keep old blocks, and so can snapshots and backups.
+ - **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.
+ - **Apart.** A laptop reaches its own child only. Somebody else's picture gets the same answer as one that never was.
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/admin.ts b/server/src/admin.ts
+--- a/server/src/admin.ts	2026-12-22
++++ b/server/src/admin.ts	2026-12-22
+@@ -4,6 +4,9 @@
+ import { Writable } from 'node:stream';
+ import { recordDays } from './clean-up.ts';
+ import { all, databaseFile, openDatabase, run, type Db } from './db.ts';
++import { hourMinuteBounds } from './days.ts';
++import { forget } from './forget.ts';
++import { readHousehold } from './household.ts';
+ import { newPictureKey } from './seal.ts';
+ import { hashPassphrase } from './secrets.ts';
+ import { need } from './settings.ts';
+@@ -13,9 +16,11 @@
+ node admin.mjs passphrase               type one, get the passphraseHash for the household file
+ node admin.mjs laptops                  every laptop, removed ones too
+ node admin.mjs remove-laptop <id>       a lost laptop: its token stops at once, its pictures stay until their days are up
++node admin.mjs forget <childId> <from> <to>   deletes a child's pictures early, up to but not including <to>. It cannot be undone.
++                                        Times as the page shows them, such as 2026-12-08T17:05
+ node admin.mjs record [days]            who looked at what, newest last (kept ${recordDays} days)`;
+ 
+-const [command, argument] = process.argv.slice(2);
++const [command, argument, ...more] = process.argv.slice(2);
+ switch (command) {
+   case 'new-key': console.log(newPictureKey()); break;
+   case 'passphrase': console.log(await hashPassphrase(await askQuietly('Passphrase: '))); break;
+@@ -30,6 +35,7 @@
+     }
+     console.log('Removed. It can only come back with a new pairing code.');
+   }); break;
++  case 'forget': await forgetPictures(argument ?? '', more[0] ?? '', more[1] ?? ''); break;
+   case 'record': withDatabase((db) => {
+     const days = Number(argument ?? recordDays);
+     if (!(days > 0)) throw new Error('days must be a number');
+@@ -41,11 +47,29 @@
+ }
+ 
+ function when(at: string | number | null | undefined): string { return typeof at === 'number' ? new Date(at).toISOString() : 'never'; }
++async function forgetPictures(childId: string, fromText: string, toText: string): Promise<void> {
++  const { children, timeZone } = readHousehold(need(process.env, 'LEFTAJAR_HOUSEHOLD'));
++  if (!children.some((c) => c.childId === childId)) throw new Error('No such child. Use the childId from the household file');
++  const [from, to] = [hourMinuteBounds(fromText, timeZone)?.first, hourMinuteBounds(toText, timeZone)?.last];
++  if (from === undefined || to === undefined) throw new Error('Give both times as the page shows them, such as 2026-12-08T17:05');
++  if (to <= from) throw new Error('The end must come after the start');
++  if (to - from > 25 * 3_600_000) throw new Error('A slip in the date could delete a week, so one day at most');
++  const db = theDatabase();
++  try {
++    const core = { db, now: Date.now, pictureDir: join(need(process.env, 'LEFTAJAR_DATA_DIR'), 'pictures') };
++    const gone = await forget(core, { kind: 'server', name: 'admin.mjs' }, childId, from, to);
++    if (gone === 0) throw new Error('No pictures between those times');
++    console.log(`Gone for good: ${gone} ${gone === 1 ? 'minute' : 'minutes'}. Pictures still waiting on the laptop are not. Run this again when "Still to arrive" is gone.`);
++  } finally { db.close(); }
++}
+ function withDatabase(work: (db: Db) => void): void {
++  const db = theDatabase();
++  try { work(db); } finally { db.close(); }
++}
++function theDatabase(): Db {
+   const path = join(need(process.env, 'LEFTAJAR_DATA_DIR'), databaseFile);
+   if (!existsSync(path)) throw new Error('There is no database there yet');
+-  const db = openDatabase(path);
+-  try { work(db); } finally { db.close(); }
++  return openDatabase(path);
+ }
+ /** Nothing typed is shown. Also takes a line from a pipe. */
+ function askQuietly(question: string): Promise<string> {
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/core.ts b/server/src/core.ts
+--- a/server/src/core.ts	2026-12-22
++++ b/server/src/core.ts	2026-12-22
+@@ -13,9 +13,11 @@
+ /** Anything at or before this moment is past its days. Every read checks it too, so nothing shows while it waits for clean-up. */
+ export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
+ 
+-export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'opened-day' | 'opened-full' | 'opened-small';
++export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'forgot-pictures' | 'opened-day' | 'opened-full' | 'opened-small';
++/** 'server' is somebody at the server itself, whose name we cannot know. */
++export type Who = { kind: 'parent' | 'laptop' | 'server'; name: string };
+ /** Who did what. Never put a site or a title in it: it outlives the pictures. */
+-export function record(core: Core, who: { kind: 'parent' | 'laptop'; name: string }, did: Did, childId: string | null, detail: string | null): void {
++export function record(core: Pick<Core, 'db' | 'now'>, who: Who, did: Did, childId: string | null, detail: string | null): void {
+   run(core.db, 'INSERT INTO record (at, who_kind, who, did, child_id, detail) VALUES (?, ?, ?, ?, ?, ?)',
+     core.now(), who.kind, who.name, did, childId, detail);
+ }
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/days.ts b/server/src/days.ts
+--- a/server/src/days.ts	2026-12-22
++++ b/server/src/days.ts	2026-12-22
+@@ -9,6 +9,20 @@
+ }
+ export const addDays = (date: string, days: number): string => new Date(Date.parse(date) + days * dayMs).toISOString().slice(0, 10);
+ 
++/**
++ * A time as the page shows it, such as 2026-12-08T17:05. first and last differ only in the hour that happens twice in
++ * autumn. null if it is not a time, or is in the hour that never happens in spring.
++ */
++export function hourMinuteBounds(text: string, timeZone: string): { first: number; last: number } | null {
++  const asIfUtc = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(text) ? Date.parse(text + 'Z') : NaN;
++  if (Number.isNaN(asIfUtc)) return null;
++  // Sweden writes times as 2026-12-08 17:05.
++  const shown = new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
++  const quarterHours = Array.from({ length: 2 * 14 * 4 + 1 }, (_, i) => asIfUtc + (i - 14 * 4) * 15 * 60_000);
++  const found = quarterHours.filter((at) => shown.format(at) === text.replace('T', ' '));
++  return found.length === 0 ? null : { first: found[0]!, last: found.at(-1)! };
++}
++
+ /** The first moment that is on this date. No zone is more than 14 hours from UTC. */
+ function startOf(date: string, timeZone: string): number {
+   let before = Date.parse(date) - 15 * 3_600_000;
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/family-main.ts b/server/src/family-main.ts
+--- a/server/src/family-main.ts	2026-12-22
++++ b/server/src/family-main.ts	2026-12-22
+@@ -1,6 +1,5 @@
+-import { readFileSync } from 'node:fs';
+ import { openFamily } from './family.ts';
+-import { parseHousehold } from './household.ts';
++import { readHousehold } from './household.ts';
+ import { readPictureKey } from './seal.ts';
+ import { logError, logProblem, serve } from './serve.ts';
+ import { need, readListen } from './settings.ts';
+@@ -9,12 +8,9 @@
+ const listen = readListen(env, 'LEFTAJAR_ORIGIN', '8080');
+ if (listen.origin.startsWith('http:')) logProblem('This is not HTTPS. Use made-up pictures only');
+ 
+-function readHousehold(path: string): unknown {
+-  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Error('LEFTAJAR_HOUSEHOLD cannot be read, or is not JSON'); }
+-}
+ const family = await openFamily({
+   dataDir: need(env, 'LEFTAJAR_DATA_DIR'), releaseDir: need(env, 'LEFTAJAR_RELEASE_DIR'), parentDir: need(env, 'LEFTAJAR_PARENT_DIR'),
+-  household: parseHousehold(readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD'))),
++  household: readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD')),
+   pictureKey: readPictureKey(need(env, 'LEFTAJAR_PICTURE_KEY')),
+   onInternalError: logError, onProblem: logProblem,
+ });
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/forget.ts b/server/src/forget.ts
+--- a/server/src/forget.ts	1970-01-01
++++ b/server/src/forget.ts	2026-12-22
+@@ -0,0 +1,30 @@
++import { minuteMs, record, type Core, type Who } from './core.ts';
++import { all, run, transaction } from './db.ts';
++import { removePictures } from './picture-files.ts';
++
++/**
++ * A parent takes back pictures before their days are up, because something was pictured that should not have been. What
++ * stays is what a page we leave out leaves: "not pictured". Gives how many minutes went. The files go first, as in clean-up:
++ * if we stop between the two, the same command finishes the job.
++ */
++export async function forget(core: Pick<Core, 'db' | 'pictureDir' | 'now'>, who: Who, childId: string, from: number, to: number): Promise<number> {
++  const { db } = core;
++  const minutes = all<{ laptop_id: string; id: string; at: number }>(db, 'SELECT laptop_id, id, at FROM minutes WHERE child_id = ? AND at >= ? AND at < ?', childId, from, to);
++  if (minutes.length === 0) return 0;
++  for (const { laptop_id, id } of minutes) {
++    const files = all<{ full_file: string; small_file: string | null }>(db, 'SELECT full_file, small_file FROM pictures WHERE laptop_id = ? AND minute_id = ?', laptop_id, id);
++    await removePictures(core, files.flatMap((row) => [row.full_file, ...(row.small_file ? [row.small_file] : [])]));
++  }
++  transaction(db, () => {
++    for (const { laptop_id, id, at } of minutes) {
++      run(db, 'DELETE FROM pictures WHERE laptop_id = ? AND minute_id = ?', laptop_id, id);
++      run(db, 'DELETE FROM minutes WHERE laptop_id = ? AND id = ?', laptop_id, id);
++      run(db, `INSERT INTO gaps (laptop_id, id, child_id, from_at, to_at, reason) VALUES (?, ?, ?, ?, ?, 'not-pictured') ON CONFLICT DO NOTHING`,
++        laptop_id, id, childId, at, at + minuteMs);
++    }
++    record(core, who, 'forgot-pictures', childId, `${new Date(from).toISOString()} to ${new Date(to).toISOString()}`);
++  });
++  // The titles also sit in the write-ahead log until it is emptied.
++  db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
++  return minutes.length;
++}
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/household.ts b/server/src/household.ts
+--- a/server/src/household.ts	2026-12-22
++++ b/server/src/household.ts	2026-12-22
+@@ -1,3 +1,4 @@
++import { readFileSync } from 'node:fs';
+ import { Id, ShortText } from '@leftajar/contract';
+ import { isChannel } from './release.ts';
+ import { isPassphraseHash } from './secrets.ts';
+@@ -15,6 +16,12 @@
+     updates: string | null;
+   }[];
+ };
++
++export function readHousehold(path: string): Household {
++  let file: unknown;
++  try { file = JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Error('LEFTAJAR_HOUSEHOLD cannot be read, or is not JSON'); }
++  return parseHousehold(file);
++}
+ 
+ /** Complains without repeating the file, which holds names and passphrase hashes. */
+ export function parseHousehold(value: unknown): Household {
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/minutes.ts b/server/src/minutes.ts
+--- a/server/src/minutes.ts	2026-12-22
++++ b/server/src/minutes.ts	2026-12-22
+@@ -5,6 +5,8 @@
+ 
+ /** Twice the minutes in a day: room to catch up after a weekend away, not to fill the disk. */
+ const mostMinutesADay = 2880;
++/** Held for one laptop. Seven whole days with a gap every minute are 10,080. A million false ones would take a parent's page many seconds to open. */
++const mostGaps = 20_000;
+ const clockSlackMs = 10 * minuteMs;
+ type Kept = { id: string; full: string; small: string | null };
+ 
+@@ -45,8 +47,10 @@
+   }
+ }
+ 
++/** Or a gap with its id: left out, or since forgotten by a parent, and then it must not come back. */
+ const seen = (core: Core, laptop: Laptop, minuteId: string): boolean =>
+-  get(core.db, 'SELECT 1 FROM minutes WHERE laptop_id = ? AND id = ?', laptop.deviceId, minuteId) !== undefined;
++  get(core.db, 'SELECT 1 WHERE EXISTS (SELECT 1 FROM minutes WHERE laptop_id = ? AND id = ?) OR EXISTS (SELECT 1 FROM gaps WHERE laptop_id = ? AND id = ?)',
++    laptop.deviceId, minuteId, laptop.deviceId, minuteId) !== undefined;
+ /** Four base64 characters are three bytes: FF D8 FF is always "/9j/". */
+ const isJpeg = (base64: string): boolean => base64.startsWith('/9j/');
+ 
+@@ -78,15 +82,20 @@
+   return true;
+ }
+ 
+-/** The same gap comes again as it grows. One odd gap must not cost the laptop the other 499, so it is trimmed or skipped. */
++/**
++ * The same gap comes again as it grows. One odd gap must not cost the laptop the other 499, so it is trimmed or skipped.
++ * So is one too many: refusing it would stop the pictures, because the laptop sends its gaps first.
++ */
+ export function saveGaps(core: Core, laptop: Laptop, gaps: readonly Gap[]): void {
+   transaction(core.db, () => {
++    let { held } = get<{ held: number }>(core.db, 'SELECT COUNT(*) AS held FROM gaps WHERE laptop_id = ?', laptop.deviceId)!;
+     for (const gap of gaps) {
+       const from = Date.parse(gap.from);
+       const to = Math.min(Date.parse(gap.to), core.now() + clockSlackMs);
+       if (to <= from || to <= keptSince(core)) continue;
+-      run(core.db, `INSERT INTO gaps (laptop_id, id, child_id, from_at, to_at, reason) VALUES (?, ?, ?, ?, ?, ?)
+-        ON CONFLICT DO UPDATE SET to_at = MAX(to_at, excluded.to_at)`, laptop.deviceId, gap.id, laptop.childId, from, to, gap.reason);
++      if (run(core.db, 'UPDATE gaps SET to_at = MAX(to_at, ?) WHERE laptop_id = ? AND id = ?', to, laptop.deviceId, gap.id) > 0 || held >= mostGaps) continue;
++      held += run(core.db, 'INSERT INTO gaps (laptop_id, id, child_id, from_at, to_at, reason) VALUES (?, ?, ?, ?, ?, ?)',
++        laptop.deviceId, gap.id, laptop.childId, from, to, gap.reason);
+     }
+   });
+ }
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/picture-files.ts b/server/src/picture-files.ts
+--- a/server/src/picture-files.ts	2026-12-22
++++ b/server/src/picture-files.ts	2026-12-22
+@@ -30,7 +30,7 @@
+   return sealed && new Uint8Array(core.seal.open(sealed, about(pictureId, size)));
+ }
+ 
+-export async function removePictures(core: Core, names: readonly string[]): Promise<void> {
++export async function removePictures(core: Pick<Core, 'pictureDir'>, names: readonly string[]): Promise<void> {
+   for (const name of names) await rm(join(core.pictureDir, name), { force: true });
+ }
+ 
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/test/keeping.test.ts b/server/test/keeping.test.ts
+--- a/server/test/keeping.test.ts	1970-01-01
++++ b/server/test/keeping.test.ts	2026-12-22
+@@ -0,0 +1,113 @@
++import { execFileSync, spawnSync } from 'node:child_process';
++import { writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { picturePath } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { hourMinuteBounds } from '../src/days.ts';
++import { all, openDatabase } from '../src/db.ts';
++import { beat, day, gap, household, minute, minuteAt, pictureFiles, setUp, shown, start, temporary } from './helpers.ts';
++
++/**
++ * Not a fault, but why the child is told first and the file is changed a week later: a picture they were promised would
++ * go stays when the number goes up.
++ */
++test('changing 7 days to 14 keeps pictures that were about to go, so the child must be told before the number goes up', async () => {
++  const first = await setUp();
++  const child = await first.laptop();
++  const promised = shown();
++  await child.call('sendMinute', minuteAt(start, [promised]));
++  await first.close();
++
++  const longer = await setUp({ dataDir: first.dataDir, key: first.key, at: start + 6 * day, household: { ...household, keptDays: 14 } });
++  const call = longer.as(child.token);
++  expect((await call('heartbeat', beat())).keptDays).toBe(14); // The child's page shows this number.
++  longer.clock.now += 3 * day;
++  await longer.family.cleanUp();
++  const view = await call('myDay', { localDate: '2026-12-08' });
++  expect([view.keptDays, view.laptops[0]!.minutes.length]).toEqual([14, 1]);
++  expect((await (await longer.parent()).get(picturePath(promised.picture.id, 'full'))).status).toBe(200);
++  await longer.close();
++
++  // Put back to 7, it goes at the start.
++  await setUp({ dataDir: first.dataDir, key: first.key, at: start + 9 * day });
++  expect(pictureFiles(first.dataDir)).toEqual([]);
++});
++
++function forget(dataDir: string, ...args: string[]): { status: number | null; said: string } {
++  const home = join(temporary(), 'household.json');
++  writeFileSync(home, JSON.stringify(household));
++  const { status, stdout, stderr } = spawnSync(process.execPath, [new URL('../src/admin.ts', import.meta.url).pathname, 'forget', ...args],
++    { env: { PATH: process.env['PATH'], LEFTAJAR_DATA_DIR: dataDir, LEFTAJAR_HOUSEHOLD: home }, encoding: 'utf8', timeout: 20_000 });
++  return { status, said: stdout + stderr };
++}
++
++/** Read by another program. If this one opened and closed the files, SQLite would lose its locks on them, and tidy up when it should not. */
++const database = (dataDir: string): Buffer => execFileSync('/bin/sh', ['-c', 'cat "$0"/leftajar.sqlite*', dataDir], { maxBuffer: 100_000_000 });
++
++test('a parent forgets ten minutes: pictures, titles and addresses go for good, and only a plain gap and one line are left', async () => {
++  const { laptop, parent, clock, dataDir } = await setUp();
++  const [child, other] = [await laptop('juniper'), await laptop('rowan')];
++  const { call, get } = await parent();
++  const bad = Array.from({ length: 10 }, (_, i) => minuteAt(start + i * minute, [shown('https://bank.example/account', 'Our money', 'SECRET ')]));
++  const [before, after] = [minuteAt(start - minute), minuteAt(start + 10 * minute)];
++  clock.now = start + 11 * minute;
++  for (const sent of [before, ...bad, after]) await child.call('sendMinute', sent);
++  await other.call('sendMinute', minuteAt(start));
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const sealed = all<{ sealed: Uint8Array }>(db, 'SELECT sealed FROM minutes WHERE child_id = ? AND at >= ? AND at < ?', 'juniper', start, start + 10 * minute).map((row) => Buffer.from(row.sealed.slice(-64)));
++  const onDisk = (): number => { const disk = database(dataDir); return sealed.filter((bytes) => disk.includes(bytes)).length; };
++  expect(onDisk()).toBe(10);
++  expect(pictureFiles(dataDir)).toHaveLength(26);
++
++  const { status, said } = forget(dataDir, 'juniper', '2026-12-08T17:00', '2026-12-08T17:10'); // While the server runs.
++  expect([status, said]).toEqual([0, expect.stringContaining('10 minutes')]);
++
++  // Off the disk, not only unlisted.
++  expect(pictureFiles(dataDir)).toHaveLength(6);
++  expect(onDisk()).toBe(0);
++  const view = await call('day', { childId: 'juniper', localDate: null });
++  expect(view.laptops[0]!.minutes.map((m) => m.id)).toEqual([before.id, after.id]);
++  expect(view.laptops[0]!.gaps).toEqual([{ from: new Date(start).toISOString(), to: new Date(start + 10 * minute).toISOString(), reason: 'not-pictured' }]);
++  expect(await child.call('myDay', { localDate: null })).toEqual(view);
++  for (const sent of bad) for (const w of sent.windows) if (w.pictured) expect((await get(picturePath(w.picture.id, 'full'))).status).toBe(404);
++  expect((await call('day', { childId: 'rowan', localDate: null })).laptops[0]!.minutes).toHaveLength(1);
++
++  // A laptop that never heard our answer sends it again. It must not come back.
++  await child.call('sendMinute', bad[0]!);
++  expect(pictureFiles(dataDir)).toHaveLength(6);
++  expect((await child.call('myDay', { localDate: null })).laptops[0]!.gaps).toEqual(view.laptops[0]!.gaps);
++
++  // A second try finds nothing, says so, and writes nothing down.
++  expect(forget(dataDir, 'juniper', '2026-12-08T17:00', '2026-12-08T17:10')).toEqual({ status: 1, said: expect.stringContaining('No pictures') as string });
++  const lines = all<{ who_kind: string; who: string; child_id: string; detail: string }>(db, "SELECT who_kind, who, child_id, detail FROM record WHERE did = 'forgot-pictures'");
++  db.close();
++  expect(lines.map((l) => Object.values(l))).toEqual([['server', 'admin.mjs', 'juniper', '2026-12-08T17:00:00.000Z to 2026-12-08T17:10:00.000Z']]);
++});
++
++test('forgetting is refused, and touches nothing, when the child or the times are wrong', async () => {
++  const { laptop, dataDir } = await setUp();
++  const child = await laptop();
++  await child.call('sendMinute', minuteAt(start));
++  await child.call('sendGaps', { gaps: [gap(start + minute, start + 2 * minute)] });
++  const wrong: [string[], string][] = [
++    [[], 'No such child'],
++    [['june', '2026-12-08T17:00', '2026-12-08T17:10'], 'No such child'],
++    [['juniper', '2026-12-08T17:00'], 'such as 2026-12-08T17:05'],
++    [['juniper', '2026-12-08T17:00Z', '2026-12-08T17:10Z'], 'such as 2026-12-08T17:05'],
++    [['juniper', '2026-12-08', '2026-12-09'], 'such as 2026-12-08T17:05'],
++    [['juniper', '2026-12-08T17:10', '2026-12-08T17:00'], 'The end must come after the start'],
++    [['juniper', '2026-12-01T17:00', '2026-12-08T17:10'], 'one day at most'],
++  ];
++  for (const [args, why] of wrong) expect(forget(dataDir, ...args), args.join(' ')).toEqual({ status: 1, said: expect.stringContaining(why) as string });
++  expect(pictureFiles(dataDir)).toHaveLength(2);
++});
++
++test('a time typed as the page shows it is the household\'s own, summer and winter', () => {
++  const bounds = (text: string) => { const found = hourMinuteBounds(text, 'Europe/London'); return found && [found.first, found.last].map((at) => new Date(at).toISOString().slice(0, 16)); };
++  expect(bounds('2026-12-08T17:00')).toEqual(['2026-12-08T17:00', '2026-12-08T17:00']);
++  expect(bounds('2026-07-08T17:00')).toEqual(['2026-07-08T16:00', '2026-07-08T16:00']);
++  expect(bounds('2026-10-25T01:30')).toEqual(['2026-10-25T00:30', '2026-10-25T01:30']); // It happens twice.
++  expect(bounds('2027-03-28T01:30')).toBeNull(); // It never happens.
++  expect(bounds('2026-02-31T10:00')).toBeNull();
++  expect(bounds('17:00')).toBeNull();
++});
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* a/server/test/limits.test.ts b/server/test/limits.test.ts
+--- a/server/test/limits.test.ts	1970-01-01
++++ b/server/test/limits.test.ts	2026-12-22
+@@ -0,0 +1,87 @@
++import { randomUUID } from 'node:crypto';
++import { join } from 'node:path';
++import type { DayView } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { all, get, openDatabase, run, transaction } from '../src/db.ts';
++import { aboutMinute } from '../src/minutes.ts';
++import { createSeal } from '../src/seal.ts';
++import { day, failsAs, gap, minute, minuteAt, pictureFiles, setUp, shown, start } from './helpers.ts';
++
++// Somebody with one laptop's token can fill the server with false minutes and gaps. Both must pass, with nothing real lost.
++
++test('2,880 false minutes hold up the real ones for a day, and then the real one is taken', async () => {
++  const { laptop, clock, dataDir, key } = await setUp();
++  const child = await laptop('juniper', 'install-1');
++  const sixDaysAgo = start - 6 * day;
++  await child.call('sendMinute', minuteAt(sixDaysAgo, [shown('https://a.example/', 'False', 'tiny ')]));
++  // The rest straight into the database: two files each, flushed to the disk, would take a minute.
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const seal = createSeal(key);
++  const first = get<{ id: string; sealed: Uint8Array }>(db, 'SELECT id, sealed FROM minutes')!;
++  const plain = JSON.parse(seal.open(first.sealed, aboutMinute(child.deviceId, first.id)).toString()) as object;
++  transaction(db, () => {
++    for (let i = 1; i < 2879; i++) {
++      const at = sixDaysAgo + i * 20_000;
++      run(db, 'INSERT INTO minutes (laptop_id, id, child_id, at, received_at, sealed) VALUES (?, ?, ?, ?, ?, ?)', child.deviceId, 'false-' + i, 'juniper', at, start,
++        seal.close(Buffer.from(JSON.stringify({ ...plain, at: new Date(at).toISOString() })), aboutMinute(child.deviceId, 'false-' + i)));
++    }
++  });
++  db.close();
++  await child.call('sendMinute', minuteAt(sixDaysAgo + day)); // The last one there is room for.
++  const files = pictureFiles(dataDir).length;
++
++  const real = minuteAt(start);
++  await expect(child.call('sendMinute', real)).rejects.toEqual(failsAs('too-many'));
++  expect(pictureFiles(dataDir)).toHaveLength(files);
++  // Joining again is no way round it, and another laptop is not held up.
++  const again = await laptop('juniper', 'install-1');
++  expect(again.deviceId).toBe(child.deviceId);
++  await expect(again.call('sendMinute', real)).rejects.toEqual(failsAs('too-many'));
++  await (await laptop('juniper', 'install-2')).call('sendMinute', minuteAt(start));
++
++  clock.now += 25 * 60 * minute;
++  await again.call('sendMinute', real);
++  const minutes = async (localDate: string) => (await again.call('myDay', { localDate })).laptops.find((l) => l.deviceId === child.deviceId)!.minutes;
++  expect((await minutes('2026-12-08')).map((m) => m.id)).toEqual([real.id]);
++  expect(pictureFiles(dataDir)).toHaveLength(files + 4);
++});
++
++test('100,000 false gaps in one day do not make it slow to open, or stop a real picture or a gap that is growing', async () => {
++  const { laptop, parent, clock, dataDir } = await setUp();
++  const child = await laptop();
++  const growing = (to: number) => gap(start - minute, to, 'other-app', 'growing');
++  await child.call('sendGaps', { gaps: [growing(start)] });
++  const midnight = Date.parse('2026-12-08T00:00:00Z');
++  // The worst kind: no two neighbours alike, so none can be joined.
++  const each = 600;
++  for (let sent = 0; sent < 100_000; sent += 500) {
++    await child.call('sendGaps', { gaps: Array.from({ length: 500 }, (_, i) =>
++      gap(midnight + (sent + i) * each, midnight + (sent + i + 1) * each, (sent + i) % 2 ? 'other-app' : 'not-in-use', randomUUID())) });
++  }
++  const real = minuteAt(start);
++  await child.call('sendMinute', real);
++  clock.now += 5 * minute;
++  await child.call('sendGaps', { gaps: [growing(start + 4 * minute)] });
++
++  const { call } = await parent();
++  // The quickest of three: the slow ones measure whatever else this computer is doing.
++  async function quickest(open: () => Promise<DayView>): Promise<{ took: number; view: DayView }> {
++    let best = { took: Infinity, view: null as unknown as DayView };
++    for (let i = 0; i < 3; i++) {
++      const began = performance.now();
++      const view = await open();
++      best = { took: Math.min(best.took, performance.now() - began), view };
++    }
++    return best;
++  }
++  const theirs = await quickest(() => call('day', { childId: 'juniper', localDate: null }));
++  const mine = await quickest(() => child.call('myDay', { localDate: null }));
++  expect(theirs.view.laptops[0]!.minutes.map((m) => m.id)).toEqual([real.id]);
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  expect(all(db, "SELECT to_at FROM gaps WHERE id = 'growing'")).toEqual([{ to_at: start + 4 * minute }]);
++  const { n } = get<{ n: number }>(db, 'SELECT COUNT(*) AS n FROM gaps')!;
++  db.close();
++  expect(theirs.took, 'day, in ms').toBeLessThan(1000);
++  expect(mine.took, 'myDay, in ms').toBeLessThan(1000);
++  expect(n).toBe(20_000);
++}, 60_000);

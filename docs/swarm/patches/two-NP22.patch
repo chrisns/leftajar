@@ -1,0 +1,11 @@
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -214,7 +214,7 @@
+   await button(page, 'Start fun again').click();
+   await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).waitFor();
+ });
+-await check('answer both asks, and the child reads the answers', {}, async (page, home) => {
++await check('answer both asks, and both answers are saved', {}, async (page, home) => {
+   await page.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
+   await page.getByText('I am nearly at the end').waitFor({ state: 'detached' });
+   await button(page, 'Look and answer').click();

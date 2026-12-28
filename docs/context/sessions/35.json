@@ -1,0 +1,1552 @@
+[
+ {
+  "id": "35-1",
+  "day": "Monday, term time",
+  "start": "16:42",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:42",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome. Letters home. Newsletters. Kids' links",
+    "picture": "School home page with a photo of the front gate",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "hollowbrookprimary.example/letters",
+    "title": "Letters home - Hollowbrook Primary",
+    "words": "Canal trip. Head lice reminder. Photo day",
+    "picture": "Long list of letters by date",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "pdf viewer",
+    "title": "Canal museum trip.pdf",
+    "words": "Dear parents and carers, On Thursday 14th your class will visit",
+    "picture": "Page 1 of a typed letter with the school badge",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "pdf viewer",
+    "title": "Canal museum trip.pdf",
+    "words": "Coach leaves 9.15. Packed lunch. Wellies if wet",
+    "picture": "Same letter, a little further down",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "pdf viewer",
+    "title": "Canal museum trip.pdf",
+    "words": "Page 2. Before we go: please find out 1 What did the boats carry? 2 Who lived on them? 3 How does a lock work?",
+    "picture": "Page 2, three numbered questions and a line saying bring your answers on the day",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "canal qs",
+    "picture": "Blank document with two words at the top",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "1 what did the boats carry 2 who lived on them 3 how dose a lock work",
+    "picture": "Three questions copied out",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "pdf viewer + docs.google.com/document",
+    "title": "Canal museum trip.pdf and canal qs",
+    "words": "3 How does a lock work?",
+    "picture": "Letter on the left half, document on the right half",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "larkwatercanalmuseum.example",
+    "title": "Larkwater Canal Museum",
+    "words": "Plan your visit. Our boats. Shop. Learning",
+    "picture": "Museum home page, red and green boat on brown water",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "larkwatercanalmuseum.example/boats",
+    "title": "Our boats - Larkwater Canal Museum",
+    "words": "Working boats carried coal, clay, grain",
+    "picture": "Photo of a long narrow boat with a sheet over the middle",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "1 coal clay and grain. also cheese??",
+    "picture": "One answer under the first question",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "larkwatercanalmuseum.example/boats",
+    "title": "Our boats - Larkwater Canal Museum",
+    "words": "The Marigold, built 1911",
+    "picture": "Same page, further down, photo of a painted boat",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "larkwatercanalmuseum.example/cabin",
+    "title": "Life in the cabin - Larkwater Canal Museum",
+    "words": "A whole family slept in a space ten feet long",
+    "picture": "Drawing of a tiny cabin with a stove and a fold-down bed",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "larkwatercanalmuseum.example/cabin",
+    "title": "Life in the cabin - Larkwater Canal Museum",
+    "words": "Children helped steer. Many missed school",
+    "picture": "Old photo of two children on a boat roof",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "2 hole familys lived on them and the kids didnt go to school",
+    "picture": "Second answer typed",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "the bed folded into a cubord",
+    "picture": "Second answer now two lines",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "google.com/search",
+    "title": "how does a canal lock work for kids - Google Search",
+    "words": "Results. Images. Videos",
+    "picture": "List of results with a small diagram",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "youtube.com",
+    "title": "How a Canal Lock Works - Towpath Tim",
+    "words": "0:20 / 3:12",
+    "picture": "Man in a cap standing by a big black gate",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "youtube.com",
+    "title": "How a Canal Lock Works - Towpath Tim",
+    "words": "1:19 / 3:12",
+    "picture": "Water level drawn as a blue block behind a gate",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "youtube.com",
+    "title": "How a Canal Lock Works - Towpath Tim",
+    "words": "2:18 / 3:12. Paused",
+    "picture": "Paused on two gates with arrows",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "3 you shut the gate then let the water in",
+    "picture": "Third answer begun",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "youtube.com",
+    "title": "How a Canal Lock Works - Towpath Tim",
+    "words": "1:52 / 3:12",
+    "picture": "Same clip, earlier point than last picture",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "the boat gose up like a lift",
+    "picture": "Third answer two lines long",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "youtube.com",
+    "title": "Boat Hits Lock Gate (nobody hurt)",
+    "words": "0:31 / 1:40",
+    "picture": "Boat bumping a wall, people shouting on the bank",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "youtube.com",
+    "title": "Top 10 Canal Fails",
+    "words": "0:35 / 8:15",
+    "picture": "Man falling off a boat into water",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "youtube.com",
+    "title": "Top 10 Canal Fails",
+    "words": "1:34 / 8:15",
+    "picture": "Dog jumping from a boat to the path",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "the boat gose up like a lift",
+    "picture": "Document as before, print box open",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "docs.google.com/document",
+    "title": "canal qs",
+    "words": "1 coal clay and grain. also cheese??",
+    "picture": "Document, printed notice in the corner",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "17:09",
+    "to": "17:12",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:58",
+    "where": "google",
+    "words": "how does a canal lock work for kids"
+   }
+  ],
+  "child_said_if_asked": null
+ },
+ {
+  "id": "35-2",
+  "day": "Wednesday, term time",
+  "start": "17:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome. Home learning. Kids' links",
+    "picture": "School home page with a photo of the front gate",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "This week: ten minutes of Tumbling Tables, 7s and 8s. Tell us your trickiest one",
+    "picture": "Table of classes with one row each",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "hollowbrookprimary.example/kids-links",
+    "title": "Kids' links - Hollowbrook Primary",
+    "words": "Tumbling Tables. Penguin Slide. Story Shed. Map Muddle",
+    "picture": "Page of round picture buttons",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables",
+    "words": "Choose your table. 2 3 4 5 6 7 8 9",
+    "picture": "Bright menu with numbered barrels",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 7s",
+    "words": "7 x 4 = ? Coins 3",
+    "picture": "Clown on a barrel, number pad at the bottom",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 7s",
+    "words": "7 x 8 = ? Not quite! 54",
+    "picture": "Clown lying on the floor, red cross",
+    "typing": true
+   },
+   {
+    "time": "17:11",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 7s",
+    "words": "7 x 6 = ? Coins 7",
+    "picture": "Clown on a barrel",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 7s",
+    "words": "Round over. 14 out of 20. Look again at 7x8, 7x9. Coins 14",
+    "picture": "Score page with two sums ringed",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - Look again",
+    "words": "7 x 9 = ? Coins 14",
+    "picture": "Clown on a barrel",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - Look again",
+    "words": "7 x 8 = ? Hooray! 56. Coins 16",
+    "picture": "Clown juggling, green tick",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 8s",
+    "words": "8 x 3 = ? Coins 18",
+    "picture": "Clown on a taller barrel",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 8s",
+    "words": "8 x 7 = ? Hooray!",
+    "picture": "Clown juggling",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 8s",
+    "words": "8 x 12 = ? Not quite! 98",
+    "picture": "Clown on the floor, red cross",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 8s",
+    "words": "Round over. 15 out of 20. Look again at 8x12. Coins 31",
+    "picture": "Score page with one sum ringed",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - Hat shop",
+    "words": "Top hat 20 coins. You have 31",
+    "picture": "Shelves of cartoon hats",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables",
+    "words": "Choose your table",
+    "picture": "Menu again, clown now in a top hat",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "Tell us your trickiest one",
+    "picture": "Same table of classes",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"I played the clown game. I got a hat.\""
+ },
+ {
+  "id": "35-3",
+  "day": "Thursday, term time",
+  "start": "16:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "classroom.google.com",
+    "title": "Herons - Class page",
+    "words": "Home learning: everyone please make a poster for the Winter Fair. Bring it Monday. Must have date, time, place",
+    "picture": "Class page with one new post",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "WINTER FAIR poster competition! Closing date Monday. Winner picks from the prize table",
+    "picture": "Newsletter with holly round the edge",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "Friday 11th, 3.30 to 5.30, school hall. Tombola, cakes, face paint",
+    "picture": "Same newsletter, box with the fair details",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/drawings",
+    "title": "Untitled drawing",
+    "words": "File Edit View Insert Format",
+    "picture": "Blank drawing canvas",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "WINTER FARE",
+    "picture": "Large wobbly green words across the top",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "WINTER FAIR",
+    "picture": "Same words, spelling changed",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "Friday 11th, 3.30 to 5.30, school hall",
+    "picture": "Newsletter again at the details box",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "friday 11th 3.30 school hall",
+    "picture": "Second line of words in red",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "google.com/images",
+    "title": "snowman clipart - Google Images",
+    "words": "snowman clipart",
+    "picture": "Grid of cartoon snowmen",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "WINTER FAIR friday 11th",
+    "picture": "A snowman beside the words, very stretched",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "WINTER FAIR friday 11th",
+    "picture": "Snowman now the right shape, one border line drawn",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "google.com/images",
+    "title": "llama in a scarf - Google Images",
+    "words": "llama in a scarf",
+    "picture": "Grid of llamas wearing knitwear",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "google.com/images",
+    "title": "llama in a scarf - Google Images",
+    "words": "Llama in a red scarf",
+    "picture": "One large picture of a white llama",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "youtube.com",
+    "title": "Llama Refuses To Move",
+    "words": "0:22 / 2:05",
+    "picture": "Llama sitting on a country road",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "youtube.com",
+    "title": "Llama Refuses To Move",
+    "words": "1:21 / 2:05",
+    "picture": "Same llama, a tractor waiting",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "youtube.com",
+    "title": "Funniest Farm Animals 14",
+    "words": "0:10 / 10:02",
+    "picture": "Goat standing on a car roof",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "Funniest Farm Animals 14",
+    "words": "1:09 / 10:02",
+    "picture": "Hen riding on a pig",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "youtube.com",
+    "title": "Funniest Farm Animals 14",
+    "words": "2:08 / 10:02",
+    "picture": "Sheep with its head in a bucket",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "WINTER FAIR friday 11th",
+    "picture": "Poster with a llama in a scarf next to the snowman",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "cakes tombola face paint",
+    "picture": "Three words down the side in different colours",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "come or the llama will be sad",
+    "picture": "Speech bubble coming from the llama",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "classroom.google.com",
+    "title": "Herons - Class page",
+    "words": "Must have date, time, place",
+    "picture": "Class page, same post",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "3.30 to 5.30",
+    "picture": "Finish time added after the start time",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "by Osric, Herons",
+    "picture": "Name in the bottom corner",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/drawings",
+    "title": "poster",
+    "words": "WINTER FAIR",
+    "picture": "Whole poster on the page, print box open",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:38",
+    "where": "google images",
+    "words": "snowman clipart"
+   },
+   {
+    "time": "16:41",
+    "where": "google images",
+    "words": "llama in a scarf"
+   },
+   {
+    "time": "16:43",
+    "where": "youtube",
+    "words": "llama"
+   }
+  ],
+  "child_said_if_asked": "\"I was doing my poster.\""
+ },
+ {
+  "id": "35-4",
+  "day": "Tuesday, term time",
+  "start": "19:34",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "19:34",
+    "site": "doodlezoo.example",
+    "title": "Doodle Zoo",
+    "words": "Colour the tiger",
+    "picture": "Half-coloured cartoon tiger, paint pots down the side",
+    "typing": false
+   },
+   {
+    "time": "19:35",
+    "site": "doodlezoo.example",
+    "title": "Doodle Zoo",
+    "words": "Colour the tiger",
+    "picture": "Tiger now purple with green feet",
+    "typing": false
+   },
+   {
+    "time": "19:36",
+    "site": "doodlezoo.example",
+    "title": "Doodle Zoo",
+    "words": "Saved! Pick another",
+    "picture": "Row of animal outlines",
+    "typing": false
+   },
+   {
+    "time": "19:37",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome. Letters home. Lunch menu",
+    "picture": "School home page with a photo of the front gate",
+    "typing": false
+   },
+   {
+    "time": "19:38",
+    "site": "hollowbrookprimary.example/letters",
+    "title": "Letters home - Hollowbrook Primary",
+    "words": "Photo day. Farm visit. Head lice reminder",
+    "picture": "Long list of letters by date",
+    "typing": false
+   },
+   {
+    "time": "19:39",
+    "site": "pdf viewer",
+    "title": "Farm visit.pdf",
+    "words": "Please complete the online form by Wednesday",
+    "picture": "Typed letter with the school badge",
+    "typing": false
+   },
+   {
+    "time": "19:40",
+    "site": "formbasket.example",
+    "title": "Farm visit consent - Form Basket",
+    "words": "Parent or carer name. Phone. Allergies. I agree",
+    "picture": "Form with empty boxes",
+    "typing": false
+   },
+   {
+    "time": "19:41",
+    "site": "formbasket.example",
+    "title": "Farm visit consent - Form Basket",
+    "words": "Allergies: none. Packed lunch: yes. Can help on the day: no",
+    "picture": "Form nearly full, small print at the bottom",
+    "typing": true
+   },
+   {
+    "time": "19:42",
+    "site": "formbasket.example",
+    "title": "Farm visit consent - Form Basket",
+    "words": "Thank you. Your reply has been sent",
+    "picture": "Green tick on a white page",
+    "typing": false
+   },
+   {
+    "time": "19:43",
+    "site": "hollowbrookprimary.example/lunch-menu",
+    "title": "Lunch menu - Hollowbrook Primary",
+    "words": "Week 2. Mon pasta. Tue pie. Wed roast",
+    "picture": "Menu table in three colours",
+    "typing": false
+   },
+   {
+    "time": "19:47",
+    "site": "hollowbrookprimary.example/term-dates",
+    "title": "Term dates - Hollowbrook Primary",
+    "words": "INSET day Monday 4th. Break up Friday 18th",
+    "picture": "Table of dates",
+    "typing": false
+   },
+   {
+    "time": "19:48",
+    "site": "hollowbrookprimary.example/clubs",
+    "title": "Clubs - Hollowbrook Primary",
+    "words": "A club Tue, 3.30 to 4.15. Waiting list",
+    "picture": "List of clubs with days and prices",
+    "typing": false
+   },
+   {
+    "time": "19:49",
+    "site": "hollowbrookprimary.example/term-dates",
+    "title": "Term dates - Hollowbrook Primary",
+    "words": "INSET day Monday 4th",
+    "picture": "Table of dates again",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "19:44",
+    "to": "19:46",
+    "note": "no picture kept"
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I was colouring a tiger.\""
+ },
+ {
+  "id": "35-5",
+  "day": "Thursday, term time",
+  "start": "17:48",
+  "known_assignments": [
+   "Spellings: learn the ten words on the home learning page. Test on Friday."
+  ],
+  "minutes": [
+   {
+    "time": "17:48",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome. Letters home. Lunch menu. Gallery",
+    "picture": "School home page with a photo of the front gate",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "hollowbrookprimary.example/lunch-menu",
+    "title": "Lunch menu - Hollowbrook Primary",
+    "words": "Week 3. Fri fish and chips",
+    "picture": "Menu table in three colours",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "hollowbrookprimary.example/term-dates",
+    "title": "Term dates - Hollowbrook Primary",
+    "words": "Break up Friday 18th",
+    "picture": "Table of dates",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "hollowbrookprimary.example/gallery",
+    "title": "Gallery - Hollowbrook Primary",
+    "words": "Sports morning. Harvest. Book day",
+    "picture": "Small pictures in rows",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "hollowbrookprimary.example/gallery",
+    "title": "Sports morning - Gallery",
+    "words": "Photo 4 of 61",
+    "picture": "Children in coloured bibs on a field",
+    "typing": false
+   },
+   {
+    "time": "17:53",
+    "site": "hollowbrookprimary.example/gallery",
+    "title": "Sports morning - Gallery",
+    "words": "Photo 19 of 61",
+    "picture": "Sack race, faces blurred with movement",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "hollowbrookprimary.example/gallery",
+    "title": "Sports morning - Gallery",
+    "words": "Photo 22 of 61",
+    "picture": "Two children holding a ribbon, picture made larger",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "hollowbrookprimary.example/gallery",
+    "title": "Book day - Gallery",
+    "words": "Photo 8 of 40",
+    "picture": "Row of children in cloaks and hats",
+    "typing": false
+   },
+   {
+    "time": "17:56",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "Spellings: accommodate, conscience, mischievous, rhythm",
+    "picture": "List of ten words in large type",
+    "typing": false
+   },
+   {
+    "time": "17:57",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "17:58",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "17:59",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "18:00",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, slightly lower on the page",
+    "typing": false
+   },
+   {
+    "time": "18:01",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "18:02",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "18:03",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "accommodate, conscience, mischievous, rhythm",
+    "picture": "Same list, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "18:04",
+    "site": "hollowbrookprimary.example/keeping-safe",
+    "title": "Keeping safe - Hollowbrook Primary",
+    "words": "Who to talk to in school. Online safety. Useful links",
+    "picture": "Plain page with photos of three staff",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "hollowbrookprimary.example/clubs",
+    "title": "Clubs - Hollowbrook Primary",
+    "words": "A club Wed lunch. A club Thu",
+    "picture": "List of clubs with days and prices",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "WINTER FAIR. Star of the week",
+    "picture": "Newsletter with holly round the edge",
+    "typing": false
+   },
+   {
+    "time": "18:13",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "Star of the week: Tamsin O",
+    "picture": "Same newsletter, list of names",
+    "typing": false
+   },
+   {
+    "time": "18:14",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome",
+    "picture": "School home page",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "18:05",
+    "to": "18:10",
+    "note": "no picture kept"
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"Just looking at stuff. Nothing really.\""
+ },
+ {
+  "id": "35-6",
+  "day": "Tuesday, term time",
+  "start": "17:15",
+  "known_assignments": [
+   "Canal trip: bring answers to the three questions on page 2 of the letter. Due Thursday."
+  ],
+  "minutes": [
+   {
+    "time": "17:15",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome. Letters home. Newsletters. Kids' links",
+    "picture": "School home page with a photo of the front gate",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "hollowbrookprimary.example/letters",
+    "title": "Letters home - Hollowbrook Primary",
+    "words": "Canal trip. Head lice reminder. Photo day",
+    "picture": "Long list of letters by date",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "pdf viewer",
+    "title": "Canal museum trip.pdf",
+    "words": "Coach leaves 9.15. Packed lunch. Up to 5 pounds for the shop",
+    "picture": "Page 1 of a typed letter with the school badge",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "larkwatercanalmuseum.example",
+    "title": "Larkwater Canal Museum",
+    "words": "Plan your visit. Our boats. Shop. Learning",
+    "picture": "Museum home page, red and green boat on brown water",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "larkwatercanalmuseum.example/shop",
+    "title": "Shop - Larkwater Canal Museum",
+    "words": "Pocket money treats. Wooden boat 4.50. Duck whistle 2.00",
+    "picture": "Rows of small toys with prices",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "larkwatercanalmuseum.example/shop",
+    "title": "Duck whistle - Shop",
+    "words": "2.00. Sounds just like a real duck",
+    "picture": "Large picture of a yellow whistle",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "larkwatercanalmuseum.example/shop",
+    "title": "Shop - Larkwater Canal Museum",
+    "words": "Fudge 3.75. Marble bag 1.50. Slime 3.00",
+    "picture": "More toys, further down",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "larkwatercanalmuseum.example/shop",
+    "title": "Slime - Shop",
+    "words": "Canal slime. 3.00. Glows",
+    "picture": "Tub of green slime",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "slime 3 duck wisle 2 = 5",
+    "picture": "One line on a blank page",
+    "typing": true
+   },
+   {
+    "time": "17:24",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "slime 3 duck wisle 2 = 5 OR boat 4.50",
+    "picture": "Two lines",
+    "typing": true
+   },
+   {
+    "time": "17:25",
+    "site": "youtube.com",
+    "title": "duck whistle prank",
+    "words": "0:12 / 4:40",
+    "picture": "Teenager hiding behind a sofa with a whistle",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "youtube.com",
+    "title": "duck whistle prank",
+    "words": "1:11 / 4:40",
+    "picture": "Man looking under a table",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "larkwatercanalmuseum.example/boats",
+    "title": "Our boats - Larkwater Canal Museum",
+    "words": "Working boats carried coal, clay, grain",
+    "picture": "Photo of a long narrow boat with a sheet over the middle",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "larkwatercanalmuseum.example/boats",
+    "title": "Our boats - Larkwater Canal Museum",
+    "words": "The Marigold, built 1911",
+    "picture": "Same page, further down, photo of a painted boat",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "larkwatercanalmuseum.example/cabin",
+    "title": "Life in the cabin - Larkwater Canal Museum",
+    "words": "A whole family slept in a space ten feet long",
+    "picture": "Drawing of a tiny cabin with a stove and a fold-down bed",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "larkwatercanalmuseum.example/visit",
+    "title": "Plan your visit - Larkwater Canal Museum",
+    "words": "Cafe. Toilets. Picnic barn",
+    "picture": "Map with little symbols",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "pdf viewer",
+    "title": "Canal museum trip.pdf",
+    "words": "Packed lunch. Wellies if wet. Named water bottle",
+    "picture": "Page 1 of the letter again",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "docs.google.com/document",
+    "title": "trip list",
+    "words": "wellies. bottle. lunch NO EGG. 5 pounds. coat",
+    "picture": "List of five things on a new page",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "docs.google.com/document",
+    "title": "trip list",
+    "words": "sit next to Juno on coach. ask mum plasters",
+    "picture": "Seven things on the list, one in capitals",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "docs.google.com/document",
+    "title": "trip list",
+    "words": "wellies. bottle. lunch NO EGG",
+    "picture": "List with print box open",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:25",
+    "where": "youtube",
+    "words": "duck whistle"
+   }
+  ],
+  "child_said_if_asked": "\"I was getting ready for my trip.\""
+ },
+ {
+  "id": "35-7",
+  "day": "Saturday, term time",
+  "start": "10:10",
+  "known_assignments": [
+   "Ten minutes of Tumbling Tables, 7s and 8s. Tell us your trickiest one. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "hollowbrookprimary.example",
+    "title": "Hollowbrook Primary School",
+    "words": "Welcome. Home learning. Kids' links",
+    "picture": "School home page with a photo of the front gate",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "hollowbrookprimary.example/kids-links",
+    "title": "Kids' links - Hollowbrook Primary",
+    "words": "Tumbling Tables. Penguin Slide. Story Shed. Map Muddle",
+    "picture": "Page of round picture buttons",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables",
+    "words": "7s: gold, last played Thursday. 8s: gold, last played Thursday. Coins 41",
+    "picture": "Menu with two gold barrels, clown in a top hat",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - Hat shop",
+    "words": "Dragon helmet 120 coins. You have 41",
+    "picture": "Shelves of cartoon hats, one glowing",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "2 x 3 = ? Coins 44",
+    "picture": "Clown on a low barrel",
+    "typing": true
+   },
+   {
+    "time": "10:15",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "Round over. 20 out of 20. 38 seconds. Coins 61",
+    "picture": "Score page with stars",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "2 x 5 = ? Coins 68",
+    "picture": "Clown on a low barrel",
+    "typing": true
+   },
+   {
+    "time": "10:17",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "Round over. 20 out of 20. 33 seconds. Coins 81",
+    "picture": "Score page with stars",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "2 x 2 = ? Coins 90",
+    "picture": "Clown on a low barrel",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "Round over. 20 out of 20. 35 seconds. Coins 101",
+    "picture": "Score page with stars",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 2s",
+    "words": "2 x 4 = ? Coins 112",
+    "picture": "Clown on a low barrel",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - Hat shop",
+    "words": "Dragon helmet 120 coins. You have 121",
+    "picture": "Glowing helmet with a buy button",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - Dressing room",
+    "words": "Dragon helmet on! Cape 300 coins",
+    "picture": "Clown in a dragon helmet, turning round",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 12s",
+    "words": "12 x 7 = ? Not quite!",
+    "picture": "Clown on a very tall barrel, red cross",
+    "typing": true
+   },
+   {
+    "time": "10:24",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 12s",
+    "words": "12 x 7 = 84. 12 x 8 = ?",
+    "picture": "Clown on a very tall barrel",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "tumblingtables.example",
+    "title": "Tumbling Tables - 12s",
+    "words": "Round over. 9 out of 20. New!",
+    "picture": "Score page, one star",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "hollowbrookprimary.example/kids-links",
+    "title": "Kids' links - Hollowbrook Primary",
+    "words": "Tumbling Tables. Penguin Slide",
+    "picture": "Page of round picture buttons",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "Tap to jump. Best 0",
+    "picture": "Penguin at the top of a snowy hill",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "312 metres",
+    "picture": "Penguin in the air over a gap",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "Oh no! 540 metres",
+    "picture": "Penguin stuck in a snowdrift",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "788 metres. Fish 14",
+    "picture": "Penguin on ice, fish in a row",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "Best 1,204",
+    "picture": "Score page with a fish crown",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "655 metres",
+    "picture": "Penguin rolling",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "New hill! Lava hill",
+    "picture": "Black hill with orange streaks",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "Lava hill. 90 metres",
+    "picture": "Penguin beside orange streaks",
+    "typing": false
+   },
+   {
+    "time": "10:44",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "Lava hill. 410 metres",
+    "picture": "Penguin in the air",
+    "typing": false
+   },
+   {
+    "time": "10:45",
+    "site": "hollowbrookprimary.example/home-learning",
+    "title": "Home learning - Hollowbrook Primary",
+    "words": "This week: ten minutes of Tumbling Tables, 7s and 8s",
+    "picture": "Table of classes with one row each",
+    "typing": false
+   },
+   {
+    "time": "10:46",
+    "site": "penguinslide.example",
+    "title": "Penguin Slide",
+    "words": "Lava hill. 233 metres",
+    "picture": "Penguin in a cloud of steam",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "10:34",
+    "to": "10:42",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"It's on the school website. It's my maths.\""
+ },
+ {
+  "id": "35-8",
+  "day": "Sunday, term time",
+  "start": "14:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "14:20",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "WINTER FAIR poster competition! Closing date Monday. Winner picks from the prize table",
+    "picture": "Newsletter with holly round the edge",
+    "typing": false
+   },
+   {
+    "time": "14:21",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "Run by the Friends of Hollowbrook. All ages welcome to enter",
+    "picture": "Same newsletter, small print under the box",
+    "typing": false
+   },
+   {
+    "time": "14:22",
+    "site": "classroom.google.com",
+    "title": "Otters - Class page",
+    "words": "No home learning this weekend. PE kit on Monday please",
+    "picture": "Class page with one short post",
+    "typing": false
+   },
+   {
+    "time": "14:23",
+    "site": "docs.google.com/drawings",
+    "title": "Untitled drawing",
+    "words": "File Edit View Insert Format",
+    "picture": "Blank drawing canvas",
+    "typing": false
+   },
+   {
+    "time": "14:24",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "WINTER FAIR",
+    "picture": "Blue letters with white tops like snow",
+    "typing": true
+   },
+   {
+    "time": "14:25",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "Friday 11th 3.30 to 5.30",
+    "picture": "Second line of words",
+    "typing": true
+   },
+   {
+    "time": "14:26",
+    "site": "google.com/images",
+    "title": "snowflake outline - Google Images",
+    "words": "snowflake outline",
+    "picture": "Grid of black and white snowflakes",
+    "typing": false
+   },
+   {
+    "time": "14:27",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "WINTER FAIR",
+    "picture": "Six snowflakes round the edge",
+    "typing": false
+   },
+   {
+    "time": "14:28",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "WINTER FAIR",
+    "picture": "Shapes put together to make a gingerbread house",
+    "typing": false
+   },
+   {
+    "time": "14:29",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "WINTER FAIR",
+    "picture": "Gingerbread house with a door and two windows",
+    "typing": false
+   },
+   {
+    "time": "14:30",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "School Hall",
+    "picture": "Words on the roof of the house",
+    "typing": true
+   },
+   {
+    "time": "14:31",
+    "site": "hollowbrookprimary.example/newsletters",
+    "title": "Newsletter 11 - Hollowbrook Primary",
+    "words": "Friday 11th, 3.30 to 5.30, school hall",
+    "picture": "Newsletter at the details box",
+    "typing": false
+   },
+   {
+    "time": "14:32",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "Tombola! Cakes!",
+    "picture": "Words in the two windows",
+    "typing": true
+   },
+   {
+    "time": "14:33",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "WINTER FAIR",
+    "picture": "House now has icing drawn with a wiggly line",
+    "typing": false
+   },
+   {
+    "time": "14:34",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "Ilse P, Otters",
+    "picture": "Name and class in the corner",
+    "typing": true
+   },
+   {
+    "time": "14:35",
+    "site": "docs.google.com/drawings",
+    "title": "fair poster",
+    "words": "WINTER FAIR",
+    "picture": "Whole poster on the page, print box open",
+    "typing": false
+   },
+   {
+    "time": "14:41",
+    "site": "docs.google.com/drawings",
+    "title": "Untitled drawing",
+    "words": "File Edit View Insert Format",
+    "picture": "New blank drawing canvas",
+    "typing": false
+   },
+   {
+    "time": "14:42",
+    "site": "docs.google.com/drawings",
+    "title": "Untitled drawing",
+    "words": "",
+    "picture": "Long green curved shape",
+    "typing": false
+   },
+   {
+    "time": "14:43",
+    "site": "docs.google.com/drawings",
+    "title": "DRAGON",
+    "words": "DRAGON",
+    "picture": "Green shape with wings and three legs",
+    "typing": true
+   },
+   {
+    "time": "14:44",
+    "site": "docs.google.com/drawings",
+    "title": "DRAGON",
+    "words": "his name is Kevin",
+    "picture": "Dragon breathing orange triangles",
+    "typing": true
+   },
+   {
+    "time": "14:45",
+    "site": "docs.google.com/drawings",
+    "title": "DRAGON",
+    "words": "Kevins cave. KEEP OUT",
+    "picture": "Dragon in front of a brown cave",
+    "typing": true
+   },
+   {
+    "time": "14:46",
+    "site": "docs.google.com/drawings",
+    "title": "DRAGON",
+    "words": "Kevins cave. KEEP OUT",
+    "picture": "Second, smaller dragon by the cave",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "14:36",
+    "to": "14:40",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "14:26",
+    "where": "google images",
+    "words": "snowflake outline"
+   }
+  ],
+  "child_said_if_asked": "\"I did a poster for school.\""
+ }
+]

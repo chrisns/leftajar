@@ -1,0 +1,27 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -98,6 +98,7 @@
+ | Screenshot | Leave it allowing screenshots | `DisableScreenshots` | not set, or `false` | Turning screenshots off turns our pictures off |
+ | Task manager | Block users from ending processes with the Chrome task manager | `TaskManagerEndProcessEnabled` | `false` | It could be stopped there |
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
++| Notifications | Do not allow any site to show desktop notifications | `DefaultNotificationsSetting` | `2` | No website can pop up over homework. If a school site must, add only that one under **Allow these sites to show notifications** |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
+ 
+--- a/release/test/install-notifications.test.ts
++++ b/release/test/install-notifications.test.ts
+@@ -0,0 +1,14 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// INSTALL.md is typed into Google's console by hand, so a missing row there is as bad as a missing line of code.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++
++test('no website may pop up over homework', () => {
++  const settings = install.split(/^### /m).find((part) => part.startsWith('The settings around it')) ?? '';
++  // | setting | choose | `Policy` | `value` | why |
++  const values = new Map([...settings.matchAll(/^\|[^|]*\|[^|]*\| `(\w+)` \| `([^`]+)`/gm)].map((row) => [row[1], row[2]]));
++  expect(values.get('IncognitoModeAvailability'), 'there before: shows that the rows are being read').toBe('1');
++  // 1 lets every site, 2 lets none, 3 asks. Left out, each site asks and the child can say yes.
++  expect(values.get('DefaultNotificationsSetting')).toBe('2');
++});

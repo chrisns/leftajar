@@ -1,0 +1,55 @@
+--- a/deploy/README.md
++++ b/deploy/README.md
+@@ -39,7 +39,7 @@
+ kubectl -n leftajar cp release/staged/. "$pod":/releases/
+ ```
+ 
+-No restart. Both servers check the file against its sha256 and keep the last good release if it is damaged or half copied. `kubectl -n leftajar logs deployment/family` says if one was refused.
++No restart. Both servers check the file against its sha256. If it is damaged or half copied, they keep offering the last good release until they restart. After that they offer none, even if an older package is still in the folder. Laptops keep the version they have. `kubectl -n leftajar logs deployment/family` says if one was refused: copy it again.
+ 
+ ## Jobs with no page yet
+ 
+--- a/server/test/helpers.ts
++++ b/server/test/helpers.ts
+@@ -44,9 +44,9 @@
+ }
+ 
+ /** Both servers behind real sockets. */
+-export async function setUp(options: { dataDir?: string; key?: Buffer; household?: Household; at?: number; parentDir?: string } = {}) {
++export async function setUp(options: { dataDir?: string; releaseDir?: string; key?: Buffer; household?: Household; at?: number; parentDir?: string } = {}) {
+   const dataDir = options.dataDir ?? temporary();
+-  const releaseDir = temporary();
++  const releaseDir = options.releaseDir ?? temporary();
+   const key = options.key ?? randomBytes(32);
+   const clock = { now: options.at ?? start };
+   const problems: string[] = [];
+--- a/server/test/updates.test.ts
++++ b/server/test/updates.test.ts
+@@ -89,6 +89,27 @@
+   }
+ });
+ 
++test('after a restart a damaged release leaves none to offer, though an older package is still there, until a good copy lands', async () => {
++  const first = await setUp();
++  const { token } = await first.laptop();
++  const offered = async ({ as, publicOrigin }: typeof first) => [
++    (await as(token)('heartbeat', beat())).newestVersion,
++    ...await Promise.all(['update.xml', 'leftajar-0.1.0.crx'].map(async (path) => (await fetch(publicOrigin + '/update/' + path)).status)),
++  ];
++  putRelease(first.releaseDir, '0.1.0');
++  expect(await offered(first)).toEqual(['0.1.0', 200, 200]);
++  putRelease(first.releaseDir, '0.1.1', { sha256: '0'.repeat(64) });
++  expect(await offered(first)).toEqual(['0.1.0', 200, 200]);
++  await first.close();
++
++  const second = await setUp({ dataDir: first.dataDir, key: first.key, releaseDir: first.releaseDir });
++  expect(await offered(second)).toEqual([null, 404, 404]); // deploy/README.md says so.
++  expect(second.problems).toHaveLength(2); // Once from each server.
++  for (const problem of second.problems) expect(problem).toMatch(/leftajar-0\.1\.1\.crx does not match its sha256/);
++  putRelease(first.releaseDir, '0.1.1');
++  expect(await offered(second)).toEqual(['0.1.1', 200, 404]);
++});
++
+ test('the public server answers nothing else', async () => {
+   const { publicOrigin, releaseDir, laptop, parent } = await setUp();
+   putRelease(releaseDir, '0.1.0');

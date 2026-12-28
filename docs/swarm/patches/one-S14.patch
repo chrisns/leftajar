@@ -1,0 +1,47 @@
+--- a/server/test/updates.test.ts
++++ b/server/test/updates.test.ts
+@@ -1,4 +1,4 @@
+-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+ import { request } from 'node:http';
+ import { join } from 'node:path';
+ import { picturePath, routes } from '@leftajar/contract';
+@@ -89,6 +89,38 @@
+   }
+ });
+ 
++test('taking release.json away withdraws the release from both, and it can be put back', async () => {
++  const { publicOrigin, releaseDir, laptop, parent, problems } = await setUp();
++  const { call } = await laptop();
++  const { call: ask } = await parent();
++  const said = async () => [(await call('heartbeat', beat())).newestVersion, (await ask('overview', {})).newestVersion];
++  const answers = () => Promise.all(['update.xml', 'leftajar-0.2.0.crx', 'leftajar-0.1.0.crx'].map(async (file) => (await fetch(publicOrigin + '/update/' + file)).status));
++  for (const version of ['0.1.0', '0.2.0']) {
++    putRelease(releaseDir, version);
++    expect(await said()).toEqual([version, version]);
++    expect((await fetch(publicOrigin + '/update/update.xml')).status).toBe(200);
++  }
++  expect(await answers()).toEqual([200, 200, 200]);
++  problems.length = 0;
++  // Only release.json goes. The packages are still in the folder, and still must not be handed out.
++  const path = join(releaseDir, 'release.json');
++  renameSync(path, path + '.away');
++  for (let i = 0; i < 2; i++) {
++    expect(await said()).toEqual([null, null]);
++    expect(await answers()).toEqual([404, 404, 404]);
++  }
++  const why = 'Releases for every laptop: there is no release.json, so laptops are offered no version';
++  expect(problems).toEqual([why, why]); // Once from each server.
++  // A damaged release afterwards does not bring the withdrawn one back.
++  writeFileSync(path, '{"exten');
++  expect(await said()).toEqual([null, null]);
++  expect(await answers()).toEqual([404, 404, 404]);
++  // The very same file, moved back, is offered again.
++  renameSync(path + '.away', path);
++  expect(await said()).toEqual(['0.2.0', '0.2.0']);
++  expect(await answers()).toEqual([200, 200, 404]);
++});
++
+ test('the public server answers nothing else', async () => {
+   const { publicOrigin, releaseDir, laptop, parent } = await setUp();
+   putRelease(releaseDir, '0.1.0');

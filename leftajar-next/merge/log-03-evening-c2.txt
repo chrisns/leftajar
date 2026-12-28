@@ -1,0 +1,27 @@
+> evening
+> node proof/scripts/evening.ts --keep /tmp/eve2
+
+Building the servers, the pages and the extension
+ok    minute 0  a parent signs in, sets two minutes of fun, and the laptop joins
+ok    minute 0  the parent takes our list of words to point out
+ok    minute 0  homework: words are typed and left half done, and a minute of it is pictured
+ok    minute 0  the unkind comment on that page is at the top of the parent's list, whole, with its name
+ok    minute 0  the words in the picture are read here too, by a program on this computer: 0 could not be read
+ok    minute 3  the child follows an interest and says so: Just finding out
+ok    minute 3  a game plays, through WebRTC like Cloudgame: 2 min of fun left
+ok    minute 5  its time runs out: it shuts by itself, with no "Leave site?"
+ok    minute 5  half-typed words: the homework is open and as it was, the story is covered and kept
+ok    minute 5  a help site opens all the same
+ok    minute 5  one tap on the phone gives 15 minutes, and the game and the story come back: 0 s
+ok    minute 5  the child asks for more, the parent says yes on the phone, and the child reads who did
+ok    minute 5  the parent stops fun in five minutes, the laptop hears, and then the server is killed: 299 s before fun shuts
+ok    minute 5  with the server dead, homework opens and can be added to, and an ask waits on the laptop
+ok    minute 10  the game shuts by its deadline with nobody at home to say so: 0 s after the moment set
+ok    minute 10  and still no half-typed word is lost: 5 minutes of pictures wait on the laptop
+ok    minute 10  the server starts again: the pictures, the copied words and the ask all arrive
+ok    minute 10  no minute is missing, and none is counted twice: 7 minutes of fun, the same on the laptop, at home and added up here; 11 minutes pictured
+ok    minute 10  the parent looks at what the child marked, and says it was their own interest. No minutes move
+ok    minute 10  the parent searches, and is told that the child will see it
+ok    minute 10  the child sees all of it: the comment, the search, who said what
+ok    minute 10  nothing anywhere names the help site, and nothing went wrong: notes for a grown-up: none
+The whole evening passed in 11 minutes

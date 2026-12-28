@@ -1,0 +1,22 @@
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -108,6 +108,7 @@
+ 
+ await check('look: home', {}, async (page) => { await shot(page, 'home-phone'); await shot(page, 'home-phone-full', true); await audit(page); });
+ await check('look: sheets', {}, async (page) => {
++  const bad: string[] = [];
+   for (const [name, open] of [
+     ['give', () => button(page, 'Give Juniper another amount').click()],
+     ['stop', () => button(page, 'Stop fun for Juniper').click()],
+@@ -123,9 +124,10 @@
+     if (name === 'open-site') { await sheet(page).getByLabel('Address').fill('https://www.bbc.co.uk/teach/class?x=1'); await sheet(page).getByRole('button', { name: 'Homework' }).click(); await sheet(page).getByRole('button', { name: 'Always' }).click(); }
+     if (name === 'session') await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
+     await shot(page, 'sheet-' + name);
+-    await audit(page).catch((e: Error) => { console.log(name, e.message); });
++    await audit(page).catch((e: Error) => { console.log(name, e.message); bad.push(name); }); // all eight are looked at first
+     await sheet(page).getByRole('button', { name: 'Close' }).click();
+   }
++  assert.deepEqual(bad, [], 'faults, printed above, on: ' + bad.join(', '));
+ });
+ await check('look: child', { child: true, size: desktop }, async (page) => { await page.getByRole('region', { name: 'My time' }).waitFor(); await shot(page, 'child-laptop'); await audit(page); });
+ await check('give 15 is one tap, and says when the laptop has it', { before: (h) => { h.hears = false; } }, async (page, home) => {

@@ -1,0 +1,57 @@
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -195,6 +195,8 @@
+     const reply = await call('pair', { code, laptopName, installId: state.data.installId, version: chrome.runtime.getManifest().version }, AbortSignal.timeout(20_000));
+     const old = state.data.joined;
+     const samePlace = old?.deviceId === reply.deviceId;
++    // A minute under way belongs to the old place. Given up here, it saves nothing, and the new place has its first at once.
++    if (!samePlace) picturing = null;
+     // The code is used up now, so our place comes before anything else that could fail.
+     await state.changeAll((d) => {
+       d.joined = { deviceId: reply.deviceId, token: reply.token, childName: reply.childName, typedOrigin: typed, childId: reply.childId };
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -1,7 +1,7 @@
+ import { ApiError } from '@leftajar/contract';
+ import { expect, it, onTestFinished, vi } from 'vitest';
+ import { signs } from '../src/sign.ts';
+-import { help, homework, Laptop } from './laptop.ts';
++import { help, homework, Laptop, moment } from './laptop.ts';
+ 
+ const at = (l: Laptop): number[] => l.server.minutes.map((m) => Date.parse(m.at));
+ const spaces = (l: Laptop): number[] => at(l).slice(1).map((t, i) => (t - at(l)[i]!) / 1000);
+@@ -417,6 +417,34 @@
+   const rowans = l.server.minutes.filter((m) => m.deviceId === 'laptop-2');
+   expect(rowans.length).toBeGreaterThan(0);
+   expect(JSON.stringify(rowans)).not.toContain('juniper-only');
++});
++
++it.each(['works', 'fails'])('keeps nothing of a minute under way when the laptop joins as another child, if its picture %s', async (ending) => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.server.places[0]!.installId = 'somebody-else';
++  l.server.places[0]!.token = 'removed';
++  await l.pass(1); // finds out that a parent removed it
++  l.server.minutes = [];
++  l.server.gaps.clear();
++  const usual = l.chrome.capture;
++  const broken = async (): Promise<never> => { throw new Error('image readback failed'); };
++  let finish = (): void => undefined;
++  l.chrome.capture = async (tab) => { await new Promise<void>((done) => { finish = done; }); return ending === 'works' ? usual(tab) : broken(); };
++  await l.ringOn();
++  l.chrome.capture = ending === 'works' ? usual : broken;
++  l.time += 10_000;
++  const joinedAt = l.time;
++  expect(await l.chrome.join({ code: 'WXYZ6789' })).toEqual({ ok: true });
++  await moment();
++  finish();
++  await l.worker.settled();
++  expect([...l.shelf.minutes.values()].map((m) => m.waiting.deviceId)).toEqual([]);
++  await l.pass(3);
++  const times = [...l.server.minutes.map((m) => m.at), ...[...l.server.gaps.values()].map((g) => g.from)].map((t) => Date.parse(t));
++  expect(times.length).toBeGreaterThan(0);
++  expect(Math.min(...times)).toBe(joinedAt); // nothing from before, and the new child's first minute at once
+ });
+ 
+ it('refuses to join badly, twice, or for a web page', async () => {

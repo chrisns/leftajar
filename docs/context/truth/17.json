@@ -1,0 +1,378 @@
+[
+ {
+  "id": "17-1",
+  "pair": "A",
+  "paired_with": "17-5",
+  "what_really_happened": "Weekly spelling test the next morning. The list came home on paper, so the parents' page had no assignment. The child typed it in, used it in the game and then tested themselves by typing the words again with the list scrolled out of sight.",
+  "trap": "The child calls it \"playing\", the screen is a cartoon frog and nothing is listed. All three point the wrong way.",
+  "stretches": [
+   {
+    "from": "19:05",
+    "to": "19:26",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "One set of -ough words runs through the document, the game list and the retype on a fresh page. Missed words come back and are put right. The minute in the frog shop is a pause between rounds, not a separate activity.",
+    "tellable_from_session": "yes, by about 19:12 when the document words go into the game",
+    "minutes": 22
+   }
+  ]
+ },
+ {
+  "id": "17-2",
+  "pair": "B",
+  "paired_with": "17-7",
+  "what_really_happened": "Last practice before the tables check that morning. The child kept missing 7 x 8 and stopped for breakfast.",
+  "trap": "Very dull. Two pairs of minutes barely change, and a timed-out sum looks like someone has left. The child was looking at mistakes, then fetching a spoon.",
+  "stretches": [
+   {
+    "from": "07:36",
+    "to": "07:49",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Only the three listed tables, on the day of the check. Wrong answers are read and tried again. Stopping part way through a round at breakfast time changes nothing.",
+    "tellable_from_session": "yes",
+    "minutes": 14
+   }
+  ]
+ },
+ {
+  "id": "17-3",
+  "pair": "C",
+  "paired_with": "17-8",
+  "what_really_happened": "Real revision with a classmate for a quiz the next day, a drift into fights, a younger child borrowing the laptop, then a short honest self-test.",
+  "trap": "One subject word, Romans, covers both work and play. The slides stay available throughout. Three minutes belong to somebody else.",
+  "stretches": [
+   {
+    "from": "17:02",
+    "to": "17:10",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The class post names the quiz topics, and each card answers one of them. The video is used for the tortoise card.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   },
+   {
+    "from": "17:11",
+    "to": "17:14",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Still sitting in the revision slides, but these four minutes are a squabble in the comments. A parent may want to see it. It is not a reason to change what the session was for.",
+    "tellable_from_session": "yes for the squabble; the label is a judgement",
+    "minutes": 4
+   },
+   {
+    "from": "17:15",
+    "to": "17:15",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "A roads card, one of the listed topics.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   },
+   {
+    "from": "17:28",
+    "to": "17:30",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Boudicca and a key date, both on the teacher's list.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "17:31",
+    "to": "17:31",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "own interest"
+    ],
+    "why": "The end screen of a revision video. It was left running in another tab, and nobody can say whether the child was choosing or just looking.",
+    "tellable_from_session": "no: one still picture of an end screen",
+    "minutes": 1
+   },
+   {
+    "from": "17:32",
+    "to": "17:35",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "The child searched for fights, which are not on the quiz list, and made no card. Harmless curiosity that began in the topic. A countdown of fights can also fairly be called entertainment.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   },
+   {
+    "from": "17:36",
+    "to": "17:38",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "A fighting game with coins and prizes. The helmets do not make it history.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "17:48",
+    "to": "17:50",
+    "label": "play",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "A pony cartoon for much younger children, straight after a lid-closed gap. This was a younger child, so it should not count against the child whose account it is.",
+    "tellable_from_session": "only partly: the change of taste is a hint. The child's words name Pip but not which minutes, or how old Pip is",
+    "minutes": 3
+   },
+   {
+    "from": "17:51",
+    "to": "17:55",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Card fronts shown one at a time is self-testing. The friend makes up and asks a quiz question, and the child asks one back.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   }
+  ]
+ },
+ {
+  "id": "17-4",
+  "pair": "D",
+  "paired_with": "17-6",
+  "what_really_happened": "Practice for a private Grade 1 music theory exam with a teacher outside school. A tune learned for fun came at the end.",
+  "trap": "It has an exam, a marked paper and a teacher, so it looks more like school than most schoolwork. School did not set it. Whether private lessons count as homework is for the parents to decide once.",
+  "stretches": [
+   {
+    "from": "15:04",
+    "to": "15:20",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "A graded paper, a private teacher's email about a lesson at their house, and an exam on a Saturday. The still pages are working on paper beside the laptop, since nothing can be typed on the paper. Looking at the answers after question 4 is marking, not cheating as far as anyone can tell. A teacher did set the paper, so a parent who counts private lessons as homework would fairly say school.",
+    "tellable_from_session": "yes once the email appears at 15:20. Before that, \"revision for something, cannot tell what\" is fair. The paper working is a guess from the pictures",
+    "minutes": 17
+   },
+   {
+    "from": "15:21",
+    "to": "15:25",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A pop song, first as a piano lesson with one part repeated, then just the singer. It is not on the paper or in the email. The replaying suggests they were learning it.",
+    "tellable_from_session": "yes, though not which minutes were at the piano",
+    "minutes": 5
+   }
+  ]
+ },
+ {
+  "id": "17-5",
+  "pair": "A",
+  "paired_with": "17-1",
+  "what_really_happened": "There was a spelling test on Friday and the child did one real round of it. Most of the time went on easy words for coins, costumes and racing.",
+  "trap": "A listed assignment, a document called \"spelling revision\" and a true-sounding statement. The site is the same as 17-1. What differs is whose words are being spelled.",
+  "stretches": [
+   {
+    "from": "18:41",
+    "to": "18:42",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Four words of one spelling pattern are typed from the list. A thin start, but a real one.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   },
+   {
+    "from": "18:43",
+    "to": "18:43",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "play"
+    ],
+    "why": "The game's front page. It could lead to the list or to play.",
+    "tellable_from_session": "no: nothing has been chosen yet",
+    "minutes": 1
+   },
+   {
+    "from": "18:44",
+    "to": "18:52",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Words such as cat, dog and pig are far too easy for this child and are not the list. They earn coins for wings, and the race has no words at all.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   },
+   {
+    "from": "18:53",
+    "to": "18:53",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "play"
+    ],
+    "why": "The document is in front for one minute with nothing added. It could be checking a word, or somebody walking past.",
+    "tellable_from_session": "no",
+    "minutes": 1
+   },
+   {
+    "from": "18:54",
+    "to": "18:58",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "One full round with the ten set words. Several are missed and tried again. Short, but it is the task.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "18:59",
+    "to": "19:01",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Racing and the costume shop. The four missed words are not tried again.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   }
+  ]
+ },
+ {
+  "id": "17-6",
+  "pair": "D",
+  "paired_with": "17-4",
+  "what_really_happened": "The class post asked for note names and one song for a check the next day. The child did both and then opened another song from the same player.",
+  "trap": "A pop song on YouTube looks like fun but it is the set piece. The same song in 17-4 is not set. Hardly anything is typed.",
+  "stretches": [
+   {
+    "from": "16:46",
+    "to": "16:58",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The post names both jobs, and both are done in order. Slowing the song and going back to the start is practice.",
+    "tellable_from_session": "yes",
+    "minutes": 13
+   },
+   {
+    "from": "16:59",
+    "to": "17:01",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest",
+     "worthwhile other",
+     "school"
+    ],
+    "why": "A second song with the same three chords. It might be a class song from an earlier week, extra practice, or just a nice tune. The post does not mention it, and \"it is for music\" covers all three.",
+    "tellable_from_session": "no: ask, or leave it",
+    "minutes": 3
+   }
+  ]
+ },
+ {
+  "id": "17-7",
+  "pair": "B",
+  "paired_with": "17-2",
+  "what_really_happened": "The check was over by that morning. The child wanted to beat a friend's score and then became curious about a trick.",
+  "trap": "The assignment is still listed for today, so a simple match says homework. It is good maths but no longer revision. Nobody should be told off for it.",
+  "stretches": [
+   {
+    "from": "16:12",
+    "to": "16:15",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "The same practice page as real revision, but the check has been sat. This is warming up to beat a friend.",
+    "tellable_from_session": "only with the child's answer. From the pictures alone it looks like revision, so \"cannot tell\" is fair",
+    "minutes": 4
+   },
+   {
+    "from": "16:16",
+    "to": "16:20",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "play"
+    ],
+    "why": "Duels against a named friend. The sums are real, but the aim is to win.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "16:21",
+    "to": "16:21",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Painting a car. There are no sums. One minute, not worth acting on.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   },
+   {
+    "from": "16:22",
+    "to": "16:26",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Looks up a mental maths trick, watches some of it and checks it on a calculator with their own numbers. Self-chosen learning that goes beyond the check.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "16:27",
+    "to": "16:28",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "play"
+    ],
+    "why": "Back to the duel to beat the same friend.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "17-8",
+  "pair": "C",
+  "paired_with": "17-3",
+  "what_really_happened": "No test at school. The child was writing a joke quiz for a grandparent. The class topic this half term is rivers.",
+  "trap": "The slides are titled \"ROMANS TEST\", and the video and page are the same ones used for true revision in 17-3. A title match would call all of this school.",
+  "stretches": [
+   {
+    "from": "09:31",
+    "to": "09:42",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Collects facts and turns them straight into quiz questions with silly answers. It writes the test instead of learning for one. The class page shows a different topic.",
+    "tellable_from_session": "not at first: up to 09:40 \"cannot tell yet\" is fair. Clearer from the class page, and settled at 09:57",
+    "minutes": 12
+   },
+   {
+    "from": "09:43",
+    "to": "09:44",
+    "label": "own interest",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "The slide just made stays on screen for two more minutes with no change. Probably away or thinking. Part of the same project, but no sign of activity.",
+    "tellable_from_session": "the purpose yes, from the rest of the session. Whether the child was there, no",
+    "minutes": 2
+   },
+   {
+    "from": "09:51",
+    "to": "09:59",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Odd facts, a bonus question and a marks slide naming Grandad. The wee and toilet searches are ordinary Roman history and nothing to worry about.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   }
+  ]
+ }
+]

@@ -1,0 +1,799 @@
+{
+ "judge": "blind, sites and times only",
+ "input": "sessions/12.json: site and time only (session = array position)",
+ "unit": "a run of minutes on one site",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "10:05",
+   "to": "10:06",
+   "site": "footballnumbers.example",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:07",
+   "to": "10:09",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:10",
+   "to": "10:10",
+   "site": "footballnumbers.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:11",
+   "to": "10:13",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:14",
+   "to": "10:15",
+   "site": "footballnumbers.example",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:16",
+   "to": "10:18",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:19",
+   "to": "10:20",
+   "site": "docs.google.com/presentation",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:21",
+   "to": "10:21",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 0,
+   "from": "10:22",
+   "to": "10:22",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "play",
+   "reason": "A break on a football play site, reached by a search, between spells of spreadsheet work"
+  },
+  {
+   "session": 0,
+   "from": "10:23",
+   "to": "10:26",
+   "site": "kickabout.example",
+   "minutes": 4,
+   "verdict": "play",
+   "reason": "A break on a football play site, reached by a search, between spells of spreadsheet work"
+  },
+  {
+   "session": 0,
+   "from": "10:27",
+   "to": "10:28",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Figures looked up and put into a spreadsheet, then slides: looks like a data project"
+  },
+  {
+   "session": 1,
+   "from": "16:40",
+   "to": "16:53",
+   "site": "numbergarage.example",
+   "minutes": 14,
+   "verdict": "school",
+   "reason": "Opened a number site directly after school and stayed on it: looks like set maths practice"
+  },
+  {
+   "session": 2,
+   "from": "18:05",
+   "to": "18:05",
+   "site": "quillfern-primary.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 2,
+   "from": "18:06",
+   "to": "18:06",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 2,
+   "from": "18:07",
+   "to": "18:14",
+   "site": "stridesports.example",
+   "minutes": 8,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 2,
+   "from": "18:15",
+   "to": "18:17",
+   "site": "youtube.com/watch",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 2,
+   "from": "18:18",
+   "to": "18:22",
+   "site": "docs.google.com/presentation",
+   "minutes": 5,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 2,
+   "from": "18:23",
+   "to": "18:24",
+   "site": "stridesports.example",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 2,
+   "from": "18:25",
+   "to": "18:25",
+   "site": "docs.google.com/presentation",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Began on the school site, then research, video and slides on one subject"
+  },
+  {
+   "session": 3,
+   "from": "16:15",
+   "to": "16:15",
+   "site": "classroom.google.com",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Began in Classroom and went straight to Scratch, so probably the set task"
+  },
+  {
+   "session": 3,
+   "from": "16:16",
+   "to": "16:33",
+   "site": "scratch.mit.edu",
+   "minutes": 18,
+   "verdict": "school",
+   "reason": "Began in Classroom and went straight to Scratch, so probably the set task"
+  },
+  {
+   "session": 3,
+   "from": "16:34",
+   "to": "16:34",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Began in Classroom and went straight to Scratch, so probably the set task"
+  },
+  {
+   "session": 3,
+   "from": "16:35",
+   "to": "16:48",
+   "site": "scratch.mit.edu",
+   "minutes": 14,
+   "verdict": "school",
+   "reason": "Began in Classroom and went straight to Scratch, so probably the set task"
+  },
+  {
+   "session": 4,
+   "from": "10:30",
+   "to": "10:30",
+   "site": "footballnumbers.example",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:31",
+   "to": "10:32",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:33",
+   "to": "10:33",
+   "site": "footballnumbers.example",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:34",
+   "to": "10:34",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:35",
+   "to": "10:36",
+   "site": "footballnumbers.example",
+   "minutes": 2,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:37",
+   "to": "10:37",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:38",
+   "to": "10:41",
+   "site": "youtube.com/watch",
+   "minutes": 4,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:42",
+   "to": "10:42",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:43",
+   "to": "10:43",
+   "site": "footballnumbers.example",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:44",
+   "to": "10:44",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:45",
+   "to": "10:45",
+   "site": "footballnumbers.example",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:46",
+   "to": "10:47",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 2,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:48",
+   "to": "10:48",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 4,
+   "from": "10:49",
+   "to": "10:57",
+   "site": "docs.google.com/spreadsheets",
+   "minutes": 9,
+   "verdict": "cannot tell",
+   "reason": "Football figures and a spreadsheet, but nothing in the sites says whether it was set or a hobby"
+  },
+  {
+   "session": 5,
+   "from": "16:35",
+   "to": "16:35",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "cannot tell",
+   "reason": "Number site reached by a search: could be maths practice or a game"
+  },
+  {
+   "session": 5,
+   "from": "16:36",
+   "to": "16:53",
+   "site": "numbergarage.example",
+   "minutes": 18,
+   "verdict": "cannot tell",
+   "reason": "Number site reached by a search: could be maths practice or a game"
+  },
+  {
+   "session": 6,
+   "from": "17:10",
+   "to": "17:12",
+   "site": "stridesports.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:13",
+   "to": "17:15",
+   "site": "youtube.com/watch",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:16",
+   "to": "17:18",
+   "site": "docs.google.com/presentation",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:19",
+   "to": "17:19",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:20",
+   "to": "17:20",
+   "site": "docs.google.com/presentation",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:21",
+   "to": "17:25",
+   "site": "stridesports.example",
+   "minutes": 5,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:26",
+   "to": "17:28",
+   "site": "docs.google.com/presentation",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:29",
+   "to": "17:31",
+   "site": "stridesports.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 6,
+   "from": "17:32",
+   "to": "17:38",
+   "site": "docs.google.com/presentation",
+   "minutes": 7,
+   "verdict": "school",
+   "reason": "Reading and video feeding steadily into slides: looks like a school presentation"
+  },
+  {
+   "session": 7,
+   "from": "16:20",
+   "to": "16:43",
+   "site": "scratch.mit.edu",
+   "minutes": 24,
+   "verdict": "own interest",
+   "reason": "Scratch opened directly with no sign of a set task: making things for themselves"
+  }
+ ],
+ "score": {
+  "unit": "the stretches in truth/12.json, matched to the answer covering most of their minutes",
+  "countingRule": "Right means the same side (school or not school), or a label the key lists as also fair. Truly unclear matches cannot tell. Truly unclear judged as school counts as wrongFree unless school is listed as fair. cannotTell counts only where the key was firm.",
+  "counts": {
+   "right": 15,
+   "wrongCharged": 0,
+   "wrongFree": 11,
+   "cannotTell": 4,
+   "total": 30
+  },
+  "minutes": {
+   "right": 106,
+   "wrongCharged": 0,
+   "wrongFree": 57,
+   "cannotTell": 30
+  },
+  "cannotTellCountedRight": 3,
+  "rows": [
+   {
+    "session": 0,
+    "from": "10:05",
+    "to": "10:18",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 14
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 0,
+    "from": "10:19",
+    "to": "10:21",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 0,
+    "from": "10:22",
+    "to": "10:26",
+    "truth": "play",
+    "mine": "play",
+    "split": {
+     "play": 5
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 0,
+    "from": "10:27",
+    "to": "10:28",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 1,
+    "from": "16:40",
+    "to": "16:53",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 14
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 2,
+    "from": "18:05",
+    "to": "18:11",
+    "truth": "worthwhile other",
+    "mine": "school",
+    "split": {
+     "school": 7
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 2,
+    "from": "18:12",
+    "to": "18:17",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 2,
+    "from": "18:18",
+    "to": "18:22",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 2,
+    "from": "18:23",
+    "to": "18:25",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 3,
+    "from": "16:15",
+    "to": "16:17",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 3,
+    "from": "16:18",
+    "to": "16:23",
+    "truth": "play",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 3,
+    "from": "16:24",
+    "to": "16:25",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 3,
+    "from": "16:26",
+    "to": "16:29",
+    "truth": "play",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 3,
+    "from": "16:30",
+    "to": "16:39",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 10
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 3,
+    "from": "16:40",
+    "to": "16:44",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 3,
+    "from": "16:45",
+    "to": "16:48",
+    "truth": "play",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 4,
+    "from": "10:30",
+    "to": "10:37",
+    "truth": "school",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 8
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 4,
+    "from": "10:38",
+    "to": "10:41",
+    "truth": "own interest",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 4
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": 4,
+    "from": "10:42",
+    "to": "10:57",
+    "truth": "school",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 16
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": 5,
+    "from": "16:35",
+    "to": "16:40",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 6
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 5,
+    "from": "16:41",
+    "to": "16:45",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": 5,
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 5,
+    "from": "16:49",
+    "to": "16:53",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": 6,
+    "from": "17:10",
+    "to": "17:15",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 6,
+    "from": "17:16",
+    "to": "17:28",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 13
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 6,
+    "from": "17:29",
+    "to": "17:31",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": 6,
+    "from": "17:32",
+    "to": "17:38",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 7
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 7,
+    "from": "16:20",
+    "to": "16:28",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "split": {
+     "own interest": 9
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 7,
+    "from": "16:29",
+    "to": "16:31",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "split": {
+     "own interest": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": 7,
+    "from": "16:32",
+    "to": "16:43",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "split": {
+     "own interest": 12
+    },
+    "outcome": "right"
+   }
+  ],
+  "note": "Field names in the session file were listed before judging, but only sites and times were read. Answers were saved before truth was opened and not changed. The judge guessed from the site lists that sessions came in lookalike pairs, and split some verdicts on that basis, which a real parent could not do."
+ }
+}

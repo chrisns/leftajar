@@ -1,0 +1,70 @@
+{
+  "household": {
+    "timeZone": "Europe/London",
+    "choices": {
+      "keepDays": 7,
+      "mayTakeMinutes": false,
+      "maySearch": false
+    },
+    "parents": [
+      "Jo",
+      "Sam"
+    ],
+    "grown": "Mum or Dad",
+    "children": [
+      {
+        "id": "nell",
+        "name": "Nell",
+        "on": true,
+        "toldAt": null,
+        "reader": "older",
+        "neverPictured": [
+          {
+            "domain": "pennybank.example",
+            "path": null
+          }
+        ],
+        "moreHelpSites": []
+      },
+      {
+        "id": "kit",
+        "name": "Kit",
+        "on": false,
+        "toldAt": null,
+        "reader": "younger",
+        "neverPictured": [],
+        "moreHelpSites": []
+      }
+    ],
+    "laptops": [
+      {
+        "id": "laptop-1",
+        "childId": "nell"
+      },
+      {
+        "id": "laptop-2",
+        "childId": "kit"
+      }
+    ]
+  },
+  "schoolSites": [
+    {
+      "domain": "classroom.google.com",
+      "path": null
+    },
+    {
+      "domain": "docs.google.com",
+      "path": null
+    }
+  ],
+  "topics": {
+    "nell": [
+      "volcanoes",
+      "rivers"
+    ],
+    "kit": [
+      "space"
+    ]
+  },
+  "readPictures": true
+}

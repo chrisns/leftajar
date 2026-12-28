@@ -1,0 +1,122 @@
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-22
+@@ -103,6 +103,8 @@
+ 
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
++Leave **Google online login frequency** and **Google online unlock frequency** empty. A number of days there makes the laptop ask for the internet at sign-in, or at the lock screen, once they are up. On a trip with no internet, that would shut a child out of their homework.
++
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+ 
+ Before a real child uses an account like this, also decide on `ForceGoogleSafeSearch` (`true`) and `ForceYouTubeRestrict` (`1` moderate, `2` strict). Google leaves both off outside schools.
+@@ -197,6 +199,16 @@
+ 6. Go on from step 5.
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++
++## Before a trip
++
++**The day before.** Leave the laptop open and signed in on the home Wi-Fi until your page no longer says "Still to arrive" for it, and Version says "the newest". Send out no new version in the last few days before you go: a bad one could not be put right until you are home.
++
++**While you are away.** No pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. A child who has never signed in on that laptop needs the internet the first time.
++
++**A week or longer?** The first days' pictures will go, and your page will not mention them. That is the promise made to the children: 7 days from when they were taken, then deleted. Tell the child so. If you want to talk about something, look at the laptop together while you are away.
++
++**Back home.** Plug the laptop in, sign in as the child, and leave the lid open on the home Wi-Fi until "Still to arrive" has gone. Allow about 20 minutes after a week of ordinary use. Older days fill in first and today comes last. That same evening, look at the oldest day first: it is the next to go.
+ 
+ ## Backing out
+ 
+--- a/extension/README.md	2026-12-22
++++ b/extension/README.md	2026-12-22
+@@ -20,7 +20,7 @@
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+-- **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
++- **The shelf** holds 4,000 pictures, 600 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+ - **An update** goes in as soon as our worker stops, which is Chrome's doing, usually within a minute and in the middle of use. If something keeps the worker awake, we restart it ourselves when nobody has touched the laptop for a minute, or after an hour.
+ - **After an undo** this version may meet what a newer one saved. It leaves what it cannot read as it was, and opens a bigger database as it is.
+--- a/extension/src/shelf.ts	2026-12-22
++++ b/extension/src/shelf.ts	2026-12-22
+@@ -28,8 +28,8 @@
+ /** Kept beside each minute, so counting never loads a picture. */
+ export type Waiting = { id: string; deviceId: string; at: number; pictures: number; characters: number; tries: number };
+ export const minuteMs = 60_000;
+-/** Whichever comes first. About three weeks of use, so age normally ends it. */
+-export const room = { pictures: 3000, characters: 300_000_000, days: 7 };
++/** Whichever comes first. Room for a week away at four hours a day with two windows, so age normally ends it. */
++export const room = { pictures: 4000, characters: 600_000_000, days: 7 };
+ 
+ export function describe(minute: MinuteUpload, deviceId: string): Waiting {
+   const pictures = minute.windows.flatMap((w) => (w.pictured ? [w.picture] : []));
+--- a/extension/test/parts.test.ts	2026-12-22
++++ b/extension/test/parts.test.ts	2026-12-22
+@@ -40,6 +40,14 @@
+   expect(drop(7 * day + 3, { pictures: 9, characters: 999, days: 7 })).toEqual(['w1', 'w2']);
+ });
+ 
++it('has room for a week away: four hours a day, two windows, pictures up to 100 KB', () => {
++  const [day, minute] = [86_400_000, 60_000];
++  const week = Array.from({ length: 7 * 240 }, (_, n) => ({ id: 'w' + n, deviceId: 'd', at: Math.floor(n / 240) * day + (n % 240) * minute, pictures: 2, tries: 0 }));
++  const lost = (each: number): number => overflow(week.map((w) => ({ ...w, characters: 2 * each })), 6 * day + 240 * minute).length;
++  // 60 KB and 100 KB a picture, as the text they wait as.
++  expect({ small: lost(80_000), usual: lost(138_000) }).toEqual({ small: 0, usual: 0 });
++});
++
+ it('reads a typed address and takes addresses out of notes', () => {
+   expect(tidyOrigin(' home.example/setup ')).toBe('https://home.example');
+   expect(tidyOrigin('http://127.0.0.1:81')).toBe('http://127.0.0.1:81');
+--- a/extension/test/worker.test.ts	2026-12-22
++++ b/extension/test/worker.test.ts	2026-12-22
+@@ -332,6 +332,29 @@
+   expect(l.saved.problems).toEqual([]);
+ });
+ 
++it('comes home after a fortnight away still joined, and sends the last week at its true times', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.online = false;
++  l.server.minutes = [];
++  const left = l.time;
++  for (let day = 0; day < 14; day += 1) { await l.pass(120, { kill: day % 7 === 3 }); await l.sleep(22 * 60); }
++  const back = l.time;
++  l.online = true;
++  await l.pass(2);
++  const week = 7 * 86_400_000;
++  const old = at(l).filter((t) => t < back);
++  expect(old.length).toBeGreaterThanOrEqual(840);
++  expect(old.length).toBeLessThan(860);
++  expect(old[0]! - left).toBeGreaterThanOrEqual(week - 60_000);
++  expect(old).toEqual(old.toSorted((a, b) => a - b));
++  expect(new Set(old.map((t) => new Date(t).getUTCDate())).size).toBe(7);
++  expect(l.shelf.minutes.size).toBeLessThanOrEqual(1);
++  expect(l.server.heartbeats.at(-1)!.waiting).toBeLessThanOrEqual(1);
++  expect([l.chrome.badge, l.saved.refused]).toEqual(['', false]);
++});
++
+ it('drops the oldest when full and says so', async () => {
+   const l = await new Laptop().joined();
+   l.shelf.limits = { ...l.shelf.limits, pictures: 5 };
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -169,7 +169,7 @@
+         ${child.laptops.map((laptop) => laptopLine(laptop, overview, now, zone))}
+         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
+     </section>
+-    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
++    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
+ }
+ 
+ /** The first thing seen: every child, side by side, as they are now. */
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -114,6 +114,7 @@
+   await page.getByRole('region', { name: 'Rowan now' }).getByText('Last heard from 36 min ago').waitFor();
+   await page.getByText('0.0.9, 0.1.0 is on its way').waitFor();
+   await page.getByText('3 minutes of pictures').waitFor();
++  await page.getByText('Pictures are kept for 7 days from when they were taken, then deleted. After a trip, look at the oldest day first.').waitFor();
+   await audit(page);
+   await shot(page, 'home-phone');
+   await shot(page, 'home-phone-full', true);

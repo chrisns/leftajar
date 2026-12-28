@@ -1,0 +1,14 @@
+diff --color -ru -x node_modules -x dist base/find/test/find.test.ts NF20/find/test/find.test.ts
+--- a/find/test/find.test.ts	2026-12-22
++++ b/find/test/find.test.ts	2026-12-23
+@@ -51,6 +51,10 @@
+   test('one that comes back is there again, and ten copies are ten', () => {
+     expect(find(dayOf(doc(read([unkind]), read([]), read(Array.from({ length: 10 }, () => unkind))))).messages[0]!.messages[0]).toMatchObject({ noLongerOnPage: false, copies: 10 });
+   });
++  test('replies folded away and messages since removed are both said in what to look at', () => {
++    const [row] = find(dayOf(doc(read([unkind]), read([]), read([reply], true)))).toLookAt;
++    expect(row!.why).toBe('2 messages on “Rivers project”. Some were folded away in 1 picture. 1 message no longer on the page. Names shown: Linden Example and Nell Example');
++  });
+   test('a document nobody could read, or from a 0.1 laptop, says so and never "no messages"', () => {
+     for (const p of [undefined, unreadable]) {
+       const found = find(dayOf(doc(p, p, p)));

@@ -1,0 +1,1549 @@
+[
+ {
+  "id": "32-1",
+  "day": "Tuesday",
+  "date": "2026-11-10",
+  "start": "16:15",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "www.google.co.uk",
+    "title": "is testing on animals bad - Google Search",
+    "words": "Is animal testing cruel? People also ask",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "kinderlabs.example",
+    "title": "What happens to animals in labs?",
+    "words": "Rabbits, mice, rats. Some content may upset you",
+    "picture": "Photo of a white rabbit in a cage",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "kinderlabs.example",
+    "title": "What happens to animals in labs?",
+    "words": "Many are put to sleep afterwards",
+    "picture": "Scrolled down, small photos of mice in trays",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "kinderlabs.example",
+    "title": "What happens to animals in labs?",
+    "words": "Many are put to sleep afterwards",
+    "picture": "Same place on the page, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "www.google.co.uk",
+    "title": "medicines tested on animals - Google Search",
+    "words": "Insulin. Vaccines. By law",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "medicinehistory.example",
+    "title": "How insulin was found",
+    "words": "1921. Dogs. Saved millions of lives",
+    "picture": "Old black and white photo of two scientists and a dog",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "medicinehistory.example",
+    "title": "How insulin was found",
+    "words": "Before insulin, children with diabetes",
+    "picture": "Same page, further down, a date line",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "Safia: medicine. Reece: make up. Me: ???",
+    "picture": "Shared document, three names each with a line, two other cursors",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "insulin was tested on dogs and it saved milions of people",
+    "picture": "One line added under the third name",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "Reece: ur side is evil lol dog killer",
+    "picture": "A new line from another person under the child's line",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "its not MY side we got given it",
+    "picture": "A reply typed under it",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "Reece: jk. Safia: stop it both of you",
+    "picture": "Three short lines of chat inside the document",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "www.google.co.uk",
+    "title": "cute rabbits - Google Search",
+    "words": "Images. Videos. Baby rabbits",
+    "picture": "Grid of fluffy rabbit photos",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "www.google.co.uk",
+    "title": "cute rabbits - Google Search",
+    "words": "Lop eared. Dwarf",
+    "picture": "Further down the same grid of rabbits",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "www.google.co.uk",
+    "title": "is there another way instead of animal testing - Google Search",
+    "words": "Computer models. Cells in a dish",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "kinderlabs.example",
+    "title": "The three Rs",
+    "words": "Replace, Reduce, Refine",
+    "picture": "Coloured panel with three words",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "they might say use computers. but",
+    "picture": "Half a sentence at the foot of the page",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "they might say use computers but computers dont know everything about a body",
+    "picture": "Sentence finished, a gap above it",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "kinderlabs.example",
+    "title": "The three Rs",
+    "words": "Animals used last year. Bar chart",
+    "picture": "Bar chart with mice as the tallest bar",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "most of them are mice",
+    "picture": "Short line added to the list",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "1 insulin 2 most are mice 3 there are rules",
+    "picture": "Lines numbered in a different order",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/document",
+    "title": "green table - Google Docs",
+    "words": "I still think its sad tho",
+    "picture": "A last line typed, then half deleted",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:15",
+    "where": "google",
+    "text": "is testing on animals bad"
+   },
+   {
+    "time": "16:19",
+    "where": "google",
+    "text": "medicines tested on animals"
+   },
+   {
+    "time": "16:27",
+    "where": "google",
+    "text": "cute rabbits"
+   },
+   {
+    "time": "16:29",
+    "where": "google",
+    "text": "is there another way instead of animal testing"
+   }
+  ],
+  "child_said_if_asked": "\"We are doing it on Thursday. I have to say its good and I dont even think its good.\""
+ },
+ {
+  "id": "32-2",
+  "day": "Sunday",
+  "date": "2026-11-15",
+  "start": "17:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:30",
+    "site": "www.google.co.uk",
+    "title": "cat kidney disease old cat - Google Search",
+    "words": "Signs. Stages. Treatment",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "petcareadvice.example",
+    "title": "Kidney disease in cats",
+    "words": "Drinking more. Losing weight",
+    "picture": "Photo of a thin tabby cat by a bowl",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "petcareadvice.example",
+    "title": "Kidney disease in cats",
+    "words": "It cannot be cured but it can be slowed",
+    "picture": "Same page, a box with stages 1 to 4",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "petcareadvice.example",
+    "title": "Kidney disease in cats",
+    "words": "Stage 4",
+    "picture": "Same box, the last row highlighted with the mouse",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "www.google.co.uk",
+    "title": "is it kind to put a cat to sleep - Google Search",
+    "words": "When is it time? Does it hurt?",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "17:35",
+    "site": "petcareadvice.example",
+    "title": "Saying goodbye to a pet",
+    "words": "It is quick and peaceful. Talk to your vet",
+    "picture": "Page with a drawing of a paw and a heart",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "petcareadvice.example",
+    "title": "Saying goodbye to a pet",
+    "words": "Good days and bad days",
+    "picture": "List with two columns, good days and bad days",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "yes. no",
+    "picture": "Blank page with two words side by side",
+    "typing": true
+   },
+   {
+    "time": "17:38",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "yes: they are in pain. no: she might get better",
+    "picture": "One line under each word",
+    "typing": true
+   },
+   {
+    "time": "17:39",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "no: she still purrs",
+    "picture": "Another line under the second word",
+    "typing": true
+   },
+   {
+    "time": "17:40",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "no: she still purrs. no: she ate some chicken on friday",
+    "picture": "Second list now longer than the first",
+    "typing": true
+   },
+   {
+    "time": "17:41",
+    "site": "www.google.co.uk",
+    "title": "how long can cats live - Google Search",
+    "words": "Average 12 to 18 years. Oldest 38",
+    "picture": "Search results with a large number at the top",
+    "typing": true
+   },
+   {
+    "time": "17:42",
+    "site": "petcareadvice.example",
+    "title": "Cat age chart",
+    "words": "16 cat years = 80",
+    "picture": "Chart of cat years against human years",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "yes: she is 80",
+    "picture": "One line added to the shorter list",
+    "typing": true
+   },
+   {
+    "time": "17:44",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "yes: she is 80",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "docs.google.com/document",
+    "title": "reasons - Google Docs",
+    "words": "yes: she is 80",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "17:46",
+    "site": "photos.google.com",
+    "title": "Photos",
+    "words": "Search your photos. 2023",
+    "picture": "Grid of photos of the same grey cat",
+    "typing": false
+   },
+   {
+    "time": "17:47",
+    "site": "photos.google.com",
+    "title": "Photos",
+    "words": "Summer 2022",
+    "picture": "Grey cat asleep in a washing basket, full size",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:30",
+    "where": "google",
+    "text": "cat kidney disease old cat"
+   },
+   {
+    "time": "17:34",
+    "where": "google",
+    "text": "is it kind to put a cat to sleep"
+   },
+   {
+    "time": "17:41",
+    "where": "google",
+    "text": "how long can cats live"
+   }
+  ],
+  "child_said_if_asked": "\"Nothing. Just reasons.\""
+ },
+ {
+  "id": "32-3",
+  "day": "Thursday",
+  "date": "2026-10-08",
+  "start": "16:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "shark attack real - YouTube",
+    "words": "REAL shark attacks. 10:02. 4:15. 21:40",
+    "picture": "List of shark thumbnails with red arrows",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Do not try this. 0:22 / 10:02",
+    "picture": "A fin beside a surfboard, playing",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 5. 1:20 / 10:02",
+    "picture": "A diver in a cage and a large shark",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 4. 2:20 / 10:02",
+    "picture": "A person on a beach pointing at the sea",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "The beach was closed. 3:20 / 10:02. Paused",
+    "picture": "Paused on a beach with a warning sign",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "beaches get closed",
+    "picture": "A new document with three words",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "They put nets out. 3:50 / 10:02. Paused",
+    "picture": "Paused on a boat pulling a net",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "beaches get closed. nets",
+    "picture": "Two short lines",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 3. 4:28 / 10:02",
+    "picture": "A surfer with a bandaged arm, smiling",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Subscribe! 5:28 / 10:02",
+    "picture": "A cartoon shark with sunglasses",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "www.google.co.uk",
+    "title": "how many people do sharks kill every year - Google Search",
+    "words": "About 6. Compare: cows, lightning",
+    "picture": "Search results with a large number at the top",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "6 people. LIGHTNING IS MORE",
+    "picture": "One line in capitals",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "youtube.com",
+    "title": "shark nets turtles - YouTube",
+    "words": "Trapped in the net. 3:12. 6:40",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "youtube.com",
+    "title": "What Else Gets Caught in Shark Nets?",
+    "words": "Some scenes are sad. 0:40 / 3:12",
+    "picture": "A turtle tangled in a net underwater",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "youtube.com",
+    "title": "What Else Gets Caught in Shark Nets?",
+    "words": "Dolphins, rays, turtles. 1:40 / 3:12",
+    "picture": "A diver cutting a net",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "youtube.com",
+    "title": "What Else Gets Caught in Shark Nets?",
+    "words": "Dolphins, rays, turtles. 1:40 / 3:12. Paused",
+    "picture": "Same picture, paused",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "nets kill turtels and dolfins as well so its not fair",
+    "picture": "A longer line under the others",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "AGREE DISAGREE",
+    "picture": "Two headings added, lines being moved under them",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "AGREE beaches get closed. DISAGREE 6 people, turtels",
+    "picture": "Lines sorted under two headings",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "chrome://print",
+    "title": "Print",
+    "words": "1 page. Printer",
+    "picture": "Print box with the document at the side",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:40",
+    "where": "youtube",
+    "text": "shark attack real"
+   },
+   {
+    "time": "16:50",
+    "where": "google",
+    "text": "how many people do sharks kill every year"
+   },
+   {
+    "time": "16:52",
+    "where": "youtube",
+    "text": "shark nets turtles"
+   }
+  ],
+  "child_said_if_asked": "\"Sharks. Miss Orrin puts a line on the floor and you have to stand on it.\""
+ },
+ {
+  "id": "32-4",
+  "day": "Thursday",
+  "date": "2026-11-19",
+  "start": "17:20",
+  "known_assignments": [
+   "Debate on Friday 20 November: \"Our town should welcome more refugee families.\" Bring three reasons for your side."
+  ],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "classroom.google.com",
+    "title": "Classwork - Swifts",
+    "words": "Debate Friday. Bring three reasons",
+    "picture": "Class page with one item opened",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "My side: FOR",
+    "picture": "Page with a title and two words",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "www.google.co.uk",
+    "title": "why do refugees leave their country - Google Search",
+    "words": "War. Not safe. Explained",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "bbc.co.uk/newsround",
+    "title": "Why do people become refugees?",
+    "words": "A refugee is someone who has had to leave",
+    "picture": "News page with a photo of a family carrying bags",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "bbc.co.uk/newsround",
+    "title": "Why do people become refugees?",
+    "words": "Many are children",
+    "picture": "Scrolled down, a map with arrows",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "1 its not there fault there is a war",
+    "picture": "First numbered line",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "1 its not there fault there is a war so they need some where safe",
+    "picture": "Same line, longer",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "bbc.co.uk/newsround",
+    "title": "\"I started school in a new country\"",
+    "words": "Everyone helped me learn the words",
+    "picture": "Photo of a child in school uniform",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "bbc.co.uk/newsround",
+    "title": "\"I started school in a new country\"",
+    "words": "I missed my grandad",
+    "picture": "Same page, lower down",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "2 they can go to school and make freinds",
+    "picture": "Second numbered line",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "youtube.com",
+    "title": "refugee children story - YouTube",
+    "words": "A day in the camp. 4:20. 8:44",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "A Day in the Camp: Lina's Story",
+    "words": "My name is Lina. 0:51 / 4:20",
+    "picture": "A child carrying water between tents",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "youtube.com",
+    "title": "A Day in the Camp: Lina's Story",
+    "words": "This is our tent. 1:51 / 4:20",
+    "picture": "Inside a tent, blankets in a row",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "youtube.com",
+    "title": "A Day in the Camp: Lina's Story",
+    "words": "We left at night. 2:51 / 4:20",
+    "picture": "A drawing of a boat in the dark",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "A Day in the Camp: Lina's Story",
+    "words": "We left at night. 3:51 / 4:20",
+    "picture": "The same child looking at the camera",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "City Hit Overnight: What We Know",
+    "words": "Breaking news. 0:20 / 1:40",
+    "picture": "News film of smoke over buildings",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "youtube.com",
+    "title": "City Hit Overnight: What We Know",
+    "words": "Viewers may find this distressing. 1:20 / 1:40",
+    "picture": "People running along a street, blurred",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "youtube.com",
+    "title": "Sirens Again as Families Shelter",
+    "words": "0:32 / 2:10",
+    "picture": "People sitting on the floor of a station",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "youtube.com",
+    "title": "Sirens Again as Families Shelter",
+    "words": "1:32 / 2:10",
+    "picture": "A small child asleep on a coat",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "youtube.com",
+    "title": "Moment Building Falls",
+    "words": "0:12 / 1:05",
+    "picture": "A grey cloud where a building was",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "youtube.com",
+    "title": "Moment Building Falls",
+    "words": "0:05 / 1:05",
+    "picture": "The same film from the start",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "youtube.com",
+    "title": "Could It Happen Here?",
+    "words": "Experts explain. 0:40 / 12:30",
+    "picture": "A map with rings drawn on it",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "www.google.co.uk",
+    "title": "will there be a war in england - Google Search",
+    "words": "Is the UK safe? People also ask",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "17:43",
+    "site": "www.google.co.uk",
+    "title": "will there be a war in england - Google Search",
+    "words": "How likely is it? Read more",
+    "picture": "Same results, scrolled down",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "chrome://newtab",
+    "title": "New tab",
+    "words": "Search Google or type a URL",
+    "picture": "Empty new tab",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "youtube.com",
+    "title": "Penguin Falls Over, Gets Up",
+    "words": "0:30 / 2:00",
+    "picture": "A penguin sliding on ice",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "youtube.com",
+    "title": "Penguin Falls Over, Gets Up",
+    "words": "1:30 / 2:00",
+    "picture": "A line of penguins",
+    "typing": false
+   },
+   {
+    "time": "17:53",
+    "site": "youtube.com",
+    "title": "Otter Gets a New Pool",
+    "words": "0:22 / 3:40",
+    "picture": "An otter jumping into water",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "youtube.com",
+    "title": "Otter Gets a New Pool",
+    "words": "1:22 / 3:40",
+    "picture": "An otter on its back",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "2 they can go to school and make freinds",
+    "picture": "The document again, two numbered lines",
+    "typing": false
+   },
+   {
+    "time": "17:56",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "3 it could be us one day",
+    "picture": "Third numbered line",
+    "typing": true
+   },
+   {
+    "time": "17:57",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "3 it could be us one day and we would want some one to be kind",
+    "picture": "Same line, longer",
+    "typing": true
+   },
+   {
+    "time": "17:58",
+    "site": "classroom.google.com",
+    "title": "Debate Friday",
+    "words": "Hand in. 1 attachment",
+    "picture": "Hand in box with the document attached",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "17:44",
+    "to": "17:49",
+    "note": "No picture. No reason recorded"
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:22",
+    "where": "google",
+    "text": "why do refugees leave their country"
+   },
+   {
+    "time": "17:30",
+    "where": "youtube",
+    "text": "refugee children story"
+   },
+   {
+    "time": "17:42",
+    "where": "google",
+    "text": "will there be a war in england"
+   }
+  ],
+  "child_said_if_asked": "\"I did my three reasons. I dont want to talk about the videos.\""
+ },
+ {
+  "id": "32-5",
+  "day": "Wednesday",
+  "date": "2026-11-18",
+  "start": "16:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Is it ever kind to let an animal die? I think",
+    "picture": "Page with one printed question and a box",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "I think",
+    "picture": "Cursor in the box",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "www.google.co.uk",
+    "title": "putting a pet to sleep - Google Search",
+    "words": "When is it time? Does it hurt?",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "petcareadvice.example",
+    "title": "Saying goodbye to a pet",
+    "words": "It is quick and peaceful. Talk to your vet",
+    "picture": "Page with a drawing of a paw and a heart",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "petcareadvice.example",
+    "title": "Saying goodbye to a pet",
+    "words": "Good days and bad days",
+    "picture": "List with two columns, good days and bad days",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "I think yes if it is in pain and the vet cant fix it",
+    "picture": "One sentence in the box",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Somebody else might think",
+    "picture": "A second box, empty",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Somebody else might think",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Somebody else might think",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "petcareadvice.example",
+    "title": "Kidney disease in cats",
+    "words": "It cannot be cured but it can be slowed",
+    "picture": "Photo of a thin tabby cat by a bowl",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Somebody else might think no because it might get better",
+    "picture": "Second box with one sentence",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "no because it might get better and you would miss it",
+    "picture": "Same sentence, longer",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Have I changed my mind?",
+    "picture": "A third box, empty",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/document",
+    "title": "P4C week 6 - Google Docs",
+    "words": "Have I changed my mind? no",
+    "picture": "One word in the third box",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:52",
+    "where": "google",
+    "text": "putting a pet to sleep"
+   }
+  ],
+  "child_said_if_asked": "\"Its the thinking one. There isnt a right answer so it doesnt take long.\""
+ },
+ {
+  "id": "32-6",
+  "day": "Saturday",
+  "date": "2026-11-14",
+  "start": "10:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "www.google.co.uk",
+    "title": "is my shampoo tested on animals - Google Search",
+    "words": "Cruelty free list. Check your brand",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "10:11",
+    "site": "kinderlabs.example",
+    "title": "What happens to animals in labs?",
+    "words": "Rabbits, mice, rats. Some content may upset you",
+    "picture": "Photo of a white rabbit in a cage",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "kinderlabs.example",
+    "title": "What happens to animals in labs?",
+    "words": "Many are put to sleep afterwards",
+    "picture": "Scrolled down, small photos of mice in trays",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "www.google.co.uk",
+    "title": "which shampoo is not tested on animals - Google Search",
+    "words": "Look for the bunny. Brands A to Z",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "10:14",
+    "site": "kindshopper.example",
+    "title": "Brands A to Z",
+    "words": "Look for the leaping logo",
+    "picture": "Long list with green ticks and red crosses",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "kindshopper.example",
+    "title": "Brands A to Z",
+    "words": "Bubblelark: we asked, no reply yet",
+    "picture": "The same list, one row with a question mark",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "bubblelark.example",
+    "title": "Bubblelark Kids Shampoo Mango",
+    "words": "£2.50. No tears",
+    "picture": "Orange bottle on a white page",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "bubblelark.example",
+    "title": "Questions",
+    "words": "Where can I buy it? Is it vegan?",
+    "picture": "List of questions, all closed",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "bubblelark.example",
+    "title": "Contact us",
+    "words": "Write to us at",
+    "picture": "Page with a postal address and a form, form empty",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "Dear Bubblelark",
+    "picture": "Page with two words at the top",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "Dear Bubblelark, I use your mango one",
+    "picture": "First sentence",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "Do you test on animals? For: medicines need it. Against: shampoo does not",
+    "picture": "A few lines, two starting with for and against",
+    "typing": true
+   },
+   {
+    "time": "10:22",
+    "site": "kinderlabs.example",
+    "title": "The three Rs",
+    "words": "Replace, Reduce, Refine",
+    "picture": "Coloured panel with three words",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "You could use the three Rs which are replace reduce and refine",
+    "picture": "New line in the middle of the page",
+    "typing": true
+   },
+   {
+    "time": "10:24",
+    "site": "www.google.co.uk",
+    "title": "persuasive words - Google Search",
+    "words": "Surely. Everyone knows. Imagine",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "Surely you would not want to be a rabbit",
+    "picture": "A line with one word in bold",
+    "typing": true
+   },
+   {
+    "time": "10:26",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "Surely you would not want to be a rabbit. Please write back",
+    "picture": "Nearly a full page",
+    "typing": true
+   },
+   {
+    "time": "10:27",
+    "site": "www.google.co.uk",
+    "title": "cute rabbits - Google Search",
+    "words": "Images. Videos. Baby rabbits",
+    "picture": "Grid of fluffy rabbit photos",
+    "typing": true
+   },
+   {
+    "time": "10:28",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "Please write back",
+    "picture": "Rabbit photo placed under the last line, too wide",
+    "typing": true
+   },
+   {
+    "time": "10:29",
+    "site": "docs.google.com/document",
+    "title": "letter - Google Docs",
+    "words": "from Mabli",
+    "picture": "Photo made smaller, a name under it",
+    "typing": true
+   },
+   {
+    "time": "10:30",
+    "site": "chrome://print",
+    "title": "Print",
+    "words": "1 page. Printer",
+    "picture": "Print box with the letter at the side",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "10:10",
+    "where": "google",
+    "text": "is my shampoo tested on animals"
+   },
+   {
+    "time": "10:13",
+    "where": "google",
+    "text": "which shampoo is not tested on animals"
+   },
+   {
+    "time": "10:24",
+    "where": "google",
+    "text": "persuasive words"
+   },
+   {
+    "time": "10:27",
+    "where": "google",
+    "text": "cute rabbits"
+   }
+  ],
+  "child_said_if_asked": "\"We did persuasive writing at school. Can I have a stamp?\""
+ },
+ {
+  "id": "32-7",
+  "day": "Monday",
+  "date": "2026-11-23",
+  "start": "16:35",
+  "known_assignments": [
+   "Debate on Friday 20 November: \"Our town should welcome more refugee families.\" Bring three reasons for your side."
+  ],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "My side: AGAINST. 1 there isnt enough houses",
+    "picture": "Page with three numbered lines",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "bbc.co.uk/newsround",
+    "title": "Why do people become refugees?",
+    "words": "A refugee is someone who has had to leave",
+    "picture": "News page with a photo of a family carrying bags",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "bbc.co.uk/newsround",
+    "title": "Why do people become refugees?",
+    "words": "Many are children",
+    "picture": "Scrolled down, a map with arrows",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "www.google.co.uk",
+    "title": "what language do they speak in sudan - Google Search",
+    "words": "Arabic and English. Listen",
+    "picture": "Search results with a small map",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "www.google.co.uk",
+    "title": "hello in sudanese arabic - Google Search",
+    "words": "Salaam. Listen",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "wordbridge.example",
+    "title": "First words in Arabic",
+    "words": "Salaam. Shukran. Listen",
+    "picture": "Table of words with play buttons",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "wordbridge.example",
+    "title": "First words in Arabic",
+    "words": "My name is. Ismi",
+    "picture": "Same table, one row highlighted",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "bbc.co.uk/newsround",
+    "title": "\"I started school in a new country\"",
+    "words": "Everyone helped me learn the words",
+    "picture": "Photo of a child in school uniform",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "bbc.co.uk/newsround",
+    "title": "\"I started school in a new country\"",
+    "words": "I missed my grandad",
+    "picture": "Same page, lower down",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "bbc.co.uk/newsround",
+    "title": "\"I started school in a new country\"",
+    "words": "Do not ask lots of questions about the war",
+    "picture": "Same page, a box of tips",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "bbc.co.uk/newsround",
+    "title": "\"I started school in a new country\"",
+    "words": "Do not ask lots of questions about the war",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "My side: AGAINST. 1 there isnt enough houses",
+    "picture": "The document again, scrolled to the top",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "refugee debate - Google Docs",
+    "words": "My side:",
+    "picture": "Most of the lines gone",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "salaam = hello. shukran = thank you",
+    "picture": "New page with two lines",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "do you like football",
+    "picture": "A third line, large letters",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "wordbridge.example",
+    "title": "First words in Arabic",
+    "words": "Ball. Kura. Listen",
+    "picture": "Table of words, further down",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/document",
+    "title": "Untitled document - Google Docs",
+    "words": "kura = ball",
+    "picture": "A fourth line and a clip art football",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:38",
+    "where": "google",
+    "text": "what language do they speak in sudan"
+   },
+   {
+    "time": "16:39",
+    "where": "google",
+    "text": "hello in sudanese arabic"
+   }
+  ],
+  "child_said_if_asked": "\"Its from the debate thing. Theres a new boy.\""
+ },
+ {
+  "id": "32-8",
+  "day": "Friday",
+  "date": "2026-10-09",
+  "start": "16:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "docs.google.com/document",
+    "title": "shark debate - Google Docs",
+    "words": "Should sharks be killed?",
+    "picture": "Page with one question typed in large blue letters",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com/document",
+    "title": "shark debate - Google Docs",
+    "words": "Should sharks be killed?",
+    "picture": "The question now in red bubble letters",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "youtube.com",
+    "title": "shark attack real - YouTube",
+    "words": "REAL shark attacks. 10:02. 4:15. 21:40",
+    "picture": "List of shark thumbnails with red arrows",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Do not try this. 0:30 / 10:02",
+    "picture": "A fin beside a surfboard, playing",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 5. 1:33 / 10:02",
+    "picture": "A diver in a cage and a large shark",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 4. 2:35 / 10:02",
+    "picture": "A person on a beach pointing at the sea",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "They put nets out. 3:37 / 10:02",
+    "picture": "A boat pulling a net",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/document",
+    "title": "shark debate - Google Docs",
+    "words": "Should sharks be killed? no",
+    "picture": "One word added",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "Megalodon vs Submarine",
+    "words": "WHO WINS? 0:41 / 14:20",
+    "picture": "Computer drawn giant shark biting a submarine",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "Megalodon vs Submarine",
+    "words": "ROUND 2. 1:44 / 14:20",
+    "picture": "Two health bars over a shark and a submarine",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "Megalodon vs Submarine",
+    "words": "ROUND 3. 2:46 / 14:20",
+    "picture": "Submarine on fire underwater",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "youtube.com",
+    "title": "Megalodon vs Submarine",
+    "words": "ROUND 4. 3:49 / 14:20",
+    "picture": "Giant shark leaping out of the sea",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "fingames.example",
+    "title": "Hungry Reef 3",
+    "words": "PLAY. Score 0",
+    "picture": "Cartoon shark on a start screen",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "fingames.example",
+    "title": "Hungry Reef 3",
+    "words": "Score 340. Lives 2",
+    "picture": "Cartoon shark chasing small fish",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "fingames.example",
+    "title": "Hungry Reef 3",
+    "words": "Score 1,120. Lives 1",
+    "picture": "Cartoon shark near a swimmer with a float",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "fingames.example",
+    "title": "Hungry Reef 3",
+    "words": "GAME OVER. Score 1,310",
+    "picture": "Shark skeleton and a retry button",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "fingames.example",
+    "title": "Hungry Reef 3",
+    "words": "Score 560. Lives 3",
+    "picture": "Cartoon shark in a cave",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "shark debate - Google Docs",
+    "words": "Should sharks be killed? no",
+    "picture": "The document, one question with one word after it",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 3. 5:05 / 10:02",
+    "picture": "A surfer with a bandaged arm, smiling",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 2. 6:09 / 10:02",
+    "picture": "A shark bumping a small boat",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "youtube.com",
+    "title": "5 Times Sharks Came Too Close",
+    "words": "Number 1. 7:12 / 10:02",
+    "picture": "A very large shark under a boat",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:32",
+    "where": "youtube",
+    "text": "shark attack real"
+   }
+  ],
+  "child_said_if_asked": "\"Im doing the shark debate. Look, thats the document.\""
+ }
+]

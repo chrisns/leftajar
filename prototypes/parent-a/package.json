@@ -1,0 +1,10 @@
+{
+  "name": "@prototype/parent-a",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@prototype/contract": "0.0.0"
+  }
+}

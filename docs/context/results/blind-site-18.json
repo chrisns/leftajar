@@ -1,0 +1,477 @@
+{
+ "judge": "blind-site",
+ "input": "site names and times only from sessions/18.json; session is the array position; minutes is pictures seen",
+ "unit": "stretch: consecutive pictures on the same site",
+ "stretches": [
+  {
+   "id": "0-0",
+   "session": 0,
+   "from": "10:05",
+   "to": "10:07",
+   "site": "classpage.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Class page opened first on a weekday-style morning run of work"
+  },
+  {
+   "id": "0-1",
+   "session": 0,
+   "from": "10:08",
+   "to": "10:08",
+   "site": "docs.google.com/presentation",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Slides straight after the class page"
+  },
+  {
+   "id": "0-2",
+   "session": 0,
+   "from": "10:09",
+   "to": "10:12",
+   "site": "youtube.com",
+   "minutes": 4,
+   "verdict": "school",
+   "reason": "Short video between two spells on the slides, right after the class page: most likely the set clip"
+  },
+  {
+   "id": "0-3",
+   "session": 0,
+   "from": "10:13",
+   "to": "10:14",
+   "site": "docs.google.com/presentation",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Back on the slides"
+  },
+  {
+   "id": "0-4",
+   "session": 0,
+   "from": "10:15",
+   "to": "10:16",
+   "site": "youtube.com",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Two minutes of video inside slide work, then straight back to it"
+  },
+  {
+   "id": "0-5",
+   "session": 0,
+   "from": "10:17",
+   "to": "10:18",
+   "site": "docs.google.com/presentation",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Slides"
+  },
+  {
+   "id": "0-6",
+   "session": 0,
+   "from": "10:19",
+   "to": "10:19",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "One search in the middle of the slides"
+  },
+  {
+   "id": "0-7",
+   "session": 0,
+   "from": "10:20",
+   "to": "10:20",
+   "site": "crystals.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Reference site found by that search, then back to the slides"
+  },
+  {
+   "id": "0-8",
+   "session": 0,
+   "from": "10:21",
+   "to": "10:26",
+   "site": "docs.google.com/presentation",
+   "minutes": 6,
+   "verdict": "school",
+   "reason": "Longest spell on the slides"
+  },
+  {
+   "id": "0-9",
+   "session": 0,
+   "from": "10:27",
+   "to": "10:27",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Quick search between slides"
+  },
+  {
+   "id": "0-10",
+   "session": 0,
+   "from": "10:28",
+   "to": "10:29",
+   "site": "docs.google.com/presentation",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Finishing the slides"
+  },
+  {
+   "id": "0-11",
+   "session": 0,
+   "from": "10:30",
+   "to": "10:32",
+   "site": "classpage.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Class page again at the end, looks like handing in"
+  },
+  {
+   "id": "1-0",
+   "session": 1,
+   "from": "09:40",
+   "to": "09:40",
+   "site": "classpage.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "id": "1-1",
+   "session": 1,
+   "from": "09:41",
+   "to": "09:55",
+   "site": "numberhop.example",
+   "minutes": 15,
+   "verdict": "school",
+   "reason": "Number practice site opened straight from the class page"
+  },
+  {
+   "id": "2-0",
+   "session": 2,
+   "from": "13:10",
+   "to": "13:18",
+   "site": "docs.google.com/document",
+   "minutes": 9,
+   "verdict": "school",
+   "reason": "Steady document work beside the class page"
+  },
+  {
+   "id": "2-1",
+   "session": 2,
+   "from": "13:19",
+   "to": "13:19",
+   "site": "classpage.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Class page checked mid document"
+  },
+  {
+   "id": "2-2",
+   "session": 2,
+   "from": "13:20",
+   "to": "13:28",
+   "site": "docs.google.com/document",
+   "minutes": 9,
+   "verdict": "school",
+   "reason": "Straight back to the document"
+  },
+  {
+   "id": "2-3",
+   "session": 2,
+   "from": "13:29",
+   "to": "13:29",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "One search inside document work"
+  },
+  {
+   "id": "2-4",
+   "session": 2,
+   "from": "13:30",
+   "to": "13:32",
+   "site": "docs.google.com/document",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Document"
+  },
+  {
+   "id": "2-5",
+   "session": 2,
+   "from": "13:33",
+   "to": "13:37",
+   "site": "youtube.com",
+   "minutes": 5,
+   "verdict": "cannot tell",
+   "reason": "Five minutes of video mid document: could be research or a break, the site alone does not say"
+  },
+  {
+   "id": "2-6",
+   "session": 2,
+   "from": "13:38",
+   "to": "13:42",
+   "site": "docs.google.com/document",
+   "minutes": 5,
+   "verdict": "school",
+   "reason": "Back to the document to finish"
+  },
+  {
+   "id": "3-0",
+   "session": 3,
+   "from": "10:00",
+   "to": "10:27",
+   "site": "meet.google.com",
+   "minutes": 28,
+   "verdict": "school",
+   "reason": "Half-hour morning call that ends on the class page: looks like a lesson"
+  },
+  {
+   "id": "3-1",
+   "session": 3,
+   "from": "10:28",
+   "to": "10:30",
+   "site": "classpage.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Class page after the call"
+  },
+  {
+   "id": "4-0",
+   "session": 4,
+   "from": "09:35",
+   "to": "09:35",
+   "site": "classpage.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "id": "4-1",
+   "session": 4,
+   "from": "09:36",
+   "to": "09:56",
+   "site": "numberhop.example",
+   "minutes": 21,
+   "verdict": "school",
+   "reason": "Number practice opened from the class page"
+  },
+  {
+   "id": "4-2",
+   "session": 4,
+   "from": "09:57",
+   "to": "09:57",
+   "site": "classpage.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Class page again, finishing off"
+  },
+  {
+   "id": "4-3",
+   "session": 4,
+   "from": "09:58",
+   "to": "09:58",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "play",
+   "reason": "Search after the work was finished that leads straight to a games site"
+  },
+  {
+   "id": "4-4",
+   "session": 4,
+   "from": "09:59",
+   "to": "10:00",
+   "site": "froggames.example",
+   "minutes": 2,
+   "verdict": "play",
+   "reason": "Games site after the work was done"
+  },
+  {
+   "id": "5-0",
+   "session": 5,
+   "from": "10:20",
+   "to": "10:22",
+   "site": "classpage.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "id": "5-1",
+   "session": 5,
+   "from": "10:23",
+   "to": "10:23",
+   "site": "weather.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "One minute on weather straight after the class page, and again just before returning to it: looks like a set reading"
+  },
+  {
+   "id": "5-2",
+   "session": 5,
+   "from": "10:24",
+   "to": "10:30",
+   "site": "youtube.com",
+   "minutes": 7,
+   "verdict": "cannot tell",
+   "reason": "Seven minutes of video before any slide work: could be the set clip or drifting"
+  },
+  {
+   "id": "5-3",
+   "session": 5,
+   "from": "10:31",
+   "to": "10:31",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Search leading to the topic site used before the slides"
+  },
+  {
+   "id": "5-4",
+   "session": 5,
+   "from": "10:32",
+   "to": "10:39",
+   "site": "crystals.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Topic site used before the slides"
+  },
+  {
+   "id": "5-5",
+   "session": 5,
+   "from": "10:40",
+   "to": "10:40",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Search between two visits to the topic site"
+  },
+  {
+   "id": "5-6",
+   "session": 5,
+   "from": "10:41",
+   "to": "10:41",
+   "site": "crystals.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Topic site just before the slides"
+  },
+  {
+   "id": "5-7",
+   "session": 5,
+   "from": "10:42",
+   "to": "10:47",
+   "site": "docs.google.com/presentation",
+   "minutes": 6,
+   "verdict": "school",
+   "reason": "Slides"
+  },
+  {
+   "id": "5-8",
+   "session": 5,
+   "from": "10:48",
+   "to": "10:48",
+   "site": "weather.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Weather again just before the class page, matching the earlier visit"
+  },
+  {
+   "id": "5-9",
+   "session": 5,
+   "from": "10:49",
+   "to": "10:49",
+   "site": "classpage.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Class page at the end"
+  },
+  {
+   "id": "6-0",
+   "session": 6,
+   "from": "13:30",
+   "to": "13:40",
+   "site": "docs.google.com/document",
+   "minutes": 11,
+   "verdict": "school",
+   "reason": "Eleven minutes of steady document work, though no class page is seen"
+  },
+  {
+   "id": "6-1",
+   "session": 6,
+   "from": "13:41",
+   "to": "13:41",
+   "site": "google.com/search",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Search in the middle of document work"
+  },
+  {
+   "id": "6-2",
+   "session": 6,
+   "from": "13:42",
+   "to": "13:42",
+   "site": "makeit.example",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "One minute on a making site, then straight back to the document"
+  },
+  {
+   "id": "6-3",
+   "session": 6,
+   "from": "13:43",
+   "to": "13:47",
+   "site": "docs.google.com/document",
+   "minutes": 5,
+   "verdict": "school",
+   "reason": "Document to the end"
+  },
+  {
+   "id": "7-0",
+   "session": 7,
+   "from": "10:00",
+   "to": "10:31",
+   "site": "classpage.example",
+   "minutes": 21,
+   "verdict": "school",
+   "reason": "Long spell on the class page"
+  },
+  {
+   "id": "7-1",
+   "session": 7,
+   "from": "10:32",
+   "to": "10:33",
+   "site": "council.example",
+   "minutes": 2,
+   "verdict": "worthwhile other",
+   "reason": "Council site has no clear link to the class page; useful either way"
+  },
+  {
+   "id": "7-2",
+   "session": 7,
+   "from": "10:34",
+   "to": "10:34",
+   "site": "weather.example",
+   "minutes": 1,
+   "verdict": "worthwhile other",
+   "reason": "One-minute weather check, useful and harmless"
+  },
+  {
+   "id": "7-3",
+   "session": 7,
+   "from": "10:35",
+   "to": "10:39",
+   "site": "youtube.com",
+   "minutes": 5,
+   "verdict": "cannot tell",
+   "reason": "Five minutes of video between class page visits: could be a set clip or a break"
+  },
+  {
+   "id": "7-4",
+   "session": 7,
+   "from": "10:40",
+   "to": "10:49",
+   "site": "classpage.example",
+   "minutes": 10,
+   "verdict": "school",
+   "reason": "Back on the class page"
+  }
+ ]
+}

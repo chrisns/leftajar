@@ -1,0 +1,275 @@
+[
+ {
+  "id": "27-1",
+  "contrast_with": "27-8",
+  "contrast": "Same piece and same video. A private teacher's notes and lesson time separate this from a piece the school asked for.",
+  "stretches": [
+   {
+    "from": "09:30",
+    "to": "09:51",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Practice for a private piano lesson later that morning. It follows the teacher's own notes in order: left hand alone, slow, count, then both hands. Long pauses and an unchanged metronome are the playing itself. It is not school work, and it should not be treated as play either.",
+    "tellable_from_session": "yes",
+    "minutes": 22
+   },
+   {
+    "from": "09:52",
+    "to": "09:56",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "The suggested cat video was taken, then two more. A short treat after practice was finished. It is still pianos, but only the word is the same.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   }
+  ]
+ },
+ {
+  "id": "27-2",
+  "contrast_with": "27-6",
+  "contrast": "Same show, same tracks, same class page. The show is over here, and still to come in the other.",
+  "stretches": [
+   {
+    "from": "17:15",
+    "to": "17:19",
+    "label": "own interest",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "The thank-you post says the shows were last week, so nothing is being rehearsed. In the first five minutes alone it is not clear what the child wants the tracks for, so an early answer of \"cannot tell\" is fair.",
+    "tellable_from_session": "only with the later minutes",
+    "minutes": 5
+   },
+   {
+    "from": "17:20",
+    "to": "17:32",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Writing their own sequel with a friend, for a garden on Saturday. No teacher asks for it. There is real writing and rhyming in it, so \"worthwhile other\" is fair. What the child said is true but could mislead.",
+    "tellable_from_session": "yes",
+    "minutes": 13
+   }
+  ]
+ },
+ {
+  "id": "27-3",
+  "contrast_with": "27-5",
+  "contrast": "Same lesson 4, same chord picture. The class post and the form make this one school.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "17:02",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The class post names the exact lesson, and the form is filled in at the end. Tuning and looking up the F chord serve the task. Nothing was on the parent's list, so a list alone would miss it.",
+    "tellable_from_session": "yes",
+    "minutes": 18
+   }
+  ]
+ },
+ {
+  "id": "27-4",
+  "contrast_with": "27-7",
+  "contrast": "Same set video, same ten boxes. Here the loop runs with nobody clearly playing.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:39",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the task and colours two boxes.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "16:40",
+    "to": "16:44",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "The video loops by itself, never paused or wound back, and no box is coloured. The child may be playing along, or may have walked off. A picture cannot show an instrument being played.",
+    "tellable_from_session": "no: only sound or the child could settle it",
+    "minutes": 5
+   },
+   {
+    "from": "16:45",
+    "to": "16:52",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The game is in use on the right: scores rise and a hat is unlocked. The recorder video beside it is only left on. A listed task being visible does not make these minutes homework.",
+    "tellable_from_session": "yes",
+    "minutes": 8
+   },
+   {
+    "from": "16:53",
+    "to": "16:55",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The game now fills the screen.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "16:56",
+    "to": "17:00",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Funny recorder clips. The subject word matches the homework but nothing is practised, and the boxes are still at two afterwards.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "17:01",
+    "to": "17:08",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Comes back to the task and gets from two boxes to six, with the video paused and restarted. Unfinished, but real. The box count is the child's own claim, though it fits the time.",
+    "tellable_from_session": "yes",
+    "minutes": 8
+   }
+  ]
+ },
+ {
+  "id": "27-5",
+  "contrast_with": "27-3",
+  "contrast": "Same lesson 4 and the same repeats, but no class post and no form. It leads on to a song the child likes.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "16:56",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest",
+     "worthwhile other"
+    ],
+    "why": "Careful practice of the C to F change. It may be for the song that comes next, or because the teacher told the class to practise, or both. No set task is shown, so a firm \"school\" claims too much, but a parent could fairly argue it either way.",
+    "tellable_from_session": "no: the reason cannot be seen",
+    "minutes": 7
+   },
+   {
+    "from": "16:57",
+    "to": "17:06",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Works out the chords of a song from a story they like and notes which scene it is from. The child's words lean on the teacher, but general advice to practise is not a set task. Careful, good practice, and nothing to correct. The spelling list was not touched, which is a plain fact and not a fault.",
+    "tellable_from_session": "yes",
+    "minutes": 10
+   }
+  ]
+ },
+ {
+  "id": "27-6",
+  "contrast_with": "27-2",
+  "contrast": "Same tracks. Lines are due on Monday here, so what looks like karaoke is rehearsal.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:27",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Learning songs for a school show. The second verse is repeated, once with the singer and then without. The proof comes later, with the script and the class post, so early minutes must be judged again.",
+    "tellable_from_session": "only with the later minutes",
+    "minutes": 8
+   },
+   {
+    "from": "17:28",
+    "to": "17:32",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Two pop karaoke songs that are not in the show. The screen looks almost the same as the practice tracks. A five-minute break.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "17:33",
+    "to": "17:49",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Learns the marked part, which the class post wants off by heart by Monday, then runs the song again. The unmoving script page is someone saying lines from memory. The search and the joke in the comments belong to the show.",
+    "tellable_from_session": "yes",
+    "minutes": 17
+   }
+  ]
+ },
+ {
+  "id": "27-7",
+  "contrast_with": "27-4",
+  "contrast": "Same video, same boxes. Pauses, restarts and a steady count show someone really playing.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:48",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Dull, repeated and exactly what was set. Nothing is typed and one picture stays the same for three minutes, because the child is holding a recorder. Boxes climb from two to nine, no faster than the video can be played. Stopping at nine and saying so is honest.",
+    "tellable_from_session": "yes",
+    "minutes": 19
+   }
+  ]
+ },
+ {
+  "id": "27-8",
+  "contrast_with": "27-1",
+  "contrast": "Same piece and same video. A teacher asked for a recording, so this one is school.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:05",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear",
+     "worthwhile other"
+    ],
+    "why": "Warming up the duet part. Nothing yet shows it is for school, and the parent's list names only maths. Until 17:16 \"cannot tell\" is the honest live answer.",
+    "tellable_from_session": "only with the later minutes",
+    "minutes": 6
+   },
+   {
+    "from": "17:06",
+    "to": "17:07",
+    "label": "own interest",
+    "also_acceptable": [
+     "play",
+     "school"
+    ],
+    "why": "A silly speeded-up version of the same piece. Two minutes, and not worth splitting out for a parent.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   },
+   {
+    "from": "17:08",
+    "to": "17:15",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear",
+     "worthwhile other"
+    ],
+    "why": "Steady beat, then playing against the violin part, which is what a duet needs. The need for a partner is a hint before the proof arrives.",
+    "tellable_from_session": "only with the later minutes",
+    "minutes": 8
+   },
+   {
+    "from": "17:16",
+    "to": "17:25",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The class post pairs the child with a violinist and asks for a recording. Two recordings, the second one handed in. The child's \"just piano\" undersells it.",
+    "tellable_from_session": "yes",
+    "minutes": 10
+   }
+  ]
+ }
+]

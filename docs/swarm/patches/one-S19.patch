@@ -1,0 +1,28 @@
+--- a/server/test/updates.test.ts
++++ b/server/test/updates.test.ts
+@@ -1,6 +1,7 @@
+ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { request } from 'node:http';
+ import { join } from 'node:path';
++import { createHash } from 'node:crypto';
+ import { picturePath, routes } from '@leftajar/contract';
+ import { build } from 'esbuild';
+ import { expect, test } from 'vitest';
+@@ -14,12 +15,16 @@
+ test('update.xml names the signed file at the public address, and the file comes back unchanged', async () => {
+   const { publicOrigin, releaseDir } = await setUp();
+   expect((await fetch(publicOrigin + '/update/update.xml')).status).toBe(404);
+-  const crx = putRelease(releaseDir, '0.1.0');
++  // Not the usual minimum, so a fixed number in the server is caught too.
++  const crx = putRelease(releaseDir, '0.1.0', { minimumChrome: '131.0.6778' });
+   const reply = await fetch(publicOrigin + '/update/update.xml?x=id%3Dabc%26v%3D0.0.9', { headers: { host: 'evil.example' } });
+   expect(reply.headers.get('content-type')).toBe('text/xml; charset=utf-8');
+   const xml = await reply.text();
+   expect(xml).toContain("codebase='https://updates.example.org/update/leftajar-0.1.0.crx'");
+   expect(xml).toContain("version='0.1.0'");
++  expect(xml).toContain(" prodversionmin='131.0.6778' ");
++  expect(xml).toContain(` hash_sha256='${createHash('sha256').update(crx).digest('hex')}' `);
++  expect(xml).toContain(` size='${crx.byteLength}' `);
+   expect(xml).toContain("appid='abcdefghijklmnopabcdefghijklmnop'");
+   expect(xml).toContain("xmlns='http://www.google.com/update2/response' protocol='2.0'");
+   const file = await fetch(publicOrigin + '/update/leftajar-0.1.0.crx');

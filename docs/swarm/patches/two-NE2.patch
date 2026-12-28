@@ -1,0 +1,44 @@
+--- base/extension/test/enforce/counting.test.ts	2026-12-22
++++ NE2/extension/test/enforce/counting.test.ts	2026-12-22
+@@ -1,5 +1,5 @@
+ import { expect, test } from 'vitest';
+-import { hamsters, help, homework, Laptop, cloudgame, said, told, video } from './laptop.ts';
++import { hamsters, help, homework, juniper, Laptop, cloudgame, said, told, video } from './laptop.ts';
+ 
+ const left = { width: 683 };
+ const right = { left: 683, width: 683 };
+@@ -88,6 +88,34 @@
+   expect(laptop.counted).toEqual({ fun: 1200 });
+   expect(new Date(laptop.saved.clock!.wall + laptop.saved.clock!.offsetMs).toISOString()).toBe('2026-12-08T17:20:00.000Z');
+ });
++test.each([['right', 0], ['five days fast', 5], ['five days slow', -5]])('days still to come never push today out (its own clock %s)', async (_how, days) => {
++  const used = (day: string, minutes: number) => ({ day, funSeconds: minutes * 60, trustSeconds: 0 });
++  const later = ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12'].map((day) => used(day, 1));
++  const laptop = new Laptop({ rules: [juniper], used: later }); // kept by a version from before this was mended
++  laptop.wrongBy = days * 86_400_000;
++  let today = [used('2026-12-07', 20), used('2026-12-08', 40)];
++  let sent = 0;
++  laptop.line = async () => ({ deviceId: 'one', call: (async (name: string) => {
++    if (name === 'sendCounted') { sent += 1; return { used: later }; }
++    return { serverTime: new Date(laptop.time).toISOString(), rulesVersion: 1, orders: [], used: today, askAnswers: [] };
++  }) as never });
++  const tab = laptop.chrome.open(cloudgame, { playing: true });
++  await laptop.boot();
++  await laptop.pass(180);
++  expect(sent).toBeGreaterThan(0);
++  expect(laptop.saved.used).toEqual(today);
++  today = [used('2026-12-07', 20), used('2026-12-08', 60)];
++  await laptop.pass(240); // with the two minutes to finish
++  expect(laptop.saved.used).toEqual(today);
++  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
++  // At 04:00 the new day is let in, and not a minute before.
++  today = [used('2026-12-08', 61), used('2026-12-09', 1)];
++  await laptop.sleep((Date.parse('2026-12-09T03:58:00Z') - laptop.time) / 60_000);
++  expect(laptop.saved.used).toEqual([used('2026-12-07', 20), used('2026-12-08', 61)]);
++  today = [used('2026-12-08', 60), used('2026-12-09', 5)];
++  await laptop.sleep(3);
++  expect(laptop.saved.used.at(-1)).toEqual(used('2026-12-09', 5));
++});
+ test('before any rules, nothing is counted, said or stopped', async () => {
+   const laptop = new Laptop({});
+   const tab = laptop.chrome.open(cloudgame, { playing: true });

@@ -1,0 +1,5 @@
+const said=document.getElementById('said'); window.pics=[]; window.events=[]; let streams=null;
+const note=(w)=>{events.push([Date.now(),w]); said.textContent=w;};
+async function start(){ try{ streams=await navigator.mediaDevices.getAllScreensMedia(); note('sharing '+streams.length); streams.forEach((s)=>s.getVideoTracks()[0].addEventListener('ended',()=>{note('ended'); streams=null;})); return streams.length; }catch(e){ note(e.name+': '+e.message); return e.name+': '+e.message; } }
+async function still(){ if(!streams) await start(); if(!streams) return null; const at=Date.now(); for(const s of streams){ const v=await new ImageCapture(s.getVideoTracks()[0]).grabFrame(); const c=new OffscreenCanvas(v.width,v.height); c.getContext('2d').drawImage(v,0,0); const b=await c.convertToBlob({type:'image/webp',quality:.7}); const u=await new Promise((r)=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);}); pics.push({at,w:c.width,h:c.height,image:u}); v.close(); } return pics.length; }
+start(); setTimeout(()=>{ still(); setInterval(still,60000); }, 60000-Date.now()%60000);

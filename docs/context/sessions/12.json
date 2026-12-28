@@ -1,0 +1,1774 @@
+[
+ {
+  "id": "12-1",
+  "day": "Sunday",
+  "date": "2026-11-15",
+  "start": "10:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:05",
+    "site": "footballnumbers.example",
+    "title": "Top scorers this season - Football Numbers",
+    "words": "1 K. Dunmore 11. 2 T. Osei-Pratt 9. 3 L. Varga 9",
+    "picture": "Table of players with small club badges",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "footballnumbers.example",
+    "title": "Top scorers this season - Football Numbers",
+    "words": "Sort by: goals, points, cost",
+    "picture": "The same table, sorted by points",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "(empty)",
+    "picture": "Blank grid",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Player. Position. Cost. Points",
+    "picture": "Four headings in bold green",
+    "typing": true
+   },
+   {
+    "time": "10:09",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Dunmore FWD 12.5 71. Varga MID 9.0 58",
+    "picture": "Two rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:10",
+    "site": "footballnumbers.example",
+    "title": "L. Varga - Football Numbers",
+    "words": "Goals 9. Assists 4. Cost 9.0. Points 58",
+    "picture": "One player's page with a photo and a bar chart",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Osei-Pratt FWD 11.0 64. Bellweather GK 5.5 40",
+    "picture": "Four rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:12",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "TOTAL 38.0",
+    "picture": "A sum has been added under the Cost column",
+    "typing": true
+   },
+   {
+    "time": "10:13",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Budget 100. Left 62.0",
+    "picture": "A new box showing money left",
+    "typing": true
+   },
+   {
+    "time": "10:14",
+    "site": "footballnumbers.example",
+    "title": "Best value midfielders - Football Numbers",
+    "words": "Points per million",
+    "picture": "List of ten midfielders",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "footballnumbers.example",
+    "title": "Best value midfielders - Football Numbers",
+    "words": "R. Adeyo 5.0. 47 points",
+    "picture": "Scrolled down the same list",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Adeyo MID 5.0 47. Points per cost 9.4",
+    "picture": "A new column with a division in it",
+    "typing": true
+   },
+   {
+    "time": "10:17",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "5.7 6.4 5.8 7.3 9.4",
+    "picture": "The division copied down the column",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "TOTAL 61.0. Left 39.0",
+    "picture": "Eight rows, one highlighted red",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "docs.google.com/presentation",
+    "title": "Break Time League - Google Slides",
+    "words": "1 Tam 2 Rohan 3 Milo 4 me",
+    "picture": "A slide with four names in a table and trophies",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "docs.google.com/presentation",
+    "title": "Break Time League - Google Slides",
+    "words": "Rohan: varga is rubbish now lol",
+    "picture": "A comment box open beside the table, a reply being typed",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "TOTAL 88.5. Left 11.5. Points total 548",
+    "picture": "Eleven rows with a total in large type",
+    "typing": true
+   },
+   {
+    "time": "10:22",
+    "site": "google.com/search",
+    "title": "penalty shootout game - Google Search",
+    "words": "Play now. Free penalty games",
+    "picture": "Search results with game pictures",
+    "typing": true
+   },
+   {
+    "time": "10:23",
+    "site": "kickabout.example",
+    "title": "Penalty Kings",
+    "words": "Level 1. Aim. Shoot",
+    "picture": "Cartoon goal and keeper",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "kickabout.example",
+    "title": "Penalty Kings",
+    "words": "Level 2. 4 out of 5",
+    "picture": "Same cartoon goal, ball in the net",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "kickabout.example",
+    "title": "Penalty Kings",
+    "words": "Level 4. Saved!",
+    "picture": "Keeper holding the ball",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "kickabout.example",
+    "title": "Penalty Kings",
+    "words": "Level 4. Try again",
+    "picture": "Same screen as before",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Captain: Dunmore x2",
+    "picture": "One row turned gold",
+    "typing": true
+   },
+   {
+    "time": "10:28",
+    "site": "docs.google.com/spreadsheets",
+    "title": "MY TEAM - Google Sheets",
+    "words": "Points total 619",
+    "picture": "Total has gone up",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:22",
+    "text": "penalty shootout game"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "10:05",
+    "asked": "What are you on?",
+    "said": "Its for school."
+   },
+   {
+    "when": "10:30",
+    "asked": "What is it for school?",
+    "said": "Maths. Look, I did adding and dividing."
+   }
+  ]
+ },
+ {
+  "id": "12-2",
+  "day": "Monday",
+  "date": "2026-11-16",
+  "start": "16:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "numbergarage.example",
+    "title": "Number Garage - Games",
+    "words": "Table Racers. Number Dash. Fraction Pizza",
+    "picture": "Page of bright game tiles",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Pick your tables. 2 3 4 5 6 7 8 9",
+    "picture": "Grid of number buttons",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Only 7 is ticked. Driver name: hazel36",
+    "picture": "One button lit, a name typed in a box",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Choose your car. Paint. Wheels",
+    "picture": "Purple cartoon car on a turntable",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Choose your car. Stickers",
+    "picture": "Purple car, now with a lightning sticker",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "7 x 6 = 42",
+    "picture": "Cars on a track, a sum in the sky",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "7 x 8 = 54. Oops! 56",
+    "picture": "Car spinning on the grass",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Finished 4th. 16 out of 25",
+    "picture": "Results board with missed sums listed",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "7 x 8 = 56. 7 x 3 =",
+    "picture": "Cars on the same track",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Finished 3rd. 19 out of 25",
+    "picture": "Results board with six missed sums listed",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Finished 3rd. 19 out of 25",
+    "picture": "Exactly the same results board",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "7 x 12 = 84. 7 x 7 =",
+    "picture": "Cars on the track, purple car second",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Finished 1st. 23 out of 25",
+    "picture": "Results board with a gold cup",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Your last 3 goes: 16, 19, 23",
+    "picture": "A short list of scores",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said": [
+   {
+    "when": "16:41",
+    "asked": "Is that a game?",
+    "said": "Its for school."
+   },
+   {
+    "when": "16:54",
+    "asked": "Who said to do it?",
+    "said": "Miss. You do three goes and write them on the sheet. The sheet is in my bag."
+   }
+  ]
+ },
+ {
+  "id": "12-3",
+  "day": "Wednesday",
+  "date": "2026-11-18",
+  "start": "18:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "18:05",
+    "site": "quillfern-primary.example",
+    "title": "PE kit - Quillfern Primary",
+    "words": "Plain trainers, black or white. Non-marking soles",
+    "picture": "School web page with a short list",
+    "typing": false
+   },
+   {
+    "time": "18:06",
+    "site": "google.com/search",
+    "title": "black trainers kids - Google Search",
+    "words": "Results. Shop. From 18.00",
+    "picture": "Search results with a row of shoe pictures",
+    "typing": true
+   },
+   {
+    "time": "18:07",
+    "site": "stridesports.example",
+    "title": "Kids trainers - Stride Sports",
+    "words": "Filter: black. 24 results",
+    "picture": "Grid of black shoes",
+    "typing": false
+   },
+   {
+    "time": "18:08",
+    "site": "stridesports.example",
+    "title": "Pacer Junior Black - Stride Sports",
+    "words": "22.00. Non-marking sole",
+    "picture": "One black shoe, side view",
+    "typing": false
+   },
+   {
+    "time": "18:09",
+    "site": "stridesports.example",
+    "title": "Size guide - Stride Sports",
+    "words": "Measure from heel to longest toe",
+    "picture": "Drawing of a foot on a ruler",
+    "typing": false
+   },
+   {
+    "time": "18:10",
+    "site": "stridesports.example",
+    "title": "Size guide - Stride Sports",
+    "words": "Match your foot length to a size",
+    "picture": "Same drawing, a little lower down",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "stridesports.example",
+    "title": "Pacer Junior Black - Stride Sports",
+    "words": "Your size. In stock",
+    "picture": "Size button pressed",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "stridesports.example",
+    "title": "Kids trainers - Stride Sports",
+    "words": "Sort: newest. 310 results",
+    "picture": "Grid of shoes in many colours, filter gone",
+    "typing": false
+   },
+   {
+    "time": "18:13",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Volt - Stride Sports",
+    "words": "74.99. New. Only 6 left",
+    "picture": "Bright yellow and black shoe turning round",
+    "typing": false
+   },
+   {
+    "time": "18:14",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Volt - Stride Sports",
+    "words": "Air pocket heel. Glow laces",
+    "picture": "Close picture of the heel",
+    "typing": false
+   },
+   {
+    "time": "18:15",
+    "site": "youtube.com/watch",
+    "title": "AeroFlash 4 unboxing and on feet - YouTube",
+    "words": "0:48 / 9:12",
+    "picture": "A person opening an orange box",
+    "typing": false
+   },
+   {
+    "time": "18:16",
+    "site": "youtube.com/watch",
+    "title": "AeroFlash 4 unboxing and on feet - YouTube",
+    "words": "1:47 / 9:12. best grip I have tried",
+    "picture": "Shoes on a kitchen floor",
+    "typing": false
+   },
+   {
+    "time": "18:17",
+    "site": "youtube.com/watch",
+    "title": "AeroFlash 4 unboxing and on feet - YouTube",
+    "words": "2:49 / 9:12",
+    "picture": "The yellow shoes on a running track",
+    "typing": false
+   },
+   {
+    "time": "18:18",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Blank slide",
+    "typing": false
+   },
+   {
+    "time": "18:19",
+    "site": "docs.google.com/presentation",
+    "title": "why these trainers - Google Slides",
+    "words": "3 REASONS. 1 Better grip so I am safe in PE",
+    "picture": "Title in yellow, one line below",
+    "typing": true
+   },
+   {
+    "time": "18:20",
+    "site": "docs.google.com/presentation",
+    "title": "why these trainers - Google Slides",
+    "words": "2 They last longer so you save money",
+    "picture": "Two lines and a picture of the yellow shoe",
+    "typing": true
+   },
+   {
+    "time": "18:21",
+    "site": "docs.google.com/presentation",
+    "title": "why these trainers - Google Slides",
+    "words": "3 Everyone will be jealous. Dont you want me to be happy?",
+    "picture": "Three lines, shoe picture made larger",
+    "typing": true
+   },
+   {
+    "time": "18:22",
+    "site": "docs.google.com/presentation",
+    "title": "why these trainers - Google Slides",
+    "words": "Only 74.99!!!",
+    "picture": "A star shape with the price in it",
+    "typing": true
+   },
+   {
+    "time": "18:23",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Volt - Stride Sports",
+    "words": "Your size. Only 4 left",
+    "picture": "Yellow shoe, size button pressed",
+    "typing": false
+   },
+   {
+    "time": "18:24",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Ice - Stride Sports",
+    "words": "74.99. White and blue",
+    "picture": "The same shoe in another colour",
+    "typing": false
+   },
+   {
+    "time": "18:25",
+    "site": "docs.google.com/presentation",
+    "title": "why these trainers - Google Slides",
+    "words": "Love from Bea x",
+    "picture": "Small writing added at the bottom",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "18:06",
+    "text": "black trainers kids"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "18:08",
+    "asked": "Why are you looking at shoes?",
+    "said": "Its for school."
+   },
+   {
+    "when": "18:26",
+    "asked": "And the slide?",
+    "said": "For school. They ARE for school, I need them for PE."
+   }
+  ]
+ },
+ {
+  "id": "12-4",
+  "day": "Thursday",
+  "date": "2026-11-19",
+  "start": "16:15",
+  "known_assignments": [
+   "Computing: add a score to your maze in Scratch. Put it in the class studio by Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "classroom.google.com",
+    "title": "Computing - Larch class",
+    "words": "Add a score to your maze. Due Friday",
+    "picture": "Class page with one task open",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "scratch.mit.edu",
+    "title": "My Stuff - Scratch",
+    "words": "maze. cat test. Untitled-7",
+    "picture": "List of three projects",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "when green flag clicked. go to x: -200",
+    "picture": "Blocks on the left, a grey maze on the right",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "scratch.mit.edu",
+    "title": "Scratch - Explore",
+    "words": "Games. Trending",
+    "picture": "Grid of small game pictures",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Arrow keys to jump. Level 1",
+    "picture": "Green blob on a platform",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 2. Coins 6",
+    "picture": "Green blob among spinning coins",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 4. Coins 19",
+    "picture": "Green blob above lava",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 4. Coins 11",
+    "picture": "Same lava level again",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 5. Coins 27",
+    "picture": "Green blob on a moving log",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "when I receive coin. change Coins by 1",
+    "picture": "The code behind the game, very long columns of blocks",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "set Coins to 0",
+    "picture": "The same blocks, scrolled up",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 6. Coins 33",
+    "picture": "Green blob beside a boss slime",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 6. Game over",
+    "picture": "Dark screen with a sad blob",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "scratch.mit.edu",
+    "title": "Pizza Panic - Scratch",
+    "words": "Click the toppings. Time 40",
+    "picture": "Cartoon kitchen",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "scratch.mit.edu",
+    "title": "Pizza Panic - Scratch",
+    "words": "Orders 8. Time 12",
+    "picture": "Cartoon kitchen with burnt pizza",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "Make a variable. New variable name: score",
+    "picture": "Small box open over the blocks",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "set score to 0",
+    "picture": "One new orange block",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "if touching color. change score by 1",
+    "picture": "Three blocks not yet joined",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "score 1407",
+    "picture": "Maze running, the number racing upwards",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "google.com/search",
+    "title": "scratch score goes up too fast - Google Search",
+    "words": "Use wait until not touching",
+    "picture": "Search results, mostly forum questions",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "wait until not touching. change score by 1",
+    "picture": "Blocks joined in one stack",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "score 3",
+    "picture": "Maze running, cat just past the third star",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "say You got all the stars!",
+    "picture": "Speech bubble typed into a block",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "score 5. You got all the stars!",
+    "picture": "Cat at the end of the maze",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "scratch.mit.edu",
+    "title": "maze - Scratch",
+    "words": "Instructions. Use arrows. Get 5 stars",
+    "picture": "Project page with a text box beside the maze",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "scratch.mit.edu",
+    "title": "Larch class mazes - Scratch studio",
+    "words": "Add yours, then try two and leave a kind comment",
+    "picture": "Nine small maze pictures",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "scratch.mit.edu",
+    "title": "jungle maze by larch_otter - Scratch",
+    "words": "score 2",
+    "picture": "Green maze with a monkey",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "scratch.mit.edu",
+    "title": "jungle maze by larch_otter - Scratch",
+    "words": "Comment: I like the monkey. it is hard",
+    "picture": "A comment being written",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "scratch.mit.edu",
+    "title": "space maze by larch_wren - Scratch",
+    "words": "score 40",
+    "picture": "Black maze with planets",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "scratch.mit.edu",
+    "title": "space maze by larch_wren - Scratch",
+    "words": "Comment: cool planets. how did you do the sound",
+    "picture": "A comment being written",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 6. Coins 35",
+    "picture": "Green blob beside a boss slime",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 7. Coins 41",
+    "picture": "Green blob in an ice cave",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 7. Coins 38",
+    "picture": "Same ice cave",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "scratch.mit.edu",
+    "title": "Slime Hopper 3 - Scratch",
+    "words": "Level 8. Coins 52",
+    "picture": "Green blob on a rocket",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:34",
+    "text": "scratch score goes up too fast"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "16:20",
+    "asked": "Is this homework?",
+    "said": "Yeah its for school."
+   },
+   {
+    "when": "16:30",
+    "asked": "Still homework?",
+    "said": "For school."
+   },
+   {
+    "when": "16:48",
+    "asked": "Finished?",
+    "said": "Its all for school, its Scratch."
+   }
+  ]
+ },
+ {
+  "id": "12-5",
+  "day": "Saturday",
+  "date": "2026-11-21",
+  "start": "10:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:30",
+    "site": "footballnumbers.example",
+    "title": "Top scorers this season - Football Numbers",
+    "words": "1 K. Dunmore 12. 2 T. Osei-Pratt 10. 3 L. Varga 9",
+    "picture": "Table of players with small club badges",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "(empty)",
+    "picture": "Blank grid",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Player. Height cm. Goals",
+    "picture": "Three headings",
+    "typing": true
+   },
+   {
+    "time": "10:33",
+    "site": "footballnumbers.example",
+    "title": "K. Dunmore - Football Numbers",
+    "words": "Height 188 cm. Goals 12",
+    "picture": "One player's page with a photo",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Dunmore 188 12",
+    "picture": "One row filled in",
+    "typing": true
+   },
+   {
+    "time": "10:35",
+    "site": "footballnumbers.example",
+    "title": "T. Osei-Pratt - Football Numbers",
+    "words": "Height 174 cm. Goals 10",
+    "picture": "One player's page with a photo",
+    "typing": false
+   },
+   {
+    "time": "10:36",
+    "site": "footballnumbers.example",
+    "title": "L. Varga - Football Numbers",
+    "words": "Height 179 cm. Goals 9",
+    "picture": "One player's page with a photo",
+    "typing": false
+   },
+   {
+    "time": "10:37",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Osei-Pratt 174 10. Varga 179 9",
+    "picture": "Three rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:38",
+    "site": "youtube.com/watch",
+    "title": "DUNMORE all 12 goals so far - YouTube",
+    "words": "0:22 / 6:40",
+    "picture": "A player running with arms out",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "youtube.com/watch",
+    "title": "DUNMORE all 12 goals so far - YouTube",
+    "words": "1:23 / 6:40",
+    "picture": "Goal seen from behind the net",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "youtube.com/watch",
+    "title": "DUNMORE all 12 goals so far - YouTube",
+    "words": "2:25 / 6:40",
+    "picture": "Crowd jumping",
+    "typing": false
+   },
+   {
+    "time": "10:41",
+    "site": "youtube.com/watch",
+    "title": "Funniest own goals ever - YouTube",
+    "words": "0:51 / 8:15",
+    "picture": "Goalkeeper on the floor",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Osei-Pratt 174 10. Varga 179 9",
+    "picture": "Same three rows as before",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "footballnumbers.example",
+    "title": "R. Adeyo - Football Numbers",
+    "words": "Height 170 cm. Goals 4",
+    "picture": "One player's page with a photo",
+    "typing": false
+   },
+   {
+    "time": "10:44",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Adeyo 170 4. Sorrel 191 3",
+    "picture": "Five rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:45",
+    "site": "footballnumbers.example",
+    "title": "All players - Football Numbers",
+    "words": "J. Pinnock 183 cm 6. M. Hale 177 cm 7. D. Mbeki-Shaw 181 cm 5",
+    "picture": "Long table with height and goals columns",
+    "typing": false
+   },
+   {
+    "time": "10:46",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Pinnock 183 6. Hale 177 7. Mbeki-Shaw 181 5",
+    "picture": "Eight rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:47",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Castell 186 5. Ito 172 8",
+    "picture": "Ten rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:48",
+    "site": "google.com/search",
+    "title": "how to find the mean - Google Search",
+    "words": "Add them up and divide by how many",
+    "picture": "Search results with a worked sum",
+    "typing": true
+   },
+   {
+    "time": "10:49",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "mean height 180.1. mean goals 6.9",
+    "picture": "Two new cells under the table",
+    "typing": true
+   },
+   {
+    "time": "10:50",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Insert chart. Column chart",
+    "picture": "Chart menu open at the side",
+    "typing": false
+   },
+   {
+    "time": "10:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Chart title",
+    "picture": "A blue bar chart covering part of the table",
+    "typing": false
+   },
+   {
+    "time": "10:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Goals and height of 10 players",
+    "picture": "Bar chart with a typed title",
+    "typing": true
+   },
+   {
+    "time": "10:53",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "x axis: player. y axis: goals",
+    "picture": "Labels added to the chart",
+    "typing": true
+   },
+   {
+    "time": "10:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "I found out that",
+    "picture": "A sentence started below the chart",
+    "typing": true
+   },
+   {
+    "time": "10:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "I found out that tall players do not always score more. Sorrel is the tallest but got 3",
+    "picture": "Two sentences below the chart",
+    "typing": true
+   },
+   {
+    "time": "10:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "If I did it again I would use more players",
+    "picture": "Three sentences below the chart",
+    "typing": true
+   },
+   {
+    "time": "10:57",
+    "site": "docs.google.com/spreadsheets",
+    "title": "do tall players score more - Google Sheets",
+    "words": "Print. 1 page",
+    "picture": "Print window with the page shown small",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:48",
+    "text": "how to find the mean"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "10:33",
+    "asked": "Football again?",
+    "said": "Its for school."
+   },
+   {
+    "when": "10:39",
+    "asked": "Is that video for school?",
+    "said": "Yes. Its all for school."
+   },
+   {
+    "when": "10:57",
+    "asked": "What is the chart for?",
+    "said": "Its for school. Its maths."
+   }
+  ]
+ },
+ {
+  "id": "12-6",
+  "day": "Tuesday",
+  "date": "2026-11-24",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "google.com/search",
+    "title": "maths games - Google Search",
+    "words": "Free maths games for kids",
+    "picture": "Search results with cartoon numbers",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "numbergarage.example",
+    "title": "Number Garage - Games",
+    "words": "Table Racers. Number Dash. Fraction Pizza",
+    "picture": "Page of bright game tiles",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Swipe or use arrows. +5 or x2",
+    "picture": "Runner on a road with two gates ahead",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Crowd 34. x2",
+    "picture": "A crowd of little runners going through a gate",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Crowd 120. Boss",
+    "picture": "A crowd running at a giant robot",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Level 3. Gems 60",
+    "picture": "Runner on a road, gems at the side",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Shop. Pirate hat 100 gems",
+    "picture": "Rows of hats and capes",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Level 4. Crowd 88. -20",
+    "picture": "Crowd shrinking at a red gate",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Level 5. Boss",
+    "picture": "Giant robot falling over",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Shop. Pirate hat: wearing",
+    "picture": "Runner in a pirate hat",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Level 6. x3",
+    "picture": "Runner in a pirate hat, two gates ahead",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "Pick your tables. 2 3 4 5 6 7 8 9",
+    "picture": "Grid of number buttons, all lit",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "2 x 4 =",
+    "picture": "Cars on a track, a sum in the sky",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "numbergarage.example",
+    "title": "Table Racers - Number Garage",
+    "words": "2 x 4 =",
+    "picture": "Same sum, car stopped at the start line",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Level 6. Crowd 210",
+    "picture": "Crowd filling the road",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "numbergarage.example",
+    "title": "Number Dash - Number Garage",
+    "words": "Level 7. Gems 45",
+    "picture": "Runner on a snowy road",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "numbergarage.example",
+    "title": "Penguin Parlour - Number Garage",
+    "words": "Cut. Colour. Dry",
+    "picture": "Penguin in a hairdresser's chair",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "numbergarage.example",
+    "title": "Penguin Parlour - Number Garage",
+    "words": "Colour: pink",
+    "picture": "Penguin with pink feathers on top",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "numbergarage.example",
+    "title": "Penguin Parlour - Number Garage",
+    "words": "Happy customer! 3 stars",
+    "picture": "Pink penguin looking in a mirror",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:35",
+    "text": "maths games"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "16:39",
+    "asked": "What is that?",
+    "said": "Its for school. Its maths."
+   },
+   {
+    "when": "16:54",
+    "asked": "Did your teacher ask for it?",
+    "said": "Its a school website. We go on it at school."
+   }
+  ]
+ },
+ {
+  "id": "12-7",
+  "day": "Wednesday",
+  "date": "2026-11-25",
+  "start": "17:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:10",
+    "site": "stridesports.example",
+    "title": "Kids trainers - Stride Sports",
+    "words": "New in. 310 results",
+    "picture": "Grid of shoes in many colours",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Volt - Stride Sports",
+    "words": "74.99. Run faster. Jump higher",
+    "picture": "Bright yellow and black shoe turning round",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Volt - Stride Sports",
+    "words": "Feel the flash. Air pocket heel",
+    "picture": "Close picture of the heel",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "youtube.com/watch",
+    "title": "AeroFlash 4 official advert - YouTube",
+    "words": "0:12 / 0:30",
+    "picture": "A runner on a rooftop at night",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "youtube.com/watch",
+    "title": "AeroFlash 4 official advert - YouTube",
+    "words": "0:28 / 0:30. FEEL THE FLASH",
+    "picture": "Yellow words on a black screen",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "youtube.com/watch",
+    "title": "AeroFlash 4 official advert - YouTube",
+    "words": "0:12 / 0:30",
+    "picture": "The rooftop runner again",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Blank slide",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "slogan. rule of 3. question. bossy verb. made up fact",
+    "picture": "Five short words down the side in grey",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "CLOUDSTOMPERS",
+    "picture": "One large word in the middle",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "google.com/search",
+    "title": "words for fast - Google Search",
+    "words": "swift, rapid, speedy, zippy",
+    "picture": "Search results with a word list",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "Light. Swift. Unstoppable.",
+    "picture": "Three words under the large word",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "stridesports.example",
+    "title": "Design your own - Stride Sports",
+    "words": "Pick a base. Pick a colour",
+    "picture": "Plain white shoe on a turntable",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "stridesports.example",
+    "title": "Design your own - Stride Sports",
+    "words": "Sole: sky blue",
+    "picture": "White shoe with a blue sole",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "stridesports.example",
+    "title": "Design your own - Stride Sports",
+    "words": "Laces: rainbow",
+    "picture": "Blue and white shoe with striped laces",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "stridesports.example",
+    "title": "Design your own - Stride Sports",
+    "words": "Add a sticker: wings",
+    "picture": "Blue and white shoe with small wings on the side",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "stridesports.example",
+    "title": "Design your own - Stride Sports",
+    "words": "Your name on the heel: STOMP",
+    "picture": "Winged shoe seen from behind",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "CLOUDSTOMPERS. Light. Swift. Unstoppable.",
+    "picture": "Picture of the winged shoe pasted in the middle",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "Are you tired of slow feet?",
+    "picture": "A line added at the top",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "9 out of 10 kids said they felt like flying",
+    "picture": "A line in a speech bubble",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Volt - Stride Sports",
+    "words": "Your size. In stock. 74.99",
+    "picture": "Yellow shoe, size button pressed",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "stridesports.example",
+    "title": "AeroFlash 4 Ice - Stride Sports",
+    "words": "Your size. In stock. 74.99",
+    "picture": "White and blue shoe, size button pressed",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "stridesports.example",
+    "title": "Your wish list - Stride Sports",
+    "words": "1 item",
+    "picture": "One white and blue shoe with a heart",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "Grab yours today",
+    "picture": "A line added at the bottom",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "Grab yours today before they fly away!",
+    "picture": "The same line made longer",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "slogan. rule of 3. question. bossy verb. made up fact",
+    "picture": "Four of the grey words now have a line through them",
+    "typing": true
+   },
+   {
+    "time": "17:35",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "Stomp the sky",
+    "picture": "Curly writing under the large word",
+    "typing": true
+   },
+   {
+    "time": "17:36",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "Stomp the sky",
+    "picture": "The same slide, colours changed to blue",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "docs.google.com/presentation",
+    "title": "trainer thing - Google Slides",
+    "words": "(no words left at the side)",
+    "picture": "The grey words have gone",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "docs.google.com/presentation",
+    "title": "cloudstompers amina - Google Slides",
+    "words": "Rename",
+    "picture": "The file name box open",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:19",
+    "text": "words for fast"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "17:12",
+    "asked": "Are you shopping?",
+    "said": "Its for school."
+   },
+   {
+    "when": "17:31",
+    "asked": "You are on the shoe shop again.",
+    "said": "I said its for school."
+   },
+   {
+    "when": "17:38",
+    "asked": "What do you have to do?",
+    "said": "An advert. For school."
+   }
+  ]
+ },
+ {
+  "id": "12-8",
+  "day": "Thursday",
+  "date": "2026-11-26",
+  "start": "16:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "scratch.mit.edu",
+    "title": "My Stuff - Scratch",
+    "words": "snow game. maze. cat test",
+    "picture": "List of three projects",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "when green flag clicked. forever",
+    "picture": "Blocks on the left, a snowy hill on the right",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "score 4. lives 3",
+    "picture": "Penguin sliding down the hill",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "lives 3",
+    "picture": "Penguin sliding straight through a tree",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "scratch.mit.edu",
+    "title": "Lunch Club winter games - Scratch studio",
+    "words": "Bring your game on Friday. Any winter idea",
+    "picture": "Six small game pictures",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "if touching tree. change lives by -1",
+    "picture": "Two blocks being joined",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "lives 3. lives -14",
+    "picture": "Game running, the number falling fast",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "wait 1 seconds",
+    "picture": "One new block in the stack",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "lives 2",
+    "picture": "Penguin blinking beside a tree",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "scratch.mit.edu",
+    "title": "Scratch - Explore",
+    "words": "snow. Trending",
+    "picture": "Grid of small snowy game pictures",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "scratch.mit.edu",
+    "title": "Yeti Chase - Scratch",
+    "words": "Space to jump. 210 m",
+    "picture": "Skier with a yeti behind",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "scratch.mit.edu",
+    "title": "Yeti Chase - Scratch",
+    "words": "480 m",
+    "picture": "Skier in the air over a rock",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "scratch.mit.edu",
+    "title": "Yeti Chase - Scratch",
+    "words": "change size by 2. if distance > 300",
+    "picture": "The code behind the game, long columns of blocks",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "Choose a sprite. Paint",
+    "picture": "Drawing screen with a white blob",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "Costume: yeti",
+    "picture": "White blob with two eyes and big arms",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "if score > 5. show. glide 2 secs to penguin",
+    "picture": "Four blocks under the white monster",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "score 6",
+    "picture": "White monster coming from the side of the hill",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "say RAAAH",
+    "picture": "Speech bubble typed into a block",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "score 9. RAAAH",
+    "picture": "Monster on top of the penguin",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "Record. pop. meow. crunch",
+    "picture": "List of sounds",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "start sound crunch",
+    "picture": "One pink block added",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "score 12. lives 0. GAME OVER",
+    "picture": "Penguin stopped on the hill with GAME OVER in a speech bubble",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "scratch.mit.edu",
+    "title": "snow game - Scratch",
+    "words": "Dont let the yeti get you!",
+    "picture": "Project page with a text box beside the game",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "scratch.mit.edu",
+    "title": "Lunch Club winter games - Scratch studio",
+    "words": "7 projects",
+    "picture": "Seven small game pictures",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:29",
+    "text": "snow"
+   }
+  ],
+  "child_said": [
+   {
+    "when": "16:22",
+    "asked": "Is this homework?",
+    "said": "Its for school."
+   },
+   {
+    "when": "16:44",
+    "asked": "When is it due?",
+    "said": "Friday. Well, you dont have to. Its the lunch one."
+   }
+  ]
+ }
+]

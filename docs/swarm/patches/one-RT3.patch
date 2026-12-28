@@ -1,0 +1,126 @@
+diff --color -ruN -x node_modules -x dist base/INSTALL.md RT3/INSTALL.md
+--- base/INSTALL.md	2026-12-22
++++ RT3/INSTALL.md	2026-12-22
+@@ -78,6 +78,7 @@
+      { "serverUrl": { "Value": "https://FAMILY_HOST" } }
+      ```
+ 4. Save.
++5. Block every other extension. Open **Devices > Chrome > Apps & extensions > User app settings**, with `Trial` still chosen, then **Allow/block mode**. For the **Chrome Web Store** choose **Block all apps, admin manages allowlist**. Save. Otherwise a child can add a game or a VPN from the store, and an extension's own page is never pictured. Leftajar stays, because you installed it by name.
+ 
+ What the laptop must end up with, for comparing in step 6:
+ 
+@@ -85,6 +86,7 @@
+ |---|---|
+ | `ExtensionSettings` | `{"ofkeiennfipdnckpebcdbkpaenmepclm": {"installation_mode": "force_installed", "update_url": "https://leftajar.example.com/update/trial/update.xml", "override_update_url": true, "toolbar_pin": "force_pinned"}}` |
+ | Leftajar's own `serverUrl` | `https://FAMILY_HOST` |
++| `ExtensionInstallBlocklist` | `["*"]`. Or a `"*"` entry inside `ExtensionSettings` with `installation_mode` `blocked` |
+ 
+ There may be other entries and fields as well.
+ 
+@@ -100,7 +102,13 @@
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
++| Developer tools availability | Never allow use of built-in developer tools | `DeveloperToolsAvailability` | `2` | They can change a page so that it is not pictured |
++| Disabled system features | Crosh | `SystemFeaturesDisableList` | `["crosh"]` | A command window that may change the clock |
++| Quick unlock | PIN | `QuickUnlockModeAllowlist` | `["PIN"]` | The child can use a PIN, so you can keep the password |
++| URL blocking, **Blocked URLs** | Each address on its own line, without quotes or commas | `URLBlocklist` | `["javascript://*", "file://*", "data:*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals"]` | Bookmarks that run code, saved games, the clock, and pages that can stop Leftajar |
+ 
++**Do not turn on "Block sensitive internal Chrome URLs"**, though Google suggests it. It also blocks `chrome://policy`, which you need in step 6. Never add `chrome://policy` or `chrome://extensions` to the list yourself, nor any help site.
++
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+@@ -111,6 +119,12 @@
+ 
+ Do this with the laptop's usual child out of the room, and their work saved.
+ 
++**First shut the other ways in.** Leftajar sees nothing done as a guest or in somebody else's account.
++
++- **A parent's account owns the laptop:** sign in as that parent and open Settings > Privacy and security > **Manage other people**. Turn **Guest browsing** off. Turn **Limit who can sign-in** on, and list only the people who use this laptop.
++- **A child's account owns it:** you cannot change this there. Family Link should keep guest off.
++- **Either way,** sign out and look. There should be no **Browse as Guest** button. If there is one, stop and find out who owns the laptop.
++
+ 1. **Check the space.** Settings > System preferences > Storage management. Have well over 2 GB free. A nearly full Chromebook can clear out the files of people who are signed out. Copy anything precious in Downloads to Drive first.
+ 2. Sign out. Do not choose Powerwash or Reset, whatever goes wrong.
+ 3. At the sign-in screen choose **Add person**.
+@@ -134,6 +148,19 @@
+ 
+ If something is missing, choose **Reload policies** on `chrome://policy` and wait two minutes. Google says a change can take up to 24 hours. The incognito setting needs a sign-out.
+ 
++Then try the ways round, as the child would:
++
++| Try | You should see |
++|---|---|
++| Add any extension from the Chrome Web Store | Refused, and Leftajar still there |
++| Ctrl+Shift+I on an ordinary web page | No developer tools |
++| Ctrl+Alt+T | No command window |
++| Open `chrome://set-time` | Blocked |
++| Open a saved PDF and a saved picture from Files | Both open |
++| Open a Google document you have made available offline, with the Wi-Fi off | It opens, and you can type |
++
++**Homework comes first.** If the saved PDF or picture does not open, take `file://*` out of Blocked URLs. If a homework site shows an empty box, take out `data:*`. If the document will not open offline, add **Google Docs Offline** in Apps & extensions and choose **Allow install**.
++
+ | You see | Likely cause |
+ |---|---|
+ | No `ExtensionSettings` at all | The user is not in `Trial`, or the settings were saved on another unit |
+@@ -145,6 +172,8 @@
+ 
+ The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
+ 
++**Use your phone for the family page, never a child's laptop.** It stays signed in for 30 days, and shows every child's pictures.
++
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+@@ -198,6 +227,13 @@
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**On the day they move:**
++
++- **Close the old account's time, or the child has two lots of fun.** In Family Link, set its daily limit to zero or lock it, on every Chromebook. Delete nothing. Do the same for any separate homework account they can open. **This also shuts the old account's photos and games, Android games included,** so first copy out what matters and decide together about the games.
++- **Keep the new account's password yourself, and give the child a PIN.** You type the password, then they choose the PIN in the laptop's Settings, under security. No child should know another's password. Anyone can take an account off the sign-in screen in two presses, and it comes back without Leftajar joined. If you hold the password, you will be asked first. Google says a PIN works at the sign-in screen only on Chromebooks with its H1 security chip, so on others you may be asked after every restart. **Unproven.**
++- **If the account was removed or the laptop was reset,** one of you signs in first, not the child. Then do step 5, "First shut the other ways in", and step 7 again. Tell the children now that a reset laptop has to be joined again.
++- **Put a sticker on the lid:** "This laptop takes pictures of the screen." House rule: friends do not sign in here. If you do see a friend's private chat, close it, and ask before assuming who typed.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -228,6 +264,8 @@
+ 
+ **Unproven on a real Chromebook:**
+ 
++- The extension block, the PIN, and `file://*`, `data:*`, `javascript://*` and `view-source:*` in Blocked URLs. The other new settings in step 4 worked in the test machine beside a small test extension, not beside Leftajar. That `chrome://set-time` is blocked was seen in a tab only, not in the box that Settings opens.
++- That holding the password is enough to stop an account being taken off the laptop and quietly put back.
+ - Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+diff --color -ruN -x node_modules -x dist base/release/test/install.test.ts RT3/release/test/install.test.ts
+--- base/release/test/install.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ RT3/release/test/install.test.ts	2026-12-22
+@@ -0,0 +1,24 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// INSTALL.md is typed into Google's console by hand, so a wrong value there is as bad as a wrong value in the code.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++/** Each row of a table that names a policy and its value: "| ... | `Policy` | `value` | ...". */
++const settings = new Map([...install.matchAll(/^\|(?:.*\|)? `([A-Z]\w+)` \| `([^`]+)`/gm)].map((row) => [row[1]!, row[2]!]));
++const list = (policy: string): string[] => JSON.parse(settings.get(policy) ?? '[]') as string[];
++
++test('the ways round Leftajar that need no skill are shut by a setting', () => {
++  expect(Object.fromEntries(settings)).toMatchObject({
++    IncognitoModeAvailability: '1', TaskManagerEndProcessEnabled: 'false', ExtensionInstallBlocklist: '["*"]',
++    DeveloperToolsAvailability: '2', SystemFeaturesDisableList: '["crosh"]', QuickUnlockModeAllowlist: '["PIN"]',
++  });
++  // Bookmarks that run code, saved games, and the clock page.
++  expect(list('URLBlocklist')).toEqual(expect.arrayContaining(['javascript://*', 'file://*', 'data:*', 'chrome://set-time']));
++});
++
++test('no page the parent is told to open is blocked, and nothing on the web is', () => {
++  const blocked = list('URLBlocklist');
++  expect(blocked).not.toHaveLength(0);
++  for (const page of ['chrome://policy', 'chrome://extensions', 'chrome://*', '*']) expect(blocked).not.toContain(page);
++  for (const entry of blocked) expect(entry).toMatch(/^(javascript:\/\/\*|file:\/\/\*|data:\*|view-source:\*|chrome:\/\/[a-z-]+)$/);
++});

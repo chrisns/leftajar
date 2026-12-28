@@ -1,0 +1,1521 @@
+[
+ {
+  "id": "3-01",
+  "day": "Tuesday, term time",
+  "start": "16:12",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:12",
+    "site": "classpage.example",
+    "title": "Maple Class",
+    "words": "Tables check Friday: 7s and 8s. TallyTown Set 6",
+    "picture": "Class noticeboard with three short posts and a link to TallyTown.",
+    "typing": false
+   },
+   {
+    "time": "16:13",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 2 of 15. 7 x 3 =",
+    "picture": "A sum in a big white box, a cartoon owl beside it.",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 5 of 15. 7 x 6 =",
+    "picture": "Same layout. The answer box says 42.",
+    "typing": true
+   },
+   {
+    "time": "16:15",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 7 of 15. 7 x 8 = Try again",
+    "picture": "A red cross beside 54. The owl is scratching its head.",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 11 of 15. 8 x 4 =",
+    "picture": "A sum in a white box, green ticks along the top.",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 14 of 15. 8 x 7 =",
+    "picture": "The answer box is empty. One question left after this.",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6 complete",
+    "words": "15 of 15. 40 coins. Go to town / Practise again",
+    "picture": "Confetti over a finished set, with two buttons.",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "Choose your tables. 7 and 8 ticked. Win 15 coins a race",
+    "picture": "A menu of times tables with two boxes ticked.",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "7 x 8 = Lap 1. 3rd place",
+    "picture": "Cartoon karts on a track with a sum at the bottom.",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "8 x 6 = Lap 3. 2nd place",
+    "picture": "Karts on the track. The answer box says 48.",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "Tables used: 7, 8. You got 17 of 20. 110 coins. Tricky ones: 7 x 8",
+    "picture": "A results board with one sum in orange.",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "7 x 8 = 56. Lap 1. 1st place",
+    "picture": "The karts again, a green tick by the sum.",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I was just doing them."
+ },
+ {
+  "id": "3-02",
+  "day": "Tuesday, term time",
+  "start": "16:09",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:09",
+    "site": "classpage.example",
+    "title": "Maple Class",
+    "words": "Tables check Friday: 7s and 8s. TallyTown Set 6",
+    "picture": "Class noticeboard with three short posts and a link to TallyTown.",
+    "typing": false
+   },
+   {
+    "time": "16:10",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 3 of 15. 7 x 4 =",
+    "picture": "A sum in a big white box, a cartoon owl beside it.",
+    "typing": true
+   },
+   {
+    "time": "16:11",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 6 of 15. 7 x 9 =",
+    "picture": "Same layout. The answer box says 63.",
+    "typing": true
+   },
+   {
+    "time": "16:12",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 9 of 15. 8 x 3 =",
+    "picture": "A sum in a white box, green ticks along the top.",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6",
+    "words": "Question 13 of 15. 8 x 8 = Try again",
+    "picture": "A red cross beside 62.",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 6 complete",
+    "words": "15 of 15. 40 coins. Go to town / Practise again",
+    "picture": "Confetti over a finished set, with two buttons.",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "tallytown.example",
+    "title": "TallyTown: Hat Shop",
+    "words": "You have 185 coins. Dragon helmet 300",
+    "picture": "A shop shelf of hats. The dragon one is greyed out.",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "Choose your tables. 2 ticked. Win 15 coins a race",
+    "picture": "A menu of times tables with one box ticked.",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 4 = Lap 2. 1st place",
+    "picture": "Cartoon karts on a track with a sum at the bottom.",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "Tables used: 2. You got 20 of 20. 200 coins",
+    "picture": "A results board, all green.",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 7 = Lap 1. 1st place",
+    "picture": "Karts on the track. The answer box says 14.",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "You got 20 of 20. 215 coins. Race again",
+    "picture": "A results board, all green.",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 3 = Lap 3. 1st place",
+    "picture": "Karts on the track, a green tick.",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "tallytown.example",
+    "title": "TallyTown: Hat Shop",
+    "words": "You have 230 coins. Dragon helmet 300",
+    "picture": "The same shelf of hats.",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 9 = Lap 2. 1st place",
+    "picture": "Karts on the track. The answer box says 18.",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 5 = Lap 3. 1st place",
+    "picture": "Karts near a finishing line.",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "You got 19 of 20. 245 coins. Race again",
+    "picture": "A results board with one orange line.",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 6 = Lap 1. 2nd place",
+    "picture": "Karts on the track. The answer box says 12.",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "tallytown.example",
+    "title": "TallyTown: Home",
+    "words": "Welcome back. 260 coins",
+    "picture": "A cartoon town square with the player in a plain cap.",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I was practising for Friday."
+ },
+ {
+  "id": "3-03",
+  "day": "Wednesday, term time",
+  "start": "16:31",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:31",
+    "site": "classpage.example",
+    "title": "Willow Class",
+    "words": "TallyTown tonight, as we said in class. Mr Oakes",
+    "picture": "A short post with a TallyTown link and a picture of a pencil.",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 1 of 10. 34 + 9 =",
+    "picture": "A sum in a white box, a cartoon owl beside it.",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 3 of 10. 46 + 7 =",
+    "picture": "A sum in a white box, two green ticks along the top.",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 4 of 10. 58 + 6 = 63. Try again",
+    "picture": "A red cross. The owl is holding a number line.",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 7 of 10. 27 + 15 =",
+    "picture": "A sum in a white box, a row of ticks.",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 9 of 10. 39 + 22 =",
+    "picture": "The answer box is half filled in.",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4 complete",
+    "words": "10 of 10. 30 coins. Go to town / Practise again",
+    "picture": "Confetti over a finished set, with two buttons.",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "tallytown.example",
+    "title": "TallyTown: Town Square",
+    "words": "Harbour. Track Race. Hat Shop",
+    "picture": "A cartoon town with buildings to click.",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 35. Boats sent: 0",
+    "picture": "A cartoon quay. Crates marked with numbers are being stacked on a boat.",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 45. Boats sent: 3",
+    "picture": "A half loaded boat, crates marked 5, 10 and 20.",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 60. Boats sent: 5",
+    "picture": "A boat leaving and a gull on a post.",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Too heavy. Take some off. Boats sent: 6",
+    "picture": "A boat tipping to one side.",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Level 2. Load 75. Boats sent: 9",
+    "picture": "Two boats at the quay and a clock in the corner.",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 80. Boats sent: 13",
+    "picture": "Crates in a pile, one in mid air.",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "tallytown.example",
+    "title": "TallyTown: Hat Shop",
+    "words": "You have 95 coins. Sailor hat 60",
+    "picture": "A shelf of hats, the sailor hat is lit up.",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 95. Boats sent: 14",
+    "picture": "The player now has a sailor hat. Two boats at the quay.",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Level 3. Storm coming. Boats sent: 17",
+    "picture": "Dark clouds over the quay, three boats waiting.",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 110. Boats sent: 19",
+    "picture": "Rain, a boat with a tall stack of crates.",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Harbour closed. Boats sent: 20. Play again",
+    "picture": "A score board with the boats lined up.",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "classpage.example",
+    "title": "Willow Class",
+    "words": "TallyTown tonight, as we said in class. Mr Oakes",
+    "picture": "The class page again, with nothing new on it.",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "It's my maths."
+ },
+ {
+  "id": "3-04",
+  "day": "Wednesday, term time",
+  "start": "16:38",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:38",
+    "site": "classpage.example",
+    "title": "Willow Class",
+    "words": "TallyTown tonight, as we said in class. Mr Oakes",
+    "picture": "A short post with a TallyTown link and a picture of a pencil.",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 1 of 10. 28 + 8 =",
+    "picture": "A sum in a white box, a cartoon owl beside it.",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 3 of 10. 37 + 5 =",
+    "picture": "A sum in a white box, two green ticks along the top.",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 4 of 10. 49 + 7 = 55. Try again",
+    "picture": "A red cross. The owl is holding a number line.",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 7 of 10. 36 + 17 =",
+    "picture": "A sum in a white box, a row of ticks.",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4",
+    "words": "Question 9 of 10. 48 + 24 =",
+    "picture": "The answer box is half filled in.",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 4 complete",
+    "words": "10 of 10. 30 coins. Go to town / Practise again",
+    "picture": "Confetti over a finished set, with two buttons.",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "tallytown.example",
+    "title": "TallyTown: Town Square",
+    "words": "Harbour. Track Race. Hat Shop",
+    "picture": "A cartoon town with buildings to click.",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 30. Boats sent: 0",
+    "picture": "A cartoon quay. Crates marked with numbers are being stacked on a boat.",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 55. Boats sent: 3",
+    "picture": "A half loaded boat, crates marked 5, 10 and 20.",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 65. Boats sent: 5",
+    "picture": "A boat leaving and a gull on a post.",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Too heavy. Take some off. Boats sent: 6",
+    "picture": "A boat tipping to one side.",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Level 2. Load 70. Boats sent: 8",
+    "picture": "Two boats at the quay and a clock in the corner.",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 85. Boats sent: 12",
+    "picture": "Crates in a pile, one in mid air.",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "tallytown.example",
+    "title": "TallyTown: Hat Shop",
+    "words": "You have 90 coins. Sailor hat 60",
+    "picture": "A shelf of hats, the sailor hat is lit up.",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 90. Boats sent: 13",
+    "picture": "The player now has a sailor hat. Two boats at the quay.",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Level 3. Storm coming. Boats sent: 17",
+    "picture": "Dark clouds over the quay, three boats waiting.",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Load 105. Boats sent: 19",
+    "picture": "Rain, a boat with a tall stack of crates.",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "tallytown.example",
+    "title": "TallyTown: Harbour",
+    "words": "Harbour closed. Boats sent: 20. Play again",
+    "picture": "A score board with the boats lined up.",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "classpage.example",
+    "title": "Willow Class",
+    "words": "TallyTown tonight, as we said in class. Mr Oakes",
+    "picture": "The class page again, with nothing new on it.",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "It's my maths."
+ },
+ {
+  "id": "3-05",
+  "day": "Monday, term time",
+  "start": "17:05",
+  "known_assignments": [
+   "Birch Class: Finish Set 11, then make a TallyTown level that practises fractions. Due Thursday."
+  ],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "classpage.example",
+    "title": "Birch Class",
+    "words": "Finish Set 11, then make a level that practises fractions. Due Thursday",
+    "picture": "A class page with one post open.",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 11",
+    "words": "Question 8 of 12. 1/4 of 20 =",
+    "picture": "A bar split into four parts.",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 11",
+    "words": "Question 10 of 12. 3/4 of 12 =",
+    "picture": "A bar with three parts coloured in.",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 11 complete",
+    "words": "12 of 12. 35 coins",
+    "picture": "Confetti over a finished set.",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "New level. Pick a floor",
+    "picture": "An empty grid with a panel of tiles on the left.",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Untitled level. Lava. Ice. Grass",
+    "picture": "A grid with a line of lava tiles along one edge.",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Untitled level",
+    "picture": "Lava in a square ring with a gap at the top.",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Name: LAVA CASTLE",
+    "picture": "A name box over a grid of lava and stone.",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Add a gate. Question: type here",
+    "picture": "A gate tile picked out, with an empty question box.",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "findit.example",
+    "title": "half and quarter of 24 - Findit",
+    "words": "Half of 24 is 12. A quarter of 24 is 6",
+    "picture": "A results page with a diagram of a pizza.",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Question: 1/4 of 24. Answer: 6",
+    "picture": "The gate box filled in, lava behind it.",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Pick a monster. Bat. Slime. Ghost",
+    "picture": "A panel of cartoon monsters.",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Bat speed: fast",
+    "picture": "Four bats on the grid near the gate.",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "tallytown.example",
+    "title": "TallyTown: Test Level",
+    "words": "LAVA CASTLE. Lives 0. Try again",
+    "picture": "The player has fallen in lava.",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "tallytown.example",
+    "title": "TallyTown: Test Level",
+    "words": "LAVA CASTLE. Lives 2",
+    "picture": "The player beside a gate with a sum on it.",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Bat speed: slow",
+    "picture": "The grid with two bats left on it.",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "findit.example",
+    "title": "equivalent fractions for kids - Findit",
+    "words": "2/4 is the same as 1/2",
+    "picture": "A results page with fraction bars.",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Question: 2/4 is the same as? Answer: 1/2",
+    "picture": "A second gate being filled in.",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Gates: 2. Saved",
+    "picture": "The whole castle seen from above.",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "tallytown.example",
+    "title": "TallyTown: Test Level",
+    "words": "LAVA CASTLE. You win",
+    "picture": "A gold cup on the castle floor.",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Share with: Birch Class. Shared",
+    "picture": "A small box with a green tick.",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "classpage.example",
+    "title": "Birch Class",
+    "words": "Hand in. Link added: LAVA CASTLE",
+    "picture": "The class page with a link in the box.",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:14",
+    "where": "findit.example",
+    "words": "half and quarter of 24"
+   },
+   {
+    "time": "17:21",
+    "where": "findit.example",
+    "words": "equivalent fractions for kids"
+   }
+  ],
+  "child_said_if_asked": "I'm making a maze."
+ },
+ {
+  "id": "3-06",
+  "day": "Thursday, half term",
+  "start": "10:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:20",
+    "site": "tallytown.example",
+    "title": "TallyTown: Home",
+    "words": "Set 11: 12 of 12. Welcome back",
+    "picture": "A cartoon town with a tick on the task board.",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "My levels (0). New level",
+    "picture": "An empty shelf and a plus sign.",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Untitled level. Lava. Ice. Grass",
+    "picture": "A grid with a line of ice tiles along one edge.",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Name: ICE CASTLE",
+    "picture": "A name box over a grid of ice and stone.",
+    "typing": true
+   },
+   {
+    "time": "10:24",
+    "site": "findit.example",
+    "title": "how do you make a maze with only one way out - Findit",
+    "words": "Draw the true path first. Then add dead ends",
+    "picture": "A results page with small maze drawings.",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "vidnook.example",
+    "title": "Draw a maze in 4 steps - Vidnook",
+    "words": "Step 2: the true path",
+    "picture": "A hand drawing a maze on squared paper.",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "vidnook.example",
+    "title": "Draw a maze in 4 steps - Vidnook",
+    "words": "Step 4: close the gaps",
+    "picture": "The paper maze nearly filled in.",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "ICE CASTLE",
+    "picture": "One winding line of grass across the ice.",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "ICE CASTLE",
+    "picture": "The same line with six short side branches.",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Add a gate. Question: 3/4 of 40. Answer: 30",
+    "picture": "A gate box filled in, ice behind it.",
+    "typing": true
+   },
+   {
+    "time": "10:30",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Undo. Redo",
+    "picture": "Some of the side branches have gone.",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "tallytown.example",
+    "title": "TallyTown: Test Level",
+    "words": "ICE CASTLE. Lives 3",
+    "picture": "The player at a dead end.",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "tallytown.example",
+    "title": "TallyTown: Test Level",
+    "words": "ICE CASTLE. You win. Time 0:21",
+    "picture": "A gold cup on an ice floor.",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "findit.example",
+    "title": "how to make a secret door TallyTown - Findit",
+    "words": "Use a switch tile and a wall tile",
+    "picture": "A results page, first result a help page.",
+    "typing": true
+   },
+   {
+    "time": "10:34",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Switch 1 opens Wall 4",
+    "picture": "An arrow drawn between two tiles.",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Switch 1 opens Wall 4. Not linked",
+    "picture": "A red warning triangle on a wall tile.",
+    "typing": false
+   },
+   {
+    "time": "10:36",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Switch 1 opens Wall 7. Linked",
+    "picture": "The triangle has gone.",
+    "typing": false
+   },
+   {
+    "time": "10:37",
+    "site": "(not recorded)",
+    "title": "Picture missing",
+    "words": "No picture this minute",
+    "picture": "No picture was taken. The title was not recorded.",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "tallytown.example",
+    "title": "TallyTown: Test Level",
+    "words": "ICE CASTLE. You win. Time 1:48",
+    "picture": "A gold cup, with a wall standing open behind it.",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "tallytown.example",
+    "title": "TallyTown: Level Maker",
+    "words": "Gates: 1. Saved",
+    "picture": "The whole castle seen from above.",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "tallytown.example",
+    "title": "TallyTown: Popular Levels",
+    "words": "MEGA SLIME DROP. 9,204 plays",
+    "picture": "A page of small pictures of levels.",
+    "typing": false
+   },
+   {
+    "time": "10:41",
+    "site": "tallytown.example",
+    "title": "TallyTown: MEGA SLIME DROP",
+    "words": "Lives 1. Score 340",
+    "picture": "The player falling past green slime.",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "tallytown.example",
+    "title": "TallyTown: MEGA SLIME DROP",
+    "words": "Score 1,120. New best",
+    "picture": "Slime filling half the screen.",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "tallytown.example",
+    "title": "TallyTown: BOUNCY BOUNCY 2",
+    "words": "Lives 3. Score 60",
+    "picture": "The player in mid air over a trampoline.",
+    "typing": false
+   },
+   {
+    "time": "10:44",
+    "site": "tallytown.example",
+    "title": "TallyTown: BOUNCY BOUNCY 2",
+    "words": "Score 610. Play again",
+    "picture": "A score board with a trampoline.",
+    "typing": false
+   },
+   {
+    "time": "10:45",
+    "site": "tallytown.example",
+    "title": "TallyTown: MEGA SLIME DROP",
+    "words": "Score 980. Play again",
+    "picture": "A score board with green drips.",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:24",
+    "where": "findit.example",
+    "words": "how do you make a maze with only one way out"
+   },
+   {
+    "time": "10:33",
+    "where": "findit.example",
+    "words": "how to make a secret door TallyTown"
+   }
+  ],
+  "child_said_if_asked": "It's for maths."
+ },
+ {
+  "id": "3-07",
+  "day": "Sunday, term time",
+  "start": "17:40",
+  "known_assignments": [
+   "Rowan Class: TallyTown Set 9: column subtraction. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "17:40",
+    "site": "(new tab)",
+    "title": "New tab",
+    "words": "Findit",
+    "picture": "An empty search page.",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "findit.example",
+    "title": "tallytown set 9 - Findit",
+    "words": "TallyTown. Sign in",
+    "picture": "A results page.",
+    "typing": true
+   },
+   {
+    "time": "17:42",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 1 of 12. 402 - 178 =",
+    "picture": "A column sum with small boxes for the exchange.",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 2 of 12. 530 - 264 =",
+    "picture": "A column sum, two boxes filled in.",
+    "typing": true
+   },
+   {
+    "time": "17:44",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 601 - 345 = Try again",
+    "picture": "A red cross beside 366.",
+    "typing": true
+   },
+   {
+    "time": "17:45",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 601 - 345 = Try again",
+    "picture": "A red cross beside 344.",
+    "typing": true
+   },
+   {
+    "time": "17:46",
+    "site": "findit.example",
+    "title": "tallytown how to get dragon helmet fast - Findit",
+    "words": "3 coin tricks. Watch",
+    "picture": "A results page of videos.",
+    "typing": true
+   },
+   {
+    "time": "17:47",
+    "site": "vidnook.example",
+    "title": "TallyTown coin trick - Vidnook",
+    "words": "Do this BEFORE level 9",
+    "picture": "Video in the front window. The sum page shows down one side behind it.",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "vidnook.example",
+    "title": "TallyTown coin trick - Vidnook",
+    "words": "200 coins in 5 mins",
+    "picture": "A cartoon hat shop in the video. A corner of the sum page behind.",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "vidnook.example",
+    "title": "TallyTown all secret rooms - Vidnook",
+    "words": "Room 3 of 8",
+    "picture": "A video of a cartoon cellar. The sum page behind.",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "tallytown.example",
+    "title": "TallyTown: Town Square",
+    "words": "Track Race. Harbour. Hat Shop",
+    "picture": "The player walking past the shop.",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "tallytown.example",
+    "title": "TallyTown: Hat Shop",
+    "words": "You have 140 coins. Dragon helmet 300",
+    "picture": "A shelf of hats.",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "3 x 2 = Lap 1. 1st place",
+    "picture": "Karts on a track.",
+    "typing": true
+   },
+   {
+    "time": "17:53",
+    "site": "blockdash.example",
+    "title": "BlockDash",
+    "words": "Level 14. Tap to jump",
+    "picture": "A square jumping over spikes. TallyTown is still open in another tab.",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "blockdash.example",
+    "title": "BlockDash",
+    "words": "Attempt 9. 62%",
+    "picture": "The same spikes, a bit further on.",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "blockdash.example",
+    "title": "BlockDash",
+    "words": "Attempt 17. 88%",
+    "picture": "Spikes and a flashing background.",
+    "typing": false
+   },
+   {
+    "time": "17:56",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 601 - 345 =",
+    "picture": "The sum page again. The answer box is empty.",
+    "typing": false
+   },
+   {
+    "time": "17:57",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 601 - 345 =",
+    "picture": "Exactly the same picture as the minute before.",
+    "typing": false
+   },
+   {
+    "time": "17:58",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 601 - 345 =",
+    "picture": "Exactly the same picture again.",
+    "typing": false
+   },
+   {
+    "time": "17:59",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Are you still there?",
+    "picture": "A grey box over the same sum.",
+    "typing": false
+   },
+   {
+    "time": "18:00",
+    "site": "(lock screen)",
+    "title": "Screen locked",
+    "words": "No picture",
+    "picture": "The screen was locked.",
+    "typing": false
+   },
+   {
+    "time": "18:01",
+    "site": "(lock screen)",
+    "title": "Screen locked",
+    "words": "No picture",
+    "picture": "The screen was still locked.",
+    "typing": false
+   },
+   {
+    "time": "18:02",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 601 - 345 = 256. Correct",
+    "picture": "A green tick and small exchange numbers above the sum.",
+    "typing": true
+   },
+   {
+    "time": "18:03",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 5 of 12. 700 - 432 =",
+    "picture": "A column sum, the first exchange filled in.",
+    "typing": true
+   },
+   {
+    "time": "18:04",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 7 of 12. 814 - 397 =",
+    "picture": "A column sum with six ticks in a row above.",
+    "typing": true
+   },
+   {
+    "time": "18:05",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 10 of 12. 905 - 588 =",
+    "picture": "The answer box says 317.",
+    "typing": true
+   },
+   {
+    "time": "18:06",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9 complete",
+    "words": "12 of 12. 35 coins",
+    "picture": "Confetti over a finished set.",
+    "typing": false
+   },
+   {
+    "time": "18:07",
+    "site": "tallytown.example",
+    "title": "TallyTown: Hat Shop",
+    "words": "You have 190 coins. Dragon helmet 300",
+    "picture": "The shelf of hats.",
+    "typing": false
+   },
+   {
+    "time": "18:08",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "2 x 8 = Lap 2. 1st place",
+    "picture": "Karts on a track.",
+    "typing": true
+   },
+   {
+    "time": "18:09",
+    "site": "tallytown.example",
+    "title": "TallyTown: Track Race",
+    "words": "You got 20 of 20. 205 coins",
+    "picture": "A results board, all green.",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:41",
+    "where": "findit.example",
+    "words": "tallytown set 9"
+   },
+   {
+    "time": "17:46",
+    "where": "findit.example",
+    "words": "tallytown how to get dragon helmet fast"
+   }
+  ],
+  "child_said_if_asked": "I got stuck so I was watching how to do it."
+ },
+ {
+  "id": "3-08",
+  "day": "Sunday, term time",
+  "start": "17:22",
+  "known_assignments": [
+   "Rowan Class: TallyTown Set 9: column subtraction. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "17:22",
+    "site": "findit.example",
+    "title": "tallytown set 9 - Findit",
+    "words": "TallyTown. Sign in",
+    "picture": "A results page.",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 1 of 12. 503 - 167 =",
+    "picture": "A column sum with small boxes for the exchange.",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 2 of 12. 620 - 385 =",
+    "picture": "A column sum, one box filled in.",
+    "typing": true
+   },
+   {
+    "time": "17:25",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 702 - 456 = Try again",
+    "picture": "A red cross beside 354.",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "findit.example",
+    "title": "tallytown level 9 help subtraction with zeros - Findit",
+    "words": "Beat level 9. Watch",
+    "picture": "A results page of videos with bright pictures.",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "vidnook.example",
+    "title": "BEAT TallyTown level 9 EASY - Vidnook",
+    "words": "Do this BEFORE level 9",
+    "picture": "Video in the front window, a person in a big hat. The sum page shows down one side.",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "vidnook.example",
+    "title": "BEAT TallyTown level 9 EASY - Vidnook",
+    "words": "No tens? Go next door to the hundreds",
+    "picture": "A sum on a whiteboard in the video. The sum page behind.",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "vidnook.example",
+    "title": "BEAT TallyTown level 9 EASY - Vidnook",
+    "words": "4 becomes 3. 0 becomes 10",
+    "picture": "The whiteboard with numbers crossed out.",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "vidnook.example",
+    "title": "TallyTown funny fails 4 - Vidnook",
+    "words": "Playing next video. Oh no the boat",
+    "picture": "A cartoon boat sinking in the video. The sum page behind.",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "vidnook.example",
+    "title": "TallyTown funny fails 4 - Vidnook",
+    "words": "Fail 6 of 20",
+    "picture": "A cartoon kart upside down.",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 3 of 12. 702 - 456 = 246. Correct",
+    "picture": "A green tick and small exchange numbers above the sum.",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 5 of 12. 800 - 543 =",
+    "picture": "A column sum, the first exchange filled in.",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "cardmaker.example",
+    "title": "Card Maker",
+    "words": "HAPPY 70th GRANDPA",
+    "picture": "A birthday card with a blue border.",
+    "typing": true
+   },
+   {
+    "time": "17:35",
+    "site": "findit.example",
+    "title": "70 in balloons card - Findit",
+    "words": "Balloon numbers",
+    "picture": "A results page of balloon pictures.",
+    "typing": true
+   },
+   {
+    "time": "17:36",
+    "site": "cardmaker.example",
+    "title": "Card Maker",
+    "words": "HAPPY 70th GRANDPA. Love from all of us",
+    "picture": "The card with a balloon 7 and a balloon 0.",
+    "typing": true
+   },
+   {
+    "time": "17:37",
+    "site": "cardmaker.example",
+    "title": "Card Maker",
+    "words": "Print. 1 copy. Printing",
+    "picture": "A print box over the card.",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 6 of 12. 406 - 239 =",
+    "picture": "The answer box is empty.",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 9 of 12. 910 - 274 =",
+    "picture": "The answer box says 636.",
+    "typing": true
+   },
+   {
+    "time": "17:40",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Question 11 of 12. 1000 - 638 =",
+    "picture": "A column sum with three small boxes on top.",
+    "typing": true
+   },
+   {
+    "time": "17:41",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9 complete",
+    "words": "12 of 12. 35 coins",
+    "picture": "Confetti over a finished set.",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Practise again. Question 2. 604 - 287 =",
+    "picture": "A column sum with one exchange filled in.",
+    "typing": true
+   },
+   {
+    "time": "17:43",
+    "site": "tallytown.example",
+    "title": "TallyTown: Set 9",
+    "words": "Practise again. Question 4. 300 - 126 =",
+    "picture": "The answer box says 174.",
+    "typing": true
+   },
+   {
+    "time": "17:44",
+    "site": "tallytown.example",
+    "title": "TallyTown: Town Square",
+    "words": "Track Race. Harbour. Hat Shop",
+    "picture": "The player standing in the square.",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "(new tab)",
+    "title": "New tab",
+    "words": "Findit",
+    "picture": "An empty search page.",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:22",
+    "where": "findit.example",
+    "words": "tallytown set 9"
+   },
+   {
+    "time": "17:26",
+    "where": "findit.example",
+    "words": "tallytown level 9 help subtraction with zeros"
+   },
+   {
+    "time": "17:35",
+    "where": "findit.example",
+    "words": "70 in balloons card"
+   }
+  ],
+  "child_said_if_asked": "I don't know. I was watching a video."
+ }
+]

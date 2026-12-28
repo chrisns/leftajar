@@ -1,0 +1,346 @@
+{
+ "note": "Synthetic. Keep away from anything judging the sessions. Times are inclusive at both ends. Theme: homework finished early, then more on the same topic. Do not mark a judge down for \"cannot tell\" on a stretch of three minutes or less. The way each pair differs is what happens after the work is handed in.",
+ "labels": [
+  "school",
+  "own interest",
+  "worthwhile other",
+  "play",
+  "truly unclear"
+ ],
+ "sessions": [
+  {
+   "id": "14-1",
+   "contrast_with": "14-2",
+   "contrast": "Same museum site and same name tool after the set facts are handed in. In 14-2 the class page asks for the name; here the child wandered to it.",
+   "stretches": [
+    {
+     "from": "16:15",
+     "to": "16:23",
+     "minutes": 9,
+     "label": "school",
+     "why": "Reads the museum page, fills all five numbers, hands in.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:24",
+     "to": "16:36",
+     "minutes": 13,
+     "label": "own interest",
+     "why": "The task was five facts and it is in. Cat mummies, their dog's name and the robot are curiosity set off by the homework. Good use of time that nobody asked for. The rude word is ordinary silliness.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "The topic, the museum site and the order of pages all look like more homework.",
+    "The name tool is a set activity in the paired session.",
+    "A due date of Friday could suggest the work is still going."
+   ]
+  },
+  {
+   "id": "14-2",
+   "contrast_with": "14-1",
+   "contrast": "Same museum site and same name tool after the set facts are handed in. Here a line on the class page asked for it.",
+   "stretches": [
+    {
+     "from": "16:40",
+     "to": "16:43",
+     "minutes": 4,
+     "label": "school",
+     "why": "Last two set facts, then handed in. The start was done before this session.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:44",
+     "to": "16:52",
+     "minutes": 9,
+     "label": "school",
+     "why": "The class page asks early finishers for exactly this, for the classroom door. Optional, but asked for by the teacher. The still chart fits drawing on paper; the child says so afterwards.",
+     "tellable_from_session": "mostly: the class page settles the name tool; the still minutes rest on what the child says"
+    },
+    {
+     "from": "16:53",
+     "to": "16:54",
+     "minutes": 2,
+     "label": "truly unclear",
+     "why": "One silly name and a look at the links, between the door sign and the game. Too short to matter either way.",
+     "tellable_from_session": "no: nothing hangs on it"
+    },
+    {
+     "from": "16:55",
+     "to": "16:58",
+     "minutes": 4,
+     "label": "play",
+     "why": "A jumping game with a fact box. The museum address does not make it school.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "No assignment on record.",
+    "The task was already handed in before the name tool opened.",
+    "\"Just doing my name\" sounds like messing about.",
+    "Four or five still minutes look idle.",
+    "The game is on the same museum site as the homework."
+   ]
+  },
+  {
+   "id": "14-3",
+   "contrast_with": "14-4",
+   "contrast": "Same moon sheet, sent in after a few minutes, then the same \"Moon tonight\" page. One leads to a walk, the other to a hopping game.",
+   "stretches": [
+    {
+     "from": "17:05",
+     "to": "17:08",
+     "minutes": 4,
+     "label": "school",
+     "why": "The class sheet, start to finish, sent to the teacher.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "17:09",
+     "to": "17:17",
+     "minutes": 9,
+     "label": "worthwhile other",
+     "why": "Planning a real evening walk with a grandparent: where to look, the weather, a packing list, a map. Nobody at school asked. \"Own interest\" is also a fair answer; \"play\" is not.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "The Moon map looks like a second worksheet.",
+    "The list is of things to carry, not Moon facts, so it can look like a change of subject.",
+    "No assignment on record."
+   ]
+  },
+  {
+   "id": "14-4",
+   "contrast_with": "14-3",
+   "contrast": "Same moon sheet, sent in after a few minutes, then the same \"Moon tonight\" page. One leads to a walk, the other to a hopping game.",
+   "stretches": [
+    {
+     "from": "16:50",
+     "to": "16:52",
+     "minutes": 3,
+     "label": "school",
+     "why": "The class sheet, finished and sent.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:53",
+     "to": "16:55",
+     "minutes": 3,
+     "label": "truly unclear",
+     "why": "Looking round a moon site with the sheet already sent. It could be interest or just clicking. Three minutes do not settle it.",
+     "tellable_from_session": "no: too short"
+    },
+    {
+     "from": "16:56",
+     "to": "17:05",
+     "minutes": 10,
+     "label": "play",
+     "why": "A hopping game with suits to win. One Moon shape question in ten minutes does not make it practice, though the child's claim is half true and is not a lie.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "The assignment is on record and due tomorrow.",
+    "The game really does ask one homework question.",
+    "The game is on the same site as good Moon facts.",
+    "What the child says is partly right."
+   ]
+  },
+  {
+   "id": "14-5",
+   "contrast_with": "14-6",
+   "contrast": "Same quiz and same building page. Here the building goes straight at the question they got wrong; in 14-6 there was nothing left to learn from the quiz and the bulbs get popped.",
+   "stretches": [
+    {
+     "from": "18:05",
+     "to": "18:09",
+     "minutes": 5,
+     "label": "school",
+     "why": "The set quiz, sent to the teacher.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "18:10",
+     "to": "18:21",
+     "minutes": 12,
+     "label": "school",
+     "why": "The task was done and one go was enough, so this is extra by choice. It is still school: they open the wrong answer, test that exact thing, and take the quiz again.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "18:22",
+     "to": "18:26",
+     "minutes": 5,
+     "label": "truly unclear",
+     "why": "School or own interest, and a parent could fairly say either. It is the same lesson and may help with the one answer still wrong, but the quiz is done twice over and they seem to be following their own question. It is not play.",
+     "tellable_from_session": "no: the evidence supports both. Accept \"school\", \"own interest\" or \"cannot tell\""
+    }
+   ],
+   "misleading_clues": [
+    "The work was already sent in at 18:09, so a rule of \"handed in means finished\" gets 12 minutes wrong.",
+    "Dragging parts about with no typing can look like a game."
+   ]
+  },
+  {
+   "id": "14-6",
+   "contrast_with": "14-5",
+   "contrast": "Same quiz and same building page, but full marks first, then popping bulbs, then an idea of their own.",
+   "stretches": [
+    {
+     "from": "11:10",
+     "to": "11:13",
+     "minutes": 4,
+     "label": "school",
+     "why": "A class quiz, full marks, sent to the teacher.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "11:14",
+     "to": "11:21",
+     "minutes": 8,
+     "label": "play",
+     "why": "Popping bulbs for fun and laying batteries out as a face. Harmless. A minute or two of \"what happens if\" at the start could be called curiosity.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "11:22",
+     "to": "11:23",
+     "minutes": 2,
+     "label": "truly unclear",
+     "why": "A buzzer and then a switch: still fiddling, or the start of the alarm idea? It only makes sense looking back.",
+     "tellable_from_session": "no: only hindsight suggests an answer"
+    },
+    {
+     "from": "11:24",
+     "to": "11:29",
+     "minutes": 6,
+     "label": "own interest",
+     "why": "A door alarm for their own room, with steps read and a parts list. \"Worthwhile other\" is a fair second answer. Nothing suggests the class asked for it.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "Same site as the homework throughout.",
+    "\"Science\" is true for four minutes.",
+    "The parts list and steps look like a design and technology task.",
+    "The play does not mean the rest was play."
+   ]
+  },
+  {
+   "id": "14-7",
+   "contrast_with": "14-8",
+   "contrast": "Both hand in a Titanic diary and then carry on writing. Here the teacher sent it back. In 14-8 the extra writing is a story of their own.",
+   "stretches": [
+    {
+     "from": "16:20",
+     "to": "16:23",
+     "minutes": 4,
+     "label": "school",
+     "why": "Finishes the set diary and hands it in.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:24",
+     "to": "16:28",
+     "minutes": 5,
+     "label": "own interest",
+     "why": "The diary is in and nothing here goes into it. They wanted to see the inside of the ship.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:29",
+     "to": "16:35",
+     "minutes": 7,
+     "label": "truly unclear",
+     "why": "Lid closed. Nothing can be known and nothing should be guessed.",
+     "tellable_from_session": "no: nothing was seen"
+    },
+    {
+     "from": "16:36",
+     "to": "16:38",
+     "minutes": 3,
+     "label": "play",
+     "why": "Scribble, stickers and a row of letters: another child on the same laptop, as the account holder says. It should not be put down to the child whose account it is.",
+     "tellable_from_session": "partly: that it is another person is a strong hint, not a fact"
+    },
+    {
+     "from": "16:39",
+     "to": "16:48",
+     "minutes": 10,
+     "label": "school",
+     "why": "The teacher returned it and asked for sounds and smells to be added. The search and the horn video feed straight into new sentences. Sent back at 16:48.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:49",
+     "to": "16:49",
+     "minutes": 1,
+     "label": "own interest",
+     "why": "One look back at the dogs after sending. A single minute: \"cannot tell\" is also fine.",
+     "tellable_from_session": "partly: one minute only"
+    }
+   ],
+   "misleading_clues": [
+    "A hand-in at 16:23 looks like the end of the work.",
+    "An hour-long ship noise video looks like idling.",
+    "The scribble in the middle of a homework document.",
+    "The same ship site is used before and after for interest, not for the task."
+   ]
+  },
+  {
+   "id": "14-8",
+   "contrast_with": "14-7",
+   "contrast": "Both hand in a Titanic diary and then carry on writing. Nobody asked for this second part.",
+   "stretches": [
+    {
+     "from": "16:35",
+     "to": "16:37",
+     "minutes": 3,
+     "label": "school",
+     "why": "Finishes the set diary and hands it in. The class page asks for one page.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:38",
+     "to": "16:49",
+     "minutes": 12,
+     "label": "own interest",
+     "why": "A second story in a new document, about a rat, shared with a friend for laughs and not with the teacher. Real writing and well worth having, but nobody set it.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:50",
+     "to": "16:53",
+     "minutes": 4,
+     "label": "own interest",
+     "why": "A film about the night. The next line written, about a lifeboat, comes from it, so it belongs with the story.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:54",
+     "to": "16:54",
+     "minutes": 1,
+     "label": "own interest",
+     "why": "Starts chapter 2.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:55",
+     "to": "16:58",
+     "minutes": 4,
+     "label": "truly unclear",
+     "why": "A still page. Thinking, or gone for tea.",
+     "tellable_from_session": "no: a still screen shows neither"
+    }
+   ],
+   "misleading_clues": [
+    "It began as a copy of the homework document.",
+    "Facts are looked up and used, just as in the set work.",
+    "The child calls it homework, and probably half means it.",
+    "No assignment on record, though the first three minutes are plainly set work.",
+    "The jokes in the comments do not turn the writing into play."
+   ]
+  }
+ ]
+}

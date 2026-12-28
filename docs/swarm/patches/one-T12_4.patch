@@ -1,0 +1,45 @@
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -322,6 +322,26 @@
+     const saved = await (await worker(context)).evaluate(async () => ((await chrome.storage.local.get('problems')) as { problems: { what: string }[] }).problems.map((p) => p.what));
+     equal([saved, server.problems.map(String)], [['Chrome could not take a picture: the page kept changing'], []]);
+   });
++  await check('a laptop that home has forgotten still leads to Childline', async () => {
++    server.places = [];
++    await again.goto('https://news.example/');
++    await again.bringToFront();
++    await minuteNow(context);
++    await until('home refuses it', 60, async () => (await worker(context)).evaluate(async () => (await chrome.storage.local.get('refused'))['refused'] === true));
++    // Nothing here can press the sign, so this opens what the sign opens.
++    const lost = await context.newPage();
++    await lost.goto(home + 'setup.html');
++    await lost.getByText('Join this laptop').waitFor();
++    if (keep) await lost.screenshot({ path: path(keep, 'setup-forgotten.png'), fullPage: true });
++    await lost.getByText('Home has forgotten this laptop. It is not your fault.').waitFor({ timeout: 5000 });
++    await lost.getByText('new code for Juniper.').waitFor({ timeout: 5000 });
++    equal(await lost.getByText('Pictures start when the laptop joins').count(), 0);
++    await lost.getByRole('button', { name: 'My pictures and Childline' }).click();
++    await lost.getByRole('link', { name: 'Go to Childline' }).waitFor();
++    // "It still takes pictures" is true: this one was taken after home forgot it.
++    await lost.getByText('still waiting to go home').waitFor();
++    await lost.getByRole('button', { name: /, Page at news.example$/ }).waitFor();
++  });
+ } finally {
+   await context.close().catch(() => undefined);
+   await receiver.stop().catch(() => undefined);
+--- a/extension/src/setup.ts
++++ b/extension/src/setup.ts
+@@ -15,8 +15,11 @@
+   if (saved.joined && !saved.refused) {
+     main.append(el('p', `This laptop has joined. It belongs to ${saved.joined.childName}.`), button('See the pictures', () => { location.href = 'day.html'; }, 'main'));
+   } else {
+-    if (saved.refused) main.append(el('p', 'The server no longer knows this laptop. Join it again with a new code. Pictures not yet sent are kept if it is for the same child.', 'card'));
+-    main.append(el('p', 'For a grown-up and a child, together. Read this out loud first. Pictures start when the laptop joins.'), notice(saved.keptDays), form(managed));
++    if (saved.joined) main.append(
++      el('p', 'Home has forgotten this laptop. It is not your fault. It still takes pictures. Please get a grown-up.', 'card'),
++      button('My pictures and Childline', () => { location.href = 'day.html'; }),
++      el('p', `For a grown-up: the server no longer knows this laptop. Join it again with a new code for ${saved.joined.childName}. Pictures not yet sent are then kept. A code for another child deletes them.`));
++    main.append(el('p', 'For a grown-up and a child, together. Read this out loud first.' + (saved.joined ? '' : ' Pictures start when the laptop joins.')), notice(saved.keptDays), form(managed));
+   }
+   if (saved.problems.length > 0) {
+     const notes = el('details');

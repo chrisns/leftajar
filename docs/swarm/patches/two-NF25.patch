@@ -1,0 +1,47 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -98,6 +98,8 @@ npm run prove                     # everything together, about ten minutes, with
+ 
+ `npm run prove` runs the checks, then the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and the next version taking over from this one. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that. Neither touches `release/` or the real key.
+ 
++Reading words from pictures needs the `tesseract` program and its English data (`brew install tesseract`, or `apt-get install tesseract-ocr tesseract-ocr-eng`). Without them `npm run check` skips two tests and says why, and `npm run prove` stops.
++
+ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
+ 
+ - Each package owns its directory, starts at `src/index.ts` and imports others by name. `tsconfig.json` covers what it ships, `tsconfig.tools.json` its tests and scripts.
+diff --git a/find/test/ocr.test.ts b/find/test/ocr.test.ts
+--- a/find/test/ocr.test.ts
++++ b/find/test/ocr.test.ts
+@@ -6,13 +6,17 @@ import { linesFromTsv, openPictureReader, readPictures } from '../src/ocr.ts';
+ import { fixture } from './made-up.ts';
+ 
+ const file = (name: string): Buffer => readFileSync(fixture('pictures/' + name + '.jpg'));
++// Two tests need the real program and its English data. Without them they are skipped out loud; `npm run prove` insists.
++const missing = await openPictureReader().then(() => '', (error: Error) => error.message);
++// Written straight out, because console.warn did not show in a first run.
++if (missing) process.stderr.write('SKIPPED, two tests of reading words from pictures. ' + missing + '. See README.md, "Work on it".\n');
+ 
+-test('an unkind comment is read with the real program, and found under its time', async () => {
++test.skipIf(missing)('an unkind comment is read with the real program, and found under its time', async () => {
+   const words = await (await openPictureReader()).read(file('we-voted-30s'));
+   if (words.state !== 'read') throw new Error('not read');
+   expect(linesUnderATime(words.lines)).toContain('its better when you are not here');
+ });
+-test('a broken picture is marked, and the rest are still read', async () => {
++test.skipIf(missing)('a broken picture is marked, and the rest are still read', async () => {
+   const got = new Map<string, PictureWords>();
+   await readPictures(await openPictureReader(), ['bad', 'weather-30s'], async (id) => (id === 'bad' ? Buffer.from('not a picture') : file(id)), async (id, words) => { got.set(id, words); });
+   expect(got.get('bad')).toEqual({ state: 'could-not-read' });
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -20,7 +20,7 @@
+     "typecheck": "node scripts/typecheck.mjs",
+     "check": "npm run typecheck && npm test",
+     "evening": "node proof/scripts/evening.ts",
+-    "prove": "npm run check && node proof/scripts/prove.ts"
++    "prove": "tesseract --list-langs | grep -qx eng || { echo 'prove needs tesseract and its English data: see README.md, Work on it'; exit 1; } && npm run check && node proof/scripts/prove.ts"
+   },
+   "devDependencies": {
+     "@types/chrome": "0.3.10",

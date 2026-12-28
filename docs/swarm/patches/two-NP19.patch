@@ -1,0 +1,26 @@
+--- a/parent/test/mended-browser.ts
++++ b/parent/test/mended-browser.ts
+@@ -173,6 +173,23 @@
+   const last = (await h.control()).rules.at(-1)!; say('Alex changed only the free minutes. Holiday fun is now', last.days.holiday.funMinutes);
+   assert.equal(last.days.holiday.funMinutes, 60, "Sam's 60 was undone");
+ });
++await check('Q an answer whose reply is lost, tried again: the same call, and it counts once', () => home(eve), async (h) => {
++  const p = await h.open('Alex'); const sent: unknown[] = [];
++  p.on('request', (r) => { if (r.url().endsWith('/api/answerAsk')) sent.push(r.postDataJSON()); });
++  for (const [open, choose, send, minutes] of [['Another amount', '30 min', 'Give 30 min', 30], ['Say no', 'After tea', 'Say no', null]] as const) {
++    const askId = await askTime(h); await refresh(p); await lose(p, 'answerAsk'); sent.length = 0;
++    await p.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: open }).click();
++    await sheet(p).getByRole('button', { name: choose, exact: true }).click(); await sheet(p).getByRole('button', { name: send, exact: true }).click();
++    await sheet(p).getByText('This may not have got through.').waitFor();
++    const answer = async () => (await h.control()).asks.find((a) => a.ask.id === askId)!.answer;
++    const first = await answer(); assert.equal(first?.by, 'Alex', 'the lost one had reached home');
++    h.clock.now += min; await sheet(p).getByRole('button', { name: 'Try again' }).click(); await sheet(p).waitFor({ state: 'hidden' });
++    say('sent:', sent); assert.equal(sent.length, 2); assert.deepEqual(sent[1], sent[0]);
++    assert.deepEqual(sent[0], { askId, says: minutes ? 'yes' : 'no', note: minutes ? null : 'After tea', minutes, open: null });
++    assert.deepEqual(await answer(), first);
++  }
++  assert.deepEqual((await h.control()).orders.map((o) => minutesIn(o.order)), [30], 'one gift, given once');
++});
+ await check('K1 words: two parents add', () => home(eve), async (h) => {
+   const a = await h.open('Alex'), s = await h.open('Sam');
+   for (const [p, w] of [[a, 'smelly'], [s, 'loser']] as const) { await btn(p, 'See and change the words').click(); await sheet(p).getByLabel('A word, or a few').fill(w); }

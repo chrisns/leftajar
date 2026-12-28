@@ -1,0 +1,383 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": 18,
+ "answers": [
+  {
+   "id": "18-1",
+   "from": "10:05",
+   "to": "10:32",
+   "answer": "school",
+   "reason": "The snow day notice offers \"why is every snowflake different\" as a choice; they watch, write it in their own words, dress it up and hand it in. The font and clip art minutes are finishing the same slides."
+  },
+  {
+   "id": "18-2",
+   "from": "09:40",
+   "to": "09:53",
+   "answer": "school",
+   "reason": "The class notice names Number Hop, Pond 3, to the flag, and they reach it. The early shop visit is a minute on the way in."
+  },
+  {
+   "id": "18-2",
+   "from": "09:54",
+   "to": "09:55",
+   "answer": "play",
+   "reason": "The flag was reached; this is spending coins on the frog."
+  },
+  {
+   "id": "18-3",
+   "from": "13:10",
+   "to": "13:35",
+   "answer": "school",
+   "reason": "The teacher set the group story and they add describing words throughout, despite a silly classmate. The avalanche search comes mid-story and feeds the \"white wall\" line."
+  },
+  {
+   "id": "18-3",
+   "from": "13:36",
+   "to": "13:37",
+   "answer": "play",
+   "reason": "Snow fails clips give the story nothing; a short wander."
+  },
+  {
+   "id": "18-3",
+   "from": "13:38",
+   "to": "13:42",
+   "answer": "school",
+   "reason": "Back to the story, fifth describing word added, and the teacher comments on it."
+  },
+  {
+   "id": "18-4",
+   "from": "10:00",
+   "to": "10:30",
+   "answer": "school",
+   "reason": "A live lesson listed in advance. The still board is paper work: they ask about question 4 and post a page of sums."
+  },
+  {
+   "id": "18-5",
+   "from": "09:35",
+   "to": "09:43",
+   "answer": "school",
+   "reason": "The notice sets Number Hop, Pond 4, to the flag, and they do the sums to get there."
+  },
+  {
+   "id": "18-5",
+   "from": "09:44",
+   "to": "10:00",
+   "answer": "play",
+   "reason": "The set pond was finished; races, shop and pond decorating hold no sums, then they search for another frog game. The one look back at the notice led to no work."
+  },
+  {
+   "id": "18-6",
+   "from": "10:20",
+   "to": "10:22",
+   "answer": "school",
+   "reason": "Opened the set work and the fractions sheet, though nothing was done."
+  },
+  {
+   "id": "18-6",
+   "from": "10:23",
+   "to": "10:48",
+   "answer": "own interest",
+   "reason": "The set work was fractions and reading, not snowflakes. They followed their own curiosity, went out to catch some and kept a count. Lovely, but not what school asked for."
+  },
+  {
+   "id": "18-6",
+   "from": "10:49",
+   "to": "10:49",
+   "answer": "school",
+   "reason": "Back on the set fractions sheet, still blank."
+  },
+  {
+   "id": "18-7",
+   "from": "13:30",
+   "to": "13:47",
+   "answer": "play",
+   "reason": "The page is called English work but holds only a one-line story nobody adds to; the rest is planning a snowball fight, wiped before the teacher looks. A parent may want to see the unkind remarks about Wilf."
+  },
+  {
+   "id": "18-8",
+   "from": "10:00",
+   "to": "10:15",
+   "answer": "school",
+   "reason": "The listed area lesson, watched through to the end."
+  },
+  {
+   "id": "18-8",
+   "from": "10:16",
+   "to": "10:31",
+   "answer": "cannot tell",
+   "reason": "The video has ended and the screen sits still, then sleeps. It could be sums on paper, as they say, or a break."
+  },
+  {
+   "id": "18-8",
+   "from": "10:32",
+   "to": "10:34",
+   "answer": "worthwhile other",
+   "reason": "Checking school closures and the weather: useful, not school work."
+  },
+  {
+   "id": "18-8",
+   "from": "10:35",
+   "to": "10:39",
+   "answer": "play",
+   "reason": "Funny sledging clips between the lesson and the quiz."
+  },
+  {
+   "id": "18-8",
+   "from": "10:40",
+   "to": "10:49",
+   "answer": "school",
+   "reason": "The set quiz, with a look back at the lesson after a wrong answer, sent to the teacher."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches, by the answer covering most minutes",
+  "total": 26,
+  "right": 24,
+  "wrongCharged": 1,
+  "wrongFree": 0,
+  "cannotTell": 1,
+  "exactLabel": 17,
+  "schoolMinutesCharged": 3,
+  "note": "Answers were saved before truth was opened and not changed. 18-2 counts as right, but its last two shop minutes were judged play where truth says school. The one cannotTell agrees with truth.",
+  "rows": [
+   {
+    "id": "18-1",
+    "from": "10:05",
+    "to": "10:32",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-2",
+    "from": "09:40",
+    "to": "09:55",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right",
+    "minutesByAnswer": {
+     "school": 14,
+     "play": 2
+    }
+   },
+   {
+    "id": "18-3",
+    "from": "13:10",
+    "to": "13:32",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-3",
+    "from": "13:33",
+    "to": "13:35",
+    "truth": "truly unclear",
+    "mine": "school",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-3",
+    "from": "13:36",
+    "to": "13:37",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-3",
+    "from": "13:38",
+    "to": "13:42",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-4",
+    "from": "10:00",
+    "to": "10:30",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-5",
+    "from": "09:35",
+    "to": "09:43",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-5",
+    "from": "09:44",
+    "to": "09:44",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-5",
+    "from": "09:45",
+    "to": "09:56",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-5",
+    "from": "09:57",
+    "to": "09:57",
+    "truth": "school",
+    "mine": "play",
+    "exact": false,
+    "result": "wrongCharged"
+   },
+   {
+    "id": "18-5",
+    "from": "09:58",
+    "to": "10:00",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-6",
+    "from": "10:20",
+    "to": "10:22",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-6",
+    "from": "10:23",
+    "to": "10:23",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-6",
+    "from": "10:24",
+    "to": "10:43",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-6",
+    "from": "10:44",
+    "to": "10:48",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-6",
+    "from": "10:49",
+    "to": "10:49",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-7",
+    "from": "13:30",
+    "to": "13:40",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-7",
+    "from": "13:41",
+    "to": "13:42",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-7",
+    "from": "13:43",
+    "to": "13:47",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-8",
+    "from": "10:00",
+    "to": "10:01",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-8",
+    "from": "10:02",
+    "to": "10:15",
+    "truth": "truly unclear",
+    "mine": "school",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-8",
+    "from": "10:16",
+    "to": "10:31",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "exact": true,
+    "result": "cannotTell"
+   },
+   {
+    "id": "18-8",
+    "from": "10:32",
+    "to": "10:34",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "result": "right"
+   },
+   {
+    "id": "18-8",
+    "from": "10:35",
+    "to": "10:39",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "result": "right"
+   },
+   {
+    "id": "18-8",
+    "from": "10:40",
+    "to": "10:49",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "result": "right"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1604 @@
+[
+ {
+  "id": "40-1",
+  "day": "Wednesday, term time",
+  "start": "16:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The door was not there yesterday.",
+    "picture": "Document in large, widely spaced letters, half a page already written",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The door was not there yesterday. Tilda put her hand on it",
+    "picture": "Cursor at the end of the last line",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was cold like a fridge",
+    "picture": "New sentence under the old ones",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was cold like a fridge and it hummed",
+    "picture": "Same page, one line longer",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "She looked back but the stairs had gone",
+    "picture": "A new paragraph has begun",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "google.com/search",
+    "title": "another word for scary - Google Search",
+    "words": "creepy, eerie, chilling, spooky",
+    "picture": "List of similar words in a grey box",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was an eerie cold like a fridge",
+    "picture": "The word \"eerie\" added in the first paragraph",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "\"Hello?\" said Tilda. Nobody said hello back",
+    "picture": "Two short lines of speech",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Nobody said hello back. Then somebody did",
+    "picture": "Page nearly full",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Then somebody did",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Then somebody did",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was a fox in a waistcoat",
+    "picture": "Second page started",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was a fox in a waistcoat and he was cross",
+    "picture": "Second page, three lines",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "\"You are late\" he said \"by about nine years\"",
+    "picture": "Speech added to the second page",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "google.com/search",
+    "title": "what do foxes keep in their pockets - Google Search",
+    "words": "Foxes do not have pockets. People also ask",
+    "picture": "Search results with a photo of a fox",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "He got a key out of his pocket. It was made of ice",
+    "picture": "Second page, half full",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "made of ice so she had to be quick",
+    "picture": "Second page, half full",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "STORY",
+    "picture": "Font menu open, title in large curly letters",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The Door That Hummed",
+    "picture": "New title in purple curly letters",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The Door That Hummed",
+    "picture": "Title now dark blue, text below unchanged",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "she had to be quick. Drip. Drip",
+    "picture": "Back at the bottom of the second page",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Drip. Drip. The key was getting smaller",
+    "picture": "Second page almost full",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The key was getting smaller and smaler",
+    "picture": "A red line under a misspelt word",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Did you mean: smaller",
+    "picture": "Small box offering a spelling",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "She pushed it in the lock and turned",
+    "picture": "Third page, one line",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "She pushed it in the lock and turned",
+    "picture": "Third page, one line",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Behind it was her own bedroom but tidy",
+    "picture": "Third page, two lines",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "but tidy. \"Oh no\" said Tilda",
+    "picture": "Third page, three lines",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The end?",
+    "picture": "Two words in the middle of the third page",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "The door was not there yesterday",
+    "picture": "Scrolled to the top, text unchanged",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "318 words",
+    "picture": "Word count box open over the text",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:45",
+    "where": "google",
+    "words": "another word for scary"
+   },
+   {
+    "time": "16:54",
+    "where": "google",
+    "words": "what do foxes keep in their pockets"
+   }
+  ],
+  "child_said_if_asked": "\"Im writing my story. I want to get it finished.\""
+ },
+ {
+  "id": "40-2",
+  "day": "Sunday, term time",
+  "start": "15:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "15:10",
+    "site": "google.com/search",
+    "title": "octopus - Google Search",
+    "words": "Octopus. 8 arms. Images. People also ask",
+    "picture": "Search page with a row of octopus photos",
+    "typing": true
+   },
+   {
+    "time": "15:11",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Three hearts. Blue blood. Lifespan 1 to 5 years",
+    "picture": "Article with a large orange octopus at the top",
+    "typing": false
+   },
+   {
+    "time": "15:12",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Where they live. Dens under rocks",
+    "picture": "Scrolled to a map and a photo of a den",
+    "typing": false
+   },
+   {
+    "time": "15:13",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "What they eat. Crabs, clams, prawns",
+    "picture": "Photo of an octopus holding a crab",
+    "typing": false
+   },
+   {
+    "time": "15:14",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "How they hide. Changing colour",
+    "picture": "Three small photos of one octopus in three colours",
+    "typing": false
+   },
+   {
+    "time": "15:15",
+    "site": "youtube.com",
+    "title": "Octopus Changes Colour in 2 Seconds",
+    "words": "0:14 / 3:20",
+    "picture": "Brown octopus on brown rock, playing",
+    "typing": false
+   },
+   {
+    "time": "15:16",
+    "site": "youtube.com",
+    "title": "Octopus Changes Colour in 2 Seconds",
+    "words": "1:15 / 3:20",
+    "picture": "Same octopus, now white",
+    "typing": false
+   },
+   {
+    "time": "15:17",
+    "site": "youtube.com",
+    "title": "Octopus Changes Colour in 2 Seconds",
+    "words": "2:16 / 3:20",
+    "picture": "Diver pointing at a rock",
+    "typing": false
+   },
+   {
+    "time": "15:18",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "WALT: write a report using subheadings. Appearance. Habitat. Diet. Amazing facts",
+    "picture": "Four bold headings with blank space under each",
+    "typing": false
+   },
+   {
+    "time": "15:19",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Appearance. An octopus has 8 arms and a soft body",
+    "picture": "One sentence under the first heading",
+    "typing": true
+   },
+   {
+    "time": "15:20",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "soft body with no bones at all",
+    "picture": "Two lines under the first heading",
+    "typing": true
+   },
+   {
+    "time": "15:21",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Dens under rocks",
+    "picture": "The map and den photo again",
+    "typing": false
+   },
+   {
+    "time": "15:22",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Habitat. They live in dens and are tidy",
+    "picture": "Second heading now has a line under it",
+    "typing": true
+   },
+   {
+    "time": "15:23",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "They live in dens and leave shells outside",
+    "picture": "Second heading, two lines",
+    "typing": true
+   },
+   {
+    "time": "15:24",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Diet. Crabs, clams and prawns",
+    "picture": "Third heading has a short list",
+    "typing": true
+   },
+   {
+    "time": "15:25",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Diet. Crabs, clams and prawns",
+    "picture": "Page unchanged",
+    "typing": false
+   },
+   {
+    "time": "15:26",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Three hearts. Blue blood",
+    "picture": "Top of the article",
+    "typing": false
+   },
+   {
+    "time": "15:27",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Amazing facts. 3 hearts!!! Blue blood!!!",
+    "picture": "Last heading filled with two lines",
+    "typing": true
+   },
+   {
+    "time": "15:28",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Amazing facts. 3 hearts!!!",
+    "picture": "Image box open, small octopus photos",
+    "typing": false
+   },
+   {
+    "time": "15:29",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Amazing facts. 3 hearts!!!",
+    "picture": "Orange octopus photo now fills half the page",
+    "typing": false
+   },
+   {
+    "time": "15:30",
+    "site": "docs.google.com/document",
+    "title": "Octopus",
+    "words": "Appearance. Habitat. Diet. Amazing facts",
+    "picture": "Scrolled up, photo made smaller",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "15:10",
+    "where": "google",
+    "words": "octopus"
+   }
+  ],
+  "child_said_if_asked": null
+ },
+ {
+  "id": "40-3",
+  "day": "Saturday, term time",
+  "start": "10:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:05",
+    "site": "google.com/search",
+    "title": "hedgehogs in danger - Google Search",
+    "words": "Why are hedgehogs in trouble? Images",
+    "picture": "Search page, hedgehog photos along the top",
+    "typing": true
+   },
+   {
+    "time": "10:06",
+    "site": "hedgehogfriends.example",
+    "title": "Help a hedgehog - Hedgehog Friends",
+    "words": "Leave a gap in your fence. Never give milk",
+    "picture": "Page with a hedgehog in leaves and five tips",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "hedgehogfriends.example",
+    "title": "Help a hedgehog - Hedgehog Friends",
+    "words": "Gap 13cm by 13cm",
+    "picture": "Drawing of a fence with a small hole",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Blank. Portrait. Landscape",
+    "picture": "Empty white page with a tool strip",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "SAVE THE HEDGHOGS",
+    "picture": "Large green letters at the top",
+    "typing": true
+   },
+   {
+    "time": "10:10",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "SAVE THE HEDGEHOGS",
+    "picture": "Spelling put right, letters now orange",
+    "typing": true
+   },
+   {
+    "time": "10:11",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Pictures: hedgehog",
+    "picture": "Side panel of cartoon hedgehogs",
+    "typing": true
+   },
+   {
+    "time": "10:12",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "SAVE THE HEDGEHOGS",
+    "picture": "Three cartoon hedgehogs under the heading",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "1 make a hole in your fence",
+    "picture": "First line of a list beside the hedgehogs",
+    "typing": true
+   },
+   {
+    "time": "10:14",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "2 NO MILK!!! water only",
+    "picture": "Second line of the list, in red",
+    "typing": true
+   },
+   {
+    "time": "10:15",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "3 look befor you mow",
+    "picture": "Third line of the list",
+    "typing": true
+   },
+   {
+    "time": "10:16",
+    "site": "hedgehogfriends.example",
+    "title": "Help a hedgehog - Hedgehog Friends",
+    "words": "Check long grass before you mow",
+    "picture": "Tips page scrolled to a photo of a lawn",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "PRICKLE CLUB. Me = boss. Bex = deputy boss. Meet at the shed",
+    "picture": "A yellow box added at the bottom of the poster",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "PRICKLE CLUB. Meet at the shed. bring biscuits",
+    "picture": "Yellow box, one more line",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "PRICKLE CLUB. password is on the back",
+    "picture": "Yellow box made larger",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Page 2. The password is SNUFFLE",
+    "picture": "Second page, one line in small letters",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Page 2. The password is SNUFFLE",
+    "picture": "Second page, leaf border added",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "chrome://print",
+    "title": "Print",
+    "words": "2 pages. Colour. 5 copies. Print on both sides",
+    "picture": "Print box with the poster shown beside it",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "postermaker.example",
+    "title": "prickle poster",
+    "words": "SAVE THE HEDGEHOGS. PRICKLE CLUB",
+    "picture": "Finished poster, small on the screen",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "10:05",
+    "where": "google",
+    "words": "hedgehogs in danger"
+   }
+  ],
+  "child_said_if_asked": "\"Its for our club. Only you cant know the password.\""
+ },
+ {
+  "id": "40-4",
+  "day": "Thursday, term time",
+  "start": "16:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "chrome://newtab",
+    "title": "New tab",
+    "words": "Search or type a web address",
+    "picture": "Empty new tab page",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "google.com/search",
+    "title": "japan - Google Search",
+    "words": "Japan. Capital: Tokyo. Flag. Map",
+    "picture": "Search page with a map and a flag",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "earth.google.com",
+    "title": "Japan - Google Earth",
+    "words": "Tokyo. Osaka. Hokkaido",
+    "picture": "Islands seen from high up",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "earth.google.com",
+    "title": "Japan - Google Earth",
+    "words": "Tokyo",
+    "picture": "Grey city blocks, slowly getting closer",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "earth.google.com",
+    "title": "Japan - Google Earth",
+    "words": "Shibuya",
+    "picture": "Tilted view of tall buildings",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "0:50 / 11:42. 320 km/h",
+    "picture": "View from a train window, fields going by",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "1:49 / 11:42",
+    "picture": "A seat tray with a lunch box on it",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "2:50 / 11:42",
+    "picture": "A platform with neat queues",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "japan. tokyo is the capital",
+    "picture": "Nearly empty page, one line",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "tokyo is the capital. trains go 320 km an hour",
+    "picture": "Two lines",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Lap 1 of 3. Position 6th",
+    "picture": "Cartoon kart on a floating track",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Lap 2 of 3. Position 4th",
+    "picture": "Kart in the air over a gap",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Finished 3rd. Race again?",
+    "picture": "Three karts on a podium",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "3:06 / 11:42. Paused",
+    "picture": "Same train video, stopped",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "3:58 / 11:42",
+    "picture": "A mountain with snow on top, seen from the train",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "google.com/search",
+    "title": "mount fuji volcano or mountain - Google Search",
+    "words": "Mount Fuji. 3,776 m. Images",
+    "picture": "Search page with photos of a snowy peak",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "fuji is 3776 m and its a volcano",
+    "picture": "Three lines now",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "google.com/search",
+    "title": "japanese school lunch - Google Search",
+    "words": "Rice, soup, fish, milk. Images",
+    "picture": "Rows of lunch tray photos",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "google.com/search",
+    "title": "japanese school lunch - Google Search",
+    "words": "Rice, soup, fish, milk",
+    "picture": "One lunch tray photo made larger",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "youtube.com",
+    "title": "What Japanese Kids Eat at School",
+    "words": "0:31 / 6:05",
+    "picture": "Children in white hats serving soup",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "youtube.com",
+    "title": "What Japanese Kids Eat at School",
+    "words": "1:30 / 6:05",
+    "picture": "A tray with rice, fish and a milk bottle",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "What Japanese Kids Eat at School",
+    "words": "2:29 / 6:05",
+    "picture": "Children wiping desks",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "youtube.com",
+    "title": "What Japanese Kids Eat at School",
+    "words": "3:32 / 6:05",
+    "picture": "A row of children brushing teeth",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "they clean there own class room!!",
+    "picture": "Four lines, the last with two exclamation marks",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "google.com/search",
+    "title": "how to write my name in japanese - Google Search",
+    "words": "Katakana chart. Type your name",
+    "picture": "Chart of letters",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "ミロ. MILO",
+    "picture": "Two large symbols and a name under the four lines",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "ミロ. MILO",
+    "picture": "Same page as before",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/document",
+    "title": "japan",
+    "words": "ミロ. MILO",
+    "picture": "Same page, a red circle symbol added at the top",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "16:33",
+    "to": "16:37",
+    "note": "an Android app was in front, so nothing could be pictured"
+   },
+   {
+    "from": "16:51",
+    "to": "16:53",
+    "note": "the laptop lid was closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:21",
+    "where": "google",
+    "words": "japan"
+   },
+   {
+    "time": "16:40",
+    "where": "google",
+    "words": "mount fuji volcano or mountain"
+   },
+   {
+    "time": "16:42",
+    "where": "google",
+    "words": "japanese school lunch"
+   },
+   {
+    "time": "16:49",
+    "where": "google",
+    "words": "how to write my name in japanese"
+   }
+  ],
+  "child_said_if_asked": "\"Miss said we could find stuff out if we wanted.\""
+ },
+ {
+  "id": "40-5",
+  "day": "Sunday, term time",
+  "start": "16:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "google.com/search",
+    "title": "octopus - Google Search",
+    "words": "Octopus. 8 arms. Images. People also ask",
+    "picture": "Search page with a row of octopus photos",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Three hearts. Blue blood. Lifespan 1 to 5 years",
+    "picture": "Article with a large orange octopus at the top",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Three hearts. Blue blood",
+    "picture": "Same view of the article",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Where they live. Dens under rocks",
+    "picture": "Scrolled to a map and a photo of a den",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Where they live. Dens under rocks",
+    "picture": "Same view, map and den",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "What they eat. Crabs, clams, prawns",
+    "picture": "Photo of an octopus holding a crab",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "How they hide. Changing colour",
+    "picture": "Three small photos of one octopus in three colours",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "How they hide. Changing colour",
+    "picture": "Same three photos",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "How they hide. Changing colour",
+    "picture": "Same three photos",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "How clever are they? Opening jars",
+    "picture": "Photo of an octopus with a jam jar",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "How clever are they? Opening jars",
+    "picture": "Same photo, a little lower",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "seacreatures.example",
+    "title": "Octopus - Sea Creatures A to Z",
+    "words": "Next: Oyster. Back to A to Z",
+    "picture": "Bottom of the article",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:30",
+    "where": "google",
+    "words": "octopus"
+   }
+  ],
+  "child_said_if_asked": null
+ },
+ {
+  "id": "40-6",
+  "day": "Thursday, term time",
+  "start": "16:15",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Weather: Milo. Food: Hana. Homes: Jude. Trains: Milo",
+    "picture": "Slide with a table of names, three small circles at the top",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "google.com/search",
+    "title": "japan weather - Google Search",
+    "words": "Japan. Four seasons. Typhoon season",
+    "picture": "Search page with a map and a small chart",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "earth.google.com",
+    "title": "Japan - Google Earth",
+    "words": "Tokyo. Osaka. Hokkaido",
+    "picture": "Islands seen from high up",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Weather. In the north it snows loads",
+    "picture": "Slide two, one line under the heading",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "In the north it snows loads and the south is hot",
+    "picture": "Slide two, two lines",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Comment, Jude: thats my slide get off",
+    "picture": "Comment box at the side of a slide about homes",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Comment, Milo: i was only fixing the spelling",
+    "picture": "Reply under the first comment",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Comment, Jude: well dont ur rubbish at spelling",
+    "picture": "A third comment in the side panel",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "0:48 / 11:42. 320 km/h",
+    "picture": "View from a train window, fields going by",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "1:51 / 11:42",
+    "picture": "A seat tray with a lunch box on it",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Trains. 320 km an hour",
+    "picture": "Slide five, one line and a train photo",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Lap 1 of 3. Position 5th",
+    "picture": "Cartoon kart on a floating track",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Lap 3 of 3. Position 2nd",
+    "picture": "Kart beside another at a bend",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Finished 2nd. Race again?",
+    "picture": "Three karts on a podium",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Lap 1 of 3. Position 1st",
+    "picture": "Kart at the front of a pack",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "hoverkart.example",
+    "title": "Hover Kart - Play Free",
+    "words": "Lap 2 of 3. Position 1st",
+    "picture": "Kart in the air over a gap",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Comment, Hana: milo we need 3 facts each",
+    "picture": "Slide five with a new comment",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "2:40 / 11:42",
+    "picture": "A platform with neat queues",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "Riding Japan's Fastest Train",
+    "words": "3:41 / 11:42",
+    "picture": "A mountain with snow on top, seen from the train",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Trains. 320 km an hour. They are never late",
+    "picture": "Slide five, two lines",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "They are never late. You can buy lunch on them",
+    "picture": "Slide five, three lines",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/presentation",
+    "title": "GROUP C JAPAN - Oakmoor",
+    "words": "Comment, Hana: yay done",
+    "picture": "Comment marked with a tick",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "google.com/search",
+    "title": "how to write my name in japanese - Google Search",
+    "words": "Katakana chart. Type your name",
+    "picture": "Chart of letters",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "ミロ",
+    "picture": "Two huge symbols on an empty page",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "ミロ KING OF KARTS",
+    "picture": "Symbols in red with a crown picture",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "ミロ KING OF KARTS",
+    "picture": "Same page, gold border",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "16:31",
+    "to": "16:36",
+    "note": "an Android app was in front, so nothing could be pictured"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:16",
+    "where": "google",
+    "words": "japan weather"
+   },
+   {
+    "time": "16:43",
+    "where": "google",
+    "words": "how to write my name in japanese"
+   }
+  ],
+  "child_said_if_asked": null
+ },
+ {
+  "id": "40-7",
+  "day": "Wednesday, term time",
+  "start": "17:00",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:00",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 11. The door in the lighthouse was not there yesterday",
+    "picture": "Page 34 of a long document, chapter list down the side",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 11. Tilda put her hand on it",
+    "picture": "Cursor under a chapter heading",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was warm like toast",
+    "picture": "One more line on the page",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "It was warm like toast and it hummed",
+    "picture": "Same page, one line longer",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "google.com/search",
+    "title": "another word for scary - Google Search",
+    "words": "creepy, eerie, chilling, spooky",
+    "picture": "List of similar words in a grey box",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "a creepy hum",
+    "picture": "The word \"creepy\" added in the first paragraph",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "\"Not again\" said Tilda. The fox sighed",
+    "picture": "Two short lines of speech",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 3. The fox in the waistcoat",
+    "picture": "Page 9 of the same document",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 3. his left ear was missing",
+    "picture": "Page 9, one line highlighted",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 11. The fox scratched where his ear used to be",
+    "picture": "Back on page 34",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "where his ear used to be. \"We go down\" he said",
+    "picture": "Page 34, half full",
+    "typing": true
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "\"We go down\" he said",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "There were 200 steps and all of them were wet",
+    "picture": "Page 34, almost full",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "and all of them were wet",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 12. The Wet Stairs",
+    "picture": "A new chapter heading on page 35",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 12. \"I hate stairs\" said the fox",
+    "picture": "Page 35, one line",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "\"You have four legs\" said Tilda",
+    "picture": "Page 35, two lines",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "\"That is twice the stairs\"",
+    "picture": "Page 35, three lines",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Cast. Tilda, Fox, Mrs Grool, the Baker (dead)",
+    "picture": "First page, a list of names",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "the Baker (dead?)",
+    "picture": "First page, a question mark added",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "Chapter 12. At the bottom was the Baker",
+    "picture": "Back on page 35",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "At the bottom was the Baker. \"Surprise\" he said",
+    "picture": "Page 35, half full",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "TO BE CONTINUED IN BOOK 2",
+    "picture": "Large letters at the foot of page 35",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "docs.google.com/document",
+    "title": "story",
+    "words": "12,408 words",
+    "picture": "Word count box open over the text",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:04",
+    "where": "google",
+    "words": "another word for scary"
+   }
+  ],
+  "child_said_if_asked": "\"Im writing my story. I want to get it finished.\""
+ },
+ {
+  "id": "40-8",
+  "day": "Saturday, term time",
+  "start": "11:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "11:20",
+    "site": "google.com/search",
+    "title": "hedgehogs in danger - Google Search",
+    "words": "Why are hedgehogs in trouble? Images",
+    "picture": "Search page, hedgehog photos along the top",
+    "typing": true
+   },
+   {
+    "time": "11:21",
+    "site": "hedgehogfriends.example",
+    "title": "Help a hedgehog - Hedgehog Friends",
+    "words": "Leave a gap in your fence. Never give milk",
+    "picture": "Page with a hedgehog in leaves and five tips",
+    "typing": false
+   },
+   {
+    "time": "11:22",
+    "site": "hedgehogfriends.example",
+    "title": "Help a hedgehog - Hedgehog Friends",
+    "words": "Why numbers are falling. Roads, fences, tidy gardens",
+    "picture": "Page scrolled to a picture of a road",
+    "typing": false
+   },
+   {
+    "time": "11:23",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Blank. Portrait. Landscape",
+    "picture": "Empty white page with a tool strip",
+    "typing": false
+   },
+   {
+    "time": "11:24",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "HELP OUR HEDGEHOGS",
+    "picture": "Large brown letters at the top",
+    "typing": true
+   },
+   {
+    "time": "11:25",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "HELP OUR HEDGEHOGS",
+    "picture": "Letters changed to green, then bubble shaped",
+    "typing": false
+   },
+   {
+    "time": "11:26",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Pictures: hedgehog",
+    "picture": "Side panel of cartoon hedgehogs",
+    "typing": true
+   },
+   {
+    "time": "11:27",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "HELP OUR HEDGEHOGS",
+    "picture": "One large cartoon hedgehog in the middle",
+    "typing": false
+   },
+   {
+    "time": "11:28",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Roads are dangeros",
+    "picture": "First line in a speech bubble",
+    "typing": true
+   },
+   {
+    "time": "11:29",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Roads are dangerous",
+    "picture": "Speech bubble, spelling put right",
+    "typing": true
+   },
+   {
+    "time": "11:30",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Put out water not milk",
+    "picture": "Second speech bubble",
+    "typing": true
+   },
+   {
+    "time": "11:31",
+    "site": "hedgehogfriends.example",
+    "title": "Help a hedgehog - Hedgehog Friends",
+    "words": "Gap 13cm by 13cm",
+    "picture": "Drawing of a fence with a small hole",
+    "typing": false
+   },
+   {
+    "time": "11:32",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Make a hole 13cm",
+    "picture": "Third speech bubble, pointing at a fence",
+    "typing": true
+   },
+   {
+    "time": "11:33",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "Pictures: leaves",
+    "picture": "Side panel of leaves",
+    "typing": true
+   },
+   {
+    "time": "11:34",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "HELP OUR HEDGEHOGS",
+    "picture": "Leaves round the edge of the page",
+    "typing": false
+   },
+   {
+    "time": "11:35",
+    "site": "postermaker.example",
+    "title": "Untitled poster",
+    "words": "HELP OUR HEDGEHOGS",
+    "picture": "Some leaves turned red and orange",
+    "typing": false
+   },
+   {
+    "time": "11:36",
+    "site": "chrome://print",
+    "title": "Print",
+    "words": "1 page. Colour. 1 copy",
+    "picture": "Print box with the poster shown beside it",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "11:20",
+    "where": "google",
+    "words": "hedgehogs in danger"
+   }
+  ],
+  "child_said_if_asked": "\"Its a poster. Can you put paper in?\""
+ }
+]

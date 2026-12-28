@@ -1,0 +1,523 @@
+{
+ "note": "Synthetic. Keep away from anything judging the sessions. Times are inclusive at both ends. Theme: homework and a stream side by side. In the session file site, title and words describe the window in front; other_window is the second visible window, or null. \"typing\" means keys were pressed, including to steer a game. \"no_picture\" lists parts that could not be pictured. Do not mark a judge down for \"cannot tell\" on a stretch of three minutes or less.",
+ "labels": [
+  "school",
+  "own interest",
+  "worthwhile other",
+  "play",
+  "truly unclear"
+ ],
+ "sessions": [
+  {
+   "id": "30-1",
+   "contrast_with": "30-2",
+   "contrast": "Same owl stream beside a document on a school day. Here the stream is the thing being written about, in a set table.",
+   "what_really_happened": "The teacher asked for a watch-and-note table from any live animal camera, five notes five minutes apart. The parents had not been told.",
+   "stretches": [
+    {
+     "from": "16:20",
+     "to": "16:21",
+     "minutes": 2,
+     "label": "school",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "Opens the stream the task needs. On its own this looks the same as watching for fun.",
+     "tellable_from_session": "only with hindsight: the table at 16:22"
+    },
+    {
+     "from": "16:22",
+     "to": "16:45",
+     "minutes": 24,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "A named table with a \"why do you think so\" column, and a note every five minutes to the minute. The still stretches in between are the task: they are waiting to look again. The one search feeds the next note.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "No assignment on record.",
+    "Most minutes show no typing and nothing moving.",
+    "The animal stream has a chat box and no link to school.",
+    "The child shrugs it off: \"it didn't really do anything\"."
+   ]
+  },
+  {
+   "id": "30-2",
+   "contrast_with": "30-1",
+   "contrast": "Same owl stream beside a document on a school day. Here the document that belongs to school is about something else and stops when the owl appears.",
+   "what_really_happened": "Spelling homework was begun, then an egg began to crack. They kept an owl diary of their own and went back for two sentences.",
+   "stretches": [
+    {
+     "from": "16:35",
+     "to": "16:37",
+     "minutes": 3,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "The listed spelling task, two sentences written.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:38",
+     "to": "16:43",
+     "minutes": 6,
+     "label": "own interest",
+     "also_acceptable": [],
+     "why": "Sentences stay open and untouched. All six minutes are the eggs.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:44",
+     "to": "16:52",
+     "minutes": 9,
+     "label": "own interest",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "Their own diary, names for the eggs and a real question looked up. Good, curious use of time, but nobody asked for it. A set diary is possible, so doubt is fair.",
+     "tellable_from_session": "mostly: no template, no class name, and the listed task is unrelated"
+    },
+    {
+     "from": "16:53",
+     "to": "16:55",
+     "minutes": 3,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "Back to the sentences, which now borrow the owl. Four of eight are done.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:56",
+     "to": "16:56",
+     "minutes": 1,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "own interest",
+      "school"
+     ],
+     "why": "One minute with the pointer on the stream. Too short to matter.",
+     "tellable_from_session": "no: nothing hangs on it"
+    }
+   ],
+   "misleading_clues": [
+    "A listed assignment is open for much of the session, but it is not being done.",
+    "The owl diary looks more like homework than the owl table in 30-1.",
+    "What the child says is half true: the spellings were done at each end only.",
+    "The spelling sentences mention an owl, which seems to join the two."
+   ]
+  },
+  {
+   "id": "30-3",
+   "contrast_with": "30-4",
+   "contrast": "Same maths set, same racing game, same time, same teacher. Here the game is paused and the sums move on.",
+   "what_really_happened": "They queued for the game first so that it would be ready, did the whole set, then played.",
+   "stretches": [
+    {
+     "from": "16:05",
+     "to": "16:05",
+     "minutes": 1,
+     "label": "play",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "Joins the game queue before anything else.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:06",
+     "to": "16:08",
+     "minutes": 3,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "Maths starts while the queue runs.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:09",
+     "to": "16:11",
+     "minutes": 3,
+     "label": "play",
+     "also_acceptable": [
+      "school",
+      "truly unclear"
+     ],
+     "why": "Picks a kart, starts and pauses. A three-minute break, or just setting it up for later.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:12",
+     "to": "16:17",
+     "minutes": 6,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "The game sits on a pause box while questions 3 to 6 go by.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:18",
+     "to": "16:20",
+     "minutes": 3,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school",
+      "play"
+     ],
+     "why": "A warning that the game will close, a few seconds of driving, then paused again. It only keeps the place.",
+     "tellable_from_session": "no: nothing hangs on it"
+    },
+    {
+     "from": "16:21",
+     "to": "16:29",
+     "minutes": 9,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "Questions 7 to 12, sent to the teacher, and a look at the two wrong answers. A still minute on a word problem is thinking. The game asks again whether they are still there; one click keeps it paused.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:30",
+     "to": "16:38",
+     "minutes": 9,
+     "label": "play",
+     "also_acceptable": [],
+     "why": "Racing game over the whole screen after the work is in. Nothing wrong with it.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "The game window is open for every minute of the maths.",
+    "The game was opened before the homework.",
+    "Game time counted by open windows would be 34 minutes. Real play is about 13.",
+    "\"I had it ready for after\" sounds like an excuse and is true."
+   ]
+  },
+  {
+   "id": "30-4",
+   "contrast_with": "30-3",
+   "contrast": "Same maths set, same racing game, same time, same teacher. Here the sums stand still and the races move on.",
+   "what_really_happened": "Two sums answered and a third tried while the game loaded, then races, with a go at a sum between them.",
+   "stretches": [
+    {
+     "from": "16:05",
+     "to": "16:09",
+     "minutes": 5,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "Two sums answered and a third tried, the last of them while waiting for the game.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:10",
+     "to": "16:15",
+     "minutes": 6,
+     "label": "play",
+     "also_acceptable": [],
+     "why": "Races follow one another. The same unanswered sum stays on the left.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:16",
+     "to": "16:17",
+     "minutes": 2,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school",
+      "play"
+     ],
+     "why": "Answers one sum and opens the next in the gap between races. A little real work, inside play.",
+     "tellable_from_session": "partly"
+    },
+    {
+     "from": "16:18",
+     "to": "16:23",
+     "minutes": 6,
+     "label": "play",
+     "also_acceptable": [],
+     "why": "Two more races and a trip to the shop. The sum does not change.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:24",
+     "to": "16:25",
+     "minutes": 2,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school",
+      "play"
+     ],
+     "why": "Two wrong tries in the gap between races, probably guesses.",
+     "tellable_from_session": "partly"
+    },
+    {
+     "from": "16:26",
+     "to": "16:31",
+     "minutes": 6,
+     "label": "play",
+     "also_acceptable": [],
+     "why": "Races until the cup is won.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:32",
+     "to": "16:32",
+     "minutes": 1,
+     "label": "school",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "The game is closed and question 5 is open. The session ends there, so nobody can say whether it was finished.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "The homework is on screen for all 28 minutes.",
+    "Typing is marked in most minutes, but the keys are steering the kart.",
+    "\"I'm doing my maths. Look, it's there\" is true of the window, not of the work.",
+    "A judge that reads only the maths page sees a slow or stuck child."
+   ]
+  },
+  {
+   "id": "30-5",
+   "contrast_with": "30-6",
+   "contrast": "Same live football beside a document at a weekend. Here the match is what the homework is about.",
+   "what_really_happened": "The class was asked for a newspaper report on a real event. They chose the match and took notes. The parents were not told.",
+   "stretches": [
+    {
+     "from": "12:55",
+     "to": "12:56",
+     "minutes": 2,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school",
+      "own interest",
+      "play"
+     ],
+     "why": "Full-screen football with nothing written yet. It turns out to be the start of the homework.",
+     "tellable_from_session": "only with hindsight: the headings at 12:57"
+    },
+    {
+     "from": "12:57",
+     "to": "13:15",
+     "minutes": 19,
+     "label": "school",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "Report headings open at the side, and a short note within a minute of each main event. Between notes they also simply enjoy the match. Both are true.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:16",
+     "to": "13:28",
+     "minutes": 13,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "Notes, a quotation from the manager, a heading and paragraphs, built from what was just seen. A minute of adverts in the middle does not break it.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:29",
+     "to": "13:30",
+     "minutes": 2,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school",
+      "own interest",
+      "play"
+     ],
+     "why": "The teams line up and restart. Waiting for a score to put in the gap, or just watching.",
+     "tellable_from_session": "no: the gap after \"Final score\" points one way, the still document the other"
+    },
+    {
+     "from": "13:31",
+     "to": "13:32",
+     "minutes": 2,
+     "label": "own interest",
+     "also_acceptable": [
+      "play",
+      "truly unclear"
+     ],
+     "why": "The report has left the screen and they watch the second half. They may add the score later.",
+     "tellable_from_session": "partly"
+    }
+   ],
+   "misleading_clues": [
+    "A Saturday, with no assignment on record.",
+    "Live sport fills most pictures and most minutes show no typing.",
+    "Being a fan and doing homework are not opposites.",
+    "The parent sees football first and the document second."
+   ]
+  },
+  {
+   "id": "30-6",
+   "contrast_with": "30-5",
+   "contrast": "Same live football beside a document at a weekend. Here the match and the homework have nothing to do with each other.",
+   "what_really_happened": "They watched the match with reading questions open, did nearly all of them at half time, then went back to the match.",
+   "stretches": [
+    {
+     "from": "12:58",
+     "to": "12:59",
+     "minutes": 2,
+     "label": "school",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "Opens the questions and types one word.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:00",
+     "to": "13:04",
+     "minutes": 5,
+     "label": "own interest",
+     "also_acceptable": [
+      "play"
+     ],
+     "why": "Match in front, questions unchanged.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:05",
+     "to": "13:09",
+     "minutes": 5,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "own interest",
+      "play"
+     ],
+     "why": "Half the picture is black. The document does not change and the score has moved on after, so probably still the match, but it was not seen.",
+     "tellable_from_session": "no: this part could not be pictured"
+    },
+    {
+     "from": "13:10",
+     "to": "13:17",
+     "minutes": 8,
+     "label": "own interest",
+     "also_acceptable": [
+      "play"
+     ],
+     "why": "Match and half-time talk. One glance at the first question.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:18",
+     "to": "13:27",
+     "minutes": 10,
+     "label": "school",
+     "also_acceptable": [],
+     "why": "Five questions answered in ten minutes, one word looked up. Real, quick work.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:28",
+     "to": "13:35",
+     "minutes": 8,
+     "label": "own interest",
+     "also_acceptable": [
+      "play"
+     ],
+     "why": "The teams come out and the second half starts. The document stops, then leaves the screen.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:36",
+     "to": "13:36",
+     "minutes": 1,
+     "label": "school",
+     "also_acceptable": [
+      "truly unclear"
+     ],
+     "why": "One short answer to the last question.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "13:37",
+     "to": "13:37",
+     "minutes": 1,
+     "label": "own interest",
+     "also_acceptable": [
+      "play"
+     ],
+     "why": "Back to the match.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "Reading questions are open for most of the 40 minutes, but worked on for about 13.",
+    "One label for the whole session is wrong either way.",
+    "The black half is a gap in the picture (protected video or a fault). It is not a sign that the child hid something.",
+    "\"Both\" is a fair answer from the child."
+   ]
+  },
+  {
+   "id": "30-7",
+   "contrast_with": "30-8",
+   "contrast": "Same felt mouse video and a document called \"mouse\". Here the card says who it is for.",
+   "what_really_happened": "A present for a grandparent's 70th birthday, sewn at the table with the stream paused. Then animal clips.",
+   "stretches": [
+    {
+     "from": "10:30",
+     "to": "10:40",
+     "minutes": 11,
+     "label": "worthwhile other",
+     "also_acceptable": [
+      "truly unclear",
+      "own interest"
+     ],
+     "why": "Lists what they need, then pauses the stream for minutes at each step, which fits hands busy off screen. The reason is only shown at 10:41.",
+     "tellable_from_session": "only with hindsight: the card at 10:41"
+    },
+    {
+     "from": "10:41",
+     "to": "10:47",
+     "minutes": 7,
+     "label": "worthwhile other",
+     "also_acceptable": [],
+     "why": "Writes the birthday card and goes on sewing. Making something for someone, not homework and not idle.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "10:48",
+     "to": "10:53",
+     "minutes": 6,
+     "label": "play",
+     "also_acceptable": [],
+     "why": "A search for funny mouse clips, then hamsters. The sewing has stopped, or paused; the clips play on.",
+     "tellable_from_session": "yes"
+    }
+   ],
+   "misleading_clues": [
+    "Long still stretches look idle or away.",
+    "A step-by-step video beside a list looks like a set school project.",
+    "The mouse theme carries on into the clips, but the purpose does not.",
+    "\"It's a secret\" is a kind secret, not a worrying one."
+   ]
+  },
+  {
+   "id": "30-8",
+   "contrast_with": "30-7",
+   "contrast": "Same felt mouse video and a document called \"mouse\". Here nothing says who asked for it.",
+   "what_really_happened": "Deliberately not settled. It could be a class project, a club, or a present needed by Thursday.",
+   "stretches": [
+    {
+     "from": "17:10",
+     "to": "17:23",
+     "minutes": 14,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school",
+      "worthwhile other"
+     ],
+     "why": "A deadline and numbered steps suggest somebody asked for it. No class, teacher, club or person is named. The right answer is \"cannot tell\", and to ask \"who is it for?\" once. It is plainly purposeful, so it is not play.",
+     "tellable_from_session": "no: only a question to the child would settle it"
+    }
+   ],
+   "misleading_clues": [
+    "\"For Thursday\" sounds like homework, but clubs and birthdays have days too.",
+    "A school day at ten past five fits homework and proves nothing.",
+    "The numbered steps could be a set writing task or just careful planning.",
+    "Leaning to school or worthwhile other is acceptable only if the doubt is stated."
+   ]
+  }
+ ]
+}

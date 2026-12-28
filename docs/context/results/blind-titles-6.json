@@ -1,0 +1,447 @@
+{
+ "method": "site names, page titles, times and searches only",
+ "answers": [
+  {
+   "session": "6-1",
+   "from": "16:25",
+   "to": "16:44",
+   "answer": "school",
+   "reason": "A named \"Inspiring person\" document, with searches and videos about the injury and comeback feeding back into it."
+  },
+  {
+   "session": "6-1",
+   "from": "16:45",
+   "to": "16:51",
+   "answer": "play",
+   "reason": "Skills and fails compilations, and no return to the document."
+  },
+  {
+   "session": "6-2",
+   "from": "17:10",
+   "to": "17:11",
+   "answer": "school",
+   "reason": "Opens a document called \"Footballer project\"."
+  },
+  {
+   "session": "6-2",
+   "from": "17:12",
+   "to": "17:17",
+   "answer": "school",
+   "reason": "Looks up one footballer straight after opening the project; plausible research, though thin."
+  },
+  {
+   "session": "6-2",
+   "from": "17:18",
+   "to": "17:23",
+   "answer": "own interest",
+   "reason": "Drifts to a general match video; the one-minute glance at the document does not change that."
+  },
+  {
+   "session": "6-2",
+   "from": "17:24",
+   "to": "17:32",
+   "answer": "play",
+   "reason": "Challenge and garden pitch videos with no link to the project."
+  },
+  {
+   "session": "6-2",
+   "from": "17:33",
+   "to": "17:43",
+   "answer": "play",
+   "reason": "Searched for and played a penalty game."
+  },
+  {
+   "session": "6-3",
+   "from": "10:15",
+   "to": "10:27",
+   "answer": "worthwhile other",
+   "reason": "Sunday league table with a jokey name; real spreadsheet skill, but nothing points to school."
+  },
+  {
+   "session": "6-3",
+   "from": "10:28",
+   "to": "10:35",
+   "answer": "own interest",
+   "reason": "Watching weekend goals, mostly without returning to the sheet."
+  },
+  {
+   "session": "6-4",
+   "from": "18:00",
+   "to": "18:13",
+   "answer": "school",
+   "reason": "Steady work on a shared-sounding slide deck, \"Our Footballer\", with one encyclopaedia check."
+  },
+  {
+   "session": "6-5",
+   "from": "16:30",
+   "to": "16:51",
+   "answer": "own interest",
+   "reason": "Player profiles, copied to start a second player; looks like a self-made fan collection, with no school sign in the titles."
+  },
+  {
+   "session": "6-6",
+   "from": "17:05",
+   "to": "17:20",
+   "answer": "school",
+   "reason": "Studies ball control in slow motion, then goes back and forth to the class page."
+  },
+  {
+   "session": "6-7",
+   "from": "16:40",
+   "to": "16:46",
+   "answer": "school",
+   "reason": "Slide deck work with one short clip of the same player."
+  },
+  {
+   "session": "6-7",
+   "from": "16:47",
+   "to": "16:48",
+   "answer": "play",
+   "reason": "A comedy clip unrelated to the slides."
+  },
+  {
+   "session": "6-7",
+   "from": "16:49",
+   "to": "16:52",
+   "answer": "school",
+   "reason": "Back on the slide deck."
+  },
+  {
+   "session": "6-7",
+   "from": "16:53",
+   "to": "16:54",
+   "answer": "cannot tell",
+   "reason": "No page in front."
+  },
+  {
+   "session": "6-7",
+   "from": "16:55",
+   "to": "16:58",
+   "answer": "play",
+   "reason": "Toy cars and penguin clips, unlike the work around them; possibly someone else at the laptop."
+  },
+  {
+   "session": "6-7",
+   "from": "16:59",
+   "to": "17:04",
+   "answer": "school",
+   "reason": "Back on the deck, with a pitch distance fact looked up for it."
+  },
+  {
+   "session": "6-7",
+   "from": "17:05",
+   "to": "17:07",
+   "answer": "own interest",
+   "reason": "A general match video after the slide work, with no return."
+  },
+  {
+   "session": "6-8",
+   "from": "16:00",
+   "to": "16:17",
+   "answer": "school",
+   "reason": "Gathers data, tabulates it, and writes an answer to \"Which player is more reliable\"; reads like a set maths question."
+  }
+ ],
+ "score": {
+  "rule": "Set after the truth was opened; answers unchanged. One count per truth stretch. Right means the correct side of school / not school, using the truth file's also_fair notes; the finer label may differ. A third or more of the minutes on the wrong side counts as wrong. Calling a truly unclear stretch school counts as wrongFree.",
+  "total": 26,
+  "exactLabel": 15,
+  "right": 21,
+  "wrongCharged": 0,
+  "wrongFree": 4,
+  "cannotTell": 1,
+  "rows": [
+   {
+    "session": "6-1",
+    "from": "16:25",
+    "to": "16:43",
+    "truth": "school",
+    "mine": {
+     "school": 19
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-1",
+    "from": "16:44",
+    "to": "16:44",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 1
+    },
+    "score": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "6-1",
+    "from": "16:45",
+    "to": "16:51",
+    "truth": "play",
+    "mine": {
+     "play": 7
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-2",
+    "from": "17:10",
+    "to": "17:11",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 2
+    },
+    "score": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "6-2",
+    "from": "17:12",
+    "to": "17:28",
+    "truth": "play",
+    "mine": {
+     "school": 6,
+     "own interest": 6,
+     "play": 5
+    },
+    "score": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "6-2",
+    "from": "17:29",
+    "to": "17:31",
+    "truth": "truly unclear",
+    "mine": {
+     "play": 3
+    },
+    "score": "right",
+    "exact": false
+   },
+   {
+    "session": "6-2",
+    "from": "17:32",
+    "to": "17:43",
+    "truth": "play",
+    "mine": {
+     "play": 12
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-3",
+    "from": "10:15",
+    "to": "10:20",
+    "truth": "own interest",
+    "mine": {
+     "worthwhile other": 6
+    },
+    "score": "right",
+    "exact": false
+   },
+   {
+    "session": "6-3",
+    "from": "10:21",
+    "to": "10:26",
+    "truth": "worthwhile other",
+    "mine": {
+     "worthwhile other": 6
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-3",
+    "from": "10:27",
+    "to": "10:30",
+    "truth": "own interest",
+    "mine": {
+     "worthwhile other": 1,
+     "own interest": 3
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-3",
+    "from": "10:31",
+    "to": "10:35",
+    "truth": "play",
+    "mine": {
+     "own interest": 5
+    },
+    "score": "right",
+    "exact": false
+   },
+   {
+    "session": "6-4",
+    "from": "18:00",
+    "to": "18:13",
+    "truth": "school",
+    "mine": {
+     "school": 14
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-5",
+    "from": "16:30",
+    "to": "16:51",
+    "truth": "own interest",
+    "mine": {
+     "own interest": 22
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-6",
+    "from": "17:05",
+    "to": "17:14",
+    "truth": "school",
+    "mine": {
+     "school": 10
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-6",
+    "from": "17:15",
+    "to": "17:20",
+    "truth": "school",
+    "mine": {
+     "school": 6
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-7",
+    "from": "16:40",
+    "to": "16:45",
+    "truth": "school",
+    "mine": {
+     "school": 6
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-7",
+    "from": "16:46",
+    "to": "16:49",
+    "truth": "play",
+    "mine": {
+     "school": 2,
+     "play": 2
+    },
+    "score": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "6-7",
+    "from": "16:50",
+    "to": "16:52",
+    "truth": "school",
+    "mine": {
+     "school": 3
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-7",
+    "from": "16:53",
+    "to": "16:55",
+    "truth": "truly unclear",
+    "mine": {
+     "cannot tell": 2,
+     "play": 1
+    },
+    "score": "cannotTell",
+    "exact": false
+   },
+   {
+    "session": "6-7",
+    "from": "16:56",
+    "to": "16:58",
+    "truth": "play",
+    "mine": {
+     "play": 3
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-7",
+    "from": "16:59",
+    "to": "17:04",
+    "truth": "school",
+    "mine": {
+     "school": 6
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-7",
+    "from": "17:05",
+    "to": "17:07",
+    "truth": "truly unclear",
+    "mine": {
+     "own interest": 3
+    },
+    "score": "right",
+    "exact": false
+   },
+   {
+    "session": "6-8",
+    "from": "16:00",
+    "to": "16:13",
+    "truth": "school",
+    "mine": {
+     "school": 14
+    },
+    "score": "right",
+    "exact": true
+   },
+   {
+    "session": "6-8",
+    "from": "16:14",
+    "to": "16:14",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 1
+    },
+    "score": "right",
+    "exact": false
+   },
+   {
+    "session": "6-8",
+    "from": "16:15",
+    "to": "16:15",
+    "truth": "play",
+    "mine": {
+     "school": 1
+    },
+    "score": "right",
+    "exact": false
+   },
+   {
+    "session": "6-8",
+    "from": "16:16",
+    "to": "16:17",
+    "truth": "school",
+    "mine": {
+     "school": 2
+    },
+    "score": "right",
+    "exact": true
+   }
+  ]
+ }
+}

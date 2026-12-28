@@ -1,0 +1,25 @@
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -54,6 +54,22 @@
+   await l.pass(30, { kill: true });
+   expect(l.server.minutes.length).toBeGreaterThanOrEqual(29);
+   expect(spaces(l).every((s) => Math.abs(s - 60) < 5)).toBe(true);
++});
++
++it('leaves one note for each fault when two take turns for half an hour, at its newest time, and keeps the first cause', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.chrome.capture = async () => { throw new Error('No graphics'); };
++  await l.pass(1);
++  l.chrome.capture = async () => 'QUJD';
++  let turn = 0;
++  Object.assign(l.server, { fetch: async () => new Response('Not our server', { status: turn++ % 2 ? 502 : 503 }) });
++  await l.pass(30, { kill: true });
++  const notes = l.saved.problems.map((p) => p.what);
++  expect(notes).toHaveLength(3);
++  expect(notes[0]).toContain('could not take a picture');
++  expect(notes.slice(1).map((n) => /HTTP (\d+)/.exec(n)?.[1]).toSorted()).toEqual(['502', '503']);
++  expect(l.time - l.saved.problems[2]!.at).toBeLessThan(60_000);
+ });
+ 
+ it('says asleep and locked are not in use, and starts again within a minute, with no burst', async () => {

@@ -1,0 +1,49 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -183,6 +183,13 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++## Before you rely on the limits (0.2)
++
++Once a child has limits, on the parent page:
++
++- **List the homework sites.** Under **Homework and other sites**, choose **See and change the list**. Add each site that is only for school, as **Homework**. It then never uses fun time, whatever is on it, so do not list one that is also for fun, such as YouTube. Google's own homework pages are there already.
++- **Add the days off, and again each school year.** In each child's limits, under **Days with no school**, add the half terms, holidays, bank holidays and training days, then save. Any other weekday counts as a school day.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+--- a/contract/src/rules.ts
++++ b/contract/src/rules.ts
+@@ -14,7 +14,7 @@
+   terms: z.array(Dates).max(20),
+   /** Half terms, bank holidays, training days. */
+   daysOff: z.array(z.object({ name: ShortText, dates: Dates })).max(60),
+-  /** After this, Monday to Friday count as school days. Warn the parents 60 days before. */
++  /** After this, Monday to Friday count as school days. */
+   knownUntil: LocalDate,
+   /** A parent's word for one date, such as a snow day. Beats everything. */
+   chosen: z.array(z.object({ date: LocalDate, type: DayType })).max(100),
+--- a/extension/src/sign.ts
++++ b/extension/src/sign.ts
+@@ -7,7 +7,7 @@
+ export const signs = {
+   on: 'Pictures are on. Click to see them.',
+   off: 'No pictures of this page.',
+-  bad: 'Pictures are not working. It is not your fault.',
++  bad: 'Pictures are not working. It is not your fault. You can tell a grown-up.',
+   new: 'Leftajar is not set up yet. A grown-up can click here.',
+ } as const;
+ 
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -266,6 +266,8 @@
+   expect(l.gaps).toEqual(['failed 10']);
+   expect(l.chrome.badge).toBe('!');
+   expect(l.chrome.title).toBe(signs.bad);
++  // The child may be the only one who sees it. An offer, not a duty: the fault is ours.
++  expect(l.chrome.title).toMatch(/not your fault\. You can tell a grown-up\.$/);
+   await l.pass(1);
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+   expect(JSON.stringify(l.saved.problems)).not.toContain('docs.google');

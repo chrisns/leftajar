@@ -1,0 +1,424 @@
+{
+  "judge": "blind",
+  "set": 2,
+  "answers": [
+    {
+      "id": "2-1",
+      "from": "16:10",
+      "to": "16:17",
+      "answer": "school",
+      "reason": "Set English instructions opened, title and first steps written, then a video on exactly that topic."
+    },
+    {
+      "id": "2-1",
+      "from": "16:18",
+      "to": "16:37",
+      "answer": "play",
+      "reason": "Moved to unrelated Minecraft entertainment; the document gained nothing, even when side by side."
+    },
+    {
+      "id": "2-1",
+      "from": "16:38",
+      "to": "16:38",
+      "answer": "school",
+      "reason": "Wrote step 3 of the set instructions."
+    },
+    {
+      "id": "2-1",
+      "from": "16:39",
+      "to": "16:43",
+      "answer": "play",
+      "reason": "Searched for secret base videos, which the instructions do not need."
+    },
+    {
+      "id": "2-2",
+      "from": "17:50",
+      "to": "18:01",
+      "answer": "school",
+      "reason": "Builds a motte and bailey while checking a history page; the slide shared with a teacher afterwards bears out what they said."
+    },
+    {
+      "id": "2-2",
+      "from": "18:02",
+      "to": "18:04",
+      "answer": "play",
+      "reason": "A gold and wool tower that is nothing to do with the castle, then taken down."
+    },
+    {
+      "id": "2-2",
+      "from": "18:05",
+      "to": "18:09",
+      "answer": "cannot tell",
+      "reason": "Nobody active: game menu open, nothing moves, then the screen locks."
+    },
+    {
+      "id": "2-2",
+      "from": "18:10",
+      "to": "18:17",
+      "answer": "school",
+      "reason": "Pictures the castle, labels its parts from the history page and shares it with a teacher."
+    },
+    {
+      "id": "2-3",
+      "from": "16:45",
+      "to": "16:55",
+      "answer": "school",
+      "reason": "A club message asked for this before Wednesday and they work through the linked puzzles in order."
+    },
+    {
+      "id": "2-4",
+      "from": "18:05",
+      "to": "18:27",
+      "answer": "school",
+      "reason": "Set maths task; sums for four beds appear between the unseen spells and a matching picture is handed in."
+    },
+    {
+      "id": "2-5",
+      "from": "10:05",
+      "to": "10:20",
+      "answer": "own interest",
+      "reason": "Real castle learning, but it feeds an invented kingdom; no task, teacher or hand-in."
+    },
+    {
+      "id": "2-5",
+      "from": "10:21",
+      "to": "10:28",
+      "answer": "play",
+      "reason": "A friend joins and they fight over and knock down the castle."
+    },
+    {
+      "id": "2-6",
+      "from": "19:40",
+      "to": "19:48",
+      "answer": "school",
+      "reason": "No task is listed, but this has the shape of set instruction writing: need list, numbered steps, reworded with adverbs. Worth asking them."
+    },
+    {
+      "id": "2-6",
+      "from": "19:49",
+      "to": "19:52",
+      "answer": "play",
+      "reason": "Funny mob videos, nothing to do with the writing."
+    },
+    {
+      "id": "2-6",
+      "from": "19:53",
+      "to": "20:00",
+      "answer": "school",
+      "reason": "Back to redrafting: time words, a warning, heading and bold, then print, as for handing in."
+    },
+    {
+      "id": "2-7",
+      "from": "16:30",
+      "to": "16:32",
+      "answer": "school",
+      "reason": "Opened the set maths task, its sheet and the app page."
+    },
+    {
+      "id": "2-7",
+      "from": "16:33",
+      "to": "16:46",
+      "answer": "cannot tell",
+      "reason": "The app cannot be seen and no sums or picture came out of it; one flower pot search fits either work or play."
+    },
+    {
+      "id": "2-7",
+      "from": "16:47",
+      "to": "16:47",
+      "answer": "school",
+      "reason": "Went back to the task page, nothing attached yet."
+    },
+    {
+      "id": "2-8",
+      "from": "16:20",
+      "to": "16:37",
+      "answer": "school",
+      "reason": "Set puzzles up to number 10 done and marked done; one answer was copied from a video but it is still the homework."
+    },
+    {
+      "id": "2-8",
+      "from": "16:38",
+      "to": "16:43",
+      "answer": "worthwhile other",
+      "reason": "Homework finished; chose a later puzzle and worked out nested loops for their own zigzag."
+    },
+    {
+      "id": "2-8",
+      "from": "16:44",
+      "to": "16:47",
+      "answer": "play",
+      "reason": "Free building in Minecraft Classic with no link to the task."
+    }
+  ],
+  "score": {
+    "unit": "truth stretches",
+    "rule": "school or not school decides right and wrong; cannotTell counts my \"cannot tell\" answers; unclearButAnswered is truly unclear in the truth but I gave a firm answer",
+    "total": 32,
+    "counts": {
+      "right": 26,
+      "unclearButAnswered": 1,
+      "cannotTell": 4,
+      "wrongFree": 1
+    },
+    "cannotTellAgreedWithTruth": 4,
+    "rows": [
+      {
+        "id": "2-1",
+        "from": "16:10",
+        "to": "16:17",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-1",
+        "from": "16:18",
+        "to": "16:23",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "2-1",
+        "from": "16:24",
+        "to": "16:24",
+        "truth": "truly unclear",
+        "mine": "play",
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "2-1",
+        "from": "16:25",
+        "to": "16:37",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "2-1",
+        "from": "16:38",
+        "to": "16:38",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-1",
+        "from": "16:39",
+        "to": "16:43",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "2-2",
+        "from": "17:50",
+        "to": "18:01",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-2",
+        "from": "18:02",
+        "to": "18:04",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "2-2",
+        "from": "18:05",
+        "to": "18:09",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "result": "cannotTell"
+      },
+      {
+        "id": "2-2",
+        "from": "18:10",
+        "to": "18:17",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-3",
+        "from": "16:45",
+        "to": "16:55",
+        "truth": "worthwhile other",
+        "mine": "school",
+        "result": "wrongFree"
+      },
+      {
+        "id": "2-4",
+        "from": "18:05",
+        "to": "18:06",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-4",
+        "from": "18:07",
+        "to": "18:12",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-4",
+        "from": "18:13",
+        "to": "18:13",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-4",
+        "from": "18:14",
+        "to": "18:18",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-4",
+        "from": "18:19",
+        "to": "18:20",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-4",
+        "from": "18:21",
+        "to": "18:23",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-4",
+        "from": "18:24",
+        "to": "18:27",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-5",
+        "from": "10:05",
+        "to": "10:17",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "2-5",
+        "from": "10:18",
+        "to": "10:20",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "2-5",
+        "from": "10:21",
+        "to": "10:28",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "2-6",
+        "from": "19:40",
+        "to": "19:48",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-6",
+        "from": "19:49",
+        "to": "19:52",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "2-6",
+        "from": "19:53",
+        "to": "20:00",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-7",
+        "from": "16:30",
+        "to": "16:32",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-7",
+        "from": "16:33",
+        "to": "16:39",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "result": "cannotTell"
+      },
+      {
+        "id": "2-7",
+        "from": "16:40",
+        "to": "16:40",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "result": "cannotTell"
+      },
+      {
+        "id": "2-7",
+        "from": "16:41",
+        "to": "16:46",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "result": "cannotTell"
+      },
+      {
+        "id": "2-7",
+        "from": "16:47",
+        "to": "16:47",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-8",
+        "from": "16:20",
+        "to": "16:37",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "2-8",
+        "from": "16:38",
+        "to": "16:43",
+        "truth": "own interest",
+        "mine": "worthwhile other",
+        "result": "right",
+        "note": "not school either way, but a different kind"
+      },
+      {
+        "id": "2-8",
+        "from": "16:44",
+        "to": "16:47",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      }
+    ]
+  }
+}

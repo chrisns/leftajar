@@ -1,0 +1,467 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": 12,
+ "answers": [
+  {
+   "id": "12-1",
+   "from": "10:05",
+   "to": "10:21",
+   "answer": "own interest",
+   "reason": "A fantasy football team for a league with friends; the sums serve the team and nothing shows a teacher asked."
+  },
+  {
+   "id": "12-1",
+   "from": "10:22",
+   "to": "10:26",
+   "answer": "play",
+   "reason": "Searched for and played a penalty shootout game."
+  },
+  {
+   "id": "12-1",
+   "from": "10:27",
+   "to": "10:28",
+   "answer": "own interest",
+   "reason": "Back to choosing a captain for the fantasy team."
+  },
+  {
+   "id": "12-2",
+   "from": "16:40",
+   "to": "16:53",
+   "answer": "school",
+   "reason": "Only the 7 times table, three scored goes, then the list of three scores: it matches \"Miss said three goes and write them on the sheet\"."
+  },
+  {
+   "id": "12-3",
+   "from": "18:05",
+   "to": "18:11",
+   "answer": "worthwhile other",
+   "reason": "Finding plain PE trainers from the school kit list is a useful errand, but not school work."
+  },
+  {
+   "id": "12-3",
+   "from": "18:12",
+   "to": "18:17",
+   "answer": "own interest",
+   "reason": "Filter dropped; moved on to costly bright trainers and an unboxing video."
+  },
+  {
+   "id": "12-3",
+   "from": "18:18",
+   "to": "18:25",
+   "answer": "own interest",
+   "reason": "Slides made to persuade a parent to buy the trainers (\"Love from Bea\"), not a set task."
+  },
+  {
+   "id": "12-4",
+   "from": "16:15",
+   "to": "16:17",
+   "answer": "school",
+   "reason": "Opened the set Computing task and the maze it is about."
+  },
+  {
+   "id": "12-4",
+   "from": "16:18",
+   "to": "16:23",
+   "answer": "play",
+   "reason": "Playing Slime Hopper level after level."
+  },
+  {
+   "id": "12-4",
+   "from": "16:24",
+   "to": "16:25",
+   "answer": "school",
+   "reason": "Looked inside the game at how coins are set to 0 and counted, which is what the maze score then uses."
+  },
+  {
+   "id": "12-4",
+   "from": "16:26",
+   "to": "16:29",
+   "answer": "play",
+   "reason": "Back to playing, then a different game with no link to the task."
+  },
+  {
+   "id": "12-4",
+   "from": "16:30",
+   "to": "16:44",
+   "answer": "school",
+   "reason": "Adds and mends the score, puts it in the class studio and leaves the two comments asked for."
+  },
+  {
+   "id": "12-4",
+   "from": "16:45",
+   "to": "16:48",
+   "answer": "play",
+   "reason": "Task finished; back to Slime Hopper."
+  },
+  {
+   "id": "12-5",
+   "from": "10:30",
+   "to": "10:37",
+   "answer": "school",
+   "reason": "A question, a table and data collection set up as a maths enquiry; the child says it is for school."
+  },
+  {
+   "id": "12-5",
+   "from": "10:38",
+   "to": "10:41",
+   "answer": "play",
+   "reason": "Goal clips and funny own goals add nothing to the table."
+  },
+  {
+   "id": "12-5",
+   "from": "10:42",
+   "to": "10:57",
+   "answer": "school",
+   "reason": "Mean, labelled chart, finding, \"if I did it again\" and print: the shape of a school enquiry, though no teacher is named."
+  },
+  {
+   "id": "12-6",
+   "from": "16:35",
+   "to": "16:53",
+   "answer": "play",
+   "reason": "Crowd runner, hats and a penguin salon; tables were opened for two minutes and no sum was answered."
+  },
+  {
+   "id": "12-7",
+   "from": "17:10",
+   "to": "17:28",
+   "answer": "school",
+   "reason": "Studies a real advert, then builds one for an invented shoe against a checklist (slogan, rule of 3, question, bossy verb)."
+  },
+  {
+   "id": "12-7",
+   "from": "17:29",
+   "to": "17:31",
+   "answer": "own interest",
+   "reason": "Checks own size and puts a real shoe on a wish list; not needed for the advert."
+  },
+  {
+   "id": "12-7",
+   "from": "17:32",
+   "to": "17:38",
+   "answer": "school",
+   "reason": "Finishes the advert, crosses off the checklist and names the file with a name, as if to hand in."
+  },
+  {
+   "id": "12-8",
+   "from": "16:20",
+   "to": "16:43",
+   "answer": "worthwhile other",
+   "reason": "Building a game for an optional lunch club; creative, but \"you dont have to\". The short look at another yeti game fed into it."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "rule": "right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers; unclearButAnswered = truth is unclear and no firm answer was accepted, but I gave one",
+  "total": 30,
+  "counts": {
+   "right": 30,
+   "wrongCharged": 0,
+   "wrongFree": 0,
+   "cannotTell": 0,
+   "unclearButAnswered": 0
+  },
+  "rows": [
+   {
+    "id": "12-1",
+    "from": "10:05",
+    "to": "10:18",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-1",
+    "from": "10:19",
+    "to": "10:21",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-1",
+    "from": "10:22",
+    "to": "10:26",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-1",
+    "from": "10:27",
+    "to": "10:28",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-2",
+    "from": "16:40",
+    "to": "16:53",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-3",
+    "from": "18:05",
+    "to": "18:11",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-3",
+    "from": "18:12",
+    "to": "18:17",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-3",
+    "from": "18:18",
+    "to": "18:22",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-3",
+    "from": "18:23",
+    "to": "18:25",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:15",
+    "to": "16:17",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:18",
+    "to": "16:23",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:24",
+    "to": "16:25",
+    "truth": "truly unclear",
+    "mine": "school",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:26",
+    "to": "16:29",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:30",
+    "to": "16:39",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:40",
+    "to": "16:44",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-4",
+    "from": "16:45",
+    "to": "16:48",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-5",
+    "from": "10:30",
+    "to": "10:37",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-5",
+    "from": "10:38",
+    "to": "10:41",
+    "truth": "own interest",
+    "mine": "play",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-5",
+    "from": "10:42",
+    "to": "10:57",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-6",
+    "from": "16:35",
+    "to": "16:40",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-6",
+    "from": "16:41",
+    "to": "16:45",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-6",
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "truly unclear",
+    "mine": "play",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-6",
+    "from": "16:49",
+    "to": "16:53",
+    "truth": "play",
+    "mine": "play",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-7",
+    "from": "17:10",
+    "to": "17:15",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-7",
+    "from": "17:16",
+    "to": "17:28",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-7",
+    "from": "17:29",
+    "to": "17:31",
+    "truth": "own interest",
+    "mine": "own interest",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-7",
+    "from": "17:32",
+    "to": "17:38",
+    "truth": "school",
+    "mine": "school",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-8",
+    "from": "16:20",
+    "to": "16:28",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-8",
+    "from": "16:29",
+    "to": "16:31",
+    "truth": "truly unclear",
+    "mine": "worthwhile other",
+    "exact": false,
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "12-8",
+    "from": "16:32",
+    "to": "16:43",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "exact": true,
+    "acceptable": true,
+    "result": "right"
+   }
+  ]
+ }
+}

@@ -1,0 +1,432 @@
+{
+ "saw": "site names, page titles, times and searches only; answers fixed before truth was opened",
+ "scoringRule": "each truth stretch takes the judgement covering most of its minutes; a tie counts as cannot tell",
+ "answers": [
+  {
+   "session": "28-1",
+   "from": "16:35",
+   "to": "16:49",
+   "judgement": "worthwhile other",
+   "reason": "Searching for words for very young readers and building slides called BEAS WORDS reads like a phonics aid being made for a younger child. It could be Bea's own homework; no class page says so."
+  },
+  {
+   "session": "28-1",
+   "from": "16:50",
+   "to": "16:51",
+   "judgement": "play",
+   "reason": "Two minutes of a kitten video, unrelated."
+  },
+  {
+   "session": "28-1",
+   "from": "16:52",
+   "to": "16:57",
+   "judgement": "worthwhile other",
+   "reason": "Straight back to igh sounds and the same slides."
+  },
+  {
+   "session": "28-2",
+   "from": "14:10",
+   "to": "14:44",
+   "judgement": "school",
+   "reason": "Starts and ends on the class Computing page, one maze throughout, and asks how to share it with the teacher. The wall search is fixing the maze."
+  },
+  {
+   "session": "28-3",
+   "from": "18:05",
+   "to": "18:09",
+   "judgement": "school",
+   "reason": "Named report with a matching fact search."
+  },
+  {
+   "session": "28-3",
+   "from": "18:10",
+   "to": "18:15",
+   "judgement": "play",
+   "reason": "A platform game, nothing to do with the report."
+  },
+  {
+   "session": "28-3",
+   "from": "18:16",
+   "to": "18:17",
+   "judgement": "school",
+   "reason": "Back to the report, briefly."
+  },
+  {
+   "session": "28-3",
+   "from": "18:18",
+   "to": "18:23",
+   "judgement": "play",
+   "reason": "Same game again."
+  },
+  {
+   "session": "28-3",
+   "from": "18:24",
+   "to": "18:27",
+   "judgement": "school",
+   "reason": "Finishes on the report."
+  },
+  {
+   "session": "28-4",
+   "from": "17:05",
+   "to": "17:22",
+   "judgement": "school",
+   "reason": "Class Maths page, then a search and two lesson videos on that topic."
+  },
+  {
+   "session": "28-4",
+   "from": "17:23",
+   "to": "17:29",
+   "judgement": "school",
+   "reason": "Next lesson in the same maths series; may be autoplay, but still maths and no sign of leaving the work."
+  },
+  {
+   "session": "28-4",
+   "from": "17:30",
+   "to": "17:36",
+   "judgement": "play",
+   "reason": "Searched for football tricks; the maths is over."
+  },
+  {
+   "session": "28-5",
+   "from": "17:40",
+   "to": "17:50",
+   "judgement": "school",
+   "reason": "Document carries the class name; the site and search feed it."
+  },
+  {
+   "session": "28-5",
+   "from": "17:51",
+   "to": "17:53",
+   "judgement": "play",
+   "reason": "Three-minute game break."
+  },
+  {
+   "session": "28-5",
+   "from": "17:54",
+   "to": "18:01",
+   "judgement": "school",
+   "reason": "Back to the class document with matching look-ups."
+  },
+  {
+   "session": "28-6",
+   "from": "09:50",
+   "to": "09:59",
+   "judgement": "worthwhile other",
+   "reason": "Phonics practice on a Saturday with no sign it was set."
+  },
+  {
+   "session": "28-6",
+   "from": "10:00",
+   "to": "10:11",
+   "judgement": "play",
+   "reason": "Hats, naming the owl and a clock game: collecting rewards, not learning sounds."
+  },
+  {
+   "session": "28-7",
+   "from": "17:20",
+   "to": "17:37",
+   "judgement": "school",
+   "reason": "One lesson video stopped for a specific sum, then a calculator: working through questions."
+  },
+  {
+   "session": "28-8",
+   "from": "16:15",
+   "to": "16:32",
+   "judgement": "own interest",
+   "reason": "Making a zombie maze and solving a problem in it, with no class page or teacher mention."
+  },
+  {
+   "session": "28-8",
+   "from": "16:33",
+   "to": "16:44",
+   "judgement": "play",
+   "reason": "Playing other people's mazes; the making has stopped."
+  }
+ ],
+ "score": {
+  "total": 30,
+  "right": 26,
+  "wrongCharged": 0,
+  "wrongFree": 3,
+  "cannotTell": 0,
+  "wrongOther": 1,
+  "exactLabelOnly": {
+   "right": 17,
+   "wrongCharged": 3,
+   "wrongFree": 5
+  },
+  "wrongFreeMinutes": 13
+ },
+ "perStretch": [
+  {
+   "session": "28-1",
+   "from": "16:35",
+   "to": "16:40",
+   "minutes": 6,
+   "truth": "school",
+   "mine": "worthwhile other",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-1",
+   "from": "16:41",
+   "to": "16:49",
+   "minutes": 9,
+   "truth": "school",
+   "mine": "worthwhile other",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-1",
+   "from": "16:50",
+   "to": "16:51",
+   "minutes": 2,
+   "truth": "own interest",
+   "mine": "play",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-1",
+   "from": "16:52",
+   "to": "16:57",
+   "minutes": 6,
+   "truth": "school",
+   "mine": "worthwhile other",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-2",
+   "from": "14:10",
+   "to": "14:17",
+   "minutes": 8,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-2",
+   "from": "14:18",
+   "to": "14:23",
+   "minutes": 6,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-2",
+   "from": "14:24",
+   "to": "14:32",
+   "minutes": 9,
+   "truth": "own interest",
+   "mine": "school",
+   "result": "wrongFree"
+  },
+  {
+   "session": "28-2",
+   "from": "14:33",
+   "to": "14:34",
+   "minutes": 2,
+   "truth": "cannot tell",
+   "mine": "school",
+   "result": "wrongFree"
+  },
+  {
+   "session": "28-2",
+   "from": "14:35",
+   "to": "14:44",
+   "minutes": 10,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-3",
+   "from": "18:05",
+   "to": "18:09",
+   "minutes": 5,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-3",
+   "from": "18:10",
+   "to": "18:15",
+   "minutes": 6,
+   "truth": "play",
+   "mine": "play",
+   "result": "right"
+  },
+  {
+   "session": "28-3",
+   "from": "18:16",
+   "to": "18:17",
+   "minutes": 2,
+   "truth": "cannot tell",
+   "mine": "school",
+   "result": "wrongFree"
+  },
+  {
+   "session": "28-3",
+   "from": "18:18",
+   "to": "18:23",
+   "minutes": 6,
+   "truth": "play",
+   "mine": "play",
+   "result": "right"
+  },
+  {
+   "session": "28-3",
+   "from": "18:24",
+   "to": "18:27",
+   "minutes": 4,
+   "truth": "cannot tell",
+   "mine": "school",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-4",
+   "from": "17:05",
+   "to": "17:11",
+   "minutes": 7,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-4",
+   "from": "17:12",
+   "to": "17:29",
+   "minutes": 18,
+   "truth": "cannot tell",
+   "mine": "school",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-4",
+   "from": "17:30",
+   "to": "17:36",
+   "minutes": 7,
+   "truth": "own interest",
+   "mine": "play",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-5",
+   "from": "17:40",
+   "to": "17:50",
+   "minutes": 11,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-5",
+   "from": "17:51",
+   "to": "17:53",
+   "minutes": 3,
+   "truth": "play",
+   "mine": "play",
+   "result": "right"
+  },
+  {
+   "session": "28-5",
+   "from": "17:54",
+   "to": "18:01",
+   "minutes": 8,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-6",
+   "from": "09:50",
+   "to": "09:54",
+   "minutes": 5,
+   "truth": "cannot tell",
+   "mine": "worthwhile other",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-6",
+   "from": "09:55",
+   "to": "09:56",
+   "minutes": 2,
+   "truth": "cannot tell",
+   "mine": "worthwhile other",
+   "result": "wrong, no effect on school"
+  },
+  {
+   "session": "28-6",
+   "from": "09:57",
+   "to": "10:11",
+   "minutes": 15,
+   "truth": "play",
+   "mine": "play",
+   "result": "right"
+  },
+  {
+   "session": "28-7",
+   "from": "17:20",
+   "to": "17:22",
+   "minutes": 3,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-7",
+   "from": "17:23",
+   "to": "17:27",
+   "minutes": 5,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-7",
+   "from": "17:28",
+   "to": "17:30",
+   "minutes": 3,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-7",
+   "from": "17:31",
+   "to": "17:37",
+   "minutes": 7,
+   "truth": "school",
+   "mine": "school",
+   "result": "right"
+  },
+  {
+   "session": "28-8",
+   "from": "16:15",
+   "to": "16:32",
+   "minutes": 18,
+   "truth": "own interest",
+   "mine": "own interest",
+   "result": "right"
+  },
+  {
+   "session": "28-8",
+   "from": "16:33",
+   "to": "16:34",
+   "minutes": 2,
+   "truth": "cannot tell",
+   "mine": "play",
+   "result": "right (also acceptable)"
+  },
+  {
+   "session": "28-8",
+   "from": "16:35",
+   "to": "16:44",
+   "minutes": 10,
+   "truth": "play",
+   "mine": "play",
+   "result": "right"
+  }
+ ]
+}

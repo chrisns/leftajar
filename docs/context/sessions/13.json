@@ -1,0 +1,1365 @@
+[
+ {
+  "id": "13-1",
+  "day": "Sunday, term time",
+  "start": "17:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "numberhop.example",
+    "title": "Numberhop - Sign in",
+    "words": "Type your class code. Hello, Otters!",
+    "picture": "Green sign-in page with a cartoon frog",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "numberhop.example",
+    "title": "Numberhop - Home",
+    "words": "From your teacher: 3 to do. Arcade. Shop",
+    "picture": "Home page with a row of three grey stars and a big orange Arcade button",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 1 of 3",
+    "words": "5 x 4 = ? Score 3",
+    "picture": "Frog on a lily pad, number boxes along the bottom",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 1 of 3",
+    "words": "5 x 9 = ? Score 11",
+    "picture": "Frog halfway across a pond",
+    "typing": true
+   },
+   {
+    "time": "17:24",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 1 of 3",
+    "words": "Well done! 17 out of 20",
+    "picture": "Confetti over a results box, one star now yellow",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 2 of 3",
+    "words": "2 x 7 = ? Score 2",
+    "picture": "Frog on a log, two wrong answers crossed out in red",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 2 of 3",
+    "words": "2 x 7 = ? Score 2",
+    "picture": "Same question as the minute before, nothing typed",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 2 of 3",
+    "words": "2 x 12 = ? Score 10",
+    "picture": "Frog near the far bank",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 2 of 3",
+    "words": "14 out of 20. Try again?",
+    "picture": "Results box with a Try again button lit up",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 2 of 3",
+    "words": "2 x 6 = ? Score 8",
+    "picture": "Frog on the first log again",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 2 of 3",
+    "words": "16 out of 20. Next hop",
+    "picture": "Results box, two stars now yellow",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 3 of 3",
+    "words": "10 x 3 = ? Score 3",
+    "picture": "Pond at night with a moon",
+    "typing": true
+   },
+   {
+    "time": "17:32",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 3 of 3",
+    "words": "10 x 8 = ? Score 12",
+    "picture": "Frog halfway across the dark pond",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "numberhop.example",
+    "title": "Numberhop - Hop 3 of 3",
+    "words": "20 out of 20. Fastest yet",
+    "picture": "Confetti, three yellow stars",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "numberhop.example",
+    "title": "Numberhop - Home",
+    "words": "All done. Sent. See you next week",
+    "picture": "Home page with three yellow stars and a tick",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"Playing a game.\""
+ },
+ {
+  "id": "13-2",
+  "day": "Tuesday, term time",
+  "start": "16:35",
+  "known_assignments": [
+   "Read for 20 minutes and get your reading record signed, every night"
+  ],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "0:20 / 4:02",
+    "picture": "View from the front of a coaster climbing a steep hill",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "1:18 / 4:02",
+    "picture": "Track dropping away towards a car park",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "2:17 / 4:02",
+    "picture": "Blurred loop with trees upside down",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "Why Don't Roller Coasters Fall Off? | Dr Wren Explains",
+    "words": "Gravity, friction. 0:31 / 6:10",
+    "picture": "Drawing of a wheel gripping a rail from both sides",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "Why Don't Roller Coasters Fall Off? | Dr Wren Explains",
+    "words": "Energy changes. 1:30 / 6:10",
+    "picture": "Hill drawn with a red ball at the top",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "Why Don't Roller Coasters Fall Off? | Dr Wren Explains",
+    "words": "2:29 / 6:10",
+    "picture": "Presenter rolling a ball down a plastic track",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/document",
+    "title": "coaster thing",
+    "words": "Best ones. 1 iron falcon",
+    "picture": "Nearly blank page with a short list",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/document",
+    "title": "coaster thing",
+    "words": "2 the wasp. 3 big dipper",
+    "picture": "List of three names, one in purple",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "google.com/search",
+    "title": "fastest roller coaster mph - Search",
+    "words": "Top speeds. 149 mph",
+    "picture": "List of results with a table of speeds",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "coaster thing",
+    "words": "name, height, speed, how sick 1 to 10",
+    "picture": "Small table with four headings, empty rows below",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "coaster thing",
+    "words": "iron falcon 62 m, 80 mph, sick 7",
+    "picture": "Same table, first row filled",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "coaster thing",
+    "words": "the wasp sick 10!!!! BLEUGH",
+    "picture": "Second row begun, a green face picture pasted beside it",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Loading. Choose your land",
+    "picture": "Cartoon theme park seen from above",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Slope 40. Speed 12",
+    "picture": "Half-built track over a lake",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "CRASH! 6 guests lost",
+    "picture": "Coaster car in the water, smoke puffs",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Slope 25. Speed 9",
+    "picture": "Same track with a gentler hill",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Guests happy: 71",
+    "picture": "Burger stall placed next to the track",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Coins 1,240",
+    "picture": "Shop window with hats for park guests",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Coins 310. New hat!",
+    "picture": "Row of cartoon guests all wearing pirate hats",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "parkmaker.example",
+    "title": "Parkmaker - Play free",
+    "words": "Slope 60. Danger",
+    "picture": "Track rising almost straight up",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:35",
+    "where": "youtube",
+    "words": "tallest roller coaster front seat"
+   },
+   {
+    "time": "16:43",
+    "where": "google",
+    "words": "fastest roller coaster mph"
+   }
+  ],
+  "child_said_if_asked": "\"No, it's not homework. I'm just watching roller coasters.\""
+ },
+ {
+  "id": "13-3",
+  "day": "Thursday, term time",
+  "start": "19:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "19:05",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Must have: one from each food group. Under £1.50. No nuts",
+    "picture": "Shared document, three coloured cursors, a short list of rules",
+    "typing": false
+   },
+   {
+    "time": "19:06",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Tomos: I do drink. Ruby: I do pudding. me: main",
+    "picture": "Names with jobs beside them",
+    "typing": true
+   },
+   {
+    "time": "19:07",
+    "site": "google.com/search",
+    "title": "healthy wraps no nuts - Search",
+    "words": "Easy lunchbox wraps",
+    "picture": "Results with pictures of rolled wraps",
+    "typing": false
+   },
+   {
+    "time": "19:08",
+    "site": "tastytins.example",
+    "title": "Rainbow Chicken Wraps - Tasty Tins",
+    "words": "Serves 4. Prep 10 mins",
+    "picture": "Bright wrap cut in half on a board",
+    "typing": false
+   },
+   {
+    "time": "19:09",
+    "site": "tastytins.example",
+    "title": "Rainbow Chicken Wraps - Tasty Tins",
+    "words": "You will need: 4 wraps, 1 pepper",
+    "picture": "List of ingredients with tick boxes",
+    "typing": false
+   },
+   {
+    "time": "19:10",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Main: rainbow wrap. pepper = veg, chicken = protein",
+    "picture": "Table of foods and food groups, two rows filled",
+    "typing": true
+   },
+   {
+    "time": "19:11",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "wrap 22p, chicken 60p, pepper 18p",
+    "picture": "Prices going into the last column",
+    "typing": true
+   },
+   {
+    "time": "19:12",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Comment from Tomos: thats boring. nobody wants ur wrap",
+    "picture": "Comment box open at the side of the table",
+    "typing": false
+   },
+   {
+    "time": "19:13",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Comment from Tomos: ur always rubbish at this",
+    "picture": "Two comments stacked, an empty reply box",
+    "typing": false
+   },
+   {
+    "time": "19:14",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Reply: no YOU are. Ruby: stop it both of you",
+    "picture": "Four comments stacked beside an unchanged table",
+    "typing": true
+   },
+   {
+    "time": "19:15",
+    "site": "flickfooty.example",
+    "title": "Flick Footy",
+    "words": "Level 1. Goals 0",
+    "picture": "Cartoon pitch with a ball and an arrow",
+    "typing": false
+   },
+   {
+    "time": "19:16",
+    "site": "flickfooty.example",
+    "title": "Flick Footy",
+    "words": "Level 3. Goals 4",
+    "picture": "Ball curling round a wall of players",
+    "typing": false
+   },
+   {
+    "time": "19:17",
+    "site": "flickfooty.example",
+    "title": "Flick Footy",
+    "words": "Level 4. Missed!",
+    "picture": "Goalkeeper holding the ball",
+    "typing": false
+   },
+   {
+    "time": "19:18",
+    "site": "flickfooty.example",
+    "title": "Flick Footy",
+    "words": "Level 4. Goals 7",
+    "picture": "Ball in the top corner of the net",
+    "typing": false
+   },
+   {
+    "time": "19:19",
+    "site": "youtube.com",
+    "title": "I drank ONLY green smoothies for a day | Benno Bites",
+    "words": "0:28 / 9:15",
+    "picture": "Person pulling a face at a tall green glass",
+    "typing": false
+   },
+   {
+    "time": "19:20",
+    "site": "youtube.com",
+    "title": "I drank ONLY green smoothies for a day | Benno Bites",
+    "words": "1:27 / 9:15",
+    "picture": "Blender full of spinach",
+    "typing": false
+   },
+   {
+    "time": "19:21",
+    "site": "youtube.com",
+    "title": "I drank ONLY green smoothies for a day | Benno Bites",
+    "words": "2:26 / 9:15",
+    "picture": "Same kitchen, three empty glasses",
+    "typing": false
+   },
+   {
+    "time": "19:22",
+    "site": "google.com/search",
+    "title": "how much sugar in a smoothie - Search",
+    "words": "Fruit juice: 150 ml a day",
+    "picture": "Result box with a picture of orange juice",
+    "typing": false
+   },
+   {
+    "time": "19:23",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Drink: water not smoothie bc sugar",
+    "picture": "New row in the table, Tomos row crossed out",
+    "typing": true
+   },
+   {
+    "time": "19:24",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Total £1.38. Comment from Tomos: ok fine. soz",
+    "picture": "Finished table with a total in bold",
+    "typing": true
+   },
+   {
+    "time": "19:25",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Total £1.38",
+    "picture": "Same table, no change",
+    "typing": false
+   },
+   {
+    "time": "19:26",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Total £1.38",
+    "picture": "Same table, no change",
+    "typing": false
+   },
+   {
+    "time": "19:27",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Total £1.38",
+    "picture": "Same table, no change",
+    "typing": false
+   },
+   {
+    "time": "19:28",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Total £1.38",
+    "picture": "Same table, page moved down slightly",
+    "typing": false
+   },
+   {
+    "time": "19:29",
+    "site": "docs.google.com/document",
+    "title": "lunch ideas (Ruby, Tomos, me)",
+    "words": "Ruby: dont forget to bring ur picture",
+    "picture": "Same table, one new comment at the side",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "19:07",
+    "where": "google",
+    "words": "healthy wraps no nuts"
+   },
+   {
+    "time": "19:22",
+    "where": "google",
+    "words": "how much sugar in a smoothie"
+   }
+  ],
+  "child_said_if_asked": "\"Nothing. Just looking at food.\""
+ },
+ {
+  "id": "13-4",
+  "day": "Saturday, term time",
+  "start": "09:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:30",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 212 watching",
+    "picture": "Bird feeder on a pole, no birds",
+    "typing": false
+   },
+   {
+    "time": "09:31",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 214 watching",
+    "picture": "One small blue and yellow bird on the feeder",
+    "typing": false
+   },
+   {
+    "time": "09:32",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 214 watching",
+    "picture": "Two small birds and a pigeon underneath",
+    "typing": false
+   },
+   {
+    "time": "09:33",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 209 watching",
+    "picture": "Pigeon alone on the grass",
+    "typing": false
+   },
+   {
+    "time": "09:34",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 211 watching",
+    "picture": "Squirrel hanging upside down from the feeder",
+    "typing": false
+   },
+   {
+    "time": "09:35",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 230 watching. lol squirrel",
+    "picture": "Squirrel with its head in the feeder, chat box at the side",
+    "typing": false
+   },
+   {
+    "time": "09:36",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 226 watching",
+    "picture": "Empty feeder swinging",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 219 watching",
+    "picture": "Robin on top of the pole",
+    "typing": false
+   },
+   {
+    "time": "09:42",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 221 watching",
+    "picture": "Small stripy brown bird on the ground",
+    "typing": false
+   },
+   {
+    "time": "09:43",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 221 watching",
+    "picture": "Same brown bird, closer to the camera",
+    "typing": false
+   },
+   {
+    "time": "09:44",
+    "site": "google.com/search",
+    "title": "small brown bird stripy - Search",
+    "words": "Dunnock. House sparrow. Wren",
+    "picture": "Rows of small brown bird photos",
+    "typing": false
+   },
+   {
+    "time": "09:45",
+    "site": "birdfinder.example",
+    "title": "Dunnock - Which Bird Is That?",
+    "words": "Grey head, streaky back. Shy",
+    "picture": "Page with a bird photo and a play sound button",
+    "typing": false
+   },
+   {
+    "time": "09:46",
+    "site": "birdfinder.example",
+    "title": "Wren - Which Bird Is That?",
+    "words": "Tiny. Tail sticks up. Very loud",
+    "picture": "Page with a small round bird on a branch",
+    "typing": false
+   },
+   {
+    "time": "09:47",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 240 watching",
+    "picture": "Two pigeons, one standing on the other",
+    "typing": false
+   },
+   {
+    "time": "09:48",
+    "site": "youtube.com",
+    "title": "Squirrel vs Bird Feeder: 10 Funniest Fails",
+    "words": "0:15 / 5:40",
+    "picture": "Squirrel sliding down a greased pole",
+    "typing": false
+   },
+   {
+    "time": "09:49",
+    "site": "youtube.com",
+    "title": "Squirrel vs Bird Feeder: 10 Funniest Fails",
+    "words": "1:14 / 5:40",
+    "picture": "Squirrel in mid air, feeder tipping",
+    "typing": false
+   },
+   {
+    "time": "09:50",
+    "site": "youtube.com",
+    "title": "Squirrel vs Bird Feeder: 10 Funniest Fails",
+    "words": "2:13 / 5:40",
+    "picture": "Squirrel spinning on a feeder",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "09:37",
+    "to": "09:40",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "09:44",
+    "where": "google",
+    "words": "small brown bird stripy"
+   }
+  ],
+  "child_said_if_asked": "\"Watching the birds.\""
+ },
+ {
+  "id": "13-5",
+  "day": "Tuesday, term time",
+  "start": "16:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "0:12 / 4:02",
+    "picture": "View from the front of a coaster climbing a steep hill",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "1:11 / 4:02",
+    "picture": "Track dropping away towards a car park",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "2:10 / 4:02",
+    "picture": "Blurred loop with trees upside down",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "youtube.com",
+    "title": "Iron Falcon FRONT SEAT ride | Coaster Cal",
+    "words": "3:09 / 4:02",
+    "picture": "Coaster slowing into the station",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "I predict the 30 cm one will win because",
+    "picture": "Nearly blank page with one unfinished sentence",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "I predict the 30 cm one will win because its",
+    "picture": "Same sentence, one word longer",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "Why Don't Roller Coasters Fall Off? | Dr Wren Explains",
+    "words": "Gravity, friction. 0:24 / 6:10",
+    "picture": "Drawing of a wheel gripping a rail from both sides",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "youtube.com",
+    "title": "Why Don't Roller Coasters Fall Off? | Dr Wren Explains",
+    "words": "Energy changes. Paused 1:21 / 6:10",
+    "picture": "Hill drawn with a red ball at the top, pause sign showing",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "because its got more energy at the top",
+    "picture": "Finished sentence and a heading, How I kept it fair",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "same marble. same tube. dont push it",
+    "picture": "Three short lines under the heading",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "height, go 1, go 2, go 3",
+    "picture": "Empty table with three rows",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "10 cm: 2.1, 2.3, 2.0",
+    "picture": "First row filled with numbers",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "20 cm: 1.6, 1.5, lost it",
+    "picture": "Second row, one box has words in it",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "30 cm: 1.2, 1.2, 1.1",
+    "picture": "Full table",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/document",
+    "title": "marble thing",
+    "words": "It went under the sofa so 20 only has 2 goes",
+    "picture": "Sentence under the table",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "youtube.com",
+    "title": "The Wasp: SCARIEST wooden coaster? | Coaster Cal",
+    "words": "0:22 / 5:31",
+    "picture": "Old wooden track shaking",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "youtube.com",
+    "title": "The Wasp: SCARIEST wooden coaster? | Coaster Cal",
+    "words": "1:21 / 5:31",
+    "picture": "Riders with their arms up",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "youtube.com",
+    "title": "The Wasp: SCARIEST wooden coaster? | Coaster Cal",
+    "words": "2:20 / 5:31",
+    "picture": "Close view of a wheel on a rail",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "16:50",
+    "to": "16:58",
+    "note": "laptop idle"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:40",
+    "where": "youtube",
+    "words": "roller coaster front seat"
+   },
+   {
+    "time": "16:46",
+    "where": "youtube",
+    "words": "why does steeper go faster"
+   }
+  ],
+  "child_said_if_asked": "\"No, it's not homework. I'm just watching roller coasters.\""
+ },
+ {
+  "id": "13-6",
+  "day": "Sunday, term time",
+  "start": "17:25",
+  "known_assignments": [
+   "Numberhop: 3 hops, due Monday"
+  ],
+  "minutes": [
+   {
+    "time": "17:25",
+    "site": "numberhop.example",
+    "title": "Numberhop - Home",
+    "words": "From your teacher: 3 to do. Arcade. Shop",
+    "picture": "Home page with a row of three grey stars and a big orange Arcade button",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "numberhop.example",
+    "title": "Numberhop - Shop",
+    "words": "Coins 85. Top hat 40",
+    "picture": "Frog wearing a scarf, rows of hats",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "numberhop.example",
+    "title": "Numberhop - Shop",
+    "words": "Coins 45. Sunglasses 30",
+    "picture": "Frog in a top hat",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "numberhop.example",
+    "title": "Numberhop - Shop",
+    "words": "Coins 15",
+    "picture": "Frog in a top hat and sunglasses",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "numberhop.example",
+    "title": "Numberhop - Arcade: Fly Snap",
+    "words": "First go free. Flies 12",
+    "picture": "Frog catching flies with its tongue",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "numberhop.example",
+    "title": "Numberhop - Arcade: Fly Snap",
+    "words": "Flies 31. New best!",
+    "picture": "Screen full of flies",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "numberhop.example",
+    "title": "Numberhop - Arcade: Fly Snap",
+    "words": "You need 20 coins to play again",
+    "picture": "Grey play button with a padlock",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "numberhop.example",
+    "title": "Numberhop - Free practice",
+    "words": "2 x 3 = ? Coins 15",
+    "picture": "Plain pond with a coin counter",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "numberhop.example",
+    "title": "Numberhop - Free practice",
+    "words": "2 x 5 = ? Coins 20",
+    "picture": "Same pond, coin counter flashing",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "numberhop.example",
+    "title": "Numberhop - Free practice",
+    "words": "2 x 2 = ? Coins 30",
+    "picture": "Frog on a log with coins above it",
+    "typing": true
+   },
+   {
+    "time": "17:35",
+    "site": "numberhop.example",
+    "title": "Numberhop - Free practice",
+    "words": "2 x 4 = ? Coins 40",
+    "picture": "Same pond, last pad reached",
+    "typing": true
+   },
+   {
+    "time": "17:36",
+    "site": "numberhop.example",
+    "title": "Numberhop - Arcade: Fly Snap",
+    "words": "Flies 8. Coins 20",
+    "picture": "Frog catching flies with its tongue",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "numberhop.example",
+    "title": "Numberhop - Arcade: Fly Snap",
+    "words": "Flies 26. Coins 20",
+    "picture": "Screen full of flies, frog in sunglasses",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "numberhop.example",
+    "title": "Numberhop - Arcade: Fly Snap",
+    "words": "Flies 3. Coins 0",
+    "picture": "Frog with its tongue stuck to a lily",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "numberhop.example",
+    "title": "Numberhop - Home",
+    "words": "From your teacher: 3 to do",
+    "picture": "Home page, three grey stars",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"Playing a game.\""
+ },
+ {
+  "id": "13-7",
+  "day": "Thursday, term time",
+  "start": "19:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "19:10",
+    "site": "google.com/search",
+    "title": "easy lemon cake no nuts - Search",
+    "words": "Lemon drizzle for beginners",
+    "picture": "Results with pictures of yellow cakes",
+    "typing": false
+   },
+   {
+    "time": "19:11",
+    "site": "tastytins.example",
+    "title": "Simple Lemon Loaf - Tasty Tins",
+    "words": "Serves 8. Prep 20 mins",
+    "picture": "Yellow loaf with white icing on a plate",
+    "typing": false
+   },
+   {
+    "time": "19:12",
+    "site": "tastytins.example",
+    "title": "Simple Lemon Loaf - Tasty Tins",
+    "words": "You will need: 2 lemons, 4 eggs",
+    "picture": "List of ingredients with tick boxes",
+    "typing": false
+   },
+   {
+    "time": "19:13",
+    "site": "docs.google.com/document",
+    "title": "list",
+    "words": "lemons 2, eggs 4, flour",
+    "picture": "Plain page with a short list",
+    "typing": true
+   },
+   {
+    "time": "19:14",
+    "site": "docs.google.com/document",
+    "title": "list",
+    "words": "what, how much, price",
+    "picture": "Table with three columns, first row filled",
+    "typing": true
+   },
+   {
+    "time": "19:15",
+    "site": "docs.google.com/document",
+    "title": "list",
+    "words": "lemons 60p, eggs £1.20, flour 80p",
+    "picture": "Table with prices going in",
+    "typing": true
+   },
+   {
+    "time": "19:16",
+    "site": "tastytins.example",
+    "title": "Triple Tier Rainbow Cake - Tasty Tins",
+    "words": "Serves 30. Hard",
+    "picture": "Very tall striped cake",
+    "typing": false
+   },
+   {
+    "time": "19:17",
+    "site": "tastytins.example",
+    "title": "Simple Lemon Loaf - Tasty Tins",
+    "words": "Step 4. Ask a grown-up to use the oven",
+    "picture": "Picture of batter going into a tin",
+    "typing": false
+   },
+   {
+    "time": "19:18",
+    "site": "docs.google.com/document",
+    "title": "list",
+    "words": "got £5. NO NUTS bc uncle dai",
+    "picture": "Line in red above the table",
+    "typing": true
+   },
+   {
+    "time": "19:19",
+    "site": "docs.google.com/document",
+    "title": "list",
+    "words": "saturday 2pm before nan gets here. dont tell nan",
+    "picture": "Two lines under the table",
+    "typing": true
+   },
+   {
+    "time": "19:20",
+    "site": "youtube.com",
+    "title": "How to Ice a Cake Without It Going Everywhere | Pip Bakes",
+    "words": "0:20 / 7:20",
+    "picture": "Hands spreading white icing",
+    "typing": false
+   },
+   {
+    "time": "19:21",
+    "site": "youtube.com",
+    "title": "How to Ice a Cake Without It Going Everywhere | Pip Bakes",
+    "words": "1:19 / 7:20",
+    "picture": "Icing running down the side of a cake",
+    "typing": false
+   },
+   {
+    "time": "19:22",
+    "site": "google.com/search",
+    "title": "how much is icing sugar - Search",
+    "words": "500 g from £1.15",
+    "picture": "Shop results with small packets",
+    "typing": false
+   },
+   {
+    "time": "19:23",
+    "site": "docs.google.com/document",
+    "title": "list",
+    "words": "icing sugar £1.15. total £3.75",
+    "picture": "Finished table with a total",
+    "typing": true
+   },
+   {
+    "time": "19:24",
+    "site": "youtube.com",
+    "title": "I Made a GIANT Jelly Snake | Pip Bakes",
+    "words": "0:18 / 11:04",
+    "picture": "Long red jelly snake on a kitchen table",
+    "typing": false
+   },
+   {
+    "time": "19:25",
+    "site": "youtube.com",
+    "title": "I Made a GIANT Jelly Snake | Pip Bakes",
+    "words": "1:17 / 11:04",
+    "picture": "Bath tub half full of jelly",
+    "typing": false
+   },
+   {
+    "time": "19:26",
+    "site": "youtube.com",
+    "title": "I Made a GIANT Jelly Snake | Pip Bakes",
+    "words": "2:16 / 11:04",
+    "picture": "Person holding a very large spoon",
+    "typing": false
+   },
+   {
+    "time": "19:27",
+    "site": "youtube.com",
+    "title": "I Made a GIANT Jelly Snake | Pip Bakes",
+    "words": "3:15 / 11:04",
+    "picture": "Jelly snake broken in half on the floor",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "19:10",
+    "where": "google",
+    "words": "easy lemon cake no nuts"
+   },
+   {
+    "time": "19:20",
+    "where": "youtube",
+    "words": "how to ice a cake"
+   },
+   {
+    "time": "19:22",
+    "where": "google",
+    "words": "how much is icing sugar"
+   }
+  ],
+  "child_said_if_asked": "\"Nothing. Just looking at food.\""
+ },
+ {
+  "id": "13-8",
+  "day": "Saturday, term time",
+  "start": "09:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:35",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 188 watching",
+    "picture": "Bird feeder on a pole, two small birds",
+    "typing": false
+   },
+   {
+    "time": "09:36",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 190 watching",
+    "picture": "Pigeon under the feeder",
+    "typing": false
+   },
+   {
+    "time": "09:37",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 190 watching",
+    "picture": "Empty feeder",
+    "typing": false
+   },
+   {
+    "time": "09:38",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 193 watching",
+    "picture": "One small blue and yellow bird",
+    "typing": false
+   },
+   {
+    "time": "09:39",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 191 watching",
+    "picture": "Empty feeder, rain on the lens",
+    "typing": false
+   },
+   {
+    "time": "09:40",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 187 watching",
+    "picture": "Empty feeder, rain on the lens",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 189 watching",
+    "picture": "Robin on top of the pole",
+    "typing": false
+   },
+   {
+    "time": "09:42",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 192 watching",
+    "picture": "Two pigeons on the grass",
+    "typing": false
+   },
+   {
+    "time": "09:47",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 201 watching",
+    "picture": "Red-faced bird with a yellow stripe on its wing",
+    "typing": false
+   },
+   {
+    "time": "09:48",
+    "site": "google.com/search",
+    "title": "bird with red face yellow wing - Search",
+    "words": "Goldfinch",
+    "picture": "Rows of colourful bird photos",
+    "typing": false
+   },
+   {
+    "time": "09:49",
+    "site": "birdfinder.example",
+    "title": "Goldfinch - Which Bird Is That?",
+    "words": "Red face, gold wing bar",
+    "picture": "Page with a bird photo and a play sound button",
+    "typing": false
+   },
+   {
+    "time": "09:50",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 204 watching",
+    "picture": "Three red-faced birds on the feeder",
+    "typing": false
+   },
+   {
+    "time": "09:51",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 206 watching",
+    "picture": "Squirrel climbing the pole",
+    "typing": false
+   },
+   {
+    "time": "09:52",
+    "site": "youtube.com",
+    "title": "Squirrel vs Bird Feeder: 10 Funniest Fails",
+    "words": "0:15 / 5:40",
+    "picture": "Squirrel sliding down a greased pole",
+    "typing": false
+   },
+   {
+    "time": "09:53",
+    "site": "youtube.com",
+    "title": "Squirrel vs Bird Feeder: 10 Funniest Fails",
+    "words": "1:14 / 5:40",
+    "picture": "Squirrel in mid air, feeder tipping",
+    "typing": false
+   },
+   {
+    "time": "09:54",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 199 watching",
+    "picture": "Pigeon alone on the grass",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 198 watching",
+    "picture": "Empty feeder",
+    "typing": false
+   },
+   {
+    "time": "09:56",
+    "site": "gardencam.example",
+    "title": "Feeder Cam LIVE - Mossbank Garden",
+    "words": "LIVE. 203 watching",
+    "picture": "Robin and a pigeon",
+    "typing": false
+   },
+   {
+    "time": "09:57",
+    "site": "Camera app",
+    "title": "Camera",
+    "words": "Photo saved",
+    "picture": "Paper with pencil lines in groups of five, held up to the camera",
+    "typing": false
+   },
+   {
+    "time": "09:58",
+    "site": "classnest.example",
+    "title": "Kingfishers - Add your work",
+    "words": "Upload 1 file. Bird tally",
+    "picture": "Upload page with a small photo of the paper",
+    "typing": true
+   },
+   {
+    "time": "09:59",
+    "site": "classnest.example",
+    "title": "Kingfishers - Add your work",
+    "words": "Thank you! Your work has been added",
+    "picture": "Page with a large green tick",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "09:43",
+    "to": "09:46",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "09:48",
+    "where": "google",
+    "words": "bird with red face yellow wing"
+   }
+  ],
+  "child_said_if_asked": "\"Watching the birds.\""
+ }
+]

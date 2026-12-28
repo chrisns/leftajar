@@ -1,0 +1,281 @@
+--- a/contract/src/views.ts
++++ b/contract/src/views.ts
+@@ -27,5 +27,7 @@
+ export const Overview = z.object({
+   serverTime: Instant, newestVersion: Version.nullable(),
+   children: z.array(z.object({ childId: Id, name: ShortText, laptops: z.array(LaptopView) })),
++  /** Soon there will be no room for pictures. Left out by an older server. */
++  homeNearlyFull: z.boolean().optional(),
+ });
+ export type Overview = z.infer<typeof Overview>;
+--- a/extension/src/sign.ts
++++ b/extension/src/sign.ts
+@@ -7,7 +7,7 @@
+ export const signs = {
+   on: 'Pictures are on. Click to see them.',
+   off: 'No pictures of this page.',
+-  bad: 'Pictures are not working. It is not your fault.',
++  bad: 'Leftajar has a problem. Pictures may still be taken. It is not your fault. You can tell a grown-up.',
+   new: 'Leftajar is not set up yet. A grown-up can click here.',
+ } as const;
+ 
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -6,7 +6,7 @@
+ import { pageChanged, tabGone, tabTurned } from './page.ts';
+ import { heartbeat, sendWaiting, type Link } from './send.ts';
+ import { minuteMs, room, type Shelf } from './shelf.ts';
+-import { showState, showTab } from './sign.ts';
++import { showState, showTab, signs } from './sign.ts';
+ import { newId, within, words } from './small.ts';
+ import { recall, remember, State, type Saved } from './state.ts';
+ import { applyUpdate, askForUpdate, updateArrived } from './update.ts';
+@@ -32,7 +32,8 @@
+   const jobs = new Set<Promise<void>>();
+   const ready = start();
+   // If even that fails, say so on the sign. The only cure is a new version, so take one at once (below).
+-  ready.catch(() => chrome.action.setBadgeText({ text: '!' }));
++  // Until told otherwise Chrome shows the manifest's title, which says that pictures are on.
++  ready.catch(() => Promise.all([chrome.action.setBadgeText({ text: '!' }), chrome.action.setTitle({ title: signs.bad })]));
+   /** The minute being pictured. One given up finds another here, or none, and then saves nothing. */
+   let picturing: { at: number } | null = null;
+   let sending = false;
+@@ -191,6 +192,10 @@
+     if (!laptopName) throw new Error('Give the laptop a name.');
+     const origin = managed ? tidyOrigin(managed) : typed!;
+     const call = createClient({ origin, token: null, fetch });
++    // The code works once, so find out first whether Chrome can save our place. A new value each time, in case Chrome skips one it has already.
++    await within(chrome.storage.local.set({ roomCheck: deps.now() }), 10_000).catch(() => {
++      throw new Error('This laptop has not joined, because Chrome could not save anything. It may be full. Delete something in Files first, then restart it and try again.');
++    });
+     const asked = deps.now();
+     const reply = await call('pair', { code, laptopName, installId: state.data.installId, version: chrome.runtime.getManifest().version }, AbortSignal.timeout(20_000));
+     const old = state.data.joined;
+--- a/extension/test/undo.test.ts
++++ b/extension/test/undo.test.ts
+@@ -57,6 +57,19 @@
+   expect(l.server.heartbeats.length).toBeGreaterThan(0);
+ });
+ 
++it('finds out that a full laptop cannot remember its place before it uses up the code', async () => {
++  const l = new Laptop();
++  l.boot();
++  await l.worker.settled();
++  const { set } = l.chrome.local;
++  l.chrome.local.set = async () => { throw new Error('IO error: No space left on device'); };
++  const reply = await l.chrome.join();
++  expect(l.server.pairs).toEqual([]);
++  expect(reply).toEqual({ ok: false, message: expect.stringMatching(/has not joined.*Delete something in Files first, then restart/) });
++  l.chrome.local.set = set;
++  expect(await l.chrome.join()).toEqual({ ok: true });
++});
++
+ it('saves its place later if that write failed once', async () => {
+   const l = new Laptop();
+   l.boot();
+@@ -86,6 +99,7 @@
+   expect(l.server.heartbeats).toHaveLength(5);
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+   expect(l.chrome.badge).toBe('!');
++  expect(l.chrome.title).toMatch(/^Leftajar has a problem\. Pictures may still be taken\. It is not your fault\./);
+   expect(l.chrome.updateChecks).toHaveLength(1);
+   // Pictures have their own store, so these still arrive, and no gap is made up beside them.
+   expect(l.server.minutes).toHaveLength(before + 5);
+@@ -95,3 +109,25 @@
+   await l.worker.settled();
+   expect(l.chrome.reloads).toBe(1);
+ });
++
++it('never calls time on a full laptop "not in use", during it or once there is room, and starts again by itself', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(2);
++  const { set } = l.chrome.local;
++  const { addMinute, addGap } = l.shelf;
++  const full = async (): Promise<never> => { throw new Error('IO error: No space left on device'); };
++  l.server.gaps.clear();
++  l.chrome.local.set = full;
++  Object.assign(l.shelf, { addMinute: full, addGap: full });
++  await l.pass(12, { kill: true });
++  expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
++  l.chrome.local.set = set;
++  Object.assign(l.shelf, { addMinute, addGap });
++  const before = l.server.minutes.length;
++  await l.pass(3, { kill: true });
++  expect(l.server.minutes).toHaveLength(before + 3);
++  expect(l.gapTimes.join()).not.toContain('not-in-use');
++  expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(false);
++  expect(l.chrome.badge).toBe('');
++});
+--- a/extension/test/update.test.ts
++++ b/extension/test/update.test.ts
+@@ -1,6 +1,7 @@
+ import { readdirSync, readFileSync } from 'node:fs';
+ import { expect, it, onTestFinished, vi } from 'vitest';
+ import type { Gap, MinuteUpload } from '@leftajar/contract';
++import { signs } from '../src/sign.ts';
+ import { migrate, migrations, schema } from '../src/state.ts';
+ import { homework, Laptop } from './laptop.ts';
+ 
+@@ -175,6 +176,8 @@
+   l.boot();
+   await expect(l.worker.settled()).rejects.toThrow('broken');
+   expect(l.chrome.badge).toBe('!');
++  // The title Chrome shows until we set one is "Pictures are on", from the manifest.
++  expect(l.chrome.title).toBe(signs.bad);
+   l.chrome.events.onUpdateAvailable.emit({ version: '0.1.1' });
+   await new Promise((done) => { setTimeout(done, 10); });
+   expect(l.chrome.reloads).toBe(1);
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -111,7 +111,7 @@
+ 
+ Do this with the laptop's usual child out of the room, and their work saved.
+ 
+-1. **Check the space.** Settings > System preferences > Storage management. Have well over 2 GB free. A nearly full Chromebook can clear out the files of people who are signed out. Copy anything precious in Downloads to Drive first.
++1. **Check the space.** Settings > System preferences > Storage management. Have at least 5 GB free. A nearly full Chromebook can delete the account of somebody who is signed out, with its files. Copy anything precious in Downloads to Drive first.
+ 2. Sign out. Do not choose Powerwash or Reset, whatever goes wrong.
+ 3. At the sign-in screen choose **Add person**.
+ 4. If a screen says **Choose your setup**, choose **For work or school**, then **Next**. Not "For a child", though this is a pretend child: that one is for Family Link accounts, and this is an account of your organisation. **Unproven**: Google lists the choices without saying what each does with such an account.
+@@ -185,6 +185,12 @@
+ 
+ Keep `release/history.json` and `release/kept/` with the project and in its backups. They are how a release knows which numbers are used and how an undo finds the old code. The last number is also noted beside the signing key, in `signing.last-version`, so that it is never used twice. Back that up with the key.
+ 
++**Keep 5 GB free on each laptop.** Look once a month: Settings > System preferences > Storage management. Below about 768 MB a Chromebook can delete the account of anybody who is signed out, except its owner's, **and it checks each time it is switched on**. That can be the child's Leftajar account. Their Google account is safe, but files kept only on the laptop go, with any pictures not yet sent, and the laptop must be joined again.
++
++If the sign shows a **!**, or a child's name has gone from the sign-in screen, a full laptop may be why. **Make room before you restart it.** If the name has already gone, add the child again and join again. **Unproven**: this is from Google's published code, and nobody has yet filled a laptop to see it.
++
++If the parent page says the computer at home is nearly full, make room there that day. Nothing is lost at first, because laptops keep their pictures, but they cannot do that for ever.
++
+ If a command says `NOT FINISHED`, the version is recorded but some channel still has the old one. Put right what it says and give the same command again.
+ 
+ **For a real child**, once there are limits you are happy with. The order matters: the `child-1` address holds nothing until the first two are done, and nothing would install.
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -150,7 +150,8 @@
+ /** Every day comes with the household's. Before the first arrives, the phone's own will do. */
+ const zoneOf = ({ days }: State): string => [...days.values()][0]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+ 
+-function home(state: State): Html {
++/** Exported for its test. */
++export function home(state: State): Html {
+   const { overview, days, lost, moving } = state;
+   const now = Date.parse(overview.serverTime) + performance.now() - state.fetched;
+   const zone = zoneOf(state);
+@@ -158,6 +159,7 @@
+   const shown = views[0];
+   return html`<main>
+     ${lost && html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${clock(overview.serverTime, zone)}. <button data-do="again">Try again</button></p>`}
++    ${overview.homeNearlyFull && html`<p class="alarm">The computer at home is nearly full. Pictures may stop. Whoever looks after it should make room.</p>`}
+     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
+     <div class="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+@@ -184,14 +186,14 @@
+       ? html`<button class="latest" data-do="open" data-today data-where="${child.childId}/${laptopId}" data-stop="${last.key}" aria-label="${child.name}'s latest picture, ${clock(last.minute.at, zone)}">
+           ${picture(last.main.picture.id, 'full')}<span><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small><small>${clock(last.minute.at, zone)}</small></span></button>`
+       : html`<p class="none">No pictures yet today</p>`}
+-    ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are not working</p>`}</section>`;
++    ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are having trouble. See Laptops, below.</p>`}</section>`;
+ }
+ 
+ function laptopLine(laptop: LaptopView, { newestVersion }: Output<'overview'>, now: number, zone: string): Html {
+   const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+-    ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
++    ${laptop.picturesFailing && html`<p class="alarm">Pictures are having trouble. Before you restart the laptop, open Settings, System preferences, Storage management on it. If it is nearly full, make room first: a full Chromebook can delete a child's account from itself when it starts. Then restart it.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -334,9 +334,11 @@
+     for (const m of long) for (const w of m.windows) if (w.pictured) { w.page = { ...w.page, title: nasty }; w.picture.hasSmall = false; }
+     home.days.juniper = { [today]: [{ deviceId: 'juniper-laptop', name: 'First', minutes: long, gaps: [] }, { deviceId: 'second', name: 'Second', minutes: minutes('09:00', 3, ['game']), gaps: [gap('no-word', '09:03', 400)] }] };
+     home.overview.children[0]!.laptops[0]!.picturesFailing = true;
++    Object.assign(home.overview, { homeNearlyFull: true });
+   },
+ }, async (page, home) => {
+-  await page.getByText('Pictures are not working').waitFor();
++  await page.getByText('Pictures are having trouble. See Laptops, below.').waitFor();
++  await page.getByText('The computer at home is nearly full.').waitFor();
+   await page.getByRole('heading', { name: 'Second' }).waitFor();
+   await loaded(page);
+   assert.notEqual(await page.title(), '1');
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -5,6 +5,7 @@
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
+ import { desktop } from '../src/viewer.ts';
+ import { gapWords, notice } from '../src/words.ts';
++import { home as wholePage } from '../src/parent-page.ts';
+ import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
+ 
+ const laptop = (m: ReturnType<typeof minutes>, gaps: ShownGap[] = []) => ({ deviceId: 'one', name: 'One', minutes: m, gaps });
+@@ -120,3 +121,16 @@
+   expect((await call('myDay', { localDate: null })).childName).toBe('Juniper');
+   await expect(call('overview', {})).rejects.toMatchObject({ code: 'forbidden' });
+ });
++test('a full laptop: make room before a restart. A nearly full server says so, and only then', () => {
++  const { overview } = pretendHousehold();
++  const drawn = (more: object = {}): string => wholePage({ overview: { ...overview, ...more }, fetched: performance.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false }).text;
++  expect(drawn()).not.toMatch(/trouble|nearly full/);
++  overview.children[0]!.laptops[0]!.picturesFailing = true;
++  const text = drawn();
++  expect(text).toContain('Pictures are having trouble. See Laptops, below.');
++  // ChromeOS can delete a signed-out account when a full laptop starts, so the order of these matters.
++  expect(text).toMatch(/Before you restart the laptop.*make room first.*Then restart it\./s);
++  expect(text).not.toContain('Try restarting');
++  expect(drawn({ homeNearlyFull: true })).toContain('The computer at home is nearly full.');
++  expect(drawn({ homeNearlyFull: false })).not.toContain('The computer at home is nearly full.');
++});
+--- a/server/src/handlers.ts
++++ b/server/src/handlers.ts
+@@ -1,3 +1,4 @@
++import { statfs } from 'node:fs/promises';
+ import { ApiError, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
+ import { iso, keptSince, record, type Core } from './core.ts';
+ import { dayView } from './day-view.ts';
+@@ -28,6 +29,7 @@
+     overview: async () => ({
+       serverTime: iso(core.now()), newestVersion: await newestVersion(null),
+       children: core.household.children.map(({ childId, name }) => ({ childId, name, laptops: laptopViews(core, childId) })),
++      homeNearlyFull: await nearlyFull(core),
+     }),
+     makePairingCode: async ({ childId }, { caller }) => makeCode(core, caller.name, childId),
+     async day({ childId, localDate }, { caller }) {
+@@ -40,6 +42,9 @@
+   };
+ }
+ 
++/** Under a tenth free. At a twentieth Kubernetes stops us, and may delete our image. A disk that will not say must not shut the page. */
++const nearlyFull = (core: Core): Promise<boolean> => statfs(core.pictureDir).then(({ bavail, blocks }) => bavail / blocks < 0.1, () => false);
++
+ const whoIs = (caller: Caller): { kind: Caller['kind']; name: string } =>
+   ({ kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId });
+ 
+--- a/server/test/nearly-full.test.ts
++++ b/server/test/nearly-full.test.ts
+@@ -0,0 +1,22 @@
++import type * as Files from 'node:fs/promises';
++import { statfs } from 'node:fs/promises';
++import { join } from 'node:path';
++import { expect, test, vi } from 'vitest';
++import { setUp } from './helpers.ts';
++
++// Never the real disk of whoever runs this, which may itself be nearly full.
++vi.mock('node:fs/promises', async (original) => ({ ...await original<typeof Files>(), statfs: vi.fn() }));
++
++test('a parent is told when the disk with the pictures has under a tenth free', async () => {
++  const { parent, dataDir } = await setUp();
++  const { call } = await parent();
++  const free = async (bavail: number): Promise<unknown> => {
++    // bfree also counts room that only the system may use, so it must not be what is looked at.
++    vi.mocked(statfs).mockResolvedValue({ blocks: 1000, bavail, bfree: 500 } as never);
++    return (await call('overview', {})).homeNearlyFull;
++  };
++  expect([await free(110), await free(100), await free(90)]).toEqual([false, false, true]);
++  expect(statfs).toHaveBeenLastCalledWith(join(dataDir, 'pictures'));
++  vi.mocked(statfs).mockRejectedValue(new Error('ENOSYS')); // The page must still open.
++  expect((await call('overview', {})).homeNearlyFull).toBe(false);
++});

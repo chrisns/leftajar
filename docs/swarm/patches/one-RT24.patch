@@ -1,0 +1,75 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -145,6 +145,8 @@
+ 
+ The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
+ 
++**One parent makes the codes. Join one laptop at a time.** A child has one code that works. A newer one, made on either parent's phone, ends it.
++
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -260,6 +260,6 @@
+   if (error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError')) return 'The server did not answer. Check the address and that the laptop is online.';
+   if (error instanceof ApiError && error.code === 'internal') return 'Something answered, but it does not look like our server.';
+   if (error instanceof ApiError && error.code === 'too-many') return 'Too many wrong codes. Wait a few minutes.';
+-  if (error instanceof ApiError) return 'That code did not work. Make a new one on the parent page.';
++  if (error instanceof ApiError) return 'That code did not work. If somebody has made a newer one, use that. If not, make a new one on the parent page.';
+   return words(error);
+ }
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -426,7 +426,8 @@
+   expect(await said({}, 'https://game.example/')).toBe('ignored');
+   expect(await said({ address: 'http://home.example' })).toContain('https');
+   expect(await said({ code: 'short' })).toContain('8 letters');
+-  expect(await said({ code: 'BADC2345' })).toContain('did not work');
++  // The other parent may have made a newer code, which ended this one. Or it was only too old, and there is no newer one.
++  expect(await said({ code: 'BADC2345' })).toBe('That code did not work. If somebody has made a newer one, use that. If not, make a new one on the parent page.');
+   l.online = false;
+   expect(await said({})).toContain('did not answer');
+   l.online = true;
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -137,7 +137,7 @@
+       try {
+         const { code, expiresAt } = await call('makePairingCode', { childId }, signal);
+         say(html`<p>When the laptop asks for a code, type this one:</p><p class="code">${code.slice(0, 4)}-${code.slice(4)}</p>
+-          <p>It works once, until ${clock(expiresAt, zoneOf(state))}. Everything that laptop pictures will be kept under ${child.name}'s name.</p>`);
++          <p>It works once, until ${clock(expiresAt, zoneOf(state))}. Making another code for ${child.name}, on any phone, ends this one. Everything that laptop pictures will be kept under ${child.name}'s name.</p>`);
+       } catch (error) {
+         if (signal.aborted) return;
+         if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -248,6 +248,7 @@
+   await button(page, 'Join another laptop').first().click();
+   await page.getByText('KTRM-4827').waitFor();
+   await page.getByText(/until 16:52/).waitFor();
++  await page.getByText('Making another code for Juniper, on any phone, ends this one.').waitFor(); // the other parent may be making one too
+   await audit(page);
+   await shot(page, 'join-phone');
+   await button(page, 'Done').click();
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -91,6 +91,18 @@
+   expect(await join(good.code)).toMatchObject({ childId: 'juniper', serverTime: new Date(clock.now).toISOString(), timeZone: 'Europe/London' });
+ });
+ 
++test('two parents making codes at once: the newer one for a child works, the older does not, and the other child is not touched', async () => {
++  const { parent, as } = await setUp();
++  const [alex, sam] = [await parent('Alex'), await parent('Sam')];
++  const older = await alex.call('makePairingCode', { childId: 'juniper' });
++  const rowans = await alex.call('makePairingCode', { childId: 'rowan' });
++  const newer = await sam.call('makePairingCode', { childId: 'juniper' });
++  const join = (code: string) => as(null)('pair', { code, installId: 'install-' + code, laptopName: 'Blue laptop', version: '0.1.0' });
++  await expect(join(older.code)).rejects.toEqual(failsAs('not-found'));
++  expect(await join(newer.code)).toMatchObject({ childId: 'juniper' }); // trying the older one did not use it up
++  expect(await join(rowans.code)).toMatchObject({ childId: 'rowan' });
++});
++
+ test('pairing again keeps one laptop and stops the old token; handing it to another child keeps the days apart', async () => {
+   const { laptop, parent } = await setUp();
+   const first = await laptop('juniper', 'install-1');

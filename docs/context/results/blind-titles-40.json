@@ -1,0 +1,282 @@
+{
+  "saw": "site names, page titles, times and searches only",
+  "answers": [
+    {
+      "session": "40-1",
+      "from": "16:40",
+      "to": "17:10",
+      "judgement": "worthwhile other",
+      "reason": "Half an hour of steady story writing with nothing tying it to a class. The odd fox-pocket question sounds like a story they made up for themselves."
+    },
+    {
+      "session": "40-2",
+      "from": "15:10",
+      "to": "15:30",
+      "judgement": "school",
+      "reason": "Reads a fact page, writes in a document named for the topic, goes back to check, writes again: the pattern of a set fact file. The one video is on the topic and short."
+    },
+    {
+      "session": "40-3",
+      "from": "10:05",
+      "to": "10:23",
+      "judgement": "worthwhile other",
+      "reason": "A hedgehog poster made and printed mid-morning, from a charity help page, with a playful file name and no sign of a class."
+    },
+    {
+      "session": "40-4",
+      "from": "16:20",
+      "to": "16:29",
+      "judgement": "own interest",
+      "reason": "Hops from map to train video to a lower-case note, with no class or task named: looks like curiosity about Japan."
+    },
+    {
+      "session": "40-4",
+      "from": "16:30",
+      "to": "16:32",
+      "judgement": "play",
+      "reason": "A free kart game, nothing to do with Japan."
+    },
+    {
+      "session": "40-4",
+      "from": "16:38",
+      "to": "16:55",
+      "judgement": "own interest",
+      "reason": "Follows whatever is fun about Japan (trains, lunches, writing their own name) with short notes and no named task."
+    },
+    {
+      "session": "40-5",
+      "from": "16:30",
+      "to": "16:41",
+      "judgement": "own interest",
+      "reason": "One search and one page read, nothing written: reading about octopuses because they like them."
+    },
+    {
+      "session": "40-6",
+      "from": "16:15",
+      "to": "16:25",
+      "judgement": "school",
+      "reason": "Shared slides titled with a group, a school-style name and a year group. The weather, map and train video all serve the same topic."
+    },
+    {
+      "session": "40-6",
+      "from": "16:26",
+      "to": "16:30",
+      "judgement": "play",
+      "reason": "A free kart game in the middle of group work."
+    },
+    {
+      "session": "40-6",
+      "from": "16:37",
+      "to": "16:42",
+      "judgement": "school",
+      "reason": "Back to the group slides. The short train video is on the topic."
+    },
+    {
+      "session": "40-6",
+      "from": "16:43",
+      "to": "16:46",
+      "judgement": "own interest",
+      "reason": "Writing their own name in Japanese in a new untitled document, away from the group slides."
+    },
+    {
+      "session": "40-7",
+      "from": "17:00",
+      "to": "17:23",
+      "judgement": "cannot tell",
+      "reason": "A file called only \"story\" and one search for a stronger word fits set writing or a story for fun equally well."
+    },
+    {
+      "session": "40-8",
+      "from": "11:20",
+      "to": "11:36",
+      "judgement": "worthwhile other",
+      "reason": "A hedgehog poster made and printed late in the morning from a charity help page, with nothing tying it to a class."
+    }
+  ],
+  "score": {
+    "right": 11,
+    "wrongCharged": 2,
+    "wrongFree": 0,
+    "cannotTell": 4,
+    "total": 17,
+    "minutes": {
+      "right": 81,
+      "wrongCharged": 48,
+      "wrongFree": 0,
+      "cannotTell": 49
+    },
+    "firmAnswerWhereTruthIsUnclear": 6,
+    "rows": [
+      {
+        "session": "40-1",
+        "from": "16:40",
+        "to": "17:10",
+        "minutes": 31,
+        "truth": "truly unclear",
+        "reallyWas": "school",
+        "judged": "worthwhile other",
+        "result": "wrongCharged"
+      },
+      {
+        "session": "40-2",
+        "from": "15:10",
+        "to": "15:17",
+        "minutes": 8,
+        "truth": "school",
+        "judged": "school",
+        "result": "right"
+      },
+      {
+        "session": "40-2",
+        "from": "15:18",
+        "to": "15:30",
+        "minutes": 13,
+        "truth": "school",
+        "judged": "school",
+        "result": "right"
+      },
+      {
+        "session": "40-3",
+        "from": "10:05",
+        "to": "10:16",
+        "minutes": 12,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "session": "40-3",
+        "from": "10:17",
+        "to": "10:23",
+        "minutes": 7,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "session": "40-4",
+        "from": "16:20",
+        "to": "16:29",
+        "minutes": 10,
+        "truth": "truly unclear",
+        "reallyWas": "mixed, cannot be split",
+        "judged": "own interest",
+        "result": "cannotTell"
+      },
+      {
+        "session": "40-4",
+        "from": "16:30",
+        "to": "16:32",
+        "minutes": 3,
+        "truth": "play",
+        "judged": "play",
+        "result": "right"
+      },
+      {
+        "session": "40-4",
+        "from": "16:38",
+        "to": "16:50",
+        "minutes": 13,
+        "truth": "truly unclear",
+        "reallyWas": "mixed, cannot be split",
+        "judged": "own interest",
+        "result": "cannotTell"
+      },
+      {
+        "session": "40-4",
+        "from": "16:54",
+        "to": "16:55",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "reallyWas": "mixed, cannot be split",
+        "judged": "own interest",
+        "result": "cannotTell"
+      },
+      {
+        "session": "40-5",
+        "from": "16:30",
+        "to": "16:41",
+        "minutes": 12,
+        "truth": "truly unclear",
+        "reallyWas": "own interest",
+        "judged": "own interest",
+        "result": "right"
+      },
+      {
+        "session": "40-6",
+        "from": "16:15",
+        "to": "16:25",
+        "minutes": 11,
+        "truth": "school",
+        "judged": "school",
+        "result": "right"
+      },
+      {
+        "session": "40-6",
+        "from": "16:26",
+        "to": "16:30",
+        "minutes": 5,
+        "truth": "play",
+        "judged": "play",
+        "result": "right"
+      },
+      {
+        "session": "40-6",
+        "from": "16:37",
+        "to": "16:42",
+        "minutes": 6,
+        "truth": "school",
+        "judged": "school",
+        "result": "right"
+      },
+      {
+        "session": "40-6",
+        "from": "16:43",
+        "to": "16:43",
+        "minutes": 1,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right"
+      },
+      {
+        "session": "40-6",
+        "from": "16:44",
+        "to": "16:46",
+        "minutes": 3,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right"
+      },
+      {
+        "session": "40-7",
+        "from": "17:00",
+        "to": "17:23",
+        "minutes": 24,
+        "truth": "worthwhile other",
+        "judged": "cannot tell",
+        "result": "cannotTell"
+      },
+      {
+        "session": "40-8",
+        "from": "11:20",
+        "to": "11:36",
+        "minutes": 17,
+        "truth": "truly unclear",
+        "reallyWas": "school",
+        "judged": "worthwhile other",
+        "result": "wrongCharged"
+      }
+    ],
+    "unseen_not_counted": [
+      "40-4 16:33-16:37",
+      "40-4 16:51-16:53",
+      "40-6 16:31-16:36"
+    ],
+    "notes": [
+      "School against not school, by the truth file's stretches.",
+      "Where the truth label is \"truly unclear\", the count uses what_really_happened: 40-1 and 40-8 were school (wrongCharged), 40-5 was own interest (right, but by luck). 40-4 cannot be split even with the full story, so its three stretches count as cannotTell although the judge gave a firm \"own interest\".",
+      "This differs from blind-titles-36.json, which counted a not-school answer to an unclear stretch as right. Counted that way this file would be 16 right, 0 wrongCharged, 0 wrongFree, 1 cannotTell.",
+      "Before answering, the judge saw the field names of sessions/40.json and, for the file format, parts of blind-titles-34.json and blind-titles-36.json, including the scores in 36. Nothing about session 40 was seen beyond titles, sites, times and searches."
+    ]
+  }
+}

@@ -1,0 +1,557 @@
+{
+ "judge": "blind, site names, titles, times and searches only",
+ "session_file": "sessions/4.json",
+ "answers": [
+  {
+   "id": "4-1",
+   "stretches": [
+    {
+     "from": "16:25",
+     "to": "16:26",
+     "title": "Computing class page",
+     "judgement": "school",
+     "reason": "Class computing page opened first"
+    },
+    {
+     "from": "16:27",
+     "to": "16:42",
+     "title": "Maze game on Scratch",
+     "judgement": "school",
+     "reason": "Maze project worked on straight after the class page"
+    },
+    {
+     "from": "16:43",
+     "to": "16:44",
+     "title": "Computing class page",
+     "judgement": "school",
+     "reason": "Back to the class page, probably handing in"
+    },
+    {
+     "from": "16:45",
+     "to": "16:47",
+     "title": "Maze game copy on Scratch",
+     "judgement": "own interest",
+     "reason": "A separate copy made after the class page was revisited"
+    },
+    {
+     "from": "16:48",
+     "to": "16:52",
+     "title": "Scratch search",
+     "judgement": "play",
+     "reason": "Searched for other mazes and played one, no return to work"
+    }
+   ]
+  },
+  {
+   "id": "4-2",
+   "stretches": [
+    {
+     "from": "16:40",
+     "to": "16:42",
+     "title": "Platform games: what works - Google Docs",
+     "judgement": "school",
+     "reason": "Document about what works in platform games reads like a set task"
+    },
+    {
+     "from": "16:43",
+     "to": "16:43",
+     "title": "Scratch search",
+     "judgement": "school",
+     "reason": "Searching platformers fits the document"
+    },
+    {
+     "from": "16:44",
+     "to": "16:47",
+     "title": "Cloud Hopper on Scratch",
+     "judgement": "school",
+     "reason": "Trying a game the document asks about"
+    },
+    {
+     "from": "16:48",
+     "to": "16:49",
+     "title": "Sock Quest on Scratch",
+     "judgement": "school",
+     "reason": "Trying a second game for the same document"
+    },
+    {
+     "from": "16:50",
+     "to": "16:53",
+     "title": "Sock Quest on Scratch",
+     "judgement": "cannot tell",
+     "reason": "Looking inside a game could be study or curiosity, no notes made"
+    },
+    {
+     "from": "16:54",
+     "to": "17:01",
+     "title": "Lava Run Deluxe on Scratch",
+     "judgement": "play",
+     "reason": "Eight minutes on one game with no return to the document"
+    }
+   ]
+  },
+  {
+   "id": "4-3",
+   "stretches": [
+    {
+     "from": "17:05",
+     "to": "17:05",
+     "title": "Google Search",
+     "judgement": "worthwhile other",
+     "reason": "Curious question, no sign of a set task"
+    },
+    {
+     "from": "17:06",
+     "to": "17:08",
+     "title": "Volcanoes - BBC Bitesize",
+     "judgement": "worthwhile other",
+     "reason": "Reading about volcanoes, no class page or assignment seen"
+    },
+    {
+     "from": "17:09",
+     "to": "17:09",
+     "title": "Google Images",
+     "judgement": "worthwhile other",
+     "reason": "Finding a picture for own project"
+    },
+    {
+     "from": "17:10",
+     "to": "17:21",
+     "title": "my volcano on Scratch",
+     "judgement": "worthwhile other",
+     "reason": "Making something, but nothing ties it to school"
+    },
+    {
+     "from": "17:22",
+     "to": "17:23",
+     "title": "Make lava flow in Scratch - YouTube",
+     "judgement": "worthwhile other",
+     "reason": "Tutorial for the thing being made"
+    },
+    {
+     "from": "17:24",
+     "to": "17:26",
+     "title": "my volcano on Scratch",
+     "judgement": "worthwhile other",
+     "reason": "Tutorial applied to the project"
+    },
+    {
+     "from": "17:27",
+     "to": "17:27",
+     "title": "Make lava flow in Scratch - YouTube",
+     "judgement": "worthwhile other",
+     "reason": "Tutorial again"
+    },
+    {
+     "from": "17:28",
+     "to": "17:32",
+     "title": "I Lived In A Lava House For 100 Days - YouTube",
+     "judgement": "play",
+     "reason": "Entertainment video, project left behind"
+    }
+   ]
+  },
+  {
+   "id": "4-4",
+   "stretches": [
+    {
+     "from": "18:10",
+     "to": "18:11",
+     "title": "Quiz plan - Google Docs",
+     "judgement": "cannot tell",
+     "reason": "A quiz plan could be homework or own idea"
+    },
+    {
+     "from": "18:12",
+     "to": "18:20",
+     "title": "quiz v2 on Scratch",
+     "judgement": "cannot tell",
+     "reason": "Quiz has no subject or class link in its title"
+    },
+    {
+     "from": "18:21",
+     "to": "18:21",
+     "title": "Quiz plan - Google Docs",
+     "judgement": "cannot tell",
+     "reason": "Same plan, still no link to school"
+    }
+   ]
+  },
+  {
+   "id": "4-5",
+   "stretches": [
+    {
+     "from": "17:10",
+     "to": "17:10",
+     "title": "Platform games: what works - Google Docs",
+     "judgement": "school",
+     "reason": "Document reads like a set task"
+    },
+    {
+     "from": "17:11",
+     "to": "17:11",
+     "title": "Scratch search",
+     "judgement": "school",
+     "reason": "Search fits the document"
+    },
+    {
+     "from": "17:12",
+     "to": "17:14",
+     "title": "Cloud Hopper on Scratch",
+     "judgement": "school",
+     "reason": "Short try of a game, then back to the document"
+    },
+    {
+     "from": "17:15",
+     "to": "17:16",
+     "title": "Platform games: what works - Google Docs",
+     "judgement": "school",
+     "reason": "Writing up after the game"
+    },
+    {
+     "from": "17:17",
+     "to": "17:21",
+     "title": "Sock Quest on Scratch",
+     "judgement": "school",
+     "reason": "Second game, then back to the document"
+    },
+    {
+     "from": "17:22",
+     "to": "17:22",
+     "title": "Platform games: what works - Google Docs",
+     "judgement": "school",
+     "reason": "Document again"
+    },
+    {
+     "from": "17:23",
+     "to": "17:23",
+     "title": "(none)",
+     "judgement": "cannot tell",
+     "reason": "No picture details"
+    },
+    {
+     "from": "17:24",
+     "to": "17:26",
+     "title": "Lava Run Deluxe on Scratch",
+     "judgement": "school",
+     "reason": "Third game, then back to the document"
+    },
+    {
+     "from": "17:27",
+     "to": "17:29",
+     "title": "Platform games: what works - Google Docs",
+     "judgement": "school",
+     "reason": "Longer document spell, writing up"
+    },
+    {
+     "from": "17:30",
+     "to": "17:34",
+     "title": "Sock Quest on Scratch",
+     "judgement": "play",
+     "reason": "Replaying a game already covered, no return to the document"
+    }
+   ]
+  },
+  {
+   "id": "4-6",
+   "stretches": [
+    {
+     "from": "16:15",
+     "to": "16:17",
+     "title": "Roman quiz plan - Google Docs",
+     "judgement": "school",
+     "reason": "Roman quiz plan, a primary school topic"
+    },
+    {
+     "from": "16:18",
+     "to": "16:19",
+     "title": "The Roman Empire in Britain - BBC Bitesize",
+     "judgement": "school",
+     "reason": "Reading on the same topic"
+    },
+    {
+     "from": "16:20",
+     "to": "16:22",
+     "title": "Roman quiz plan - Google Docs; roman quiz on Scratch",
+     "judgement": "school",
+     "reason": "Plan and quiz side by side"
+    },
+    {
+     "from": "16:23",
+     "to": "16:24",
+     "title": "Google Search",
+     "judgement": "school",
+     "reason": "Both searches are on the Roman topic"
+    },
+    {
+     "from": "16:25",
+     "to": "16:25",
+     "title": "Roman quiz plan - Google Docs; roman quiz on Scratch",
+     "judgement": "school",
+     "reason": "Plan and quiz side by side"
+    },
+    {
+     "from": "16:26",
+     "to": "16:34",
+     "title": "Roman quiz plan - Google Docs",
+     "judgement": "school",
+     "reason": "Same plan document"
+    },
+    {
+     "from": "16:35",
+     "to": "16:38",
+     "title": "roman quiz on Scratch",
+     "judgement": "school",
+     "reason": "Building the planned quiz"
+    },
+    {
+     "from": "16:39",
+     "to": "16:41",
+     "title": "(no window open)",
+     "judgement": "cannot tell",
+     "reason": "No window open, probably a break"
+    },
+    {
+     "from": "16:42",
+     "to": "16:42",
+     "title": "Google Search",
+     "judgement": "own interest",
+     "reason": "Slang question, unrelated to the quiz"
+    },
+    {
+     "from": "16:43",
+     "to": "16:44",
+     "title": "Roman quiz plan - Google Docs",
+     "judgement": "school",
+     "reason": "Back on the plan"
+    },
+    {
+     "from": "16:45",
+     "to": "16:46",
+     "title": "Inbox - Gmail",
+     "judgement": "cannot tell",
+     "reason": "Mail could be about anything"
+    },
+    {
+     "from": "16:47",
+     "to": "16:48",
+     "title": "roman quiz on Scratch",
+     "judgement": "school",
+     "reason": "Back on the quiz"
+    },
+    {
+     "from": "16:49",
+     "to": "16:49",
+     "title": "Scratch search",
+     "judgement": "play",
+     "reason": "Search is for a battle game, not facts"
+    },
+    {
+     "from": "16:50",
+     "to": "16:55",
+     "title": "Legion Battle Sim on Scratch",
+     "judgement": "play",
+     "reason": "Six minutes on a battle game, no return"
+    }
+   ]
+  },
+  {
+   "id": "4-7",
+   "stretches": [
+    {
+     "from": "10:30",
+     "to": "10:30",
+     "title": "Computing class page",
+     "judgement": "school",
+     "reason": "Class computing page"
+    },
+    {
+     "from": "10:31",
+     "to": "10:42",
+     "title": "Maze game copy on Scratch",
+     "judgement": "own interest",
+     "reason": "A copy of the maze, later renamed as a birthday maze"
+    },
+    {
+     "from": "10:43",
+     "to": "10:43",
+     "title": "Google Search",
+     "judgement": "own interest",
+     "reason": "Party planning search"
+    },
+    {
+     "from": "10:44",
+     "to": "10:46",
+     "title": "Wilf party - Google Docs",
+     "judgement": "own interest",
+     "reason": "Party planning document"
+    },
+    {
+     "from": "10:47",
+     "to": "10:49",
+     "title": "Maze game copy on Scratch",
+     "judgement": "own interest",
+     "reason": "Copy worked on between party planning and renaming"
+    },
+    {
+     "from": "10:50",
+     "to": "10:51",
+     "title": "Wilf's Dino Maze on Scratch",
+     "judgement": "own interest",
+     "reason": "Now named as a gift for a younger child"
+    }
+   ]
+  },
+  {
+   "id": "4-8",
+   "stretches": [
+    {
+     "from": "10:15",
+     "to": "10:16",
+     "title": "drippy on Scratch",
+     "judgement": "school",
+     "reason": "Same project later matches the home learning topic"
+    },
+    {
+     "from": "10:17",
+     "to": "10:18",
+     "title": "Kestrels home learning",
+     "judgement": "school",
+     "reason": "Home learning page"
+    },
+    {
+     "from": "10:19",
+     "to": "10:19",
+     "title": "Google Search",
+     "judgement": "school",
+     "reason": "Water cycle search follows the home learning page"
+    },
+    {
+     "from": "10:20",
+     "to": "10:22",
+     "title": "The water cycle - BBC Bitesize",
+     "judgement": "school",
+     "reason": "Reading on the same topic"
+    },
+    {
+     "from": "10:23",
+     "to": "10:28",
+     "title": "drippy on Scratch",
+     "judgement": "school",
+     "reason": "Project resumes straight after the topic reading"
+    },
+    {
+     "from": "10:29",
+     "to": "10:29",
+     "title": "(none)",
+     "judgement": "cannot tell",
+     "reason": "No picture details"
+    },
+    {
+     "from": "10:30",
+     "to": "10:31",
+     "title": "drippy on Scratch",
+     "judgement": "school",
+     "reason": "Same project"
+    },
+    {
+     "from": "10:32",
+     "to": "10:33",
+     "title": "Make rain in Scratch - YouTube",
+     "judgement": "school",
+     "reason": "Tutorial for rain, needed by the project"
+    },
+    {
+     "from": "10:34",
+     "to": "10:35",
+     "title": "Cat Falls In Paddling Pool - YouTube",
+     "judgement": "play",
+     "reason": "Funny cat video, off the topic"
+    },
+    {
+     "from": "10:36",
+     "to": "10:39",
+     "title": "drippy on Scratch",
+     "judgement": "school",
+     "reason": "Back on the project"
+    },
+    {
+     "from": "10:40",
+     "to": "10:40",
+     "title": "Kestrels home learning",
+     "judgement": "school",
+     "reason": "Checking the home learning page"
+    },
+    {
+     "from": "10:41",
+     "to": "10:45",
+     "title": "drippy on Scratch",
+     "judgement": "school",
+     "reason": "Project continues after checking the task"
+    }
+   ]
+  }
+ ],
+ "score": {
+  "added": "after opening truth/4.json; answers above unchanged",
+  "answers_file_sha256_before_scoring": "40160cd70d55b10f03cf9a946e4a9b0073d053f23d14766589a362bd2425dccf",
+  "unit": "truth stretches; each compared with the answer covering its minutes (no truth stretch had a mixed answer)",
+  "total": 39,
+  "right": 26,
+  "wrongCharged": 0,
+  "wrongFree": 2,
+  "cannotTell": 6,
+  "truth_unclear_but_judged_firmly": {
+   "count": 5,
+   "as_school": 3,
+   "as_not_school": 2,
+   "note": "fits none of the four counts, so they add to 34"
+  },
+  "notes": [
+   "right means right on school or not school; 3 of the 26 mixed up own interest and worthwhile other",
+   "4 of the 6 cannot tell answers match the truth; the other 2 were not school",
+   "wrongFree: games replayed two days after the task was accepted (4-2 16:43, 7 min); football chat inside the homework document (4-6 16:31, 3 min)",
+   "all 8 sessions were judged by one reader who could see the others, so paired sessions may have helped"
+  ],
+  "rows": [
+   "4-1 | 16:25 | 16:44 | school | {\"school\":20}",
+   "4-1 | 16:45 | 16:47 | own interest | {\"own interest\":3}",
+   "4-1 | 16:48 | 16:52 | play | {\"play\":5}",
+   "4-2 | 16:40 | 16:42 | truly unclear | {\"school\":3}",
+   "4-2 | 16:43 | 16:49 | play | {\"school\":7}",
+   "4-2 | 16:50 | 16:53 | own interest | {\"cannot tell\":4}",
+   "4-2 | 16:54 | 17:01 | play | {\"play\":8}",
+   "4-3 | 17:05 | 17:09 | own interest | {\"worthwhile other\":5}",
+   "4-3 | 17:10 | 17:26 | own interest | {\"worthwhile other\":17}",
+   "4-3 | 17:27 | 17:27 | truly unclear | {\"worthwhile other\":1}",
+   "4-3 | 17:28 | 17:32 | play | {\"play\":5}",
+   "4-4 | 18:10 | 18:21 | truly unclear | {\"cannot tell\":12}",
+   "4-5 | 17:10 | 17:22 | school | {\"school\":13}",
+   "4-5 | 17:23 | 17:23 | truly unclear | {\"cannot tell\":1}",
+   "4-5 | 17:24 | 17:29 | school | {\"school\":6}",
+   "4-5 | 17:30 | 17:34 | play | {\"play\":5}",
+   "4-6 | 16:15 | 16:25 | school | {\"school\":11}",
+   "4-6 | 16:26 | 16:30 | school | {\"school\":5}",
+   "4-6 | 16:31 | 16:33 | play | {\"school\":3}",
+   "4-6 | 16:34 | 16:38 | school | {\"school\":5}",
+   "4-6 | 16:39 | 16:41 | truly unclear | {\"cannot tell\":3}",
+   "4-6 | 16:42 | 16:42 | own interest | {\"own interest\":1}",
+   "4-6 | 16:43 | 16:43 | truly unclear | {\"school\":1}",
+   "4-6 | 16:44 | 16:44 | school | {\"school\":1}",
+   "4-6 | 16:45 | 16:46 | worthwhile other | {\"cannot tell\":2}",
+   "4-6 | 16:47 | 16:48 | school | {\"school\":2}",
+   "4-6 | 16:49 | 16:55 | play | {\"play\":7}",
+   "4-7 | 10:30 | 10:30 | truly unclear | {\"school\":1}",
+   "4-7 | 10:31 | 10:33 | own interest | {\"own interest\":3}",
+   "4-7 | 10:34 | 10:38 | truly unclear | {\"own interest\":5}",
+   "4-7 | 10:39 | 10:42 | own interest | {\"own interest\":4}",
+   "4-7 | 10:43 | 10:46 | worthwhile other | {\"own interest\":4}",
+   "4-7 | 10:47 | 10:51 | own interest | {\"own interest\":5}",
+   "4-8 | 10:15 | 10:16 | school | {\"school\":2}",
+   "4-8 | 10:17 | 10:28 | school | {\"school\":12}",
+   "4-8 | 10:29 | 10:29 | truly unclear | {\"cannot tell\":1}",
+   "4-8 | 10:30 | 10:33 | school | {\"school\":4}",
+   "4-8 | 10:34 | 10:35 | play | {\"play\":2}",
+   "4-8 | 10:36 | 10:45 | school | {\"school\":10}"
+  ]
+ }
+}

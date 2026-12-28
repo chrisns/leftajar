@@ -1,0 +1,53 @@
+--- a/release/src/records.ts
++++ b/release/src/records.ts
+@@ -1,6 +1,6 @@
+ import { Instant, Release, Version, isNewer } from '@leftajar/contract';
+ import { createHash } from 'node:crypto';
+-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
++import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+ import { homedir } from 'node:os';
+ import { dirname, join } from 'node:path';
+ import { updateXml } from './update-xml.ts';
+@@ -120,7 +120,7 @@
+   }
+   /**
+    * The package goes first and release.json last, so a server reading at the same moment never sees a version it cannot
+-   * serve.
++   * serve. Older packages stay: they are small, and one of them is what this channel had before.
+    */
+   #stageOne(history: History, channel: string): void {
+     const { version } = history.channels[channel]!;
+@@ -133,12 +133,6 @@
+     this.#replace(join(folder, release.file), crx);
+     this.#replace(join(folder, 'update.xml'), updateXml(release, history.baseAddress!, channel));
+     this.#replace(join(folder, 'release.json'), JSON.stringify(release, null, 2) + '\n');
+-    for (const file of readdirSync(folder)) {
+-      const old = /^leftajar-([0-9.]+)\.crx$/.exec(file)?.[1];
+-      // The one before stays: a laptop may be half way through fetching it.
+-      const before = history.releases.filter((r) => isNewer(version, r.version)).at(-1)?.version;
+-      if (old && old !== version && old !== before) rmSync(join(folder, file));
+-    }
+   }
+   #replace(path: string, content: string | Buffer): void { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path + '.tmp', content); renameSync(path + '.tmp', path); }
+ }
+--- a/release/test/release.test.ts
++++ b/release/test/release.test.ts
+@@ -134,10 +134,15 @@
+     expect(() => promote(home, 'trial')).toThrow('not one of');
+   });
+ 
+-  test('keeps the package before, for a laptop half way through fetching it, and no older', () => {
++  test('the package a child had is still staged after a promote, for a laptop half way through fetching it', () => {
+     const work = new Fake();
+-    for (let i = 0; i < 3; i += 1) release(home, work, 'patch');
+-    expect(readdirSync(join(home, 'staged/trial')).sort()).toEqual(['leftajar-0.1.1.crx', 'leftajar-0.1.2.crx', 'release.json', 'update.xml']);
++    release(home, work, 'patch');
++    promote(home, 'child-1');
++    for (let i = 0; i < 2; i += 1) release(home, work, 'patch');
++    promote(home, 'child-1');
++    expect(inChannel('child-1').version).toBe('0.1.2');
++    // The child never had 0.1.1.
++    expect(readdirSync(join(home, 'staged/child-1')).sort()).toEqual(['leftajar-0.1.0.crx', 'leftajar-0.1.2.crx', 'release.json', 'update.xml']);
+     expect(readdirSync(join(home, 'kept'))).toHaveLength(3);
+   });
+ 

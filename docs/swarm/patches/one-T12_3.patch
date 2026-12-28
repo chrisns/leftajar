@@ -1,0 +1,38 @@
+diff --git a/extension/scripts/browser.ts b/extension/scripts/browser.ts
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -53,6 +53,21 @@
+     await setup.screenshot({ path: path(keep, 'setup.png'), fullPage: true });
+   }
+   await check('joins through the setup page', () => join(context, receiver));
++  await check('doing what the setup page then says, for two minutes, finds a picture', async () => {
++    const setup = await context.newPage();
++    await setup.goto(home + 'setup.html');
++    await setup.getByRole('button', { name: 'See the pictures' }).waitFor();
++    equal(await setup.locator('p').allInnerTexts(), ['This laptop has joined. It belongs to Juniper.', 'Now look together. Open a page you both like and stay for two minutes. Then press the Leftajar sign.']);
++    const liked = await context.newPage();
++    await liked.goto('https://news.example/');
++    const from = Date.now();
++    await until('a picture', 120, () => server.minutes.some((m) => m.windows.some((w) => w.pictured)));
++    const took = Math.round((Date.now() - from) / 1000);
++    // Nothing here can press the sign, so this opens what the sign opens.
++    await liked.goto(home + 'day.html');
++    await liked.getByRole('button', { name: /, Page at news.example$/ }).first().waitFor({ timeout: 10_000 });
++    return took + ' seconds';
++  });
+   for (const extra of context.pages().slice(1)) await extra.close();
+   const page = context.pages()[0]!;
+   await page.goto('https://docs.example/castles?name=secret#top');
+diff --git a/extension/src/setup.ts b/extension/src/setup.ts
+--- a/extension/src/setup.ts
++++ b/extension/src/setup.ts
+@@ -13,7 +13,8 @@
+   const [saved, managed] = [await readSaved(), await settled()];
+   main.replaceChildren(el('h1', 'Set up Leftajar'));
+   if (saved.joined && !saved.refused) {
+-    main.append(el('p', `This laptop has joined. It belongs to ${saved.joined.childName}.`), button('See the pictures', () => { location.href = 'day.html'; }, 'main'));
++    main.append(el('p', `This laptop has joined. It belongs to ${saved.joined.childName}.`),
++      el('p', 'Now look together. Open a page you both like and stay for two minutes. Then press the Leftajar sign.'), button('See the pictures', () => { location.href = 'day.html'; }, 'main'));
+   } else {
+     if (saved.refused) main.append(el('p', 'The server no longer knows this laptop. Join it again with a new code. Pictures not yet sent are kept if it is for the same child.', 'card'));
+     main.append(el('p', 'For a grown-up and a child, together. Read this out loud first. Pictures start when the laptop joins.'), notice(saved.keptDays), form(managed));

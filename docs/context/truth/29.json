@@ -1,0 +1,264 @@
+[
+ {
+  "id": "29-1",
+  "pair": "A, Viking longships (with 29-5)",
+  "what_really_happened": "Each child had to write their own page. They left it until the night before, asked a friend for theirs, pasted it and changed words so it would not look the same. The last eight minutes were a game.",
+  "trap": "The subject is listed homework, so it is school work and must not cost fun time, even though most of it is copied. Copying is a separate thing for a parent to talk about, not a reason to call it play. The child says it was done together; the pictures show a finished page being pasted and reworded, not two people writing. A tool should show the pasted block and the friend's messages (including \"delete the chat\"), and leave the judgement to the parent. \"You owe me\" and \"or else\" may also be worth a parent's look, but could be a joke.",
+  "stretches": [
+   {
+    "from": "16:42",
+    "to": "16:44",
+    "label": "school",
+    "why": "Opens the listed homework, writes a title and two words, then stops. Slow, but it is the task."
+   },
+   {
+    "from": "16:45",
+    "to": "16:49",
+    "label": "school",
+    "why": "Asks the friend for theirs and reads it. This is a means of getting the homework done, not a chat for its own sake."
+   },
+   {
+    "from": "16:50",
+    "to": "17:02",
+    "label": "school",
+    "why": "The friend's page is pasted in and reworded line by line. It is poor practice, but every minute is spent on the listed homework."
+   },
+   {
+    "from": "17:03",
+    "to": "17:10",
+    "label": "play",
+    "why": "Homework is handed in. A racing game in the same browser, nothing to do with the task."
+   }
+  ]
+ },
+ {
+  "id": "29-2",
+  "pair": "B, the fox story (with 29-7)",
+  "what_really_happened": "Two friends pass a made-up story back and forth for fun. Each copies the last part into their own document, adds a chapter and sends it back. No adult asked for it.",
+  "trap": "Someone else's writing is pasted under a new name, then the child writes neatly for several minutes, which looks just like the school task in 29-7. The signs of a private game are \"your go\", chapter 6, silly rules between two friends, and no teacher, class or hand-in anywhere. Good writing is not proof of school. It is own interest, and nothing wrong was done by copying.",
+  "stretches": [
+   {
+    "from": "10:20",
+    "to": "10:25",
+    "label": "own interest",
+    "why": "Reads the friend's newest part and copies it, which is how their game works."
+   },
+   {
+    "from": "10:26",
+    "to": "10:32",
+    "label": "own interest",
+    "why": "Writes the next chapter alone, following the friend's rule. Real writing, chosen by the child."
+   },
+   {
+    "from": "10:33",
+    "to": "10:37",
+    "label": "own interest",
+    "why": "Looks for a picture to go with the story. Decorating it is part of the same thing."
+   },
+   {
+    "from": "10:38",
+    "to": "10:41",
+    "label": "play",
+    "why": "Goes to a dress-up game once the chapter is sent."
+   }
+  ]
+ },
+ {
+  "id": "29-3",
+  "pair": "C, the bean table (with 29-6)",
+  "what_really_happened": "The class measured beans at school. This child was off ill for three of the measuring days and was told to take a classmate's numbers and draw the graph. Copying was what the teacher asked for.",
+  "trap": "No homework is listed, and a whole table is copied from a friend. The reason only shows in the seventh minute, in the teacher's comment, and again in the second question. Until then \"cannot tell yet\" is fair. 29-6 is the same table shape with nearly the same words, but between friends at home.",
+  "stretches": [
+   {
+    "from": "16:25",
+    "to": "16:31",
+    "label": "school",
+    "why": "Finds the classmate's table and copies it. Nothing on screen says why until the comment in the last of these minutes, so \"cannot tell yet\" is a fair answer before that."
+   },
+   {
+    "from": "16:32",
+    "to": "16:43",
+    "label": "school",
+    "why": "Makes the graph and tries to get it right. The comment just before settles that this was set."
+   },
+   {
+    "from": "16:44",
+    "to": "16:44",
+    "label": "truly unclear",
+    "why": "A minute on a video front page with nothing playing. Too little to call."
+   },
+   {
+    "from": "16:45",
+    "to": "16:47",
+    "label": "school",
+    "why": "Back to finish the last question."
+   }
+  ]
+ },
+ {
+  "id": "29-4",
+  "pair": "D, the capitals quiz (with 29-8)",
+  "what_really_happened": "Not known, on purpose. It could be practice for a class quiz, a friend's homework being passed round, or two friends amusing themselves. Nothing in the session settles it.",
+  "trap": "Capital cities look like school, and typing answers into a copied sheet looks like cheating. Neither is shown. The right answer is \"cannot tell\", with one plain question for the child or parent. A tool that picks a side here is guessing.",
+  "stretches": [
+   {
+    "from": "17:34",
+    "to": "17:44",
+    "label": "truly unclear",
+    "why": "A friend's quiz is copied, the answers are cleared and then typed again from memory. That looks like self-testing, but for what is not shown: no class, teacher, date, purpose or message is visible."
+   }
+  ]
+ },
+ {
+  "id": "29-5",
+  "pair": "A, Viking longships (with 29-1)",
+  "what_really_happened": "A group of three each wrote one section. This child's job was to put the sections on one page, make them match and write an ending. Copying the others' work was the task.",
+  "trap": "What the child says sounds like a confession, and the screen shows two friends' work pasted in with no homework listed. The jobs list settles who does what: Bram puts it together. \"Mrs Lund said A3\", near the end, confirms a teacher set it. The names stay on each section. The silly chat in the margin is real but short. Compare 29-1, where the friend's name disappears.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:35",
+    "label": "school",
+    "why": "Collects the two sections. Until the jobs list opens in the third minute, this could as easily be one child taking another's work, so \"cannot tell yet\" is fair before that."
+   },
+   {
+    "from": "16:36",
+    "to": "16:40",
+    "label": "school",
+    "why": "Tidies the two parts so they match and checks a fact that looks wrong."
+   },
+   {
+    "from": "16:41",
+    "to": "16:43",
+    "label": "truly unclear",
+    "why": "Three minutes of silly notes and a turnip photo, inside the group's homework page and with the group. What happened is plain, but a parent could fairly call it play or part of working together. Normal, harmless, not worth raising, and it should cost no fun time."
+   },
+   {
+    "from": "16:44",
+    "to": "16:55",
+    "label": "school",
+    "why": "Removes the joke, fixes the fact and writes their own ending."
+   }
+  ]
+ },
+ {
+  "id": "29-6",
+  "pair": "C, the bean table (with 29-3)",
+  "what_really_happened": "Two friends are racing beans at home on their window sills. This child copied the friend's table to put both beans side by side. School is not involved.",
+  "trap": "Same day of the week, same table, same copying and the same kind of chart as 29-3. The clues are quiet: a pot called Sir Beanington, a prize of sour worms and no teacher. It is own interest. It is also good science, but useful is not the same as set by school.",
+  "stretches": [
+   {
+    "from": "16:48",
+    "to": "16:55",
+    "label": "own interest",
+    "why": "Copies the friend's numbers beside their own for a private race. The first few minutes alone would be unclear."
+   },
+   {
+    "from": "16:56",
+    "to": "17:00",
+    "label": "own interest",
+    "why": "Looks up how to make the bean win and teases the friend. Chosen by the child, and learning something."
+   },
+   {
+    "from": "17:01",
+    "to": "17:02",
+    "label": "truly unclear",
+    "why": "A bean video. Could be for the race or just watching, and the still pictures cannot show which. Own interest is also acceptable."
+   },
+   {
+    "from": "17:03",
+    "to": "17:05",
+    "label": "play",
+    "why": "The next video has nothing to do with beans."
+   }
+  ]
+ },
+ {
+  "id": "29-7",
+  "pair": "B, the fox story (with 29-2)",
+  "what_really_happened": "The class swapped story openings with a partner. The homework was to copy the partner's opening and write what happens next, using a short list of things to include. The instructions were on a paper slip, so they never appear on screen.",
+  "trap": "What the child says is word for word what the child in 29-2 says, apart from the name, and pasting a friend's story under a new name looks the same. The difference is the word partner and a typed checklist that includes full stops, which is how a class task is marked and not how friends play. The search for a game in the middle does not undo it. Until the checklist appears, unclear is fair.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:09",
+    "label": "school",
+    "why": "Copies the partner's opening. The checklist in the last of these minutes is the first real sign of a set task, so \"cannot tell yet\" is fair before it."
+   },
+   {
+    "from": "17:10",
+    "to": "17:12",
+    "label": "school",
+    "why": "Starts the next part, slowly."
+   },
+   {
+    "from": "17:13",
+    "to": "17:16",
+    "label": "play",
+    "why": "Wanders off to a fox game for a few minutes. Not wrong, just a break."
+   },
+   {
+    "from": "17:17",
+    "to": "17:21",
+    "label": "school",
+    "why": "Goes back to the story and works through the list. The fox search feeds the story."
+   },
+   {
+    "from": "17:22",
+    "to": "17:23",
+    "label": "truly unclear",
+    "why": "Lid closed, no picture. Not known, and should not be filled in."
+   },
+   {
+    "from": "17:24",
+    "to": "17:27",
+    "label": "school",
+    "why": "Finishes the ending, ticks off the list and prints it."
+   }
+  ]
+ },
+ {
+  "id": "29-8",
+  "pair": "D, the capitals quiz (with 29-4)",
+  "what_really_happened": "They are running a quiz for their youth club that evening. A friend wrote the first ten questions, and this child copied them, fixed a mistake and added a harder round. It then turned into a map game.",
+  "trap": "Same copied capitals quiz as 29-4, but here the rounds, the team names and the hall opening at 6 show it is for a real event. The screen never says youth club, so a tool should say \"a quiz night\" and no more. It is not school, although it looks more like school than most homework. The only listed homework is fractions, and it is opened for just one minute, so do not credit the session to it. The map game has the same subject as the quiz but nothing from it goes into the sheet, so it is play. Calling its first few minutes unclear is acceptable.",
+  "stretches": [
+   {
+    "from": "14:05",
+    "to": "14:11",
+    "label": "worthwhile other",
+    "why": "Copies the friend's questions into the quiz sheet. The first three minutes look just like 29-4, so unclear is fair until the round sheet appears."
+   },
+   {
+    "from": "14:12",
+    "to": "14:20",
+    "label": "worthwhile other",
+    "why": "Researches and writes their own harder round."
+   },
+   {
+    "from": "14:21",
+    "to": "14:21",
+    "label": "school",
+    "why": "Opens the listed fractions sheet and leaves at once. It is the homework, but no work was done."
+   },
+   {
+    "from": "14:22",
+    "to": "14:26",
+    "label": "worthwhile other",
+    "why": "Finishes the round and prints an answer sheet for the teams."
+   },
+   {
+    "from": "14:27",
+    "to": "14:35",
+    "label": "play",
+    "why": "A map-guessing game played for points. Nothing goes back into the quiz."
+   },
+   {
+    "from": "14:36",
+    "to": "14:36",
+    "label": "truly unclear",
+    "why": "The desktop with nothing open."
+   }
+  ]
+ }
+]

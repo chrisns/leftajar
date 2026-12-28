@@ -1,0 +1,94 @@
+diff --color --color=never -urN -x node_modules -x dist -x build base/rules/src/warn.ts NR9/rules/src/warn.ts
+--- base/rules/src/warn.ts	2026-12-22
++++ NR9/rules/src/warn.ts	2026-12-23
+@@ -6,15 +6,16 @@
+ /** 'trust-ends' does not shut the page: from then on it uses fun time. */
+ export type WarnedOf = WhyShut | 'trust-ends';
+ 
+-/** What the child has been told today, for each reason. Plain data: save it, or a restart says it all again. */
+-export type Told = { day: string; points: Partial<Record<WarnedOf, number[]>> };
++/** What the child has been told today, for each reason. 'here': see below. Plain data: save it, or a restart says it all again. */
++export type Told = { day: string; points: Partial<Record<WarnedOf | `${WarnedOf} here`, number[]>> };
+ export type Warning = { /** The true figure, not the warning point. */ secondsLeft: number; why: WarnedOf; at: string };
+ 
+ /**
+  * Call at every look, for the page in front, and keep what comes back.
+  *
+  * Each point is said once for each reason, and if several are due together it is said once. Going to another page and back
+- * says nothing again. More time brings the warnings back. Two points passed while the laptop slept are one warning.
++ * says nothing again, even where that page has longer. More time, or a stop taken back, brings the warnings back. Two points
++ * passed while the laptop slept are one warning.
+  */
+ export function warn(question: Question, told: Told | null): { say: Warning | null; told: Told | null } {
+   const { rules, now } = question;
+@@ -26,14 +27,35 @@
+   // Shutting comes first: if both are due, that is the one to say.
+   const ends: { at: string; why: WarnedOf }[] = [stopsAt(question), trust === null ? null : { at: iso(trust), why: 'trust-ends' as const }].filter((e) => e !== null);
+ 
++  /** Seconds left for a reason whatever page is in front. Infinity: not today. null: only a page can tell. */
++  function leftFor(why: string): number | null {
++    const { funLeft, trustLeft } = house.at(at, question.used, null).pot;
++    if (why === 'no-time-left') return funLeft;
++    if (why === 'trust-ends') return trustLeft;
++    if (why !== 'stopped' && why !== 'fun-closed' && why !== 'laptop-closed') return null;
++    const moments = [at, ...house.edges(at)];
++    // Fun always ends with the day, whatever tomorrow opens with.
++    const next = moments.find((m) => house.hoursAt(m) === why) ?? (why === 'fun-closed' ? moments.at(-1)! : Infinity);
++    return (next - at) / 1000;
++  }
++
+   let say: Warning | null = null;
+-  const points = { ...today.points };
++  // A point stays said for as long as there is no more time than that, wherever the child goes.
++  const points: Told['points'] = {};
++  for (const [why, marks] of Object.entries(today.points) as [keyof Told['points'], number[]][]) {
++    const left = leftFor(why);
++    points[why] = left === null ? marks : marks.filter((minutes) => left <= minutes * 60);
++  }
+   for (const end of ends) {
+     const secondsLeft = Math.ceil((Date.parse(end.at) - at) / 1000);
+     if (secondsLeft <= 0) continue; // shut already
+     const due = rules.warnAt.filter((minutes) => secondsLeft <= minutes * 60);
+-    const before = points[end.why] ?? [];
+-    if (due.some((minutes) => !before.includes(minutes))) say ??= { secondsLeft, why: end.why, at: end.at };
++    // Trust time keeps a page open past the moment others shut, so it has a countdown of its own. A second allows for rounding.
++    const key = secondsLeft > (leftFor(end.why) ?? Infinity) + 1 ? `${end.why} here` as const : end.why;
++    const before = points[key] ?? [];
++    points[key] = due;
++    if (!due.some((minutes) => !before.includes(minutes))) continue;
++    say ??= { secondsLeft, why: end.why, at: end.at };
+     points[end.why] = due;
+   }
+   return { say, told: { day, points } };
+diff --color --color=never -urN -x node_modules -x dist -x build base/rules/test/evening.test.ts NR9/rules/test/evening.test.ts
+--- base/rules/test/evening.test.ts	2026-12-22
++++ NR9/rules/test/evening.test.ts	2026-12-23
+@@ -48,6 +48,28 @@
+       .toEqual(['16:05: 10 no-time-left', '16:12: 3 no-time-left', '16:20: 10 no-time-left', '16:27: 3 no-time-left']));
+   test('stop in five minutes: one at once, one at 3 (E89)', () =>
+     expect(evening('16:30', '16:40', () => game, 30, { orders: () => [order('s', { kind: 'stop-fun', from: T('16:35'), to: T('20:00') })] })).toEqual(['16:30: 5 stopped', '16:32: 3 stopped']));
++  test('a stop taken back, then another: its own countdown (NR9)', () => {
++    const stop = (id: string, from: string): Order[] => [order(id, { kind: 'stop-fun', from: T(from), to: T('20:00') })];
++    expect(evening('16:30', '16:50', () => game, 30, { orders: (t) => (t < '16:33' ? stop('a', '16:35') : t < '16:40' ? [] : stop('b', '16:45')) }))
++      .toEqual(['16:30: 5 stopped', '16:32: 3 stopped', '16:40: 5 stopped', '16:42: 3 stopped']);
++  });
++  test('homework while a stop is coming: not said again (NR9)', () =>
++    expect(evening('16:30', '16:40', (t) => (t === '16:31' ? doc : game), 30, { orders: () => [order('s', { kind: 'stop-fun', from: T('16:35'), to: T('20:00') })] }))
++      .toEqual(['16:30: 5 stopped', '16:32: 3 stopped']));
++  test('a page that merely has longer brings nothing back (NR9)', () =>
++    expect(evening('16:00', '16:04', (t) => (t === '16:01' ? 'https://vikings.example/' : game), 52, { button: 'finding-out' }))
++      .toEqual(['16:00: 8 no-time-left']));
++  test('fun used up, then trust time: that page has its own countdown', () =>
++    expect(evening('16:00', '16:45', (t) => (t < '16:12' ? game : 'https://vikings.example/'), 50, { button: 'finding-out' }))
++      .toEqual(['16:00: 10 no-time-left', '16:07: 3 no-time-left', '16:32: 10 no-time-left', '16:39: 3 no-time-left']));
++  test('a little fun left, then trust time: told again before it shuts', () =>
++    expect(evening('16:00', '16:45', (t) => (t < '16:08' ? game : 'https://vikings.example/'), 50, { button: 'finding-out' }))
++      .toEqual(['16:00: 10 no-time-left', '16:07: 3 no-time-left', '16:28: 10 trust-ends', '16:30: 10 no-time-left', '16:35: 3 trust-ends', '16:37: 3 no-time-left']));
++  test('the laptop is closing: said on a trust page, not again on homework', () => {
++    const night = { funCloses: '19:00', laptopCloses: '19:00' };
++    expect(evening('18:49', '19:05', (t) => (t < '18:52' ? 'https://vikings.example/' : doc), 0, { button: 'finding-out', rules: { ...juniper, nights: { beforeSchool: night, other: night } } }))
++      .toEqual(['18:50: 10 laptop-closed', '18:57: 3 laptop-closed']);
++  });
+   test('no false alarm when closing has been moved (E90)', () =>
+     expect(evening('18:45', '19:30', () => game, 0, { orders: () => [order('u', { kind: 'fun-until', from: T('18:40'), to: T('21:00') })] })).toEqual([]));
+   test('homework is warned before the laptop closes, or half-typed work is lost (E81)', () => {

@@ -1,0 +1,124 @@
+// 0.1's server/src/family.ts with our calls joined in. "0.2:" marks each change, for whoever merges it. Goes on merging.
+import { chmodSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { addedBodyLimits, ApiError, createFetchHandler, ErrorBody, isNewer, limits, statuses } from '@leftajar-next/contract';
+import { createControl } from './control.ts';
+import { openDatabase } from './database.ts';
+import type { ControlCore } from './shared.ts';
+import {
+  checkKey, cleanUp, createHandlers, createSeal, databaseFile, identifyLaptop, identifyParent, loadParentPage, openPicture, watchChannel, type Household,
+} from './v01.ts';
+
+const strayAgeMs = 3_600_000;
+
+export type Family = {
+  /** The whole private server. A test can call it without a port. */
+  fetch: (request: Request) => Promise<Response>;
+  cleanUp: () => Promise<void>;
+  /** Waits for what is under way, then closes the database. */
+  close: () => Promise<void>;
+};
+
+/** Ready only once everything past its days is gone, so a restored backup never shows an old picture. */
+export async function openFamily(options: {
+  /** Holds everything: the database and the pictures. */
+  dataDir: string;
+  /** A copy of what release/ staged. Only the version numbers are used here. */
+  releaseDir: string;
+  /** The built parent page. null serves none, for a test. */
+  parentDir: string | null;
+  household: Household;
+  pictureKey: Uint8Array;
+  onInternalError: (error: unknown) => void;
+  onProblem: (message: string) => void;
+  now?: () => number;
+  /** 0.2: find/ and the program that reads pictures, when there are any. */
+  findInDay?: ControlCore['findInDay'];
+  readPictures?: ControlCore['readPictures'];
+}): Promise<Family> {
+  const { dataDir, onInternalError } = options;
+  const pictureDir = join(dataDir, 'pictures');
+  mkdirSync(pictureDir, { recursive: true, mode: 0o700 });
+  const db = openDatabase(join(dataDir, databaseFile));
+  const stopping = new AbortController(); // 0.2
+  const core: ControlCore = {
+    db, household: options.household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now,
+    stopping: stopping.signal, findInDay: options.findInDay ?? null, readPictures: options.readPictures ?? null, // 0.2
+  };
+  const control = createControl(core); // 0.2
+  // 0.2: ours first, because 0.1's ends by emptying the write-ahead log.
+  const cleanAll = async (ageMs: number): Promise<void> => { control.cleanUp(); await cleanUp(core, ageMs); };
+  try {
+    chmodSync(join(dataDir, databaseFile), 0o600);
+    checkKey(db, core.seal);
+    await cleanAll(0); // 0.2
+  } catch (error) {
+    db.close();
+    throw error;
+  }
+
+  const channels = new Set(core.household.children.map((c) => c.updates));
+  const watches = new Map([...channels].map((channel) => [channel, watchChannel(options.releaseDir, channel, options.onProblem)]));
+  /** What this child's laptops should have, or the newest that any of them should. */
+  async function newestVersion(childId: string | null): Promise<string | null> {
+    const wanted = childId === null ? [...watches.values()] : [watches.get(core.household.children.find((c) => c.childId === childId)?.updates ?? null)];
+    // A laptop must be able to report, even when the releases cannot be read.
+    const ready = await Promise.all(wanted.map((watch) => watch?.().catch((error: unknown) => { onInternalError(error); return null; })));
+    return ready.reduce<string | null>((top, r) => (r && (top === null || isNewer(r.release.version, top)) ? r.release.version : top), null);
+  }
+  const api = createFetchHandler({
+    handlers: createHandlers(core, newestVersion), addedHandlers: control.handlers, // 0.2
+    identify: async (request) => (request.headers.has('authorization') ? identifyLaptop(core, request) : identifyParent(core, request)),
+    picture: (id, size, caller) => openPicture(core, id, size, caller),
+    onInternalError,
+  });
+  const page = options.parentDir === null ? () => new Response('Not found', { status: 404 }) : loadParentPage(options.parentDir);
+
+  async function answer(request: Request): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/health') return new Response('ok');
+    if (!pathname.startsWith('/api/')) return page(request);
+    const limit = bodyLimits[pathname] ?? 20_000;
+    if (Number(request.headers.get('content-length') ?? 0) > limit) return tooBig();
+    return api(cutOff(request, limit));
+  }
+
+  const running = new Set<Promise<unknown>>();
+  function track<T>(work: Promise<T>): Promise<T> {
+    running.add(work);
+    const forget = (): void => { running.delete(work); };
+    work.then(forget, forget);
+    return work;
+  }
+  return {
+    fetch: (request) => track(answer(request)),
+    cleanUp: () => track(cleanAll(strayAgeMs)),
+    async close() {
+      stopping.abort(); // 0.2: or we would wait for every held check-in.
+      await Promise.allSettled(running);
+      db.close();
+    },
+  };
+}
+
+/** Five hundred gaps are about 80 kB. Everything not listed is a few words. */
+const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000, ...addedBodyLimits /* 0.2 */ };
+
+/** 'bad-request', so that a laptop drops it: it would be just as big next time. */
+const tooBig = (): Response => Response.json(ErrorBody.parse({ error: { code: 'bad-request', message: 'Too big' } }),
+  { status: statuses['bad-request'], headers: { 'cache-control': 'private, no-store' } });
+
+/** For a body that did not say how long it was. The contract then reports it as not being JSON. */
+function cutOff(request: Request, limit: number): Request {
+  if (!request.body) return request;
+  let size = 0;
+  const body = request.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      size += chunk.byteLength;
+      if (size > limit) controller.error(new ApiError('bad-request', 'Too big'));
+      else controller.enqueue(chunk);
+    },
+  }));
+  // Node needs duplex for a streamed body; the DOM types do not know it.
+  return new Request(request.url, { method: request.method, headers: request.headers, body, duplex: 'half', signal: request.signal /* 0.2 */ } as RequestInit);
+}

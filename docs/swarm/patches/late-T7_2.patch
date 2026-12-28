@@ -1,0 +1,47 @@
+--- a/server/src/family.ts
++++ b/server/src/family.ts
+@@ -13,6 +13,8 @@
+ import { identifyParent } from './sign-in.ts';
+ 
+ const strayAgeMs = 3_600_000;
++/** At start another server may still be finishing: Kubernetes allows it 30 seconds. Its newest file may have no row yet. */
++const strayAgeAtStartMs = 120_000;
+ 
+ export type Family = {
+   /** The whole private server. A test can call it without a port. */
+@@ -44,7 +46,7 @@
+   try {
+     chmodSync(join(dataDir, databaseFile), 0o600);
+     checkKey(db, core.seal);
+-    await cleanUp(core, 0);
++    await cleanUp(core, strayAgeAtStartMs);
+   } catch (error) {
+     db.close();
+     throw error;
+--- a/server/test/days.test.ts
++++ b/server/test/days.test.ts
+@@ -148,9 +148,15 @@
+   const first = await setUp();
+   await (await first.laptop()).call('sendMinute', minuteAt(start));
+   await first.close();
+-  writeFileSync(join(first.dataDir, 'pictures', 'left-behind.part'), 'x');
++  // Another server, still finishing, may be about to write the newer one down.
++  for (const [name, minutesOld] of [['left-behind', 3], ['a-minute-old', 1]] as const) {
++    const path = join(first.dataDir, 'pictures', name);
++    writeFileSync(path, 'x');
++    const written = new Date(Date.now() - minutesOld * minute); // The real clock: a file's age is the disk's, not the test's.
++    utimesSync(path, written, written);
++  }
+   await setUp({ dataDir: first.dataDir, key: first.key, at: start + 8 * day });
+-  expect(pictureFiles(first.dataDir)).toEqual([]);
++  expect(pictureFiles(first.dataDir)).toEqual(['a-minute-old']);
+ });
+ 
+ test('the hourly clean-up spares an unknown file for an hour, and a known one whatever its age', async () => {
+--- a/server/README.md
++++ b/server/README.md
+@@ -50,3 +50,3 @@
+ - **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment, and on k3s it sits in a Secret on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
+-- **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A solid-state disk can keep old blocks, and so can snapshots and backups.
++- **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A file from an upload that was cut off can stay for about two hours. A solid-state disk can keep old blocks, and so can snapshots and backups.
+ - **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. The same person opening the same day again within the hour is not written twice. Opening a full picture also sends the ones just before and after it, and each gets a line, looked at or not. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.

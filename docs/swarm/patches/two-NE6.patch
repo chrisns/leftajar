@@ -1,0 +1,50 @@
+diff --git a/extension/src/enforce/state.ts b/extension/src/enforce/state.ts
+--- a/extension/src/enforce/state.ts
++++ b/extension/src/enforce/state.ts
+@@ -84,7 +84,8 @@ export class State {
+   believe(rules: Rules[]): void { this.data.rules = rules; this.broken = false; this.salvaged = []; }
+   /** Another child's laptop now. Nothing of the last one's may be shown, obeyed or sent. The time is nobody's, so it stays. */
+   forget(deviceId: string | null): void {
+-    this.data = { ...parse({}), deviceId, clock: this.data.clock };
++    // So does the list of tabs we made silent, or they would stay silent for the next child.
++    this.data = { ...parse({}), deviceId, clock: this.data.clock, muted: this.data.muted };
+     this.broken = false;
+     this.salvaged = [];
+   }
+diff --git a/extension/test/enforce/mended.test.ts b/extension/test/enforce/mended.test.ts
+--- a/extension/test/enforce/mended.test.ts
++++ b/extension/test/enforce/mended.test.ts
+@@ -113,9 +113,33 @@ test('Childline is never silent in a tab we had made silent', async () => {
+   l.chrome.slip(tab, cloudgame);
+   await l.look();
+   expect(tab.mutedInfo.muted).toBe(true);
++  const message = vi.spyOn(l.chrome.api.tabs, 'sendMessage');
++  const script = vi.spyOn(l.chrome.api.scripting, 'executeScript');
+   l.chrome.go(tab, childline);
+   await l.look();
+   expect(tab.mutedInfo.muted).toBe(false);
++  // Only Chrome was spoken to, never the page.
++  expect(message).not.toHaveBeenCalled();
++  expect(script).not.toHaveBeenCalled();
++});
++test.each([['the game', cloudgame], ['Childline', childline]])('the laptop becomes another child\'s: a tab we made silent, now on %s, is heard again, and one the child had silenced is not', async (_, url) => {
++  const l = new Laptop({ deviceId: 'laptop-1', rules: [juniper], used: leaving(0) });
++  await l.boot();
++  const tab = l.chrome.open(cloudgame);
++  l.chrome.slip(tab, cloudgame);
++  const quiet = l.chrome.tab(video);
++  l.chrome.slip(quiet, video);
++  quiet.mutedInfo.muted = true;
++  await l.look();
++  expect([tab.mutedInfo.muted, quiet.mutedInfo.muted]).toEqual([true, true]);
++  // The join comes first in the queue, before any look at the new page.
++  const joined = l.enforcer.becomes('laptop-2');
++  l.chrome.go(tab, url);
++  await joined;
++  await l.enforcer.settled();
++  expect(l.saved.deviceId).toBe('laptop-2');
++  expect([tab.mutedInfo.muted, quiet.mutedInfo.muted]).toEqual([false, true]);
++  expect(l.saved.muted).toEqual([]);
+ });
+ test('our own fault does not shut what a parent opened as homework', async () => {
+   const l = new Laptop({ rules: [juniper], orders: [{ id: 'o', by: 'Alex', at: '2026-12-08T16:59:00Z', what: { kind: 'open-site', site: { domain: 'hamsters.example', path: null }, as: 'school', from: '2026-12-08T16:59:00Z', to: '2026-12-08T20:00:00Z' } }] as never });

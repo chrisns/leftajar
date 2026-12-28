@@ -1,0 +1,23 @@
+--- a/deploy/family.env.example
++++ b/deploy/family.env.example
+@@ -1,3 +1,3 @@
+-# Copy to family.env, and keep a second copy of the key in a password manager. Make it with: node admin.mjs new-key
++# Copy to family.env, and keep a second copy of the key in a password manager. Make it with admin.mjs new-key: README.md has the whole command
+ # Lose it and every picture held is lost. Anyone with it and the disk can open them, and k3s keeps both on one machine.
+ LEFTAJAR_PICTURE_KEY=
+--- a/deploy/household.example.json
++++ b/deploy/household.example.json
+@@ -4,11 +4,11 @@
+   "parents": [
+     {
+       "name": "Alex",
+-      "passphraseHash": "made by: node admin.mjs passphrase"
++      "passphraseHash": "made with admin.mjs passphrase: README.md has the whole command"
+     },
+     {
+       "name": "Sam",
+-      "passphraseHash": "made by: node admin.mjs passphrase"
++      "passphraseHash": "made with admin.mjs passphrase: README.md has the whole command"
+     }
+   ],
+   "children": [

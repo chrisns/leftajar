@@ -1,0 +1,109 @@
+import { isHelpSite, readAddress } from '@leftajar-next/contract';
+import type { Judge } from './judge.ts';
+import { within } from './small.ts';
+import { onShow, type Placed } from './v01.ts';
+
+export type OpenTab = {
+  id: number; windowId: number; title: string;
+  /** As Chrome gives it, and as we judge it. They differ only for a blank tab that somebody else filled. */
+  shown: string; url: string;
+  showing: boolean;
+  /** Sound, a moving video or a floating one, muted or not; or a controller touched just now. Chrome calls all of these idle. */
+  busy: boolean; audible: boolean; muted: boolean; discarded: boolean;
+};
+export type Seen = { state: 'active' | 'idle' | 'locked'; tabs: OpenTab[] };
+
+/** The same two minutes as 0.1's pictures, so the clock and the pictures agree on "in use". */
+export const idleSeconds = 120;
+const patienceMs = 2000;
+
+/** Is somebody using this page now? One in the background counts only if it can be heard or floats above the rest. */
+export const isUsed = (seen: Seen, tab: OpenTab): boolean => seen.state !== 'locked' && (tab.busy || (tab.showing && seen.state === 'active'));
+
+export async function look(judge: Judge): Promise<Seen> {
+  const [state, tabs, windows, order] = await Promise.all([
+    chrome.idle.queryState(idleSeconds), chrome.tabs.query({}),
+    chrome.windows.getAll({ windowTypes: ['normal', 'popup', 'app', 'panel', 'devtools'] }),
+    // Kept by 0.1's worker: window ids, last used first.
+    chrome.storage.session.get('windowOrder').then((s) => (s['windowOrder'] ?? []) as number[]),
+  ]);
+  const front = new Map(tabs.filter((t) => t.active).map((t) => [t.windowId, t]));
+  const open = await Promise.all(tabs.map((tab) => inside(tab, judge, front.get(tab.windowId))));
+  const seen = open.filter((t) => t !== null);
+  // A page says it is hidden when it is on another desk or wholly covered.
+  const placed = windows.flatMap((w): Placed[] => {
+    const { id, left, top, width, height } = w;
+    if (w.state === 'minimized' || id === undefined || left === undefined || top === undefined || !width || !height) return [];
+    if (!seen.some((t) => t.windowId === id && t.inFront && !t.hidden)) return [];
+    return [{ id, area: { left, top, width, height }, focused: w.focused, alwaysOnTop: w.alwaysOnTop }];
+  });
+  const showing = new Set(onShow(placed, order, []).map((w) => w.id));
+  return { state, tabs: seen.map(({ inFront, hidden, moving, ...tab }) => {
+    const isShown = inFront && !hidden && showing.has(tab.windowId);
+    return { ...tab, showing: isShown, busy: tab.busy || (isShown && moving) };
+  }) };
+}
+
+/** null for a tab with no address yet. It is judged when it has one. */
+async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab | undefined): Promise<(Omit<OpenTab, 'showing'> & { inFront: boolean; hidden: boolean; moving: boolean }) | null> {
+  const { id, url: shown } = tab;
+  if (id === undefined || !shown) return null;
+  // Split view puts two tabs side by side in one window.
+  const inFront = tab.active || ((tab.splitViewId ?? -1) >= 0 && tab.splitViewId === front?.splitViewId);
+  const discarded = tab.discarded || tab.frozen === true;
+  const blank = /^about:blank([?#]|$)/.test(shown);
+  const url = blank && !discarded ? await whoseBlank(id, judge) ?? shown : shown;
+  const audible = tab.audible === true;
+  // Looked into only where it can matter: what shows or sounds, and any page that costs time, which may have a video floating.
+  const verdict = judge.of(url);
+  const worth = !discarded && !isHelpSite(url) && (readAddress(url).kind === 'web' || blank) && (inFront || audible || verdict.deadline !== null || verdict.uses !== null);
+  const frames = worth ? await within(chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: lookInside, injectImmediately: true }), patienceMs) : null;
+  const main = frames?.find((f) => f.frameId === 0)?.result;
+  return {
+    id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
+    audible, muted: tab.mutedInfo?.muted === true,
+    busy: audible || (frames?.some((f) => f.result?.floating) ?? false), moving: frames?.some((f) => f.result?.playing || f.result?.touched) ?? false,
+  };
+}
+
+/**
+ * A page can open a blank tab and write a whole game into it, and its address stays about:blank. So a blank tab is judged as
+ * the strictest of the page that opened it and the sites framed in it. null for one that is really empty.
+ */
+async function whoseBlank(tabId: number, judge: Judge): Promise<string | null> {
+  const [frames, owner] = await Promise.all([
+    within(chrome.webNavigation.getAllFrames({ tabId }), patienceMs),
+    within(chrome.scripting.executeScript({ target: { tabId }, func: whoOpenedThis, injectImmediately: true }), patienceMs),
+  ]);
+  const opener = owner?.[0]?.result ?? null;
+  // What a help site opens is as private as the site.
+  if (opener !== null && isHelpSite(opener)) return opener;
+  const urls = [opener, ...(frames ?? []).map((f) => f.url)].filter((url) => url !== null && readAddress(url).kind === 'web') as string[];
+  const cost = (url: string): number => { const v = judge.of(url); return v.shut ? 3 : v.deadline !== null ? 2 : v.site === 'help' ? 0 : 1; };
+  return urls.toSorted((a, b) => cost(b) - cost(a))[0] ?? null;
+}
+/** Runs in the blank page. Chrome's openerTabId is often missing. */
+function whoOpenedThis(): string {
+  try { if (opener) return (opener as Window).location.href; } catch { /* it has moved on to another site */ }
+  return self.origin + '/'; // a blank page keeps the origin of whoever opened it
+}
+
+/** Runs inside the page, in each frame, on its own. "Playing" means what it does in 0.1's page.ts: share one when merging. */
+function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; touched: boolean } {
+  let playing = false;
+  const roots: (Document | ShadowRoot)[] = [document];
+  for (const root of roots) { // grows as shadow roots are found
+    // A silent loop is decoration, not something being watched.
+    for (const video of root.querySelectorAll('video')) playing ||= !video.paused && !video.ended && video.readyState > 2 && !(video.muted && video.loop);
+    for (const element of root.querySelectorAll('*')) {
+      const inner = element instanceof HTMLElement ? chrome.dom.openOrClosedShadowRoot(element) : null;
+      if (inner) roots.push(inner);
+    }
+  }
+  let touched = false;
+  // A page may be forbidden to ask, and then it throws.
+  try { touched = navigator.getGamepads().some((pad) => pad !== null && performance.now() - pad.timestamp < 120_000); } catch { /* no controller here */ }
+  const floating = document.pictureInPictureElement !== null
+    || (globalThis as { documentPictureInPicture?: { window: Window | null } }).documentPictureInPicture?.window != null;
+  return { hidden: document.visibilityState === 'hidden', playing, floating, touched };
+}

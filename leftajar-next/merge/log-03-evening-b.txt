@@ -1,0 +1,19 @@
+> evening
+> node proof/scripts/evening.ts
+
+Building the servers, the pages and the extension
+FAIL  a parent signs in, sets two minutes of fun, and the laptop joins
+How busy this computer is, for the last 1, 5 and 15 minutes: very busy
+On the laptop: {"problems":[],"lastMinute":null,"unfinished":null,"openGap":null,"enforce.orders":[],"enforce.toAnswer":[],"enforce.trouble":null}
+locator.innerText: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.code')[22m
+
+    at leftajar-next/trial/proof/scripts/evening.ts:119:66
+    at async step (leftajar-next/trial/proof/scripts/evening.ts:33:19)
+    at async leftajar-next/trial/proof/scripts/evening.ts:107:3
+The family server said:
+Problem: This is not HTTPS. Use made-up pictures only
+Family server on 127.0.0.1:60028 for http://127.0.0.1:60028
+Problem: Releases for trial: there is no release.json, so laptops are offered no version
+

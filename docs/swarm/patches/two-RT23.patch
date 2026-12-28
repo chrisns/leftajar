@@ -1,0 +1,190 @@
+--- a/extension/scripts/enforce-browser.ts
++++ b/extension/scripts/enforce-browser.ts
+@@ -150,8 +150,24 @@
+     await second.bringToFront();
+     return near(await costOf(10), 10);
+   });
++  await check('the same paused, with somebody there: counted, as a still page on show is', async () => {
++    await page.evaluate('v.pause()');
++    return near(await costOf(10), 10);
++  });
++  await somebodyThere('idle');
++  await check('paused in its little box with nobody there: not counted', async () => near(await costOf(10), 0));
++  // Many players keep their video in a part of the page with its own root, where the page names only the part.
++  await page.bringToFront();
++  await page.evaluate("{ const inside = v; const part = document.createElement('div'); document.body.append(part); part.attachShadow({ mode: 'closed' }).append(inside); globalThis.inside = inside; void inside.play(); }");
++  await page.evaluate('inside.requestPictureInPicture()');
++  await second.bringToFront();
++  await check('floating from inside a closed part of a page, with nobody there: counted', async () => near(await costOf(10), 10));
++  await page.evaluate('inside.pause()');
++  await check('the same paused: not counted', async () => near(await costOf(10), 0));
++  await somebodyThere('active');
+   await page.bringToFront();
+   await page.evaluate('document.exitPictureInPicture()').catch(() => undefined);
++  await go(page, tube);
+   await second.close();
+   await check('two windows side by side, a muted video in one and homework in the other: fun, once', async () => {
+     const [other] = await Promise.all([context.waitForEvent('page'), (await worker()).evaluate(async (url) => {--- a/extension/src/enforce/deliver.ts
++++ b/extension/src/enforce/deliver.ts
+@@ -83,7 +83,7 @@
+     if (!state.data.muted.includes(tab.id)) { state.data.muted.push(tab.id); await state.save(); }
+     await chrome.tabs.update(tab.id, { muted: true, autoDiscardable: false }).catch(() => undefined);
+   }
+-  if (tab.busy) await within(chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: hold, injectImmediately: true }), 2000);
++  if (tab.busy || tab.boxed) await within(chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: hold, injectImmediately: true }), 2000);
+ }
+ async function giveSoundBack(state: State, tab: OpenTab): Promise<void> {
+   if (!state.data.muted.includes(tab.id)) return;--- a/extension/src/enforce/look.ts
++++ b/extension/src/enforce/look.ts
+@@ -11,6 +11,8 @@
+   showing: boolean;
+   /** Sound, a moving video or a floating one, muted or not; or a controller touched just now. Chrome calls all of these idle. */
+   busy: boolean; audible: boolean; muted: boolean; discarded: boolean;
++  /** Something of it is in a small box above the rest, moving or not. Paused, it is like a still page on show. */
++  boxed: boolean;
+ };
+ export type Seen = { state: 'active' | 'idle' | 'locked'; tabs: OpenTab[] };
+ 
+@@ -18,8 +20,8 @@
+ export const idleSeconds = 120;
+ const patienceMs = 2000;
+ 
+-/** Is somebody using this page now? One in the background counts only if it can be heard or floats above the rest. */
+-export const isUsed = (seen: Seen, tab: OpenTab): boolean => seen.state !== 'locked' && (tab.busy || (tab.showing && seen.state === 'active'));
++/** Is somebody using this page now? One in the background counts only if it can be heard or floats above the rest. A paused little box needs somebody there. */
++export const isUsed = (seen: Seen, tab: OpenTab): boolean => seen.state !== 'locked' && (tab.busy || ((tab.showing || tab.boxed) && seen.state === 'active'));
+ 
+ export async function look(judge: Judge): Promise<Seen> {
+   const [state, tabs, windows, order] = await Promise.all([
+@@ -65,6 +67,7 @@
+     id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
+     audible, muted: tab.mutedInfo?.muted === true,
+     busy: audible || (frames?.some((f) => f.result?.floating) ?? false), moving: frames?.some((f) => f.result?.playing || f.result?.touched) ?? false,
++    boxed: frames?.some((f) => f.result?.boxed) ?? false,
+   };
+ }
+ 
+@@ -96,7 +99,7 @@
+ }
+ 
+ /** Runs inside the page, in each frame, on its own. "Playing" means what it does in ../page.ts. */
+-function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; touched: boolean } {
++function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean } {
+   let playing = false;
+   const roots: (Document | ShadowRoot)[] = [document];
+   for (const root of roots) { // grows as shadow roots are found
+@@ -110,7 +113,11 @@
+   let touched = false;
+   // A page may be forbidden to ask, and then it throws.
+   try { touched = navigator.getGamepads().some((pad) => pad !== null && performance.now() - pad.timestamp < 120_000); } catch { /* no controller here */ }
+-  const floating = document.pictureInPictureElement !== null
+-    || (globalThis as { documentPictureInPicture?: { window: Window | null } }).documentPictureInPicture?.window != null;
+-  return { hidden: document.visibilityState === 'hidden', playing, floating, touched };
++  // A moving video in a little box counts with nobody there, like a film. If it is inside a part of the page with its own
++  // root, the page names only the part, so we go in after it.
++  let small = document.pictureInPictureElement;
++  while (small && !(small instanceof HTMLVideoElement)) small = chrome.dom.openOrClosedShadowRoot(small as HTMLElement)?.pictureInPictureElement ?? null;
++  const floating = small !== null && !small.paused && !small.ended;
++  const boxed = document.pictureInPictureElement !== null || (globalThis as { documentPictureInPicture?: { window: Window | null } }).documentPictureInPicture?.window != null;
++  return { hidden: document.visibilityState === 'hidden', playing, floating, boxed, touched };
+ }--- a/extension/src/enforce/worker.ts
++++ b/extension/src/enforce/worker.ts
+@@ -159,7 +159,7 @@
+   }
+ 
+   function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number): Map<number, Say[]> {
+-    const showing = seen.tabs.filter((t) => (t.showing || t.busy) && !judged.get(t.id)!.shut);
++    const showing = seen.tabs.filter((t) => (t.showing || t.busy || t.boxed) && !judged.get(t.id)!.shut);
+     const say = new Map<number, Say[]>();
+     // The one that stops soonest speaks for all: what is left is shared.
+     const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)
+@@ -185,7 +185,7 @@
+     // Over, open again, or put there by a clock that ran ahead.
+     if (data.grace && (now >= data.grace.until || data.grace.until > now + graceMs || (data.grace.tab === tab.id && j.shut === null))) data.grace = null;
+     const had = stopAt.get(tab.id);
+-    if (!data.grace && (j.shut === 'no-time-left' || j.shut === 'fun-closed') && had !== undefined && (tab.showing || tab.busy)) {
++    if (!data.grace && (j.shut === 'no-time-left' || j.shut === 'fun-closed') && had !== undefined && (tab.showing || tab.busy || tab.boxed)) {
+       const doubt = doubtUntil - read().steady;
+       if (doubt > 0) data.grace = { tab: tab.id, url: tab.url, until: now + doubt };
+       else if (had - now > graceMs && passed < graceMs) data.grace = { tab: tab.id, url: tab.url, until: now + graceMs };--- a/extension/test/enforce/counting.test.ts
++++ b/extension/test/enforce/counting.test.ts
+@@ -30,6 +30,11 @@
+   expect(await minutes(behind((l) => { l.chrome.tabs[0]!.audible = true; l.chrome.tabs[0]!.mutedInfo.muted = true; }))).toEqual({ fun: 600 });
+   expect(await minutes(behind((l) => { l.chrome.tabs[0]!.page.floating = true; }))).toEqual({ fun: 600 });
+ });
++test('a paused video in its little box costs like a still page: only while somebody is there', async () => {
++  const paused = (idle: boolean) => (l: Laptop): void => { if (idle) l.chrome.idle = 'idle'; l.chrome.open(video, { boxed: true }); l.chrome.tab(homework); };
++  expect(await minutes(paused(false))).toEqual({ fun: 600 });
++  expect(await minutes(paused(true))).toEqual({});
++});
+ test('two windows: a muted video beside homework is fun, once', async () => {
+   expect(await minutes((l) => { l.chrome.open(video, { playing: true }, left); l.chrome.open(homework, {}, right); })).toEqual({ fun: 600 });
+   expect(await minutes((l) => { l.chrome.open(video, {}, left); l.chrome.open(cloudgame, {}, right); })).toEqual({ fun: 600 });--- a/extension/test/enforce/fake-chrome.ts
++++ b/extension/test/enforce/fake-chrome.ts
+@@ -5,7 +5,7 @@
+  */
+ type Rule = chrome.declarativeNetRequest.Rule;
+ export type FakePage = {
+-  hidden: boolean; playing: boolean; floating: boolean; touched: boolean;
++  hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean;
+   /** Who opened a blank tab, and what is framed in it. */
+   opener: string; frames: string[];
+   /** Can hold our script, and has it. */
+@@ -104,11 +104,11 @@
+         const { url, page } = this.#tab(tabId);
+         if (!page.canHold || !/^(https?:|about:blank)/.test(url)) throw new Error('Cannot access contents of url "' + url + '"');
+         if (files) { page.script = true; return [{ frameId: 0, result: null }]; }
+-        const { hidden, playing, floating, touched } = page;
++        const { hidden, playing, floating, boxed, touched } = page;
+         switch (func?.name) {
+-          case 'lookInside': return [{ frameId: 0, result: { hidden, playing, floating, touched } }];
++          case 'lookInside': return [{ frameId: 0, result: { hidden, playing, floating, boxed, touched } }];
+           case 'whoOpenedThis': return [{ frameId: 0, result: page.opener }];
+-          case 'hold': page.playing = page.floating = false; return [];
++          case 'hold': page.playing = page.floating = page.boxed = false; return [];
+           default: throw new Error('Not known here: ' + func?.name);
+         }
+       },
+@@ -142,7 +142,7 @@
+   tab(url: string, page: Partial<FakePage> = {}, windowId = this.windows[0]!.id): FakeTab {
+     this.tabs.filter((t) => t.windowId === windowId).forEach((t) => { t.active = false; t.page.hidden = true; });
+     const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, splitViewId: -1, mutedInfo: { muted: false },
+-      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, heard: [], ...page } };
++      page: { hidden: false, playing: false, floating: false, boxed: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, heard: [], ...page } };
+     this.tabs.push(tab);
+     this.go(tab, url);
+     return tab;--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -1,4 +1,5 @@
+ import { helpSites } from '@leftajar/contract';
++import { decide } from '@leftajar/rules';
+ import { expect, test } from 'vitest';
+ import { matches } from './fake-chrome.ts';
+ import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, told, video } from './laptop.ts';
+@@ -22,6 +23,26 @@
+   for (const url of [homework, drive, 'https://www.bbc.co.uk/bitesize/x', 'https://www.google.com/search?q=a', ...helpSites.map((d) => `https://${d}/`)]) expect(laptop.chrome.routed(url), url).toBe(url);
+   for (const url of [cloudgame, video, 'https://games.example/']) expect(laptop.chrome.routed(url), url).toBe(notOpen(url));
+ });
++test('a paused little box behind homework is warned, shut and put away as fun ends', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(12) });
++  const box = laptop.chrome.open(video, { boxed: true });
++  laptop.chrome.tab(homework);
++  await laptop.boot();
++  await laptop.pass(11.5 * 60);
++  expect(said(box)).toEqual(['About 10 min of fun left today.', 'About 3 min of fun left today.']);
++  await laptop.pass(31);
++  expect([told(box)?.cover?.title, box.mutedInfo.muted, box.page.boxed]).toEqual(["Today's fun time is used up", true, false]);
++});
++test('a paused little box whose fun is ended from afar gets the same two minutes as a page on show', async () => {
++  const laptop = new Laptop({ rules: [juniper], used: leaving(12) });
++  const box = laptop.chrome.open(video, { boxed: true });
++  laptop.chrome.tab(homework);
++  await laptop.boot();
++  await laptop.pass(60);
++  laptop.decide = (question) => decide({ ...question, used: leaving(0)[0]! }); // another laptop used the rest
++  await laptop.look();
++  expect([told(box)?.cover ?? null, told(box)?.stop?.inMs]).toEqual([null, 120_000]);
++});
+ test('more time: the curtain lifts and the sound comes back, but not to a tab the child had silenced', async () => {
+   const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+   await laptop.boot();

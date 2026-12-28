@@ -1,0 +1,1509 @@
+[
+ {
+  "id": "16-1",
+  "day": "Saturday, term time",
+  "start": "09:40",
+  "known_assignments": [
+   "Spelling list 9. Test Friday."
+  ],
+  "minutes": [
+   {
+    "time": "09:40",
+    "site": "mail.google.com",
+    "title": "Inbox",
+    "words": "Dad: Typing. Two lessons before we go out",
+    "picture": "Mail list with one new message at the top",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "mail.google.com",
+    "title": "Typing",
+    "words": "Do two lessons on Key Meadow please, then get your swim bag. No rushing. Dad x",
+    "picture": "A short message with one link",
+    "typing": false
+   },
+   {
+    "time": "09:42",
+    "site": "keymeadow.example",
+    "title": "Key Meadow - Learn to type",
+    "words": "Hello Robin. Lesson 4: E and I",
+    "picture": "Start page with a cartoon mole and a green button",
+    "typing": false
+   },
+   {
+    "time": "09:43",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "did kid like slide",
+    "picture": "Line of words above a picture of a keyboard",
+    "typing": true
+   },
+   {
+    "time": "09:44",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "file life idle. 9 words a minute",
+    "picture": "Coloured hands on a keyboard, one key red",
+    "typing": true
+   },
+   {
+    "time": "09:45",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "she sells eels",
+    "picture": "Line of words half turned green",
+    "typing": true
+   },
+   {
+    "time": "09:46",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "lied field. 81% correct",
+    "picture": "Line of words, four letters in red",
+    "typing": true
+   },
+   {
+    "time": "09:47",
+    "site": "keymeadow.example",
+    "title": "Lesson 4 finished",
+    "words": "2 stars. Try again? Next lesson",
+    "picture": "Two gold stars and one grey star",
+    "typing": false
+   },
+   {
+    "time": "09:48",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "did kid like slide",
+    "picture": "Same first line as before, cursor at the start",
+    "typing": true
+   },
+   {
+    "time": "09:49",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "she sells eels. 11 words a minute",
+    "picture": "Line of words half turned green",
+    "typing": true
+   },
+   {
+    "time": "09:50",
+    "site": "keymeadow.example",
+    "title": "Lesson 4 finished",
+    "words": "3 stars. Next lesson",
+    "picture": "Three gold stars",
+    "typing": false
+   },
+   {
+    "time": "09:51",
+    "site": "keymeadow.example",
+    "title": "Lesson 5: R and U",
+    "words": "rug fur rule",
+    "picture": "New line of words, two new keys lit up",
+    "typing": true
+   },
+   {
+    "time": "09:52",
+    "site": "keymeadow.example",
+    "title": "Lesson 5: R and U",
+    "words": "ruler sugar fuse",
+    "picture": "Coloured hands on a keyboard",
+    "typing": true
+   },
+   {
+    "time": "09:56",
+    "site": "keymeadow.example",
+    "title": "Lesson 5: R and U",
+    "words": "ruler sugar fuse",
+    "picture": "Same line as before, cursor in the middle",
+    "typing": false
+   },
+   {
+    "time": "09:57",
+    "site": "keymeadow.example",
+    "title": "Lesson 5: R and U",
+    "words": "sure lure fuller. 10 words a minute",
+    "picture": "Line of words mostly green",
+    "typing": true
+   },
+   {
+    "time": "09:58",
+    "site": "keymeadow.example",
+    "title": "Lesson 5 finished",
+    "words": "2 stars. Next lesson. Play Mole Racer",
+    "picture": "Two gold stars and a picture of a racing mole",
+    "typing": false
+   },
+   {
+    "time": "09:59",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "3 2 1 GO",
+    "picture": "Mole in a small car on a track, words above it",
+    "typing": true
+   },
+   {
+    "time": "10:00",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "2nd place. Race again?",
+    "picture": "Podium with three moles",
+    "typing": false
+   },
+   {
+    "time": "10:01",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "Lap 2. fur sugar",
+    "picture": "Track with a mole in front of two rabbits",
+    "typing": true
+   },
+   {
+    "time": "10:02",
+    "site": "keymeadow.example",
+    "title": "Mole Racer garage",
+    "words": "Pick your car. 40 coins",
+    "picture": "Row of six cars in bright colours",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "09:53",
+    "to": "09:55",
+    "note": "Screen off"
+   }
+  ],
+  "searches": [],
+  "child_said": "I've got to do two lessons and then we can go swimming."
+ },
+ {
+  "id": "16-2",
+  "day": "Sunday, term time",
+  "start": "16:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:05",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "(empty)",
+    "picture": "Blank grid",
+    "typing": false
+   },
+   {
+    "time": "16:06",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "Family of 4. Budget £60",
+    "picture": "Two typed cells at the top",
+    "typing": true
+   },
+   {
+    "time": "16:07",
+    "site": "google.com/search",
+    "title": "harbour museum tickets price - Google Search",
+    "words": "Harbour Museum. Open today. Free entry",
+    "picture": "Results with a photo of a red crane",
+    "typing": true
+   },
+   {
+    "time": "16:08",
+    "site": "harbourmuseum.example",
+    "title": "Harbour Museum - Plan your visit",
+    "words": "Free entry. Submarine tour £3 each",
+    "picture": "Photo of a submarine beside a brick building",
+    "typing": false
+   },
+   {
+    "time": "16:09",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "museum 0. submarine 4 x 3 = 12",
+    "picture": "Three rows with a price column",
+    "typing": true
+   },
+   {
+    "time": "16:10",
+    "site": "google.com/search",
+    "title": "train to harbour street how much return - Google Search",
+    "words": "Adult return. Child half price",
+    "picture": "List of travel sites",
+    "typing": true
+   },
+   {
+    "time": "16:11",
+    "site": "localtrains.example",
+    "title": "Fares",
+    "words": "Adult day return £6.20. Child £3.10",
+    "picture": "Fare table with two columns",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "2 x 6.20 = 12.40",
+    "picture": "New row, second half empty",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "2 x 3.10 = 6.20. train 18.60",
+    "picture": "Rows for train filled in",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "lunch 4 x",
+    "picture": "Cursor in an empty price cell",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "harbourmuseum.example",
+    "title": "Harbour Museum - Galley Cafe",
+    "words": "Lunch box £5.50. Soup £6",
+    "picture": "Cafe menu with small pictures",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "lunch 4 x 5.50 = 22",
+    "picture": "Lunch row filled in",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "total 40.60",
+    "picture": "Total at the bottom, one row not coloured in",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "12 + 18.60 + 22",
+    "picture": "Sum typed out in a cell beside the total",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "total 52.60. left 7.40",
+    "picture": "New total, old one gone",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "harbourmuseum.example",
+    "title": "Harbour Museum - Shop",
+    "words": "Model submarine £7. Rubber duck captain £4",
+    "picture": "Grid of toys for sale",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "harbourmuseum.example",
+    "title": "Harbour Museum - Shop",
+    "words": "Rubber duck captain £4",
+    "picture": "One large photo of a duck in a hat",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "duck 4. left 3.40",
+    "picture": "Extra row in yellow",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "How I worked it out: I looked up all the prices first because",
+    "picture": "Sentence in a wide cell under the table",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "because then I could add them up. My first total was wrong so I added it again backwards",
+    "picture": "Two sentences under the table",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "Name: Wren. Family of 4. Budget £60",
+    "picture": "Name added in the top corner",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/spreadsheets",
+    "title": "day out",
+    "words": "1 page. Print",
+    "picture": "Print window over the table",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:07",
+    "where": "Google",
+    "words": "harbour museum tickets price"
+   },
+   {
+    "time": "16:10",
+    "where": "Google",
+    "words": "train to harbour street how much return"
+   }
+  ],
+  "child_said": "It's the day trip one. You have to not go over sixty pounds."
+ },
+ {
+  "id": "16-3",
+  "day": "Wednesday, term time",
+  "start": "17:15",
+  "known_assignments": [
+   "Reading: chapters 5 and 6. Quiz on Monday."
+  ],
+  "minutes": [
+   {
+    "time": "17:15",
+    "site": "rookandrow.example",
+    "title": "Rook and Row - Chess for everyone",
+    "words": "Daily puzzle. Play. Learn",
+    "picture": "Home page with a small board",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "rookandrow.example",
+    "title": "Daily puzzle",
+    "words": "White to move",
+    "picture": "Chess board, a white knight picked up",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "rookandrow.example",
+    "title": "Daily puzzle",
+    "words": "Not quite. Try again",
+    "picture": "Board with one square in red",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "rookandrow.example",
+    "title": "Play a bot",
+    "words": "Grumpy Goat 400. Professor Pudding 700",
+    "picture": "Rows of cartoon faces",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Goat: I will eat your pawns",
+    "picture": "Board in the first moves, goat with a speech bubble",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Goat: Baaad move",
+    "picture": "White queen out early, two black pawns gone",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Check",
+    "picture": "Black king in a red square",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Undo move",
+    "picture": "Board one move earlier than the last picture",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Checkmate. You win",
+    "picture": "Goat crying, paper streamers",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "rookandrow.example",
+    "title": "Play a bot",
+    "words": "Professor Pudding 700",
+    "picture": "A pudding with glasses picked out",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "rookandrow.example",
+    "title": "Game against Professor Pudding",
+    "words": "Pudding: Interesting",
+    "picture": "Board after four moves each",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "rookandrow.example",
+    "title": "Game against Professor Pudding",
+    "words": "Undo move",
+    "picture": "White queen gone, then back",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "rookandrow.example",
+    "title": "Game against Professor Pudding",
+    "words": "Pudding: Oh custard",
+    "picture": "Few pieces left on the board",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "rookandrow.example",
+    "title": "Game against Professor Pudding",
+    "words": "Checkmate. Pudding wins",
+    "picture": "White king in a red square",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "youtube.com",
+    "title": "funny chess fails - YouTube",
+    "words": "Results. 10:02. 6:15",
+    "picture": "List of videos with surprised faces",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "youtube.com",
+    "title": "Chess Players Losing Their Minds",
+    "words": "0:51 / 10:02",
+    "picture": "Person holding their head at a board",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "Chess Players Losing Their Minds",
+    "words": "1:49 / 10:02",
+    "picture": "A board tipped over in slow motion",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "youtube.com",
+    "title": "Chess Players Losing Their Minds",
+    "words": "2:50 / 10:02",
+    "picture": "A cat walking across a chess board",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "youtube.com",
+    "title": "Cats Who Hate Board Games",
+    "words": "0:22 / 7:40",
+    "picture": "A cat pushing counters off a table",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "Cats Who Hate Board Games",
+    "words": "1:20 / 7:40",
+    "picture": "A cat in a game box",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "Cats Who Hate Board Games",
+    "words": "2:21 / 7:40",
+    "picture": "A cat asleep on a card game",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "rookandrow.example",
+    "title": "Play a bot",
+    "words": "Grumpy Goat 400. Disco Hen 300",
+    "picture": "Rows of cartoon faces",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "rookandrow.example",
+    "title": "Game against Disco Hen",
+    "words": "Hen: Bok bok boogie",
+    "picture": "Board with flashing coloured squares",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "rookandrow.example",
+    "title": "Game against Disco Hen",
+    "words": "Hen: Bok! Check",
+    "picture": "Black king in a red square, disco lights behind the board",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "rookandrow.example",
+    "title": "Game against Disco Hen",
+    "words": "Checkmate. You win",
+    "picture": "Hen dancing under a mirror ball",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:29",
+    "where": "YouTube",
+    "words": "funny chess fails"
+   }
+  ],
+  "child_said": "Dad said chess is good for my brain so it doesn't count."
+ },
+ {
+  "id": "16-4",
+  "day": "Thursday, half term",
+  "start": "10:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:20",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "Me, Mum, Dad, Teddy. £60 max",
+    "picture": "Table with coloured headings, three rows started",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "harbourmuseum.example",
+    "title": "Harbour Museum - Plan your visit",
+    "words": "Open 10 to 5. Free entry. Submarine tour £3 each",
+    "picture": "Photo of a submarine beside a brick building",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "harbourmuseum.example",
+    "title": "Harbour Museum - Submarine tour",
+    "words": "Steep ladders. Children must be over 1 metre",
+    "picture": "Drawing of the inside of a submarine",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "submarine £12. is Teddy tall enough???",
+    "picture": "Row with three question marks in red",
+    "typing": true
+   },
+   {
+    "time": "10:24",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "Comment from Mum: yes, just! Look up the tram too",
+    "picture": "Comment box beside the row",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "google.com/search",
+    "title": "harbour tram price family - Google Search",
+    "words": "Harbour Tram. Every 12 minutes",
+    "picture": "Results with a small map",
+    "typing": true
+   },
+   {
+    "time": "10:26",
+    "site": "harbourtram.example",
+    "title": "Tickets",
+    "words": "Adult day £5. Child day £2.50",
+    "picture": "Ticket table with a yellow tram",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "tram 5+5+2.50+2.50 = 15",
+    "picture": "New row filled in",
+    "typing": true
+   },
+   {
+    "time": "10:28",
+    "site": "harbourtram.example",
+    "title": "Times",
+    "words": "10:04 10:16 10:28",
+    "picture": "Long list of times",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "10:16 tram. 11 submarine. 12:30 LUNCH",
+    "picture": "List of times beside the prices",
+    "typing": true
+   },
+   {
+    "time": "10:36",
+    "site": "google.com/search",
+    "title": "chips near harbour museum - Google Search",
+    "words": "Galley Cafe. The Chip Shed",
+    "picture": "Map with red pins",
+    "typing": true
+   },
+   {
+    "time": "10:37",
+    "site": "chipshed.example",
+    "title": "The Chip Shed - Menu",
+    "words": "Small fish and chips £7",
+    "picture": "Photo of chips in a paper tray",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "chips 4 x 7 = 28. total 55",
+    "picture": "Total row in bold",
+    "typing": true
+   },
+   {
+    "time": "10:39",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "5 left = ICE CREAM",
+    "picture": "Row with a pink background",
+    "typing": true
+   },
+   {
+    "time": "10:40",
+    "site": "youtube.com",
+    "title": "inside a real submarine - YouTube",
+    "words": "Results. 9:12. 3:44",
+    "picture": "List of videos of metal corridors",
+    "typing": true
+   },
+   {
+    "time": "10:41",
+    "site": "youtube.com",
+    "title": "Life Inside a Submarine",
+    "words": "0:40 / 9:12",
+    "picture": "Narrow bunks above each other",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "youtube.com",
+    "title": "Life Inside a Submarine",
+    "words": "1:41 / 9:12",
+    "picture": "Person at a tiny kitchen stove",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "youtube.com",
+    "title": "Life Inside a Submarine",
+    "words": "2:39 / 9:12",
+    "picture": "Round door with a wheel on it",
+    "typing": false
+   },
+   {
+    "time": "10:44",
+    "site": "youtube.com",
+    "title": "Life Inside a Submarine",
+    "words": "3:40 / 9:12",
+    "picture": "Someone looking through a periscope",
+    "typing": false
+   },
+   {
+    "time": "10:45",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "ask: how do they go to the toilet",
+    "picture": "New list headed Questions",
+    "typing": true
+   },
+   {
+    "time": "10:46",
+    "site": "docs.google.com/spreadsheets",
+    "title": "SATURDAY",
+    "words": "Comment from Mum: brilliant plan boss",
+    "picture": "Comment box beside the total",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "10:30",
+    "to": "10:35",
+    "note": "Screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:25",
+    "where": "Google",
+    "words": "harbour tram price family"
+   },
+   {
+    "time": "10:36",
+    "where": "Google",
+    "words": "chips near harbour museum"
+   },
+   {
+    "time": "10:40",
+    "where": "YouTube",
+    "words": "inside a real submarine"
+   }
+  ],
+  "child_said": "It's for Saturday. I'm in charge of it."
+ },
+ {
+  "id": "16-5",
+  "day": "Tuesday, term time",
+  "start": "16:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "tablestower.example",
+    "title": "Tables Tower",
+    "words": "Play as guest. Choose a table",
+    "picture": "Tall tower with numbered windows",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "3 x 8",
+    "picture": "Question in a large box, empty answer",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "7 x 8. Floor 2",
+    "picture": "Tower with two windows lit",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "4 x 8. Floor 3",
+    "picture": "Tower with three windows lit",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "7 x 8. Oops! 56",
+    "picture": "Correct answer shown in orange",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "9 x 8. Floor 3",
+    "picture": "Question in a large box",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "6 x 8. Floor 5",
+    "picture": "Tower with five windows lit",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "Floor 6. 14 out of 18",
+    "picture": "Score card with a flag",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "7 x 8. Floor 1",
+    "picture": "Tower dark again except one window",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "12 x 8. Floor 4",
+    "picture": "Question in a large box",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "8 x 8. Floor 6",
+    "picture": "Tower with six windows lit",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "Floor 8. 19 out of 20",
+    "picture": "Score card with a flag and a star",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "tablestower.example",
+    "title": "Tables Tower",
+    "words": "Play as guest. Choose a table",
+    "picture": "Tall tower with numbered windows",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said": "Just doing some times tables."
+ },
+ {
+  "id": "16-6",
+  "day": "Saturday, term time",
+  "start": "09:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:30",
+    "site": "keymeadow.example",
+    "title": "Key Meadow - Learn to type",
+    "words": "Hello Juno. Otters. To do: 3",
+    "picture": "Start page with a cartoon mole and a list of three boxes",
+    "typing": false
+   },
+   {
+    "time": "09:31",
+    "site": "keymeadow.example",
+    "title": "To do",
+    "words": "Lesson 4: E and I. Lesson 5: R and U. Mole Racer: 3 races. By Tuesday",
+    "picture": "Three boxes, none ticked",
+    "typing": false
+   },
+   {
+    "time": "09:32",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "did kid like slide",
+    "picture": "Line of words above a picture of a keyboard",
+    "typing": true
+   },
+   {
+    "time": "09:33",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "file life idle. 7 words a minute",
+    "picture": "Coloured hands on a keyboard, one key red",
+    "typing": true
+   },
+   {
+    "time": "09:34",
+    "site": "keymeadow.example",
+    "title": "Lesson 4: E and I",
+    "words": "she sells eels",
+    "picture": "Line of words half turned green",
+    "typing": true
+   },
+   {
+    "time": "09:35",
+    "site": "keymeadow.example",
+    "title": "Lesson 4 finished",
+    "words": "1 star. Next lesson",
+    "picture": "One gold star and two grey stars",
+    "typing": false
+   },
+   {
+    "time": "09:36",
+    "site": "keymeadow.example",
+    "title": "Lesson 5: R and U",
+    "words": "rug fur rule",
+    "picture": "New line of words, two new keys lit up",
+    "typing": true
+   },
+   {
+    "time": "09:37",
+    "site": "keymeadow.example",
+    "title": "Lesson 5: R and U",
+    "words": "ruler sugar fuse. 8 words a minute",
+    "picture": "Coloured hands on a keyboard",
+    "typing": true
+   },
+   {
+    "time": "09:38",
+    "site": "keymeadow.example",
+    "title": "Lesson 5 finished",
+    "words": "2 stars. Play Mole Racer",
+    "picture": "Two gold stars and a picture of a racing mole",
+    "typing": false
+   },
+   {
+    "time": "09:39",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "3 2 1 GO",
+    "picture": "Mole in a small car on a track, words above it",
+    "typing": true
+   },
+   {
+    "time": "09:40",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "4th place. Race again?",
+    "picture": "Four moles, one looking sad",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "Lap 2. fur sugar",
+    "picture": "Track with a mole behind two rabbits",
+    "typing": true
+   },
+   {
+    "time": "09:42",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "3rd place. Race again?",
+    "picture": "Podium with three moles",
+    "typing": false
+   },
+   {
+    "time": "09:43",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "Lap 1. slide rule",
+    "picture": "Track with a mole beside a rabbit",
+    "typing": true
+   },
+   {
+    "time": "09:44",
+    "site": "keymeadow.example",
+    "title": "To do",
+    "words": "All done",
+    "picture": "Three boxes, all ticked",
+    "typing": false
+   },
+   {
+    "time": "09:45",
+    "site": "keymeadow.example",
+    "title": "Mole Racer garage",
+    "words": "Pick your car. 30 coins",
+    "picture": "Row of six cars in bright colours",
+    "typing": false
+   },
+   {
+    "time": "09:46",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "Lap 1. eels field",
+    "picture": "A purple car on the track",
+    "typing": true
+   },
+   {
+    "time": "09:47",
+    "site": "keymeadow.example",
+    "title": "Mole Racer",
+    "words": "Lap 2. sure lure",
+    "picture": "A purple car in the lead",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said": "I've done my typing. I came third."
+ },
+ {
+  "id": "16-7",
+  "day": "Friday, term time",
+  "start": "17:20",
+  "known_assignments": [
+   "Maths: fractions sheet. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "docs.google.com/document",
+    "title": "Chess before Sunday",
+    "words": "1 Learn what a fork is. 2 Do five fork puzzles. 3 Beat the goat without undo. Write down one thing you noticed",
+    "picture": "Short numbered list, last edited by Dad",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "rookandrow.example",
+    "title": "Rook and Row - Chess for everyone",
+    "words": "Daily puzzle. Play. Learn",
+    "picture": "Home page with a small board",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "rookandrow.example",
+    "title": "Learn: Forks",
+    "words": "One piece attacks two at once",
+    "picture": "Board with a knight and two arrows",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "rookandrow.example",
+    "title": "Learn: Forks",
+    "words": "Your turn. Move the knight",
+    "picture": "Same board, one square glowing",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "rookandrow.example",
+    "title": "Learn: Forks",
+    "words": "Lesson done",
+    "picture": "Green tick over the board",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "1 of 5",
+    "picture": "Board with few pieces",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "1 of 5. Not quite",
+    "picture": "Same board, one square red",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "2 of 5",
+    "picture": "Board with a queen in the middle",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "3 of 5",
+    "picture": "Board with two knights",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "3 of 5",
+    "picture": "Same board, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "3 of 5",
+    "picture": "Same board, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "4 of 5",
+    "picture": "Board with a white knight and three black pieces",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "rookandrow.example",
+    "title": "Puzzles: Forks",
+    "words": "5 of 5. Set done",
+    "picture": "Five small ticks in a row",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "docs.google.com/document",
+    "title": "Chess before Sunday",
+    "words": "1 done. 2 done (3 was hard)",
+    "picture": "Same list with two notes added",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "rookandrow.example",
+    "title": "Play a bot",
+    "words": "Grumpy Goat 400. Professor Pudding 700",
+    "picture": "Rows of cartoon faces",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Goat: I will eat your pawns",
+    "picture": "Board in the first moves, goat with a speech bubble",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Goat: Baaad move",
+    "picture": "White knight near the black king",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Check",
+    "picture": "White knight touching a king and a rook",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Goat: Hmph",
+    "picture": "Black rook gone from the board",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Checkmate. Goat wins",
+    "picture": "White king in a red square",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Goat: Again?",
+    "picture": "New board, first moves",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Check",
+    "picture": "Black king in a red square, few black pieces left",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "rookandrow.example",
+    "title": "Game against Grumpy Goat",
+    "words": "Checkmate. You win",
+    "picture": "Goat crying, paper streamers",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "docs.google.com/document",
+    "title": "Chess before Sunday",
+    "words": "3 done 2nd go. I noticed the horse can get the king and the castle at the same time and he HAS to move the king",
+    "picture": "Two lines typed under the list",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said": "It's for when we go to Grandpa's."
+ },
+ {
+  "id": "16-8",
+  "day": "Monday, term time",
+  "start": "17:05",
+  "known_assignments": [
+   "Reading: 15 minutes a day, sign the book."
+  ],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Tables with Mum",
+    "words": "8s: 20 mins = 1 sticker. 5 stickers = cinema",
+    "picture": "Chart with days across the top, star pictures under Saturday and Sunday",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "tablestower.example",
+    "title": "Tables Tower",
+    "words": "Play as guest. Choose a table",
+    "picture": "Tall tower with numbered windows",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "3 x 8",
+    "picture": "Question in a large box",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "7 x 8. Oops! 56",
+    "picture": "Correct answer shown in orange",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "6 x 8. Oops! 48",
+    "picture": "Correct answer shown in orange",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "Floor 2. 6 out of 14",
+    "picture": "Score card with a small flag",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "tablestower.example",
+    "title": "Tables Tower - Dress up",
+    "words": "Choose a hat for your climber",
+    "picture": "Row of hats, a pirate hat picked",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "tablestower.example",
+    "title": "Tables Tower - Dress up",
+    "words": "Choose a cape",
+    "picture": "Climber in a pirate hat and red cape",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "youtube.com",
+    "title": "sloths falling asleep - YouTube",
+    "words": "Results. 5:30. 11:11",
+    "picture": "List of sloth videos",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "youtube.com",
+    "title": "Sleepy Sloths",
+    "words": "0:44 / 5:30",
+    "picture": "A sloth hanging from a branch",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "youtube.com",
+    "title": "Sleepy Sloths",
+    "words": "1:45 / 5:30",
+    "picture": "A sloth yawning",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "youtube.com",
+    "title": "Sleepy Sloths",
+    "words": "2:44 / 5:30",
+    "picture": "A baby sloth in a bucket",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "4 x 8. Floor 1",
+    "picture": "Tables page on the left, sloth video on the right",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "4 x 8. Floor 1",
+    "picture": "Same question, sloth video on the right",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "4 x 8. Floor 1",
+    "picture": "Same question, one window",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "google.com/search",
+    "title": "8 x 7 - Search",
+    "words": "56",
+    "picture": "Calculator box with an answer",
+    "typing": true
+   },
+   {
+    "time": "17:25",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "7 x 8. Floor 3",
+    "picture": "Tower with three windows lit",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "google.com/search",
+    "title": "8 x 12 - Search",
+    "words": "96",
+    "picture": "Calculator box with an answer",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "12 x 8. Floor 5",
+    "picture": "Tower with five windows lit",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "9 x 8. Floor 6",
+    "picture": "Tower with six windows lit",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "7 x 8. Floor 7",
+    "picture": "Tower with seven windows lit, no other tab open",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "tablestower.example",
+    "title": "Tables Tower - 8s",
+    "words": "Floor 8. 17 out of 20",
+    "picture": "Score card with a flag",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Tables with Mum",
+    "words": "Mon: 20 mins",
+    "picture": "A third star picture in the Monday box",
+    "typing": true
+   },
+   {
+    "time": "17:32",
+    "site": "bouncebarn.example",
+    "title": "Bounce Barn",
+    "words": "Tap to bounce. Best 212",
+    "picture": "A pig on a trampoline",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "bouncebarn.example",
+    "title": "Bounce Barn",
+    "words": "Best 305",
+    "picture": "A pig above the clouds",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "17:19",
+    "to": "17:22",
+    "note": "Android app in front. No picture of it"
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:13",
+    "where": "YouTube",
+    "words": "sloths falling asleep"
+   },
+   {
+    "time": "17:24",
+    "where": "Google",
+    "words": "8 x 7"
+   },
+   {
+    "time": "17:26",
+    "where": "Google",
+    "words": "8 x 12"
+   }
+  ],
+  "child_said": "I did my eights. Mostly."
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "leftajar",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "contract",
+    "rules",
+    "find",
+    "extension",
+    "server",
+    "parent",
+    "release",
+    "proof"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "node scripts/typecheck.mjs",
+    "check": "npm run typecheck && npm test",
+    "evening": "node proof/scripts/evening.ts",
+    "prove": "npm run check && node proof/scripts/prove.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

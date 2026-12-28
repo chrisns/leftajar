@@ -1,0 +1,26 @@
+--- a/server/test/days.test.ts
++++ b/server/test/days.test.ts
+@@ -113,6 +113,23 @@
+   expect(pictureFiles(dataDir)).toHaveLength(2);
+ });
+ 
++test('the record of who looked outlives the picture, and goes at ninety days', async () => {
++  const { laptop, parent, clock, dataDir, family } = await setUp();
++  const old = shown();
++  await (await laptop()).call('sendMinute', minuteAt(start, [old]));
++  expect((await (await parent()).get(picturePath(old.picture.id, 'full'))).status).toBe(200);
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const looked = () => all<{ detail: string }>(db, "SELECT detail FROM record WHERE did = 'opened-full'").map((row) => row.detail);
++  clock.now = start + 90 * day - 1;
++  await family.cleanUp();
++  expect(pictureFiles(dataDir)).toEqual([]);
++  expect(looked()).toEqual([old.picture.id]);
++  clock.now += 1;
++  await family.cleanUp();
++  expect(looked()).toEqual([]);
++  db.close();
++});
++
+ test('a restored backup is cleaned before anyone is answered, and strays from a crash go', async () => {
+   const first = await setUp();
+   await (await first.laptop()).call('sendMinute', minuteAt(start));

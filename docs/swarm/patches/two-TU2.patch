@@ -1,0 +1,60 @@
+--- a/extension/src/enforce/worker.ts
++++ b/extension/src/enforce/worker.ts
+@@ -148,7 +148,9 @@
+   function count({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number, passed: number): void {
+     const used = seen.tabs.filter((tab) => isUsed(seen, tab)).map((tab) => ({ tab, j: judged.get(tab.id)! })).filter(({ j }) => j.shut === null);
+     const first = (['fun', 'trust', 'school'] as const).map((as) => used.find(({ j }) => j.uses === as)).find((u) => u !== undefined);
+-    data.inUse = first ? { as: first.j.uses!, claimId: first.j.claim?.claim.id ?? null } : null;
++    // A press speaks only for a page that has the button, and never for the homework list.
++    const said = first && (first.j.site === 'either' || (first.j.site === 'play' && first.j.claim?.page)) ? first.j.claim : null;
++    data.inUse = first ? { as: first.j.uses!, claimId: said?.claim.id ?? null } : null;
+     if (judge.rules) {
+       const claims = new Set(used.flatMap(({ j }) => (j.claim && (j.site === 'either' || j.site === 'play') ? [j.claim] : [])));
+       moveAlong(data, now, Math.min(passed, minute), claims, first?.j.uses === 'fun', judge.rules.timeZone);
+--- a/extension/test/enforce/counting.test.ts
++++ b/extension/test/enforce/counting.test.ts
+@@ -1,5 +1,5 @@
+ import { expect, test } from 'vitest';
+-import { hamsters, help, homework, Laptop, cloudgame, said, told, video } from './laptop.ts';
++import { hamsters, help, homework, juniper, Laptop, cloudgame, said, told, video } from './laptop.ts';
+ 
+ const left = { width: 683 };
+ const right = { left: 683, width: 683 };
+@@ -118,12 +118,27 @@
+   await laptop.pass(120);
+   const before = laptop.counted['fun']!;
+   expect(laptop.counted['school']).toBeGreaterThan(110); // trust time has gone, and For school stays free
++  expect(laptop.saved.unsent.at(-1)).toMatchObject({ as: 'school', claimId: claim.claim.id });
+   // Autoplay moves on by itself. The page's own rules never see that.
+   laptop.chrome.slip(tab, 'https://www.youtube.com/watch?v=next');
+   await laptop.look();
+   await laptop.pass(120);
+   expect(laptop.counted['fun']).toBeGreaterThan(before + 110);
+ });
++test.each([
++  ['a Google Doc, free minutes left', homework, 'school', 0], ['a Google Doc, free minutes gone', homework, 'school', 1800], ['a video nobody claimed', video, 'fun', 0],
++] as const)('"For school" on a new site leaves no claim on what follows: %s', async (_, next, as, trustSeconds) => {
++  const laptop = new Laptop({ rules: [{ ...juniper, unlisted: 'either', schoolPastTrust: 'stays-free' }], used: [{ day: '2026-12-08', funSeconds: 0, trustSeconds }] });
++  const tab = laptop.chrome.open(hamsters);
++  await laptop.boot();
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  await laptop.pass(60);
++  laptop.chrome.go(tab, next);
++  await laptop.look();
++  await laptop.pass(5 * 60);
++  expect(laptop.saved.claims[0]!.claim.finishedAt).toBe(null); // it still runs, or this would prove nothing
++  expect(laptop.saved.unsent.filter((m) => m.at >= '2026-12-08T17:01').map((m) => [m.as, m.seconds, m.claimId])).toEqual(Array(5).fill([as, 60, null]));
++});
+ test('a claim reaches back only as far as the page, and ends when it is left', async () => {
+   const laptop = new Laptop();
+   const tab = laptop.chrome.open(homework);
+--- a/rules/test/worked.test.ts
++++ b/rules/test/worked.test.ts
+@@ -100,6 +100,7 @@
+   ['the stricter choice: then fun time', strict, T('16:00'), vikings, 0, 'open', 'fun', { claim: said('for-school'), trustUsed: 30, stops: T('17:00') }],
+   ['the stricter choice: trust first and fun after, one deadline for both', strict, T('16:00'), vikings, 40, 'open', 'trust', { claim: said('for-school'), trustUsed: 20, stops: T('16:30') }],
+   ['the stricter choice, all gone', strict, T('17:00'), vikings, 60, 'no-time-left', null, { claim: said('for-school'), trustUsed: 30 }],
++  ['the stricter choice keeps fun\'s hours once the free minutes are gone', strict, T('21:00'), vikings, 0, 'fun-closed', null, { claim: said('for-school'), trustUsed: 30 }],
+   ['Just finding out uses trust time, then fun', juniper, T('16:00'), vikings, 50, 'open', 'trust', { claim: said('finding-out'), stops: T('16:40') }],
+   ['Just finding out after trust time', juniper, T('16:00'), vikings, 0, 'open', 'fun', { claim: said('finding-out'), trustUsed: 30 }],
+   ['Just finding out keeps fun\'s hours', juniper, T('19:00'), vikings, 0, 'fun-closed', null, { claim: said('finding-out'), buttons: ['for-school'] }],

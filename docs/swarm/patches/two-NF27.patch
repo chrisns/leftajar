@@ -1,0 +1,86 @@
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo base/find/README.md NF27/find/README.md
+--- base/find/README.md	2026-12-22
++++ NF27/find/README.md	2026-12-23
+@@ -6,7 +6,7 @@
+ 
+ | Import | Runs in | Does |
+ |---|---|---|
+-| `@leftajar/find` | Anywhere | `findInDay`, `seenBefore`, `searchWords`, `suggestedWords` |
++| `@leftajar/find` | Anywhere | `findInDay`, `searchWords`, `suggestedWords` |
+ | `.../copy` | The extension's worker | `copyWords` for one picture, `inMessages` to split what is sent |
+ | `.../ocr` | Node, with `tesseract` and its English data | `openPictureReader`, which throws if either is missing, and `readPictures` |
+ 
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo base/find/src/index.ts NF27/find/src/index.ts
+--- base/find/src/index.ts	2026-12-22
++++ NF27/find/src/index.ts	2026-12-23
+@@ -20,6 +20,5 @@
+   };
+ };
+ 
+-export { seenBefore } from './marks.ts';
+ export { searchWords, mostFound, type FoundLine, type SearchDay } from './search.ts';
+ export { suggestedWords } from './word-list.ts';
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo base/find/src/marks.ts NF27/find/src/marks.ts
+--- base/find/src/marks.ts	2026-12-22
++++ NF27/find/src/marks.ts	2026-12-23
+@@ -1,5 +1,5 @@
+-import { isHelpSite, readAddress, type DayView, type FindInput, type Mark, type PageWords } from '@leftajar/contract';
+-import { momentsOf, pageKey, type Moment } from './day.ts';
++import { isHelpSite, readAddress, type FindInput, type Mark } from '@leftajar/contract';
++import { pageKey, type Moment } from './day.ts';
+ import { copied } from './messages.ts';
+ import { listedWords } from './text.ts';
+ 
+@@ -32,14 +32,4 @@
+     if (before && site && !before.sites.has(site) && once('site', site)) out.push({ pictureId, because: { kind: 'new-site', site } });
+   }
+   return out;
+-}
+-
+-/** Names and sites from the earlier days still kept. null with none, because then everything would be "new", which says nothing. */
+-export function seenBefore(earlier: readonly { day: DayView; pages: readonly PageWords[] }[]): FindInput['before'] {
+-  const sights = earlier.flatMap(({ day, pages }) => momentsOf(day, pages)).flatMap((m) => m.sights);
+-  if (sights.length === 0) return null;
+-  return {
+-    names: new Set(sights.flatMap(copied).flatMap((m) => (m.author?.trim() ? [m.author.trim()] : []))),
+-    sites: new Set(sights.flatMap((s) => hostOf(s.page.url) ?? [])),
+-  };
+ }
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo base/find/test/find.test.ts NF27/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF27/find/test/find.test.ts	2026-12-23
+@@ -2,7 +2,7 @@
+ import { build } from 'esbuild';
+ import { describe, expect, test } from 'vitest';
+ import { DayNotes, lookOrder, type Answer, type FindInput, type Flag, type Page, type Panel, type PictureWords, type Posted } from '@leftajar/contract';
+-import { findInDay, searchWords, seenBefore, suggestedWords } from '../src/index.ts';
++import { findInDay, searchWords, suggestedWords } from '../src/index.ts';
+ import { linesUnderATime } from '../src/messages.ts';
+ import { listedWords } from '../src/text.ts';
+ import { at, claim, comments, copied, dayOf, evenings, eveningDay, fixture, lines, otherMessages, scenes, sessions, sessionDay, type Taken } from './made-up.ts';
+@@ -111,8 +111,7 @@
+   test('new names and sites are said once, and not at all with nothing to compare', () => {
+     const taken = [on(0, rivers, read([unkind])), on(1, rivers, read([unkind, reply])), on(2, volcano), on(3, volcano)];
+     expect(find(dayOf(taken)).marks).toEqual([]);
+-    expect(seenBefore([])).toBeNull();
+-    const before = seenBefore([dayOf([on(0, rivers, read([reply]))])]);
++    const before = { names: new Set(['Nell Example']), sites: new Set(['docs.google.com']) };
+     expect(find(dayOf(taken, { before })).marks).toEqual([{ pictureId: 'p0', because: { kind: 'new-name', name: 'Linden Example' } }, { pictureId: 'p2', because: { kind: 'new-site', site: 'volcanofacts.example' } }]);
+   });
+ });
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo base/server/test/control/notes.test.ts NF27/server/test/control/notes.test.ts
+--- base/server/test/control/notes.test.ts	2026-12-22
++++ NF27/server/test/control/notes.test.ts	2026-12-23
+@@ -138,3 +138,12 @@
+     ['laptop', 'parent'].map((who_kind) => ({ who_kind, child_id: 'juniper', detail: '2026-12-08' })));
+   db.close();
+ });
++
++test('with earlier pictures but no page words held, find/ is told nothing was seen before, so that not everybody is "new"', async () => {
++  const given: FindInput[] = [];
++  const { alex, blue, clock } = await ready({ findInDay: (input) => { given.push(input); return nothingFound; } });
++  await blue.call('sendMinute', pictured(start - minute, 'https://www.atlas.example/', 'Atlas', 'p1'));
++  clock.now = start + day;
++  await alex.call('notes', { childId: 'juniper', localDate: null });
++  expect(given.map((g) => g.before)).toEqual([null]);
++});

@@ -1,0 +1,27 @@
+--- a/parent/package.json
++++ b/parent/package.json
+@@ -5,7 +5,6 @@
+   "type": "module",
+   "exports": {
+     ".": "./src/index.ts",
+-    "./build": "./scripts/build.ts",
+     "./style.css": "./src/style.css"
+   },
+   "dependencies": {
+--- a/parent/src/index.ts
++++ b/parent/src/index.ts
+@@ -1,3 +1,2 @@
+-export { startChildPage, type ChildPage } from './child-page.ts';
+-export { startParentPage, type ParentPage } from './parent-page.ts';
+-export { gapWords, notice, type Words } from './words.ts';
++export { startChildPage } from './child-page.ts';
++export { notice } from './words.ts';
+--- a/parent/test/practice-parent.ts
++++ b/parent/test/practice-parent.ts
+@@ -1,5 +1,5 @@
+ import { createClient, fetchPicture, type ClientOptions } from '@leftajar/contract';
+-import { startParentPage } from '../src/index.ts';
++import { startParentPage } from '../src/parent-page.ts';
+ 
+ const server: ClientOptions = { origin: location.origin, token: null, fetch: (request) => fetch(request) };
+ startParentPage({

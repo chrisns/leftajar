@@ -1,0 +1,28 @@
+--- a/server/test/control/minutes.test.ts
++++ b/server/test/control/minutes.test.ts
+@@ -106,6 +106,25 @@
+   expect((await blue.call('checkIn', checking())).orders[0]).toMatchObject({ what: { minutes: -30, day: '2026-12-09' } });
+ });
+ 
++test('what was taken from a day to come counts towards half of it until that day ends, whatever has been cleaned up', async () => {
++  const { alex, blue, clock, family } = await ready();
++  const saturday = '2026-12-19'; // 120 minutes of fun, so 60 at the most may be taken.
++  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, mayTakeMinutes: true } });
++  const calledSchool = async (id: string, date: string) => {
++    const span = { from: at('16:00', date), to: at('16:50', date) };
++    await blue.call('sendClaims', { claims: [claim({ id, ...span, pressedAt: span.from })] });
++    await blue.call('sendCounted', { minutes: counts(span.from, 50, 'trust', { claimId: id }) });
++    await alex.call('answer', answer(blue, { id, ...span, says: 'own-interest' }));
++    return correction(blue, { id, ...span, answerId: id, way: 'take', day: saturday });
++  };
++  await alex.call('correct', { ...await calledSchool('first', '2026-12-08'), minutes: 40 });
++  clock.now = Date.parse(at('03:59', '2026-12-20')); // The last minute of Saturday, as a day turns at 04:00. The 8th is long past its days.
++  await family.cleanUp();
++  const second = await calledSchool('second', '2026-12-15');
++  await expect(alex.call('correct', { ...second, minutes: 21 })).rejects.toEqual(failsAs('bad-request', 'half'));
++  await alex.call('correct', { ...second, minutes: 20 });
++});
++
+ test('nobody can answer for the future, for another child\'s laptop, or for days that have gone', async () => {
+   const { alex, blue, clock, laptop } = await ready();
+   const red = await laptop('rowan');

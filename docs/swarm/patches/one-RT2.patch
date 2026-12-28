@@ -1,0 +1,258 @@
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-22
+@@ -2,7 +2,7 @@
+ 
+ For the parent who runs the Google Admin console. Do the steps in order, and stop at any "you should see" that you do not see.
+ 
+-- **Nothing here wipes a laptop or deletes an account.** The children's accounts stay exactly as they are.
++- **Nothing here wipes a laptop or deletes an account.** During the trial the children's accounts stay exactly as they are.
+ - **Start with a pretend child.** Version 0.1 only shows what a laptop is used for. It has no time limits and no blocking, and Family Link does not follow a managed account. A real child on one would have fewer limits than today.
+ - **Unproven** marks what nobody has yet seen on a real Chromebook. The full list is at the end.
+ 
+@@ -88,6 +88,17 @@
+ 
+ There may be other entries and fields as well.
+ 
++### Every other extension
++
++A game or a web viewer from the Web Store opens as an extension's own page, and those are never pictured. So let nothing in but what you choose.
++
++1. **Devices > Chrome > Apps & extensions > User app settings**, with `Trial` chosen. Open **Allow/block mode**.
++2. For the Chrome Web Store choose **Block all apps, admin manages allowlist**. Save.
++
++`chrome://policy` should then show `ExtensionInstallBlocklist` as `["*"]`, or `"*": {"installation_mode": "blocked"}` inside `ExtensionSettings`. Leftajar has its own entry there, and that should win. **Unproven**: check in step 6 that it is still installed, and in step 9 that it still updates.
++
++If homework must open with no Wi-Fi, **Google Docs Offline** may need allowing by name, on the same page as Leftajar. Try a document with the Wi-Fi off.
++
+ ### The settings around it
+ 
+ **Devices > Chrome > Settings > Users & browsers**, with `Trial` still chosen.
+@@ -100,7 +111,16 @@
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
++| Developer tools | Never allow use of built-in developer tools | `DeveloperToolsAvailability` | `2` | With them a child can add a password box to any page, and then it is not pictured |
++| Disabled system features | Crosh | `SystemFeaturesDisableList` | `["crosh"]` | A command window that can change the clock |
++| Quick unlock | PIN | `QuickUnlockModeAllowlist` | `["PIN"]` | The child uses a PIN and you keep the password. A managed account has no PIN unless this is set |
++| URL blocking, Blocked URLs | Each one on its own line | `URLBlocklist` | `["file://*", "data:*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals"]` | A game saved as a file is not pictured. The others can stop or confuse Leftajar |
+ 
++The last four are **unproven** beside Leftajar. For the blocked addresses:
++
++- **Homework comes first.** If a saved worksheet will not open, take `file://*` out. If a school page shows an empty box, take `data:*` out.
++- **Never add `chrome://policy` or `chrome://extensions`**, and do not tick **Block sensitive internal Chrome URLs**: Google's list for it includes `chrome://policy`. Step 6 needs both pages.
++
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+@@ -111,6 +131,16 @@
+ 
+ Do this with the laptop's usual child out of the room, and their work saved.
+ 
++**First find out who owns the laptop.** The owner is the first account that signed in when it was new or last wiped, and only the owner can change who gets in. Sign in as each person in turn and open Settings > Privacy and security > Manage other people.
++
++| Owner | Do |
++|---|---|
++| You | Turn **Guest browsing** off and **Limit who can sign-in** on, and list only your family and the pretend child |
++| The child's Family Link account | Nothing to set. Family Link should keep guest off |
++| Anybody else, or you cannot tell | Stop, and settle that first |
++
++You should see no **Browse as Guest** at the sign-in screen. Leftajar does not run for a guest, or in any account outside the `Leftajar` unit.
++
+ 1. **Check the space.** Settings > System preferences > Storage management. Have well over 2 GB free. A nearly full Chromebook can clear out the files of people who are signed out. Copy anything precious in Downloads to Drive first.
+ 2. Sign out. Do not choose Powerwash or Reset, whatever goes wrong.
+ 3. At the sign-in screen choose **Add person**.
+@@ -132,6 +162,17 @@
+ 
+ Chrome's puzzle-piece menu may say "Extensions are not allowed on" a site while Leftajar is working there. That is Chrome's wording for an extension that a user cannot control. Go by the sign and the pictures.
+ 
++Then try what the settings are for:
++
++| Try | You should see |
++|---|---|
++| Add any extension from the Chrome Web Store | Refused |
++| Save a web page to Downloads, then open it from Files | Blocked |
++| Open a saved PDF worksheet from Files | **It opens.** If not, see the note on blocked addresses in step 4 |
++| Open three or four sites the school uses | No empty boxes |
++| Ctrl+Shift+I on any page | Nothing opens |
++| Ctrl+Alt+T | No command window |
++
+ If something is missing, choose **Reload policies** on `chrome://policy` and wait two minutes. Google says a change can take up to 24 hours. The incognito setting needs a sign-out.
+ 
+ | You see | Likely cause |
+@@ -151,6 +192,8 @@
+ 
+ You should see "This laptop has joined", and the **!** goes from the sign.
+ 
++**Never sign in to the family page on a child's laptop.** It stays signed in for 30 days, and whoever has the laptop could open it.
++
+ ## 8. See it work
+ 
+ | Try | You should see |
+@@ -196,8 +239,15 @@
+ 5. Make the new account in `Child 1`, and look at its **Licenses** as in step 3.
+ 6. Go on from step 5.
+ 
+-Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++**Keep the old account, but settle what it is for.** It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off. But Leftajar does not run there: time in it shows only as "No word", and it is a second lot of fun on top of this one. Copy out the files and photos that matter first. Then choose, on every Chromebook they use:
+ 
++- **Close it.** Set its daily limit in Family Link to zero, or the least it allows. The Android games in it are then out of reach too.
++- **Leave it a small limit,** and allow that much less on the new account.
++
++If there is a separate homework account, copy out its files, then take it off each laptop, unless it owns the laptop. Delete none of these accounts.
++
++**Keep the new account's password yourself, and give the child a PIN**: Settings > Privacy and security, on each laptop. Some older Chromebooks take a PIN only to unlock, not to sign in: there, you type the password. Anybody at the sign-in screen can remove a person who does not own the laptop, with no password, and pictures not yet sent are probably lost with them. Coming back needs the password, so you will be asked. After a reset, one of you must be the first to sign in. No child should know another's password.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -207,7 +257,7 @@
+ 3. **Lock the pretend account.** Directory > Users > Suspend. It can be undone. A suspended account still costs money if it has a paid licence, so look at its **Licenses** first: there should be only Cloud Identity Free. When you are sure you have finished with the pretend child, delete that account, and only that one.
+ 4. **Turn automatic licensing back on** only if you relied on it, and only after looking at `Leftajar` in **Billing > License settings**. It must say **Off** and that it overrides the setting above. Otherwise every account in it can be given a paid licence, and Google does not let you take an automatic one away from one person. Look at **Billing** the next day.
+ 
+-The child then signs in as before, with Family Link as before. No wipe is needed for any of this.
++The child then signs in as before, with Family Link as before. If you had closed the old account, open its limit again first. No wipe is needed for any of this.
+ 
+ ## Proven, and not
+ 
+@@ -234,5 +284,9 @@
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+ - A school account opening inside the managed account.
++- The settings that shut other extensions, saved files, developer tools, crosh and the `chrome://` pages, all with Leftajar beside them. The test machine showed developer tools, crosh and the `chrome://` pages shut, without Leftajar. Nobody has seen `file://*`, `data:*`, `javascript://*` or `view-source:*` at work.
++- The clock page that Settings opens in its own small window. Only the one in a tab was seen to be blocked.
++- A PIN at the sign-in screen after a restart, and how often the laptop still asks for the password.
++- Whether a child can remove their account and get back in without you.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+--- a/parent/src/day.ts	2026-12-22
++++ b/parent/src/day.ts	2026-12-22
+@@ -50,9 +50,10 @@
+       <span class="empty">${short}</span><time>${time}</time></button>`;
+   }
+   const { main, minute } = stop;
+-  const windows = minute.windows.length;
++  const windows = new Set(minute.windows.map((w) => w.source.windowId)).size;
++  const half = minute.windows.some((w) => !w.pictured && minute.windows.some((o) => o.pictured && o.source.windowId === w.source.windowId));
+   return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}">
+-    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${windows > 1 && html`<small>${windows} windows</small>`}</time></button>`;
++    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${half ? html`<small>half seen</small>` : windows > 1 && html`<small>${windows} windows</small>`}</time></button>`;
+ }
+ 
+ const drawBreak = (stop: GapStop, timeZone: string): Html =>
+--- a/parent/src/viewer.ts	2026-12-22
++++ b/parent/src/viewer.ts	2026-12-22
+@@ -131,10 +131,14 @@
+   return html`<div class="stage" data-key="gap"><div class="hole"><h2>${short}</h2><p>${clock(iso(stop.from), timeZone)} to ${clock(iso(stop.to), timeZone)}, ${duration(stop.to - stop.from)}</p><p>${long}</p></div></div><div class="about"></div>`;
+ }
+ 
+-function minuteView({ pictureId, close }: Showing, minute: Minute): Html {
++export function minuteView({ pictureId, close }: Pick<Showing, 'pictureId' | 'close'>, minute: Minute): Html {
+   const seen = seenIn(minute);
+   const alone = minute.windows.length === 1 ? seen[0] : seen.find((w) => w.picture.id === pictureId);
+-  const unseen = minute.windows.length - seen.length;
++  // The laptop lists the unseen half of a split window under that window's number. True of every split, so it hints at nothing.
++  const pictured = new Set(seen.map((w) => w.source.windowId));
++  const left = minute.windows.filter((w) => !w.pictured).map((w) => w.source.windowId);
++  const split = left.some((id) => pictured.has(id));
++  const unseen = new Set(left.filter((id) => !pictured.has(id))).size;
+   const several = minute.windows.length > 1;
+   return html`${alone
+     ? html`<div class="stage${close ? ' close' : ''}" data-key="one"><button class="one" data-zoom aria-label="${close ? 'Fit the screen' : 'Make it bigger'}">${picture(alone.picture.id, 'full', alone.page.title)}</button></div>`
+@@ -142,7 +146,9 @@
+     <div class="about">
+       ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">Whole screen</button>${seen.map((w) =>
+         html`<button data-window="${w.picture.id}" aria-pressed="${String(w === alone)}">${w.page.title || siteOf(w.page.url)}</button>`)}</div>`}
+-      ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
++      ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}
++      ${split && html`<p>A window was split in two. Only the half last clicked was pictured.</p>`}
++      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
+       ${minute.otherAppInFront && html`<p>${gapWords('other-app').long}</p>`}
+       ${!close && html`<p class="hint">${alone ? 'Tap the picture to make it bigger.' : 'Tap a window to see it alone.'}</p>`}
+     </div>`;
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -179,6 +179,24 @@
+   await button(page, 'Later').click();
+   await viewer(page).getByText(/Something outside Chrome was in front/).waitFor();
+ });
++await check('a split window says that half of it was not seen', { before: (home) => {
++  // 16:14 becomes one split window alone, and 16:12 a split window beside another.
++  const at = (time: string) => home.days.juniper![today]![0]!.minutes.find((m) => m.at.includes(time))!.windows;
++  const half = (windows: ReturnType<typeof at>): void => { windows.push({ pictured: false, source: { ...windows[0]!.source, front: false } }); };
++  at('T16:14').pop();
++  half(at('T16:14'));
++  half(at('T16:12'));
++} }, async (page) => {
++  assert.equal(await day(page, 'Juniper').getByText('half seen').count(), 2);
++  await audit(page);
++  await day(page, 'Juniper').getByText('half seen').first().scrollIntoViewIfNeeded();
++  await shot(page, 'split-frames-phone');
++  await button(page, /^16:14, /).click();
++  await viewer(page).getByText('A window was split in two. Only the half last clicked was pictured.').waitFor();
++  assert.equal(await viewer(page).getByText(/other window/).count(), 0);
++  await audit(page);
++  await shot(page, 'split-window-phone');
++});
+ await check('a picture on a desktop and on a phone turned sideways', { size: desktop }, async (page) => {
+   await button(page, /^16:12, /).click();
+   await shot(page, 'two-windows-desktop');
+--- a/parent/test/pages.test.ts	2026-12-22
++++ b/parent/test/pages.test.ts	2026-12-22
+@@ -3,7 +3,7 @@
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
+ import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
+-import { desktop } from '../src/viewer.ts';
++import { desktop, minuteView } from '../src/viewer.ts';
+ import { gapWords, notice } from '../src/words.ts';
+ import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
+ 
+@@ -112,6 +112,48 @@
+   const { text } = desktop({ ...one!, screens: [{ left: -1000, top: 0, width: 1000, height: 500 }, { left: 0, top: 0, width: 1000, height: 500 }], windows: [at(0, 500, true), at(-1000, 1000, false)] });
+   expect([...text.matchAll(/class="window unseen"[^>]*left:([\d.]+)%;top:0.00%;width:([\d.]+)%/g)].map((m) => [m[1], m[2]])).toEqual([['0.00', '50.00'], ['50.00', '25.00']]);
+   expect(desktop({ ...one!, screens: [], windows: [{ ...at(0, 0, true) }] }).text).not.toMatch(/NaN|Infinity/);
++});
++
++/** One window in front with a picture, and what else was on show beside it: [window number, was it pictured]. */
++function screenWith(...others: [number, boolean][]) {
++  const [one] = minutes('10:00', 1, ['doc']);
++  const [w] = one!.windows;
++  if (!w?.pictured) throw new Error('no picture to start from');
++  const more = others.map(([windowId, pictured]) => {
++    const source = { ...w.source, windowId, front: false };
++    return pictured ? { ...w, source, picture: { ...w.picture, id: 'other-' + windowId } } : { pictured, source };
++  });
++  const whole = { ...one!, windows: [{ ...w, source: { ...w.source, windowId: 1 } }, ...more] };
++  const words = (html: string): string => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
++  return {
++    opened: words(minuteView({ pictureId: null, close: false }, whole).text),
++    small: words(drawDay(day(laptop([whole])), { owner: 'x', showAll: true }).text),
++  };
++}
++test('a window split in two is one window, half seen, and not another window', () => {
++  // The laptop lists the unseen half under the number of the window it is in, whatever the half holds.
++  const { opened, small } = screenWith([1, false]);
++  expect(opened).toContain('A window was split in two. Only the half last clicked was pictured.');
++  expect(opened).not.toContain('other window');
++  expect(small).toContain('half seen');
++  expect(small).not.toContain('windows');
++});
++test('a split window beside others is counted once', () => {
++  // Beside a pictured window.
++  const beside = screenWith([1, false], [2, true]);
++  expect(beside.small).toContain('half seen'); // no room under a small picture for how many as well
++  expect(beside.opened).not.toContain('other window');
++  // A second split window, with neither half pictured: one other window, just as if it had not been split.
++  const refused = screenWith([2, false], [2, false]);
++  expect(refused.opened).toContain('1 other window: not pictured.');
++  expect(refused.opened).not.toContain('split in two');
++  expect(refused.small).toBe(screenWith([2, false]).small);
++});
++test('two whole windows read as they did before', () => {
++  const { opened, small } = screenWith([2, false]);
++  expect(opened).toContain('1 other window: not pictured.');
++  expect(small).toContain('2 windows');
++  expect(opened + small).not.toMatch(/half|split/);
+ });
+ 
+ test('the pretend server keeps to the contract, and a child gets only their own day', async () => {

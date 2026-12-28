@@ -1,0 +1,93 @@
+--- a/README.md
++++ b/README.md
+@@ -78,10 +78,11 @@
+ npm run typecheck -- extension    # one package
+ npx vitest run server             # one package
+ npm run browser                   # the parts that only exist in a real browser, about ten minutes
+-npm run prove                     # everything together, about ten minutes, with this computer unlocked
++npm run prove                     # all of it, on a computer left alone and unlocked: allow twenty minutes
++node proof/scripts/prove.ts       # only the parts together, about ten minutes
+ ```
+ 
+-`npm run prove` runs the checks, then the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
++`npm run prove` runs the checks, everything in `npm run browser`, and `proof/scripts/prove.ts`. It carries on after a failure and ends with `Everything passed` or `NOT READY`. Run it before a release: `npm run release` repeats all of it but `prove.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
+ 
+ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
+ 
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,7 @@
+     "typecheck": "node scripts/typecheck.mjs",
+     "check": "npm run typecheck && npm test",
+     "browser": "node extension/scripts/browser.ts && node parent/test/browser.ts && node parent/test/with-server.ts",
+-    "prove": "npm run check && node proof/scripts/prove.ts"
++    "prove": "npm run check && caffeinate -di node proof/scripts/all.ts"
+   },
+   "devDependencies": {
+     "@types/chrome": "0.3.10",
+--- /dev/null
++++ b/proof/scripts/all.ts
+@@ -0,0 +1,17 @@
++// Everything that needs a browser, after the checks: npm run prove
++// Real minutes pass, so leave this computer alone and unlocked. It carries on after a failure, so one run says all that is wrong.
++import { spawnSync } from 'node:child_process';
++
++const root = new URL('../../', import.meta.url).pathname;
++/** One at a time: some of them write server/dist, parent/dist or parent/shots. prove.ts goes first because it must end before midnight. */
++const scripts = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts'];
++
++const results = scripts.map((script) => {
++  console.log('\n=== ' + script);
++  const began = Date.now();
++  const { status } = spawnSync(process.execPath, [root + script], { cwd: root, stdio: 'inherit', timeout: 20 * 60_000 });
++  return { ok: status === 0, line: `${status === 0 ? 'ok    ' : 'FAILED'}  ${String(Math.round((Date.now() - began) / 1000)).padStart(4)} s  ${script}` };
++});
++const passed = results.every(({ ok }) => ok);
++console.log(['', ...results.map(({ line }) => line), passed ? 'Everything passed' : 'NOT READY'].join('\n'));
++process.exitCode = passed ? 0 : 1;
+--- a/proof/scripts/prove.ts
++++ b/proof/scripts/prove.ts
+@@ -1,4 +1,4 @@
+-// The parts together, on this computer: npm run prove     About ten minutes, because the minutes are real ones.
++// The parts together, on this computer: node proof/scripts/prove.ts, or npm run prove for this and every other browser test. About ten minutes, because the minutes are real ones.
+ // The servers are the built programs, the extension is unpacked from a signed package that the update server handed over,
+ // and the parent signs in with a browser. The laptop is Playwright's Chromium: it cannot install by policy or update itself.
+ // --keep directory   leaves pictures of what a parent and a child saw
+--- a/release/src/workspace.ts
++++ b/release/src/workspace.ts
+@@ -9,7 +9,7 @@
+ const source = join(root, 'extension/package.json');
+ 
+ /** Without these, a pass would mean nothing. */
+-const mustBeTested = ['contract', 'extension', 'server'];
++export const mustBeTested = ['contract', 'extension', 'server', 'parent'];
+ 
+ /**
+  * The real workspace. extension/scripts/build.ts does the building, with the version from extension/package.json.
+--- a/release/test/release.test.ts
++++ b/release/test/release.test.ts
+@@ -11,7 +11,7 @@
+ import { NotStaged } from '../src/records.ts';
+ import { promote, release, restage, undo, type Workspace } from '../src/release.ts';
+ import { openCrx } from '../src/verify.ts';
+-import { withVersion, workspace } from '../src/workspace.ts';
++import { mustBeTested, withVersion, workspace } from '../src/workspace.ts';
+ import { zip } from '../src/zip.ts';
+ 
+ let home: string;
+@@ -361,4 +361,15 @@
+   expect(scripts['browser']).toContain('extension');
+   expect(scripts['browser']).toContain('parent');
+   expect(workspace.test.toString()).toMatch(/run\(.browser.\)/);
++  expect(mustBeTested).toContain('parent');
++});
++
++test('npm run prove leaves out nothing that opens a browser', () => {
++  const root = new URL('../../', import.meta.url).pathname;
++  const { scripts } = JSON.parse(readFileSync(root + 'package.json', 'utf8')) as { scripts: Record<string, string> };
++  const runsAll = join(root, 'proof/scripts/all.ts');
++  const proved = scripts['prove'] + (scripts['prove']!.includes('proof/scripts/all.ts') ? readFileSync(runsAll, 'utf8') : '');
++  const inBrowser = scripts['browser']!.match(/\S+\.ts/g)!;
++  expect(inBrowser).toEqual(expect.arrayContaining(['parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts']));
++  for (const script of [...inBrowser, 'proof/scripts/prove.ts']) expect(proved).toContain(script);
+ });

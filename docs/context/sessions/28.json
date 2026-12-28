@@ -1,0 +1,1750 @@
+[
+ {
+  "id": "28-1",
+  "day": "Thursday, term time",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "www.google.co.uk",
+    "title": "sound owl phonics - Google Search",
+    "words": "Sound Owl: free phonics games. Phase 2. Phase 3",
+    "picture": "Search results, top one is an owl logo",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Choose a phase",
+    "words": "Phase 3. ai ee igh oa oo",
+    "picture": "Large coloured buttons, each with letters on",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "Press each sound. n igh t",
+    "picture": "Word in big letters with three dots under it",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "n igh t. Try again",
+    "picture": "A wobbling owl, the wrong button lit",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "n igh t. Try again",
+    "picture": "Same word as the last picture, a different wrong button lit",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "n igh t. Well done!",
+    "picture": "Owl flapping, one star out of ten",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "www.google.co.uk",
+    "title": "igh words - Google Search",
+    "words": "night, light, high, right, bright",
+    "picture": "Search results with a boxed list of words",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "BEAS WORDS. night light high right",
+    "picture": "One slide, very large blue letters",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "BEAS WORDS. night light high right knight",
+    "picture": "Same slide, one more word and a clip-art star",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "nihgt",
+    "picture": "New slide, one word in a different size from the rest",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "night. lite",
+    "picture": "Two words, the second underlined in red",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "night. light. hhhhhhhi",
+    "picture": "Third line runs across the slide",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "night. light. high",
+    "picture": "Three words, a line of smiley faces after them",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "www.google.co.uk",
+    "title": "picture of a knight easy - Google Search",
+    "words": "Images. Knight colouring",
+    "picture": "Grid of cartoon knights",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/presentation",
+    "title": "BEAS WORDS",
+    "words": "knight. silent k!!",
+    "picture": "Cartoon knight pasted beside the word",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "youtube.com",
+    "title": "Kitten falls asleep in a slipper - YouTube",
+    "words": "0:21 / 1:45",
+    "picture": "Grey kitten in a tartan slipper",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "youtube.com",
+    "title": "Kitten falls asleep in a slipper - YouTube",
+    "words": "1:20 / 1:45",
+    "picture": "Same kitten, eyes shut",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "r igh t. Try again. 4 / 10",
+    "picture": "Owl wobbling, four stars",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "h igh. Well done! 6 / 10",
+    "picture": "Six stars",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "br igh t. Try again. 7 / 10",
+    "picture": "Seven stars, the first sound still grey",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "10 / 10. You did it!",
+    "picture": "Owl in a party hat, ten stars",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/presentation",
+    "title": "BEAS WORDS",
+    "words": "Mrs Okoro: igh done. 5 ticks",
+    "picture": "List of five words with a green tick by each",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/presentation",
+    "title": "BEAS WORDS",
+    "words": "Print. 1 page",
+    "picture": "Print box open over the slide",
+    "typing": false
+   }
+  ],
+  "searches": [
+   "sound owl phonics",
+   "igh words",
+   "picture of a knight easy"
+  ],
+  "child_said_if_asked": "\"I was being the teacher. Bea kept getting tired so we did it in bits.\""
+ },
+ {
+  "id": "28-2",
+  "day": "Sunday, term time",
+  "start": "14:10",
+  "known_assignments": [
+   "Computing: finish your Scratch maze. It must have a start, an end and walls that send you back. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "14:10",
+    "site": "classroom.google.com",
+    "title": "Computing - Hazel Class",
+    "words": "Finish your maze. Start, end, walls. Due Monday",
+    "picture": "Assignment page with a picture of an example maze",
+    "typing": false
+   },
+   {
+    "time": "14:11",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "when green flag clicked. go to x: -200 y: 140",
+    "picture": "Green maze with wobbly walls, a few blocks at the side",
+    "typing": false
+   },
+   {
+    "time": "14:12",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "if touching color",
+    "picture": "Cat halfway through a wall",
+    "typing": true
+   },
+   {
+    "time": "14:13",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "if touching color. move 10",
+    "picture": "Cat on the wrong side of the wall",
+    "typing": true
+   },
+   {
+    "time": "14:14",
+    "site": "www.google.co.uk",
+    "title": "scratch cat goes through wall - Google Search",
+    "words": "Wall collision in Scratch. Forum",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "14:15",
+    "site": "scratch.mit.edu",
+    "title": "Cat walks through walls - Discuss Scratch",
+    "words": "you need to undo the move, move -10",
+    "picture": "Forum thread, long grey replies",
+    "typing": false
+   },
+   {
+    "time": "14:16",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "move -10. if touching color",
+    "picture": "Two new blocks joined on",
+    "typing": true
+   },
+   {
+    "time": "14:17",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "if touching color",
+    "picture": "Cat stuck shaking inside a wall",
+    "typing": true
+   },
+   {
+    "time": "14:18",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "define hit wall. go to start x start y",
+    "picture": "Neat new group of blocks, all named",
+    "typing": true
+   },
+   {
+    "time": "14:19",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "hit wall",
+    "picture": "Cat back at the start square",
+    "typing": true
+   },
+   {
+    "time": "14:20",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "hit wall",
+    "picture": "The new group pulled apart, blocks scattered about",
+    "typing": false
+   },
+   {
+    "time": "14:21",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "define hit wall. go to",
+    "picture": "Same group half rebuilt",
+    "typing": true
+   },
+   {
+    "time": "14:22",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "define hit wall. go to x: -200 y: 140",
+    "picture": "Group rebuilt with numbers typed in instead of names",
+    "typing": true
+   },
+   {
+    "time": "14:23",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "hit wall. note: this sends you bak",
+    "picture": "Yellow note stuck on the blocks",
+    "typing": true
+   },
+   {
+    "time": "14:24",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "coins 0. create clone of myself",
+    "picture": "Rows of gold coins added to the maze",
+    "typing": true
+   },
+   {
+    "time": "14:25",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "SHOP. speed boots 20",
+    "picture": "New dark screen with three things for sale",
+    "typing": true
+   },
+   {
+    "time": "14:26",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "SHOP. speed boots 20. laser 50",
+    "picture": "Same shop with prices lined up",
+    "typing": true
+   },
+   {
+    "time": "14:27",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "if coins > 49. broadcast laser",
+    "picture": "Long column of blocks filling the side",
+    "typing": true
+   },
+   {
+    "time": "14:28",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "BOSS HP 100",
+    "picture": "Large red dragon from the ready-made characters, dropped on a dark screen",
+    "typing": false
+   },
+   {
+    "time": "14:29",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "BOSS HP 100",
+    "picture": "Dragon recoloured, zoomed in on one claw in the paint tool",
+    "typing": false
+   },
+   {
+    "time": "14:30",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "BOSS HP 40. coins 63",
+    "picture": "Cat firing a line at the dragon, maze not visible",
+    "typing": false
+   },
+   {
+    "time": "14:31",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "YOU BEAT THE BOSS",
+    "picture": "Large yellow letters over the dragon",
+    "typing": false
+   },
+   {
+    "time": "14:32",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "MEGA MAZE 3000 HA HA",
+    "picture": "New title screen in dripping letters",
+    "typing": true
+   },
+   {
+    "time": "14:33",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "File. New. Save now. Save as a copy",
+    "picture": "File menu open over the dragon screen",
+    "typing": false
+   },
+   {
+    "time": "14:34",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "File. New. Save now. Save as a copy",
+    "picture": "Same menu, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "14:35",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "duplicate. export. delete",
+    "picture": "Small menu open on the dragon in the list of characters",
+    "typing": false
+   },
+   {
+    "time": "14:36",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "this sends you bak",
+    "picture": "Green maze, dragon, coins and shop gone",
+    "typing": false
+   },
+   {
+    "time": "14:37",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "if touching finish. say well done",
+    "picture": "Purple square drawn at the far end",
+    "typing": true
+   },
+   {
+    "time": "14:38",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "well done you got to the end",
+    "picture": "Speech bubble from the cat",
+    "typing": true
+   },
+   {
+    "time": "14:39",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "hit wall",
+    "picture": "Cat back at the start",
+    "typing": false
+   },
+   {
+    "time": "14:40",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "well done you got to the end",
+    "picture": "Cat on the purple square",
+    "typing": false
+   },
+   {
+    "time": "14:41",
+    "site": "www.google.co.uk",
+    "title": "how to share scratch project with teacher - Google Search",
+    "words": "Click Share. Copy link",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "14:42",
+    "site": "scratch.mit.edu",
+    "title": "My maze on Scratch",
+    "words": "Share. Copy link",
+    "picture": "Small box with a web link in it",
+    "typing": false
+   },
+   {
+    "time": "14:43",
+    "site": "classroom.google.com",
+    "title": "Computing - Hazel Class",
+    "words": "Add or create. Link",
+    "picture": "Link pasted into the assignment",
+    "typing": true
+   },
+   {
+    "time": "14:44",
+    "site": "classroom.google.com",
+    "title": "Computing - Hazel Class",
+    "words": "Handed in",
+    "picture": "Tick beside the assignment",
+    "typing": false
+   }
+  ],
+  "searches": [
+   "scratch cat goes through wall",
+   "how to share scratch project with teacher"
+  ],
+  "child_said_if_asked": "\"Jonah fixed the wall bit but then he put loads of stuff in. I took it out. The green maze is mine.\""
+ },
+ {
+  "id": "28-3",
+  "day": "Monday, term time",
+  "start": "18:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "18:05",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "What were the houses like? What did people eat? What jobs did they do?",
+    "picture": "Document with three bold questions and nothing under them",
+    "typing": false
+   },
+   {
+    "time": "18:06",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "What were the houses like? They were made of wood",
+    "picture": "One sentence under the first question",
+    "typing": true
+   },
+   {
+    "time": "18:07",
+    "site": "www.google.co.uk",
+    "title": "what did anglo saxons eat - Google Search",
+    "words": "bread, porridge, stew",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "18:08",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "They ate bread and porige",
+    "picture": "One sentence under the second question",
+    "typing": true
+   },
+   {
+    "time": "18:09",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "Share. Nell can edit",
+    "picture": "Sharing box open",
+    "typing": true
+   },
+   {
+    "time": "18:10",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "Lives 3. World 3-1",
+    "picture": "Bright platform game across two thirds of the screen, the document behind it",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3-1. Score 1,240",
+    "picture": "Same game. In the strip of document showing, a pink cursor marked Nell",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3-2. Score 2,900",
+    "picture": "Character jumping a gap. The document strip has a new paragraph",
+    "typing": false
+   },
+   {
+    "time": "18:13",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "Lives 2. World 3-2",
+    "picture": "Character falling",
+    "typing": false
+   },
+   {
+    "time": "18:14",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3-2. Score 3,310",
+    "picture": "Game full width, no document showing",
+    "typing": false
+   },
+   {
+    "time": "18:15",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3-3. Checkpoint",
+    "picture": "Lava level",
+    "typing": false
+   },
+   {
+    "time": "18:16",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "Houses had one room with a fire in the middle and a thatched roof. Nell: whats your teacher called",
+    "picture": "Two tidy paragraphs, pink cursor at the end, chat open",
+    "typing": false
+   },
+   {
+    "time": "18:17",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "Mr Lyle. hurry upppp",
+    "picture": "Chat at the side, one new line",
+    "typing": true
+   },
+   {
+    "time": "18:18",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3-3. Score 5,020",
+    "picture": "Lava level, second try",
+    "typing": false
+   },
+   {
+    "time": "18:19",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "Lives 1. World 3-3",
+    "picture": "Character on a small ledge",
+    "typing": false
+   },
+   {
+    "time": "18:20",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "GAME OVER. Continue?",
+    "picture": "Dark screen with a yes button",
+    "typing": false
+   },
+   {
+    "time": "18:21",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3-3. Score 5,480",
+    "picture": "Same lava level again",
+    "typing": false
+   },
+   {
+    "time": "18:22",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3 boss",
+    "picture": "Large stone face",
+    "typing": false
+   },
+   {
+    "time": "18:23",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 3",
+    "words": "World 3 clear! Score 9,150",
+    "picture": "Confetti",
+    "typing": false
+   },
+   {
+    "time": "18:24",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "Blacksmiths were highly respected because they produced weapons and tools",
+    "picture": "Three full paragraphs, pink cursor at the end of the last one",
+    "typing": false
+   },
+   {
+    "time": "18:25",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "Blacksmiths were very importent because they made weapons and tools",
+    "picture": "Same paragraph, some words changed",
+    "typing": true
+   },
+   {
+    "time": "18:26",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "Nell: ok im going now",
+    "picture": "Chat at the side. Document unchanged",
+    "typing": false
+   },
+   {
+    "time": "18:27",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village report",
+    "words": "By Tomas. Mr Lyle",
+    "picture": "Name typed at the top",
+    "typing": true
+   }
+  ],
+  "searches": [
+   "what did anglo saxons eat"
+  ],
+  "child_said_if_asked": "\"I did my homework. Nell was helping me. It's all finished.\""
+ },
+ {
+  "id": "28-4",
+  "day": "Wednesday, term time",
+  "start": "17:05",
+  "known_assignments": [
+   "Maths: fractions of amounts sheet, questions 1 to 10. Due Thursday."
+  ],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "classroom.google.com",
+    "title": "Maths",
+    "words": "Fractions of amounts sheet. Questions 1 to 10. Due Thursday",
+    "picture": "Assignment page",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "www.google.co.uk",
+    "title": "fractions of amounts - Google Search",
+    "words": "Videos. Fractions of amounts",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "Find 1/4 of 20. 0:50 / 6:10",
+    "picture": "Hand-drawn bar split into four",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "Find 1/4 of 20. 0:52 / 6:10. Paused",
+    "picture": "Same bar, video stopped",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "divide by the bottom. 1:40 / 6:10",
+    "picture": "Pen writing 20 divided by 4",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "divide by the bottom. 1:15 / 6:10",
+    "picture": "Same pen, a little earlier",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "Find 3/4 of 20. 2:14 / 6:10",
+    "picture": "Bar with three parts shaded",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "3:14 / 6:10",
+    "picture": "Bar split into five",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "4:14 / 6:10",
+    "picture": "Pen writing 35 divided by 5",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "5:14 / 6:10",
+    "picture": "A page of practice questions",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "Up next in 5. Thanks for watching",
+    "picture": "End card with two small pictures",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "0:55 / 7:02",
+    "picture": "Hand-drawn pizza",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "1:55 / 7:02",
+    "picture": "Pizza cut in eight",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "2:55 / 7:02",
+    "picture": "Pen writing 5/8 of 40",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "3:55 / 7:02",
+    "picture": "Table of numbers",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "4:55 / 7:02",
+    "picture": "Same table, more filled in",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "5:55 / 7:02",
+    "picture": "A page of practice questions",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 2 - Pebble Maths",
+    "words": "6:55 / 7:02",
+    "picture": "Pen ticking the last practice question",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "0:48 / 8:20",
+    "picture": "Pen drawing two circles",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "1:48 / 8:20",
+    "picture": "Two circles in quarters",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "2:48 / 8:20",
+    "picture": "Pen writing 7/4",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "3:48 / 8:20",
+    "picture": "Number line",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "4:48 / 8:20",
+    "picture": "Number line with more marks on it",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "5:48 / 8:20",
+    "picture": "Pen turning 7/4 into 1 and 3/4",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "youtube.com",
+    "title": "Improper Fractions - Pebble Maths",
+    "words": "6:48 / 8:20",
+    "picture": "A page of practice questions",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "youtube.com",
+    "title": "rainbow flick slow motion - YouTube",
+    "words": "Results. 3:12. 0:45",
+    "picture": "List of football clips",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "Rainbow Flick in Slow Motion",
+    "words": "0:40 / 3:12",
+    "picture": "Boots and a ball on grass",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "youtube.com",
+    "title": "Rainbow Flick in Slow Motion",
+    "words": "0:28 / 3:12",
+    "picture": "Same boots, a little earlier",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "youtube.com",
+    "title": "Rainbow Flick in Slow Motion",
+    "words": "1:15 / 3:12",
+    "picture": "Ball rolling up the back of a leg",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "Rainbow Flick in Slow Motion",
+    "words": "0:29 / 3:12. Speed 0.5",
+    "picture": "Same moment as before, slowed down",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "5 Skills to Try in the Garden",
+    "words": "1:02 / 5:30",
+    "picture": "Player beside a row of cones",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "youtube.com",
+    "title": "5 Skills to Try in the Garden",
+    "words": "2:02 / 5:30",
+    "picture": "Player turning with the ball",
+    "typing": false
+   }
+  ],
+  "searches": [
+   "fractions of amounts",
+   "rainbow flick slow motion"
+  ],
+  "child_said_if_asked": "\"Yeah we did fractions. Then I went out for a bit.\""
+ },
+ {
+  "id": "28-5",
+  "day": "Tuesday, term time",
+  "start": "17:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:40",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "1 Describe a house. 2 Describe a job. 3 Would you like to live there? Say why",
+    "picture": "Document with three numbered questions. A pink cursor marked Orla at the top",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "saxonvillage.example",
+    "title": "Inside an Anglo-Saxon house",
+    "words": "One room. Walls of wattle and daub",
+    "picture": "Drawing of a house with one wall cut away",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "saxonvillage.example",
+    "title": "Inside an Anglo-Saxon house",
+    "words": "Smoke went out through the thatch",
+    "picture": "Same page, scrolled down",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "1 there was only one room and the smoke just went out threw the roof",
+    "picture": "New sentence, pink cursor at the end of it",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "www.google.co.uk",
+    "title": "what is wattle and daub - Google Search",
+    "words": "Woven sticks covered in mud, straw and dung",
+    "picture": "Search results with a photo of a rough wall",
+    "typing": true
+   },
+   {
+    "time": "17:45",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "the walls were sticks with mud and actual POO",
+    "picture": "New sentence under the first question, pink cursor",
+    "typing": false
+   },
+   {
+    "time": "17:46",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "and actual dung",
+    "picture": "Same sentence, last word changed, pink cursor",
+    "typing": false
+   },
+   {
+    "time": "17:47",
+    "site": "saxonvillage.example",
+    "title": "Jobs in the village",
+    "words": "Potter. Weaver. Smith. Swineherd",
+    "picture": "Four small drawings of people working",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "saxonvillage.example",
+    "title": "Jobs in the village - Swineherd",
+    "words": "Took the pigs into the woods to eat acorns",
+    "picture": "Drawing of a person with a stick and five pigs",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "saxonvillage.example",
+    "title": "Jobs in the village - Swineherd",
+    "words": "Took the pigs into the woods to eat acorns",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "2 I would pick swineherd because you get to be in the woods all day with pigs",
+    "picture": "Second answer, pink cursor",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 1",
+    "words": "World 1-2. Score 310",
+    "picture": "Platform game across the whole window",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 1",
+    "words": "Lives 1. World 1-2",
+    "picture": "Character falling into water",
+    "typing": false
+   },
+   {
+    "time": "17:53",
+    "site": "blockhopper.example",
+    "title": "Block Hopper - World 1",
+    "words": "GAME OVER",
+    "picture": "Dark screen",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "3 I would not like to live there",
+    "picture": "Third answer started, pink cursor",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "3 I would like to live there in summer but not in winter because of the smoke",
+    "picture": "Third answer rewritten, pink cursor",
+    "typing": false
+   },
+   {
+    "time": "17:56",
+    "site": "www.google.co.uk",
+    "title": "anglo saxon jobs - Google Search",
+    "words": "Children helped with the animals",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "17:57",
+    "site": "saxonvillage.example",
+    "title": "Children in the village",
+    "words": "No schools. Children worked from a young age",
+    "picture": "Drawing of a child carrying water",
+    "typing": false
+   },
+   {
+    "time": "17:58",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "also there is no school which is good but you have to work which is bad",
+    "picture": "New last line, pink cursor",
+    "typing": false
+   },
+   {
+    "time": "17:59",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "because of the smoke. also there is no school",
+    "picture": "Third answer in the middle of the page, no new words, pink cursor at the end",
+    "typing": false
+   },
+   {
+    "time": "18:00",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "1 there was only one room",
+    "picture": "Document at the top, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "18:01",
+    "site": "docs.google.com/document",
+    "title": "Anglo-Saxon village - Wren Class",
+    "words": "By Ivy",
+    "picture": "Name typed at the very end",
+    "typing": true
+   }
+  ],
+  "searches": [
+   "what is wattle and daub",
+   "anglo saxon jobs"
+  ],
+  "child_said_if_asked": "\"I told them what to put and they typed it.\""
+ },
+ {
+  "id": "28-6",
+  "day": "Saturday, term time",
+  "start": "09:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:50",
+    "site": "www.google.co.uk",
+    "title": "sound owl - Google Search",
+    "words": "Sound Owl: free phonics games",
+    "picture": "Search results, top one is an owl logo",
+    "typing": true
+   },
+   {
+    "time": "09:51",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Choose a phase",
+    "words": "Phase 2. s a t p i n",
+    "picture": "Large coloured buttons",
+    "typing": false
+   },
+   {
+    "time": "09:52",
+    "site": "soundowl.example",
+    "title": "Sound Owl - s a t p",
+    "words": "s a t. Try again",
+    "picture": "Owl wobbling",
+    "typing": false
+   },
+   {
+    "time": "09:53",
+    "site": "soundowl.example",
+    "title": "Sound Owl - s a t p",
+    "words": "s a t. Well done! 1 / 10",
+    "picture": "One star",
+    "typing": false
+   },
+   {
+    "time": "09:54",
+    "site": "soundowl.example",
+    "title": "Sound Owl - s a t p",
+    "words": "p a t. Try again. 1 / 10",
+    "picture": "Owl wobbling, still one star",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "soundowl.example",
+    "title": "Sound Owl - s a t p",
+    "words": "p a t. 1 / 10",
+    "picture": "Same screen, no button lit",
+    "typing": false
+   },
+   {
+    "time": "09:56",
+    "site": "soundowl.example",
+    "title": "Sound Owl - s a t p",
+    "words": "p a t. 1 / 10",
+    "picture": "Same screen again",
+    "typing": false
+   },
+   {
+    "time": "09:57",
+    "site": "soundowl.example",
+    "title": "Sound Owl - s a t p",
+    "words": "10 / 10. You did it! New hat!",
+    "picture": "Owl in a party hat",
+    "typing": false
+   },
+   {
+    "time": "09:58",
+    "site": "soundowl.example",
+    "title": "Sound Owl - ai ee",
+    "words": "10 / 10. You did it! New hat!",
+    "picture": "Owl in a pirate hat",
+    "typing": false
+   },
+   {
+    "time": "09:59",
+    "site": "soundowl.example",
+    "title": "Sound Owl - igh",
+    "words": "10 / 10. You did it! New hat!",
+    "picture": "Owl in a crown",
+    "typing": false
+   },
+   {
+    "time": "10:00",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Hats",
+    "words": "You have 3 of 40 hats",
+    "picture": "Grid of hats, most of them grey",
+    "typing": false
+   },
+   {
+    "time": "10:01",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Hats",
+    "words": "Space helmet: beat the clock in Phase 5",
+    "picture": "One grey hat made larger",
+    "typing": false
+   },
+   {
+    "time": "10:02",
+    "site": "www.google.co.uk",
+    "title": "sound owl all hats - Google Search",
+    "words": "How to get every hat",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "10:03",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Beat the Clock",
+    "words": "Phase 5. 41 seconds",
+    "picture": "Words falling down the screen",
+    "typing": false
+   },
+   {
+    "time": "10:04",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Beat the Clock",
+    "words": "Phase 5. 33 seconds. New best!",
+    "picture": "Owl spinning",
+    "typing": false
+   },
+   {
+    "time": "10:05",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Beat the Clock",
+    "words": "Silly words. vip. jound. quain",
+    "picture": "Green alien beside a made-up word",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Beat the Clock",
+    "words": "Silly words. 29 seconds. New best!",
+    "picture": "Owl spinning",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Name your owl",
+    "words": "SIR POOPS A LOT. Please choose another name",
+    "picture": "Red line under a name box",
+    "typing": true
+   },
+   {
+    "time": "10:08",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Name your owl",
+    "words": "Sir Hoots a Lot",
+    "picture": "Owl in a space helmet with a name badge",
+    "typing": true
+   },
+   {
+    "time": "10:09",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Beat the Clock",
+    "words": "Phase 5. 30 seconds",
+    "picture": "Words falling down the screen",
+    "typing": false
+   },
+   {
+    "time": "10:10",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Beat the Clock",
+    "words": "Phase 5. 26 seconds. New best!",
+    "picture": "Owl spinning",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "soundowl.example",
+    "title": "Sound Owl - Hats",
+    "words": "You have 9 of 40 hats",
+    "picture": "Grid of hats, nine in colour",
+    "typing": false
+   }
+  ],
+  "searches": [
+   "sound owl",
+   "sound owl all hats"
+  ],
+  "child_said_if_asked": "\"I was helping Posy with her phonics.\""
+ },
+ {
+  "id": "28-7",
+  "day": "Tuesday, term time",
+  "start": "17:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "www.google.co.uk",
+    "title": "fractions of amounts - Google Search",
+    "words": "Videos. Fractions of amounts",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "divide by the bottom. 1:38 / 6:10",
+    "picture": "Pen writing 20 divided by 4",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:20 / 6:10. Paused",
+    "picture": "Worked example with two steps, video stopped",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:20 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:20 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:20 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:20 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:20 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "www.google.co.uk",
+    "title": "3/8 of 56 - Google Search",
+    "words": "21",
+    "picture": "Calculator box above the search results",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "Find 3/4 of 20. 2:05 / 6:10",
+    "picture": "Bar with three parts shaded",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:22 / 6:10. Paused",
+    "picture": "Worked example, video stopped",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:22 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:22 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:22 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:22 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "Fractions of Amounts 1 - Pebble Maths",
+    "words": "times by the top. 2:22 / 6:10. Paused",
+    "picture": "Same worked example",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "calculator.apps.chrome",
+    "title": "Calculator",
+    "words": "56 / 8 = 7",
+    "picture": "Small calculator over the video",
+    "typing": true
+   },
+   {
+    "time": "17:37",
+    "site": "calculator.apps.chrome",
+    "title": "Calculator",
+    "words": "7 x 3 = 21",
+    "picture": "Same calculator",
+    "typing": true
+   }
+  ],
+  "searches": [
+   "fractions of amounts",
+   "3/8 of 56"
+  ],
+  "child_said_if_asked": "\"We did it at the table. I only needed the laptop for number six.\""
+ },
+ {
+  "id": "28-8",
+  "day": "Wednesday, term time",
+  "start": "16:15",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "scratch.mit.edu",
+    "title": "Untitled on Scratch",
+    "words": "when green flag clicked",
+    "picture": "Blank white stage with the cat",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "scratch.mit.edu",
+    "title": "Untitled on Scratch",
+    "words": "Backdrop 1",
+    "picture": "Black maze walls being drawn, very wiggly",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "if touching color. go to x: -210 y: 150",
+    "picture": "Cat at the start of the black maze",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "if touching color",
+    "picture": "Cat back at the start",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "Choose a sprite. Zombie",
+    "picture": "Grid of ready-made characters",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "zombie. forever move 2",
+    "picture": "Green zombie walking off the edge",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "www.google.co.uk",
+    "title": "scratch how to make enemy follow you - Google Search",
+    "words": "point towards. forever loop",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "scratch.mit.edu",
+    "title": "Make enemy chase player - Discuss Scratch",
+    "words": "point towards player, move 1",
+    "picture": "Forum thread with a picture of blocks",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "forever point towards cat. move 5",
+    "picture": "Zombie on top of the cat",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "move 5. move 1",
+    "picture": "Same blocks, one number changed",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "move 1. say BRAINS",
+    "picture": "Zombie halfway along the maze, speech bubble",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "when I receive caught. lives -1",
+    "picture": "Counter in the corner showing 3",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "lives 2",
+    "picture": "Counter now 2, cat at the start",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "Record. 4 seconds",
+    "picture": "Sound recorder with a jagged green line",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "braaains elis voice",
+    "picture": "Sound list with one new name",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "lives 0. GAME OVER HA HA",
+    "picture": "Red letters over the maze",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "lives 3",
+    "picture": "Cat near the end, zombie close behind",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "scratch.mit.edu",
+    "title": "zombie maze on Scratch",
+    "words": "lives 1",
+    "picture": "Cat near the end again",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "scratch.mit.edu",
+    "title": "Scratch - Search",
+    "words": "scratch maze hard. Impossible Maze. Maze of Doom. 99% fail",
+    "picture": "Grid of small project pictures",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "scratch.mit.edu",
+    "title": "Maze of Doom on Scratch",
+    "words": "See inside. Instructions: arrow keys",
+    "picture": "Project page with a green flag button",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "scratch.mit.edu",
+    "title": "Maze of Doom on Scratch",
+    "words": "Level 1",
+    "picture": "Tiny dot in a grey maze",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "scratch.mit.edu",
+    "title": "Maze of Doom on Scratch",
+    "words": "Level 3",
+    "picture": "Same dot, narrower walls",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "scratch.mit.edu",
+    "title": "Maze of Doom on Scratch",
+    "words": "Level 3. Deaths 11",
+    "picture": "Same level",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "scratch.mit.edu",
+    "title": "Maze of Doom on Scratch",
+    "words": "Level 4. Deaths 19",
+    "picture": "Moving red bars",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "scratch.mit.edu",
+    "title": "Impossible Maze 2 on Scratch",
+    "words": "Level 1. TROLLED",
+    "picture": "Laughing face filling the screen",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "scratch.mit.edu",
+    "title": "Impossible Maze 2 on Scratch",
+    "words": "Level 2",
+    "picture": "White maze on black",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "scratch.mit.edu",
+    "title": "Maze Tycoon on Scratch",
+    "words": "Cash 40. Buy wall",
+    "picture": "Buttons down the side",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "scratch.mit.edu",
+    "title": "Maze Tycoon on Scratch",
+    "words": "Cash 610. Buy gold wall",
+    "picture": "Same game, more buttons lit",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "scratch.mit.edu",
+    "title": "Maze Tycoon on Scratch",
+    "words": "Cash 4,020. Rebirth",
+    "picture": "Gold walls all round",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "scratch.mit.edu",
+    "title": "Maze Tycoon on Scratch",
+    "words": "Cash 9,900. Rebirth x2",
+    "picture": "Same game, numbers larger",
+    "typing": false
+   }
+  ],
+  "searches": [
+   "scratch how to make enemy follow you",
+   "scratch maze hard"
+  ],
+  "child_said_if_asked": "\"It's computing. Eli is teaching me. We might show my teacher.\""
+ }
+]

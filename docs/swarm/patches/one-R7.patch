@@ -1,0 +1,37 @@
+--- a/release/src/check-package.ts
++++ b/release/src/check-package.ts
+@@ -44,11 +44,12 @@
+   for (const name of filesNamedBy(manifest)) if (!files.has(name)) problems.push(`manifest.json names ${name}, which is not in the package`);
+ 
+   const host = new URL(hidden.baseAddress).hostname;
+-  const domain = host.split('.').slice(1).join('.');
+-  const shared = !domain.includes('.') || /^(?:co|org|me|net|ac|gov)\.[a-z]{2}$/.test(domain); // such as co.uk
++  // The part somebody registered, however far under it the server is. Every name above the server ends in it.
++  const registered = /(?:^|\.)(?:ac|co|com|edu|gov|ltd|me|net|org|plc)\.[a-z]{2}$/.test(host) ? -3 : -2; // such as co.uk
++  const domain = /^[\d.]+$/.test(host) ? host : host.split('.').slice(registered).join('.');
+   const searches: [what: string, pattern: RegExp][] = [
+     ['our server address', new RegExp(escaped(host), 'i')],
+-    ['our domain', new RegExp(`(?<![\\w-])${escaped(shared ? host : domain)}(?![\\w-]|\\.\\w)`, 'i')],
++    ['our domain', new RegExp(`(?<![\\w-])${escaped(domain)}(?![\\w-]|\\.\\w)`, 'i')],
+     ['a home network address', /(?<![\d.])(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?![\d.])/],
+     ['a private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+     ['a token', /\b(?:gh[pousr]_\w{30,}|github_pat_\w{30,}|AKIA[A-Z0-9]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{10,}|sk-[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.)/],
+--- a/release/test/release.test.ts
++++ b/release/test/release.test.ts
+@@ -205,6 +205,16 @@
+     const look = (names: string[]) => problemsIn(files, '0.1.0', { baseAddress: 'https://jar.home.example', names });
+     expect(look(['family.elsewhere.example'])).toEqual(['background.js holds name 1 on your list']);
+     expect(look(['Bartholomew'])).toEqual([]); // only the list can know it
++  });
++  test.each([
++    // our server, code in the package, is it found?
++    ['jar.p.home.example', 'other.home.example', true], ['jar.p.home.example', 'other.p.home.example', true], ['jar.p.home.example', 'home.example', true],
++    ['jar.p.home.example', 'other.example', false], ['jar.p.home.example', 'myhome.example', false], ['jar.p.home.example', 'home.example.org', false],
++    ['jar.p.home.co.uk', 'other.home.co.uk', true], ['jar.p.home.co.uk', 'www.bbc.co.uk', false], ['jar.p.home.com.au', 'www.abc.com.au', false],
++    ['home.co.uk', 'www.bbc.co.uk', false], ['home.example', 'other.example', false], ['203.0.113.7', '113.7', false],
++  ])('with our server at %s, is %s our domain: %s', (server, code, found) => {
++    const files = new Map([['manifest.json', Buffer.from(JSON.stringify({ ...manifest, version: '0.1.0', update_url: manifestUpdateUrl }))], ['background.js', Buffer.from(`"${code}"`)]]);
++    expect(problemsIn(files, '0.1.0', { baseAddress: `https://${server}`, names: [] })).toEqual(found ? ['background.js holds our domain'] : []);
+   });
+   test('and never says the name', () => { expect(check('Bartholomew').join()).not.toMatch(/bartholomew/i); });
+   test('the name in a file name or the manifest', () => {

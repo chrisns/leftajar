@@ -1,0 +1,17 @@
+--- a/extension/test/enforce/mended.test.ts	2026-12-22
++++ b/extension/test/enforce/mended.test.ts	2026-12-22
+@@ -192,10 +192,13 @@
+   const stuck = l.chrome.tab(homework);
+   await l.look();
+   const { sendMessage } = l.chrome.api.tabs;
+-  l.chrome.api.tabs.sendMessage = async (id, m) => (id === stuck.id ? new Promise<never>(() => undefined) : sendMessage(id, m));
++  let asked = false;
++  l.chrome.api.tabs.sendMessage = async (id, m) => { if (id !== stuck.id) return sendMessage(id, m); asked ||= m.kind === 'leftajar-typed'; return new Promise<never>(() => undefined); };
+   const quiet = l.enforcer.quiet();
+   await real(50);
++  expect(asked).toBe(true);
+   l.chrome.show(tab);
++  await real(50); // seen in front first, or the time that passes below is counted as homework
+   l.time += 120_000;
+   l.chrome.events.onAlarm.emit({ name: 'enforce' });
+   await real(6000);

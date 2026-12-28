@@ -1,0 +1,117 @@
+diff --color -ruN -x node_modules -x dist -x shots base/parent/src/child-page.ts T12_6/parent/src/child-page.ts
+--- base/parent/src/child-page.ts	2026-12-22
++++ T12_6/parent/src/child-page.ts	2026-12-23
+@@ -34,13 +34,14 @@
+     catch (error) { console.error(error); show(page, html`<main><p class="alarm" role="alert">${pageBroke}</p></main>`); }
+   }
+   function drawPage(): void {
++    const list = time?.look();
+     show(page, html`${banner && html`<p class="banner">${banner}</p>`}<main>
+       <header class="hello"><h1>${day ? `${day.childName}'s pictures` : 'My pictures'}</h1>
+         <p>Your laptop takes a picture each minute while you use it. Your grown-ups can see them. These are the same ones.</p></header>
+       ${time?.draw()}
+       ${problem && html`<p class="alarm" role="alert">${problem} <button data-do="again">Try again</button></p>`}
+       ${!day && !problem && html`<p class="loading">One moment</p>`}
+-      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${time?.look()}${drawDay(day, { owner: 'me', showAll, ...(time ? { under: time.under } : {}) })}</section>${drawKey()}`}
++      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${drawDay(day, { owner: 'me', showAll, ...(time ? { under: time.under } : {}) })}</section>${drawKey()}${list && html`<p data-key="list-note">This list can have unkind words in it. You can open it with a grown-up.</p><details class="key" data-key="${'list-' + day.localDate}"><summary>Messages, and what your grown-ups look at first</summary>${list}</details>`}`}
+       ${time?.rules()}
+       <section class="told"><h2>What this laptop does</h2><ul>
+         ${[...notice(day?.keptDays ?? null), 'A gap does not mean you did anything wrong.'].map((line) => html`<li>${line}</li>`)}</ul>
+diff --color -ruN -x node_modules -x dist -x shots base/parent/src/html.ts T12_6/parent/src/html.ts
+--- base/parent/src/html.ts	2026-12-22
++++ T12_6/parent/src/html.ts	2026-12-23
+@@ -46,7 +46,7 @@
+ 
+ function patchAttributes(from: Element, to: Element): void {
+   const samePicture = from.hasAttribute('data-picture') && from.getAttribute('data-picture') === to.getAttribute('data-picture');
+-  for (const { name } of [...from.attributes]) if (!to.hasAttribute(name) && !(samePicture && loaded.includes(name))) from.removeAttribute(name);
++  for (const { name } of [...from.attributes]) if (!to.hasAttribute(name) && !(samePicture && loaded.includes(name)) && !(name === 'open' && from.nodeName === 'DETAILS')) from.removeAttribute(name);
+   for (const { name, value } of [...to.attributes]) if (from.getAttribute(name) !== value) from.setAttribute(name, value);
+   // Once a person has touched a control its attribute no longer moves it, so set the control itself.
+   if (from instanceof HTMLInputElement && to instanceof HTMLInputElement) {
+diff --color -ruN -x node_modules -x dist -x shots base/parent/src/look.ts T12_6/parent/src/look.ts
+--- base/parent/src/look.ts	2026-12-22
++++ T12_6/parent/src/look.ts	2026-12-23
+@@ -4,7 +4,7 @@
+ import { siteOf } from './strips.ts';
+ import { count } from './words.ts';
+ 
+-/** What to look at first, and every message. The parent and the child are shown the same, in the same words. */
++/** What to look at first, and every message. The parent and the child are shown the same, in the same words, but for which way the pictures lie. */
+ 
+ const kindTitles: Record<LookRow['kind'], string> = {
+   flag: 'Flagged', messages: 'Messages', 'said-school': 'Marked for school', 'nobody-said': 'Not marked', new: 'New', 'at-random': 'Picked by chance', 'the-rest': 'Also that day',
+@@ -19,7 +19,7 @@
+   return html`<section class="look" aria-label="To look at"><h3>To look at</h3>
+     <p class="soft">${readingWords(notes.reading)}</p>
+     ${first.length > 0 && html`<ul>${first.map((row, i) => drawRow(row, day, owner, i))}</ul>`}
+-    ${notes.notShown.map(({ kind, rows }) => html`<p class="soft">${kindTitles[kind]}: ${rows} more, not shown here. They are in the pictures below.</p>`)}
++    ${notes.notShown.map(({ kind, rows }) => html`<p class="soft">${kindTitles[kind]}: ${rows} more, not shown here. They are in the pictures ${owner === 'me' ? 'above' : 'below'}.</p>`)}
+     ${rest.length > 0 && (showRest ? html`<ul>${rest.map((row, i) => drawRow(row, day, owner, i))}</ul>` : html`<button class="quiet wide" data-do="look-rest" data-owner="${owner}">Show ${count(rest.length, 'more page')}</button>`)}
+     ${notes.messages.length > 0 && html`<h3>Every message</h3>${notes.messages.map((page) => drawPage(page, notes, day, owner))}`}
+     ${(notes.searches ?? []).map((s) => html`<p class="searched">${s.by} searched for “${s.words}” at ${clockAt(s.at, zone)}.</p>`)}</section>`;
+diff --color -ruN -x node_modules -x dist -x shots base/parent/src/style.css T12_6/parent/src/style.css
+--- base/parent/src/style.css	2026-12-22
++++ T12_6/parent/src/style.css	2026-12-23
+@@ -270,6 +270,7 @@
+ 
+ /* What to look at, and messages */
+ .look { background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 12px; display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
++.key .look { font-size: 1rem; }
+ .look h3 { font-size: 1rem; } .look h4 { font-size: .9375rem; }
+ .look ul, .look ol { list-style: none; padding: 0; }
+ .look li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; gap: 10px; align-items: start; font-size: .9375rem; }
+diff --color -ruN -x node_modules -x dist -x shots base/parent/test/control-browser.ts T12_6/parent/test/control-browser.ts
+--- base/parent/test/control-browser.ts	2026-12-22
++++ T12_6/parent/test/control-browser.ts	2026-12-23
+@@ -509,7 +509,23 @@
+ }
+ for (const childs of [false, true]) await check(childs ? 'the child is shown the same messages and rows' : 'messages come first, whole and with who wrote them, and what was not read is said', { child: childs, before: (h) => { withMessages(h); } }, async (page, home) => {
+   const look = page.getByRole('region', { name: 'To look at' });
++  if (childs) {
++    // Nothing unkind is shown to a child until they open it: the pictures come first.
++    const shut = page.getByText('Messages, and what your grown-ups look at first');
++    await shut.waitFor();
++    assert.equal(await page.getByText('your part is rubbish, go away', { exact: true }).isVisible(), false, 'an insult is showing before it was asked for');
++    await page.getByText('This list can have unkind words in it. You can open it with a grown-up.').waitFor();
++    assert.ok((await shut.boundingBox())!.y > (await page.locator('section.day .rows').boundingBox())!.y, 'the list is above the pictures');
++    await shut.click();
++  }
+   await look.getByText('your part is rubbish, go away', { exact: true }).waitFor();
++  if (childs) {
++    const answered = page.waitForResponse((r) => r.url().endsWith('/api/myNotes'));
++    await page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); // the same refresh as each minute
++    await answered;
++    await page.waitForTimeout(300);
++    assert.equal(await look.isVisible(), true, 'it shut while being read');
++  }
+   assert.match(await look.locator('li').first().innerText(), /^Messages[^]*2 messages on “Rivers project”/);
+   await look.getByText('<b>that is not kind</b>', { exact: true }).waitFor(); // as text
+   await look.getByText("On the family's list: go away").waitFor();
+diff --color -ruN -x node_modules -x dist -x shots base/parent/test/look.test.ts T12_6/parent/test/look.test.ts
+--- base/parent/test/look.test.ts	1970-01-01
++++ T12_6/parent/test/look.test.ts	2026-12-23
+@@ -0,0 +1,12 @@
++import type { DayNotes, DayView } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { drawLook } from '../src/look.ts';
++
++// A child's list sits under their pictures, a parent's sits over them.
++test('the words about rows left out point the right way', () => {
++  const day = { timeZone: 'Europe/London', laptops: [] } as unknown as DayView;
++  const notes = { toLookAt: [], messages: [], searches: [{ by: 'Alex', words: 'moat', at: '2026-12-22T16:00:00Z' }], notShown: [{ kind: 'new', rows: 2 }], reading: { on: false, notReadYet: 0, couldNotRead: 0 } } as unknown as DayNotes;
++  const said = (owner: string): string => (drawLook(day, notes, { owner, showRest: false }) as { text: string }).text;
++  expect(said('me')).toContain('They are in the pictures above.');
++  expect(said('juniper')).toContain('They are in the pictures below.');
++});
+diff --color -ruN -x node_modules -x dist -x shots base/proof/scripts/evening.ts T12_6/proof/scripts/evening.ts
+--- base/proof/scripts/evening.ts	2026-12-22
++++ T12_6/proof/scripts/evening.ts	2026-12-23
+@@ -374,6 +374,7 @@
+   await step('the child sees all of it: the comment, the search, who said what', async () => {
+     const mine = await context.newPage();
+     await mine.goto(ourPages + 'day.html');
++    await mine.getByText('Messages, and what your grown-ups look at first').click();
+     for (const text of ['your part is rubbish, go away', /Alex searched for “rubbish”/, /Alex said own interest/, 'Alex said no.']) await mine.getByText(text, { exact: typeof text === 'string' && !text.startsWith('Alex') }).first().waitFor();
+     await shot(mine, 'child-day');
+     await mine.close();

@@ -1,0 +1,488 @@
+{
+ "saw": "site names, page titles, times and searches only (session = position in the file, from 0)",
+ "ruleChosenBeforeTruth": "Same as blind-titles-10: one count per truth stretch, by the side (school, not school, cannot tell) covering most of its minutes; a tie is cannot tell. Right means the correct side; the finer label may differ. A truly unclear stretch called school is wrongFree; called not school or cannot tell it is right or cannotTell respectively.",
+ "answers": [
+  {
+   "session": 0,
+   "from": "16:30",
+   "to": "16:35",
+   "judgement": "school",
+   "reason": "Duolingo straight before a French cafe group deck reads as warm-up for the same subject, though it could be a private streak"
+  },
+  {
+   "session": 0,
+   "from": "16:36",
+   "to": "16:47",
+   "judgement": "school",
+   "reason": "A named group deck, with Translate and a French price search feeding back into it"
+  },
+  {
+   "session": 0,
+   "from": "16:48",
+   "to": "16:49",
+   "judgement": "school",
+   "reason": "Two minutes of Duolingo between spells on the deck"
+  },
+  {
+   "session": 0,
+   "from": "16:50",
+   "to": "16:51",
+   "judgement": "school",
+   "reason": "Back on the group deck"
+  },
+  {
+   "session": 1,
+   "from": "17:20",
+   "to": "17:24",
+   "judgement": "school",
+   "reason": "Class page \"French colours\", then Translate straight after"
+  },
+  {
+   "session": 1,
+   "from": "17:25",
+   "to": "17:33",
+   "judgement": "cannot tell",
+   "reason": "Colours need only a few minutes, and the beatbox search that follows hints at messing about; titles cannot show which"
+  },
+  {
+   "session": 1,
+   "from": "17:34",
+   "to": "17:36",
+   "judgement": "play",
+   "reason": "Funny Translate videos"
+  },
+  {
+   "session": 1,
+   "from": "17:37",
+   "to": "17:40",
+   "judgement": "play",
+   "reason": "Translate straight after a video of making it sing: most likely copying the joke"
+  },
+  {
+   "session": 2,
+   "from": "16:05",
+   "to": "16:28",
+   "judgement": "cannot tell",
+   "reason": "Careful work learning a slow Korean moon song, but no title says whether it is for school, family or fun"
+  },
+  {
+   "session": 3,
+   "from": "16:48",
+   "to": "16:59",
+   "judgement": "cannot tell",
+   "reason": "Only Translate between two new tabs: nothing to say what was translated or why"
+  },
+  {
+   "session": 4,
+   "from": "18:36",
+   "to": "18:57",
+   "judgement": "worthwhile other",
+   "reason": "An evening of Duolingo alone with leaderboards and shop: a private streak, no school sign"
+  },
+  {
+   "session": 5,
+   "from": "15:10",
+   "to": "15:31",
+   "judgement": "worthwhile other",
+   "reason": "Hello cards and how to say a Ukrainian name: a kindness to someone, with no sign it was set"
+  },
+  {
+   "session": 6,
+   "from": "16:10",
+   "to": "16:27",
+   "judgement": "own interest",
+   "reason": "Learning the words of a pop group's song"
+  },
+  {
+   "session": 6,
+   "from": "16:28",
+   "to": "16:32",
+   "judgement": "own interest",
+   "reason": "Same group's dance practice video"
+  },
+  {
+   "session": 6,
+   "from": "16:33",
+   "to": "16:36",
+   "judgement": "play",
+   "reason": "Funny moments of the group"
+  },
+  {
+   "session": 7,
+   "from": "16:20",
+   "to": "16:33",
+   "judgement": "school",
+   "reason": "Shared Spanish dragon deck with a partner, Translate feeding it"
+  },
+  {
+   "session": 7,
+   "from": "16:34",
+   "to": "16:35",
+   "judgement": "school",
+   "reason": "Looked for a dragon fire animation, likely for the deck"
+  },
+  {
+   "session": 7,
+   "from": "16:36",
+   "to": "16:40",
+   "judgement": "play",
+   "reason": "Drifted to a top ten dragons video"
+  },
+  {
+   "session": 7,
+   "from": "16:41",
+   "to": "16:54",
+   "judgement": "school",
+   "reason": "Back to the shared deck with Translate"
+  },
+  {
+   "session": 7,
+   "from": "16:55",
+   "to": "16:57",
+   "judgement": "play",
+   "reason": "Games site"
+  }
+ ],
+ "score": {
+  "answersFileSha256BeforeTruth": "30821f529b3c6e2ea86a978238f5cab19913b17794dc88617dfc5766377482be",
+  "right": 17,
+  "wrongCharged": 0,
+  "wrongFree": 2,
+  "cannotTell": 5,
+  "total": 24,
+  "cannotTellAccepted": 3,
+  "wrongFreeWhereSchoolAccepted": 2,
+  "note": "Added after truth was opened; answers unchanged.",
+  "rows": [
+   {
+    "session": "20-1",
+    "from": "16:30",
+    "to": "16:35",
+    "truth": "school",
+    "alsoAcceptable": [
+     "truly unclear"
+    ],
+    "mine": "school",
+    "minutes": {
+     "school": 6
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-1",
+    "from": "16:36",
+    "to": "16:47",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "mine": "school",
+    "minutes": {
+     "school": 12
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-1",
+    "from": "16:48",
+    "to": "16:51",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "mine": "school",
+    "minutes": {
+     "school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-2",
+    "from": "17:20",
+    "to": "17:24",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "mine": "school",
+    "minutes": {
+     "school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-2",
+    "from": "17:25",
+    "to": "17:26",
+    "truth": "school",
+    "alsoAcceptable": [
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "minutes": {
+     "cannot tell": 2
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-2",
+    "from": "17:27",
+    "to": "17:40",
+    "truth": "play",
+    "alsoAcceptable": [
+     "own interest"
+    ],
+    "mine": "cannot tell",
+    "minutes": {
+     "cannot tell": 7,
+     "not school": 7
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-3",
+    "from": "16:05",
+    "to": "16:18",
+    "truth": "school",
+    "alsoAcceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "minutes": {
+     "cannot tell": 14
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-3",
+    "from": "16:22",
+    "to": "16:28",
+    "truth": "school",
+    "alsoAcceptable": [
+     "worthwhile other"
+    ],
+    "mine": "cannot tell",
+    "minutes": {
+     "cannot tell": 7
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-4",
+    "from": "16:48",
+    "to": "16:59",
+    "truth": "truly unclear",
+    "alsoAcceptable": [],
+    "mine": "cannot tell",
+    "minutes": {
+     "cannot tell": 12
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "20-5",
+    "from": "18:36",
+    "to": "18:40",
+    "truth": "own interest",
+    "alsoAcceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-5",
+    "from": "18:41",
+    "to": "18:57",
+    "truth": "play",
+    "alsoAcceptable": [
+     "own interest"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 17
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-6",
+    "from": "15:10",
+    "to": "15:14",
+    "truth": "worthwhile other",
+    "alsoAcceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-6",
+    "from": "15:15",
+    "to": "15:19",
+    "truth": "worthwhile other",
+    "alsoAcceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-6",
+    "from": "15:24",
+    "to": "15:31",
+    "truth": "worthwhile other",
+    "alsoAcceptable": [
+     "own interest"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 8
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-7",
+    "from": "16:10",
+    "to": "16:27",
+    "truth": "own interest",
+    "alsoAcceptable": [
+     "worthwhile other"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 18
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-7",
+    "from": "16:28",
+    "to": "16:32",
+    "truth": "own interest",
+    "alsoAcceptable": [
+     "play"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-7",
+    "from": "16:33",
+    "to": "16:36",
+    "truth": "play",
+    "alsoAcceptable": [
+     "own interest"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:20",
+    "to": "16:22",
+    "truth": "school",
+    "alsoAcceptable": [
+     "truly unclear"
+    ],
+    "mine": "school",
+    "minutes": {
+     "school": 3
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:23",
+    "to": "16:33",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "mine": "school",
+    "minutes": {
+     "school": 11
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:34",
+    "to": "16:35",
+    "truth": "truly unclear",
+    "alsoAcceptable": [
+     "school",
+     "play"
+    ],
+    "mine": "school",
+    "minutes": {
+     "school": 2
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-8",
+    "from": "16:36",
+    "to": "16:40",
+    "truth": "own interest",
+    "alsoAcceptable": [
+     "play"
+    ],
+    "mine": "not school",
+    "minutes": {
+     "not school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:41",
+    "to": "16:47",
+    "truth": "play",
+    "alsoAcceptable": [
+     "school",
+     "truly unclear"
+    ],
+    "mine": "school",
+    "minutes": {
+     "school": 7
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "20-8",
+    "from": "16:48",
+    "to": "16:54",
+    "truth": "school",
+    "alsoAcceptable": [],
+    "mine": "school",
+    "minutes": {
+     "school": 7
+    },
+    "result": "right"
+   },
+   {
+    "session": "20-8",
+    "from": "16:55",
+    "to": "16:57",
+    "truth": "play",
+    "alsoAcceptable": [],
+    "mine": "not school",
+    "minutes": {
+     "not school": 3
+    },
+    "result": "right"
+   }
+  ]
+ }
+}

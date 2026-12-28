@@ -1,0 +1,183 @@
+--- a/extension/src/shelf-database.ts
++++ b/extension/src/shelf-database.ts
+@@ -1,5 +1,5 @@
+ import type { Gap, GapReason, MinuteUpload, PageWords } from '@leftajar/contract';
+-import { describe, gapBack, gapFor, isOld, mostWords, movedBack, overflow, sendingOrder, wordsOrder, type KeptWords, type Shelf, type Waiting } from './shelf.ts';
++import { describe, gapBack, gapFor, isOld, mostWords, movedBack, overflow, sendingOrder, type KeptWords, type Shelf, type Waiting } from './shelf.ts';
+ 
+ const name = 'leftajar';
+ /** upgrades[0] makes version 1. Only ever add to the end: a laptop may come from any earlier version. */
+@@ -10,6 +10,13 @@
+     database.createObjectStore('gaps', { keyPath: 'id' });
+   },
+   (database) => { database.createObjectStore('words', { keyPath: 'id' }); },
++  // So that the list of words, up to mostWords pages, is never read all at once.
++  (_, change) => {
++    const words = change.objectStore('words');
++    words.createIndex('next', ['tries', 'order']); // the same order as wordsOrder
++    words.createIndex('order', 'order');
++    words.createIndex('minuteId', 'minuteId');
++  },
+ ];
+ type KeptGap = { id: string; deviceId: string; gap: Gap };
+ type Stores = { minutes: IDBObjectStore; waiting: IDBObjectStore; gaps: IDBObjectStore; words: IDBObjectStore };
+@@ -19,6 +26,12 @@
+   request.onerror = () => { reject(request.error ?? new Error('The database failed')); };
+ });
+ 
++/** One row at a time. Stops when `each` says false. */
++const walk = <T>(request: IDBRequest<IDBCursorWithValue | null>, each: (row: T, at: IDBCursorWithValue) => boolean): Promise<void> => new Promise((resolve, reject) => {
++  request.onsuccess = () => { const at = request.result; if (at && each(at.value as T, at)) at.continue(); else resolve(); };
++  request.onerror = () => { reject(request.error ?? new Error('The database failed')); };
++});
++
+ export class DatabaseShelf implements Shelf {
+   #open: Promise<IDBDatabase> | null = null;
+ 
+@@ -54,7 +67,7 @@
+     return (await done<Waiting[]>(stores.waiting.getAll())).filter((w) => w.deviceId === deviceId);
+   }
+   async #swapForGap(stores: Stores, waiting: Waiting, reason: GapReason): Promise<void> {
+-    for (const w of await done<KeptWords[]>(stores.words.getAll())) if (w.minuteId === waiting.id) stores.words.delete(w.id);
++    for (const id of await done(stores.words.index('minuteId').getAllKeys(waiting.id))) stores.words.delete(id);
+     stores.minutes.delete(waiting.id);
+     stores.waiting.delete(waiting.id);
+     stores.gaps.put({ id: 'lost-' + waiting.id, deviceId: waiting.deviceId, gap: gapFor(waiting, reason) } satisfies KeptGap);
+@@ -124,16 +137,22 @@
+   }
+   addWords(minuteId: string, pages: readonly PageWords[], deviceId: string): Promise<void> {
+     return this.#step('readwrite', async ({ words }) => {
+-      const kept = await done<KeptWords[]>(words.getAll());
+-      let order = Math.max(0, ...kept.map((w) => w.order));
++      let order = 0;
++      await walk<KeptWords>(words.index('order').openCursor(null, 'prev'), (newest) => { order = newest.order; return false; });
+       for (const page of pages) words.put({ id: page.pictureId, minuteId, deviceId, order: order += 1, tries: 0, words: page } satisfies KeptWords);
+-      for (const old of kept.toSorted((a, b) => b.order - a.order).slice(Math.max(0, mostWords - pages.length))) words.delete(old.id);
++      const over = await done(words.count()) - mostWords;
++      if (over > 0) for (const id of await done(words.index('order').getAllKeys(null, over))) words.delete(id); // the oldest
+     });
+   }
+   nextWords(deviceId: string, most: number): Promise<PageWords[]> {
+     return this.#step('readonly', async (stores) => {
+       const waiting = new Set((await this.#waiting(stores, deviceId)).map((w) => w.id));
+-      return (await done<KeptWords[]>(stores.words.getAll())).filter((w) => w.deviceId === deviceId && !waiting.has(w.minuteId)).toSorted(wordsOrder).slice(0, most).map((w) => w.words);
++      const found: PageWords[] = [];
++      await walk<KeptWords>(stores.words.index('next').openCursor(), (w) => {
++        if (found.length < most && w.deviceId === deviceId && !waiting.has(w.minuteId)) found.push(w.words);
++        return found.length < most;
++      });
++      return found;
+     });
+   }
+   removeWords(pages: readonly PageWords[]): Promise<void> {
+@@ -159,7 +178,7 @@
+   }
+   forgetOthers(deviceId: string): Promise<void> {
+     return this.#step('readwrite', async ({ minutes, waiting, gaps, words }) => {
+-      for (const w of await done<KeptWords[]>(words.getAll())) if (w.deviceId !== deviceId) words.delete(w.id);
++      await walk<KeptWords>(words.openCursor(), (w, at) => { if (w.deviceId !== deviceId) at.delete(); return true; });
+       for (const w of await done<Waiting[]>(waiting.getAll())) if (w.deviceId !== deviceId) { waiting.delete(w.id); minutes.delete(w.id); }
+       for (const g of await done<KeptGap[]>(gaps.getAll())) if (g.deviceId !== deviceId) gaps.delete(g.id);
+     });
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -236,6 +236,14 @@
+     const passed = await again.evaluate<string[]>('(() => { ' + code.replace(/;made\.default$/, '; return made.default();') + ' })()');
+     return passed.length + ' checks';
+   });
++  for (const [name, what] of [['checkWordsReads', 'the list of words is never read all at once'], ['checkOldWords', 'words saved before they were indexed are kept, in order']] as const) {
++    await check('the real database: ' + what, async () => {
++      await again.goto('https://news.example/' + name); // same rules, a fresh place
++      await again.evaluate(() => new Promise<void>((done, no) => { const gone = indexedDB.deleteDatabase('leftajar'); gone.onsuccess = () => { done(); }; gone.onerror = gone.onblocked = () => { no(new Error('not deleted')); }; }));
++      const code = await inBundle('import { ' + name + " } from './test/database-spec.ts'; export default () => " + name + '();');
++      await again.evaluate('(() => { ' + code.replace(/;made\.default$/, '; return made.default();') + ' })()');
++    });
++  }
+   for (const name of readdirSync(path(here, 'test/stored'))) {
+     await check('the real database opens what version ' + name.replace('.json', '') + ' left', async () => {
+       await again.goto('https://news.example/' + name); // same rules, a fresh place
+--- a/extension/test/shelf-spec.ts
++++ b/extension/test/shelf-spec.ts
+@@ -1,5 +1,5 @@
+ import type { MinuteUpload } from '@leftajar/contract';
+-import { room, type Shelf } from '../src/shelf.ts';
++import { mostWords, room, type Shelf } from '../src/shelf.ts';
+ 
+ export const start = Date.parse('2026-12-08T17:00:00Z');
+ export function minute(n: number, characters = 8): MinuteUpload {
+@@ -64,6 +64,12 @@
+   is('forgets words that were sent, and another place\'s', [await shelf.nextWords('one', 8), await shelf.nextWords('two', 8)], [[], []]);
+   await shelf.removeGaps(await shelf.gaps('one', 5));
+ 
++  for (let n = 0; n < mostWords; n += 1) await shelf.addWords('gone', [words(100 + n)], 'one');
++  is('gives the first eight in order', (await shelf.nextWords('one', 8)).map((w) => w.pictureId), [0, 1, 2, 3, 4, 5, 6, 7].map((n) => 'p' + (100 + n)));
++  await shelf.addWords('gone', [words(9999)], 'one');
++  is('when full, drops only the oldest', [(await shelf.nextWords('one', 1))[0]?.pictureId, (await shelf.nextWords('one', mostWords + 5)).length], ['p101', mostWords]);
++  await shelf.removeWords((await shelf.nextWords('one', mostWords)));
++
+   const week = (room.days * 1440 + 10) * 60_000;
+   is('drops nothing for its age by the laptop\'s own clock', [await shelf.addMinute(minute(room.days * 1440 + 10), 'one'), await shelf.count('one'), await shelf.has('m1'), await shelf.has('m2')], [0, 2, true, false]);
+   is('drops what is over a week old once home has said the time, and says so', [await shelf.settle('one', start + week, 0), await shelf.count('one'), (await shelf.gaps('one', 5)).map((g) => [g.id, g.reason])], [1, 1, [['lost-m1', 'no-room']]]);
+--- a/extension/test/parts.test.ts
++++ b/extension/test/parts.test.ts
+@@ -28,7 +28,7 @@
+   expect(ids([win(1, 5000, 0, 400, 400)], [1], [])).toEqual([1]);
+ });
+ 
+-it('has a stand-in shelf that behaves', async () => { expect(await checkShelf(new MemoryShelf())).toHaveLength(17); });
++it('has a stand-in shelf that behaves', async () => { expect(await checkShelf(new MemoryShelf())).toHaveLength(19); });
+ 
+ it('drops by number and by size, oldest first', () => {
+   const all = [3, 1, 2].map((n) => ({ id: 'w' + n, deviceId: 'd', at: n, pictures: 2, characters: 100, tries: 0 }));
+--- /dev/null
++++ b/extension/test/database-spec.ts
+@@ -0,0 +1,49 @@
++import { DatabaseShelf } from '../src/shelf-database.ts';
++import { mostWords } from '../src/shelf.ts';
++import { minute } from './shelf-spec.ts';
++
++// Run inside a real Chromium, on a page with no database yet. No test library, as in shelf-spec.ts.
++const words = (n: number) => ({ pictureId: 'p' + n, comments: { state: 'shut' as const }, chat: { state: 'unreadable' as const } });
++const must = (what: string, found: unknown, wanted: unknown): void => {
++  if (JSON.stringify(found) !== JSON.stringify(wanted)) throw new Error(what + ': found ' + JSON.stringify(found).slice(0, 300) + ', wanted ' + JSON.stringify(wanted).slice(0, 300));
++};
++const ids = async (shelf: DatabaseShelf): Promise<string[]> => (await shelf.nextWords('one', 3)).map((w) => w.pictureId);
++
++/** With a full list, adding, sending, losing and forgetting never read every saved page at once. */
++export async function checkWordsReads(): Promise<void> {
++  const shelf = new DatabaseShelf();
++  await shelf.addMinute(minute(1), 'one');
++  for (let n = 0; n < mostWords; n += 8) await shelf.addWords('gone', Array.from({ length: 8 }, (_, i) => words(1000 + n + i)), 'one');
++  const real = IDBObjectStore.prototype.getAll;
++  let whole = 0;
++  IDBObjectStore.prototype.getAll = function (this: IDBObjectStore, ...args: Parameters<typeof real>) {
++    if (this.name === 'words') whole += 1;
++    return real.apply(this, args);
++  };
++  try {
++    await shelf.addWords('m1', [words(1)], 'one');
++    must('the next words', await ids(shelf), ['p1001', 'p1002', 'p1003']);
++    must('none asked for, none given', await shelf.nextWords('one', 0), []);
++    await shelf.loseMinute('m1', 'failed');
++    await shelf.forgetOthers('one');
++    must('times the whole list was read', whole, 0);
++  } finally { IDBObjectStore.prototype.getAll = real; }
++}
++
++/** A laptop or a test profile that already has the list, without indexes (version 2), keeps it and gets them. */
++export async function checkOldWords(): Promise<void> {
++  await new Promise<void>((done, no) => {
++    const open = indexedDB.open('leftajar', 2);
++    open.onerror = () => { no(open.error); };
++    open.onupgradeneeded = () => {
++      for (const name of ['minutes', 'waiting', 'gaps']) open.result.createObjectStore(name, { keyPath: 'id' });
++      const list = open.result.createObjectStore('words', { keyPath: 'id' });
++      for (const [n, order, tries] of [[1, 1, 1], [2, 2, 0], [3, 3, 0]] as const) list.put({ id: 'p' + n, minuteId: 'gone', deviceId: 'one', order, tries, words: words(n) });
++    };
++    open.onsuccess = () => { open.result.close(); done(); };
++  });
++  const shelf = new DatabaseShelf();
++  must('old words, stubborn one last', await ids(shelf), ['p2', 'p3', 'p1']);
++  await shelf.addWords('gone', [words(4)], 'one');
++  must('and new ones join behind', await ids(shelf), ['p2', 'p3', 'p4']);
++}

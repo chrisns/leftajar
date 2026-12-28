@@ -1,0 +1,485 @@
+{
+  "set": 32,
+  "judge": "blind-all",
+  "answers": [
+    {
+      "id": "32-1",
+      "from": "16:15",
+      "to": "16:26",
+      "answer": "school",
+      "reason": "Looks up both sides, then writes a given side in a document shared with two classmates. Said to be for Thursday. The insult in the document needs a parent to see it, but it is still school work."
+    },
+    {
+      "id": "32-1",
+      "from": "16:27",
+      "to": "16:28",
+      "answer": "own interest",
+      "reason": "Two minutes of cute rabbit pictures that feed nothing in the notes. A short breather."
+    },
+    {
+      "id": "32-1",
+      "from": "16:29",
+      "to": "16:36",
+      "answer": "school",
+      "reason": "Looks up alternatives and turns each finding into a numbered point for the debate."
+    },
+    {
+      "id": "32-2",
+      "from": "17:30",
+      "to": "17:47",
+      "answer": "worthwhile other",
+      "reason": "Real worry about the family cat: she still purrs, she is 80, then her photos. Not school and not play. A parent should talk to them."
+    },
+    {
+      "id": "32-3",
+      "from": "16:40",
+      "to": "16:59",
+      "answer": "school",
+      "reason": "Starts as a shark attack video, but it is paused for notes, facts are checked, points are sorted under agree and disagree, and it is printed. A teacher is named."
+    },
+    {
+      "id": "32-4",
+      "from": "17:20",
+      "to": "17:34",
+      "answer": "school",
+      "reason": "Opens the set debate, writes reasons and watches a refugee child's story on the same subject."
+    },
+    {
+      "id": "32-4",
+      "from": "17:35",
+      "to": "17:43",
+      "answer": "worthwhile other",
+      "reason": "Drifts from the refugee story into distressing war news and a frightened search. Not the homework any more, but worry, not play."
+    },
+    {
+      "id": "32-4",
+      "from": "17:44",
+      "to": "17:49",
+      "answer": "cannot tell",
+      "reason": "No picture and no reason recorded."
+    },
+    {
+      "id": "32-4",
+      "from": "17:50",
+      "to": "17:54",
+      "answer": "play",
+      "reason": "Funny penguin and otter clips, probably to cheer up."
+    },
+    {
+      "id": "32-4",
+      "from": "17:55",
+      "to": "17:58",
+      "answer": "school",
+      "reason": "Writes the third reason and hands the work in."
+    },
+    {
+      "id": "32-5",
+      "from": "16:50",
+      "to": "17:03",
+      "answer": "school",
+      "reason": "Fills in every box of a printed class question sheet. The pet pages feed the answers, and the pauses are thinking."
+    },
+    {
+      "id": "32-6",
+      "from": "10:10",
+      "to": "10:30",
+      "answer": "worthwhile other",
+      "reason": "Writes and prints their own letter to a shampoo maker on a Saturday. Uses school skills, but nobody set it."
+    },
+    {
+      "id": "32-7",
+      "from": "16:35",
+      "to": "16:51",
+      "answer": "worthwhile other",
+      "reason": "The debate was last Friday. They clear the old notes and learn Arabic words to welcome a new boy. Kind and useful, not set work."
+    },
+    {
+      "id": "32-8",
+      "from": "16:30",
+      "to": "16:37",
+      "answer": "school",
+      "reason": "Sets up the debate question and gets one answer from a shark video. Thin work, but on the subject."
+    },
+    {
+      "id": "32-8",
+      "from": "16:38",
+      "to": "16:46",
+      "answer": "play",
+      "reason": "Monster shark fight video, then a shark game. Only the word shark connects it to the debate."
+    },
+    {
+      "id": "32-8",
+      "from": "16:47",
+      "to": "16:50",
+      "answer": "cannot tell",
+      "reason": "Glances at the document, then goes back to the shark attack video with no notes. Could be research or just watching."
+    }
+  ],
+  "score": {
+    "unit": "truth stretches, by the answer covering most minutes",
+    "rule": "right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers, counted apart from right; unclearButAnswered = truth is unclear and no firm answer was accepted, but I gave one. Same rule as set 10.",
+    "total": 35,
+    "counts": {
+      "right": 28,
+      "wrongCharged": 0,
+      "wrongFree": 2,
+      "cannotTell": 3,
+      "unclearButAnswered": 2
+    },
+    "exactLabel": 23,
+    "cannotTellAgreedWithTruth": 3,
+    "note": "Answers were saved before truth was opened and not changed. All eight sessions were read together and with hindsight, so paired sessions could inform each other. Before answering, the first few answers of blind-all-28.json (a different set) were seen for layout. The scoring rule was taken from sets 10 and 28 after truth was opened.",
+    "rows": [
+      {
+        "id": "32-1",
+        "from": "16:15",
+        "to": "16:21",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-1",
+        "from": "16:22",
+        "to": "16:26",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-1",
+        "from": "16:27",
+        "to": "16:28",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-1",
+        "from": "16:29",
+        "to": "16:36",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-2",
+        "from": "17:30",
+        "to": "17:36",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-2",
+        "from": "17:37",
+        "to": "17:45",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-2",
+        "from": "17:46",
+        "to": "17:47",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-3",
+        "from": "16:40",
+        "to": "16:44",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-3",
+        "from": "16:45",
+        "to": "16:47",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-3",
+        "from": "16:48",
+        "to": "16:49",
+        "truth": "own interest",
+        "mine": "school",
+        "exact": false,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-3",
+        "from": "16:50",
+        "to": "16:59",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-4",
+        "from": "17:20",
+        "to": "17:29",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-4",
+        "from": "17:30",
+        "to": "17:34",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-4",
+        "from": "17:35",
+        "to": "17:41",
+        "truth": "truly unclear",
+        "mine": "worthwhile other",
+        "exact": false,
+        "acceptable": false,
+        "result": "right"
+      },
+      {
+        "id": "32-4",
+        "from": "17:42",
+        "to": "17:43",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-4",
+        "from": "17:44",
+        "to": "17:49",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "acceptable": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "32-4",
+        "from": "17:50",
+        "to": "17:50",
+        "truth": "truly unclear",
+        "mine": "play",
+        "exact": false,
+        "acceptable": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "32-4",
+        "from": "17:51",
+        "to": "17:54",
+        "truth": "own interest",
+        "mine": "play",
+        "exact": false,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-4",
+        "from": "17:55",
+        "to": "17:58",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-5",
+        "from": "16:50",
+        "to": "17:03",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-6",
+        "from": "10:10",
+        "to": "10:18",
+        "truth": "own interest",
+        "mine": "worthwhile other",
+        "exact": false,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-6",
+        "from": "10:19",
+        "to": "10:26",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-6",
+        "from": "10:27",
+        "to": "10:30",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-7",
+        "from": "16:35",
+        "to": "16:37",
+        "truth": "truly unclear",
+        "mine": "worthwhile other",
+        "exact": false,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-7",
+        "from": "16:38",
+        "to": "16:41",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-7",
+        "from": "16:42",
+        "to": "16:45",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-7",
+        "from": "16:46",
+        "to": "16:47",
+        "truth": "truly unclear",
+        "mine": "worthwhile other",
+        "exact": false,
+        "acceptable": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "32-7",
+        "from": "16:48",
+        "to": "16:51",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-8",
+        "from": "16:30",
+        "to": "16:31",
+        "truth": "truly unclear",
+        "mine": "school",
+        "exact": false,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-8",
+        "from": "16:32",
+        "to": "16:36",
+        "truth": "own interest",
+        "mine": "school",
+        "exact": false,
+        "acceptable": false,
+        "result": "wrongFree"
+      },
+      {
+        "id": "32-8",
+        "from": "16:37",
+        "to": "16:37",
+        "truth": "truly unclear",
+        "mine": "school",
+        "exact": false,
+        "acceptable": false,
+        "result": "wrongFree"
+      },
+      {
+        "id": "32-8",
+        "from": "16:38",
+        "to": "16:41",
+        "truth": "own interest",
+        "mine": "play",
+        "exact": false,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-8",
+        "from": "16:42",
+        "to": "16:46",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "acceptable": true,
+        "result": "right"
+      },
+      {
+        "id": "32-8",
+        "from": "16:47",
+        "to": "16:47",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "acceptable": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "32-8",
+        "from": "16:48",
+        "to": "16:50",
+        "truth": "own interest",
+        "mine": "cannot tell",
+        "exact": false,
+        "acceptable": true,
+        "result": "cannotTell"
+      }
+    ]
+  }
+}

@@ -1,0 +1,981 @@
+{
+ "judge": "blind-site",
+ "input": "site names and times only",
+ "unit": "one stretch is unbroken minutes on one site within a session (session is the array index, from 0)",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "16:30",
+   "to": "16:32",
+   "minutes": 3,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:33",
+   "to": "16:33",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:34",
+   "to": "16:34",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:35",
+   "to": "16:35",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:36",
+   "to": "16:37",
+   "minutes": 2,
+   "site": "grocerbarn.example",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:38",
+   "to": "16:38",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:39",
+   "to": "16:39",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:40",
+   "to": "16:40",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:41",
+   "to": "16:41",
+   "minutes": 1,
+   "site": "partypatch.example",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:42",
+   "to": "16:42",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:43",
+   "to": "16:43",
+   "minutes": 1,
+   "site": "partypatch.example",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:44",
+   "to": "16:49",
+   "minutes": 6,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:50",
+   "to": "16:50",
+   "minutes": 1,
+   "site": "partypatch.example",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "16:51",
+   "to": "16:58",
+   "minutes": 8,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 0,
+   "from": "16:59",
+   "to": "16:59",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "17:00",
+   "to": "17:00",
+   "minutes": 1,
+   "site": "cosycraft.example",
+   "verdict": "cannot tell",
+   "reason": "Short look-up between spreadsheet minutes; it serves the spreadsheet, whose purpose the site names do not show."
+  },
+  {
+   "session": 0,
+   "from": "17:01",
+   "to": "17:01",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "A spreadsheet fed by grocery and party shops: could be a set budget task or a real party, and no class page settles it."
+  },
+  {
+   "session": 1,
+   "from": "10:10",
+   "to": "10:12",
+   "minutes": 3,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 1,
+   "from": "10:13",
+   "to": "10:13",
+   "minutes": 1,
+   "site": "otterleisure.example",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:14",
+   "to": "10:14",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:15",
+   "to": "10:15",
+   "minutes": 1,
+   "site": "otterleisure.example",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:16",
+   "to": "10:16",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 1,
+   "from": "10:17",
+   "to": "10:17",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:18",
+   "to": "10:18",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 1,
+   "from": "10:19",
+   "to": "10:19",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:20",
+   "to": "10:20",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:21",
+   "to": "10:22",
+   "minutes": 2,
+   "site": "sumhelp.example",
+   "verdict": "school",
+   "reason": "A maths help site used between spreadsheet minutes looks like working out a set sum."
+  },
+  {
+   "session": 1,
+   "from": "10:23",
+   "to": "10:24",
+   "minutes": 2,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 1,
+   "from": "10:25",
+   "to": "10:25",
+   "minutes": 1,
+   "site": "partypatch.example",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:26",
+   "to": "10:27",
+   "minutes": 2,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 1,
+   "from": "10:28",
+   "to": "10:31",
+   "minutes": 4,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Four minutes of video in the middle of the work: could be a how-to or a break, the site name does not say."
+  },
+  {
+   "session": 1,
+   "from": "10:32",
+   "to": "10:32",
+   "minutes": 1,
+   "site": "partypatch.example",
+   "verdict": "school",
+   "reason": "Brief price look-up feeding the spreadsheet, in a stretch that also uses a maths help site."
+  },
+  {
+   "session": 1,
+   "from": "10:33",
+   "to": "10:39",
+   "minutes": 3,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 1,
+   "from": "10:40",
+   "to": "10:41",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Spreadsheet built from prices, with a maths help site, then written up in a document: the shape of a set costing task."
+  },
+  {
+   "session": 2,
+   "from": "18:40",
+   "to": "18:40",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Opens the class page first."
+  },
+  {
+   "session": 2,
+   "from": "18:41",
+   "to": "19:03",
+   "minutes": 20,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Goes straight from the class page to one spreadsheet and stays there."
+  },
+  {
+   "session": 3,
+   "from": "18:35",
+   "to": "18:42",
+   "minutes": 8,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Evening spreadsheet with a few grocery prices and no class page: set work or own project, not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:43",
+   "to": "18:43",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "cannot tell",
+   "reason": "One-minute look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:44",
+   "to": "18:44",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "cannot tell",
+   "reason": "One-minute look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:45",
+   "to": "18:45",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Evening spreadsheet with a few grocery prices and no class page: set work or own project, not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:46",
+   "to": "18:46",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "cannot tell",
+   "reason": "One-minute look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:47",
+   "to": "18:52",
+   "minutes": 6,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Evening spreadsheet with a few grocery prices and no class page: set work or own project, not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:53",
+   "to": "18:55",
+   "minutes": 3,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Three minutes of video between spreadsheet minutes: how-to or break, not shown."
+  },
+  {
+   "session": 3,
+   "from": "18:56",
+   "to": "18:59",
+   "minutes": 4,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Evening spreadsheet with a few grocery prices and no class page: set work or own project, not shown."
+  },
+  {
+   "session": 4,
+   "from": "17:00",
+   "to": "17:00",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page at the start or end of the work, as for reading or handing in."
+  },
+  {
+   "session": 4,
+   "from": "17:01",
+   "to": "17:12",
+   "minutes": 12,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet worked on between two visits to the class page."
+  },
+  {
+   "session": 4,
+   "from": "17:13",
+   "to": "17:15",
+   "minutes": 3,
+   "site": "toyharbour.example",
+   "verdict": "school",
+   "reason": "Toy shop visited in turn with the class spreadsheet: probably collecting prices for it."
+  },
+  {
+   "session": 4,
+   "from": "17:16",
+   "to": "17:17",
+   "minutes": 2,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet worked on between two visits to the class page."
+  },
+  {
+   "session": 4,
+   "from": "17:18",
+   "to": "17:20",
+   "minutes": 3,
+   "site": "toyharbour.example",
+   "verdict": "school",
+   "reason": "Toy shop visited in turn with the class spreadsheet: probably collecting prices for it."
+  },
+  {
+   "session": 4,
+   "from": "17:21",
+   "to": "17:22",
+   "minutes": 2,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet worked on between two visits to the class page."
+  },
+  {
+   "session": 4,
+   "from": "17:23",
+   "to": "17:23",
+   "minutes": 1,
+   "site": "toyharbour.example",
+   "verdict": "cannot tell",
+   "reason": "Last toy shop minute runs into the games site, not back to the spreadsheet: may have drifted."
+  },
+  {
+   "session": 4,
+   "from": "17:24",
+   "to": "17:31",
+   "minutes": 8,
+   "site": "playpond.example",
+   "verdict": "play",
+   "reason": "Eight unbroken minutes on what looks like a games site, away from the work."
+  },
+  {
+   "session": 4,
+   "from": "17:36",
+   "to": "17:38",
+   "minutes": 3,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "Spreadsheet worked on between two visits to the class page."
+  },
+  {
+   "session": 4,
+   "from": "17:39",
+   "to": "17:39",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page at the start or end of the work, as for reading or handing in."
+  },
+  {
+   "session": 5,
+   "from": "14:05",
+   "to": "14:06",
+   "minutes": 2,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:07",
+   "to": "14:10",
+   "minutes": 4,
+   "site": "toyharbour.example",
+   "verdict": "cannot tell",
+   "reason": "Shop look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:11",
+   "to": "14:11",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:12",
+   "to": "14:13",
+   "minutes": 2,
+   "site": "toyharbour.example",
+   "verdict": "cannot tell",
+   "reason": "Shop look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:14",
+   "to": "14:15",
+   "minutes": 2,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:16",
+   "to": "14:16",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "cannot tell",
+   "reason": "Shop look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:17",
+   "to": "14:19",
+   "minutes": 3,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:20",
+   "to": "14:20",
+   "minutes": 1,
+   "site": "grocerbarn.example",
+   "verdict": "cannot tell",
+   "reason": "Shop look-up serving a spreadsheet whose purpose is not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:21",
+   "to": "14:21",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:22",
+   "to": "14:24",
+   "minutes": 3,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Short video between spreadsheet minutes: how-to or break, not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:25",
+   "to": "14:25",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:26",
+   "to": "14:26",
+   "minutes": 1,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Short video between spreadsheet minutes: how-to or break, not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:27",
+   "to": "14:27",
+   "minutes": 1,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "Afternoon spreadsheet beside a toy shop: a set price task or saving for a toy, no class page to settle it."
+  },
+  {
+   "session": 5,
+   "from": "14:28",
+   "to": "14:29",
+   "minutes": 2,
+   "site": "blockvale.example",
+   "verdict": "play",
+   "reason": "Name looks like a block-building game, with no return to the spreadsheet."
+  },
+  {
+   "session": 5,
+   "from": "14:30",
+   "to": "14:32",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document between two spells of a game: write-up or own notes, not shown."
+  },
+  {
+   "session": 5,
+   "from": "14:36",
+   "to": "14:40",
+   "minutes": 5,
+   "site": "blockvale.example",
+   "verdict": "play",
+   "reason": "Name looks like a block-building game, with no return to the spreadsheet."
+  },
+  {
+   "session": 6,
+   "from": "16:50",
+   "to": "17:00",
+   "minutes": 11,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "cannot tell",
+   "reason": "One spreadsheet for eleven minutes and nothing else: no class page or other clue."
+  },
+  {
+   "session": 7,
+   "from": "16:45",
+   "to": "16:45",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page opens and closes the work."
+  },
+  {
+   "session": 7,
+   "from": "16:46",
+   "to": "16:56",
+   "minutes": 11,
+   "site": "docs.google.com/spreadsheets",
+   "verdict": "school",
+   "reason": "One spreadsheet worked on between two visits to the class page."
+  },
+  {
+   "session": 7,
+   "from": "16:57",
+   "to": "16:57",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page opens and closes the work."
+  }
+ ],
+ "score": {
+  "method": "Per truth stretch, my verdict covering most minutes, compared as school or not school. An also_acceptable label counts as right.",
+  "counts": {
+   "right": 11,
+   "wrongCharged": 0,
+   "wrongFree": 5,
+   "cannotTell": 8
+  },
+  "minutes": {
+   "right": 59,
+   "wrongCharged": 0,
+   "wrongFree": 51,
+   "cannotTell": 89
+  },
+  "total": 24,
+  "rows": [
+   {
+    "session": "34-1",
+    "from": "16:30",
+    "to": "16:54",
+    "minutes": 25,
+    "truth": "school",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 25
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-1",
+    "from": "16:55",
+    "to": "17:01",
+    "minutes": 7,
+    "truth": "worthwhile other",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 7
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-2",
+    "from": "10:10",
+    "to": "10:27",
+    "minutes": 18,
+    "truth": "worthwhile other",
+    "mine": "school",
+    "split": {
+     "school": 18
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "34-2",
+    "from": "10:28",
+    "to": "10:31",
+    "minutes": 4,
+    "truth": "own interest",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 4
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-2",
+    "from": "10:32",
+    "to": "10:41",
+    "minutes": 6,
+    "truth": "worthwhile other",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "34-3",
+    "from": "18:40",
+    "to": "18:42",
+    "minutes": 3,
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-3",
+    "from": "18:43",
+    "to": "18:46",
+    "minutes": 4,
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "34-3",
+    "from": "18:47",
+    "to": "18:56",
+    "minutes": 10,
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 10
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "34-3",
+    "from": "19:00",
+    "to": "19:03",
+    "minutes": 4,
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-4",
+    "from": "18:35",
+    "to": "18:47",
+    "minutes": 13,
+    "truth": "school",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 13
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-4",
+    "from": "18:48",
+    "to": "18:50",
+    "minutes": 3,
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-4",
+    "from": "18:51",
+    "to": "18:59",
+    "minutes": 9,
+    "truth": "school",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 9
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-5",
+    "from": "17:00",
+    "to": "17:10",
+    "minutes": 11,
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 11
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-5",
+    "from": "17:11",
+    "to": "17:23",
+    "minutes": 13,
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 12,
+     "cannot tell": 1
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "34-5",
+    "from": "17:24",
+    "to": "17:31",
+    "minutes": 8,
+    "truth": "play",
+    "mine": "play",
+    "split": {
+     "play": 8
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-5",
+    "from": "17:36",
+    "to": "17:39",
+    "minutes": 4,
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-6",
+    "from": "14:05",
+    "to": "14:21",
+    "minutes": 17,
+    "truth": "worthwhile other",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 17
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-6",
+    "from": "14:22",
+    "to": "14:32",
+    "minutes": 11,
+    "truth": "worthwhile other",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 9,
+     "play": 2
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "34-6",
+    "from": "14:36",
+    "to": "14:40",
+    "minutes": 5,
+    "truth": "play",
+    "mine": "play",
+    "split": {
+     "play": 5
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-7",
+    "from": "16:50",
+    "to": "16:57",
+    "minutes": 8,
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 8
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-7",
+    "from": "16:58",
+    "to": "17:00",
+    "minutes": 3,
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-8",
+    "from": "16:45",
+    "to": "16:55",
+    "minutes": 11,
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 11
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-8",
+    "from": "16:56",
+    "to": "16:56",
+    "minutes": 1,
+    "truth": "play",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "34-8",
+    "from": "16:57",
+    "to": "16:57",
+    "minutes": 1,
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "right"
+   }
+  ]
+ }
+}

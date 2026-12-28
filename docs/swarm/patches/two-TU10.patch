@@ -1,0 +1,89 @@
+--- /dev/null
++++ b/extension/test/enforce/update-wait.test.ts
+@@ -0,0 +1,30 @@
++// TEST-PLAN.md U69: an update waits under half-typed work, or behind an alert box, for an hour and never a day.
++// The limits' own quiet() and the update's own applyUpdate(), joined as index.ts joins them.
++import { expect, test, vi } from 'vitest';
++import { State } from '../../src/state.ts';
++import { applyUpdate, updateArrived } from '../../src/update.ts';
++import { homework, Laptop } from './laptop.ts';
++
++const minute = 60_000;
++
++test.each(['half-typed work', 'an alert box'])('under %s an update waits an hour, not a day', { timeout: 30_000 }, async (under) => {
++  const laptop = new Laptop();
++  const { api } = laptop.chrome;
++  const reload = vi.fn();
++  Object.assign(api.runtime, { reload });
++  Object.assign(laptop.chrome.local, { setAccessLevel: async () => {} });
++  const tab = laptop.chrome.open(homework);
++  await laptop.boot();
++  if (under === 'half-typed work') tab.page.typed = true;
++  else api.tabs.sendMessage = () => new Promise<never>(() => {}); // a page showing alert() never answers
++  laptop.chrome.idle = 'idle';
++  const state = await State.load();
++  const since = laptop.time;
++  await updateArrived('0.2.1', since);
++  const look = (after: number) => applyUpdate(state, since + after * minute, () => laptop.enforcer.quiet());
++  await look(1);
++  await look(59);
++  expect(reload, 'not yet').not.toHaveBeenCalled();
++  await look(61);
++  expect(reload, 'after an hour').toHaveBeenCalledOnce();
++});
+--- /dev/null
++++ b/server/test/control/shared-token.test.ts
+@@ -0,0 +1,53 @@
++// TEST-PLAN.md U68: two programs share one laptop's token while a parent presses Stop.
++import { createClient } from '@leftajar/contract';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { checking, ready } from './helpers.ts';
++
++/** As the extension does it (enforce/worker.ts): a check-in held for up to 25 seconds, a second's pause, and again. */
++const holdSeconds = 25;
++const pauseMs = 1000;
++const others = ['asks as the laptop does', 'also says it is done', 'says at once that it is done, then is silent'] as const;
++
++test('the real laptop hears each of 20 stops in one wait and one pause, whatever the other program does', async () => {
++  const { alex, blue, family } = await ready();
++  // The server's own timers are moved by hand. The two programs call it with no socket, so nothing else has to be waited for.
++  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
++  onTestFinished(() => { vi.useRealTimers(); });
++  const call = createClient({ origin: 'http://server.test', token: blue.token, fetch: (request) => family.fetch(request) });
++  const pass = async (ms: number): Promise<void> => {
++    for (let gone = 0; gone <= ms; gone += 100) {
++      if (gone > 0) await vi.advanceTimersByTimeAsync(100);
++      for (let i = 0; i < 10; i += 1) await new Promise((resolve) => { setImmediate(resolve); });
++    }
++  };
++
++  for (let round = 0; round < 20; round += 1) {
++    const id = 'stop-' + round;
++    const other = others[round % others.length]!;
++    let over = false;
++    let heard = false;
++    const program = async (real: boolean): Promise<void> => {
++      let done: string[] = [];
++      while (!over) {
++        const { orders } = await call('checkIn', checking({ waitSeconds: holdSeconds, done: done.map((one) => ({ id: one, at: '2026-12-08T17:00:00.000Z', result: 'done' as const })) }));
++        if (!real && done.length > 0 && other === others[2]) return;
++        if (orders.some((o) => o.id === id)) {
++          if (real) heard = true;
++          if (real || other !== others[0]) done = [id];
++        }
++        // With no pause it can speak for the laptop while the laptop pauses, and then the laptop is held for the whole wait.
++        if (done.length === 0 || other !== others[2]) await new Promise((resolve) => { setTimeout(resolve, pauseMs); });
++      }
++    };
++    const both = [program(true), program(false)];
++    // Each lets the other go, turn about, so a press can fall anywhere in the turn.
++    await pass(3000 + round * 100);
++    await alex.call('press', { childId: 'juniper', id, press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
++    await pass(holdSeconds * 1000 + pauseMs);
++    expect(heard, `${id}: the other one ${other}`).toBe(true);
++    over = true;
++    await alex.call('takeBack', { childId: 'juniper', orderId: id });
++    await pass(holdSeconds * 1000 + pauseMs);
++    await Promise.all(both);
++  }
++});

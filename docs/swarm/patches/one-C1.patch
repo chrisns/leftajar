@@ -1,0 +1,11 @@
+diff --color -ruN -x node_modules -x dist -x build base/contract/test/contract.test.ts C1/contract/test/contract.test.ts
+--- base/contract/test/contract.test.ts	2026-12-22
++++ C1/contract/test/contract.test.ts	2026-12-22
+@@ -61,6 +61,7 @@
+     for (const place of [
+       'https://www.google.com/search?q=', 'https://www.google.co.uk/search?hl=en&q=', 'https://www.bing.com/search?q=', 'https://www.bing.com/images/search?q=', 'https://duckduckgo.com/?q=',
+       'https://www.youtube.com/results?search_query=', 'https://m.youtube.com/results?search_query=', 'https://www.ecosia.org/search?q=',
++      'https://search.brave.com/search?q=', 'https://uk.search.yahoo.com/search?p=', 'https://uk.images.search.yahoo.com/search/images?p=',
+     ]) {
+       expect(describePage(place + encodeURIComponent(words), 'Results', []), place + words).toBeNull();
+       // The server never has the question, only the title.

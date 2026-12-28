@@ -1,0 +1,277 @@
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -19,10 +19,11 @@
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
++- **If no minute finishes for about 200 seconds**, we ask home the time and restart the extension. Put the clock back and Chrome's alarms stop, and nothing else brings them back. To notice, the worker keeps itself awake while the laptop is in use.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+-- **An update** goes in as soon as our worker stops, which is Chrome's doing, usually within a minute and in the middle of use. If something keeps the worker awake, we restart it ourselves when nobody has touched the laptop for a minute, or after an hour.
++- **An update** goes in as soon as our worker stops. While the laptop is in use we keep it awake, so we restart it ourselves when nobody has touched the laptop for a minute, or after an hour.
+ - **After an undo** this version may meet what a newer one saved. It leaves what it cannot read as it was, and opens a bigger database as it is.
+ - **Asking for updates**: hourly at most, and only while the server has something newer. Chrome answers `throttled` for about five hours after each real look.
+ 
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -24,11 +24,14 @@
+ /** A minute that Chrome has left hanging for this long is given up, and the next one starts. */
+ const stuckMs = 90_000;
+ const sendingMs = 5 * minuteMs;
++const tickMs = 20_000;
++/** 200 seconds. The longest honest wait is about 140: a quick minute, then one that waits for everything. */
++const silentTicks = 10;
+ /** Pages of our own server, which show other days and perhaps another child's. */
+ const ours = ({ lastOrigin, joined }: Saved): string[] => [lastOrigin, joined?.typedOrigin].filter((o) => typeof o === 'string');
+ 
+ /** Listeners go on at once, before anything is awaited, or Chrome would not wake us for them again. */
+-export function startWorker(deps: Deps): { settled: () => Promise<void> } {
++export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: () => void } {
+   const jobs = new Set<Promise<void>>();
+   const ready = start();
+   // If even that fails, say so on the sign. The only cure is a new version, so take one at once (below).
+@@ -37,6 +40,18 @@
+   let picturing: { at: number } | null = null;
+   let sending = false;
+   const busy = (): boolean => sending || (picturing !== null && Math.abs(deps.now() - picturing.at) < stuckMs);
++
++  /** Ticks since a minute last got past its picture. A count and not a time: it stops in sleep, and nobody can set it. */
++  let silent = 0;
++  /** True until a minute says otherwise, so a worker woken after the alarms stopped lives long enough to notice. */
++  let inUse = true;
++  let mending = false;
++  // Chrome stops an idle worker after 30 seconds, and then nobody would see that the alarms have stopped.
++  const watch = setInterval(() => {
++    if (inUse) void chrome.runtime.getPlatformInfo();
++    silent += 1;
++    if (silent >= silentTicks) mend();
++  }, tickMs);
+ 
+   /** In turn: two events can come at once, and each change to what we remember starts from the last. */
+   let ordering = Promise.resolve();
+@@ -78,10 +93,20 @@
+     await chrome.alarms.create(timer, { when: Math.max(now + 1000, due), periodInMinutes: 1 });
+   }
+ 
++  /** Put the clock back and Chrome's alarms stop until the old time comes round. Only restarting the extension cures it. */
++  function mend(): void {
++    if (mending) return;
++    mending = true;
++    // The right time first, or the next picture is filed hours out. Restart whatever happens.
++    const going = within(ready.then(heartbeat), 25_000).then(() => undefined, () => undefined)
++      .finally(() => { jobs.delete(going); chrome.runtime.reload(); });
++    jobs.add(going);
++  }
++
+   async function everyMinute(worker: Worker): Promise<void> {
+     const { state } = worker;
+     await Promise.all([keepTime(state), ordering]);
+-    if (!state.data.joined) return restartIfQuiet(worker);
++    if (!state.data.joined) { silent = 0; return restartIfQuiet(worker); }
+     await dropOld(worker);
+     if (picturing && Math.abs(deps.now() - picturing.at) < stuckMs) {
+       // The alarm can also follow close on the minute taken at joining, and then nothing was missed.
+@@ -96,7 +121,7 @@
+       try { await oneMinute(worker, mine.at, current); } catch (error) {
+         worker.problem('A minute failed: ' + words(error));
+         if (current()) await state.change((d) => { d.failedInARow += 1; });
+-      } finally { if (current()) picturing = null; }
++      } finally { if (current()) { picturing = null; silent = 0; } }
+     }
+     await showState(state);
+     try {
+@@ -173,6 +198,7 @@
+       await remember({ minute: { at: at - minuteMs, ended: true } });
+       return;
+     }
++    inUse = reason !== 'not-in-use';
+     if (reason) await missed(at, at + minuteMs, reason);
+     await state.change((d) => {
+       if (worked !== null) d.failedInARow = worked ? 0 : d.failedInARow + 1;
+@@ -252,7 +278,7 @@
+     return true;
+   });
+ 
+-  return { settled: async () => { await ready; while (jobs.size > 0) await Promise.all(jobs); } };
++  return { settled: async () => { await ready; while (jobs.size > 0) await Promise.all(jobs); }, stop: () => { clearInterval(watch); } };
+ }
+ 
+ /** What a parent at the laptop reads when joining fails. */
+--- a/extension/test/fake-chrome.ts
++++ b/extension/test/fake-chrome.ts
+@@ -32,6 +32,8 @@
+   tabs: FakeTab[] = [];
+   idle: 'active' | 'idle' | 'locked' = 'active';
+   alarm: { name: string; scheduledTime: number; periodInMinutes: number } | null = null;
++  /** Put the clock back and Chrome rings nothing until it passes this again, or the extension or the browser restarts. Seen on ChromeOS. */
++  lastRang = -Infinity;
+   local = new Area();
+   session = new Area();
+   managed = new Area();
+@@ -111,7 +113,8 @@
+       },
+       update: async () => undefined,
+       captureVisibleTab: async (windowId: number) => {
+-        if (this.captures.filter((c) => this.now() - c.at < 1000).length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
++        // Chrome counts these by a steady clock, so ones from before the clock was put back are long past.
++        if (this.captures.filter((c) => Math.abs(this.now() - c.at) < 1000).length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
+         this.captures.push({ windowId, at: this.now() });
+         return 'data:image/jpeg;base64,' + await this.capture(this.tabs.find((t) => t.windowId === windowId && t.active)!);
+       },
+@@ -165,6 +168,6 @@
+   }
+   #forget(): void { Object.values(this.events).forEach((e) => { e.forget(); }); }
+   /** What an update or runtime.reload() does. */
+-  restartExtension(version = this.version): void { this.#forget(); this.waitingUpdate = null; this.session.kept = {}; this.alarm = null; this.version = version; }
+-  restartBrowser(): void { this.#forget(); this.session.kept = {}; }
++  restartExtension(version = this.version): void { this.#forget(); this.waitingUpdate = null; this.session.kept = {}; this.alarm = null; this.lastRang = -Infinity; this.version = version; }
++  restartBrowser(): void { this.#forget(); this.session.kept = {}; this.lastRang = -Infinity; }
+ }
+--- a/extension/test/laptop.ts
++++ b/extension/test/laptop.ts
+@@ -1,4 +1,4 @@
+-import { vi } from 'vitest';
++import { onTestFinished, vi } from 'vitest';
+ import type { Saved } from '../src/state.ts';
+ import { startWorker } from '../src/worker.ts';
+ import { FakeChrome } from './fake-chrome.ts';
+@@ -22,14 +22,20 @@
+   shelf = new MemoryShelf();
+   online = true;
+   worker!: ReturnType<typeof startWorker>;
+-  constructor() { vi.stubGlobal('chrome', this.chrome.api); }
++  constructor() {
++    vi.stubGlobal('chrome', this.chrome.api);
++    onTestFinished(() => { this.#stop(); }); // or its timer would go on, into a later test's Chrome
++  }
+   shrink: () => Promise<string | null> = async () => 'c21hbGw=';
+ 
++  #stop = (): void => undefined;
+   boot(): void {
++    this.#stop(); // a stopped worker's timers die with it
+     this.worker = startWorker({
+       now: this.now, wait: async (ms) => { this.time += ms; }, shelf: this.shelf, shrink: () => this.shrink(),
+       fetch: async (request) => { if (!this.online) throw new TypeError('Failed to fetch'); return this.server.fetch(request); },
+     });
++    this.#stop = this.worker.stop;
+   }
+   async joined(): Promise<this> {
+     this.boot();
+@@ -41,7 +47,7 @@
+   /** Time passing with the laptop awake: the alarm fires whenever it is due. */
+   async pass(minutes: number, { kill = false } = {}): Promise<void> {
+     const end = this.now() + minutes * 60_000;
+-    while (this.chrome.alarm && this.chrome.alarm.scheduledTime <= end) {
++    while (this.chrome.alarm && this.chrome.alarm.scheduledTime <= end && end >= this.chrome.lastRang) {
+       this.time = Math.max(this.time, this.chrome.alarm.scheduledTime - this.wrongBy);
+       if (kill) { this.chrome.killWorker(); this.boot(); }
+       await this.ring();
+@@ -55,6 +61,7 @@
+   #fire(): void {
+     if (!this.chrome.alarm) throw new Error('No alarm is set');
+     this.chrome.alarm.scheduledTime += 60_000;
++    this.chrome.lastRang = this.now();
+     this.chrome.events.onAlarm.emit({ name: this.chrome.alarm.name });
+   }
+   /** One alarm, without waiting for work that may never end. */
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -471,4 +471,97 @@
+   l.chrome.events.onInstalled.emit({ reason: 'update' });
+   await l.worker.settled();
+   expect(l.chrome.tabs).toHaveLength(1);
++});
++
++// ---------- When the alarms stop ----------
++
++function ticking(): void {
++  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
++  onTestFinished(() => { vi.useRealTimers(); });
++}
++/** What Chrome does when we ask it to restart us. It keeps the saved alarm, still due at the old time. */
++async function restarted(l: Laptop): Promise<void> {
++  const { alarm } = l.chrome;
++  l.chrome.restartExtension();
++  l.chrome.alarm = alarm;
++  l.boot();
++  await l.worker.settled();
++}
++
++it.each([false, true])('restarts once when the clock is put back, and files every picture at the right time (worker stopped first: %s)', async (stopped) => {
++  ticking();
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework);
++  await l.pass(3);
++  l.wrongBy = -2 * 3_600_000;
++  if (stopped) {
++    l.chrome.killWorker();
++    l.boot();
++    l.chrome.turnTo(tab);
++    await l.worker.settled();
++  }
++  const before = l.server.minutes.length;
++  await l.pass(3);
++  expect(l.server.minutes, 'nothing rings, even with a new alarm').toHaveLength(before);
++  await vi.advanceTimersByTimeAsync(180_000);
++  expect(l.chrome.reloads).toBe(0);
++  await vi.advanceTimersByTimeAsync(20_000);
++  await l.worker.settled();
++  expect(l.chrome.reloads).toBe(1);
++  l.server.gaps.clear(); // from joining, before any page was open
++  await restarted(l);
++  await l.pass(2);
++  expect(l.server.minutes.length).toBeGreaterThanOrEqual(before + 2);
++  expect(at(l)).toEqual(at(l).toSorted((a, b) => a - b)); // one filed two hours early would be out of order
++  expect(Math.abs(at(l).at(-1)! - l.time)).toBeLessThan(65_000);
++  expect(l.gaps).toEqual([]); // not "not in use": the server shows "no word"
++  for (let i = 0; i < 10; i += 1) { await vi.advanceTimersByTimeAsync(60_000); await l.pass(1); }
++  expect(l.chrome.reloads).toBe(1);
+ });
++
++it('restarts though home does not answer', async () => {
++  ticking();
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.online = false;
++  l.wrongBy = -2 * 3_600_000;
++  await vi.advanceTimersByTimeAsync(200_000);
++  await l.worker.settled();
++  expect(l.chrome.reloads).toBe(1);
++});
++
++it('restarts when it hangs while starting, since a worker kept awake would hang for ever', async () => {
++  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] });
++  onTestFinished(() => { vi.useRealTimers(); });
++  const l = new Laptop();
++  l.chrome.local.get = () => new Promise<never>(() => undefined);
++  l.boot();
++  await vi.advanceTimersByTimeAsync(230_000);
++  expect(l.chrome.reloads).toBe(1);
++});
++
++it('restarts when every picture hangs, though the alarms still ring', async () => {
++  ticking();
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.chrome.api.windows.getAll = () => new Promise<never>(() => undefined);
++  for (let i = 0; i < 4; i += 1) { await l.ringOn(); await vi.advanceTimersByTimeAsync(60_000); }
++  await vi.waitFor(() => { expect(l.chrome.reloads).toBe(1); }); // settled() would wait for the hung job
++});
++
++it('keeps itself awake only while the laptop is in use', async () => {
++  ticking();
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.chrome.idle = 'locked';
++  await l.pass(1);
++  const asked = vi.spyOn(l.chrome.api.runtime, 'getPlatformInfo');
++  await vi.advanceTimersByTimeAsync(100_000);
++  expect(asked).not.toHaveBeenCalled();
++  l.chrome.idle = 'active';
++  await l.pass(1);
++  await vi.advanceTimersByTimeAsync(40_000);
++  expect(asked).toHaveBeenCalledTimes(2);
++});

@@ -1,0 +1,303 @@
+diff --color -ruN -x node_modules -x dist a/contract/src/pot.ts b/contract/src/pot.ts
+--- a/contract/src/pot.ts	2026-12-22
++++ b/contract/src/pot.ts	2026-12-23
+@@ -1,5 +1,7 @@
+ import * as z from 'zod';
+ import type { Order } from './orders.ts';
++import { standing, type Answer } from './claims.ts';
++import { playDay } from './times.ts';
+ import { planFor, type RulesDraft } from './rules.ts';
+ import { Id, Instant, LocalDate } from './primitives.ts';
+ 
+@@ -29,6 +31,35 @@
+  */
+ export const Used = z.object({ day: LocalDate, funSeconds: z.number().int().min(0), trustSeconds: z.number().int().min(0) });
+ export type Used = z.infer<typeof Used>;
++
++/**
++ * The one sum of time used: what the server answers as `Used`, from every laptop's minutes. The server, the parent's preview and a
++ * laptop's own unsent minutes all come through here. The same minute heard again counts once. One real minute costs at most
++ * 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out; the
++ * child's own word never does that, so only a parent's answers are taken.
++ */
++export function addUp(minutes: readonly (Counted & { deviceId: string })[], timeZone: string, answers: readonly Answer[] = []): Used[] {
++  const once = new Map<string, Counted & { deviceId: string }>();
++  for (const m of minutes) {
++    const key = [m.deviceId, Date.parse(m.at), m.as].join(' ');
++    if ((once.get(key)?.seconds ?? 0) < m.seconds) once.set(key, m);
++  }
++  const byMinute = new Map<number, { fun: number; trust: number }>();
++  for (const m of once.values()) {
++    if (m.as === 'school' || (m.as === 'trust' && standing([], answers, m.deviceId, m.at)?.says === 'school')) continue;
++    const sum = byMinute.get(Date.parse(m.at)) ?? { fun: 0, trust: 0 };
++    sum[m.as] += m.seconds;
++    byMinute.set(Date.parse(m.at), sum);
++  }
++  const days = new Map<string, Used>();
++  for (const [at, { fun, trust }] of byMinute) {
++    const day = playDay(new Date(at).toISOString(), timeZone);
++    const used = days.get(day) ?? { day, funSeconds: 0, trustSeconds: 0 };
++    const funSeconds = Math.min(60, fun);
++    days.set(day, { day, funSeconds: used.funSeconds + funSeconds, trustSeconds: used.trustSeconds + Math.min(60 - funSeconds, trust) });
++  }
++  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
++}
+ 
+ export type Pot = { day: string; funSeconds: number; funLeft: number; trustSeconds: number; trustLeft: number };
+ /** The one sum. The laptop, the server and both pages use it, so they cannot tell different stories. */
+diff --color -ruN -x node_modules -x dist a/parent/src/judge.ts b/parent/src/judge.ts
+--- a/parent/src/judge.ts	2026-12-22
++++ b/parent/src/judge.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import {
+-  addDays, coversHelp, playDay, pot, standing, whatIsWrongWithCorrection, within, whatIsWrongWith,
++  addDays, addUp, coversHelp, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
+   type Answer, type AnswerInput, type Correction, type CorrectionInput, type Counted, type DayNotes, type RulesDraft,
+ } from '@leftajar/contract';
+ import type { Held } from './fun.ts';
+@@ -25,14 +25,7 @@
+ 
+ /** Free minutes come back if a parent has called them school. One real minute counts once, however many laptops. */
+ function trustSeconds(notes: Notes, answers: readonly Answer[], day: string, timeZone: string): number {
+-  const byMinute = new Map<string, number>();
+-  for (const m of notes.counted) {
+-    if (m.as !== 'trust' || playDay(m.at, timeZone) !== day) continue;
+-    const stands = standing(notes.claims, answers, m.deviceId, m.at);
+-    if (stands?.says === 'school' && stands.by !== null) continue;
+-    byMinute.set(m.at, Math.min(60, (byMinute.get(m.at) ?? 0) + m.seconds));
+-  }
+-  return [...byMinute.values()].reduce((sum, s) => sum + s, 0);
++  return addUp(notes.counted, timeZone, answers).find((u) => u.day === day)?.trustSeconds ?? 0;
+ }
+ 
+ export type Change = { funLeft: number; trustLeft: number };
+diff --color -ruN -x node_modules -x dist a/parent/test/control-household.ts b/parent/test/control-household.ts
+--- a/parent/test/control-household.ts	2026-12-22
++++ b/parent/test/control-household.ts	2026-12-23
+@@ -1,6 +1,6 @@
+ // The pretend household, with a made-up side for time, asking and saying. The sums are the contract's own. Not the real server.
+ import {
+-  added, addDays, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, firstToObey, playDay, pot, RulesDraft, Rules, standing,
++  added, addDays, addUp, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, firstToObey, playDay, pot, RulesDraft, Rules,
+   whatIsWrongWith, whatIsWrongWithCorrection,
+   type AddedHandlers, type Answer, type Ask, type AskAnswer, type Caller, type ChildControl, type Claim, type Correction, type Counted, type DayNotes, type DayView,
+   type Handlers, type Order, type Used,
+@@ -56,9 +56,7 @@
+   };
+   const usedBy = (childId: string): Used => {
+     const child = kids[childId]!;
+-    const mine = counted(childId).filter((m) => playDay(m.at, timeZone) === day);
+-    const calledSchool = (m: DayNotes['counted'][number]): boolean => { const s = standing(child.claims, child.answers, m.deviceId, m.at); return s?.says === 'school' && s.by !== null; };
+-    return { day, funSeconds: mine.filter((m) => m.as === 'fun').length * 60, trustSeconds: mine.filter((m) => m.as === 'trust' && !calledSchool(m)).length * 60 };
++    return addUp(counted(childId), timeZone, child.answers).find((u) => u.day === day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+   };
+   const find = (childId: string): Child => { const child = kids[childId]; if (!child) throw new ApiError('not-found', 'No such child'); return child; };
+   const control = (childId: string): ChildControl => {
+diff --color -ruN -x node_modules -x dist a/parent/test/sums.test.ts b/parent/test/sums.test.ts
+--- a/parent/test/sums.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/parent/test/sums.test.ts	2026-12-23
+@@ -0,0 +1,48 @@
++import { pot, readable, type Counted } from '@leftajar/contract';
++import { usedNow } from '@leftajar/rules';
++import { expect, test } from 'vitest';
++import { at, checking, counts, ready, start } from '../../server/test/control/helpers.ts';
++import { heldBy } from '../src/fun.ts';
++import { outcomeOf } from '../src/judge.ts';
++
++// One set of cases through everything that adds up time used: the server, the parent's preview of "for school", and a laptop.
++type Minute = [laptop: 'blue' | 'green', clock: string, as: Counted['as'], seconds: number];
++/** A parent says school for green's minute at 16:00. Seconds of fun and free time used, before and after. */
++const cases: { name: string; minutes: Minute[]; before: [number, number]; after: [number, number] }[] = [
++  { name: 'one laptop on free time', minutes: [['green', '16:00', 'trust', 60], ['green', '16:10', 'trust', 60]], before: [0, 120], after: [0, 60] },
++  { name: 'play, then free time, in one minute of one laptop', minutes: [['green', '16:00', 'fun', 40], ['green', '16:00', 'trust', 20]], before: [40, 20], after: [40, 0] },
++  {
++    name: 'one laptop playing and another on free time in one minute',
++    minutes: [['blue', '16:00', 'fun', 40], ['green', '16:00', 'trust', 40], ['green', '16:10', 'trust', 60]], before: [40, 80], after: [40, 60],
++  },
++  { name: 'two laptops on free time in one minute', minutes: [['blue', '16:00', 'trust', 60], ['green', '16:00', 'trust', 60]], before: [0, 60], after: [0, 60] },
++];
++
++test.each(cases)('$name: the server, the preview and the laptop agree', async ({ minutes, before, after }) => {
++  const { alex, blue, laptop, control } = await ready();
++  const laptops = { blue, green: await laptop('juniper') };
++  for (const name of ['blue', 'green'] as const) {
++    const mine = minutes.filter(([who]) => who === name).flatMap(([, clock, as, seconds]) => counts(at(clock), 1, as, { seconds }));
++    if (mine.length > 0) await laptops[name].call('sendCounted', { minutes: mine });
++  }
++  const serverSays = async () => (await blue.call('checkIn', checking())).used.at(-1)!;
++  const sums = (fun: number, trust: number) => ({ day: '2026-12-08', funSeconds: fun, trustSeconds: trust });
++  expect(await serverSays()).toEqual(sums(...before));
++
++  const span = { deviceId: laptops.green.deviceId, from: at('16:00'), to: at('16:01') };
++  const child = await control();
++  const rules = child.rules[0]!;
++  const notes = await alex.call('notes', { childId: 'juniper', localDate: null });
++  const preview = outcomeOf({ says: 'school', move: 0, span, notes, held: heldBy(child), rules, by: 'Alex', at: new Date(start).toISOString() });
++  await alex.call('answer', { id: 'answer-1', childId: 'juniper', ...span, says: 'school' });
++  const said = await serverSays();
++  expect(said).toEqual(sums(...after));
++  const shown = pot(rules, child.day, readable(child.orders.map((o) => o.order)), said);
++  expect(preview.after).toEqual({ funLeft: shown.funLeft, trustLeft: shown.trustLeft });
++
++  // A laptop only ever adds up its own minutes, before a parent has said anything.
++  if (minutes.every(([who]) => who === 'green')) {
++    const unsent = minutes.flatMap(([, clock, as, seconds]) => counts(at(clock), 1, as, { seconds }));
++    expect(usedNow(start, rules.timeZone, [], [], unsent)).toEqual(sums(...before));
++  }
++});
+diff --color -ruN -x node_modules -x dist a/rules/README.md b/rules/README.md
+--- a/rules/README.md	2026-12-22
++++ b/rules/README.md	2026-12-23
+@@ -12,7 +12,7 @@
+ | `roomForFun` | Seconds of fun hours left today. 15 minutes given at 18:50 is ten |
+ | `look`, `heard`, `timeOf` | The time at home, on a clock a child can change |
+ | `note`, `finished`, `notAfter` | This laptop's minutes: count, send, and mend after a wrong clock |
+-| `addUp`, `usedNow` | The server's total, and the `used` to ask `decide` with |
++| `usedNow` | The `used` to ask `decide` with: the server's total and what is not yet sent, by the contract's `addUp` |
+ | `whereItLands`, `orderFrom` | The fair day for a correction, and its order |
+ 
+ ## One look, for enforce/
+diff --color -ruN -x node_modules -x dist a/rules/src/index.ts b/rules/src/index.ts
+--- a/rules/src/index.ts	2026-12-22
++++ b/rules/src/index.ts	2026-12-23
+@@ -3,5 +3,5 @@
+ export { opensAt, roomForFun, stopsAt } from './outlook.ts';
+ export { warn, type Told, type WarnedOf, type Warning } from './warn.ts';
+ export { heard, look, timeOf, type Clock, type Reading } from './clock.ts';
+-export { addUp, finished, longestGapMs, notAfter, note, usedNow, type Note } from './minutes.ts';
++export { finished, longestGapMs, notAfter, note, usedNow, type Note } from './minutes.ts';
+ export { orderFrom, whereItLands, type Landing } from './correct.ts';
+diff --color -ruN -x node_modules -x dist a/rules/src/minutes.ts b/rules/src/minutes.ts
+--- a/rules/src/minutes.ts	2026-12-22
++++ b/rules/src/minutes.ts	2026-12-23
+@@ -1,4 +1,4 @@
+-import { playDay, standing, type Answer, type Claim, type Counted, type Used } from '@leftajar/contract';
++import { addUp, playDay, type Counted, type Used } from '@leftajar/contract';
+ import { iso, MINUTE, ms, startOfMinute } from './moments.ts';
+ 
+ /** Time noted on this laptop and not yet sent. Like Counted, in milliseconds, so that many short looks lose nothing. */
+@@ -52,41 +52,6 @@
+     free -= MINUTE;
+   }
+   return [...early, ...late.map((m) => ({ ...m, at: moved.get(ms(m.at))! }))];
+-}
+-
+-type FromLaptop = { deviceId: string };
+-/**
+- * What the server answers as `Used`, from every laptop's minutes. The same minute heard again counts once. One real minute costs
+- * at most 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out.
+- */
+-export function addUp(
+-  minutes: readonly (Counted & FromLaptop)[], timeZone: string,
+-  said: { claims: readonly (Claim & FromLaptop)[]; answers: readonly Answer[] } = { claims: [], answers: [] },
+-): Used[] {
+-  const once = new Map<string, Counted & FromLaptop>();
+-  for (const m of minutes) {
+-    const key = [m.deviceId, ms(m.at), m.as].join(' ');
+-    if ((once.get(key)?.seconds ?? 0) < m.seconds) once.set(key, m);
+-  }
+-  const byMinute = new Map<number, { fun: number; trust: number }>();
+-  for (const m of once.values()) {
+-    if (m.as === 'school') continue;
+-    if (m.as === 'trust') {
+-      const word = standing(said.claims, said.answers, m.deviceId, m.at);
+-      if (word?.says === 'school' && word.by !== null) continue;
+-    }
+-    const sum = byMinute.get(ms(m.at)) ?? { fun: 0, trust: 0 };
+-    sum[m.as] += m.seconds;
+-    byMinute.set(ms(m.at), sum);
+-  }
+-  const days = new Map<string, Used>();
+-  for (const [at, { fun, trust }] of byMinute) {
+-    const day = playDay(iso(at), timeZone);
+-    const used = days.get(day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+-    const funSeconds = Math.min(60, fun);
+-    days.set(day, { day, funSeconds: used.funSeconds + funSeconds, trustSeconds: used.trustSeconds + Math.min(60 - funSeconds, trust) });
+-  }
+-  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
+ }
+ 
+ /**
+diff --color -ruN -x node_modules -x dist a/rules/test/evening.test.ts b/rules/test/evening.test.ts
+--- a/rules/test/evening.test.ts	2026-12-22
++++ b/rules/test/evening.test.ts	2026-12-23
+@@ -1,8 +1,8 @@
+-import { Counted, Order, playDay, type Answer, type Claim, type Rules, type Used } from '@leftajar/contract';
++import { addUp, Counted, Order, playDay, type Answer, type Claim, type Rules, type Used } from '@leftajar/contract';
+ import { exampleRules } from '@leftajar/contract/example';
+ import { describe, expect, test } from 'vitest';
+ import {
+-  addUp, decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
++  decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
+ } from '../src/index.ts';
+ import { randomFrom } from './random.ts';
+ 
+@@ -175,9 +175,8 @@
+     expect(addUp([minute('00:30', 'fun', 'l1', 60, '2027-10-31'), minute('01:30', 'fun', 'l1', 60, '2027-10-31')], zone)).toEqual([{ day: '2027-10-30', funSeconds: 120, trustSeconds: 0 }]));
+   test('a parent\'s "school" tops up trust time; the child\'s own word does not', () => {
+     const span = { deviceId: 'l1', from: T('16:00'), to: T('16:30') };
+-    const claim: Claim & { deviceId: string } = { ...span, id: 'k', button: 'for-school', pressedAt: T('16:00'), finishedAt: null, words: null, page: null };
+     const answer = (says: Answer['says']): Answer => ({ id: 'a', childId: 'child-1', ...span, says, by: 'Sam', at: T('17:00') });
+-    const trust = (answers: Answer[]) => addUp([minute('16:05', 'trust'), minute('16:40', 'trust')], zone, { claims: [claim], answers })[0]!.trustSeconds;
++    const trust = (answers: Answer[]) => addUp([minute('16:05', 'trust'), minute('16:40', 'trust')], zone, answers)[0]!.trustSeconds;
+     expect([trust([]), trust([answer('not-sure')]), trust([answer('own-interest')]), trust([answer('school')])]).toEqual([120, 120, 120, 60]);
+   });
+   test('the server\'s total and ours not yet sent', () => {
+diff --color -ruN -x node_modules -x dist a/server/src/control/used.ts b/server/src/control/used.ts
+--- a/server/src/control/used.ts	2026-12-22
++++ b/server/src/control/used.ts	2026-12-23
+@@ -1,6 +1,6 @@
+-import { addDays, playDay, standing, type Answer, type Counted, type Used } from '@leftajar/contract';
++import { addDays, addUp, playDay, type Counted, type Used } from '@leftajar/contract';
+ import { answersBetween } from './answers.ts';
+-import { countedBetween, type CountedHere } from './counted.ts';
++import { countedBetween } from './counted.ts';
+ import { endOfDay, type ControlCore } from './shared.ts';
+ 
+ /** Every day these minutes fall on, those we did not keep as well: the laptop may only drop a minute when its day is in the reply. */
+@@ -11,22 +11,5 @@
+ export function usedOn(core: ControlCore, childId: string, day: string): Used {
+   const { timeZone } = core.household;
+   const [from, to] = [endOfDay(addDays(day, -1), timeZone), endOfDay(day, timeZone)];
+-  return { day, ...addUp(countedBetween(core, childId, from, to), answersBetween(core, childId, from, to)) };
+-}
+-/** One real minute costs at most 60 seconds over every laptop, fun first. Trust time that a parent has called school costs nothing. */
+-export function addUp(counted: readonly CountedHere[], answers: readonly Answer[]): Omit<Used, 'day'> {
+-  const minutes = new Map<string, { fun: number; trust: number }>();
+-  for (const { at, as, seconds, deviceId } of counted) {
+-    if (as === 'school' || (as === 'trust' && standing([], answers, deviceId, at)?.says === 'school')) continue;
+-    const minute = minutes.get(at) ?? { fun: 0, trust: 0 };
+-    minute[as] += seconds;
+-    minutes.set(at, minute);
+-  }
+-  let [funSeconds, trustSeconds] = [0, 0];
+-  for (const { fun, trust } of minutes.values()) {
+-    const charged = Math.min(60, fun);
+-    funSeconds += charged;
+-    trustSeconds += Math.min(60 - charged, trust);
+-  }
+-  return { funSeconds, trustSeconds };
++  return addUp(countedBetween(core, childId, from, to), timeZone, answersBetween(core, childId, from, to)).find((u) => u.day === day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+ }
+diff --color -ruN -x node_modules -x dist a/server/test/control/minutes.test.ts b/server/test/control/minutes.test.ts
+--- a/server/test/control/minutes.test.ts	2026-12-22
++++ b/server/test/control/minutes.test.ts	2026-12-23
+@@ -1,6 +1,5 @@
+-import { pot, readable, type CorrectionInput } from '@leftajar/contract';
++import { addUp, pot, readable, type CorrectionInput } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+-import { addUp } from '../../src/control/used.ts';
+ import { at, checking, claim, counts, day, drafts, failsAs, minute, ready, start } from './helpers.ts';
+ 
+ const used = (fun: number, trust = 0, on = '2026-12-08') => ({ day: on, funSeconds: fun * 60, trustSeconds: trust * 60 });
+@@ -26,8 +25,8 @@
+   expect(await green.call('sendCounted', { minutes: counts(at('16:05'), 10, 'fun') })).toEqual({ used: [used(15)] });
+   expect((await blue.call('checkIn', checking())).used.at(-1)).toEqual(used(15));
+   const row = (deviceId: string, as: 'fun' | 'trust' | 'school', seconds: number) => ({ deviceId, at: at('16:00'), as, seconds, claimId: null });
+-  expect(addUp([row('a', 'fun', 40), row('b', 'trust', 40)], [])).toEqual({ funSeconds: 40, trustSeconds: 20 });
+-  expect(addUp([row('a', 'fun', 60), row('b', 'trust', 60), row('b', 'school', 60)], [])).toEqual({ funSeconds: 60, trustSeconds: 0 });
++  expect(addUp([row('a', 'fun', 40), row('b', 'trust', 40)], 'Europe/London')).toEqual([{ day: '2026-12-08', funSeconds: 40, trustSeconds: 20 }]);
++  expect(addUp([row('a', 'fun', 60), row('b', 'trust', 60), row('b', 'school', 60)], 'Europe/London')).toEqual([{ day: '2026-12-08', funSeconds: 60, trustSeconds: 0 }]);
+ });
+ 
+ test('the day of play turns at 04:00, and every day sent is in the reply, even one too old or too new to keep', async () => {

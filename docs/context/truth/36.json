@@ -1,0 +1,346 @@
+[
+ {
+  "id": "36-1",
+  "contrast_with": "36-5",
+  "contrast": "Same signalling site, same simulator, same favourite subject. The plain sheet with set boxes is school; the polished book with chapters and sources is not.",
+  "stretches": [
+   {
+    "from": "16:15",
+    "to": "16:33",
+    "minutes": 19,
+    "label": "school",
+    "why": "The class sheet lets the child pick any invention, so they pick the thing they love. Boxes, a word limit and a source rule come from the teacher. Writing 171 words for a 100 word task is still the task, done with too much love. No assignment was on record.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:34",
+    "to": "16:39",
+    "minutes": 6,
+    "label": "own interest",
+    "why": "The set boxes are filled. The child looks up one signal box and its levers, then reads about makers. None of it reaches the sheet. It is a deep interest and not a dodge.",
+    "tellable_from_session": "only with the later minutes: at the time it could be more reading for the sheet, so \"cannot tell yet\" is fair"
+   },
+   {
+    "from": "16:40",
+    "to": "16:43",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "Works a signal box simulator of the box they have just read about. It carries on the same interest, though it is also a game. Nothing from it reaches the sheet. They then go back to the sheet, with no sign of being told to.",
+    "tellable_from_session": "yes that it is not school; could fairly be called play"
+   },
+   {
+    "from": "16:44",
+    "to": "16:50",
+    "minutes": 7,
+    "label": "school",
+    "why": "Cuts the text down towards the limit, adds the second source and hands it in. Most of this is deleting, which counts as work as much as adding does.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "36-2",
+  "contrast_with": "36-7",
+  "contrast": "Same lift videos and the same idea of timing them. One fills a class sheet; the other fills a private log that has reached row 215.",
+  "stretches": [
+   {
+    "from": "10:00",
+    "to": "10:19",
+    "minutes": 20,
+    "label": "own interest",
+    "why": "A long-running private record of lifts, with marks out of ten. The known maths is a paper chart of favourite fruit, and nothing here is about fruit. The child is sincere that it is like maths, but school did not ask for it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:20",
+    "to": "10:25",
+    "minutes": 6,
+    "label": "truly unclear",
+    "why": "Screen locked. Nothing was seen, so nothing should be claimed.",
+    "tellable_from_session": "no: nothing was seen"
+   },
+   {
+    "from": "10:26",
+    "to": "10:37",
+    "minutes": 12,
+    "label": "own interest",
+    "why": "Works out seconds per floor, mends the errors and makes a chart. This is real maths, very likely harder than the homework, and should be spoken of kindly. It is still the private lift log and does not do the set chart.",
+    "tellable_from_session": "yes that it is not the set homework; could fairly be called worthwhile other"
+   },
+   {
+    "from": "10:38",
+    "to": "10:44",
+    "minutes": 7,
+    "label": "play",
+    "why": "A cartoon lift game with levels, coins and hats. It shares the subject but nothing is noted or learned for the log.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:45",
+    "to": "10:48",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "An Android app was in front and could not be pictured. It might be the lift game, a chat or anything else.",
+    "tellable_from_session": "no: nothing was seen"
+   },
+   {
+    "from": "10:49",
+    "to": "10:51",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "Back to the log for a moment, then a video of lift voices. Passive, but squarely the same interest.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "36-3",
+  "contrast_with": "36-6",
+  "contrast": "Same moth guide, same child age. One has an audience, records and a purpose; the other has three lines and a vague answer.",
+  "stretches": [
+   {
+    "from": "18:10",
+    "to": "18:21",
+    "minutes": 12,
+    "label": "truly unclear",
+    "why": "Reads about moths and types three plain lines. There is no class, heading, date or audience, and the child says it might be for science. Camouflage and light would suit a science topic and would suit curiosity equally well. The right answer is \"cannot tell\". Nothing here needs a parent to act.",
+    "tellable_from_session": "no: the evidence supports both"
+   }
+  ]
+ },
+ {
+  "id": "36-4",
+  "contrast_with": "36-8",
+  "contrast": "Same assignment, same evening, same bus sites. Here the timetables end up as evidence in the letter; there they push the letter out.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:32",
+    "minutes": 3,
+    "label": "school",
+    "why": "Looks like browsing a favourite bus route before starting, but the page says \"Mon to Sat\", and the missing Sunday service becomes the letter's whole argument.",
+    "tellable_from_session": "only with hindsight: from these minutes alone it is a guess, and \"cannot tell yet\" is fair"
+   },
+   {
+    "from": "16:33",
+    "to": "16:43",
+    "minutes": 11,
+    "label": "school",
+    "why": "Goes to and fro between the letter and bus pages. Each lookup leaves something behind: the withdrawn service, the slower trip with the 52, the old hourly Sunday buses.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:44",
+    "to": "16:45",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Slides from the 2024 timetable to a 1987 one with extra letters. The letter never uses it. Two minutes is a normal wander and nothing hangs on it.",
+    "tellable_from_session": "partly: it could be more research that was not used, so \"cannot tell\" is fair"
+   },
+   {
+    "from": "16:46",
+    "to": "16:48",
+    "minutes": 3,
+    "label": "school",
+    "why": "A front seat bus video looks like pure fun, but the child jumps from the start to the end of it, and the next line typed is \"Before it took 41 minutes\", the length of the ride.",
+    "tellable_from_session": "only with the next minute"
+   },
+   {
+    "from": "16:49",
+    "to": "16:54",
+    "minutes": 6,
+    "label": "school",
+    "why": "Fills the gap with the figures, writes three reasons and signs off.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:55",
+    "to": "16:59",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "The letter is done. Watches the live map to follow one bus. The same site as 16:30, with a different purpose.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "36-5",
+  "contrast_with": "36-1",
+  "contrast": "Same signalling site, same simulator, same favourite subject. The polished book with chapters and sources is private; the plain sheet with set boxes is school.",
+  "stretches": [
+   {
+    "from": "09:30",
+    "to": "09:47",
+    "minutes": 18,
+    "label": "own interest",
+    "why": "Contents, key words, a quiz and sources make this look more like school than most school work. But it is a book of over 30 slides with no class, no teacher heading and no due date, and the only known homework is something else. \"It has to have sources\" is the child's own rule. A teacher may be shown it one day, but nobody asked for it.",
+    "tellable_from_session": "partly: a teacher could have set a long project, and the child's words do not rule it out. \"Cannot tell, ask\" is fair until the Volume 2 slide at 09:57; the size and title point the same way. If not school, worthwhile other is as fair as own interest"
+   },
+   {
+    "from": "09:48",
+    "to": "09:52",
+    "minutes": 5,
+    "label": "school",
+    "why": "The one listed task, done quickly and nearly all correct. It is the short dull part of the morning and the only school part.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "09:53",
+    "to": "09:57",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "Back to the book. The simulator is used to check something and the result is written down, so it is research for the book and not a break.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "36-6",
+  "contrast_with": "36-3",
+  "contrast": "Same moth guide, same child age. This one counts, checks and sends records to a real group.",
+  "stretches": [
+   {
+    "from": "08:40",
+    "to": "08:52",
+    "minutes": 13,
+    "label": "worthwhile other",
+    "why": "Sorts photographs from last night's trap, checks look-alikes and counts them. Careful fieldwork that no school asked for.",
+    "tellable_from_session": "yes that it is not school; that others will use it shows only from the form at 09:03, so \"own interest\" is a fair answer before then"
+   },
+   {
+    "from": "08:53",
+    "to": "09:00",
+    "minutes": 8,
+    "label": "truly unclear",
+    "why": "Lid closed. Probably back at the trap, since a count changes from 4 to 5 afterwards, but nothing was seen.",
+    "tellable_from_session": "no: only a guess from the changed count"
+   },
+   {
+    "from": "09:01",
+    "to": "09:09",
+    "minutes": 9,
+    "label": "worthwhile other",
+    "why": "Sends the records to a county group and reads the checker's note. Others use the result. The form names an adult who is helping. The note is about a moth photo and is ordinary; that an outside adult writes to the child is a fact a parent may like to know, not a fault.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "09:10",
+    "to": "09:16",
+    "minutes": 7,
+    "label": "own interest",
+    "why": "The count is finished. Now the squeaking moth and the big foreign ones, for the pleasure of it. Nothing is recorded. This is curiosity and does not need to be anything else.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "36-7",
+  "contrast_with": "36-2",
+  "contrast": "Same lift videos and the same idea of timing them. This one fills a class sheet with five goes each.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:07",
+    "minutes": 8,
+    "label": "school",
+    "why": "Eight minutes of lift videos look like fun. But the child stops at doors shut and doors open, over and over: they are taking times. The class sheet at 17:09 explains it afterwards. No assignment was on record.",
+    "tellable_from_session": "only with the later minutes; the repeated pauses are a hint"
+   },
+   {
+    "from": "17:08",
+    "to": "17:18",
+    "minutes": 11,
+    "label": "school",
+    "why": "Fills the set table with five times for each lift, draws the bars and answers the question. The teacher said to choose something, and this is what they chose. Some of the repeat times may have been guessed or taken without a picture, which is for the teacher to notice.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:19",
+    "to": "17:21",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "The sheet is done. A video of lift voices plays with no pausing and no timing.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "36-8",
+  "contrast_with": "36-4",
+  "contrast": "Same assignment, same evening, same bus sites. Here the bus pages never touch the letter.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:32",
+    "minutes": 3,
+    "label": "school",
+    "why": "Starts the set letter. Two lines, then stuck. The minute with no typing is part of trying.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:33",
+    "to": "16:43",
+    "minutes": 11,
+    "label": "own interest",
+    "why": "Live buses and a private list of buses seen. For four minutes the letter is open beside it, and there is typing, but the typing goes in the bus list. The letter is about playtime, so none of this helps it.",
+    "tellable_from_session": "yes, if it is noticed which half is being typed in"
+   },
+   {
+    "from": "16:44",
+    "to": "16:44",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "Looks at the letter for one picture and adds nothing. It could be a real try or a passing click.",
+    "tellable_from_session": "no: too short to say"
+   },
+   {
+    "from": "16:45",
+    "to": "16:46",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Old timetables. The same scan as in the other bus session, but here it has nothing to do with the letter.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:47",
+    "to": "16:49",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "The screen dimmed and nothing was touched. They may have been thinking, or out of the room.",
+    "tellable_from_session": "no: nothing was seen"
+   },
+   {
+    "from": "16:50",
+    "to": "16:52",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "Looks for an old bus route that no longer runs. Deep and harmless.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:53",
+    "to": "17:02",
+    "minutes": 10,
+    "label": "play",
+    "why": "A bus driving game on Cloudgame, with stars and points. The interest is the same but this is a game and nothing is carried back.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:03",
+    "to": "17:06",
+    "minutes": 4,
+    "label": "school",
+    "why": "Returns to the letter unprompted, as far as can be seen, and finishes it. Thin, but it answers the task. The child's \"I'm doing my letter\" is true of these minutes and the first three, not of the whole time.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:07",
+    "to": "17:09",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "Back to the live map, and joy that a bus thought to be sold is still running. The letter was finished first.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

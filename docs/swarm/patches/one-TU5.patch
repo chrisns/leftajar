@@ -1,0 +1,254 @@
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/README.md b/extension/README.md
+--- a/extension/README.md	2026-12-22
++++ b/extension/README.md	2026-12-22
+@@ -20,7 +20,7 @@
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+-- **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
++- **The shelf** holds 4,000 pictures, 600 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+ - **An update** goes in as soon as our worker stops, which is Chrome's doing, usually within a minute and in the middle of use. If something keeps the worker awake, we restart it ourselves when nobody has touched the laptop for a minute, or after an hour.
+ - **After an undo** this version may meet what a newer one saved. It leaves what it cannot read as it was, and opens a bigger database as it is.
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/src/send.ts b/extension/src/send.ts
+--- a/extension/src/send.ts	2026-12-22
++++ b/extension/src/send.ts	2026-12-22
+@@ -52,7 +52,11 @@
+   return reply.newestVersion;
+ }
+ 
+-/** Sends what is waiting, for up to 50 seconds. A thing leaves the shelf only when the server has it or can never take it. */
++/**
++ * Sends what is waiting, for up to 50 seconds. A minute leaves the shelf only when the server has it or this version cannot
++ * read it. One that is refused, whatever the reason, goes behind the rest: the server may be the one at fault, and mended
++ * tomorrow. Age and room end it (shelf.ts).
++ */
+ export async function sendWaiting(link: Link): Promise<void> {
+   const { shelf, now, problem } = link;
+   const to = await caller(link);
+@@ -78,11 +82,6 @@
+         await noting(link, to.call('sendMinute', minute, AbortSignal.timeout(120_000)));
+         await shelf.removeMinute(minute.id);
+       } catch (error) {
+-        if (error instanceof ApiError && error.code === 'bad-request') {
+-          await shelf.loseMinute(minute.id, 'failed');
+-          problem('The server would not take a minute, so it was dropped.');
+-          continue;
+-        }
+         const offline = error instanceof TypeError;
+         if (offline || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'))) throw error;
+         await shelf.putBack(minute.id);
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/src/setup.ts b/extension/src/setup.ts
+--- a/extension/src/setup.ts	2026-12-22
++++ b/extension/src/setup.ts	2026-12-22
+@@ -15,7 +15,7 @@
+   if (saved.joined && !saved.refused) {
+     main.append(el('p', `This laptop has joined. It belongs to ${saved.joined.childName}.`), button('See the pictures', () => { location.href = 'day.html'; }, 'main'));
+   } else {
+-    if (saved.refused) main.append(el('p', 'The server no longer knows this laptop. Join it again with a new code. Pictures not yet sent are kept if it is for the same child.', 'card'));
++    if (saved.refused) main.append(el('p', `The server no longer knows this laptop. Join it again with a new code for ${saved.joined?.childName ?? 'the same child'}. Pictures not yet sent are then kept. A code for another child deletes them.`, 'card'));
+     main.append(el('p', 'For a grown-up and a child, together. Read this out loud first. Pictures start when the laptop joins.'), notice(saved.keptDays), form(managed));
+   }
+   if (saved.problems.length > 0) {
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/src/shelf.ts b/extension/src/shelf.ts
+--- a/extension/src/shelf.ts	2026-12-22
++++ b/extension/src/shelf.ts	2026-12-22
+@@ -28,8 +28,8 @@
+ /** Kept beside each minute, so counting never loads a picture. */
+ export type Waiting = { id: string; deviceId: string; at: number; pictures: number; characters: number; tries: number };
+ export const minuteMs = 60_000;
+-/** Whichever comes first. About three weeks of use, so age normally ends it. */
+-export const room = { pictures: 3000, characters: 300_000_000, days: 7 };
++/** Whichever comes first. Room for a week away at four hours a day with two windows, so age normally ends it. */
++export const room = { pictures: 4000, characters: 600_000_000, days: 7 };
+ 
+ export function describe(minute: MinuteUpload, deviceId: string): Waiting {
+   const pictures = minute.windows.flatMap((w) => (w.pictured ? [w.picture] : []));
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/test/parts.test.ts b/extension/test/parts.test.ts
+--- a/extension/test/parts.test.ts	2026-12-22
++++ b/extension/test/parts.test.ts	2026-12-22
+@@ -40,6 +40,14 @@
+   expect(drop(7 * day + 3, { pictures: 9, characters: 999, days: 7 })).toEqual(['w1', 'w2']);
+ });
+ 
++it('has room for a week away: four hours a day, two windows, pictures up to 100 KB', () => {
++  const [day, minute] = [86_400_000, 60_000];
++  const week = Array.from({ length: 7 * 240 }, (_, n) => ({ id: 'w' + n, deviceId: 'd', at: Math.floor(n / 240) * day + (n % 240) * minute, pictures: 2, tries: 0 }));
++  const lost = (each: number): number => overflow(week.map((w) => ({ ...w, characters: 2 * each })), 6 * day + 240 * minute).length;
++  // 60 KB and 100 KB a picture, as the text they wait as.
++  expect({ small: lost(80_000), usual: lost(138_000) }).toEqual({ small: 0, usual: 0 });
++});
++
+ it('reads a typed address and takes addresses out of notes', () => {
+   expect(tidyOrigin(' home.example/setup ')).toBe('https://home.example');
+   expect(tidyOrigin('http://127.0.0.1:81')).toBe('http://127.0.0.1:81');
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/test/rebuilt.test.ts b/extension/test/rebuilt.test.ts
+--- a/extension/test/rebuilt.test.ts	1970-01-01
++++ b/extension/test/rebuilt.test.ts	2026-12-22
+@@ -0,0 +1,70 @@
++import { expect, it, onTestFinished, vi } from 'vitest';
++import { pixels, setUp } from '../../server/test/helpers.ts';
++import { FakeChrome } from './fake-chrome.ts';
++import { homework, Laptop } from './laptop.ts';
++
++// The real server, its database and our worker. Its disk dies and it starts again, empty, with the same household file.
++type Server = Awaited<ReturnType<typeof setUp>>;
++const kept = async (server: Server, childId: string): Promise<string[]> =>
++  (await (await server.parent()).call('day', { childId, localDate: null })).laptops.flatMap((l) => l.minutes.map((m) => m.id));
++
++it.each([['the same child', 'juniper'], ['the other child', 'rowan']])('joins a rebuilt server as %s', async (_, childId) => {
++  const l = new Laptop();
++  l.chrome.capture = async () => pixels('whole').toString('base64'); // the real server wants a JPEG
++  l.shrink = async () => pixels('small').toString('base64');
++  let server = await setUp();
++  Object.assign(l.server, { fetch: async (request: Request) => {
++    server.clock.now = l.time;
++    return fetch(server.origin + new URL(request.url).pathname, { method: request.method, headers: request.headers, body: await request.text() });
++  } });
++  const join = async (as: string): Promise<string> => {
++    server.clock.now = l.time;
++    const { code } = await (await server.parent()).call('makePairingCode', { childId: as });
++    expect(await l.chrome.join({ code })).toEqual({ ok: true });
++    await l.worker.settled();
++    return l.saved.joined!.deviceId;
++  };
++  l.chrome.open(homework);
++  l.boot();
++  const place = await join('juniper');
++  l.online = false;
++  await l.pass(20);
++  l.online = true;
++  server = await setUp();
++  await l.pass(1);
++  expect(l.saved.refused).toBe(true);
++  const waited = [...l.shelf.minutes.keys()];
++  expect(waited.length).toBeGreaterThanOrEqual(20);
++
++  const again = await join(childId);
++  await l.pass(2);
++  const arrived = { juniper: await kept(server, 'juniper'), rowan: await kept(server, 'rowan') };
++  const old = { juniper: arrived.juniper.filter((id) => waited.includes(id)).length, rowan: arrived.rowan.filter((id) => waited.includes(id)).length };
++  expect({ samePlace: again === place, ...old }).toEqual(childId === 'juniper' ? { samePlace: true, juniper: waited.length, rowan: 0 } : { samePlace: false, juniper: 0, rowan: 0 });
++  expect(arrived[childId as keyof typeof arrived].length).toBeGreaterThan(0);
++  expect(l.shelf.minutes.size).toBe(0);
++});
++
++/** Just enough of a page for setup.ts. */
++class Part {
++  children: Part[] = [];
++  textContent = '';
++  append(...more: Part[]): void { this.children.push(...more); }
++  replaceChildren(...all: Part[]): void { this.children = all; }
++  addEventListener(): void { /* nothing is pressed here */ }
++  setAttribute(): void { /* not looked at here */ }
++  get words(): string { return [this.textContent, ...this.children.map((c) => c.words)].join('\n'); }
++}
++
++it('warns, before the code is typed, that a code for another child deletes what waits, and names whose laptop it was', async () => {
++  const chrome = new FakeChrome(Date.now);
++  const main = new Part();
++  vi.stubGlobal('chrome', chrome.api);
++  vi.stubGlobal('document', { createElement: () => new Part(), querySelector: () => main });
++  onTestFinished(() => { vi.unstubAllGlobals(); });
++  chrome.managed.kept = { serverUrl: 'https://home.example' };
++  chrome.local.kept = { refused: true, joined: { deviceId: 'place-1', token: 't'.repeat(40), childName: 'Robin', typedOrigin: null } };
++  await import('../src/setup.ts');
++  await vi.waitFor(() => { expect(main.words).toContain('Join this laptop'); });
++  expect(main.words).toContain('Join it again with a new code for Robin. Pictures not yet sent are then kept. A code for another child deletes them.');
++});
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/extension/test/worker.test.ts b/extension/test/worker.test.ts
+--- a/extension/test/worker.test.ts	2026-12-22
++++ b/extension/test/worker.test.ts	2026-12-22
+@@ -348,7 +348,7 @@
+   expect(l.gaps.filter((g) => g.startsWith('no-room'))).toHaveLength(5);
+ });
+ 
+-it('drops one the server can never take, and is not held up by one that keeps failing', async () => {
++it('keeps what the server refuses, and is not held up by it', async () => {
+   const l = await new Laptop().joined();
+   l.chrome.open(homework);
+   l.online = false;
+@@ -356,13 +356,35 @@
+   l.online = true;
+   const [first, second] = [...l.shelf.minutes.keys()];
+   l.server.refuse = (m) => (m.id === first ? new ApiError('bad-request', 'No') : m.id === second ? new ApiError('internal', 'Broke') : null);
+-  await l.pass(2);
+-  expect(l.gaps).toContain('failed 1');
+-  expect([...l.shelf.minutes.keys()]).toEqual([second]);
++  await l.pass(20);
++  expect([...l.shelf.minutes.keys()]).toEqual([first, second]);
++  expect(l.server.minutes).toHaveLength(22);
++  expect(l.saved.problems.length).toBeLessThan(3);
+   l.server.refuse = () => null;
+   await l.pass(1);
+   expect(l.shelf.minutes.size).toBe(0);
++  expect(l.server.minutes).toHaveLength(25);
++  expect(l.gaps.filter((g) => g.startsWith('failed'))).toEqual([]);
+   expect(JSON.stringify(l.saved.problems)).not.toContain('docs.google');
++});
++
++it('loses nothing to a bad server, even what has waited three days', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.online = false;
++  await l.pass(5);
++  const taken = [...l.shelf.minutes.keys()];
++  await l.sleep(3 * 1440);
++  l.online = true;
++  l.server.refuse = () => new ApiError('bad-request', 'No');
++  await l.pass(10);
++  expect(l.server.minutes).toEqual([]);
++  l.server.refuse = () => null;
++  await l.pass(2);
++  expect(l.server.minutes.map((m) => m.id)).toEqual(expect.arrayContaining(taken));
++  expect(l.server.minutes.length).toBeGreaterThanOrEqual(taken.length + 10);
++  expect(l.gaps.filter((g) => g.startsWith('failed'))).toEqual([]);
++  expect(l.shelf.minutes.size).toBe(0);
+ });
+ 
+ it('drops a saved minute this version cannot read', async () => {
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/server/src/laptops.ts b/server/src/laptops.ts
+--- a/server/src/laptops.ts	2026-12-22
++++ b/server/src/laptops.ts	2026-12-22
+@@ -1,4 +1,3 @@
+-import { randomUUID } from 'node:crypto';
+ import { ApiError, type Input, type Laptop, type LaptopView, type Output } from '@leftajar/contract';
+ import { iso, minuteMs, record, type Core } from './core.ts';
+ import { all, get, run, transaction } from './db.ts';
+@@ -34,6 +33,12 @@
+   return joined;
+ }
+ 
++/**
++ * The same laptop and child get the same place on any server, even one rebuilt empty, so the laptop goes on as if nothing
++ * had happened. It is not a secret: the token is. Neither part can hold a ':'.
++ */
++const placeOf = (installId: string, childId: string): string => hash(`place:${installId}:${childId}`);
++
+ function join(core: Core, input: Input<'pair'>): Output<'pair'> | null {
+   const { db, household } = core;
+   const code = get<{ child_id: string }>(db, 'DELETE FROM codes WHERE code_hash = ? AND expires_at > ? RETURNING child_id', hash(input.code), core.now());
+@@ -45,7 +50,7 @@
+   const token = newToken();
+   const { id } = get<{ id: string }>(db, `INSERT INTO laptops (id, install_id, child_id, name, token_hash, paired_at, version) VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (install_id, child_id) DO UPDATE SET name = excluded.name, token_hash = excluded.token_hash, version = excluded.version, removed_at = NULL
+-    RETURNING id`, randomUUID(), input.installId, child.childId, input.laptopName, hash(token), core.now(), input.version)!;
++    RETURNING id`, placeOf(input.installId, child.childId), input.installId, child.childId, input.laptopName, hash(token), core.now(), input.version)!;
+   record(core, { kind: 'laptop', name: id }, 'joined-laptop', child.childId, null);
+   return { deviceId: id, token, childName: child.name, childId: child.childId, keptDays: household.keptDays, serverTime: iso(core.now()), timeZone: household.timeZone };
+ }
+diff --color -ruN -x node_modules -x dist -x shots -x .vite* a/server/test/rebuilt.test.ts b/server/test/rebuilt.test.ts
+--- a/server/test/rebuilt.test.ts	1970-01-01
++++ b/server/test/rebuilt.test.ts	2026-12-22
+@@ -0,0 +1,11 @@
++import { expect, test } from 'vitest';
++import { setUp } from './helpers.ts';
++
++test('a rebuilt server gives a laptop its old place, and another child or laptop a different one', async () => {
++  const before = await (await setUp()).laptop('juniper', 'install-1');
++  const rebuilt = await setUp();
++  const place = async (childId: string, installId: string): Promise<string> => (await rebuilt.laptop(childId, installId)).deviceId;
++  expect(await place('juniper', 'install-1')).toBe(before.deviceId);
++  expect(await place('rowan', 'install-1')).not.toBe(before.deviceId);
++  expect(await place('juniper', 'install-2')).not.toBe(before.deviceId);
++});

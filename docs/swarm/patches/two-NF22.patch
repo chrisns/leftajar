@@ -1,0 +1,12 @@
+--- a/find/test/find.test.ts	2026-12-22
++++ b/find/test/find.test.ts	2026-12-23
+@@ -159,7 +159,8 @@
+     expect(finding(visits, 6)).toMatchObject([{ says: 'school' }]);
+   });
+   test('games, homework pages and searches are not asked about. A game under "for school" is', () => {
+-    const quiet = find(dayOf([...run(6, 0, rivers), ...run(20, 6, cloudgame)]));
++    const results = site('www.google.com', 'how volcanoes erupt - Google Search', '/search');
++    const quiet = find(dayOf([...run(6, 0, rivers), ...run(20, 6, cloudgame), ...run(6, 26, results)]));
+     expect(quiet.suggestions).toEqual([]);
+     expect(quiet.toLookAt.some((r) => r.kind === 'nobody-said')).toBe(false);
+     expect(find(dayOf(run(6, 0, cloudgame), { claims: poster(6), pictures: said(lines('Lap 1'), 0, 1, 2, 3, 4, 5) })).suggestions).toMatchObject([{ says: 'own-interest' }]);

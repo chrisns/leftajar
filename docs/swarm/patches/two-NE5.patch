@@ -1,0 +1,248 @@
+--- a/extension/src/enforce/messages.ts
++++ b/extension/src/enforce/messages.ts
+@@ -30,7 +30,7 @@
+ /** From the child's own page of pictures. Its asks and claims come with their ids, so either may be sent again. */
+ export type Mine = { what: 'my-time' } | { what: 'keep-ask'; ask: Ask } | { what: 'keep-claim'; claim: Claim };
+ /** What this laptop holds. `used` has the minutes not sent yet. */
+-export type MyTime = { at: string; day: string; rules: Rules[]; orders: Order[]; used: Used | null; asks: { ask: Ask; sent: boolean; answer: AskAnswer | null }[] };
++export type MyTime = { at: string; day: string; rules: Rules[]; orders: Order[]; used: Used | null; asks: { ask: Ask; sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed: boolean }[] };
+ export type Reply = { ok: true; value: unknown } | { ok: false; message: string };
+ 
+ export type View = {
+--- a/extension/src/enforce/my-time.ts
++++ b/extension/src/enforce/my-time.ts
+@@ -3,23 +3,31 @@
+ import type { MyTime } from './messages.ts';
+ import type { Asked, Data } from './state.ts';
+ 
+-const week = 7 * 24 * 60 * 60_000;
++const day = 24 * 60 * 60_000;
++const week = 7 * day;
+ /** Still waiting for a grown-up. More minutes are asked for today; a site is forgotten at home after a week. Then the child may ask again. */
+ export function isWaiting({ ask, answer }: Asked, now: number, zone: string): boolean {
+   if (answer !== null) return false;
+   return ask.kind === 'time' ? playDay(ask.at, zone) === playDay(new Date(now).toISOString(), zone) : now - Date.parse(ask.at) < week;
+ }
++/** What both of the child's pages show: all that is waiting, today's answers, and for two days or so what nobody answered. */
++export function asksToShow(data: Data, now: number, zone: string): (Asked & { lapsed: boolean })[] {
++  const today = playDay(new Date(now).toISOString(), zone);
++  const all = data.asks.map((a) => ({ ...a, lapsed: a.answer === null && !isWaiting(a, now, zone) }));
++  const over = all.filter((a) => (a.answer ? playDay(a.answer.at, zone) === today : a.lapsed && now - Date.parse(a.ask.at) < (a.ask.kind === 'time' ? 3 * day : week + 2 * day))).slice(-5);
++  return all.filter((a) => (a.answer === null && !a.lapsed) || over.includes(a));
++}
+ /** For the child's own page. parent/ draws it with the words a grown-up sees. */
+ export function myTime(data: Data, now: number): MyTime {
+   const at = new Date(now).toISOString();
+   const zone = data.rules[0]?.timeZone;
+-  const day = playDay(at, zone ?? 'Europe/London');
+   return {
+-    at, day, rules: data.rules, orders: data.orders, used: zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null,
+-    asks: data.asks.filter((a) => (a.answer ? playDay(a.answer.at, zone ?? 'Europe/London') === day : isWaiting(a, now, zone ?? 'Europe/London'))).slice(-5).map(({ ask, unsent, answer }) => ({ ask, sent: !unsent, answer })),
++    at, day: playDay(at, zone ?? 'Europe/London'), rules: data.rules, orders: data.orders, used: zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null,
++    asks: asksToShow(data, now, zone ?? 'Europe/London').map(({ ask, unsent, answer, lapsed }) => ({ ask, sent: !unsent, answer, lapsed })),
+   };
+ }
+ 
++/** Of sites. More time is never held up by them. */
+ const mostAsks = 5;
+ /** The same rule for both doors: the cover on a page, and the child's own page. */
+ export function keepAsk(data: Data, ask: Ask, now: number): void {
+@@ -27,7 +35,7 @@
+   if (ask.kind === 'site' && isHelpSite(ask.url)) throw new Error('That page cannot be asked for.');
+   const open = data.asks.filter((a) => isWaiting(a, now, data.rules[0]?.timeZone ?? 'Europe/London'));
+   if (open.some(({ ask: a }) => (a.kind === 'time' ? ask.kind === 'time' : ask.kind === 'site' && a.url === ask.url))) throw new Error('You have asked already. It is waiting for an answer.');
+-  if (open.length >= mostAsks) throw new Error('A lot of questions are waiting already.');
++  if (ask.kind === 'site' && open.filter((a) => a.ask.kind === 'site').length >= mostAsks) throw new Error('A lot of questions are waiting already.');
+   data.asks = [...data.asks, { ask, unsent: true, answer: null }].slice(-30);
+ }
+ /** Said after the time it speaks of. It is finished from the start, so it changes no count. */
+--- a/extension/src/enforce/view.ts
++++ b/extension/src/enforce/view.ts
+@@ -1,11 +1,11 @@
+-import { playDay, type Decide } from '@leftajar/contract';
++import type { Decide } from '@leftajar/contract';
+ import { opensAt } from '@leftajar/rules';
+ import { judgeAt } from './judge.ts';
+-import { isWaiting } from './my-time.ts';
++import { asksToShow } from './my-time.ts';
+ import type { View } from './messages.ts';
+ import type { State } from './state.ts';
+ import { coverFor } from './cover-words.ts';
+-import { asked, minutes, whenAt } from './words.ts';
++import { asked, lapsedWords, minutes, whenAt } from './words.ts';
+ 
+ /** What our own page shows. It works this out alone, from what is saved, when our worker does not answer. */
+ export function viewOf(state: State, now: number, decide: Decide, url: string | null): View {
+@@ -21,8 +21,8 @@
+   return {
+     url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
+     fun: pot?.question ? minutes(pot.funLeft) : null, trust: pot?.question ? minutes(pot.trustLeft) : null,
+-    asks: data.asks.filter((a) => (a.answer ? playDay(a.answer.at, zone) === playDay(at, zone) : isWaiting(a, now, zone))).slice(-5)
+-      .map(({ ask, answer }) => ({ text: asked(ask), answer: answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
++    asks: asksToShow(data, now, zone)
++      .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
+     news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,
+   };
+ }
+--- a/extension/src/enforce/words.ts
++++ b/extension/src/enforce/words.ts
+@@ -38,3 +38,5 @@
+   }
+ }
+ export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
++/** Silence is never a no, and an ask that never left this laptop was not ignored. Follows "15 more minutes: ". */
++export const lapsedWords = (sent: boolean): string => (sent ? 'nobody answered, and nobody said no.' : 'it did not reach your grown-ups in time.') + ' You can ask again, or go and find them.';
+--- a/extension/test/enforce/home.test.ts
++++ b/extension/test/enforce/home.test.ts
+@@ -140,3 +140,93 @@
+   expect(told(tab)?.cover).toBeNull();
+   expect(home.sent.filter((s) => s.name !== 'checkIn')).toEqual([]);
+ });
++/** The child's two pages, as they speak to the worker. */
++function childPages(laptop: Laptop) {
++  const send = async (what: object): Promise<{ ok: boolean; value?: unknown; message?: string }> => {
++    const reply = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: what } as never);
++    await laptop.enforcer.settled();
++    return reply as { ok: boolean; value?: unknown; message?: string };
++  };
++  const ask = (id: string, url?: string) => send({ what: 'keep-ask', ask: { id, at: new Date(laptop.time).toISOString(), words: null, ...(url ? { kind: 'site', url, title: '' } : { kind: 'time', minutes: 15 }) } });
++  return {
++    ask,
++    myTime: async () => ((await send({ what: 'my-time' })).value as { asks: { ask: { id: string }; lapsed: boolean; answer: object | null }[] }).asks,
++    myAnswers: async () => ((await send({ what: 'view' })).value as { asks: { answer: string | null }[] }).asks.map((a) => a.answer),
++  };
++}
++const day = 24 * 60;
++const nobody = 'nobody answered, and nobody said no. You can ask again, or go and find them.';
++test('nobody answers: the next day the child may ask again, and reads that nobody answered', async () => {
++  const { laptop, alex } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  await laptop.boot();
++  const { ask, myTime, myAnswers } = childPages(laptop);
++  expect((await ask('monday')).ok).toBe(true);
++  expect(await myAnswers()).toEqual([null]);
++  await laptop.sleep(day);
++  expect((await ask('tuesday')).ok).toBe(true);
++  expect(await myTime()).toMatchObject([{ ask: { id: 'monday' }, lapsed: true, answer: null }, { ask: { id: 'tuesday' }, lapsed: false }]);
++  expect(await myAnswers()).toEqual([nobody, null]);
++  await laptop.sleep(2 * day); // not for ever: it would only say again and again that nobody came
++  expect((await myTime()).map((a) => a.ask.id)).toEqual(['tuesday']);
++});
++test('an ask that never left the laptop does not say that nobody answered it', async () => {
++  const { laptop, home, alex } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  await laptop.boot();
++  const { ask, myAnswers } = childPages(laptop);
++  home.net.online = false;
++  await ask('away');
++  await laptop.sleep(day);
++  expect((await ask('again')).ok).toBe(true);
++  expect(await myAnswers()).toEqual(['it did not reach your grown-ups in time. You can ask again, or go and find them.', null]);
++});
++test('the day turns at 04:00, so asking again after midnight is still the same ask', async () => {
++  const { laptop, alex } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  laptop.time = Date.parse('2026-12-08T23:50:00Z');
++  await laptop.boot();
++  const { ask } = childPages(laptop);
++  await ask('late');
++  await laptop.sleep(20);
++  expect(await ask('later')).toMatchObject({ ok: false, message: 'You have asked already. It is waiting for an answer.' });
++  await laptop.sleep(4 * 60);
++  expect((await ask('morning')).ok).toBe(true);
++});
++test('sites wait a week, five at a time, and never stop the child asking for more time', async () => {
++  const { laptop, home, alex } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  await laptop.boot();
++  const { ask, myTime } = childPages(laptop);
++  const site = (n: number): string => `https://site${n}.example/`;
++  for (let n = 1; n <= 5; n += 1) expect((await ask('site' + n, site(n))).ok).toBe(true);
++  expect(await ask('time0')).toMatchObject({ ok: true });
++  expect((await myTime()).map((a) => a.ask.id)).toEqual(['site1', 'site2', 'site3', 'site4', 'site5', 'time0']);
++  await laptop.sleep(6 * day);
++  expect(await ask('site6', site(6))).toMatchObject({ ok: false, message: 'A lot of questions are waiting already.' });
++  expect(await ask('same', site(1))).toMatchObject({ ok: false, message: 'You have asked already. It is waiting for an answer.' });
++  expect((await ask('time6')).ok).toBe(true);
++  await laptop.sleep(2 * day);
++  await home.family.cleanUp();
++  expect((await ask('site8', site(6))).ok).toBe(true);
++  expect((await ask('same8', site(1))).ok).toBe(true);
++  expect((await ask('time8')).ok).toBe(true);
++  // What has lapsed never pushes out what is still waiting.
++  expect((await myTime()).filter((a) => !a.lapsed).map((a) => a.ask.id)).toEqual(['site8', 'same8', 'time8']);
++  expect((await myTime()).filter((a) => a.lapsed).map((a) => a.ask.id)).toEqual(expect.arrayContaining(['site5', 'time6']));
++});
++test('a yes that comes after the ask has lapsed is still said, and shown', async () => {
++  const { laptop, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  const { ask, myAnswers } = childPages(laptop);
++  await ask('monday');
++  expect((await control()).asks[0]?.ask.id).toBe('monday');
++  await laptop.sleep(day);
++  expect(await myAnswers()).toEqual([nobody]);
++  await alex('answerAsk', { askId: 'monday', says: 'yes', note: 'Sorry, I was out', minutes: 15, open: null });
++  await laptop.pass(60);
++  expect(said(tab)).toContain('Alex said yes. Sorry, I was out');
++  expect(await myAnswers()).toEqual(['Alex said yes. Sorry, I was out']);
++});
+--- a/parent/src/child-now.ts
++++ b/parent/src/child-now.ts
+@@ -9,12 +9,13 @@
+ import { createPicker } from './sheets/pick-site.ts';
+ import { partsOf } from './sheets/session.ts';
+ import { stopsOf, type MinuteStop } from './strips.ts';
++import { sayWhen } from './times.ts';
+ import { drawLook } from './look.ts';
+ import { drawTold } from './told.ts';
+ import { readSite } from './typed-site.ts';
+ 
+ /** What this laptop holds, so the child can see it with home out of reach. `used` includes minutes not sent yet. */
+-export type ChildNow = Held & { /** By the server's clock. */ at: string; asks: readonly { ask: Ask; /** Has home got it? */ sent: boolean; answer: AskAnswer | null }[] };
++export type ChildNow = Held & { /** By the server's clock. */ at: string; asks: readonly { ask: Ask; /** Has home got it? */ sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed?: boolean }[] };
+ /** enforce/ hands these over. The page never calls checkIn: only the laptop's worker may say which rules it holds. */
+ export type MyControls = {
+   /** Only this laptop's own time can be spoken of here: a claim does not say which laptop. */
+@@ -176,11 +177,12 @@
+ 
+ /** What a grown-up decided and what is still being asked, by name, because a person decided it. */
+ function told(now: ChildNow, at: string, timeZone: string): Html | false {
+-  const asks = now.asks.map(({ ask, sent, answer }) => {
++  const asks = now.asks.map(({ ask, sent, answer, lapsed }) => {
+     const what = ask.kind === 'time' ? askWhat(ask.minutes) : new URL(ask.url).hostname.replace(/^www\./, '');
+-    const said = !answer ? (sent ? 'Your grown-ups have it. No answer yet? Go and ask them.' : 'Not sent yet. It goes when this laptop is back in touch with home. You can go and ask.')
++    const said = lapsed ? (sent ? 'Nobody answered, and nobody said no.' : 'It did not reach your grown-ups in time.') + ' You can ask again, or go and find them.'
++      : !answer ? (sent ? 'Your grown-ups have it. No answer yet? Go and ask them.' : 'Not sent yet. It goes when this laptop is back in touch with home. You can go and ask.')
+       : `${answer.by} said ${answer.says}.${answer.note ? ` “${answer.note}”` : ''}`;
+-    return html`<li data-key="${ask.id}"><p><b>You asked for ${what}</b> <small>${clockAt(ask.at, timeZone)}</small></p><p>${said}</p></li>`;
++    return html`<li data-key="${ask.id}"><p><b>You asked for ${what}</b> <small>${lapsed ? sayWhen(ask.at, Date.parse(at), timeZone) : clockAt(ask.at, timeZone)}</small></p><p>${said}</p></li>`;
+   });
+   const orders = [...now.orders].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map((o) => html`<li data-key="${o.id}"><p><b>${orderWords(o, timeZone, at)}</b> <small>${o.by}, ${clockAt(o.at, timeZone)}</small></p></li>`);
+   return asks.length + orders.length > 0 && html`<ul class="orders">${asks}${orders}</ul>`;
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -451,6 +451,22 @@
+   await shot(page, 'child-told');
+   await audit(page);
+ });
++await check('an ask nobody answered says so, with its day, and never says no', {
++  child: true, size: desktop, before: (h) => {
++    const held = h.childNow();
++    const time = (id: string, at: string) => ({ id, at, kind: 'time' as const, minutes: 15, words: null });
++    h.childNow = () => ({ ...held, asks: [{ ask: time('old', '2026-12-21T17:01:00Z'), sent: true, answer: null, lapsed: true }, { ask: time('away', '2026-12-21T17:02:00Z'), sent: false, answer: null, lapsed: true }, { ask: time('new', held.at), sent: true, answer: null, lapsed: false }] });
++  },
++}, async (page) => {
++  const asks = page.getByRole('region', { name: 'My time' }).locator('.orders li');
++  await asks.first().waitFor();
++  const [old, away, fresh] = await asks.allInnerTexts();
++  assert.match(old!, /yesterday at 17:01[^]*Nobody answered, and nobody said no\. You can ask again, or go and find them\./i);
++  assert.match(away!, /It did not reach your grown-ups in time\. You can ask again, or go and find them\./);
++  assert.match(fresh!, /Your grown-ups have it\. No answer yet\?/);
++  await shot(page, 'child-nobody-answered');
++  await audit(page);
++});
+ await check('what another child left half typed here is removed, and never shown', { child: true, size: desktop }, async (page) => {
+   const typed = async (): Promise<string> => { await page.reload(); await button(page, 'Ask for more time').click(); return sheet(page).getByLabel(/Why/).inputValue(); };
+   await page.evaluate(() => { localStorage.setItem('leftajar-half-typed', JSON.stringify({ deviceId: 'rowan-laptop', words: 'Juniper was horrid to me', site: '' })); });

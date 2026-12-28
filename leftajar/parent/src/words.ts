@@ -1,0 +1,49 @@
+import type { ShownGap } from '@leftajar/contract';
+
+export type Words = { short: string; long: string };
+
+/**
+ * The only words for a time with no picture, for parents and children alike. 'not-pictured' covers every page we leave
+ * out and must never say or hint which kind it was: that would tell a parent that a child had asked for help.
+ */
+export function gapWords(reason: ShownGap['reason']): Words {
+  switch (reason) {
+    case 'not-in-use': return { short: 'Not in use', long: 'The laptop was shut, locked or left alone.' };
+    case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks, Meet and Teams calls and help sites. A page still opening is missed too. Nobody is told which it was.' };
+    case 'other-app': return { short: 'Outside Chrome', long: 'No Chrome window was in use. It may have been the launcher, the view of all open windows, an empty desk or an Android app. We cannot picture those.' };
+    case 'failed': return { short: 'Did not work', long: 'The picture did not work. That is a fault of ours.' };
+    case 'no-room': return { short: 'Picture lost', long: 'This picture waited too long to be sent, or the laptop had no room left to keep it.' };
+    case 'no-word': return { short: 'No word', long: 'Nothing has come from the laptop. It may be shut, off, signed out, not on the home Wi-Fi or not running Leftajar, or our server at home was off. Pictures may still arrive.' };
+    default: throw new Error('No words for this gap: ' + String(reason satisfies never));
+  }
+}
+
+/**
+ * Under a picture whose page was not the one in front. The same words whatever was in front: naming a page left out
+ * beside the page behind it would point at it.
+ */
+export const elseInFront = 'Something else was in front';
+
+/**
+ * What the child is told, on the setup page and under their pictures. Each line must be true of this version.
+ * Read aloud: see test/notice.test.ts for how long it may be.
+ */
+export const notice = (keptDays: number | null): string[] => [
+  'This laptop takes a picture of your Chrome windows once a minute. It does this while you use it, homework too. Hiding our sign does not stop it.',
+  'The pictures show what you and your friends type, and your searches. The page\'s name and address are kept too.',
+  'Zoom calls are in the pictures too. They show everyone, and you if your camera is on.',
+  'It never turns on the camera or the microphone. It leaves out Meet and Teams calls. Other calls may be pictured, faces too.',
+  'Your grown-ups can see the pictures. So can you: click the Leftajar sign.',
+  'It leaves out banks, password pages, and help pages like Childline. Other help pages might be pictured. Nobody is told which page it was.',
+  'It leaves out most searches naming a help service. Other searches and AI chats are pictured.',
+  keptDays !== null && Number.isInteger(keptDays) && keptDays >= 1 && keptDays <= 30 ? `The pictures are kept for ${count(keptDays, 'day')}.` : 'The pictures are kept for some days. Ask how many.',
+  'A grown-up can keep some for longer. You can see who did.',
+  'Pictures miss a lot. Your grown-ups might not look at them all. If something is wrong or upsets you, tell a grown-up.',
+];
+
+/** When the page itself breaks. Leaving the last thing up would look like a quiet day. */
+export const pageBroke = 'This page has gone wrong, so do not trust what is not here. It is a fault of ours. Reload it to try again.';
+/** The same, for a child, who must not think it is their doing. The page puts the way to Childline under it. */
+export const myPageBroke = 'This page has gone wrong, and some things may be missing. It is our fault, not yours. Reload the page to try again.';
+
+export const count = (n: number, one: string, many = one + 's'): string => n + ' ' + (n === 1 ? one : many);

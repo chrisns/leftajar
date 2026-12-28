@@ -1,0 +1,24 @@
+diff --color -ru -x node_modules -x dist -x shots base/parent/test/control-browser.ts NP16/parent/test/control-browser.ts
+--- base/parent/test/control-browser.ts	2026-12-22
++++ NP16/parent/test/control-browser.ts	2026-12-23
+@@ -7,6 +7,7 @@
+ import { chromium, type Page } from 'playwright';
+ import { buildPage, buildPages } from '../scripts/build.ts';
+ import { funLeft, pretendHousehold, today, type Pretend } from './control-household.ts';
++import { minutes } from './household.ts';
+ import { withLaptop } from './control-laptop.ts';
+ import { serve } from './serve.ts';
+ 
+@@ -485,6 +486,12 @@
+   await gone(page);
+   await page.getByText(/You said: for school, “Making a castle for history”.*said afterwards/).waitFor();
+   assert.equal(funLeft(home, 'juniper'), before);
++});
++await check('a child with two laptops can only speak of this laptop\'s time', { child: true, size: desktop, before: (h) => { h.days['juniper']![today]!.push({ deviceId: 'juniper-old', name: 'Old laptop', minutes: minutes('07:00', 3, ['game']), gaps: [] }); } }, async (page) => {
++  // The other laptop's strip says what was counted, but has no button: a claim does not say which laptop.
++  await page.locator('section.strip[aria-label="From 07:00"] .told-under').waitFor();
++  const laptops = await page.getByRole('button', { name: /Say what this was/ }).evaluateAll((all) => all.map((b) => b.dataset['laptop']));
++  assert.deepEqual([...new Set(laptops)], ['juniper-laptop']);
+ });
+ await check('the child\'s page with home out of reach still shows the time this laptop knows', { child: true, size: desktop, before: (h) => { h.down = true; }, expect: /502/ }, async (page) => {
+   await page.getByRole('region', { name: 'My time' }).getByText('1 h 37 min').waitFor();

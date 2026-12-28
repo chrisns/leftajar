@@ -1,0 +1,280 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -77,12 +77,21 @@
+      ```
+ 4. Save.
+ 
++**Then block every other extension.** Another extension's own pages are never pictured, and a new one can bring in games or hide tabs.
++
++1. **Devices > Chrome > Apps & extensions > User app settings**, with `Trial` still chosen. Open **Allow/block mode**.
++2. For the Chrome Web Store choose **Block all apps, admin manages allowlist**. Save.
++3. If the school needs an extension, or homework must open without Wi-Fi (Google Docs Offline), add that one by ID under **Users & browsers** and allow it. Add nothing else.
++
++**Unproven** beside Leftajar: check in step 6 that it is still there, and on the trial that a document still opens with the Wi-Fi off if you need that.
++
+ What the laptop must end up with, for comparing in step 6:
+ 
+ | Policy | Value |
+ |---|---|
+ | `ExtensionSettings` | `{"ofkeiennfipdnckpebcdbkpaenmepclm": {"installation_mode": "force_installed", "update_url": "https://leftajar.example.com/update/trial/update.xml", "override_update_url": true, "toolbar_pin": "force_pinned"}}` |
+ | Leftajar's own `serverUrl` | `https://FAMILY_HOST` |
++| `ExtensionInstallBlocklist` | `["*"]`. Or, inside `ExtensionSettings`, `"*": {"installation_mode": "blocked"}` |
+ 
+ There may be other entries and fields as well.
+ 
+@@ -97,6 +106,8 @@
+ | Task manager | Block users from ending processes with the Chrome task manager | `TaskManagerEndProcessEnabled` | `false` | It could be stopped there |
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
++| Developer tools | Never allow use of built-in developer tools | `DeveloperToolsAvailability` | `2` | They can turn any page into one we do not picture. **Unproven** with Leftajar |
++| URL blocking, blocked addresses | `javascript://*` | `URLBlocklist` | `["javascript://*"]` | The same trick from a bookmark. **Unproven** |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
+ 
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+@@ -183,6 +194,12 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**Decide what the old account is for.** Leftajar does not run there. If it stays open, Family Link's limits still hold, but there are no pictures, and the parent page only says "No word". To shut it, first copy out what the child still wants. Then lock it in Family Link, or set its daily limit to the least it allows, on every Chromebook they use. Apps set to "Unlimited time" still open. Check on each laptop that it is shut: that is **unproven**.
++
++Do the same for any separate homework account. Never delete either, or take it out of the family group.
++
++**If the parent page says "No word" for an evening when you know the laptop was used,** look at the laptop. A **!** on the toolbar can mean Leftajar needs joining again. Ask before you assume: a flat battery looks the same.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -1,7 +1,7 @@
+ import type { DayView } from '@leftajar/contract';
+ import { html, type Html } from './html.ts';
+ import { picture } from './pictures.ts';
+-import { rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
++import { countWindows, rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
+ import { clock, duration, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+@@ -51,9 +51,10 @@
+       <span class="empty">${short}</span><time>${time}</time></button>`;
+   }
+   const { main, minute } = stop;
+-  const windows = minute.windows.length;
++  const { all, half } = countWindows(minute);
++  const note = [all > 1 && all + ' windows', half && 'half seen'].filter(Boolean).join(', ');
+   return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}">
+-    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${windows > 1 && html`<small>${windows} windows</small>`}</time></button>`;
++    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${note && html`<small>${note}</small>`}</time></button>`;
+ }
+ 
+ const drawBreak = (stop: GapStop, timeZone: string): Html =>--- a/parent/src/look.ts
++++ b/parent/src/look.ts
+@@ -27,9 +27,10 @@
+ 
+ /** Never lets a picture nobody has read pass for an empty one. */
+ function readingWords({ on, notReadYet, couldNotRead }: DayNotes['reading']): string {
+-  if (!on) return 'No computer reads the words in the pictures here. Only the messages copied from Google documents are listed. Look at the pictures for the rest.';
++  if (!on) return 'No computer reads the words in the pictures here. Only comments copied from Google documents are listed, not words typed into the document itself. Look at the pictures for the rest.';
+   const lines = [notReadYet > 0 && `${count(notReadYet, 'picture')} not read yet.`, couldNotRead > 0 && `${count(couldNotRead, 'picture')} could not be read.`].filter((l) => l !== false);
+-  return 'A computer at home reads the words in the pictures, and it misses some. Chat in games is not listed. ' + (lines.length > 0 ? lines.join(' ') : 'All of these have been read.');
++  return 'A computer at home reads the words in the pictures, and it misses some. ' + (lines.length > 0 ? lines.join(' ') : 'All of these have been read.')
++    + ' Chat in games is not listed, and nor are words typed into a document itself. Look at the pictures for those.';
+ }
+ 
+ /** The minute a picture belongs to, which is where the viewer stops. */--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -204,13 +204,16 @@
+     ${child.laptops.some((l) => l.picturesFailing) && html`<p class="alarm">Pictures are not working</p>`}${control?.time(child.childId)}</section>`;
+ }
+ 
+-function laptopLine(laptop: LaptopView, { newestVersion }: Output<'overview'>, now: number, zone: string): Html {
++export function laptopLine(laptop: LaptopView, { newestVersion }: Pick<Output<'overview'>, 'newestVersion'>, now: number, zone: string): Html {
+   const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
++  // A laptop that must join again cannot say so. Not an alarm: a holiday looks the same.
++  const quiet = lastHeardAt !== null && now - Date.parse(lastHeardAt) > 86_400_000;
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+     ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
+-      ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl></div>`;
++      ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl>
++    ${quiet && html`<p class="soft">Not heard from for over a day. If it has been used, look for a ! on its toolbar.</p>`}</div>`;
+ }--- a/parent/src/strips.ts
++++ b/parent/src/strips.ts
+@@ -22,6 +22,15 @@
+ };
+ export const seenIn = (m: Minute): Seen[] => m.windows.filter((w) => w.pictured);
+ export const picturesIn = (m: Minute): PictureRef[] => seenIn(m).map((w) => w.picture);
++/**
++ * Windows, not halves. The half of a split window that was not in use shares its window's number. That is so for every
++ * split window, whatever is in the other half, so saying it gives nothing away about the page.
++ */
++export function countWindows(m: Minute): { all: number; unseen: number; half: boolean } {
++  const pictured = new Set(seenIn(m).map((w) => w.source.windowId));
++  const all = new Set(m.windows.map((w) => w.source.windowId)).size;
++  return { all, unseen: all - pictured.size, half: m.windows.some((w) => !w.pictured && pictured.has(w.source.windowId)) };
++}
+ 
+ /** Everything in order. Gaps that touch and have one reason become one. */
+ export function stopsOf(laptop: LaptopDay): Stop[] {--- a/parent/src/style.css
++++ b/parent/src/style.css
+@@ -89,7 +89,8 @@
+ .page b { grid-area: 1 / 1; width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .frames { display: flex; gap: 4px; }
+ .frame { display: block; width: 9rem; flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }
+-.frame time { display: flex; justify-content: space-between; font-size: .8125rem; padding: 2px 2px 0; }
++.frame time { display: flex; justify-content: space-between; gap: 6px; font-size: .8125rem; padding: 2px 2px 0; }
++.frame time small { text-align: right; }
+ .group.gap .frame { width: 5.5rem; }
+ .empty { display: grid; place-content: center; text-align: center; height: 4.5rem; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }
+ .break { padding: 4px 12px; font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }--- a/parent/src/viewer.ts
++++ b/parent/src/viewer.ts
+@@ -1,7 +1,7 @@
+ import { readAddress, type Area, type DayView, type Minute } from '@leftajar/contract';
+ import { html, show, type Html } from './html.ts';
+ import { picture, type Pictures } from './pictures.ts';
+-import { seenIn, siteOf, stopsOf, type LaptopDay, type Stop } from './strips.ts';
++import { countWindows, seenIn, siteOf, stopsOf, type LaptopDay, type Stop } from './strips.ts';
+ import { clock, duration, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+@@ -131,10 +131,10 @@
+   return html`<div class="stage" data-key="gap"><div class="hole"><h2>${short}</h2><p>${clock(iso(stop.from), timeZone)} to ${clock(iso(stop.to), timeZone)}, ${duration(stop.to - stop.from)}</p><p>${long}</p></div></div><div class="about"></div>`;
+ }
+ 
+-function minuteView({ pictureId, close }: Showing, minute: Minute): Html {
++export function minuteView({ pictureId, close }: Pick<Showing, 'pictureId' | 'close'>, minute: Minute): Html {
+   const seen = seenIn(minute);
+   const alone = minute.windows.length === 1 ? seen[0] : seen.find((w) => w.picture.id === pictureId);
+-  const unseen = minute.windows.length - seen.length;
++  const { unseen, half } = countWindows(minute);
+   const several = minute.windows.length > 1;
+   return html`${alone
+     ? html`<div class="stage${close ? ' close' : ''}" data-key="one"><button class="one" data-zoom aria-label="${close ? 'Fit the screen' : 'Make it bigger'}">${picture(alone.picture.id, 'full', alone.page.title)}</button></div>`
+@@ -143,6 +143,7 @@
+       ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">Whole screen</button>${seen.map((w) =>
+         html`<button data-window="${w.picture.id}" aria-pressed="${String(w === alone)}">${w.page.title || siteOf(w.page.url)}</button>`)}</div>`}
+       ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
++      ${half && html`<p>A window was split in two. Only the half last clicked was pictured.</p>`}
+       ${minute.otherAppInFront && html`<p>${gapWords('other-app').long}</p>`}
+       ${!close && html`<p class="hint">${alone ? 'Tap the picture to make it bigger.' : 'Tap a window to see it alone.'}</p>`}
+     </div>`;--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -179,6 +179,31 @@
+   await button(page, 'Later').click();
+   await viewer(page).getByText(/Something outside Chrome was in use/).waitFor();
+ });
++await check('half of a split window is said to be half, and fits under a small picture', {
++  size: small,
++  before: (home) => {
++    for (const m of home.days.juniper![today]![0]!.minutes.slice(-9)) {
++      const [w] = m.windows;
++      const half = { pictured: false as const, source: { ...w!.source, front: false } };
++      m.windows = [w!, half, { pictured: false, source: { ...half.source, windowId: 99, area: { left: 683, top: 0, width: 683, height: 720 } } }];
++    }
++  },
++}, async (page) => {
++  const words = button(page, /^16:41, /).last().locator('time');
++  assert.equal((await words.textContent())!.replace(/\s+/g, ' ').trim(), '16:412 windows, half seen');
++  const fits = await words.evaluate((el) => {
++    const boxes = [...el.childNodes].map((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; });
++    return { wide: el.scrollWidth <= el.clientWidth + 1, apart: el.querySelector('small')!.getBoundingClientRect().left - boxes[0]![0]!.right > 4, lines: boxes.map((b) => new Set(b.map((c) => Math.round(c.top))).size) };
++  });
++  assert.deepEqual(fits, { wide: true, apart: true, lines: [1, 2] }); // the longest there is, on two short lines
++  await audit(page);
++  await shot(page, 'half-seen-strip', true);
++  await button(page, /^16:41, /).last().click();
++  await viewer(page).getByText('Only the half last clicked was pictured.').waitFor();
++  await viewer(page).getByText('1 other window: not pictured.').waitFor();
++  await audit(page);
++  await shot(page, 'half-seen-phone');
++});
+ await check('a picture on a desktop and on a phone turned sideways', { size: desktop }, async (page) => {
+   await button(page, /^16:12, /).click();
+   await shot(page, 'two-windows-desktop');--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -1,9 +1,11 @@
+ import { expect, test } from 'vitest';
+-import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
++import { createClient, DayNotes, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
++import { drawLook } from '../src/look.ts';
++import { laptopLine } from '../src/parent-page.ts';
+ import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
+-import { desktop } from '../src/viewer.ts';
++import { desktop, minuteView } from '../src/viewer.ts';
+ import { gapWords } from '../src/words.ts';
+ import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
+ 
+@@ -105,6 +107,69 @@
+   expect(desktop({ ...one!, screens: [], windows: [{ ...at(0, 0, true) }] }).text).not.toMatch(/NaN|Infinity/);
+ });
+ 
++/** One minute with these windows: [number, pictured]. The two halves of a split window share a number. The first is in use. */
++function minuteOf(...windows: [number, boolean][]): Day['laptops'][number]['minutes'][number] {
++  const [one] = minutes('10:00', 1, ['doc']);
++  const [w] = one!.windows;
++  if (!w?.pictured) throw new Error('nothing pictured');
++  return { ...one!, windows: windows.map(([windowId, pictured], i) => {
++    const source = { ...w.source, windowId, front: i === 0 };
++    return pictured ? { ...w, source, picture: { ...w.picture, id: w.picture.id + '-' + i } } : { pictured: false, source };
++  }) };
++}
++const viewed = (m: ReturnType<typeof minuteOf>): string => minuteView({ pictureId: null, close: false }, m).text;
++const inStrip = (m: ReturnType<typeof minuteOf>): string => /<time>.*?<\/time>/s.exec(drawDay(day(laptop([m])), { owner: 'x', showAll: true }).text)![0].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
++const split = 'A window was split in two. Only the half last clicked was pictured.';
++test('the half of a split window that was not pictured is said to be half, not another window', () => {
++  const m = minuteOf([1, true], [1, false]);
++  expect(viewed(m)).toContain(split);
++  expect(viewed(m)).not.toContain('other window');
++  expect(inStrip(m)).toBe('10:00 half seen');
++});
++test('a window left out beside a pictured one is still another window', () => {
++  const m = minuteOf([1, true], [2, false]);
++  expect(viewed(m)).toContain('1 other window: not pictured.');
++  expect(viewed(m)).not.toContain('split');
++  expect(inStrip(m)).toBe('10:00 2 windows');
++});
++test('a split window with both halves left out counts once, as an unsplit one does', () => {
++  const both = minuteOf([1, true], [2, false], [2, false]);
++  expect(viewed(both)).toContain('1 other window: not pictured.');
++  expect(viewed(both)).not.toContain('split');
++  expect(inStrip(both)).toBe('10:00 2 windows');
++});
++test('a split window beside another says both things', () => {
++  const m = minuteOf([1, true], [1, false], [2, true], [3, false]);
++  expect(viewed(m)).toContain(split);
++  expect(viewed(m)).toContain('1 other window: not pictured.');
++  expect(inStrip(m)).toBe('10:00 3 windows, half seen');
++});
++test('windows all pictured say nothing about halves', () => {
++  const m = minuteOf([1, true], [2, true]);
++  expect(viewed(m)).not.toMatch(/split|other window/);
++  expect(inStrip(m)).toBe('10:00 2 windows');
++  expect(inStrip(minuteOf([1, true]))).toBe('10:00');
++});
++
++const notesOf = (reading: DayNotes['reading'], more: Partial<DayNotes>): DayNotes => DayNotes.parse({ localDate: today, claims: [], answers: [], corrections: [], counted: [], messages: [], marks: [], suggestions: [], flags: [], toLookAt: [], notShown: [], words: { marked: [], topics: [] }, ...more, reading });
++test('the list of what to look at says that it does not cover words typed into a document', () => {
++  const [one] = minutes('10:00', 1, ['doc']);
++  const row = (why: string) => ({ toLookAt: [{ kind: 'the-rest' as const, why, deviceId: 'one', from: one!.at, to: one!.at, pictureIds: [] }] });
++  for (const more of [row('Rivers project, 12 pictures'), row('Volcano game, 12 pictures')]) for (const showRest of [true, false]) {
++    const said = (reading: DayNotes['reading']): string => { const drawn = drawLook(day(laptop([one!])), notesOf(reading, more), { owner: 'x', showRest }); return drawn ? drawn.text : ''; };
++    expect(said({ on: true, notReadYet: 0, couldNotRead: 0 })).toContain('Chat in games is not listed, and nor are words typed into a document itself. Look at the pictures for those.');
++    expect(said({ on: false, notReadYet: 0, couldNotRead: 0 })).toContain('Only comments copied from Google documents are listed, not words typed into the document itself.');
++  }
++});
++test('a laptop silent for a day says where to look, without an alarm, and one silent for less does not', () => {
++  const now = Date.parse('2026-12-22T16:42:00Z');
++  const line = (lastHeardAt: string | null): string => laptopLine({ deviceId: 'one', name: 'One', version: '0.2.0', lastHeardAt, lastPictureAt: null, waiting: 0, picturesFailing: false }, { newestVersion: null }, now, timeZone).text;
++  const said = 'Not heard from for over a day. If it has been used, look for a ! on its toolbar.';
++  expect(line('2026-12-21T16:41:00Z')).toContain(said);
++  expect(line('2026-12-21T16:41:00Z')).not.toContain('alarm');
++  for (const heard of ['2026-12-21T16:43:00Z', '2026-12-22T16:41:00Z', null]) expect(line(heard)).not.toContain(said);
++});
++
+ test('the pretend server keeps to the contract, and a child gets only their own day', async () => {
+   const home = pretendHousehold();
+   const call = createClient({ origin: 'http://test.invalid', token: laptopToken, fetch: home.fetch });

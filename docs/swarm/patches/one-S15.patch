@@ -1,0 +1,32 @@
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -143,6 +143,29 @@
+   ]);
+ });
+ 
++test('a small picture is written down too, and if that cannot be done no picture is handed over', async () => {
++  const { laptop, parent, dataDir, onInternalError } = await setUp();
++  const child = await laptop();
++  const window = shown();
++  const { id, small } = window.picture;
++  await child.call('sendMinute', minuteAt(start, [window]));
++  const sam = await parent('Sam');
++  for (const who of [sam, child]) expect(Buffer.from(await (await who.get(picturePath(id, 'small'))).arrayBuffer()).toString('base64')).toBe(small);
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  try {
++    const rows = all<{ who: string; did: string; child_id: string; detail: string }>(db, "SELECT who, did, child_id, detail FROM record WHERE did LIKE 'opened-%' ORDER BY seq");
++    expect(rows.map((r) => [r.who, r.did, r.child_id, r.detail])).toEqual([['Sam', 'opened-small', 'juniper', id], [child.deviceId, 'opened-small', 'juniper', id]]);
++    db.exec("CREATE TRIGGER cannot_write BEFORE INSERT ON record BEGIN SELECT RAISE(ABORT, 'cannot write it down'); END");
++  } finally { db.close(); }
++  for (const who of [sam, child]) for (const size of ['small', 'full'] as const) {
++    const refused = await who.get(picturePath(id, size));
++    expect(refused.status, size).toBe(500);
++    expect(await refused.json(), size).toEqual({ error: { code: 'internal', message: 'Something went wrong' } });
++  }
++  expect(onInternalError.mock.calls.map(([error]) => (error as Error).message)).toEqual(Array(4).fill('cannot write it down'));
++  onInternalError.mockClear(); // Meant to happen.
++});
++
+ test('the overview says when each laptop was last heard from', async () => {
+   const { laptop, parent, clock } = await setUp();
+   const child = await laptop();

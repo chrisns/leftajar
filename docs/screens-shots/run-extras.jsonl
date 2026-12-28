@@ -1,0 +1,30 @@
+{"t":"+1:31:06.800","minute":"+091","name":"split-doc-active-help-beside","did":"split"}
+{"t":"+1:31:35.597","minute":"+091","worker":"2C3A72"}
+{"t":"+1:32:06.711","minute":"+092","name":"split-help-active","did":"split"}
+{"t":"+1:32:35.520","minute":"+092","worker":"2C3A72"}
+{"t":"+1:33:05.709","minute":"+093","name":"full-screen","did":"1280x665 true"}
+{"t":"+1:33:35.607","minute":"+093","worker":"9E17D8"}
+{"t":"+1:34:05.239","minute":"+094","name":"launcher-open","did":""}
+{"t":"+1:34:35.623","minute":"+094","worker":"D952A2"}
+{"t":"+1:35:10.701","minute":"+095","name":"snapped-side-by-side","did":""}
+{"t":"+1:35:35.660","minute":"+095","worker":"60DDD9"}
+{"t":"+1:36:06.015","minute":"+096","name":"home-stopped","did":"answers: nobody"}
+{"t":"+1:36:35.552","minute":"+096","worker":"60DDD9"}
+{"t":"+1:37:03.001","minute":"+097","name":"away-and-killed-while-taking","did":"plain"}
+{"t":"+1:37:31.048","minute":"+097","half":"+1:37:30.594\npids 9845\n+1:37:30.928\n"}
+{"t":"+1:37:35.776","minute":"+097","worker":"asleep"}
+{"t":"+1:38:03.001","minute":"+098","name":"away-plain","did":"plain"}
+{"t":"+1:38:35.528","minute":"+098","worker":"54AB6D"}
+{"t":"+1:39:07.268","minute":"+099","name":"away-toolbar-page","did":"Pictures are on\n\n2 pictures are waiting to be sent.\n\nSee all my pictures\n\n+098 Rivers project - Google Docs\n+096 Rivers project - Google Docs"}
+{"t":"+1:39:35.743","minute":"+099","worker":"54AB6D"}
+{"t":"+1:40:06.008","minute":"+100","name":"home-back","did":"answers: 200"}
+{"t":"+1:40:35.550","minute":"+100","worker":"A02559"}
+{"t":"+1:41:03.001","minute":"+101","name":"home-back-2","did":"plain"}
+{"t":"+1:41:30.201","minute":"+101","half":"then kill at 45"}
+{"t":"+1:41:35.836","minute":"+101","worker":"CFFE1C"}
+{"t":"+1:41:46.842","killedBetween":"+1:41:46.338\npids 10038\n+1:41:46.657\n"}
+{"t":"+1:42:03.002","minute":"+102","name":"after-kill-between","did":"plain"}
+{"t":"+1:42:35.618","minute":"+102","worker":"21D674"}
+{"t":"+1:43:20.165","minute":"+103","name":"sign-after-settings","did":"looked"}
+{"t":"+1:43:35.508","minute":"+103","worker":"E78C97"}
+{"t":"+1:43:46.002","done":true}

@@ -1,0 +1,26 @@
+{
+  "timeZone": "Europe/London",
+  "keptDays": 7,
+  "parents": [
+    {
+      "name": "Alex",
+      "passphraseHash": "made with admin.mjs passphrase: README.md has the whole command"
+    },
+    {
+      "name": "Sam",
+      "passphraseHash": "made with admin.mjs passphrase: README.md has the whole command"
+    }
+  ],
+  "children": [
+    {
+      "childId": "child-1",
+      "name": "Juniper",
+      "updates": "child-1"
+    },
+    {
+      "childId": "child-2",
+      "name": "Rowan",
+      "updates": "child-2"
+    }
+  ]
+}

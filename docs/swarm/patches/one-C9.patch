@@ -1,0 +1,142 @@
+--- a/contract/test/every-shape.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/contract/test/every-shape.ts	2026-12-22
+@@ -0,0 +1,46 @@
++import type * as z from 'zod';
++
++/** Tried at every string and number. Those a schema takes are used, so one that is made looser is found out. Two moments, because a gap must end after it starts. */
++const strings = [
++  '2026-12-08T17:00:00Z', '2026-12-08T17:05:00Z', '2026-12-08', '0.1.0', 'castles_1-A', 'https://docs.example/document/d/castles/edit',
++  '', ' ', 'two words', 'Zoë 🏰', 'x'.repeat(31), 'x'.repeat(32), 'x'.repeat(64), 'x'.repeat(65), 'x'.repeat(300), 'x'.repeat(301),
++  '2026-12-08T17:00:00+01:00', '2026-12-08T17:00', '0', '1.2.3.4', '1.2.3.4.5', '70000', '1.0-beta', 'data:text/plain,x', 'https://docs.example/find?q=castles',
++];
++const numbers = [0, 1, 7, 1366, -1, -1366, 0.5, 1e9];
++
++/**
++ * Examples of everything a schema allows, changing one thing at a time: each choice, null where null is allowed, and with
++ * and without each optional field. The first is a plain one. Throws rather than leave out something it does not know.
++ */
++export function everyShape(schema: z.ZodType): unknown[] {
++  const inside = (inner: z.core.$ZodType): unknown[] => everyShape(inner as z.ZodType);
++  const allowed = (values: unknown[]): unknown[] => values.filter((value) => schema.safeParse(value).success);
++  const { def } = (schema as unknown as z.core.$ZodTypes)._zod;
++  const found = ((): unknown[] => {
++    switch (def.type) {
++      case 'string': return allowed(strings);
++      case 'number': return allowed(numbers);
++      case 'boolean': return [true, false];
++      case 'literal': return [...def.values];
++      case 'enum': return Object.values(def.entries);
++      case 'nullable': return [...inside(def.innerType), null];
++      case 'optional': return [...inside(def.innerType), undefined];
++      case 'union': return def.options.flatMap(inside);
++      case 'array': {
++        const items = inside(def.element);
++        return allowed([...items.map((item) => [item]), [], items]);
++      }
++      case 'object': {
++        const fields = Object.entries(def.shape).map(([name, inner]) => [name, inside(inner)] as const);
++        const changes = (from: object): object[] => fields.flatMap(([name, values]) => values.map((value) => ({ ...from, [name]: value })));
++        const first = Object.fromEntries(fields.map(([name, values]) => [name, values[0]]));
++        // The first may break a rule about two fields together, such as a gap that ends as it starts.
++        const plain = [first, ...changes(first)].find((value) => schema.safeParse(value).success);
++        return plain ? [plain, ...allowed(changes(plain))] : [];
++      }
++      default: throw new Error(`everyShape() does not know '${def.type}' yet. Add it.`);
++    }
++  })();
++  if (found.length === 0) throw new Error(`everyShape() has no example of this ${def.type}. Add one to its lists.`);
++  return found;
++}
+--- a/contract/test/wire/0.1.0.schemas.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/contract/test/wire/0.1.0.schemas.ts	2026-12-22
+@@ -0,0 +1,48 @@
++import * as z from 'zod';
++
++/**
++ * How version 0.1.0 of the extension reads each reply. NEVER EDIT THIS AFTER 0.1.0 HAS BEEN RELEASED, and never import it
++ * outside the tests. It is a plain copy, and imports nothing of ours, so that a change in contract/src cannot change it too.
++ */
++const Id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
++const Instant = z.iso.datetime();
++const LocalDate = z.iso.date();
++const ShortText = z.string().trim().min(1).max(300);
++const Count = z.number().int().min(0);
++const Version = z.string()
++  .regex(/^(0|[1-9]\d{0,4})(\.(0|[1-9]\d{0,4})){0,3}$/)
++  .refine((v) => v.split('.').every((part) => Number(part) <= 65_535))
++  .refine((v) => v.split('.').some((part) => part !== '0'));
++
++function reportableUrl(url: string): string | null {
++  try {
++    const parsed = new URL(url.startsWith('blob:') ? url.slice(5) : url);
++    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? (parsed.origin + parsed.pathname).slice(0, 2000) : null;
++  } catch { return null; }
++}
++const Page = z.object({ url: z.string().refine((url) => reportableUrl(url) === url), title: z.string().max(300) });
++
++const Area = z.object({ left: z.number().int(), top: z.number().int(), width: Count, height: Count });
++const Source = z.object({ kind: z.literal('window'), windowId: z.number().int(), area: Area, front: z.boolean() });
++const Window = z.discriminatedUnion('pictured', [
++  z.object({ pictured: z.literal(true), source: Source, page: Page, picture: z.object({ id: Id, takenAt: Instant, hasSmall: z.boolean() }) }),
++  z.object({ pictured: z.literal(false), source: Source }),
++]);
++const Minute = z.object({ id: Id, at: Instant, screens: z.array(Area).max(8), windows: z.array(Window).min(1).max(50), otherAppInFront: z.boolean() });
++const ShownGap = z.object({
++  from: Instant, to: Instant, reason: z.enum(['not-in-use', 'not-pictured', 'other-app', 'failed', 'no-room', 'no-word']),
++}).refine((gap) => Date.parse(gap.from) < Date.parse(gap.to));
++
++export const replies: Record<string, z.ZodType> = {
++  pair: z.object({
++    deviceId: Id, token: z.string().min(32), childName: ShortText, keptDays: Count,
++    childId: Id.optional(), serverTime: Instant.optional(), timeZone: ShortText.optional(),
++  }),
++  heartbeat: z.object({ serverTime: Instant, newestVersion: Version.nullable(), keptDays: Count, timeZone: ShortText.optional() }),
++  sendMinute: z.object({}),
++  sendGaps: z.object({}),
++  myDay: z.object({
++    childName: ShortText, localDate: LocalDate, today: LocalDate, days: z.array(LocalDate), timeZone: z.string(), keptDays: Count,
++    laptops: z.array(z.object({ deviceId: Id, name: ShortText, minutes: z.array(Minute), gaps: z.array(ShownGap) })),
++  }),
++};
+--- a/contract/test/wire.test.ts	2026-12-22
++++ b/contract/test/wire.test.ts	2026-12-22
+@@ -1,14 +1,17 @@
+ import { readdirSync, readFileSync } from 'node:fs';
+ import { expect, test } from 'vitest';
++import type * as z from 'zod';
+ import { isNewer, routes, type RouteName } from '../src/index.ts';
++import { everyShape } from './every-shape.ts';
+ 
+ /**
+  * What each released version of the extension sends, and what it must be able to read. Laptops update late, so a new
+- * server meets old ones. Never edit a file here after its release: add one for the new version.
++ * server meets old ones. Never edit a file here after its release: add two for the new version, <version>.json for what goes
++ * over the wire and <version>.schemas.ts for how that version reads each reply.
+  */
+ type Wire = { laptopSends: Record<string, unknown>; serverReplies: Record<string, unknown> };
+ const directory = new URL('wire/', import.meta.url);
+-const oldestFirst = readdirSync(directory).sort((a, b) => (isNewer(a.replace('.json', ''), b.replace('.json', '')) ? 1 : -1));
++const oldestFirst = readdirSync(directory).filter((file) => file.endsWith('.json')).sort((a, b) => (isNewer(a.replace('.json', ''), b.replace('.json', '')) ? 1 : -1));
+ const versions = oldestFirst.map((file) => ({ file, wire: JSON.parse(readFileSync(new URL(file, directory), 'utf8')) as Wire }));
+ const known = (name: string) => routes[name as RouteName];
+ 
+@@ -33,4 +36,19 @@
+ test.each(versions)('$file: a reply with new fields can still be read, and they are dropped', ({ wire }) => {
+   for (const [name, reply] of Object.entries(wire.serverReplies)) expect(known(name).output.parse(fromTheFuture(reply)), name).toEqual(reply);
+   for (const [name, sent] of Object.entries(wire.laptopSends)) expect(known(name).input.parse(fromTheFuture(sent)), name).toEqual(known(name).input.parse(sent));
++});
++
++/** Parsing the old reply with today's schema, as above, cannot show this. It is the old laptop that has to read the new reply. */
++test.each(versions)('$file: that version can read every reply today\'s server may send', async ({ file, wire }) => {
++  const version = file.replace('.json', '');
++  const { replies } = await import(`./wire/${version}.schemas.ts`) as { replies: Record<string, z.ZodType> };
++  expect(Object.keys(replies).sort()).toEqual(Object.keys(wire.serverReplies).sort());
++  for (const [name, asRead] of Object.entries(replies)) {
++    expect(asRead.parse(wire.serverReplies[name]), name).toEqual(wire.serverReplies[name]);
++    for (const reply of everyShape(known(name).output)) {
++      const sent: unknown = JSON.parse(JSON.stringify(reply));
++      const read = asRead.safeParse(fromTheFuture(sent));
++      if (!read.success) throw new Error(`${version} cannot read this ${name} reply: ${JSON.stringify(read.error.issues)}\n${JSON.stringify(sent).slice(0, 2000)}`);
++    }
++  }
+ });

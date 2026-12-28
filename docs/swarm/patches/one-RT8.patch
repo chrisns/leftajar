@@ -1,0 +1,114 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -28,7 +28,14 @@
+    ```
+    It runs every test first, some of them in a real browser, so allow a quarter of an hour. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
+ 5. **Put both servers up.** Follow `deploy/README.md`. Set them up with a made-up child in the household file whose `updates` is `trial`. Copy what is inside `release/staged` to the releases folder that both servers read.
++   - **Give each parent their own name and passphrase** in the household file, so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the only lock on the pictures.
+ 6. **Check from a phone on mobile data.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`. A sign-in page or an error means Chrome will fail too.
++7. **Check that strangers cannot reach the family server.** It is for home only: never forward a port on the router to it, and never put it through a tunnel. Pictures taken away from home wait on the laptop. To check, find the home's internet address on the router's own page. Then, on a computer using a phone's hotspot, with the home Wi-Fi off:
++   ```sh
++   curl -m 10 --resolve "FAMILY_HOST:443:HOME_ADDRESS" https://FAMILY_HOST/health
++   ```
++   You should see an error. **If it says `ok`, stop:** the router is letting strangers in. Try it on the home Wi-Fi as well, with the server's own home number for `HOME_ADDRESS`: that should say `ok`, which shows you typed it right. If the server has a public IPv6 address of its own, try that too, in square brackets, from a network that has IPv6. If you have a guest Wi-Fi, the family address should not open on it either.
++8. **Protect the domain name.** Turn on two-step sign-in and automatic renewal for the account it was bought from, and two-step sign-in for Cloudflare. Whoever controls the name can pose as the family server and be sent the pictures.
+ 
+ ## 1. Turn automatic licensing off
+ 
+@@ -143,9 +150,9 @@
+ 
+ ## 7. Join the laptop
+ 
+-The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
++The laptop must be on the home Wi-Fi.
+ 
+-1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
++1. On your phone, at home, open `https://FAMILY_HOST` and save it as a bookmark. Always open it from there. Sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+@@ -197,6 +204,17 @@
+ 6. Go on from step 5.
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++
++## If a passphrase may be known, or a parent's phone is lost
++
++Do all of it, in order. A new passphrase alone does not stop a laptop that a stranger has joined, and that laptop can see the child's pictures.
++
++1. Make a new passphrase for that parent, put its hash in the household file, apply it and restart the family server, as `deploy/README.md` says. They are now signed out everywhere.
++2. Wait ten minutes, so that any joining code already made has run out.
++3. List the laptops with `node admin.mjs laptops`, run as `deploy/README.md` shows. Use `remove-laptop <id>` on any you cannot point to. If in doubt, remove them all and join your own again, each to the same child. Pictures waiting on your own laptops are kept.
++4. Read `node admin.mjs record`. It shows who signed in, what was opened, and which laptops joined and when.
++
++"Too many tries" when you have made none may be somebody else guessing. Wait ten minutes and try again.
+ 
+ ## Backing out
+ 
+--- a/server/src/http.ts
++++ b/server/src/http.ts
+@@ -14,6 +14,8 @@
+     const response = await options.fetch(request);
+     // There can be two cookies, and an object would keep only the last.
+     outgoing.writeHead(response.status, { ...Object.fromEntries(response.headers), ...(response.headers.has('set-cookie') ? { 'set-cookie': response.headers.getSetCookie() } : {}) });
++    // A body we refused unread would sit in the connection, and the next call on it would hang and then fail.
++    if (!incoming.complete) { incoming.removeAllListeners('data'); incoming.resume(); }
+     // Everything we send is already in memory.
+     outgoing.end(incoming.method === 'HEAD' ? undefined : new Uint8Array(await response.arrayBuffer()));
+   }
+--- a/server/test/http.test.ts
++++ b/server/test/http.test.ts
+@@ -0,0 +1,53 @@
++import { once } from 'node:events';
++import { connect } from 'node:net';
++import { expect, onTestFinished, test } from 'vitest';
++import { setUp } from './helpers.ts';
++
++/** One connection, kept open and used again, as Traefik does. fetch() hides that. */
++async function connection(origin: string): Promise<(message: string, body?: Buffer) => Promise<string>> {
++  const socket = connect(Number(new URL(origin).port), '127.0.0.1');
++  onTestFinished(() => { socket.destroy(); });
++  let got = '';
++  socket.on('data', (chunk: Buffer) => { got += chunk.toString('latin1'); });
++  await once(socket, 'connect');
++  return async (message, body = Buffer.alloc(0)) => {
++    got = '';
++    socket.write(`${message} HTTP/1.1\r\nhost: server.test\r\ncontent-type: application/json\r\nauthorization: Bearer made-up\r\ncontent-length: ${body.length}\r\n\r\n`);
++    socket.write(body);
++    const deadline = Date.now() + 2000;
++    while (!got.includes('\r\n\r\n') && Date.now() < deadline) await new Promise((resolve) => setTimeout(resolve, 10));
++    return got.split('\r\n')[0]! || 'no answer';
++  };
++}
++
++test('a body refused unread does not hold up the next call on the same connection', async () => {
++  const { origin, publicOrigin } = await setUp();
++  for (const size of [30_000, 300_000, 1_000_000, 4_000_000]) {
++    const body = Buffer.alloc(size, 'x');
++    for (const [server, path, refusal, next] of [
++      [origin, '/api/signIn', '400 Bad Request', '/health'], // Too big.
++      [origin, '/api/sendMinute', '401 Unauthorized', '/health'], // Nobody we know.
++      [publicOrigin, '/update/update.xml', '405 Method Not Allowed', '/update/update.xml'],
++    ] as const) {
++      const ask = await connection(server);
++      const about = `${path}, ${size} bytes`;
++      expect(await ask('POST ' + path, body), about).toBe('HTTP/1.1 ' + refusal);
++      expect(await ask('GET ' + next), 'after ' + about).toBe(next === '/health' ? 'HTTP/1.1 200 OK' : 'HTTP/1.1 404 Not Found');
++    }
++  }
++});
++
++test('uploads cut off half way do no harm', async () => {
++  const { origin } = await setUp(); // It also checks that nothing was reported as our own fault.
++  await Promise.all(['/api/signIn', '/api/sendMinute', '/health'].flatMap((path) => [10_000, 1_000_000].map(async (size) => {
++    const socket = connect(Number(new URL(origin).port), '127.0.0.1');
++    socket.on('error', () => undefined);
++    await once(socket, 'connect');
++    socket.write(`POST ${path} HTTP/1.1\r\nhost: server.test\r\ncontent-type: application/json\r\ncontent-length: ${size}\r\n\r\n`);
++    socket.write(Buffer.alloc(size / 2, 'x'));
++    await new Promise((resolve) => setTimeout(resolve, 50));
++    socket.destroy();
++    await once(socket, 'close');
++  })));
++  expect((await fetch(origin + '/health')).status).toBe(200);
++});

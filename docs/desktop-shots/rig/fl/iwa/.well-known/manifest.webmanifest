@@ -1,0 +1,28 @@
+{
+ "name": "Leftajar screen pictures",
+ "short_name": "Leftajar",
+ "version": "0.0.2",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "icons": [
+  {
+   "src": "/icon.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "permissions_policy": {
+  "cross-origin-isolated": [
+   "self"
+  ],
+  "display-capture": [
+   "self"
+  ],
+  "all-screens-capture": [
+   "self"
+  ]
+ }
+}

@@ -1,0 +1,816 @@
+{
+"about": "Cases for docs/spec/9.md, the notice and the child's page. Made by a script on 23 December 2026. \"row\" is a row of 9.md. A key such as \"fails\" stands for the sentence of that name under \"words\". An answer in capitals waits for a project decision or another design: do not test it yet.",
+"words": {
+ "canSee": "Your grown-ups can see the pictures. So can you.",
+ "cannotSeeNew": "Your grown-ups cannot see new ones just now. If something is wrong, please tell one.",
+ "loading": "One moment",
+ "slow": "Home is slow to answer. It is not your fault.",
+ "fails": "We cannot get your pictures right now. It is not your fault.",
+ "failsOtherDay": "We cannot get that day right now. It is not your fault. This is still {day on show}.",
+ "forgotten": "Home has forgotten this laptop. It is not your fault. It still takes pictures. Please get a grown-up.",
+ "newestWaiting": "These are the newest ones still waiting to go home.",
+ "notSent": "Not sent home yet",
+ "noneYetToday": "No pictures yet today.",
+ "openAnother": "This page is never pictured. Open another page for two minutes, then come back.",
+ "noneThisDay": "No pictures on this day.",
+ "noneWaitingHere": "This laptop has none waiting from this day. Home may have some.",
+ "dayGone": "The pictures from this day have gone.",
+ "noBlame": "A gap does not mean you did anything wrong.",
+ "pageBroke": "This page has gone wrong, and some things may be missing. It is our fault, not yours. Reload the page to try again.",
+ "childline": "Want to talk to someone else? Call Childline on 0800 1111. It is free.",
+ "childlineButton": "Go to Childline",
+ "useTheButton": "Use this button. A search might still be seen. Chrome may still list your visit in its History.",
+ "timeUnsure": "We cannot show your time right now. It is not your fault.",
+ "askedAlready": "You have asked already. It is waiting for an answer.",
+ "tooManyAsks": "A lot of questions are waiting already.",
+ "maybeLost": "This may not have got through."
+},
+"facts": {
+ "A": {
+  "means": "a picture once a minute, homework too",
+  "lookFor": "once a minute.*homework too"
+ },
+ "B": {
+  "means": "it goes on when the sign is hidden",
+  "lookFor": "sign does not stop it|even when our sign is hidden"
+ },
+ "C": {
+  "means": "what they and their friends type",
+  "lookFor": "(you and your friends type|what you type.*friends type)"
+ },
+ "D": {
+  "means": "what they search for",
+  "lookFor": "your searches|what you search for"
+ },
+ "E": {
+  "means": "names and addresses of pages are kept",
+  "lookFor": "name and address"
+ },
+ "F": {
+  "means": "why",
+  "lookFor": "want to help if someone is unkind"
+ },
+ "G": {
+  "means": "grown-ups can see them, so can they, by the sign",
+  "lookFor": "grown-ups can see the pictures\\. So can you.*Leftajar sign"
+ },
+ "H": {
+  "means": "never the camera or microphone",
+  "lookFor": "never turns on the camera or the microphone"
+ },
+ "I": {
+  "means": "calls: which are left out, and that others may be pictured",
+  "lookFor": "leaves out Meet, Teams and Zoom.*Other calls (may|might) be pictured, faces too"
+ },
+ "J": {
+  "means": "help pages and searches for their names are left out",
+  "lookFor": "leaves out help pages like Childline, and searches for their names"
+ },
+ "K": {
+  "means": "other help pages might be pictured",
+  "lookFor": "Other help pages.*might be pictured"
+ },
+ "L": {
+  "means": "banks, and pages asking for a password, are left out",
+  "lookFor": "leaves out banks, and pages asking for passwords"
+ },
+ "M": {
+  "means": "nobody is told which page was left out",
+  "lookFor": "Nobody is told which page"
+ },
+ "N": {
+  "means": "pictures miss a lot, and grown-ups do not see them all",
+  "lookFor": "miss a lot\\. Your grown-ups do not (see|look at) them all"
+ },
+ "O": {
+  "means": "tell a grown-up if something is wrong",
+  "lookFor": "something is wrong.*tell a grown-up"
+ },
+ "P": {
+  "means": "they will not lose the laptop for telling",
+  "lookFor": "not lose the laptop for telling"
+ },
+ "Q": {
+  "means": "how many days",
+  "lookFor": "(kept for (\\d+ days?|some days))"
+ },
+ "R": {
+  "means": "one may be kept longer, and they will be told",
+  "lookFor": "one for longer, we will tell you"
+ },
+ "S": {
+  "means": "fun minutes are counted if there are limits, and homework sites do not use them",
+  "lookFor": "If there are limits, it counts your minutes of fun\\. Homework sites do not use them"
+ },
+ "T": {
+  "means": "what shuts, and that a warning usually comes first",
+  "lookFor": "fun pages shut.*usually get a warning"
+ },
+ "U": {
+  "means": "help pages we know are never counted or shut",
+  "lookFor": "Help pages we know, like Childline, are never counted or shut"
+ },
+ "V": {
+  "means": "comments in documents are copied",
+  "lookFor": "copies the comments"
+ },
+ "W": {
+  "means": "a computer at home reads words in the pictures",
+  "lookFor": "computer at home reads the words"
+ },
+ "X": {
+  "means": "grown-ups can search those words, and the child sees the searches",
+  "lookFor": "can search those words\\. You can see"
+ }
+},
+"neverInTheList": [
+ "does not look at you",
+ "all of them",
+ "blocked",
+ "monitor",
+ "flagged",
+ "screenshot",
+ "caught",
+ "secret",
+ "keep you safe",
+ "Help pages never shut"
+],
+"listLines": [
+ {
+  "facts": [
+   "A",
+   "B"
+  ],
+  "onlyWhen": null,
+  "words": "This laptop takes a picture of your Chrome windows once a minute. It does this while you use it, homework too. Hiding our sign does not stop it."
+ },
+ {
+  "facts": [
+   "F"
+  ],
+  "onlyWhen": null,
+  "words": "Your grown-ups want to help if someone is unkind. They also want to see homework and fun. Both are fine."
+ },
+ {
+  "facts": [
+   "C",
+   "D",
+   "E"
+  ],
+  "onlyWhen": null,
+  "words": "The pictures show what you and your friends type, and your searches. We keep each page's name and address."
+ },
+ {
+  "facts": [
+   "V"
+  ],
+  "onlyWhen": "copying",
+  "words": "It copies the comments showing in Google documents. Your grown-ups can read them. It does not copy one you have not sent yet."
+ },
+ {
+  "facts": [
+   "W"
+  ],
+  "onlyWhen": "reading",
+  "words": "A computer at home reads the words in the pictures. It does not send them to anybody else."
+ },
+ {
+  "facts": [
+   "X"
+  ],
+  "onlyWhen": "searching",
+  "words": "Your grown-ups can search those words. You can see what they search for."
+ },
+ {
+  "facts": [
+   "G"
+  ],
+  "onlyWhen": null,
+  "words": "Your grown-ups can see the pictures. So can you: click the Leftajar sign."
+ },
+ {
+  "facts": [
+   "H",
+   "I"
+  ],
+  "onlyWhen": null,
+  "words": "It never turns on the camera or the microphone. It leaves out Meet, Teams and Zoom. Other calls may be pictured, faces too."
+ },
+ {
+  "facts": [
+   "J",
+   "K"
+  ],
+  "onlyWhen": null,
+  "words": "It leaves out help pages like Childline, and searches for their names. Other help pages might be pictured."
+ },
+ {
+  "facts": [
+   "L",
+   "M"
+  ],
+  "onlyWhen": null,
+  "words": "It leaves out banks, and pages asking for passwords or card numbers. Nobody is told which page was left out."
+ },
+ {
+  "facts": [
+   "Q"
+  ],
+  "onlyWhen": null,
+  "words": "{days}"
+ },
+ {
+  "facts": [
+   "R"
+  ],
+  "onlyWhen": "keepBuilt",
+  "words": "If we need one for longer, we will tell you."
+ },
+ {
+  "facts": [
+   "S",
+   "T"
+  ],
+  "onlyWhen": "limitsBuilt",
+  "words": "If there are limits, it counts your minutes of fun. Homework sites do not use them up. Then fun pages shut when time is gone, or it is late. Homework may shut at night too. You usually get a warning first."
+ },
+ {
+  "facts": [
+   "U"
+  ],
+  "onlyWhen": "limitsBuilt",
+  "words": "Help pages we know, like Childline, are never counted or shut."
+ },
+ {
+  "facts": [
+   "N",
+   "O"
+  ],
+  "onlyWhen": null,
+  "words": "Pictures miss a lot. Your grown-ups do not see them all. If something is wrong, tell a grown-up."
+ },
+ {
+  "facts": [
+   "P"
+  ],
+  "onlyWhen": "bothPromise",
+  "words": "You will not lose the laptop for telling."
+ }
+],
+"tables": {
+"start": [
+  {"id":"A1.1","row":"A1","input":{"join":false,"child":"pretend","listRead":false,"canSayWhat":false},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.2","row":"A1","input":{"join":false,"child":"pretend","listRead":false,"canSayWhat":true},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.3","row":"A1","input":{"join":false,"child":"pretend","listRead":true,"canSayWhat":false},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.4","row":"A1","input":{"join":false,"child":"pretend","listRead":true,"canSayWhat":true},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.5","row":"A1","input":{"join":false,"child":"real","listRead":false,"canSayWhat":false},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.6","row":"A1","input":{"join":false,"child":"real","listRead":false,"canSayWhat":true},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.7","row":"A1","input":{"join":false,"child":"real","listRead":true,"canSayWhat":false},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A1.8","row":"A1","input":{"join":false,"child":"real","listRead":true,"canSayWhat":true},"expected":{"pictures":false,"promiseKept":true}},
+  {"id":"A2.1","row":"A2","input":{"join":true,"child":"pretend","listRead":false,"canSayWhat":false},"expected":{"pictures":true,"promiseKept":true}},
+  {"id":"A2.2","row":"A2","input":{"join":true,"child":"pretend","listRead":false,"canSayWhat":true},"expected":{"pictures":true,"promiseKept":true}},
+  {"id":"A2.3","row":"A2","input":{"join":true,"child":"pretend","listRead":true,"canSayWhat":false},"expected":{"pictures":true,"promiseKept":true}},
+  {"id":"A2.4","row":"A2","input":{"join":true,"child":"pretend","listRead":true,"canSayWhat":true},"expected":{"pictures":true,"promiseKept":true}},
+  {"id":"A4.1","row":"A4","input":{"join":true,"child":"real","listRead":false,"canSayWhat":false},"expected":{"pictures":true,"promiseKept":false}},
+  {"id":"A4.2","row":"A4","input":{"join":true,"child":"real","listRead":false,"canSayWhat":true},"expected":{"pictures":true,"promiseKept":false}},
+  {"id":"A4.3","row":"A4","input":{"join":true,"child":"real","listRead":true,"canSayWhat":false},"expected":{"pictures":true,"promiseKept":false}},
+  {"id":"A3.1","row":"A3","input":{"join":true,"child":"real","listRead":true,"canSayWhat":true},"expected":{"pictures":true,"promiseKept":true}}
+],
+"setUpPage": [
+  {"id":"B4.1","row":"B4","input":{"place":"not joined","chromeSettings":"known"},"expected":{"childline":true,"picturesStartLine":true,"list":true,"form":true,"wayToMyPictures":false,"first":"the list"}},
+  {"id":"B3.1","row":"B3","input":{"place":"not joined","chromeSettings":"not yet"},"expected":{"childline":true,"picturesStartLine":false,"list":false,"form":false,"wayToMyPictures":false,"first":"one moment"}},
+  {"id":"B2.1","row":"B2","input":{"place":"forgotten by home","chromeSettings":"known"},"expected":{"childline":true,"picturesStartLine":false,"list":true,"form":true,"wayToMyPictures":true,"first":"home has forgotten"}},
+  {"id":"B2.2","row":"B2","input":{"place":"forgotten by home","chromeSettings":"not yet"},"expected":{"childline":true,"picturesStartLine":false,"list":false,"form":false,"wayToMyPictures":true,"first":"home has forgotten"}},
+  {"id":"B1.1","row":"B1","input":{"place":"joined","chromeSettings":"known"},"expected":{"childline":true,"picturesStartLine":false,"list":false,"form":false,"wayToMyPictures":true,"first":"whose laptop it is"}},
+  {"id":"B1.2","row":"B1","input":{"place":"joined","chromeSettings":"not yet"},"expected":{"childline":true,"picturesStartLine":false,"list":false,"form":false,"wayToMyPictures":true,"first":"whose laptop it is"}}
+],
+"joinPressed": [
+  {"id":"B5.1","row":"B5","input":{"home":"answers","code":"good","roomToSave":true},"expected":{"joined":true,"pictures":true,"codeStillGood":false,"says":null}},
+  {"id":"B6.1","row":"B6","input":{"home":"answers","code":"good","roomToSave":false},"expected":{"joined":false,"pictures":false,"codeStillGood":true,"says":"no room"}},
+  {"id":"B7.1","row":"B7","input":{"home":"answers","code":"wrong or old","roomToSave":true},"expected":{"joined":false,"pictures":false,"codeStillGood":false,"says":"that code does not work"}},
+  {"id":"B7.2","row":"B7","input":{"home":"answers","code":"wrong or old","roomToSave":false},"expected":{"joined":false,"pictures":false,"codeStillGood":false,"says":"that code does not work"}},
+  {"id":"B8.1","row":"B8","input":{"home":"does not answer","code":"good","roomToSave":true},"expected":{"joined":false,"pictures":false,"codeStillGood":true,"says":"home cannot be reached"}},
+  {"id":"B8.2","row":"B8","input":{"home":"does not answer","code":"good","roomToSave":false},"expected":{"joined":false,"pictures":false,"codeStillGood":true,"says":"home cannot be reached"}},
+  {"id":"B8.3","row":"B8","input":{"home":"does not answer","code":"wrong or old","roomToSave":true},"expected":{"joined":false,"pictures":false,"codeStillGood":false,"says":"home cannot be reached"}},
+  {"id":"B8.4","row":"B8","input":{"home":"does not answer","code":"wrong or old","roomToSave":false},"expected":{"joined":false,"pictures":false,"codeStillGood":false,"says":"home cannot be reached"}}
+],
+"list": [
+  {"id":"C1.1","row":"C1","input":{"version":"0.1","keepBuilt":false,"bothPromise":false,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q"],"mustNotSay":["P","R","S","T","U","V","W","X"]}},
+  {"id":"C1.2","row":"C1","input":{"version":"0.1","keepBuilt":false,"bothPromise":true,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q"],"mustNotSay":["R","S","T","U","V","W","X"]}},
+  {"id":"C1.3","row":"C1","input":{"version":"0.1","keepBuilt":true,"bothPromise":false,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R"],"mustNotSay":["P","S","T","U","V","W","X"]}},
+  {"id":"C1.4","row":"C1","input":{"version":"0.1","keepBuilt":true,"bothPromise":true,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R"],"mustNotSay":["S","T","U","V","W","X"]}},
+  {"id":"C2.1","row":"C2","input":{"version":"0.2","keepBuilt":false,"bothPromise":false,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U"],"mustNotSay":["P","R","V","W","X"]}},
+  {"id":"C2.2","row":"C2","input":{"version":"0.2","keepBuilt":false,"bothPromise":true,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U"],"mustNotSay":["R","V","W","X"]}},
+  {"id":"C2.3","row":"C2","input":{"version":"0.2","keepBuilt":true,"bothPromise":false,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U"],"mustNotSay":["P","V","W","X"]}},
+  {"id":"C2.4","row":"C2","input":{"version":"0.2","keepBuilt":true,"bothPromise":true,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U"],"mustNotSay":["V","W","X"]}},
+  {"id":"C3.1","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U"],"mustNotSay":["P","R","V","W","X"]}},
+  {"id":"C3.2","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":false,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U","W"],"mustNotSay":["P","R","V","X"]}},
+  {"id":"C3.3","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":false,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U","W","X"],"mustNotSay":["P","R","V"]}},
+  {"id":"C3.4","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":true,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U","V"],"mustNotSay":["P","R","W","X"]}},
+  {"id":"C3.5","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":true,"reading":false,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U","V","X"],"mustNotSay":["P","R","W"]}},
+  {"id":"C3.6","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":true,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U","V","W"],"mustNotSay":["P","R","X"]}},
+  {"id":"C3.7","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":false,"copying":true,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","S","T","U","V","W","X"],"mustNotSay":["P","R"]}},
+  {"id":"C3.8","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U"],"mustNotSay":["R","V","W","X"]}},
+  {"id":"C3.9","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":false,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U","W"],"mustNotSay":["R","V","X"]}},
+  {"id":"C3.10","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":false,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U","W","X"],"mustNotSay":["R","V"]}},
+  {"id":"C3.11","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":true,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U","V"],"mustNotSay":["R","W","X"]}},
+  {"id":"C3.12","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":true,"reading":false,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U","V","X"],"mustNotSay":["R","W"]}},
+  {"id":"C3.13","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":true,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U","V","W"],"mustNotSay":["R","X"]}},
+  {"id":"C3.14","row":"C3","input":{"version":"0.3","keepBuilt":false,"bothPromise":true,"copying":true,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","S","T","U","V","W","X"],"mustNotSay":["R"]}},
+  {"id":"C3.15","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U"],"mustNotSay":["P","V","W","X"]}},
+  {"id":"C3.16","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":false,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U","W"],"mustNotSay":["P","V","X"]}},
+  {"id":"C3.17","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":false,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U","W","X"],"mustNotSay":["P","V"]}},
+  {"id":"C3.18","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":true,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U","V"],"mustNotSay":["P","W","X"]}},
+  {"id":"C3.19","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":true,"reading":false,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U","V","X"],"mustNotSay":["P","W"]}},
+  {"id":"C3.20","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":true,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U","V","W"],"mustNotSay":["P","X"]}},
+  {"id":"C3.21","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":false,"copying":true,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","Q","R","S","T","U","V","W","X"],"mustNotSay":["P"]}},
+  {"id":"C3.22","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":false,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U"],"mustNotSay":["V","W","X"]}},
+  {"id":"C3.23","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":false,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","W"],"mustNotSay":["V","X"]}},
+  {"id":"C3.24","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":false,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","W","X"],"mustNotSay":["V"]}},
+  {"id":"C3.25","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":true,"reading":false,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V"],"mustNotSay":["W","X"]}},
+  {"id":"C3.26","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":true,"reading":false,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","X"],"mustNotSay":["W"]}},
+  {"id":"C3.27","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":true,"reading":true,"searching":false},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W"],"mustNotSay":["X"]}},
+  {"id":"C3.28","row":"C3","input":{"version":"0.3","keepBuilt":true,"bothPromise":true,"copying":true,"reading":true,"searching":true},"expected":{"mustSay":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X"],"mustNotSay":[]}}
+],
+"listAndLaptop": [
+  {"id":"D1.1","row":"D1","input":{"laptopDoesIt":true,"listSaysIt":true,"about":"watching more"},"expected":{"mayRelease":true,"do":"nothing"}},
+  {"id":"D1.2","row":"D1","input":{"laptopDoesIt":true,"listSaysIt":true,"about":"leaving something out"},"expected":{"mayRelease":true,"do":"nothing"}},
+  {"id":"D2.1","row":"D2","input":{"laptopDoesIt":true,"listSaysIt":false,"about":"watching more"},"expected":{"mayRelease":false,"do":"tell the child first"}},
+  {"id":"D3.1","row":"D3","input":{"laptopDoesIt":true,"listSaysIt":false,"about":"leaving something out"},"expected":{"mayRelease":true,"do":"tell them when convenient"}},
+  {"id":"D4.1","row":"D4","input":{"laptopDoesIt":false,"listSaysIt":true,"about":"watching more"},"expected":{"mayRelease":false,"do":"take the line out"}},
+  {"id":"D5.1","row":"D5","input":{"laptopDoesIt":false,"listSaysIt":true,"about":"leaving something out"},"expected":{"mayRelease":false,"do":"mend the laptop, or take the line out"}},
+  {"id":"D1.3","row":"D1","input":{"laptopDoesIt":false,"listSaysIt":false,"about":"watching more"},"expected":{"mayRelease":true,"do":"nothing"}},
+  {"id":"D1.4","row":"D1","input":{"laptopDoesIt":false,"listSaysIt":false,"about":"leaving something out"},"expected":{"mayRelease":true,"do":"nothing"}}
+],
+"days": [
+  {"id":"E1.1","row":"E1","input":{"fromHome":1,"savedHere":null},"expected":{"line":"The pictures are kept for 1 day. Then they go."}},
+  {"id":"E1.2","row":"E1","input":{"fromHome":2,"savedHere":null},"expected":{"line":"The pictures are kept for 2 days. Then they go."}},
+  {"id":"E1.3","row":"E1","input":{"fromHome":7,"savedHere":null},"expected":{"line":"The pictures are kept for 7 days. Then they go."}},
+  {"id":"E1.4","row":"E1","input":{"fromHome":14,"savedHere":null},"expected":{"line":"The pictures are kept for 14 days. Then they go."}},
+  {"id":"E1.5","row":"E1","input":{"fromHome":30,"savedHere":null},"expected":{"line":"The pictures are kept for 30 days. Then they go."}},
+  {"id":"E1.6","row":"E1","input":{"fromHome":7,"savedHere":14},"expected":{"line":"The pictures are kept for 7 days. Then they go."}},
+  {"id":"E2.1","row":"E2","input":{"fromHome":null,"savedHere":7},"expected":{"line":"The pictures are kept for 7 days. Then they go."}},
+  {"id":"E2.2","row":"E2","input":{"fromHome":null,"savedHere":1},"expected":{"line":"The pictures are kept for 1 day. Then they go."}},
+  {"id":"E3.1","row":"E3","input":{"fromHome":null,"savedHere":null},"expected":{"line":"The pictures are kept for some days, then they go. Ask how many."}},
+  {"id":"E3.2","row":"E3","input":{"fromHome":0,"savedHere":null},"expected":{"line":"The pictures are kept for some days, then they go. Ask how many."}},
+  {"id":"E3.3","row":"E3","input":{"fromHome":-1,"savedHere":null},"expected":{"line":"The pictures are kept for some days, then they go. Ask how many."}},
+  {"id":"E3.4","row":"E3","input":{"fromHome":31,"savedHere":null},"expected":{"line":"The pictures are kept for some days, then they go. Ask how many."}},
+  {"id":"E3.5","row":"E3","input":{"fromHome":6.5,"savedHere":null},"expected":{"line":"The pictures are kept for some days, then they go. Ask how many."}}
+],
+"myPictures": [
+  {"id":"F3.1","row":"F3","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.2","row":"F3","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.3","row":"F3","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.4","row":"F3","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.1","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.2","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.3","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.4","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.5","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.6","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.7","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.8","row":"F2","input":{"home":"answers","day":"today","homeHas":"pictures","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.5","row":"F3","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.6","row":"F3","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.7","row":"F3","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.8","row":"F3","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F4.1","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.2","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.3","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.4","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.5","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.6","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.7","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.8","row":"F4","input":{"home":"answers","day":"today","homeHas":"only gaps","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F3.9","row":"F3","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.10","row":"F3","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.11","row":"F3","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.12","row":"F3","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F4.9","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.10","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.11","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.12","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.13","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.14","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.15","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F4.16","row":"F4","input":{"home":"answers","day":"today","homeHas":"nothing","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneYetToday","greeting":"canSee"}},
+  {"id":"F3.13","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.14","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.15","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.9","row":"F2","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.10","row":"F2","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.11","row":"F2","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.12","row":"F2","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.13","row":"F2","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F2.14","row":"F2","input":{"home":"answers","day":"earlier","homeHas":"pictures","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"home","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.16","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.17","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.18","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F5.1","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.2","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.3","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.4","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.5","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.6","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"only gaps","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F3.19","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.20","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F3.21","row":"F3","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"home and laptop","problem":null,"empty":null,"greeting":"canSee"}},
+  {"id":"F5.7","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.8","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.9","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.10","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.11","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F5.12","row":"F5","input":{"home":"answers","day":"earlier","homeHas":"nothing","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"noneThisDay","greeting":"canSee"}},
+  {"id":"F1.1","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.2","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.3","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.4","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.5","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.6","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.7","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.8","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.9","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"pictures","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.10","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.11","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.12","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.13","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.14","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.15","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.16","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.17","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.18","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"only gaps","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.19","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.20","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.21","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.22","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.23","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.24","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.25","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.26","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.27","row":"F1","input":{"home":"answers","day":"past the days kept","homeHas":"nothing","waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F6.1","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"loading","greeting":"canSee"}},
+  {"id":"F6.2","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.3","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.4","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.5","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"loading","greeting":"canSee"}},
+  {"id":"F6.6","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.7","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.8","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.9","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"loading","greeting":"canSee"}},
+  {"id":"F6.10","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.11","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.12","row":"F6","input":{"home":"under 1.5 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.13","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.14","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.15","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.16","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.17","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.18","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.19","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.20","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F6.21","row":"F6","input":{"home":"under 1.5 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F1.28","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.29","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.30","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.31","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.32","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.33","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.34","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.35","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.36","row":"F1","input":{"home":"under 1.5 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F8.1","row":"F8","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"laptop","problem":"slow","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F7.1","row":"F7","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.2","row":"F7","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F8.2","row":"F8","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"laptop","problem":"slow","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F9.1","row":"F9","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"loading","greeting":"canSee"}},
+  {"id":"F7.3","row":"F7","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.4","row":"F7","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F9.2","row":"F9","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F9.3","row":"F9","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"none","problem":null,"empty":"loading","greeting":"canSee"}},
+  {"id":"F7.5","row":"F7","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.6","row":"F7","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F9.4","row":"F9","input":{"home":"1.5 s to 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.7","row":"F7","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.8","row":"F7","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F8.3","row":"F8","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"laptop","problem":"slow","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F7.9","row":"F7","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.10","row":"F7","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F9.5","row":"F9","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.11","row":"F7","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F7.12","row":"F7","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F9.6","row":"F9","input":{"home":"1.5 s to 20 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"no change","empty":null,"greeting":"no change"}},
+  {"id":"F1.37","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.38","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.39","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.40","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.41","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.42","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.43","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.44","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F1.45","row":"F1","input":{"home":"1.5 s to 20 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"canSee"}},
+  {"id":"F12.1","row":"F12","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"laptop","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.1","row":"F10","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.1","row":"F11","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"failsOtherDay","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F12.2","row":"F12","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"laptop","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F13.1","row":"F13","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"none","problem":"fails","empty":"noneWaitingHere","greeting":"cannotSeeNew"}},
+  {"id":"F10.2","row":"F10","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.2","row":"F11","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"failsOtherDay","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F13.2","row":"F13","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":"fails","empty":"noneWaitingHere","greeting":"cannotSeeNew"}},
+  {"id":"F14.1","row":"F14","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"none","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.3","row":"F10","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.3","row":"F11","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"failsOtherDay","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F14.2","row":"F14","input":{"home":"fails, or 20 s","day":"today","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.4","row":"F10","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.4","row":"F11","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"failsOtherDay","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F12.3","row":"F12","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"laptop","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.5","row":"F10","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.5","row":"F11","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"failsOtherDay","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F13.3","row":"F13","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":"fails","empty":"noneWaitingHere","greeting":"cannotSeeNew"}},
+  {"id":"F10.6","row":"F10","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.6","row":"F11","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"failsOtherDay","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F14.3","row":"F14","input":{"home":"fails, or 20 s","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"fails","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F1.46","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.47","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.48","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.49","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.50","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.51","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.52","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.53","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.54","row":"F1","input":{"home":"fails, or 20 s","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F12.4","row":"F12","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"this day","onShow":"nothing"},"expected":{"pictures":"laptop","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.7","row":"F10","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.7","row":"F11","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F12.5","row":"F12","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"laptop","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F13.4","row":"F13","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"another day","onShow":"nothing"},"expected":{"pictures":"none","problem":"forgotten","empty":"noneWaitingHere","greeting":"cannotSeeNew"}},
+  {"id":"F10.8","row":"F10","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.8","row":"F11","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F13.5","row":"F13","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":"forgotten","empty":"noneWaitingHere","greeting":"cannotSeeNew"}},
+  {"id":"F14.4","row":"F14","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"none","onShow":"nothing"},"expected":{"pictures":"none","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.9","row":"F10","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.9","row":"F11","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F14.5","row":"F14","input":{"home":"has forgotten the laptop","day":"today","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.10","row":"F10","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.10","row":"F11","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F12.6","row":"F12","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"laptop","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F10.11","row":"F10","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.11","row":"F11","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F13.6","row":"F13","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":"forgotten","empty":"noneWaitingHere","greeting":"cannotSeeNew"}},
+  {"id":"F10.12","row":"F10","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F11.12","row":"F11","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F14.6","row":"F14","input":{"home":"has forgotten the laptop","day":"earlier","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"no change","problem":"forgotten","empty":null,"greeting":"cannotSeeNew"}},
+  {"id":"F1.55","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.56","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.57","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"this day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.58","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.59","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.60","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"another day","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.61","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"this day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.62","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"another day"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}},
+  {"id":"F1.63","row":"F1","input":{"home":"has forgotten the laptop","day":"past the days kept","homeHas":null,"waitingHere":"none","onShow":"waiting ones"},"expected":{"pictures":"none","problem":null,"empty":"dayGone","greeting":"cannotSeeNew"}}
+],
+"whose": [
+  {"id":"G1.1","row":"G1","input":{"asker":"the child's own joined laptop","wants":"this child's"},"expected":{"answer":"given","notedAsAParentLooking":false}},
+  {"id":"G2.1","row":"G2","input":{"asker":"the child's own joined laptop","wants":"another child's"},"expected":{"answer":"no such picture","notedAsAParentLooking":false}},
+  {"id":"G2.2","row":"G2","input":{"asker":"the child's own joined laptop","wants":"one that does not exist"},"expected":{"answer":"no such picture","notedAsAParentLooking":false}},
+  {"id":"G3.1","row":"G3","input":{"asker":"a parent, signed in","wants":"this child's"},"expected":{"answer":"given","notedAsAParentLooking":true}},
+  {"id":"G3.2","row":"G3","input":{"asker":"a parent, signed in","wants":"another child's"},"expected":{"answer":"given","notedAsAParentLooking":true}},
+  {"id":"G4.1","row":"G4","input":{"asker":"a parent, signed in","wants":"one that does not exist"},"expected":{"answer":"no such picture","notedAsAParentLooking":false}},
+  {"id":"G5.1","row":"G5","input":{"asker":"a laptop home has cut off","wants":"this child's"},"expected":{"answer":"refused before anything is looked up","notedAsAParentLooking":false}},
+  {"id":"G5.2","row":"G5","input":{"asker":"a laptop home has cut off","wants":"another child's"},"expected":{"answer":"refused before anything is looked up","notedAsAParentLooking":false}},
+  {"id":"G5.3","row":"G5","input":{"asker":"a laptop home has cut off","wants":"one that does not exist"},"expected":{"answer":"refused before anything is looked up","notedAsAParentLooking":false}},
+  {"id":"G5.4","row":"G5","input":{"asker":"anybody else","wants":"this child's"},"expected":{"answer":"refused before anything is looked up","notedAsAParentLooking":false}},
+  {"id":"G5.5","row":"G5","input":{"asker":"anybody else","wants":"another child's"},"expected":{"answer":"refused before anything is looked up","notedAsAParentLooking":false}},
+  {"id":"G5.6","row":"G5","input":{"asker":"anybody else","wants":"one that does not exist"},"expected":{"answer":"refused before anything is looked up","notedAsAParentLooking":false}}
+],
+"help": [
+  {"id":"H1.1","row":"H1","input":{"page":"My pictures","worker":"alive","internet":true},"expected":{"number":true,"button":true,"firstScreen":true,"needsWorker":false}},
+  {"id":"H1.2","row":"H1","input":{"page":"My pictures","worker":"alive","internet":false},"expected":{"number":true,"button":true,"firstScreen":true,"needsWorker":false}},
+  {"id":"H1.3","row":"H1","input":{"page":"My pictures","worker":"dead","internet":true},"expected":{"number":true,"button":true,"firstScreen":true,"needsWorker":false}},
+  {"id":"H1.4","row":"H1","input":{"page":"My pictures","worker":"dead","internet":false},"expected":{"number":true,"button":true,"firstScreen":true,"needsWorker":false}},
+  {"id":"H2.1","row":"H2","input":{"page":"set-up","worker":"alive","internet":true},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.2","row":"H2","input":{"page":"set-up","worker":"alive","internet":false},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.3","row":"H2","input":{"page":"set-up","worker":"dead","internet":true},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.4","row":"H2","input":{"page":"set-up","worker":"dead","internet":false},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.5","row":"H2","input":{"page":"not open (0.2)","worker":"alive","internet":true},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.6","row":"H2","input":{"page":"not open (0.2)","worker":"alive","internet":false},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.7","row":"H2","input":{"page":"not open (0.2)","worker":"dead","internet":true},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H2.8","row":"H2","input":{"page":"not open (0.2)","worker":"dead","internet":false},"expected":{"number":true,"button":true,"firstScreen":false,"needsWorker":false}},
+  {"id":"H3.1","row":"H3","input":{"page":"cover (0.2)","worker":"alive","internet":true},"expected":{"number":true,"button":true,"firstScreen":true,"needsWorker":false}},
+  {"id":"H3.2","row":"H3","input":{"page":"cover (0.2)","worker":"alive","internet":false},"expected":{"number":true,"button":true,"firstScreen":true,"needsWorker":false}},
+  {"id":"H4.1","row":"H4","input":{"page":"cover (0.2)","worker":"dead","internet":true},"expected":{"number":true,"button":"or the address in words","firstScreen":true,"needsWorker":false}},
+  {"id":"H4.2","row":"H4","input":{"page":"cover (0.2)","worker":"dead","internet":false},"expected":{"number":true,"button":"or the address in words","firstScreen":true,"needsWorker":false}},
+  {"id":"H5.1","row":"H5","input":{"page":"a page of ours that broke","worker":"alive","internet":true},"expected":{"number":true,"button":"or the address in words","firstScreen":true,"needsWorker":false}},
+  {"id":"H5.2","row":"H5","input":{"page":"a page of ours that broke","worker":"alive","internet":false},"expected":{"number":true,"button":"or the address in words","firstScreen":true,"needsWorker":false}},
+  {"id":"H5.3","row":"H5","input":{"page":"a page of ours that broke","worker":"dead","internet":true},"expected":{"number":true,"button":"or the address in words","firstScreen":true,"needsWorker":false}},
+  {"id":"H5.4","row":"H5","input":{"page":"a page of ours that broke","worker":"dead","internet":false},"expected":{"number":true,"button":"or the address in words","firstScreen":true,"needsWorker":false}}
+],
+"whoLooked": [
+  {"id":"I1.1","row":"I1","input":{"homeSays":false,"parentsWhoOpened":[]},"expected":{"line":null}},
+  {"id":"I1.2","row":"I1","input":{"homeSays":false,"parentsWhoOpened":["Alex"]},"expected":{"line":null}},
+  {"id":"I1.3","row":"I1","input":{"homeSays":false,"parentsWhoOpened":["Alex","Sam"]},"expected":{"line":null}},
+  {"id":"I2.1","row":"I2","input":{"homeSays":true,"parentsWhoOpened":[]},"expected":{"line":"No grown-up has looked at this day yet."}},
+  {"id":"I3.1","row":"I3","input":{"homeSays":true,"parentsWhoOpened":["Alex"]},"expected":{"line":"Alex looked at this day."}},
+  {"id":"I3.2","row":"I3","input":{"homeSays":true,"parentsWhoOpened":["Alex","Sam"]},"expected":{"line":"Alex looked at this day. Sam looked at this day."}}
+],
+"notOrdinary": [
+  {"id":"J4.1","row":"J4","input":{"putAway":false,"nearACall":false,"kept":false,"pressedLook":false},"expected":{"sees":"the picture","saysKept":false,"pageLine":null}},
+  {"id":"J4.2","row":"J4","input":{"putAway":false,"nearACall":false,"kept":false,"pressedLook":true},"expected":{"sees":"the picture","saysKept":false,"pageLine":null}},
+  {"id":"J4.3","row":"J4","input":{"putAway":false,"nearACall":false,"kept":true,"pressedLook":false},"expected":{"sees":"the picture","saysKept":true,"pageLine":null}},
+  {"id":"J4.4","row":"J4","input":{"putAway":false,"nearACall":false,"kept":true,"pressedLook":true},"expected":{"sees":"the picture","saysKept":true,"pageLine":null}},
+  {"id":"J2.1","row":"J2","input":{"putAway":false,"nearACall":true,"kept":false,"pressedLook":false},"expected":{"sees":"a cover","saysKept":false,"pageLine":null}},
+  {"id":"J3.1","row":"J3","input":{"putAway":false,"nearACall":true,"kept":false,"pressedLook":true},"expected":{"sees":"the picture, covered again next time","saysKept":false,"pageLine":null}},
+  {"id":"J2.2","row":"J2","input":{"putAway":false,"nearACall":true,"kept":true,"pressedLook":false},"expected":{"sees":"a cover","saysKept":true,"pageLine":null}},
+  {"id":"J3.2","row":"J3","input":{"putAway":false,"nearACall":true,"kept":true,"pressedLook":true},"expected":{"sees":"the picture, covered again next time","saysKept":true,"pageLine":null}},
+  {"id":"J1.1","row":"J1","input":{"putAway":true,"nearACall":false,"kept":false,"pressedLook":false},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.2","row":"J1","input":{"putAway":true,"nearACall":false,"kept":false,"pressedLook":true},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.3","row":"J1","input":{"putAway":true,"nearACall":false,"kept":true,"pressedLook":false},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.4","row":"J1","input":{"putAway":true,"nearACall":false,"kept":true,"pressedLook":true},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.5","row":"J1","input":{"putAway":true,"nearACall":true,"kept":false,"pressedLook":false},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.6","row":"J1","input":{"putAway":true,"nearACall":true,"kept":false,"pressedLook":true},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.7","row":"J1","input":{"putAway":true,"nearACall":true,"kept":true,"pressedLook":false},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}},
+  {"id":"J1.8","row":"J1","input":{"putAway":true,"nearACall":true,"kept":true,"pressedLook":true},"expected":{"sees":"a gap like any other","saysKept":false,"pageLine":"Some pictures are put away. A grown-up will talk to you."}}
+],
+"horrible": [
+  {"id":"K1.1","row":"K1","input":{"worksRightThrough":false,"bothPromise":false,"ringsAParent":false},"expected":{"button":false}},
+  {"id":"K1.2","row":"K1","input":{"worksRightThrough":false,"bothPromise":false,"ringsAParent":true},"expected":{"button":false}},
+  {"id":"K1.3","row":"K1","input":{"worksRightThrough":false,"bothPromise":true,"ringsAParent":false},"expected":{"button":false}},
+  {"id":"K1.4","row":"K1","input":{"worksRightThrough":false,"bothPromise":true,"ringsAParent":true},"expected":{"button":false}},
+  {"id":"K2.1","row":"K2","input":{"worksRightThrough":true,"bothPromise":false,"ringsAParent":false},"expected":{"button":false}},
+  {"id":"K2.2","row":"K2","input":{"worksRightThrough":true,"bothPromise":false,"ringsAParent":true},"expected":{"button":false}},
+  {"id":"K4.1","row":"K4","input":{"worksRightThrough":true,"bothPromise":true,"ringsAParent":false},"expected":{"button":"THE PROJECT DECIDES"}},
+  {"id":"K3.1","row":"K3","input":{"worksRightThrough":true,"bothPromise":true,"ringsAParent":true},"expected":{"button":true}}
+],
+"homework": [
+  {"id":"L1.1","row":"L1","input":{"answers":"nobody","suggests":"nothing"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L1.2","row":"L1","input":{"answers":"nobody","suggests":"cannot tell"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L1.3","row":"L1","input":{"answers":"nobody","suggests":"school"},"expected":{"samePagesForBoth":true,"showsGuess":"WAITS FOR context/DESIGN.md","minutesTaken":0}},
+  {"id":"L1.4","row":"L1","input":{"answers":"nobody","suggests":"fun"},"expected":{"samePagesForBoth":true,"showsGuess":"WAITS FOR context/DESIGN.md","minutesTaken":0}},
+  {"id":"L2.1","row":"L2","input":{"answers":"yes, school","suggests":"nothing"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.2","row":"L2","input":{"answers":"yes, school","suggests":"cannot tell"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.3","row":"L2","input":{"answers":"yes, school","suggests":"school"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.4","row":"L2","input":{"answers":"yes, school","suggests":"fun"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.5","row":"L2","input":{"answers":"leave it","suggests":"nothing"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.6","row":"L2","input":{"answers":"leave it","suggests":"cannot tell"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.7","row":"L2","input":{"answers":"leave it","suggests":"school"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L2.8","row":"L2","input":{"answers":"leave it","suggests":"fun"},"expected":{"samePagesForBoth":true,"showsGuess":false,"minutesTaken":0}},
+  {"id":"L3.1","row":"L3","input":{"answers":"they differ","suggests":"nothing"},"expected":{"samePagesForBoth":true,"showsGuess":false,"showsBothAnswers":"THE PROJECT DECIDES","minutesTaken":0}},
+  {"id":"L3.2","row":"L3","input":{"answers":"they differ","suggests":"cannot tell"},"expected":{"samePagesForBoth":true,"showsGuess":false,"showsBothAnswers":"THE PROJECT DECIDES","minutesTaken":0}},
+  {"id":"L3.3","row":"L3","input":{"answers":"they differ","suggests":"school"},"expected":{"samePagesForBoth":true,"showsGuess":false,"showsBothAnswers":"THE PROJECT DECIDES","minutesTaken":0}},
+  {"id":"L3.4","row":"L3","input":{"answers":"they differ","suggests":"fun"},"expected":{"samePagesForBoth":true,"showsGuess":false,"showsBothAnswers":"THE PROJECT DECIDES","minutesTaken":0}}
+],
+"timeCard": [
+  {"id":"M3.1","row":"M3","input":{"worker":"answers","limits":"in force today","state":"open"},"expected":{"card":true,"words":null,"big":"1 h 30 min","small":"of fun left","lines":["Fun shuts at 19:00","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M3.2","row":"M3","input":{"worker":"answers","limits":"in force today","state":"open, only 30 min to shutting"},"expected":{"card":true,"words":null,"big":"1 h 30 min","small":"of fun left","lines":["Fun shuts at 19:00","Only 30 min of it fits","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M3.3","row":"M3","input":{"worker":"answers","limits":"in force today","state":"open, a stop is coming at 17:10"},"expected":{"card":true,"words":null,"big":"1 h 30 min","small":"of fun left","lines":["Stops at 17:10, by Alex","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M4.1","row":"M4","input":{"worker":"answers","limits":"in force today","state":"open, nothing left"},"expected":{"card":true,"words":null,"big":"0 min","small":"of fun left","lines":["Fun opens at 15:30 tomorrow","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M5.1","row":"M5","input":{"worker":"answers","limits":"in force today","state":"before opening"},"expected":{"card":true,"words":null,"big":"1 h 30 min","small":"of fun today","lines":["Fun opens at 15:30","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M4.2","row":"M4","input":{"worker":"answers","limits":"in force today","state":"before opening, nothing left"},"expected":{"card":true,"words":null,"big":"0 min","small":"of fun left","lines":["Fun opens at 15:30 tomorrow","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M4.3","row":"M4","input":{"worker":"answers","limits":"in force today","state":"none allowed today"},"expected":{"card":true,"words":null,"big":"None","small":"of fun today","lines":["Fun opens at 15:30 tomorrow","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M6.1","row":"M6","input":{"worker":"answers","limits":"in force today","state":"stopped until 17:00"},"expected":{"card":true,"words":null,"big":"Stopped","small":"until 17:00, by Alex","lines":["1 h 30 min of fun kept","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M7.1","row":"M7","input":{"worker":"answers","limits":"in force today","state":"shut for the day"},"expected":{"card":true,"words":null,"big":"Shut","small":"for fun today","lines":["Fun opens at 15:30 tomorrow","Homework at any time. It never uses your fun time."],"askButtons":true}},
+  {"id":"M2.1","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"open"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.2","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"open, only 30 min to shutting"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.3","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"open, a stop is coming at 17:10"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.4","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"open, nothing left"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.5","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"before opening"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.6","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"before opening, nothing left"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.7","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"none allowed today"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.8","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"stopped until 17:00"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M2.9","row":"M2","input":{"worker":"answers","limits":"none in force today","state":"shut for the day"},"expected":{"card":false,"words":null,"askButtons":false}},
+  {"id":"M1.1","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"open"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.2","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"open, only 30 min to shutting"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.3","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"open, a stop is coming at 17:10"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.4","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"open, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.5","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"before opening"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.6","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"before opening, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.7","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"none allowed today"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.8","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"stopped until 17:00"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.9","row":"M1","input":{"worker":"answers","limits":"cannot be read","state":"shut for the day"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.10","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"open"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.11","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"open, only 30 min to shutting"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.12","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"open, a stop is coming at 17:10"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.13","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"open, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.14","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"before opening"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.15","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"before opening, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.16","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"none allowed today"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.17","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"stopped until 17:00"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.18","row":"M1","input":{"worker":"fails, or 5 s","limits":"in force today","state":"shut for the day"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.19","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"open"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.20","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"open, only 30 min to shutting"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.21","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"open, a stop is coming at 17:10"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.22","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"open, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.23","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"before opening"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.24","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"before opening, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.25","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"none allowed today"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.26","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"stopped until 17:00"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.27","row":"M1","input":{"worker":"fails, or 5 s","limits":"none in force today","state":"shut for the day"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.28","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"open"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.29","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"open, only 30 min to shutting"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.30","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"open, a stop is coming at 17:10"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.31","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"open, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.32","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"before opening"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.33","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"before opening, nothing left"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.34","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"none allowed today"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.35","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"stopped until 17:00"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}},
+  {"id":"M1.36","row":"M1","input":{"worker":"fails, or 5 s","limits":"cannot be read","state":"shut for the day"},"expected":{"card":false,"words":"We cannot show your time right now. It is not your fault.","askButtons":false}}
+],
+"minutes": [
+  {"id":"M8.1","row":"M8","input":{"seconds":0},"expected":{"words":"0 min"}},
+  {"id":"M8.2","row":"M8","input":{"seconds":1},"expected":{"words":"under 1 min"}},
+  {"id":"M8.3","row":"M8","input":{"seconds":59},"expected":{"words":"under 1 min"}},
+  {"id":"M8.4","row":"M8","input":{"seconds":60},"expected":{"words":"1 min"}},
+  {"id":"M8.5","row":"M8","input":{"seconds":119},"expected":{"words":"1 min"}},
+  {"id":"M8.6","row":"M8","input":{"seconds":120},"expected":{"words":"2 min"}},
+  {"id":"M8.7","row":"M8","input":{"seconds":3599},"expected":{"words":"59 min"}},
+  {"id":"M8.8","row":"M8","input":{"seconds":3600},"expected":{"words":"1 h"}},
+  {"id":"M8.9","row":"M8","input":{"seconds":3659},"expected":{"words":"1 h"}},
+  {"id":"M8.10","row":"M8","input":{"seconds":3660},"expected":{"words":"1 h 1 min"}},
+  {"id":"M8.11","row":"M8","input":{"seconds":5400},"expected":{"words":"1 h 30 min"}},
+  {"id":"M8.12","row":"M8","input":{"seconds":7200},"expected":{"words":"2 h"}}
+],
+"opens": [
+  {"id":"M9.1","row":"M9","input":{"now":"Tuesday 14:00","opens":"Tuesday 15:30"},"expected":{"words":"15:30"}},
+  {"id":"M9.2","row":"M9","input":{"now":"Tuesday 20:00","opens":"Wednesday 15:30"},"expected":{"words":"15:30 tomorrow"}},
+  {"id":"M9.3","row":"M9","input":{"now":"Thursday 20:00","opens":"Saturday 09:00"},"expected":{"words":"09:00 on Saturday"}},
+  {"id":"M9.4","row":"M9","input":{"now":"Tuesday 22:00","opens":"Wednesday 04:00"},"expected":{"words":"in the morning"}},
+  {"id":"M9.5","row":"M9","input":{"now":"Wednesday 01:00","opens":"Wednesday 04:00"},"expected":{"words":"in the morning"}},
+  {"id":"M9.6","row":"M9","input":{"now":"Tuesday 22:00","opens":"Saturday 04:00"},"expected":{"words":"on Saturday morning"}},
+  {"id":"M9.7","row":"M9","input":{"now":"Tuesday 22:00","opens":null},"expected":{"words":null}}
+],
+"ask": [
+  {"id":"N5.1","row":"N5","input":{"worker":"answers","sameIdAgain":false,"sameThingWaiting":false,"fiveWaiting":false},"expected":{"kept":"yes","says":null,"sheet":"shuts, and it is listed"}},
+  {"id":"N4.1","row":"N4","input":{"worker":"answers","sameIdAgain":false,"sameThingWaiting":false,"fiveWaiting":true},"expected":{"kept":"no","says":"A lot of questions are waiting already.","sheet":"open, not locked"}},
+  {"id":"N3.1","row":"N3","input":{"worker":"answers","sameIdAgain":false,"sameThingWaiting":true,"fiveWaiting":false},"expected":{"kept":"no","says":"You have asked already. It is waiting for an answer.","sheet":"open, not locked"}},
+  {"id":"N3.2","row":"N3","input":{"worker":"answers","sameIdAgain":false,"sameThingWaiting":true,"fiveWaiting":true},"expected":{"kept":"no","says":"You have asked already. It is waiting for an answer.","sheet":"open, not locked"}},
+  {"id":"N2.1","row":"N2","input":{"worker":"answers","sameIdAgain":true,"sameThingWaiting":false,"fiveWaiting":false},"expected":{"kept":"as it was","says":null,"sheet":"shuts"}},
+  {"id":"N2.2","row":"N2","input":{"worker":"answers","sameIdAgain":true,"sameThingWaiting":false,"fiveWaiting":true},"expected":{"kept":"as it was","says":null,"sheet":"shuts"}},
+  {"id":"N2.3","row":"N2","input":{"worker":"answers","sameIdAgain":true,"sameThingWaiting":true,"fiveWaiting":false},"expected":{"kept":"as it was","says":null,"sheet":"shuts"}},
+  {"id":"N2.4","row":"N2","input":{"worker":"answers","sameIdAgain":true,"sameThingWaiting":true,"fiveWaiting":true},"expected":{"kept":"as it was","says":null,"sheet":"shuts"}},
+  {"id":"N1.1","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":false,"sameThingWaiting":false,"fiveWaiting":false},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.2","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":false,"sameThingWaiting":false,"fiveWaiting":true},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.3","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":false,"sameThingWaiting":true,"fiveWaiting":false},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.4","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":false,"sameThingWaiting":true,"fiveWaiting":true},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.5","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":true,"sameThingWaiting":false,"fiveWaiting":false},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.6","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":true,"sameThingWaiting":false,"fiveWaiting":true},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.7","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":true,"sameThingWaiting":true,"fiveWaiting":false},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}},
+  {"id":"N1.8","row":"N1","input":{"worker":"fails, or 5 s","sameIdAgain":true,"sameThingWaiting":true,"fiveWaiting":true},"expected":{"kept":"not known","says":"This may not have got through.","sheet":"locked, with Try again under the same id"}}
+],
+"address": [
+  {"id":"N6.1","row":"N6","input":{"typed":""},"expected":{"mayAsk":false,"says":null,"choices":[]}},
+  {"id":"N7.1","row":"N7","input":{"typed":"not an address"},"expected":{"mayAsk":false,"says":"That is not the address of a site. Try something like bbc.co.uk/bitesize","choices":[]}},
+  {"id":"N8.1","row":"N8","input":{"typed":"childline.org.uk"},"expected":{"mayAsk":false,"says":"You do not need to ask. That one is always open, and it is not noted.","choices":[]}},
+  {"id":"N8.2","row":"N8","input":{"typed":"www.childline.org.uk/get-support"},"expected":{"mayAsk":false,"says":"You do not need to ask. That one is always open, and it is not noted.","choices":[]}},
+  {"id":"N8.3","row":"N8","input":{"typed":"org.uk"},"expected":{"mayAsk":false,"says":"You do not need to ask. That one is always open, and it is not noted.","choices":[]}},
+  {"id":"N9.1","row":"N9","input":{"typed":"https://www.youtube.com/watch?v=1"},"expected":{"mayAsk":true,"says":"One video cannot be chosen by itself yet. This is all of YouTube.","choices":["youtube.com"]}},
+  {"id":"N9.2","row":"N9","input":{"typed":"youtu.be/x"},"expected":{"mayAsk":true,"says":"One video cannot be chosen by itself yet. This is all of YouTube.","choices":["youtube.com"]}},
+  {"id":"N10.1","row":"N10","input":{"typed":"example.org"},"expected":{"mayAsk":true,"says":null,"choices":["example.org"]}},
+  {"id":"N10.2","row":"N10","input":{"typed":"bbc.co.uk/bitesize/a/b"},"expected":{"mayAsk":true,"says":null,"choices":["bbc.co.uk","bbc.co.uk/bitesize","bbc.co.uk/bitesize/a/b"]}},
+  {"id":"N10.3","row":"N10","input":{"typed":"https://example.org/a?name=robin#x"},"expected":{"mayAsk":true,"says":null,"choices":["example.org","example.org/a"]}}
+],
+"halfTyped": [
+  {"id":"N11.1","row":"N11","input":{"typed":"childline","then":"the question is shut, or the page is closed"},"expected":{"savedOnDisk":false}},
+  {"id":"N11.2","row":"N11","input":{"typed":"bbc.co.uk","then":"the question is shut, or the page is closed"},"expected":{"savedOnDisk":false}},
+  {"id":"N11.3","row":"N11","input":{"typed":"I am nearly at the end","then":"the question is shut, or the page is closed"},"expected":{"savedOnDisk":false}}
+],
+"messages": [
+  {"id":"O1.1","row":"O1","input":{"copyingOn":false,"childTold":false,"listed":false},"expected":{"panel":null}},
+  {"id":"O1.2","row":"O1","input":{"copyingOn":false,"childTold":false,"listed":true},"expected":{"panel":null}},
+  {"id":"O1.3","row":"O1","input":{"copyingOn":false,"childTold":true,"listed":false},"expected":{"panel":null}},
+  {"id":"O1.4","row":"O1","input":{"copyingOn":false,"childTold":true,"listed":true},"expected":{"panel":null}},
+  {"id":"O2.1","row":"O2","input":{"copyingOn":true,"childTold":false,"listed":false},"expected":{"panel":"MUST NOT HAPPEN: it is not switched on until they are told"}},
+  {"id":"O2.2","row":"O2","input":{"copyingOn":true,"childTold":false,"listed":true},"expected":{"panel":"MUST NOT HAPPEN: it is not switched on until they are told"}},
+  {"id":"O3.1","row":"O3","input":{"copyingOn":true,"childTold":true,"listed":false},"expected":{"panel":"shut, under the pictures","note":"This list can have unkind words in it. You can open it with a grown-up.","outsideDependsOnWhatIsListed":false,"inside":"nothing was listed, and lists miss a lot"}},
+  {"id":"O3.2","row":"O3","input":{"copyingOn":true,"childTold":true,"listed":true},"expected":{"panel":"shut, under the pictures","note":"This list can have unkind words in it. You can open it with a grown-up.","outsideDependsOnWhatIsListed":false,"inside":"what a parent reads, word for word"}}
+],
+"refresh": [
+  {"id":"P1.1","row":"P1","input":{"before":"\"What the gaps mean\" is open","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P1.2","row":"P1","input":{"before":"the messages panel is open","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P1.3","row":"P1","input":{"before":"how far down the page they are","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P1.4","row":"P1","input":{"before":"how far along a strip they are","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P1.5","row":"P1","input":{"before":"keyboard place","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P1.6","row":"P1","input":{"before":"\"Show earlier strips\" was pressed","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P2.1","row":"P2","input":{"before":"a picture is open","event":"home answers, same day"},"expected":{"kept":true}},
+  {"id":"P2.2","row":"P2","input":{"before":"a picture is open","event":"the waiting ones replace nothing"},"expected":{"kept":true}},
+  {"id":"P3.1","row":"P3","input":{"before":"a picture is open","event":"that picture has passed its day"},"expected":{"kept":false}},
+  {"id":"P4.1","row":"P4","input":{"before":"\"Show earlier strips\" was pressed","event":"another day is chosen"},"expected":{"kept":false}},
+  {"id":"P5.1","row":"P5","input":{"before":"this child's day","event":"the laptop is joined again for another child"},"expected":{"kept":false}},
+  {"id":"P5.2","row":"P5","input":{"before":"this child's day","event":"home forgets the laptop"},"expected":{"kept":true}},
+  {"id":"P6.1","row":"P6","input":{"before":"the day is headed \"Today\"","event":"midnight passes with home away"},"expected":{"heading":"Yesterday"}},
+  {"id":"P6.2","row":"P6","input":{"before":"the day is headed \"Today\"","event":"midnight passes and home answers"},"expected":{"heading":"Today, the new day"}}
+],
+"changes": [
+  {"id":"Q1.1","row":"Q1","input":{"change":"minutes","byKnown":true,"day":"Tuesday 8 December"},"expected":{"line":"Alex changed your limits, from Tuesday 8 December."}},
+  {"id":"Q1.2","row":"Q1","input":{"change":"hours","byKnown":true,"day":"Tuesday 8 December"},"expected":{"line":"Alex changed your limits, from Tuesday 8 December."}},
+  {"id":"Q1.3","row":"Q1","input":{"change":"what happens to sites on no list","byKnown":true,"day":"Tuesday 8 December"},"expected":{"line":"Alex changed your limits, from Tuesday 8 December."}},
+  {"id":"Q1.4","row":"Q1","input":{"change":"minutes","byKnown":false,"day":"Tuesday 8 December"},"expected":{"line":"A grown-up changed your limits, from Tuesday 8 December."}},
+  {"id":"Q2.1","row":"Q2","input":{"change":"one site on a list"},"expected":{"line":null}},
+  {"id":"Q2.2","row":"Q2","input":{"change":"a day off"},"expected":{"line":null}},
+  {"id":"Q2.3","row":"Q2","input":{"change":"the very first limits"},"expected":{"line":null}},
+  {"id":"Q3.1","row":"Q3","input":{"change":"15 minutes given"},"expected":{"line":"15 min more fun","by":"Alex"}},
+  {"id":"Q4.1","row":"Q4","input":{"change":"a gift taken back"},"expected":{"line":"once, and never again"}},
+  {"id":"Q5.1","row":"Q5","input":{"change":"more is watched"},"expected":{"waitsUntilTold":true}},
+  {"id":"Q5.2","row":"Q5","input":{"change":"pictures are kept for more days"},"expected":{"waitsUntilTold":true}}
+]
+}
+}

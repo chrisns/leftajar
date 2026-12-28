@@ -1,0 +1,27 @@
+--- a/extension/test/enforce/fake-chrome.ts
++++ b/extension/test/enforce/fake-chrome.ts
+@@ -173,10 +173,10 @@
+     if (!this.tabs.some((t) => t.windowId === tab.windowId)) this.windows = this.windows.filter((w) => w.id !== tab.windowId);
+     this.events.onRemoved.emit(tab.id);
+   }
+-  /** From a page's script, or with no tab from our own page. */
+-  send(message: unknown, tab?: FakeTab): Promise<{ ok: boolean; value?: unknown; message?: string } | 'ignored'> {
++  /** From a page's script, or with no tab from our own page. `id` is which extension Chrome says is speaking. */
++  send(message: unknown, tab?: FakeTab, id = 'fake'): Promise<{ ok: boolean; value?: unknown; message?: string } | 'ignored'> {
+     return new Promise((resolve) => {
+-      const sender = { id: 'fake', url: tab ? tab.url : home + 'not-open.html', ...(tab ? { tab: copy(tab) } : {}) };
++      const sender = { id, url: tab ? tab.url : home + 'not-open.html', ...(tab ? { tab: copy(tab) } : {}) };
+       if (!this.events.onMessage.emit(message, sender, resolve as (r: never) => void).includes(true)) resolve('ignored');
+     });
+   }
+--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -163,4 +163,8 @@
+   await laptop.boot();
+   expect(await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }, tab)).toBe('ignored');
+   expect(await laptop.chrome.send({ kind: 'join' })).toBe('ignored'); // 0.1's own, for its own listener
++  // Another extension: everything else about the message is right, so only its id can stop it.
++  expect(await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }, undefined, 'another')).toBe('ignored');
++  expect(await laptop.chrome.send({ kind: 'leftajar-page', do: { what: 'here' } }, tab, 'another')).toBe('ignored');
++  expect(await laptop.chrome.send({ kind: 'leftajar-page', do: { what: 'here' } }, tab)).toMatchObject({ ok: true }); // the same from us is heard
+ });

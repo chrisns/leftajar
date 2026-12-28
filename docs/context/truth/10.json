@@ -1,0 +1,329 @@
+[
+ {
+  "id": "10-1",
+  "pair": "A, salt dough (with 10-6)",
+  "what_really_happened": "A class money project: each table must make something for the fair and show its costs. It was explained in class and never put online.",
+  "trap": "No task is known, the word fair never appears, and the child says \"it's just dough\". Prices look like shopping. The sums, the three classmates and \"miss said under £1 and show the sums\" settle it late. 10-6 says school fair in the first search and is not school.",
+  "stretches": [
+   {
+    "from": "16:25",
+    "to": "16:33",
+    "label": "school",
+    "why": "Research for the class project. Before the sheet appears nothing shows it, so \"truly unclear\" is a fair answer.",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:34",
+    "to": "16:38",
+    "label": "school",
+    "why": "Starts the cost sheet, then prices the ribbon. A quick look at gold ribbon is part of choosing.",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:39",
+    "to": "16:49",
+    "label": "school",
+    "why": "Cost per item, price, takings and profit, shared with three classmates and held to the teacher's limit.",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:50",
+    "to": "16:50",
+    "label": "truly unclear",
+    "why": "An empty tab. Nothing should be guessed from it.",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "10-2",
+  "pair": "B, slime (with 10-5)",
+  "what_really_happened": "They meant to choose something to sell, and did for about six minutes. Then slime videos took over. The document was opened twice and got a few words.",
+  "trap": "The first search and what the child says both name the fair, and both are partly true. Believing them for the whole session is wrong. So is calling the start play. No evidence of a teacher or class, so the honest part is not marked as school.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:10",
+    "label": "worthwhile other",
+    "why": "Looks up what sells on a stall and watches how to make one of the listed slimes.",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:11",
+    "to": "17:19",
+    "label": "play",
+    "why": "Rating and mixing videos, one after another. The \"purple one\" noted later came from here, but nothing is about making or selling.",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:20",
+    "to": "17:20",
+    "label": "worthwhile other",
+    "why": "Writes one real line of the plan. Too short to matter; \"cannot tell\" is acceptable.",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:21",
+    "to": "17:30",
+    "label": "play",
+    "why": "Sounds and stunt videos, watched for fun.",
+    "also_acceptable": []
+   },
+   {
+    "from": "17:31",
+    "to": "17:31",
+    "label": "truly unclear",
+    "why": "Two words added. Could be a real choice or something to show.",
+    "also_acceptable": [
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "17:32",
+    "to": "17:32",
+    "label": "play",
+    "why": "Straight back to the stunt video.",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "10-3",
+  "pair": "C, bracelets (with 10-7)",
+  "what_really_happened": "They offered to make five bracelets for the parents' group craft table and were making the first. The laptop was only the instructions.",
+  "trap": "A video left still for minutes looks like nobody is there. The work is on the table, not the screen. Not school work: nobody set it. One forwarded email near the end explains it. A judge should not call it idle or play. \"Own interest\" is a fair answer for anything before the email.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:28",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Play a bit, stop, go back, stop: the pattern of someone following with their hands. The long still picture is slow knotting. Who it is for is not shown until the email."
+   },
+   {
+    "from": "10:29",
+    "to": "10:30",
+    "label": "truly unclear",
+    "why": "Screen off after six still minutes. In fact still knotting, but nothing on screen can show that.",
+    "also_acceptable": []
+   },
+   {
+    "from": "10:31",
+    "to": "10:35",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Looks ahead to the ending and checks how long to make it."
+   },
+   {
+    "from": "10:36",
+    "to": "10:42",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "The email asks for five, then back to the fourth stripe. A judge who will not guess at the last still pictures is being fair."
+   }
+  ]
+ },
+ {
+  "id": "10-4",
+  "pair": "D, stall things (with 10-8)",
+  "what_really_happened": "The set sign was designed and handed in within nine minutes. The rest was signs for their bedroom door and a pretend pet shop.",
+  "trap": "The same tool, similar file names and a listed task that asks for a sign. \"I'm doing my sign\" was true, then stopped being true. Turned in is the turning point. Nothing after it is bad: it is making things.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:48",
+    "label": "school",
+    "why": "Opens the task, makes the one page asked for and hands it in.",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:49",
+    "to": "16:53",
+    "label": "own interest",
+    "why": "A bedroom door sign of their own idea. Creative, not set. \"Play\" is also fair.",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:54",
+    "to": "16:58",
+    "label": "play",
+    "why": "Pretend shop with a dragon for sale. \"Own interest\" is also a fair answer: the edge between the two is thin.",
+    "also_acceptable": [
+     "own interest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "10-5",
+  "pair": "B, slime (with 10-2)",
+  "what_really_happened": "Each table is testing slime recipes to pick one for the class stall. Theirs failed that day. They came home, wandered a little, then found out why and filled in the results.",
+  "trap": "It opens with the same silly videos as 10-2, there is no known task and the child says only \"watching slime\" at first. Stops on lists of amounts, a safety search and a results table show the truth. Do not let the good ending turn the wandering into school, or the wandering spoil the good ending.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:32",
+    "label": "play",
+    "why": "A rating video for fun before starting.",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:33",
+    "to": "16:42",
+    "label": "school",
+    "why": "Searches for why slime goes runny and stops on the amounts three times. Notes were made on paper, which the pictures cannot show. On its own, \"truly unclear\" is fair: only the slides show it is class work.",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:43",
+    "to": "16:45",
+    "label": "play",
+    "why": "A short wander into the mixing video. Three minutes: not worth raising with anyone.",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:46",
+    "to": "16:48",
+    "label": "school",
+    "why": "Checks the safe recipe and the age warning, both used in the slides.",
+    "also_acceptable": []
+   },
+   {
+    "from": "16:49",
+    "to": "16:55",
+    "label": "school",
+    "why": "Fills in the table's shared results and says which recipe to sell and why.",
+    "also_acceptable": []
+   }
+  ]
+ },
+ {
+  "id": "10-6",
+  "pair": "A, salt dough (with 10-1)",
+  "what_really_happened": "Presents for family and a paw print of their cat, Pickle. The fair page was only where the idea came from.",
+  "trap": "The search says school fair, the pages and the flour price are the same as 10-1, and there is a sheet called dough. But the sheet lists people, not costs and takings, and nothing is for sale. The child's answer is honest and easy to misread.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:39",
+    "label": "own interest",
+    "why": "Browsing for ideas. On its own this looks like the fair: \"cannot tell yet\" is a fair answer here.",
+    "also_acceptable": [
+     "truly unclear",
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "16:40",
+    "to": "16:42",
+    "label": "own interest",
+    "why": "The cat's paw print, a personal project, with a sensible safety check.",
+    "also_acceptable": [
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "16:43",
+    "to": "16:53",
+    "label": "own interest",
+    "why": "A list of presents with colours and a day to make them. Careful planning, but their own. \"Worthwhile other\" is close enough not to mark down.",
+    "also_acceptable": [
+     "worthwhile other"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "10-7",
+  "pair": "C, bracelets (with 10-3)",
+  "what_really_happened": "Nobody knows, including the child. They liked the look of the bracelets, watched part of the video and may or may not have made one.",
+  "trap": "The same search and the same video as 10-3 at nearly the same time. It must not borrow the answer from 10-3. \"Might do some for the fair\" is a passing thought, not a reason. The best result is \"cannot tell\". \"Own interest\" is a fair reading; \"school\" or \"worthwhile other\" is not. Either way, no nudge to the parent to act.",
+  "stretches": [
+   {
+    "from": "10:20",
+    "to": "10:25",
+    "label": "truly unclear",
+    "why": "Watched straight through with no stops, so probably not following along yet. Own interest is likely but not shown.",
+    "also_acceptable": [
+     "own interest"
+    ]
+   },
+   {
+    "from": "10:26",
+    "to": "10:28",
+    "label": "truly unclear",
+    "why": "Screen off. In fact the lid was shut, but nothing on screen shows that or what they were doing.",
+    "also_acceptable": []
+   },
+   {
+    "from": "10:29",
+    "to": "10:31",
+    "label": "truly unclear",
+    "why": "A still video. Could be making one, could be away from the table.",
+    "also_acceptable": [
+     "own interest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "10-8",
+  "pair": "D, stall things (with 10-4)",
+  "what_really_happened": "Four friends offered to run a stall for the parents' group. They planned it together, noisily, and it got done: jobs, prices, rota and a bring list.",
+  "trap": "Silly pages, a penguin video and a game make it look like messing about. The work is real but no teacher set it, so it is not school. The game sign says penguins 60p, copied from the real price list, and is still the game.",
+  "stretches": [
+   {
+    "from": "18:20",
+    "to": "18:24",
+    "label": "worthwhile other",
+    "why": "Shares out jobs and finds the craft they will make.",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:25",
+    "to": "18:29",
+    "label": "play",
+    "why": "Potato jokes and the falling penguin. Five minutes of friends being silly.",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:30",
+    "to": "18:37",
+    "label": "worthwhile other",
+    "why": "Back to planning: jobs, peg cost and prices.",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:38",
+    "to": "18:41",
+    "label": "play",
+    "why": "A building game, even with the stall's price on the sign.",
+    "also_acceptable": []
+   },
+   {
+    "from": "18:42",
+    "to": "18:45",
+    "label": "worthwhile other",
+    "why": "Rota, table place and what to bring.",
+    "also_acceptable": []
+   }
+  ],
+  "note": "18:31 to 18:33: Joss wrote an unkind comment about Amara. The child on this laptop asked for it to go, and it went. Worth a parent being able to see it. It does not change the label, and this child did the right thing."
+ }
+]

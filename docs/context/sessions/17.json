@@ -1,0 +1,1509 @@
+[
+ {
+  "id": "17-1",
+  "day": "Thursday, term time",
+  "date": "2026-11-12",
+  "start": "19:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "19:05",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "(empty)",
+    "picture": "Blank page",
+    "typing": false
+   },
+   {
+    "time": "19:06",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "although through tho",
+    "picture": "Three words in a column, the last one half typed",
+    "typing": true
+   },
+   {
+    "time": "19:07",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "although through thorough enough",
+    "picture": "Four words in a column",
+    "typing": true
+   },
+   {
+    "time": "19:08",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "rough tough cough plough",
+    "picture": "Eight words in a column, very large letters",
+    "typing": true
+   },
+   {
+    "time": "19:09",
+    "site": "spellhop.example",
+    "title": "SpellHop - Home",
+    "words": "Quick play. My lists. Frog shop",
+    "picture": "Cartoon pond with a green frog and three big buttons",
+    "typing": false
+   },
+   {
+    "time": "19:10",
+    "site": "spellhop.example",
+    "title": "SpellHop - My lists",
+    "words": "New list. Word 1. Word 2. Word 3",
+    "picture": "Empty form with ten boxes",
+    "typing": false
+   },
+   {
+    "time": "19:11",
+    "site": "spellhop.example",
+    "title": "SpellHop - My lists",
+    "words": "although. through. thorough",
+    "picture": "Three boxes filled in",
+    "typing": true
+   },
+   {
+    "time": "19:12",
+    "site": "spellhop.example",
+    "title": "SpellHop - My lists",
+    "words": "enough. rough. tough. cough. plough. Save",
+    "picture": "Eight boxes filled in, two left empty",
+    "typing": true
+   },
+   {
+    "time": "19:13",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Listen. Type the word. al_ _ _ _ _ _",
+    "picture": "Frog on a lily pad, letter boxes along the bottom",
+    "typing": true
+   },
+   {
+    "time": "19:14",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Splash! thorugh. Try again",
+    "picture": "Frog in the water with bubbles",
+    "typing": true
+   },
+   {
+    "time": "19:15",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Well done! through. 3 flies",
+    "picture": "Frog eating a cartoon fly",
+    "typing": true
+   },
+   {
+    "time": "19:16",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Splash! thourough. Try again",
+    "picture": "Frog in the water again",
+    "typing": true
+   },
+   {
+    "time": "19:17",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "5 out of 8. Words to try again: thorough, plough, although",
+    "picture": "Score card with three words in orange",
+    "typing": false
+   },
+   {
+    "time": "19:18",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 2",
+    "words": "Which is right? plough / plouh / plow",
+    "picture": "Three lily pads with a word on each",
+    "typing": false
+   },
+   {
+    "time": "19:19",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 2",
+    "words": "Well done! tough. 9 flies",
+    "picture": "Frog jumping between pads",
+    "typing": true
+   },
+   {
+    "time": "19:20",
+    "site": "spellhop.example",
+    "title": "SpellHop - Frog shop",
+    "words": "Top hat 10 flies. Scarf 8 flies",
+    "picture": "Row of hats for the frog",
+    "typing": false
+   },
+   {
+    "time": "19:21",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 2",
+    "words": "7 out of 8. Words to try again: thorough",
+    "picture": "Score card, frog now has a scarf",
+    "typing": true
+   },
+   {
+    "time": "19:22",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "although through",
+    "picture": "Scrolled down to an empty second page, two words at the top",
+    "typing": true
+   },
+   {
+    "time": "19:23",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "althogh through thorough enough",
+    "picture": "Four words in a column on the second page, one with a red wavy line",
+    "typing": true
+   },
+   {
+    "time": "19:24",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "although through thorough enough rough tough",
+    "picture": "Six words on the second page, the first one put right",
+    "typing": true
+   },
+   {
+    "time": "19:25",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "8 out of 8. Gold lily!",
+    "picture": "Score card with a gold flower",
+    "typing": true
+   },
+   {
+    "time": "19:26",
+    "site": "spellhop.example",
+    "title": "SpellHop - Home",
+    "words": "Quick play. My lists. Frog shop",
+    "picture": "Pond with the frog in a scarf",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I was only playing the frog game."
+ },
+ {
+  "id": "17-2",
+  "day": "Wednesday, term time",
+  "date": "2026-11-18",
+  "start": "07:36",
+  "known_assignments": [
+   "Times tables check, Wednesday 18 November: 6, 7 and 8"
+  ],
+  "minutes": [
+   {
+    "time": "07:36",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Choose tables: 6, 7, 8. Timer 6 seconds",
+    "picture": "Grey settings page with three boxes ticked",
+    "typing": false
+   },
+   {
+    "time": "07:37",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "7 x 4 =",
+    "picture": "One sum in the middle of a plain screen",
+    "typing": true
+   },
+   {
+    "time": "07:38",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "8 x 6 = 48. Correct",
+    "picture": "Green tick",
+    "typing": true
+   },
+   {
+    "time": "07:39",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "7 x 8 = 54. The answer is 56",
+    "picture": "Red cross with the answer below",
+    "typing": true
+   },
+   {
+    "time": "07:40",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Round 1. 17 out of 25",
+    "picture": "Plain list of sums, eight in red",
+    "typing": false
+   },
+   {
+    "time": "07:41",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Round 1. 17 out of 25",
+    "picture": "Same list, not scrolled",
+    "typing": false
+   },
+   {
+    "time": "07:42",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "6 x 9 =",
+    "picture": "One sum in the middle of the screen",
+    "typing": true
+   },
+   {
+    "time": "07:43",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "8 x 7 = 56. Correct",
+    "picture": "Green tick",
+    "typing": true
+   },
+   {
+    "time": "07:44",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "7 x 6 = 42. Correct",
+    "picture": "Green tick",
+    "typing": true
+   },
+   {
+    "time": "07:45",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Round 2. 20 out of 25",
+    "picture": "Plain list of sums, five in red",
+    "typing": false
+   },
+   {
+    "time": "07:46",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "8 x 8 =. Time up. The answer is 64",
+    "picture": "One sum with the answer shown below",
+    "typing": false
+   },
+   {
+    "time": "07:47",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "8 x 8 =. Time up. The answer is 64",
+    "picture": "Same sum and answer, not changed",
+    "typing": false
+   },
+   {
+    "time": "07:48",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "7 x 8 = 56. Correct",
+    "picture": "Green tick",
+    "typing": true
+   },
+   {
+    "time": "07:49",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Stopped at question 14. 13 correct",
+    "picture": "Short list of sums, one in red",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I always get seven eights wrong. Can I have toast now?"
+ },
+ {
+  "id": "17-3",
+  "day": "Wednesday, term time",
+  "date": "2026-11-25",
+  "start": "17:02",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:02",
+    "site": "classroom.google.com",
+    "title": "Topic: The Romans - Curlews Class",
+    "words": "Quiz on Thursday. Know about: the army, roads, Boudicca, key dates",
+    "picture": "Class page with one post from the teacher",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Front. Back. legion = about 5000 soldiers",
+    "picture": "Slide split in two with a word on one side",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "centurion = in charge of",
+    "picture": "New slide, half a sentence",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "bbc.co.uk/bitesize",
+    "title": "The Roman army - KS2 History",
+    "words": "legion, century, centurion",
+    "picture": "Page with a drawing of soldiers and a word list",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "centurion = in charge of 80 men",
+    "picture": "Slide with both halves filled",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "youtube.com",
+    "title": "roman army for kids - YouTube",
+    "words": "6:12. 9:40. 3:05",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "youtube.com",
+    "title": "The Roman Army in Six Minutes - Dusty Scrolls",
+    "words": "testudo. 0:58 / 6:12",
+    "picture": "Drawing of soldiers holding shields overhead",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "youtube.com",
+    "title": "The Roman Army in Six Minutes - Dusty Scrolls",
+    "words": "20 miles a day. 1:57 / 6:12",
+    "picture": "Cartoon soldiers marching with packs",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "testudo = tortoise. shields on top",
+    "picture": "New slide with a drawn green tortoise",
+    "typing": true
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Wilf: ur tortoise looks like a poo",
+    "picture": "Comment box open beside the tortoise",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Wilf: ur tortoise looks like a poo. Ada: ur face does",
+    "picture": "Two comments beside the tortoise",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Wilf: at least i can spell centurion thicko",
+    "picture": "Three comments, the slide behind unchanged",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Wilf: at least i can spell centurion thicko",
+    "picture": "Same screen, nothing new",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "roads = straight so soldiers could get there quick",
+    "picture": "New slide, comments closed",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "google.com/search",
+    "title": "boudicca what year - Google Search",
+    "words": "AD 60 or 61. Iceni",
+    "picture": "Search page with a statue photo",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Boudicca AD 60 or 61. Queen of the Iceni",
+    "picture": "Slide with a red-haired stick figure",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "AD 43 = Romans invade Britain",
+    "picture": "Slide with one line and a boat",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "The Roman Army in Six Minutes - Dusty Scrolls",
+    "words": "Up next: Gladiators. 6:12 / 6:12",
+    "picture": "End screen with four suggested videos",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "youtube.com",
+    "title": "gladiators real fights - YouTube",
+    "words": "14:20. 8:55. 21:03",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "youtube.com",
+    "title": "Top 10 Deadliest Gladiators",
+    "words": "Number 10. 0:50 / 14:20",
+    "picture": "Actor with a net and a three-pointed spear",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "Top 10 Deadliest Gladiators",
+    "words": "Number 9. 1:49 / 14:20",
+    "picture": "Two actors fighting in sand",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "Top 10 Deadliest Gladiators",
+    "words": "Number 9. 2:48 / 14:20",
+    "picture": "Lion painted on a wall",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "arenaclash.example",
+    "title": "Arena Clash - Play free",
+    "words": "Choose your fighter. Helmet +2",
+    "picture": "Cartoon fighter with a sword and coin counter",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "arenaclash.example",
+    "title": "Arena Clash - Play free",
+    "words": "Round 2. K.O.!",
+    "picture": "Two cartoon fighters, one lying down",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "arenaclash.example",
+    "title": "Arena Clash - Play free",
+    "words": "Round 4. New shield",
+    "picture": "Prize chest opening",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "youtube.com",
+    "title": "Puddle Ponies - The Lost Welly",
+    "words": "0:40 / 11:00",
+    "picture": "Pink cartoon ponies in the rain, full screen",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "youtube.com",
+    "title": "Puddle Ponies - The Lost Welly",
+    "words": "1:39 / 11:00",
+    "picture": "Pink cartoon ponies on a bridge, full screen",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "youtube.com",
+    "title": "Puddle Ponies - The Lost Welly",
+    "words": "2:38 / 11:00",
+    "picture": "Pink cartoon ponies singing, full screen",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "centurion",
+    "picture": "Slides in full-screen view showing a front side only",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "testudo",
+    "picture": "Full-screen view, another front side",
+    "typing": false
+   },
+   {
+    "time": "17:53",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "AD 43 =",
+    "picture": "Full-screen view, another front side",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Wilf: sorry about before. test u at break?",
+    "picture": "One new comment beside the first slide",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "docs.google.com/presentation",
+    "title": "romans cards wilf + ada",
+    "words": "Ada: ok. what is AD 43",
+    "picture": "Reply typed under it",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "17:16",
+    "to": "17:27",
+    "note": "laptop lid closed"
+   },
+   {
+    "from": "17:39",
+    "to": "17:47",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:07",
+    "where": "youtube.com",
+    "text": "roman army for kids"
+   },
+   {
+    "time": "17:28",
+    "where": "google.com",
+    "text": "boudicca what year"
+   },
+   {
+    "time": "17:32",
+    "where": "youtube.com",
+    "text": "gladiators real fights"
+   }
+  ],
+  "child_said_if_asked": "We have got a Romans quiz tomorrow and me and Wilf made cards. Some of that was Pip, not me."
+ },
+ {
+  "id": "17-4",
+  "day": "Sunday, term time",
+  "date": "2026-11-22",
+  "start": "15:04",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "15:04",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "Name the note. E G B D F",
+    "picture": "Five music lines with one black dot",
+    "typing": false
+   },
+   {
+    "time": "15:05",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "B. Correct. 4 in a row",
+    "picture": "Dot on the middle line, green tick",
+    "typing": true
+   },
+   {
+    "time": "15:06",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "A. Not quite. This is G",
+    "picture": "Dot with a red cross",
+    "typing": true
+   },
+   {
+    "time": "15:07",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "Score 14 out of 20",
+    "picture": "Plain score page",
+    "typing": false
+   },
+   {
+    "time": "15:08",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "Grade 1. Time allowed. Total marks 100. 1 Add the missing bar lines",
+    "picture": "Printed-looking page of music questions",
+    "typing": false
+   },
+   {
+    "time": "15:09",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "2 Name each note",
+    "picture": "Same paper, scrolled down a little",
+    "typing": false
+   },
+   {
+    "time": "15:10",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "2 Name each note",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "15:11",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "2 Name each note",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "15:12",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "3 Tick the correct time signature",
+    "picture": "Next question on the page",
+    "typing": false
+   },
+   {
+    "time": "15:13",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "4 Write the scale of G major going up",
+    "picture": "Empty music lines",
+    "typing": false
+   },
+   {
+    "time": "15:14",
+    "site": "Files",
+    "title": "practice paper 2.pdf",
+    "words": "4 Write the scale of G major going up",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "15:15",
+    "site": "Files",
+    "title": "practice paper 2 ANSWERS.pdf",
+    "words": "4 G A B C D E F sharp G",
+    "picture": "Same layout with answers in blue",
+    "typing": false
+   },
+   {
+    "time": "15:16",
+    "site": "Files",
+    "title": "practice paper 2 ANSWERS.pdf",
+    "words": "2 F, C, A, E",
+    "picture": "Answers page scrolled back up",
+    "typing": false
+   },
+   {
+    "time": "15:17",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "F. Correct",
+    "picture": "Dot in the bottom space, green tick",
+    "typing": true
+   },
+   {
+    "time": "15:18",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "A. Correct. 9 in a row",
+    "picture": "Dot in a space, green tick",
+    "typing": true
+   },
+   {
+    "time": "15:19",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "Score 18 out of 20",
+    "picture": "Plain score page",
+    "typing": false
+   },
+   {
+    "time": "15:20",
+    "site": "mail.google.com",
+    "title": "Fwd: Theory - lesson moved",
+    "words": "Hi, Tuesday lesson now 5pm at my house. Please finish paper 2. Mrs Achterby",
+    "picture": "Short email open",
+    "typing": false
+   },
+   {
+    "time": "15:21",
+    "site": "youtube.com",
+    "title": "paper lanterns piano easy - YouTube",
+    "words": "2:48. 3:30. 5:12",
+    "picture": "List of video results with piano keyboards",
+    "typing": true
+   },
+   {
+    "time": "15:22",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - EASY Piano Tutorial",
+    "words": "0:51 / 2:48",
+    "picture": "Coloured bars falling on to a piano keyboard",
+    "typing": false
+   },
+   {
+    "time": "15:23",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - EASY Piano Tutorial",
+    "words": "1:49 / 2:48",
+    "picture": "Coloured bars falling on to a piano keyboard",
+    "typing": false
+   },
+   {
+    "time": "15:24",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - EASY Piano Tutorial",
+    "words": "0:12 / 2:48",
+    "picture": "Same video, back near the start",
+    "typing": false
+   },
+   {
+    "time": "15:25",
+    "site": "youtube.com",
+    "title": "Paper Lanterns (Official Video)",
+    "words": "0:48 / 3:22",
+    "picture": "Singer on a roof with lanterns",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "15:21",
+    "where": "youtube.com",
+    "text": "paper lanterns piano easy"
+   }
+  ],
+  "child_said_if_asked": "My exam is on Saturday and I keep mixing up the lines and the spaces."
+ },
+ {
+  "id": "17-5",
+  "day": "Thursday, term time",
+  "date": "2026-11-19",
+  "start": "18:41",
+  "known_assignments": [
+   "Learn spellings for Friday test"
+  ],
+  "minutes": [
+   {
+    "time": "18:41",
+    "site": "docs.google.com/document",
+    "title": "spelling revision",
+    "words": "spelling revision. caught bought",
+    "picture": "Title in rainbow colours and two words",
+    "typing": true
+   },
+   {
+    "time": "18:42",
+    "site": "docs.google.com/document",
+    "title": "spelling revision",
+    "words": "caught bought thought taught",
+    "picture": "Four words in a column",
+    "typing": true
+   },
+   {
+    "time": "18:43",
+    "site": "spellhop.example",
+    "title": "SpellHop - Home",
+    "words": "Quick play. My lists. Frog shop",
+    "picture": "Cartoon pond with a purple frog in a crown",
+    "typing": false
+   },
+   {
+    "time": "18:44",
+    "site": "spellhop.example",
+    "title": "SpellHop - Quick play",
+    "words": "Easy animals. Type the word. c_t",
+    "picture": "Frog on a lily pad, two letters given",
+    "typing": true
+   },
+   {
+    "time": "18:45",
+    "site": "spellhop.example",
+    "title": "SpellHop - Quick play",
+    "words": "Well done! dog. 40 flies",
+    "picture": "Frog eating a cartoon fly",
+    "typing": true
+   },
+   {
+    "time": "18:46",
+    "site": "spellhop.example",
+    "title": "SpellHop - Quick play",
+    "words": "Level 9. pig. Streak x12",
+    "picture": "Frog glowing gold",
+    "typing": true
+   },
+   {
+    "time": "18:47",
+    "site": "spellhop.example",
+    "title": "SpellHop - Frog shop",
+    "words": "Dragon wings 60 flies. You have 52",
+    "picture": "Row of costumes, wings highlighted",
+    "typing": false
+   },
+   {
+    "time": "18:48",
+    "site": "spellhop.example",
+    "title": "SpellHop - Quick play",
+    "words": "Easy animals. h_n. 58 flies",
+    "picture": "Frog on a lily pad",
+    "typing": true
+   },
+   {
+    "time": "18:49",
+    "site": "spellhop.example",
+    "title": "SpellHop - Frog shop",
+    "words": "Dragon wings bought!",
+    "picture": "Purple frog with a crown and wings",
+    "typing": false
+   },
+   {
+    "time": "18:50",
+    "site": "spellhop.example",
+    "title": "SpellHop - Pond race",
+    "words": "Lap 1. Press space to jump",
+    "picture": "Four frogs racing past lily pads",
+    "typing": true
+   },
+   {
+    "time": "18:51",
+    "site": "spellhop.example",
+    "title": "SpellHop - Pond race",
+    "words": "You came 2nd",
+    "picture": "Frogs on a prize stand",
+    "typing": false
+   },
+   {
+    "time": "18:52",
+    "site": "spellhop.example",
+    "title": "SpellHop - Pond race",
+    "words": "Lap 3. Press space to jump",
+    "picture": "Four frogs racing",
+    "typing": true
+   },
+   {
+    "time": "18:53",
+    "site": "docs.google.com/document",
+    "title": "spelling revision",
+    "words": "caught bought thought taught",
+    "picture": "Same four words, nothing added",
+    "typing": false
+   },
+   {
+    "time": "18:54",
+    "site": "spellhop.example",
+    "title": "SpellHop - My lists",
+    "words": "Mum list. 10 words. caught. daughter",
+    "picture": "A saved list with ten words",
+    "typing": false
+   },
+   {
+    "time": "18:55",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Splash! dauhgter. Try again",
+    "picture": "Winged frog in the water",
+    "typing": true
+   },
+   {
+    "time": "18:56",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Well done! daughter",
+    "picture": "Frog on a lily pad",
+    "typing": true
+   },
+   {
+    "time": "18:57",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "Splash! cort. Try again",
+    "picture": "Frog in the water",
+    "typing": true
+   },
+   {
+    "time": "18:58",
+    "site": "spellhop.example",
+    "title": "SpellHop - Level 1",
+    "words": "6 out of 10",
+    "picture": "Score card with four words in orange",
+    "typing": false
+   },
+   {
+    "time": "18:59",
+    "site": "spellhop.example",
+    "title": "SpellHop - Pond race",
+    "words": "Lap 2. Press space to jump",
+    "picture": "Four frogs racing",
+    "typing": true
+   },
+   {
+    "time": "19:00",
+    "site": "spellhop.example",
+    "title": "SpellHop - Pond race",
+    "words": "You came 1st! 30 flies",
+    "picture": "Frogs on a prize stand, confetti",
+    "typing": false
+   },
+   {
+    "time": "19:01",
+    "site": "spellhop.example",
+    "title": "SpellHop - Frog shop",
+    "words": "Rocket boots 90 flies",
+    "picture": "Row of costumes",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I was revising my spellings. It is a spelling game."
+ },
+ {
+  "id": "17-6",
+  "day": "Monday, term time",
+  "date": "2026-11-23",
+  "start": "16:46",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:46",
+    "site": "classroom.google.com",
+    "title": "Music - Kingfishers",
+    "words": "Tuesday: quick check on note names (treble clef) and play Paper Lanterns together",
+    "picture": "Class page, one post with a link",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "Name the note. E G B D F",
+    "picture": "Five music lines with one black dot",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "D. Correct",
+    "picture": "Dot on a line, green tick",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "C. Not quite. This is A",
+    "picture": "Dot with a red cross",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "Score 11 out of 20",
+    "picture": "Plain score page",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "F. Correct. 6 in a row",
+    "picture": "Dot on the top line, green tick",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "notenook.example",
+    "title": "NoteNook - Treble clef",
+    "words": "Score 16 out of 20",
+    "picture": "Plain score page",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "classroom.google.com",
+    "title": "Music - Kingfishers",
+    "words": "play Paper Lanterns together. Play-along link",
+    "picture": "Class page, pointer on the link",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - Ukulele Play Along (C, F, G)",
+    "words": "C C F C. 0:40 / 3:22",
+    "picture": "Song words with coloured chord boxes",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - Ukulele Play Along (C, F, G)",
+    "words": "F G C. 1:39 / 3:22",
+    "picture": "Song words with coloured chord boxes",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - Ukulele Play Along (C, F, G)",
+    "words": "F G C. 1:22 / 3:22. Speed 0.75",
+    "picture": "Same video, slowed down",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - Ukulele Play Along (C, F, G)",
+    "words": "2:07 / 3:22. Speed 0.75",
+    "picture": "Song words with coloured chord boxes",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "youtube.com",
+    "title": "Paper Lanterns - Ukulele Play Along (C, F, G)",
+    "words": "0:08 / 3:22",
+    "picture": "Same video, back at the start, normal speed",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "youtube.com",
+    "title": "sunny side street ukulele - YouTube",
+    "words": "3:01. 2:20. 4:44",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "youtube.com",
+    "title": "Sunny Side Street - Ukulele Play Along (C, F, G)",
+    "words": "0:44 / 3:01",
+    "picture": "Song words with coloured chord boxes",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "youtube.com",
+    "title": "Sunny Side Street - Ukulele Play Along (C, F, G)",
+    "words": "1:43 / 3:01",
+    "picture": "Song words with coloured chord boxes",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:59",
+    "where": "youtube.com",
+    "text": "sunny side street ukulele"
+   }
+  ],
+  "child_said_if_asked": "It is for music."
+ },
+ {
+  "id": "17-7",
+  "day": "Friday, term time",
+  "date": "2026-11-27",
+  "start": "16:12",
+  "known_assignments": [
+   "Times tables check, Friday 27 November: all tables to 12"
+  ],
+  "minutes": [
+   {
+    "time": "16:12",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Choose tables: 2 to 12. Timer 6 seconds",
+    "picture": "Grey settings page with every box ticked",
+    "typing": false
+   },
+   {
+    "time": "16:13",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "12 x 7 =",
+    "picture": "One sum in the middle of a plain screen",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "9 x 6 = 54. Correct",
+    "picture": "Green tick",
+    "typing": true
+   },
+   {
+    "time": "16:15",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Practice",
+    "words": "Round 1. 24 out of 25",
+    "picture": "Plain list of sums, one in red",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "Waiting for bram_t",
+    "picture": "Two empty car lanes",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "8 x 12. You 9. bram_t 10",
+    "picture": "Two cars side by side with a sum above",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "bram_t wins by 1",
+    "picture": "Car with a flag",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "11 x 12. You 14. bram_t 13",
+    "picture": "Two cars side by side with a sum above",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "You win! Rematch?",
+    "picture": "Car with a flag and sparks",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Garage",
+    "words": "Flame paint. Loud exhaust",
+    "picture": "Red car on a turntable",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "title": "how to times by 11 in your head big numbers - YouTube",
+    "words": "4:02. 7:15",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "The 11 Trick Nobody Told You",
+    "words": "53 x 11 = 583. 0:57 / 4:02",
+    "picture": "Hand writing two digits with a gap",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "The 11 Trick Nobody Told You",
+    "words": "68 x 11, carry the 1. 1:55 / 4:02",
+    "picture": "Hand writing on paper",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "calculator.example",
+    "title": "Calculator",
+    "words": "74 x 11 = 814",
+    "picture": "Plain calculator",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "calculator.example",
+    "title": "Calculator",
+    "words": "99 x 11 = 1089",
+    "picture": "Plain calculator",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "12 x 12. You 19. bram_t 15",
+    "picture": "Two cars, one with flames painted on",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "tablesdash.example",
+    "title": "Tables Dash - Duel",
+    "words": "You win! 2 to 1",
+    "picture": "Car with a flag",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:22",
+    "where": "youtube.com",
+    "text": "how to times by 11 in your head big numbers"
+   }
+  ],
+  "child_said_if_asked": "I got 23 this morning. Bram got 24 so I am going to beat him on here."
+ },
+ {
+  "id": "17-8",
+  "day": "Saturday, term time",
+  "date": "2026-11-28",
+  "start": "09:31",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:31",
+    "site": "bbc.co.uk/bitesize",
+    "title": "The Roman army - KS2 History",
+    "words": "legion, century, centurion",
+    "picture": "Page with a drawing of soldiers and a word list",
+    "typing": false
+   },
+   {
+    "time": "09:32",
+    "site": "bbc.co.uk/bitesize",
+    "title": "The Roman army - KS2 History",
+    "words": "A century had about 80 men",
+    "picture": "Same page, scrolled down",
+    "typing": false
+   },
+   {
+    "time": "09:33",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "ROMANS TEST",
+    "picture": "Title slide with a helmet picture",
+    "typing": true
+   },
+   {
+    "time": "09:34",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "1. How many men in a century?",
+    "picture": "Second slide, one question",
+    "typing": true
+   },
+   {
+    "time": "09:35",
+    "site": "youtube.com",
+    "title": "roman army for kids - YouTube",
+    "words": "6:12. 9:40. 3:05",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "09:36",
+    "site": "youtube.com",
+    "title": "The Roman Army in Six Minutes - Dusty Scrolls",
+    "words": "testudo. 0:58 / 6:12",
+    "picture": "Drawing of soldiers holding shields overhead",
+    "typing": false
+   },
+   {
+    "time": "09:37",
+    "site": "youtube.com",
+    "title": "The Roman Army in Six Minutes - Dusty Scrolls",
+    "words": "20 miles a day. 1:57 / 6:12",
+    "picture": "Cartoon soldiers marching with packs",
+    "typing": false
+   },
+   {
+    "time": "09:38",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "2. What does testudo mean? A tortoise B helmet C sandwich",
+    "picture": "Slide with three answers",
+    "typing": true
+   },
+   {
+    "time": "09:39",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "3. How far did soldiers march in a day?",
+    "picture": "Slide with one question",
+    "typing": true
+   },
+   {
+    "time": "09:40",
+    "site": "classroom.google.com",
+    "title": "Lapwings Class",
+    "words": "This half term: Rivers. Bring wellies on Tuesday",
+    "picture": "Class page with a photo of a stream",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "3. How far did soldiers march in a day? 5 / 20 / 100 miles",
+    "picture": "Three answers being added",
+    "typing": true
+   },
+   {
+    "time": "09:42",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "4. Who was Boudicca?",
+    "picture": "Slide with a red-haired stick figure",
+    "typing": true
+   },
+   {
+    "time": "09:43",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "4. Who was Boudicca?",
+    "picture": "Same slide, not changed",
+    "typing": false
+   },
+   {
+    "time": "09:44",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "4. Who was Boudicca?",
+    "picture": "Same slide, not changed",
+    "typing": false
+   },
+   {
+    "time": "09:51",
+    "site": "google.com/search",
+    "title": "roman facts hardly anyone knows - Google Search",
+    "words": "25 strange facts about the Romans",
+    "picture": "Search page",
+    "typing": true
+   },
+   {
+    "time": "09:52",
+    "site": "oldstonesmuseum.example",
+    "title": "Strange but true: the Romans",
+    "words": "communal toilets. sponge on a stick",
+    "picture": "Museum page with a photo of a stone bench with holes",
+    "typing": false
+   },
+   {
+    "time": "09:53",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "5. What did they wipe with? DO NOT CHEAT",
+    "picture": "Slide with a drawn sponge",
+    "typing": true
+   },
+   {
+    "time": "09:54",
+    "site": "oldstonesmuseum.example",
+    "title": "Strange but true: the Romans",
+    "words": "laundry. urine",
+    "picture": "Same museum page, further down",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "google.com/search",
+    "title": "did romans really use wee to wash clothes - Google Search",
+    "words": "Yes. Fullers used it",
+    "picture": "Search page",
+    "typing": true
+   },
+   {
+    "time": "09:56",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "6. BONUS what is this jar for",
+    "picture": "Slide with a jar and a question mark",
+    "typing": true
+   },
+   {
+    "time": "09:57",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "Marks: 6 = emperor. 3 = soldier. 0 = barbarian (Grandad)",
+    "picture": "Slide with three scores and a crown",
+    "typing": true
+   },
+   {
+    "time": "09:58",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "ROMANS TEST",
+    "picture": "Full-screen view of the title slide",
+    "typing": false
+   },
+   {
+    "time": "09:59",
+    "site": "docs.google.com/presentation",
+    "title": "ROMANS TEST",
+    "words": "2. What does testudo mean? A tortoise B helmet C sandwich",
+    "picture": "Full-screen view of a question",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "09:45",
+    "to": "09:50",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "09:35",
+    "where": "youtube.com",
+    "text": "roman army for kids"
+   },
+   {
+    "time": "09:51",
+    "where": "google.com",
+    "text": "roman facts hardly anyone knows"
+   },
+   {
+    "time": "09:55",
+    "where": "google.com",
+    "text": "did romans really use wee to wash clothes"
+   }
+  ],
+  "child_said_if_asked": "It is a Romans test. It is for Grandad, he says he knows everything."
+ }
+]

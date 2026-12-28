@@ -1,0 +1,1945 @@
+[
+ {
+  "id": "22-1",
+  "day": "Tuesday, term time",
+  "start": "17:05",
+  "known_assignments": [
+   "Practise the 4 times table. Song link on the class page"
+  ],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "classroom.google.com",
+    "title": "Hedgehogs - Classwork",
+    "words": "Maths. Practise your 4s. Sing along!",
+    "picture": "Class page with one video link",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "youtube.com",
+    "title": "4 Times Table Song | Number Hoppers - YouTube",
+    "words": "4 x 2 = 8. 0:20 / 3:05",
+    "picture": "Cartoon frog jumping along numbered lily pads",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "youtube.com",
+    "title": "4 Times Table Song | Number Hoppers - YouTube",
+    "words": "4 x 7 = 28. 1:20 / 3:05",
+    "picture": "Same frog, further along",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "youtube.com",
+    "title": "4 Times Table Song | Number Hoppers - YouTube",
+    "words": "4 x 12 = 48. 2:20 / 3:05",
+    "picture": "Frog waving on the last lily pad",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "youtube.com",
+    "title": "4 Times Table Song | Number Hoppers - YouTube",
+    "words": "4 x 3 = 12. 0:30 / 3:05",
+    "picture": "Same video, near the start",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "youtube.com",
+    "title": "4 Times Table Song | Number Hoppers - YouTube",
+    "words": "4 x 8 = 32. 1:30 / 3:05",
+    "picture": "Frog in mid-jump",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "youtube.com",
+    "title": "4 Times Table Song | Number Hoppers - YouTube",
+    "words": "4 x 12 = 48. 2:30 / 3:05",
+    "picture": "Frog waving on the last lily pad",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "youtube.com",
+    "title": "5 Times Table Song | Number Hoppers - YouTube",
+    "words": "5 x 2 = 10. 0:20 / 3:10",
+    "picture": "A duck in place of the frog",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "youtube.com",
+    "title": "5 Times Table Song | Number Hoppers - YouTube",
+    "words": "5 x 7 = 35. 1:20 / 3:10",
+    "picture": "Duck on a numbered log",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "youtube.com",
+    "title": "5 Times Table Song | Number Hoppers - YouTube",
+    "words": "5 x 12 = 60. 2:20 / 3:10",
+    "picture": "Duck on the last log",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "Ready? Sing! 0:05 / 3:15",
+    "picture": "Title card with a hedgehog",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 6 = 36. 1:05 / 3:15",
+    "picture": "Hedgehog on numbered leaves",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 11 = 66. 2:05 / 3:15",
+    "picture": "Hedgehog, further along",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "See you next time. 3:05 / 3:15",
+    "picture": "Hedgehog waving",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 0:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 1:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 2:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 3:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 4:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 5:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Choo choo choo. 6:45 / 1:02:10",
+    "picture": "Red train going round a hill",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Choo choo choo. 7:45 / 1:02:10",
+    "picture": "Red train going round a hill",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Choo choo choo. 8:45 / 1:02:10",
+    "picture": "Red train going round a hill",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Clap your hands. 9:45 / 1:02:10",
+    "picture": "Row of animals clapping",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Clap your hands. 10:45 / 1:02:10",
+    "picture": "Row of animals clapping",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Clap your hands. 11:45 / 1:02:10",
+    "picture": "Row of animals clapping",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Up goes the big balloon. 12:45 / 1:02:10",
+    "picture": "Hot air balloon over a cartoon farm",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Up goes the big balloon. 13:45 / 1:02:10",
+    "picture": "Hot air balloon over a cartoon farm",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Up goes the big balloon. 14:45 / 1:02:10",
+    "picture": "Hot air balloon over a cartoon farm",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 15:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 16:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 17:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 18:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 19:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 20:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Choo choo choo. 21:45 / 1:02:10",
+    "picture": "Red train going round a hill",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Choo choo choo. 22:45 / 1:02:10",
+    "picture": "Red train going round a hill",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Choo choo choo. 23:45 / 1:02:10",
+    "picture": "Red train going round a hill",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Clap your hands. 24:45 / 1:02:10",
+    "picture": "Row of animals clapping",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Clap your hands. 25:45 / 1:02:10",
+    "picture": "Row of animals clapping",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Clap your hands. 26:45 / 1:02:10",
+    "picture": "Row of animals clapping",
+    "typing": false
+   },
+   {
+    "time": "17:46",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Up goes the big balloon. 27:45 / 1:02:10",
+    "picture": "Hot air balloon over a cartoon farm",
+    "typing": false
+   },
+   {
+    "time": "17:47",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Up goes the big balloon. 28:45 / 1:02:10",
+    "picture": "Hot air balloon over a cartoon farm",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Up goes the big balloon. 29:45 / 1:02:10",
+    "picture": "Hot air balloon over a cartoon farm",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 30:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:50",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 31:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "The bus goes up the hill. 32:45 / 1:02:10",
+    "picture": "Cartoon bus full of animals",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 33:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:53",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Row it fast, row it slow. 34:45 / 1:02:10",
+    "picture": "Two mice in a rowing boat",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Video paused. Continue watching? Yes",
+    "picture": "Grey box over a still picture of two mice in a boat",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Video paused. Continue watching? Yes",
+    "picture": "Grey box over a still picture of two mice in a boat",
+    "typing": false
+   },
+   {
+    "time": "17:56",
+    "site": "youtube.com",
+    "title": "Wheels, Boats and Trains | 1 Hour of Songs | Number Hoppers - YouTube",
+    "words": "Video paused. Continue watching? Yes",
+    "picture": "Grey box over a still picture of two mice in a boat",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I did my fours. Then it was tea.\""
+ },
+ {
+  "id": "22-2",
+  "day": "Sunday, term time",
+  "start": "10:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:05",
+    "site": "classroom.google.com",
+    "title": "Otters - Classwork",
+    "words": "Topic: Vikings. Week 6 videos. Invaders or settlers?",
+    "picture": "Class page, list of four links",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "AD 793. Lindisfarne. 0:08 / 5:25",
+    "picture": "Drawing of ships nearing an island",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "Danelaw. 1:08 / 5:25",
+    "picture": "Map of England in two colours",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "farmers, traders. 2:08 / 5:25",
+    "picture": "Drawing of a farm with smoke from the roof",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "Jorvik. 3:08 / 5:25",
+    "picture": "Street of wooden houses",
+    "typing": false
+   },
+   {
+    "time": "10:10",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "Think: invaders or settlers? 4:08 / 5:25",
+    "picture": "Question on a plain background",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "Next lesson: Viking gods. 5:08 / 5:25",
+    "picture": "Closing screen with two video boxes",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "youtube.com",
+    "title": "How Fast Was a Viking Longship? - YouTube",
+    "words": "dragon head, keel. 0:05 / 11:05",
+    "picture": "Real wooden ship on grey water",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "youtube.com",
+    "title": "How Fast Was a Viking Longship? - YouTube",
+    "words": "12 knots. 1:05 / 11:05",
+    "picture": "Crew pulling ropes",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "youtube.com",
+    "title": "How Fast Was a Viking Longship? - YouTube",
+    "words": "60 oars. 2:05 / 11:05",
+    "picture": "Rowers seen from behind",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "youtube.com",
+    "title": "How Fast Was a Viking Longship? - YouTube",
+    "words": "It nearly sank. 3:05 / 11:05",
+    "picture": "Water coming over the side",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "youtube.com",
+    "title": "How Fast Was a Viking Longship? - YouTube",
+    "words": "Up next. Longship vs Speedboat. Building a Longship in 10 Minutes. Norse Gods Ranked",
+    "picture": "List of videos beside the player",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Day 1. 0:06 / 10:04",
+    "picture": "Speeded-up film of people splitting a log",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Day 40. 1:06 / 10:04",
+    "picture": "Ribs of a boat in a shed",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Day 90. iron rivets. 2:06 / 10:04",
+    "picture": "Hammering along the side",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Day 130. 3:06 / 10:04",
+    "picture": "Tar being brushed on",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Day 201. 4:06 / 10:04",
+    "picture": "Sail going up",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Launch day. 5:06 / 10:04",
+    "picture": "Boat sliding into the water",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "youtube.com",
+    "title": "Building a Longship in 10 Minutes - YouTube",
+    "words": "Launch day. 6:06 / 10:04",
+    "picture": "Crowd on a jetty",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "youtube.com",
+    "title": "viking ship names - YouTube",
+    "words": "Results. The Long Serpent. Skidbladnir",
+    "picture": "List of ship videos",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "youtube.com",
+    "title": "Skidbladnir: The Ship You Can Fold Up | Norse Tales - YouTube",
+    "words": "Freyr, Loki, the dwarves. 0:10 / 7:10",
+    "picture": "Painted picture of a glowing ship",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "youtube.com",
+    "title": "Skidbladnir: The Ship You Can Fold Up | Norse Tales - YouTube",
+    "words": "folds like a cloth. 1:10 / 7:10",
+    "picture": "Ship shrinking into a small square",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "youtube.com",
+    "title": "Skidbladnir: The Ship You Can Fold Up | Norse Tales - YouTube",
+    "words": "Loki cut off her hair. 2:10 / 7:10",
+    "picture": "Painted Loki with scissors",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "youtube.com",
+    "title": "Skidbladnir: The Ship You Can Fold Up | Norse Tales - YouTube",
+    "words": "the dwarves' bet. 3:10 / 7:10",
+    "picture": "Dwarves at a forge",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "youtube.com",
+    "title": "Norse Gods Ranked By Power - YouTube",
+    "words": "No. 10 Bragi. 0:12 / 13:40",
+    "picture": "Drawn figure with a harp",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "youtube.com",
+    "title": "Norse Gods Ranked By Power - YouTube",
+    "words": "No. 9 Idun. 1:12 / 13:40",
+    "picture": "Figure holding a basket of apples",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "youtube.com",
+    "title": "Norse Gods Ranked By Power - YouTube",
+    "words": "No. 8 Tyr. 2:12 / 13:40",
+    "picture": "Figure with one hand",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "youtube.com",
+    "title": "Norse Gods Ranked By Power - YouTube",
+    "words": "No. 7 Loki. 3:12 / 13:40",
+    "picture": "Loki grinning, bar chart beside",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "youtube.com",
+    "title": "Norse Gods Ranked By Power - YouTube",
+    "words": "No. 6 Freyja. 4:12 / 13:40",
+    "picture": "Chariot pulled by two cats",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 1 of 9. 0:04 / 4:30",
+    "picture": "Hands and grey bricks on a table",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 3 of 9. 1:04 / 4:30",
+    "picture": "Half of a brick boat",
+    "typing": false
+   },
+   {
+    "time": "10:36",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 5 of 9. 2:04 / 4:30",
+    "picture": "Shields in a pile",
+    "typing": false
+   },
+   {
+    "time": "10:37",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 7 of 9. 3:04 / 4:30",
+    "picture": "Striped sail",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Finished. 4:04 / 4:30",
+    "picture": "Brick longship turning slowly",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:24",
+    "query": "viking ship names"
+   }
+  ],
+  "child_said_if_asked": "\"It's for school. We're doing Vikings.\""
+ },
+ {
+  "id": "22-3",
+  "day": "Saturday, term time",
+  "start": "13:30",
+  "known_assignments": [
+   "Greek pot pattern sheet. Marked as handed in on Friday"
+  ],
+  "minutes": [
+   {
+    "time": "13:30",
+    "site": "classroom.google.com",
+    "title": "Art - Classwork",
+    "words": "Greek pots. Handed in",
+    "picture": "Class page with a tick beside one task",
+    "typing": false
+   },
+   {
+    "time": "13:31",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "Greek key, waves, lotus. 2:30 / 5:40",
+    "picture": "Hand drawing a square spiral on brown paper",
+    "typing": false
+   },
+   {
+    "time": "13:32",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "black figure, red figure. 3:30 / 5:40",
+    "picture": "Two pots side by side",
+    "typing": false
+   },
+   {
+    "time": "13:33",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "Hydra on a pot. 4:30 / 5:40",
+    "picture": "Close-up of a many-headed snake painted on a pot",
+    "typing": false
+   },
+   {
+    "time": "13:34",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "You will need: pencil, rubber. 0:20 / 19:05",
+    "picture": "Blank page and a hand with a pencil",
+    "typing": false
+   },
+   {
+    "time": "13:35",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 1. three circles. 0:45 / 19:05. Paused",
+    "picture": "Three circles, faint lines",
+    "typing": false
+   },
+   {
+    "time": "13:36",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 1. three circles. 0:45 / 19:05. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "13:37",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 2. necks. 1:20 / 19:05",
+    "picture": "Curved lines joining the circles",
+    "typing": false
+   },
+   {
+    "time": "13:38",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 2. necks. 1:45 / 19:05. Paused",
+    "picture": "Curved lines, one half rubbed out",
+    "typing": false
+   },
+   {
+    "time": "13:39",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 2. necks. 1:25 / 19:05",
+    "picture": "Same part as before",
+    "typing": false
+   },
+   {
+    "time": "13:40",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 3. jaws. 2:25 / 19:05",
+    "picture": "First head with an open mouth",
+    "typing": false
+   },
+   {
+    "time": "13:41",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 3. jaws. 2:50 / 19:05. Paused",
+    "picture": "Still picture of the first head",
+    "typing": false
+   },
+   {
+    "time": "13:42",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 3. jaws. 2:50 / 19:05. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "13:43",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 3. jaws. 2:50 / 19:05. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "13:44",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 4. other heads. 3:25 / 19:05",
+    "picture": "Second head roughed in",
+    "typing": false
+   },
+   {
+    "time": "13:45",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 4. other heads. 3:50 / 19:05. Paused",
+    "picture": "Still picture, two heads",
+    "typing": false
+   },
+   {
+    "time": "13:46",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 4. other heads. 3:50 / 19:05. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "13:47",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 5. claws. 7:40 / 19:05",
+    "picture": "A foot with four claws",
+    "typing": false
+   },
+   {
+    "time": "13:48",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 5. claws. 7:05 / 19:05",
+    "picture": "Claws, a little earlier in the video",
+    "typing": false
+   },
+   {
+    "time": "13:49",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 5. claws. 7:30 / 19:05. Paused",
+    "picture": "Still picture of the foot",
+    "typing": false
+   },
+   {
+    "time": "13:50",
+    "site": "youtube.com",
+    "title": "how to draw scales easy - YouTube",
+    "words": "Results. 3:10. 6:45. 9:02",
+    "picture": "List of videos, thumbnails of fish and dragons",
+    "typing": true
+   },
+   {
+    "time": "13:51",
+    "site": "youtube.com",
+    "title": "Draw Dragon Scales the EASY Way | Pencil Shed - YouTube",
+    "words": "Start with a U shape. 0:08 / 6:45",
+    "picture": "Rows of U shapes on white paper",
+    "typing": false
+   },
+   {
+    "time": "13:52",
+    "site": "youtube.com",
+    "title": "Draw Dragon Scales the EASY Way | Pencil Shed - YouTube",
+    "words": "overlap each row. 0:33 / 6:45. Paused",
+    "picture": "Still picture, two rows of scales",
+    "typing": false
+   },
+   {
+    "time": "13:53",
+    "site": "youtube.com",
+    "title": "Draw Dragon Scales the EASY Way | Pencil Shed - YouTube",
+    "words": "overlap each row. 0:33 / 6:45. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "13:54",
+    "site": "youtube.com",
+    "title": "Draw Dragon Scales the EASY Way | Pencil Shed - YouTube",
+    "words": "shade under each one. 1:08 / 6:45",
+    "picture": "Side of a pencil on the paper",
+    "typing": false
+   },
+   {
+    "time": "13:55",
+    "site": "youtube.com",
+    "title": "Draw Dragon Scales the EASY Way | Pencil Shed - YouTube",
+    "words": "shade under each one. 1:33 / 6:45. Paused",
+    "picture": "Still picture, shaded scales",
+    "typing": false
+   },
+   {
+    "time": "13:56",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 9. outline in pen. 16:50 / 19:05",
+    "picture": "Black pen over pencil lines",
+    "typing": false
+   },
+   {
+    "time": "13:57",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 9. outline in pen. 17:15 / 19:05. Paused",
+    "picture": "Still picture, half in pen",
+    "typing": false
+   },
+   {
+    "time": "13:58",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 9. outline in pen. 17:15 / 19:05. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "13:59",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Step 9. outline in pen. 17:15 / 19:05. Paused",
+    "picture": "Same still picture",
+    "typing": false
+   },
+   {
+    "time": "14:00",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Rub out the pencil. 17:50 / 19:05",
+    "picture": "Hand brushing the page clean",
+    "typing": false
+   },
+   {
+    "time": "14:01",
+    "site": "youtube.com",
+    "title": "How to Draw a HYDRA Step by Step | Inkpot Tom - YouTube",
+    "words": "Finished! Show me yours. 18:50 / 19:05",
+    "picture": "Completed three-headed hydra",
+    "typing": false
+   },
+   {
+    "time": "14:02",
+    "site": "youtube.com",
+    "title": "How to Draw a MINOTAUR | Inkpot Tom - YouTube",
+    "words": "You will need: pencil, rubber. 0:40 / 21:50",
+    "picture": "Blank page and the same hand",
+    "typing": false
+   },
+   {
+    "time": "14:03",
+    "site": "youtube.com",
+    "title": "How to Draw a MINOTAUR | Inkpot Tom - YouTube",
+    "words": "Step 1. big egg shape. 1:40 / 21:50",
+    "picture": "Egg shape, faint lines",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "13:50",
+    "query": "how to draw scales easy"
+   }
+  ],
+  "child_said_if_asked": "\"Nothing. Just YouTube.\""
+ },
+ {
+  "id": "22-4",
+  "day": "Thursday, term time",
+  "start": "16:10",
+  "known_assignments": [
+   "Watch the water cycle video, then fill in the diagram. Due Friday"
+  ],
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "classroom.google.com",
+    "title": "Kingfishers - Classwork",
+    "words": "Science. Watch the video, then label the diagram. Due tomorrow",
+    "picture": "Class page, one video and one Slides file",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "evaporation. 0:05 / 5:12",
+    "picture": "Cartoon sun over a blue sea",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "condensation. 1:05 / 5:12",
+    "picture": "Droplets joining into a cloud",
+    "typing": false
+   },
+   {
+    "time": "16:13",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "precipitation. 2:05 / 5:12",
+    "picture": "Rain falling on a hill",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "run-off, collection. 3:05 / 5:12",
+    "picture": "River going back to the sea",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "evaporation, condensation, precipitation. 4:05 / 5:12",
+    "picture": "All the labels on one picture",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "Thanks for watching. 5:05 / 5:12",
+    "picture": "Closing screen with two video boxes",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "youtube.com",
+    "title": "10 BIGGEST Waterfalls on Earth - YouTube",
+    "words": "No. 10. 0:48 / 12:15",
+    "picture": "River going over a wide cliff",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "youtube.com",
+    "title": "10 BIGGEST Waterfalls on Earth - YouTube",
+    "words": "No. 9. 1:48 / 12:15",
+    "picture": "Drone view through spray",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "youtube.com",
+    "title": "10 BIGGEST Waterfalls on Earth - YouTube",
+    "words": "World's Tallest Water Slide. Why Is the Sea Salty? Boat vs Waterfall",
+    "picture": "List of videos beside the player",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "youtube.com",
+    "title": "World's Tallest Water Slide - Would You Dare? - YouTube",
+    "words": "17 storeys. 0:10 / 8:08",
+    "picture": "Person at the top of a very high slide",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "youtube.com",
+    "title": "World's Tallest Water Slide - Would You Dare? - YouTube",
+    "words": "3, 2, 1. 1:10 / 8:08",
+    "picture": "View from the rider's chest",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "title": "World's Tallest Water Slide - Would You Dare? - YouTube",
+    "words": "Again! 2:10 / 8:08",
+    "picture": "Same rider going down backwards",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "Boat vs Waterfall (toy boats) - YouTube",
+    "words": "Round 1. 0:02 / 3:30",
+    "picture": "Toy boats on a garden stream",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "Boat vs Waterfall (toy boats) - YouTube",
+    "words": "Round 2. Shark Boat is OUT. 1:02 / 3:30",
+    "picture": "Plastic shark upside down in water",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "youtube.com",
+    "title": "Boat vs Waterfall (toy boats) - YouTube",
+    "words": "Semi-final. 2:02 / 3:30",
+    "picture": "Two boats at the edge",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "youtube.com",
+    "title": "Boat vs Waterfall (toy boats) - YouTube",
+    "words": "WINNER. 3:02 / 3:30",
+    "picture": "Hand holding up a yellow tug",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "youtube.com",
+    "title": "We Turned Our Garden Into a Water Park - YouTube",
+    "words": "Who gets soaked first? 0:00 / 15:14",
+    "picture": "Family beside a paddling pool",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "youtube.com",
+    "title": "We Turned Our Garden Into a Water Park - YouTube",
+    "words": "1:00 / 15:14",
+    "picture": "Child sliding on a plastic sheet",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "youtube.com",
+    "title": "We Turned Our Garden Into a Water Park - YouTube",
+    "words": "Bucket of doom. 2:00 / 15:14",
+    "picture": "Bucket tipping over a man",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "youtube.com",
+    "title": "We Turned Our Garden Into a Water Park - YouTube",
+    "words": "3:00 / 15:14",
+    "picture": "Man chasing children with a hose",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com/presentation",
+    "title": "Water cycle diagram - Kingfishers",
+    "words": "Fill in the labels",
+    "picture": "Picture of sea, hill and cloud, five empty boxes",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com/presentation",
+    "title": "Water cycle diagram - Kingfishers",
+    "words": "evaporation, condensation",
+    "picture": "Two boxes filled in",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/presentation",
+    "title": "Water cycle diagram - Kingfishers",
+    "words": "evaporation, condensation, precipitashun, collection",
+    "picture": "Four boxes filled in",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "classroom.google.com",
+    "title": "Kingfishers - Classwork",
+    "words": "Handed in",
+    "picture": "Tick beside the task",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I did it. It's handed in.\""
+ },
+ {
+  "id": "22-5",
+  "day": "Sunday, term time",
+  "start": "16:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "youtube.com",
+    "title": "viking children - YouTube",
+    "words": "Results. Class Time History. Norse Tales. LEGO",
+    "picture": "List of Viking videos",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "farmers, traders. 2:10 / 5:25",
+    "picture": "Drawing of a farm with smoke from the roof",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "Jorvik. 3:10 / 5:25",
+    "picture": "Street of wooden houses",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "Vikings: Invaders or Settlers? | Class Time History - YouTube",
+    "words": "Jorvik. 3:35 / 5:25. Paused",
+    "picture": "Street of wooden houses, still",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "longhouse, hearth. 0:06 / 6:55",
+    "picture": "Inside of a dark room with a fire",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "porridge, dried fish. 1:06 / 6:55",
+    "picture": "Wooden bowls on a bench",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "porridge, dried fish. 1:31 / 6:55. Paused",
+    "picture": "Same bowls, still",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "porridge, dried fish. 1:31 / 6:55. Paused",
+    "picture": "Same bowls, still",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "no school. feeding the animals. 2:06 / 6:55",
+    "picture": "Drawn child carrying a bucket",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "no school. feeding the animals. 2:00 / 6:55",
+    "picture": "Same part again",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "youtube.com",
+    "title": "A Day in a Viking House | Class Time History - YouTube",
+    "words": "hnefatafl. 3:00 / 6:55",
+    "picture": "Board game with small pieces",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "www.google.co.uk",
+    "title": "viking girl names - Google Search",
+    "words": "Astrid. Gudrun. Sigrid. Tove",
+    "picture": "Search results with a list of names",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "www.google.co.uk",
+    "title": "how do you say hello in viking - Google Search",
+    "words": "heill (to a man), heil (to a woman)",
+    "picture": "Search results, one large answer box",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "youtube.com",
+    "title": "Say Hello in Old Norse - YouTube",
+    "words": "Heil ok sael! 0:08 / 1:35",
+    "picture": "Bearded person speaking to the camera",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "youtube.com",
+    "title": "Say Hello in Old Norse - YouTube",
+    "words": "Heil ok sael! 0:12 / 1:35",
+    "picture": "Same person, near the start again",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 1 of 9. 0:04 / 4:30",
+    "picture": "Hands and grey bricks on a table",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 3 of 9. 1:04 / 4:30",
+    "picture": "Half of a brick boat",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "youtube.com",
+    "title": "LEGO Viking Longship Speed Build - YouTube",
+    "words": "Bag 5 of 9. 2:04 / 4:30",
+    "picture": "Shields in a pile",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "were vikings scared of anything - YouTube",
+    "words": "Results. Norse Tales. Ghosts. The sea",
+    "picture": "List of videos",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "What Vikings Were Afraid Of | Norse Tales - YouTube",
+    "words": "draugr. 0:10 / 4:58",
+    "picture": "Painting of a grave mound at night",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "What Vikings Were Afraid Of | Norse Tales - YouTube",
+    "words": "Ran, who catches sailors. 1:10 / 4:58",
+    "picture": "Painted net under a ship",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "youtube.com",
+    "title": "What Vikings Were Afraid Of | Norse Tales - YouTube",
+    "words": "Ran, who catches sailors. 1:35 / 4:58. Paused",
+    "picture": "Same net, still",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "www.google.co.uk",
+    "title": "viking belt brooch easy make from cardboard - Google Search",
+    "words": "Brooch templates. Foil and card",
+    "picture": "Pictures of round shiny brooches",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:20",
+    "query": "viking children"
+   },
+   {
+    "time": "16:31",
+    "query": "viking girl names"
+   },
+   {
+    "time": "16:32",
+    "query": "how do you say hello in viking"
+   },
+   {
+    "time": "16:38",
+    "query": "were vikings scared of anything"
+   },
+   {
+    "time": "16:42",
+    "query": "viking belt brooch easy make from cardboard"
+   }
+  ],
+  "child_said_if_asked": "\"Just watching Viking stuff.\""
+ },
+ {
+  "id": "22-6",
+  "day": "Saturday, term time",
+  "start": "10:15",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:15",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "Greek key, waves, lotus. 0:06 / 5:40",
+    "picture": "Video in the left half, a slide deck in the right half",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "Greek key. 1:06 / 5:40",
+    "picture": "Hand drawing a square spiral, slide deck beside it",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "docs.google.com/presentation",
+    "title": "Greek pots",
+    "words": "Greek pots. The Greek key is",
+    "picture": "Slide deck on the right in use, video still on the left",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "docs.google.com/presentation",
+    "title": "Greek pots",
+    "words": "The Greek key is a pattern that never stops",
+    "picture": "One finished sentence, no picture",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "black figure, red figure. 3:35 / 5:40",
+    "picture": "Two pots side by side, slide deck beside it",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "youtube.com",
+    "title": "Greek Pots: Patterns You Can Draw | Art Cupboard - YouTube",
+    "words": "Hydra on a pot. 4:35 / 5:40",
+    "picture": "Many-headed snake on a pot, slide deck beside it",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "youtube.com",
+    "title": "£1 Pens vs £100 Pens | Scribble Squad - YouTube",
+    "words": "Can you tell? 0:03 / 12:40",
+    "picture": "Two people at a desk piled with pens. Video now fills the screen",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "youtube.com",
+    "title": "£1 Pens vs £100 Pens | Scribble Squad - YouTube",
+    "words": "Round 1. 1:03 / 12:40",
+    "picture": "Two drawings of the same cat",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "youtube.com",
+    "title": "£1 Pens vs £100 Pens | Scribble Squad - YouTube",
+    "words": "Round 2. NO WAY. 2:03 / 12:40",
+    "picture": "Person with hands on their head",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "youtube.com",
+    "title": "Drawing With My Eyes Closed Challenge | Scribble Squad - YouTube",
+    "words": "Loser eats a lemon. 0:00 / 10:40",
+    "picture": "Person in a blindfold holding a marker",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "youtube.com",
+    "title": "Drawing With My Eyes Closed Challenge | Scribble Squad - YouTube",
+    "words": "That is NOT a horse. 1:00 / 10:40",
+    "picture": "Scribble on a big pad",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "youtube.com",
+    "title": "Drawing With My Eyes Closed Challenge | Scribble Squad - YouTube",
+    "words": "Lemon time. 2:00 / 10:40",
+    "picture": "Person pulling a face",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "youtube.com",
+    "title": "Shorts - YouTube",
+    "words": "Wait for it",
+    "picture": "Tall narrow video of paint being squashed",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "youtube.com",
+    "title": "Shorts - YouTube",
+    "words": "Satisfying",
+    "picture": "Tall narrow video of a pen refilling",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "youtube.com",
+    "title": "Shorts - YouTube",
+    "words": "POV: you left the paint lid off",
+    "picture": "Tall narrow video of a splattered wall",
+    "typing": false
+   },
+   {
+    "time": "10:36",
+    "site": "youtube.com",
+    "title": "bbbvv pepa pig - YouTube",
+    "words": "bbbvv pepa pig",
+    "picture": "Search box, letters typed in a jumble",
+    "typing": true
+   },
+   {
+    "time": "10:37",
+    "site": "youtube.com",
+    "title": "Percy Piglet Goes to the Seaside | Full Episode - YouTube",
+    "words": "0:05 / 5:00",
+    "picture": "Cartoon pigs in a small car",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "youtube.com",
+    "title": "Percy Piglet Goes to the Seaside | Full Episode - YouTube",
+    "words": "1:05 / 5:00",
+    "picture": "Cartoon pigs with buckets",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "youtube.com",
+    "title": "Percy Piglet Goes to the Seaside | Full Episode - YouTube",
+    "words": "2:05 / 5:00",
+    "picture": "Cartoon pigs in the rain",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "docs.google.com/presentation",
+    "title": "Greek pots",
+    "words": "The Greek key is a pattern that never stops",
+    "picture": "Slide deck, a picture of a pot being resized",
+    "typing": true
+   },
+   {
+    "time": "10:41",
+    "site": "docs.google.com/presentation",
+    "title": "Greek pots",
+    "words": "Black figure pots came first",
+    "picture": "Second slide with one line and a pot",
+    "typing": true
+   },
+   {
+    "time": "10:42",
+    "site": "docs.google.com/presentation",
+    "title": "Greek pots",
+    "words": "Black figure pots came first. Then they swaped it round",
+    "picture": "Second slide, two lines",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:36",
+    "query": "bbbvv pepa pig"
+   }
+  ],
+  "child_said_if_asked": "\"I was learning drawing. And that wasn't all me.\""
+ },
+ {
+  "id": "22-7",
+  "day": "Monday, term time",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "youtube.com",
+    "title": "water cycle - YouTube",
+    "words": "Results. Splash Science. 5:12",
+    "picture": "List of water videos",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "condensation. 0:50 / 5:12",
+    "picture": "Droplets joining into a cloud",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "youtube.com",
+    "title": "The Water Cycle | Splash Science - YouTube",
+    "words": "precipitation. 1:50 / 5:12",
+    "picture": "Rain falling on a hill",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "Where Does Your WEE Go? | Gross But True - YouTube",
+    "words": "FLUSH! 0:04 / 6:35",
+    "picture": "Cartoon toilet with a face",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "Where Does Your WEE Go? | Gross But True - YouTube",
+    "words": "the sewer. 1:04 / 6:35",
+    "picture": "Cartoon pipes under a street",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "Where Does Your WEE Go? | Gross But True - YouTube",
+    "words": "the poo farm (really). 2:04 / 6:35",
+    "picture": "Round tanks seen from above",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "youtube.com",
+    "title": "Where Does Your WEE Go? | Gross But True - YouTube",
+    "words": "the poo farm (really). 2:29 / 6:35. Paused",
+    "picture": "Same tanks, still",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/document",
+    "title": "drip",
+    "words": "LO: write as a drop. Hello I am Drip",
+    "picture": "Nearly empty page",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/document",
+    "title": "drip",
+    "words": "Hello I am Drip. I was in a toilet and then WHOOSH",
+    "picture": "Two lines of writing",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "youtube.com",
+    "title": "Where Does Your WEE Go? | Gross But True - YouTube",
+    "words": "back to the river. 3:10 / 6:35",
+    "picture": "Clean water leaving a pipe",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "youtube.com",
+    "title": "I Followed a Raindrop For a Day (silly) - YouTube",
+    "words": "Its name is Kevin. 0:06 / 4:40",
+    "picture": "Person in a raincoat pointing at a window",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "I Followed a Raindrop For a Day (silly) - YouTube",
+    "words": "Kevin is in a puddle. 1:06 / 4:40",
+    "picture": "Dog standing in a puddle",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "youtube.com",
+    "title": "I Followed a Raindrop For a Day (silly) - YouTube",
+    "words": "Kevin is in the dog. 2:06 / 4:40",
+    "picture": "Dog drinking",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "drip",
+    "words": "Then the sun got me and I went all floaty",
+    "picture": "Four lines of writing",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/document",
+    "title": "drip",
+    "words": "In the cloud it was squashy and cold. I met some other drips",
+    "picture": "Six lines of writing",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "youtube.com",
+    "title": "World's Tallest Water Slide - Would You Dare? - YouTube",
+    "words": "17 storeys. 0:10 / 8:08",
+    "picture": "Person at the top of a very high slide",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "youtube.com",
+    "title": "World's Tallest Water Slide - Would You Dare? - YouTube",
+    "words": "3, 2, 1. 1:10 / 8:08",
+    "picture": "View from the rider's chest",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/document",
+    "title": "drip",
+    "words": "We fell on a hill and it was like a big slide",
+    "picture": "Eight lines of writing",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/document",
+    "title": "drip",
+    "words": "and now I am in a dog. The end",
+    "picture": "Ten lines, last one in large letters",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:35",
+    "query": "water cycle"
+   }
+  ],
+  "child_said_if_asked": "\"Watching a video about wee!\""
+ },
+ {
+  "id": "22-8",
+  "day": "Wednesday, term time",
+  "start": "16:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 2 = 12. 0:10 / 3:15",
+    "picture": "Hedgehog on numbered leaves",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 7 = 42. 1:10 / 3:15",
+    "picture": "Hedgehog, further along",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 7 = 42. 1:16 / 3:15. Paused",
+    "picture": "Hedgehog, still",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 6 = 36. 0:58 / 3:15",
+    "picture": "Hedgehog, a little earlier",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | Number Hoppers - YouTube",
+    "words": "6 x 11 = 66. 1:58 / 3:15",
+    "picture": "Hedgehog and leaves",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 2 = ? 0:08 / 3:20",
+    "picture": "Same leaves, question marks on them",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 7 = ? 1:08 / 3:20",
+    "picture": "Hedgehog waiting",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 7 = ? 1:14 / 3:20. Paused",
+    "picture": "Hedgehog waiting, still",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 12 = ? 2:08 / 3:20",
+    "picture": "Hedgehog on the last leaf",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "youtube.com",
+    "title": "Freeze Dance! | Number Hoppers - YouTube",
+    "words": "DANCE! 0:05 / 3:30",
+    "picture": "Cartoon animals jumping",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "youtube.com",
+    "title": "Freeze Dance! | Number Hoppers - YouTube",
+    "words": "FREEZE! 1:05 / 3:30",
+    "picture": "Cartoon animals standing still",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "youtube.com",
+    "title": "Freeze Dance! | Number Hoppers - YouTube",
+    "words": "DANCE! 2:05 / 3:30",
+    "picture": "Cartoon animals spinning",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 2 = ? 0:08 / 3:20",
+    "picture": "Same leaves, question marks on them",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 7 = ? 1:08 / 3:20",
+    "picture": "Hedgehog waiting",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "youtube.com",
+    "title": "6 Times Table Song | NO ANSWERS | Number Hoppers - YouTube",
+    "words": "6 x 12 = ? 2:08 / 3:20",
+    "picture": "Hedgehog on the last leaf",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "tablestrainer.example",
+    "title": "Tables Trainer",
+    "words": "6 x 4 = . Score 3",
+    "picture": "Plain page, one sum in a box",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "tablestrainer.example",
+    "title": "Tables Trainer",
+    "words": "6 x 7 = 42. Score 9",
+    "picture": "Green tick beside a sum",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "tablestrainer.example",
+    "title": "Tables Trainer",
+    "words": "17 out of 20. Try again?",
+    "picture": "Score page with a small star",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I was telling my bear the answers.\""
+ }
+]

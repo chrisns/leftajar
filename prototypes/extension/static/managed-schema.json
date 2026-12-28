@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "serverUrl": {
+      "type": "string",
+      "description": "Origin of the home server, https only"
+    },
+    "enrolmentCode": {
+      "type": "string",
+      "description": "Optional one-time code. Codes last minutes, policy can take hours to arrive, so typing the code is the realistic route"
+    },
+    "deviceName": {
+      "type": "string",
+      "description": "What parents call this laptop"
+    }
+  }
+}

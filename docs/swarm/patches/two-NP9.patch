@@ -1,0 +1,132 @@
+--- a/contract/src/views.ts	2026-12-22
++++ b/contract/src/views.ts	2026-12-23
+@@ -26,6 +26,8 @@
+ 
+ export const Overview = z.object({
+   serverTime: Instant, newestVersion: Version.nullable(),
++  /** The parent who is signed in here. Missing from an older server, which does not say. */
++  you: ShortText.optional(),
+   children: z.array(z.object({ childId: Id, name: ShortText, laptops: z.array(LaptopView) })),
+ });
+ export type Overview = z.infer<typeof Overview>;
+--- a/server/src/handlers.ts	2026-12-22
++++ b/server/src/handlers.ts	2026-12-23
+@@ -26,8 +26,8 @@
+       return view;
+     },
+ 
+-    overview: async () => ({
+-      serverTime: iso(core.now()), newestVersion: await newestVersion(null),
++    overview: async (_, { caller }) => ({
++      serverTime: iso(core.now()), newestVersion: await newestVersion(null), you: caller.name,
+       children: core.household.children.map(({ childId, name }) => ({ childId, name, laptops: laptopViews(core, childId) })),
+     }),
+     makePairingCode: async ({ childId }, { caller }) => makeCode(core, caller.name, childId),
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-23
+@@ -19,7 +19,7 @@
+   /** The limits have been asked for once. What sits below them waits, or it would jump from under a thumb. */
+   settled: boolean;
+ };
+-/** Only to tell this parent's own answers from the other's. */
++/** Only to tell this parent's own answers from the other's, and only if the server does not say who is signed in. */
+ const nameKey = 'leftajar-name';
+ const everyMinute = 60_000;
+ 
+@@ -80,7 +80,7 @@
+     const { signal } = ending;
+     let turn = 0;
+     const control = state.control = createControl({
+-      root, call, signal, overview: () => state.overview, now: () => nowOf(state), timeZone: () => zoneOf(state), me: () => localStorage.getItem(nameKey),
++      root, call, signal, overview: () => state.overview, now: () => nowOf(state), timeZone: () => zoneOf(state), me: () => state.overview.you ?? localStorage.getItem(nameKey),
+       day: (childId) => state.days.get(childId), look: (day, laptopId, key) => { viewer.open(day, laptopId, key); },
+       fillIn: (drawn) => { pictures.fillIn(drawn); }, changed: () => { draw(); }, signedOut: () => { signIn('You have been signed out. Sign in again.'); },
+     });
+@@ -135,7 +135,7 @@
+         case 'date': state.date = date || null; state.moving = true; state.showAll.clear(); draw(); void refresh(); break;
+         case 'again': void refresh(); break;
+         case 'join': void join(owner); break;
+-        case 'sign-out': localStorage.removeItem(nameKey); void call('signOut', {}).then(() => { signIn(); }, () => { state.lost = true; draw(); }); break;
++        case 'sign-out': void call('signOut', {}).then(() => { localStorage.removeItem(nameKey); signIn(); }, () => { state.lost = true; draw(); }); break;
+       }
+     }, { signal });
+ 
+--- a/parent/test/control-browser.ts	2026-12-22
++++ b/parent/test/control-browser.ts	2026-12-23
+@@ -380,6 +380,26 @@
+   await open();
+   await sheet(page).getByRole('button', { name: 'Own interest' }).click();
+   await sheet(page).getByText(/Sam said school, and the kinder answer stands/).waitFor();
++});
++// This pretend server does not say who is signed in, so the page has only the name it kept. mended-browser.ts W has one that does.
++await check('after a sign out that failed, one\'s own answer is still one\'s own', { expect: /502/ }, async (page, home) => {
++  const trust = (): number => home.control('juniper').used!.trustSeconds;
++  home.kids['juniper']!.answers.push({ id: 'alex-1', childId: 'juniper', deviceId: 'juniper-laptop', from: '2026-12-22T16:08:00Z', to: '2026-12-22T16:16:00Z', says: 'school', by: 'Alex', at: '2026-12-22T16:30:00Z' });
++  assert.equal(trust(), 0);
++  home.down = true;
++  const refused = page.waitForResponse((r) => r.url().endsWith('/api/signOut'));
++  await button(page, 'Sign out').click();
++  await refused;
++  home.down = false;
++  await page.reload();
++  await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
++  await sheet(page).getByRole('button', { name: /What was marked/ }).click();
++  await sheet(page).getByRole('button', { name: 'Own interest' }).click();
++  const words = await sheet(page).locator('footer').innerText();
++  await sheet(page).getByRole('button', { name: 'It was own interest' }).click();
++  await gone(page);
++  assert.equal(trust(), 360, 'home counts the six minutes again');
++  assert.match(words, /Free minutes left for the buttons: 30 min now, 24 min after\./, 'so the page must have said so');
+ });
+ await check('no limits yet: nothing is timed, and the first ones can be set', { before: (h) => { h.kids['juniper']!.rules = []; } }, async (page, home) => {
+   await card(page, 'Juniper').getByText('Nothing is counted or shut.').waitFor();
+--- a/parent/test/mended-browser.ts	2026-12-22
++++ b/parent/test/mended-browser.ts	2026-12-23
+@@ -277,6 +277,21 @@
+   const t = (await p.getByRole('region', { name: 'Changed today' }).innerText()).replace(/\n+/g, ' | '); say(await time(p), '||', t);
+   assert.match(t, /tomorrow/i);
+ });
++await check('W a page that kept no name, and one\'s own answer changed', () => home(eve), async (h) => {
++  for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z'));
++  const { deviceId } = (await h.control()).laptops[0]!;
++  await h.laptop('sendClaims', { claims: [{ id: 'claim-1', button: 'for-school', from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', pressedAt: '2026-12-22T16:00:00Z', finishedAt: '2026-12-22T16:10:00Z', words: null, page: null }] });
++  await h.plays('2026-12-22T16:00:00Z', 10, 'trust', 'claim-1');
++  await h.alex('answer', { id: randomUUID(), childId: 'juniper', deviceId, from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', says: 'school' }); h.clock.now += min;
++  const trust = async () => (await h.control()).used!.trustSeconds;
++  assert.equal(await trust(), 0);
++  const p = await h.open('Alex'); await p.evaluate(() => { localStorage.clear(); }); await p.reload(); // as when signed in since 0.1
++  await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click();
++  const t = (await sheet(p).locator('footer').innerText()).replace(/\n+/g, ' | '); say(t);
++  await sheet(p).getByRole('button', { name: 'It was own interest' }).click(); await sheet(p).waitFor({ state: 'hidden' });
++  assert.equal(await trust(), 600, 'home counts the ten minutes again');
++  assert.match(t, /Free minutes left for the buttons: 30 min now, 20 min after/, 'so the page must have said so');
++});
+ await check('X given back with five minutes to go', () => home('2026-12-22T19:55:00Z', (d) => { d.days.holiday.funMinutes = 10; }), async (h) => {
+   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z')); await h.plays('2026-12-22T16:00:00Z', 10);
+   const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'School', exact: true }).click();
+--- a/server/test/access.test.ts	2026-12-22
++++ b/server/test/access.test.ts	2026-12-23
+@@ -19,6 +19,12 @@
+   expect((await fetch(origin + '/api/overview', { method: 'POST', body: '{}', headers: { cookie } })).status).toBe(400);
+ });
+ 
++test('the overview says which parent is signed in', async () => {
++  const { parent } = await setUp();
++  const [alex, sam] = [await parent('Alex'), await parent('Sam')];
++  expect([(await alex.call('overview', {})).you, (await sam.call('overview', {})).you]).toEqual(['Alex', 'Sam']);
++});
++
+ test('ten wrong passphrases, even at once, then a wait; the other parent is not locked out', async () => {
+   const { post, clock } = await setUp();
+   const wrong = await Promise.all(Array.from({ length: 14 }, () => post('signIn', { name: 'Alex', passphrase: 'wrong' }).then((r) => r.status)));
+--- a/server/test/control/migration.test.ts	2026-12-22
++++ b/server/test/control/migration.test.ts	2026-12-23
+@@ -55,7 +55,7 @@
+   // Both ways of opening it must promise the same.
+   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
+   db.close();
+-  expect(await old.seen(now)).toEqual(old.before); // The same cookie and token, and the same laptops, days, pictures and gaps.
++  expect(await old.seen(now)).toEqual({ ...old.before, overview: { ...old.before.overview, you: 'Alex' } }); // The same cookie and token, and the same laptops, days, pictures and gaps.
+   for (const id of ['held-1', 'held-299', 'two-days-ago', 'before-handing-on']) {
+     const reply = await now.withCookie(old.alex.cookie).get(picturePath(id, 'full'));
+     expect(Buffer.from(await reply.arrayBuffer()).equals(pixels('PIXELWORDS ')), id).toBe(true);

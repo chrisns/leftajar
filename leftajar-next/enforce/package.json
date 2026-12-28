@@ -1,0 +1,11 @@
+{
+  "name": "@leftajar-next/enforce",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@leftajar-next/contract": "0.0.0",
+    "@leftajar-next/rules": "0.0.0"
+  }
+}

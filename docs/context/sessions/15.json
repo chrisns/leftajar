@@ -1,0 +1,1512 @@
+[
+ {
+  "id": "15-1",
+  "day": "Tuesday, term time",
+  "start": "16:20",
+  "known_assignments": [
+   "Spelling sentences: write one for each of the five words. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "classroom.google.com",
+    "title": "Class Maths",
+    "words": "Column subtraction. 6 questions",
+    "picture": "Class page with one form linked",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "1. 342 - 118 =",
+    "picture": "Form with a sum and an empty answer box",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "2. 507 - 263 = 244",
+    "picture": "Two answers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "3. 610 - 345 =",
+    "picture": "Third sum, answer box empty",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "3. 610 - 345 = 265. 4. 481 - 92 =",
+    "picture": "Third answer in, fourth box empty",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "5. 700 - 256 = 444",
+    "picture": "One sum left below",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "Your response has been recorded",
+    "picture": "Plain thank you page",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Play. Best 212",
+    "picture": "Green hill with a cartoon frog and a big Play button",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 88",
+    "picture": "Frog in the air between two logs",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 145. Try again?",
+    "picture": "Frog in a pond, retry button",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 61",
+    "picture": "Frog on a lily pad",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 230. New best!",
+    "picture": "Stars around the frog",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 97",
+    "picture": "Frog jumping over a hedgehog",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "because, although, caught, enough, special",
+    "picture": "List of five words with a blank line under each",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "I stayed in because it was raining",
+    "picture": "One sentence under the first word",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "Although I was tired I",
+    "picture": "Second sentence half written",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "Although I was tired I went to swimming",
+    "picture": "Two sentences done, red line under one word",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "My dad cort",
+    "picture": "Third sentence started, a word underlined in red",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "My dad caught the bus",
+    "picture": "The word has been corrected",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "I have had enough peas",
+    "picture": "Four sentences on the page",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "My gran is special",
+    "picture": "Five sentences on the page",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "classroom.google.com",
+    "title": "Class English",
+    "words": "Spelling sentences. Handed in",
+    "picture": "Class page with a tick by the task",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:27",
+    "where": "Google",
+    "words": "hopper hill"
+   }
+  ],
+  "child_said_if_asked": "I had a go on Hopper Hill and then I did my spellings."
+ },
+ {
+  "id": "15-2",
+  "day": "Wednesday, term time",
+  "start": "17:00",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:00",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "1. Why does Mr Tolley keep the lamp lit?",
+    "picture": "Page of four questions, first two answered",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "3. How do you know the cat is old? Because it",
+    "picture": "Third answer started",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "Because it sleeps all day and its fur is grey",
+    "picture": "Third answer finished",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "4. What might happen next? I think the storm",
+    "picture": "Fourth answer started",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "I think the storm will put the lamp out",
+    "picture": "All four questions answered",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Choose a car. Choose a slope. Go!",
+    "picture": "Cartoon ramp with a red car at the top",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 10. Distance 42 cm",
+    "picture": "Red car stopped just past the ramp",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 10. Distance 44 cm",
+    "picture": "Same red car, same ramp",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 20. Distance 91 cm",
+    "picture": "Red car further along, ramp steeper",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 20. Distance 88 cm",
+    "picture": "Red car, same ramp as before",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 30. Distance 137 cm",
+    "picture": "Red car a long way along the track",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 40. Distance 160 cm",
+    "picture": "Red car near the end of the track",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Rocket car. Slope 80. CRASH!",
+    "picture": "Rocket car in pieces with cartoon smoke",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Rocket car. Slope 80. 612 cm",
+    "picture": "Rocket car flying off the end",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "docs.google.com/document",
+    "title": "Ramp test",
+    "words": "What I changed: What I kept the same:",
+    "picture": "Page with two headings and a small empty table",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "docs.google.com/document",
+    "title": "Ramp test",
+    "words": "What I changed: the slope. What I kept the same: the car",
+    "picture": "Both headings filled in",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/document",
+    "title": "Ramp test",
+    "words": "10 / 42 / 44. 20 / 91",
+    "picture": "Table with some numbers in it",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 30. Distance 135 cm",
+    "picture": "Red car a long way along the track",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com/document",
+    "title": "Ramp test",
+    "words": "30 / 137 / 135. 40 / 160",
+    "picture": "Table nearly full",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "docs.google.com/document",
+    "title": "Ramp test",
+    "words": "The steeper it is the further it",
+    "picture": "Sentence started under the table",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "docs.google.com/document",
+    "title": "Ramp test",
+    "words": "The steeper it is the further it goes",
+    "picture": "Table and one full sentence",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "You have to do it on there because we haven't got enough ramps."
+ },
+ {
+  "id": "15-3",
+  "day": "Saturday, term time",
+  "start": "10:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:30",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "The Big Quiz. Round 1: The World",
+    "picture": "Title slide in gold letters",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "1. What is the capital of Australia?",
+    "picture": "Question slide with a small flag",
+    "typing": true
+   },
+   {
+    "time": "10:32",
+    "site": "www.google.com/search",
+    "title": "capital of australia - Google Search",
+    "words": "Canberra",
+    "picture": "One big answer at the top of the results",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "A Sydney B Canberra C Perth",
+    "picture": "Three choices under the question",
+    "typing": true
+   },
+   {
+    "time": "10:34",
+    "site": "www.google.com/search",
+    "title": "how many bones in a hand - Google Search",
+    "words": "27",
+    "picture": "One big answer at the top of the results",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "2. How many bones are in your hand?",
+    "picture": "Second question slide",
+    "typing": true
+   },
+   {
+    "time": "10:36",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "3. Which is the longest river?",
+    "picture": "Third question slide",
+    "typing": true
+   },
+   {
+    "time": "10:37",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: quick quiz",
+    "words": "Choose a round. Animals. Films. Sport",
+    "picture": "Cartoon bee and six coloured buttons",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Films",
+    "words": "Question 4 of 10. 6 seconds",
+    "picture": "Film question with a shrinking timer bar",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Films",
+    "words": "8 out of 10. Play again?",
+    "picture": "Score page with a silver cup",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Animals",
+    "words": "Question 6 of 10. 3 seconds",
+    "picture": "Picture of an otter with four choices",
+    "typing": false
+   },
+   {
+    "time": "10:41",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Animals",
+    "words": "10 out of 10. Gold cup!",
+    "picture": "Gold cup with confetti",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Films",
+    "words": "Question 9 of 10",
+    "picture": "Film question with a shrinking timer bar",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "Round 2: All About Nan",
+    "picture": "New slide with a photo frame, no photo in it",
+    "typing": true
+   },
+   {
+    "time": "10:44",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "1. What was Nan's first job?",
+    "picture": "Question slide in purple",
+    "typing": true
+   },
+   {
+    "time": "10:45",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "A baker B bus driver C lion tamer",
+    "picture": "Three choices, the last one in red",
+    "typing": true
+   },
+   {
+    "time": "10:46",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "2. What does Nan put on her chips?",
+    "picture": "Question slide with a drawing of chips",
+    "typing": true
+   },
+   {
+    "time": "10:47",
+    "site": "",
+    "title": "",
+    "words": "",
+    "picture": "No picture. The lid was closed.",
+    "typing": false
+   },
+   {
+    "time": "10:48",
+    "site": "",
+    "title": "",
+    "words": "",
+    "picture": "No picture. The lid was closed.",
+    "typing": false
+   },
+   {
+    "time": "10:49",
+    "site": "docs.google.com/document",
+    "title": "Party plan",
+    "words": "2pm food. 3pm quiz. 3.30 cake",
+    "picture": "Short list with times",
+    "typing": false
+   },
+   {
+    "time": "10:50",
+    "site": "docs.google.com/document",
+    "title": "Party plan",
+    "words": "Teams: Uncle Col, me, Bea. Prize: chocolate coins",
+    "picture": "Team names under the list",
+    "typing": true
+   },
+   {
+    "time": "10:51",
+    "site": "docs.google.com/document",
+    "title": "Party plan",
+    "words": "Pens. Paper. Bell. Prize",
+    "picture": "Four things to find with tick boxes",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:32",
+    "where": "Google",
+    "words": "capital of australia"
+   },
+   {
+    "time": "10:34",
+    "where": "Google",
+    "words": "how many bones in a hand"
+   }
+  ],
+  "child_said_if_asked": "It's for Nan's party. I'm the quiz person."
+ },
+ {
+  "id": "15-4",
+  "day": "Monday, term time",
+  "start": "17:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:35",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "Dear Councillor, I am writing to",
+    "picture": "Letter with a planning box above it",
+    "typing": true
+   },
+   {
+    "time": "17:36",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "I am writing to persuade you that the park should stay open",
+    "picture": "First paragraph growing",
+    "typing": true
+   },
+   {
+    "time": "17:37",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "Firstly, many families only have time after tea",
+    "picture": "Second paragraph started",
+    "typing": true
+   },
+   {
+    "time": "17:38",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "Furthermore, it is safer than playing in the road",
+    "picture": "Second paragraph longer",
+    "typing": true
+   },
+   {
+    "time": "17:39",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "Furthermore, it is safer than playing in the road",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "in the roadhhhhhhjjjjjjj;;;",
+    "picture": "A long run of stray letters after the last word",
+    "typing": true
+   },
+   {
+    "time": "17:41",
+    "site": "chrome://newtab",
+    "title": "New Tab",
+    "words": "Shortcuts: Docs, Classroom, Sound Safari",
+    "picture": "Search box with a row of round icons",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Who is playing? Kit. Wilf",
+    "picture": "Two animal faces to choose from",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Wilf. Find the s. Try again",
+    "picture": "Cartoon snake with three big letters",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Wilf. Find the s. Try again",
+    "picture": "Same snake, same three letters",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Wilf. Find the a. Well done!",
+    "picture": "Cartoon ant wearing a hat",
+    "typing": false
+   },
+   {
+    "time": "17:46",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Wilf. Feed the monkey",
+    "picture": "Monkey with a pile of bananas, all of them on its head",
+    "typing": false
+   },
+   {
+    "time": "17:47",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Wilf. Feed the monkey",
+    "picture": "Monkey under even more bananas",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "in the road",
+    "picture": "The stray letters have gone",
+    "typing": true
+   },
+   {
+    "time": "17:49",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "In conclusion, I urge you to",
+    "picture": "Last paragraph started",
+    "typing": true
+   },
+   {
+    "time": "17:50",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "In conclusion, I urge you to think again. Yours sincerely",
+    "picture": "Whole letter on one page",
+    "typing": true
+   },
+   {
+    "time": "17:51",
+    "site": "classroom.google.com",
+    "title": "Class Maths",
+    "words": "Angles check. 5 questions",
+    "picture": "Class page with a linked form",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "docs.google.com/forms",
+    "title": "Angles check",
+    "words": "1. Angles on a straight line add up to 180",
+    "picture": "First answer in",
+    "typing": true
+   },
+   {
+    "time": "17:53",
+    "site": "docs.google.com/forms",
+    "title": "Angles check",
+    "words": "3. Find angle b. 65",
+    "picture": "Drawing of a triangle with one corner marked",
+    "typing": true
+   },
+   {
+    "time": "17:54",
+    "site": "docs.google.com/forms",
+    "title": "Angles check",
+    "words": "Your response has been recorded",
+    "picture": "Plain thank you page",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I went to get a drink and another child got on it. They're only little."
+ },
+ {
+  "id": "15-5",
+  "day": "Thursday, term time",
+  "start": "17:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "1. Why does Mr Tolley keep the lamp lit? For the boats",
+    "picture": "Page of four questions, one answered",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "2. Find a word that means wet. damp",
+    "picture": "Second answer in",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "3. How do you know the cat is old? It is grey",
+    "picture": "Third answer in",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "docs.google.com/document",
+    "title": "Reading questions - The Lighthouse Cat",
+    "words": "4. What might happen next? A big storm",
+    "picture": "All four questions answered",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Choose a car. Choose a slope. Go!",
+    "picture": "Cartoon ramp with a red car at the top",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Slope 60. Distance 214 cm",
+    "picture": "Red car at the far end of the track",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Rocket car. Slope 80. CRASH!",
+    "picture": "Rocket car in pieces with cartoon smoke",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Garage. Flames. Shark fin. Big wheels",
+    "picture": "Page of car parts to add",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Ice cream van. Slope 80. CRASH!",
+    "picture": "Ice cream van upside down",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. 655 cm. Record!",
+    "picture": "Car with a fin flying off the end",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Car at the top of the ramp, grey Paused box",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same as the minute before",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "The same, but the pointer has moved to a corner",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "ramplab.example",
+    "title": "Ramp Lab",
+    "words": "Shark car. Slope 80. Paused",
+    "picture": "Exactly the same",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "Camera app",
+    "title": "Camera",
+    "words": "",
+    "picture": "A paper worksheet on a table: a bar graph in coloured pencil, one corner bent",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "classroom.google.com",
+    "title": "Class Maths",
+    "words": "Bar graph sheet. Add a photo",
+    "picture": "Class page with a photo being added",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "classroom.google.com",
+    "title": "Class Maths",
+    "words": "Bar graph sheet. Handed in",
+    "picture": "Class page with a tick by the task",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I did my sheet. I was colouring the graph in."
+ },
+ {
+  "id": "15-6",
+  "day": "Tuesday, term time",
+  "start": "16:24",
+  "known_assignments": [
+   "Spelling sentences: write one for each of the five words. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:24",
+    "site": "classroom.google.com",
+    "title": "Class Maths",
+    "words": "Column subtraction. 6 questions",
+    "picture": "Class page with one form linked",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "1. 342 - 118 = 224",
+    "picture": "First answer in",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "2. 507 - 263 =",
+    "picture": "Second sum, answer box empty",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "3. 610 - 345 = 265",
+    "picture": "Three answers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "5. 700 - 256 =",
+    "picture": "Fifth sum, answer box empty",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "6. 903 - 417 = 486",
+    "picture": "All six answers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "docs.google.com/forms",
+    "title": "Column subtraction",
+    "words": "Your response has been recorded",
+    "picture": "Plain thank you page",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Play. Best 188",
+    "picture": "Green hill with a cartoon frog and a big Play button",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 72",
+    "picture": "Frog in the air between two logs",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 139. Try again?",
+    "picture": "Frog in a pond, retry button",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 54",
+    "picture": "Frog on a lily pad",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 201. New best!",
+    "picture": "Stars around the frog",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 90",
+    "picture": "Frog jumping over a hedgehog",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "because, although, caught, enough, special",
+    "picture": "List of five words with a blank line under each",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "I like it because its good",
+    "picture": "One sentence under the first word",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 33",
+    "picture": "Frog on the first log",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 167",
+    "picture": "Frog high above the pond",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Shop. 140 flies. Hats. Skins",
+    "picture": "Frogs in different hats with prices",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 112",
+    "picture": "Frog in a pirate hat",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 240. New best!",
+    "picture": "Stars around the pirate frog",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 76",
+    "picture": "Pirate frog on a lily pad",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 181",
+    "picture": "Pirate frog over a hedgehog",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "I like it because its good",
+    "picture": "Same page as before, one sentence",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 20",
+    "picture": "Pirate frog on the first log",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 155. Try again?",
+    "picture": "Pirate frog in the pond",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 208",
+    "picture": "Pirate frog on a cloud",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Shop. Golden frog 900 flies",
+    "picture": "Gold frog behind a padlock",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "www.google.com/search",
+    "title": "hopper hill how to get golden frog - Google Search",
+    "words": "Golden frog. Tips. Videos",
+    "picture": "List of results with small pictures",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 131",
+    "picture": "Pirate frog between logs",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 264. New best!",
+    "picture": "Stars around the pirate frog",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 99",
+    "picture": "Pirate frog on a lily pad",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 143",
+    "picture": "Pirate frog over the pond",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "hopperhill.example",
+    "title": "Hopper Hill",
+    "words": "Score 187. 410 flies",
+    "picture": "Pirate frog collecting flies",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "although it was nice. I caught a ball",
+    "picture": "Three short sentences on the page",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/document",
+    "title": "Spelling sentences",
+    "words": "enough is enough. my frog is special",
+    "picture": "Five short sentences on the page",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "",
+    "title": "",
+    "words": "",
+    "picture": "No picture. The lid was closed.",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:31",
+    "where": "Google",
+    "words": "hopper hill"
+   },
+   {
+    "time": "16:51",
+    "where": "Google",
+    "words": "hopper hill how to get golden frog"
+   }
+  ],
+  "child_said_if_asked": "I was doing my spellings."
+ },
+ {
+  "id": "15-7",
+  "day": "Monday, term time",
+  "start": "17:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:40",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "Secondly, the lights are already there",
+    "picture": "Letter with three paragraphs",
+    "typing": true
+   },
+   {
+    "time": "17:41",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "In conclusion, please keep our park open",
+    "picture": "Last paragraph started",
+    "typing": true
+   },
+   {
+    "time": "17:42",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - should our park close at 6?",
+    "words": "Yours faithfully",
+    "picture": "Whole letter on one page",
+    "typing": true
+   },
+   {
+    "time": "17:43",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Who is playing? Guest",
+    "picture": "One animal face and a plus sign",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Guest. Find the sh. Well done!",
+    "picture": "Cartoon sheep with three big letter pairs",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Guest. Find the ch. Well done!",
+    "picture": "Cartoon chicken with three big letter pairs",
+    "typing": false
+   },
+   {
+    "time": "17:46",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "Guest. Feed the monkey",
+    "picture": "Monkey with a pile of bananas",
+    "typing": false
+   },
+   {
+    "time": "17:47",
+    "site": "soundsafari.example",
+    "title": "Sound Safari",
+    "words": "All games. sh ch th. Feed the monkey. Snake",
+    "picture": "Menu of small pictures",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "docs.google.com/document",
+    "title": "Buddy time Thursday",
+    "words": "My buddy: Otis. Sounds to practise: sh, ch",
+    "picture": "Short plan with four headings",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "docs.google.com/document",
+    "title": "Buddy time Thursday",
+    "words": "Game: Sound Safari, sheep one. Not the monkey one",
+    "picture": "Two lines under the Game heading",
+    "typing": true
+   },
+   {
+    "time": "17:50",
+    "site": "docs.google.com/document",
+    "title": "Buddy time Thursday",
+    "words": "Book: The Shy Sheep. Ask: what is on the ship?",
+    "picture": "Plan with every heading filled in",
+    "typing": true
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "I'm choosing one for Otis."
+ },
+ {
+  "id": "15-8",
+  "day": "Sunday, term time",
+  "start": "16:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "The Big Quiz. The Romans. By Tamsin and Joel",
+    "picture": "Title slide in gold letters",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "www.google.com/search",
+    "title": "what did romans use for toilet paper - Google Search",
+    "words": "A sponge on a stick",
+    "picture": "One big answer at the top of the results",
+    "typing": true
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "1. What did Romans use for toilet paper?",
+    "picture": "Question slide with a drawing of a sponge",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "Where we found it: Google",
+    "picture": "Small box at the bottom of the slide",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "2. Who built the wall in the north?",
+    "picture": "Second question slide",
+    "typing": true
+   },
+   {
+    "time": "16:15",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "2. Who built the wall in the north?",
+    "picture": "Same slide, cursor in an empty box",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: quick quiz",
+    "words": "Choose a round. History. Films. Sport",
+    "picture": "Cartoon bee and six coloured buttons",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: History",
+    "words": "Romans. True or false? 5 seconds",
+    "picture": "Roman soldier with two big buttons",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: History",
+    "words": "Romans. Which came first? Question 7 of 10",
+    "picture": "Three pictures to put in order",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Sport",
+    "words": "Football. Question 2 of 10",
+    "picture": "Football question with a shrinking timer bar",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Sport",
+    "words": "Football. 6 out of 10. Play again?",
+    "picture": "Score page with a bronze cup",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Sport",
+    "words": "Football. Question 8 of 10",
+    "picture": "Football question with a shrinking timer bar",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "buzzbee.example",
+    "title": "BuzzBee: Sport",
+    "words": "Football. 9 out of 10",
+    "picture": "Score page with a silver cup",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "3. True or false? Romans ate dormice",
+    "picture": "New slide with two big buttons drawn on it",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "4. Which came first? Put these in order",
+    "picture": "Slide with three empty picture boxes",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "Joel: can we do one on gladiators? Tamsin: yes you do it",
+    "picture": "Two comments beside the slide",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/presentation",
+    "title": "The Big Quiz",
+    "words": "5. What is a retiarius? Joel is typing",
+    "picture": "A slide changing by itself",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "docs.google.com/document",
+    "title": "Reading record",
+    "words": "Sunday. Pages read: 41 to 58. Comment",
+    "picture": "Table with a row for each day",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "docs.google.com/document",
+    "title": "Reading record",
+    "words": "I think the owl is the baddie because he",
+    "picture": "Comment box half full",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "docs.google.com/document",
+    "title": "Reading record",
+    "words": "he keeps asking where they are going",
+    "picture": "Row for Sunday filled in",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:11",
+    "where": "Google",
+    "words": "what did romans use for toilet paper"
+   }
+  ],
+  "child_said_if_asked": "I needed ideas. Then I just did the football one."
+ }
+]

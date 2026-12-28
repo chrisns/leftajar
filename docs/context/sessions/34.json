@@ -1,0 +1,1775 @@
+[
+ {
+  "id": "34-1",
+  "day": "Tuesday, term time",
+  "start": "16:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "You have £120. 24 guests. Item, Cost each, How many, Total",
+    "picture": "Table with bold headings and empty rows, a grey box of writing at the top",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Show how you worked it out. Pizza",
+    "picture": "Same table, one word in the first row",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Pizza. Juice. Cake. Balloons. Hall",
+    "picture": "Five rows with names and no numbers",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "google.com/search",
+    "title": "how much is a 12 inch pizza - Search",
+    "words": "£4.50. £3.75. £6.00",
+    "picture": "Search results with small pizza photos",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "grocerbarn.example",
+    "title": "Margherita Pizza 12 inch - Grocer Barn",
+    "words": "£4.50. Serves 3",
+    "picture": "Shop page, one pizza on a white background",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Pizza 4.50. 8. 36.00",
+    "picture": "First row filled in",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "grocerbarn.example",
+    "title": "Apple Juice Cartons 8 pack - Grocer Barn",
+    "words": "£2.40",
+    "picture": "Shop page, a box of small cartons",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "grocerbarn.example",
+    "title": "Celebration Cake - Grocer Barn",
+    "words": "£14.00. Serves 24",
+    "picture": "White iced cake with sprinkles",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Juice 2.40. 3. 7.20. Cake 14.00. 1. 14.00",
+    "picture": "Three rows filled in",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "google.com/search",
+    "title": "village hall hire price per hour - Search",
+    "words": "from £12 an hour. £15 per hour",
+    "picture": "Search results, a photo of a plain hall",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Hall 15.00. 2. 30.00",
+    "picture": "Four rows filled in, balloons still blank",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "partypatch.example",
+    "title": "Balloons 10 pack - Party Patch",
+    "words": "£1.75. Add to basket",
+    "picture": "Shop page, coloured balloons",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Total 92.45. Left 27.55",
+    "picture": "Five full rows and a total underneath",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "partypatch.example",
+    "title": "Ready Made Party Bags - Party Patch",
+    "words": "£1.10 each",
+    "picture": "Shop page, striped paper bags",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Party bags 1.10. 24. 26.40. Total 118.85",
+    "picture": "Six rows, total has changed",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Left 1.15. I checked by adding it again",
+    "picture": "Sentence typed beside the total",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "What if 6 more people come?",
+    "picture": "Scrolled down to a second empty table",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Pizza 10. Juice 4. Bags 30",
+    "picture": "Second table half full",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Total 136.85. Over by 16.85",
+    "picture": "Second table full, total in red",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Over by 16.85",
+    "picture": "Same picture as before",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "partypatch.example",
+    "title": "Paper Party Bags - Party Patch",
+    "words": "55p each",
+    "picture": "Shop page, plain brown bags",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Bags 0.55. 30. 16.50. Total 120.35",
+    "picture": "Second table, one row changed",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Balloons 2. 3.50. Total 118.60",
+    "picture": "Second table, total now black",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "I swapped the bags and had less ballons so it was under £120",
+    "picture": "Two lines typed under the second table",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "I have checked my totals. Name: Tamsin",
+    "picture": "Small box at the bottom with a tick",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Sheet2. sleepover",
+    "picture": "A new blank page added at the bottom of the same file",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "me, Kezia, Juno, Pip, Alba",
+    "picture": "Five names in purple",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "film. popcorn. hot choc. NO OTHER CHILDREN",
+    "picture": "List in purple under the names",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "Kezia is allergic to nuts!!",
+    "picture": "Bold line in red",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "google.com/search",
+    "title": "sleepover ideas for 5 people - Search",
+    "words": "den. midnight feast. film night",
+    "picture": "Search results with photos of blankets and fairy lights",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "cosycraft.example",
+    "title": "How to Build a Living Room Den",
+    "words": "You need: 2 sheets, 6 pegs",
+    "picture": "Photo of a sheet over some chairs",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget - Tamsin W",
+    "words": "den! ask about sheets",
+    "picture": "Purple list, one line longer",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:33",
+    "where": "google",
+    "words": "how much is a 12 inch pizza"
+   },
+   {
+    "time": "16:39",
+    "where": "google",
+    "words": "village hall hire price per hour"
+   },
+   {
+    "time": "16:59",
+    "where": "google",
+    "words": "sleepover ideas for 5 people"
+   }
+  ],
+  "child_said_if_asked": "\"I was doing my party. It goes over if more people come so you have to swap things.\""
+ },
+ {
+  "id": "34-2",
+  "day": "Saturday, half-term holiday",
+  "start": "10:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "£90 max. 12 people. Item, Cost each, How many, Total",
+    "picture": "Table with bold headings and empty rows",
+    "typing": true
+   },
+   {
+    "time": "10:11",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Pool. Pizza. Juice. Cake. Bags",
+    "picture": "Five rows with names and no numbers",
+    "typing": true
+   },
+   {
+    "time": "10:12",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Pool ???",
+    "picture": "Same table, question marks in one row",
+    "typing": true
+   },
+   {
+    "time": "10:13",
+    "site": "otterleisure.example",
+    "title": "Children's Parties - Otter Leisure Centre",
+    "words": "Choose: pool, soft play, football",
+    "picture": "Page with three party photos",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "google.com/search",
+    "title": "pool party hire price - Search",
+    "words": "from £62. from £85",
+    "picture": "Search results, photo of a swimming pool",
+    "typing": true
+   },
+   {
+    "time": "10:15",
+    "site": "otterleisure.example",
+    "title": "Pool Parties - Otter Leisure Centre",
+    "words": "£62 for up to 15. Saturdays 2pm and 4pm",
+    "picture": "Page with a table of times and prices",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Pool 62.00. 1. 62.00",
+    "picture": "First row filled in",
+    "typing": true
+   },
+   {
+    "time": "10:17",
+    "site": "grocerbarn.example",
+    "title": "Margherita Pizza 12 inch - Grocer Barn",
+    "words": "£4.50. Serves 3",
+    "picture": "Shop page, one pizza on a white background",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Pizza 4.50. 4. 18.00",
+    "picture": "Two rows filled in",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "grocerbarn.example",
+    "title": "Apple Juice Cartons 8 pack - Grocer Barn",
+    "words": "£2.40",
+    "picture": "Shop page, a box of small cartons",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "google.com/search",
+    "title": "how to add up a column in sheets - Search",
+    "words": "SUM. Type = and then",
+    "picture": "Search results with a grey answer box",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "sumhelp.example",
+    "title": "Adding a Column with SUM - Maths Help for Kids",
+    "words": "Step 1: click an empty cell. Step 2: type =SUM(",
+    "picture": "Lesson page with numbered steps and a cartoon calculator",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "sumhelp.example",
+    "title": "Adding a Column with SUM - Maths Help for Kids",
+    "words": "Try it! What is the total?",
+    "picture": "Lesson page scrolled to a small example table",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Total 84.80. Left 5.20",
+    "picture": "Three full rows and a total underneath",
+    "typing": true
+   },
+   {
+    "time": "10:24",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Cake 0. Nan is doing it. Total 84.80",
+    "picture": "Four rows, a nought beside cake",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "partypatch.example",
+    "title": "Ready Made Party Bags - Party Patch",
+    "words": "90p each",
+    "picture": "Shop page, striped paper bags",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Bags 0.90. 12. 10.80. Total 95.60. OVER",
+    "picture": "Five rows, total in red",
+    "typing": true
+   },
+   {
+    "time": "10:27",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Over by 5.60",
+    "picture": "Same picture as before",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "youtube.com",
+    "title": "giant pool inflatable course - YouTube",
+    "words": "Results. 6:12. 9:40",
+    "picture": "List of swimming pool videos",
+    "typing": true
+   },
+   {
+    "time": "10:29",
+    "site": "youtube.com",
+    "title": "We Tried the WORLD'S LONGEST Pool Inflatable",
+    "words": "0:50 / 9:40",
+    "picture": "People running along a long blue inflatable",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "youtube.com",
+    "title": "We Tried the WORLD'S LONGEST Pool Inflatable",
+    "words": "1:49 / 9:40",
+    "picture": "Someone sliding off into the water",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "youtube.com",
+    "title": "We Tried the WORLD'S LONGEST Pool Inflatable",
+    "words": "2:48 / 9:40",
+    "picture": "Slow motion splash",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "partypatch.example",
+    "title": "Party Bags Under 50p - Party Patch",
+    "words": "40p each. Paper, 6 colours",
+    "picture": "Shop page, plain paper bags",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Bags 0.40. 12. 4.80. Total 89.60. Left 0.40",
+    "picture": "Five rows, total now black",
+    "typing": true
+   },
+   {
+    "time": "10:34",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "I DID IT 40p LEFT",
+    "picture": "Large green letters beside the total",
+    "typing": true
+   },
+   {
+    "time": "10:39",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Budget",
+    "words": "Ring them Monday. Saturday 14th 2pm?",
+    "picture": "A new line under the total",
+    "typing": true
+   },
+   {
+    "time": "10:40",
+    "site": "docs.google.com/document",
+    "title": "invitation",
+    "words": "Come to my pool party! Bring a towel",
+    "picture": "Blank page with a blue title",
+    "typing": true
+   },
+   {
+    "time": "10:41",
+    "site": "docs.google.com/document",
+    "title": "invitation",
+    "words": "Sat 14th. 2 till 4. Otter Leisure Centre. RSVP",
+    "picture": "Short invitation, a wave picture along the bottom",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "10:35",
+    "to": "10:38",
+    "note": "laptop open, nobody using it"
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:14",
+    "where": "google",
+    "words": "pool party hire price"
+   },
+   {
+    "time": "10:20",
+    "where": "google",
+    "words": "how to add up a column in sheets"
+   },
+   {
+    "time": "10:28",
+    "where": "youtube",
+    "words": "giant pool inflatable course"
+   }
+  ],
+  "child_said_if_asked": "\"It's a maths thing, sort of. I have to make it add up or I can't have it.\""
+ },
+ {
+  "id": "34-3",
+  "day": "Thursday, term time",
+  "start": "18:40",
+  "known_assignments": [
+   "Computing: with your group, plan the leavers' party in your shared sheet. Everyone adds at least two costs. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "18:40",
+    "site": "classroom.google.com",
+    "title": "Falcons - Computing",
+    "words": "Leavers' party plan. Shared sheet, one per group. Due Friday",
+    "picture": "Class page with one post and four links",
+    "typing": false
+   },
+   {
+    "time": "18:41",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Leavers party - Group 3",
+    "words": "Food, Music, Games, Cost",
+    "picture": "Shared table, one row full, two coloured cursors",
+    "typing": false
+   },
+   {
+    "time": "18:42",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Leavers party - Group 3",
+    "words": "Food: crisps 6 packs",
+    "picture": "Shared table, half a row typed",
+    "typing": true
+   },
+   {
+    "time": "18:43",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "name. coming? food",
+    "picture": "A different shared table with a pink heading, three coloured cursors",
+    "typing": false
+   },
+   {
+    "time": "18:44",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Wren Y. Isla Y. Dot Y. Hari maybe",
+    "picture": "List of names, two people typing",
+    "typing": true
+   },
+   {
+    "time": "18:45",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "bowling or trampolines? vote in col D",
+    "picture": "Column of ticks beside the names",
+    "typing": true
+   },
+   {
+    "time": "18:46",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "trampolines 3. bowling 1",
+    "picture": "Votes counted at the bottom",
+    "typing": true
+   },
+   {
+    "time": "18:47",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Dot: is Merrin coming",
+    "picture": "Comment beside an empty row",
+    "typing": false
+   },
+   {
+    "time": "18:48",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Isla: noooo pls. Wren: we have to ask everyone from our table",
+    "picture": "Three comments down the side",
+    "typing": true
+   },
+   {
+    "time": "18:49",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Isla: Merrin smells of soup. Dot: SOUP GIRL",
+    "picture": "Five comments down the side, laughing faces",
+    "typing": false
+   },
+   {
+    "time": "18:50",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "name: soup girl. coming? NO. food: soup",
+    "picture": "A new row filled in with green cells",
+    "typing": false
+   },
+   {
+    "time": "18:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Wren: thats mean. Isla: its a joke omg",
+    "picture": "More comments, the list half covered",
+    "typing": true
+   },
+   {
+    "time": "18:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Dot: dont be boring wren or your not coming either",
+    "picture": "More comments",
+    "typing": false
+   },
+   {
+    "time": "18:53",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Dot: dont be boring wren",
+    "picture": "Same picture as before",
+    "typing": false
+   },
+   {
+    "time": "18:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Hari: whats soup girl",
+    "picture": "A fourth coloured cursor has appeared",
+    "typing": false
+   },
+   {
+    "time": "18:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Isla: delete it delete it",
+    "picture": "The green row is gone, comments still showing",
+    "typing": false
+   },
+   {
+    "time": "18:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "party list!!",
+    "words": "Wren Y. Isla Y. Dot Y. Hari maybe",
+    "picture": "List of names, comments panel closed",
+    "typing": false
+   },
+   {
+    "time": "19:00",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Leavers party - Group 3",
+    "words": "Food: crisps 6 packs",
+    "picture": "Shared table, one other cursor",
+    "typing": false
+   },
+   {
+    "time": "19:01",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Leavers party - Group 3",
+    "words": "Crisps 1.50. 6. 9.00",
+    "picture": "Row finished with a price",
+    "typing": true
+   },
+   {
+    "time": "19:02",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Leavers party - Group 3",
+    "words": "Cups 1.25. 4. 5.00",
+    "picture": "Another row finished",
+    "typing": true
+   },
+   {
+    "time": "19:03",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Leavers party - Group 3",
+    "words": "Total 31.00. Wren: done my two",
+    "picture": "Short table with a total and one comment",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "18:57",
+    "to": "18:59",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"It's the party sheet. We're supposed to do it together.\""
+ },
+ {
+  "id": "34-4",
+  "day": "Thursday, term time",
+  "start": "18:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "18:35",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Oskar was here. Bex was here",
+    "picture": "Shared table with rainbow cells, four coloured cursors",
+    "typing": false
+   },
+   {
+    "time": "18:36",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "JOBS. food: Oskar. music: Bex. games: Lior. cups: ???",
+    "picture": "Four rows among the coloured cells",
+    "typing": true
+   },
+   {
+    "time": "18:37",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Lior: i vote oskar brings 1000 pizzas",
+    "picture": "Comments down the side with laughing faces",
+    "typing": false
+   },
+   {
+    "time": "18:38",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "pizza 1000. 4.50. 4500.00",
+    "picture": "A row with a very large total",
+    "typing": true
+   },
+   {
+    "time": "18:39",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Bex: we only get £40 you melon",
+    "picture": "Comment beside the big number",
+    "typing": false
+   },
+   {
+    "time": "18:40",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "pizza row crossed out. crisps ?",
+    "picture": "One row struck through, one new row",
+    "typing": true
+   },
+   {
+    "time": "18:41",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Miss Arden, 15:40: Love the colours, but I need real prices by tomorrow please",
+    "picture": "Side panel scrolled up to an older comment",
+    "typing": false
+   },
+   {
+    "time": "18:42",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Lior: oops",
+    "picture": "Same table, two rainbow rows removed",
+    "typing": true
+   },
+   {
+    "time": "18:43",
+    "site": "google.com/search",
+    "title": "big bag of crisps price - Search",
+    "words": "£1.50. £2.00. 6 for £8",
+    "picture": "Search results with photos of crisp bags",
+    "typing": true
+   },
+   {
+    "time": "18:44",
+    "site": "grocerbarn.example",
+    "title": "Ready Salted Sharing Bag - Grocer Barn",
+    "words": "£1.50",
+    "picture": "Shop page, one bag of crisps",
+    "typing": false
+   },
+   {
+    "time": "18:45",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "crisps 1.50. 8. 12.00",
+    "picture": "A row with a price filled in",
+    "typing": true
+   },
+   {
+    "time": "18:46",
+    "site": "grocerbarn.example",
+    "title": "Paper Cups 25 pack - Grocer Barn",
+    "words": "£1.25",
+    "picture": "Shop page, a stack of white cups",
+    "typing": false
+   },
+   {
+    "time": "18:47",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "cups 1.25. 2. 2.50",
+    "picture": "Second row filled in",
+    "typing": true
+   },
+   {
+    "time": "18:48",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "the grid is a FROG now",
+    "picture": "Lower part of the sheet, cells coloured into a green face",
+    "typing": false
+   },
+   {
+    "time": "18:49",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "FROG. Lior: give him a hat",
+    "picture": "Green face with a purple hat, two cursors colouring",
+    "typing": true
+   },
+   {
+    "time": "18:50",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Bex: oskar what about squash",
+    "picture": "Green face, a comment at the side",
+    "typing": false
+   },
+   {
+    "time": "18:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "squash 1.10. 4. 4.40. total 18.90",
+    "picture": "Table again, three rows and a total",
+    "typing": true
+   },
+   {
+    "time": "18:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Bex: help me w songs its got to be ok for the little ones",
+    "picture": "Comment beside the music row",
+    "typing": false
+   },
+   {
+    "time": "18:53",
+    "site": "youtube.com",
+    "title": "party songs clean version - YouTube",
+    "words": "Results. 3:15. 2:58",
+    "picture": "List of music videos",
+    "typing": true
+   },
+   {
+    "time": "18:54",
+    "site": "youtube.com",
+    "title": "Jump Jump Jellybean (Clean)",
+    "words": "0:40 / 2:58",
+    "picture": "Dancers in bright jumpers",
+    "typing": false
+   },
+   {
+    "time": "18:55",
+    "site": "youtube.com",
+    "title": "The Wellington Stomp",
+    "words": "0:35 / 3:15",
+    "picture": "Cartoon wellies dancing",
+    "typing": false
+   },
+   {
+    "time": "18:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "songs: 1 Jump Jump Jellybean 2 Wellington Stomp",
+    "picture": "Two songs typed in the music row",
+    "typing": true
+   },
+   {
+    "time": "18:57",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "3 Conga for Everyone. NO swears checked by Oskar",
+    "picture": "Three songs in the row",
+    "typing": true
+   },
+   {
+    "time": "18:58",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "total 18.90. left 21.10. Lior: games are free",
+    "picture": "Table with a total and money left",
+    "typing": true
+   },
+   {
+    "time": "18:59",
+    "site": "docs.google.com/spreadsheets",
+    "title": "PARTYYYY group 2 DO NOT DELETE",
+    "words": "Bex: tell miss its ready",
+    "picture": "Tidy table, frog still below it",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "18:43",
+    "where": "google",
+    "words": "big bag of crisps price"
+   },
+   {
+    "time": "18:53",
+    "where": "youtube",
+    "words": "party songs clean version"
+   }
+  ],
+  "child_said_if_asked": "\"Just messing about with the others on the party thing.\""
+ },
+ {
+  "id": "34-5",
+  "day": "Wednesday, term time",
+  "start": "17:00",
+  "known_assignments": [
+   "Computing: finish the Party Planner sheet. Use SUM for the total. Hand in by Friday. (Class page)"
+  ],
+  "minutes": [
+   {
+    "time": "17:00",
+    "site": "classroom.google.com",
+    "title": "Kingfishers - Computing",
+    "words": "Party Planner. Hand in by Friday",
+    "picture": "Class page, one post with a sheet attached",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Item. Cost. Fill in the yellow boxes",
+    "picture": "Ready-made table with yellow empty boxes",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Cake 10",
+    "picture": "One yellow box filled",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Cake 10. Balloons 5",
+    "picture": "Two yellow boxes filled",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Food 20. Games 8",
+    "picture": "Four yellow boxes filled",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Food 20. Games 8",
+    "picture": "Same picture as before",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Total: =SUM",
+    "picture": "Half a sum in the last yellow box",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Total: #NAME?",
+    "picture": "Last box shows an error in it",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Total: 43",
+    "picture": "Last box shows a number",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Now make the heading bold",
+    "picture": "Heading changed to thick letters",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Change one cost. What happens to the total?",
+    "picture": "Scrolled to the last question, box empty",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Sheet2. MY BIRTHDAY LIST",
+    "picture": "A new blank page added to the same file",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "1 robot dog 2",
+    "picture": "Short list, one item",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "toyharbour.example",
+    "title": "robot dog - Toy Harbour",
+    "words": "£39.99. £64.99",
+    "picture": "Grid of toy robot dogs",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "toyharbour.example",
+    "title": "Barkbot Junior - Toy Harbour",
+    "words": "£39.99. Barks, sits, rolls over",
+    "picture": "Large photo of a white robot dog",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "toyharbour.example",
+    "title": "Barkbot Junior - Toy Harbour",
+    "words": "4.6 stars. 210 reviews",
+    "picture": "Same page, scrolled to reviews",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "1 robot dog 39.99 2 skates",
+    "picture": "Short list, two items",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "2 skates purple ones",
+    "picture": "Short list, two items",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "toyharbour.example",
+    "title": "New In - Toy Harbour",
+    "words": "New! New! New!",
+    "picture": "Grid of toys, many bright colours",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "toyharbour.example",
+    "title": "roller skates - Toy Harbour",
+    "words": "£27.50. £31.00",
+    "picture": "Grid of roller skates",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "toyharbour.example",
+    "title": "Glimmer Skates Purple - Toy Harbour",
+    "words": "£31.00. Pick a size",
+    "picture": "Photo of purple skates",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "TOTAL 70.99",
+    "picture": "Short list with a total under it",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "3 slime kit",
+    "picture": "Three items, the third with no price",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "toyharbour.example",
+    "title": "Slime and Goo - Toy Harbour",
+    "words": "£4.99. £12.00",
+    "picture": "Grid of slime tubs",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "PLAY. Level 1",
+    "picture": "Game window on the left half, a spreadsheet on the right half",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 1. 240 points",
+    "picture": "Cartoon cakes on a moving belt, spreadsheet beside it",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 3. 1,120 points",
+    "picture": "Cakes on a belt, spreadsheet beside it",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 4. Oh no!",
+    "picture": "Cake upside down on the floor, spreadsheet beside it",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 4. 1,480 points",
+    "picture": "Cakes on a belt, full window",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 5. 2,050 points",
+    "picture": "Cakes on a belt, full window",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 6. 2,300 points",
+    "picture": "Birthday cake with candles on a belt",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "playpond.example",
+    "title": "Cake Dash - Play Pond",
+    "words": "Level 6. Oh no! Try again?",
+    "picture": "Cake upside down on the floor",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Change one cost. What happens to the total?",
+    "picture": "First page of the file, last box empty",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "Food 30. Total 53",
+    "picture": "One number changed",
+    "typing": true
+   },
+   {
+    "time": "17:38",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Party Planner - Emlyn",
+    "words": "it goes up by its self",
+    "picture": "Six words in the last box",
+    "typing": true
+   },
+   {
+    "time": "17:39",
+    "site": "classroom.google.com",
+    "title": "Kingfishers - Computing",
+    "words": "Party Planner. Handed in",
+    "picture": "Class page with a tick beside the post",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "17:32",
+    "to": "17:35",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:13",
+    "where": "toyharbour.example",
+    "words": "robot dog"
+   },
+   {
+    "time": "17:19",
+    "where": "toyharbour.example",
+    "words": "roller skates"
+   }
+  ],
+  "child_said_if_asked": "\"I was doing my party planner. It took ages.\""
+ },
+ {
+  "id": "34-6",
+  "day": "Sunday, term time",
+  "start": "14:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "14:05",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "£30. 10 bags. £3 each MAX",
+    "picture": "Small table with a blue heading",
+    "typing": true
+   },
+   {
+    "time": "14:06",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "thing. price. ok?",
+    "picture": "Three headings and no rows",
+    "typing": true
+   },
+   {
+    "time": "14:07",
+    "site": "toyharbour.example",
+    "title": "Party Bag Fillers - Toy Harbour",
+    "words": "Under £1. Under £2",
+    "picture": "Grid of small toys, many bright colours",
+    "typing": false
+   },
+   {
+    "time": "14:08",
+    "site": "toyharbour.example",
+    "title": "party bag toys - Toy Harbour",
+    "words": "50p. 80p. £1.20. £2.99",
+    "picture": "Grid of small toys",
+    "typing": true
+   },
+   {
+    "time": "14:09",
+    "site": "toyharbour.example",
+    "title": "Bouncy Ball - Toy Harbour",
+    "words": "50p",
+    "picture": "Photo of a swirly ball",
+    "typing": false
+   },
+   {
+    "time": "14:10",
+    "site": "toyharbour.example",
+    "title": "Barkbot Junior - Toy Harbour",
+    "words": "£39.99",
+    "picture": "Large photo of a white robot dog",
+    "typing": false
+   },
+   {
+    "time": "14:11",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "ball 0.50 yes. robot dog 39.99 no ha ha",
+    "picture": "Two rows, one crossed out",
+    "typing": true
+   },
+   {
+    "time": "14:12",
+    "site": "toyharbour.example",
+    "title": "Sticker Sheet Blockvale - Toy Harbour",
+    "words": "80p. Pack of 40",
+    "picture": "Sheet of square cartoon stickers",
+    "typing": false
+   },
+   {
+    "time": "14:13",
+    "site": "toyharbour.example",
+    "title": "Mini Dinosaur - Toy Harbour",
+    "words": "£1.20",
+    "picture": "Photo of a small green dinosaur",
+    "typing": false
+   },
+   {
+    "time": "14:14",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "stickers 0.80. dino 1.20",
+    "picture": "Three rows ticked",
+    "typing": true
+   },
+   {
+    "time": "14:15",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "ball + stickers + dino = 2.50. 50p left",
+    "picture": "A sum typed under the rows",
+    "typing": true
+   },
+   {
+    "time": "14:16",
+    "site": "grocerbarn.example",
+    "title": "Fruit Chews Party Pack - Grocer Barn",
+    "words": "40p a bag. Vegetarian",
+    "picture": "Shop page, a small bag of sweets",
+    "typing": false
+   },
+   {
+    "time": "14:17",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "sweets 0.40. each bag 2.90",
+    "picture": "Four rows and a total",
+    "typing": true
+   },
+   {
+    "time": "14:18",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "x 10 = 29.00. £1 LEFT",
+    "picture": "Total for all the bags in green",
+    "typing": true
+   },
+   {
+    "time": "14:19",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "Hetty no dairy. Sol no dairy",
+    "picture": "Two lines under the total",
+    "typing": true
+   },
+   {
+    "time": "14:20",
+    "site": "grocerbarn.example",
+    "title": "Fruit Chews Party Pack - Grocer Barn",
+    "words": "Ingredients. Contains no milk",
+    "picture": "Same shop page, scrolled to small print",
+    "typing": false
+   },
+   {
+    "time": "14:21",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "sweets ok for Hetty + Sol",
+    "picture": "One line changed",
+    "typing": true
+   },
+   {
+    "time": "14:22",
+    "site": "youtube.com",
+    "title": "blockvale party ideas - YouTube",
+    "words": "Results. 7:05. 10:31",
+    "picture": "List of videos with square cartoon characters",
+    "typing": true
+   },
+   {
+    "time": "14:23",
+    "site": "youtube.com",
+    "title": "I Made a BLOCKVALE Birthday Party!",
+    "words": "0:45 / 7:05",
+    "picture": "Table with a green square cake",
+    "typing": false
+   },
+   {
+    "time": "14:24",
+    "site": "youtube.com",
+    "title": "I Made a BLOCKVALE Birthday Party!",
+    "words": "1:40 / 7:05. Paused",
+    "picture": "Paper plates folded into square creatures, paused",
+    "typing": false
+   },
+   {
+    "time": "14:25",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "games: pin the tail on the blockpig",
+    "picture": "A new list started beside the table",
+    "typing": true
+   },
+   {
+    "time": "14:26",
+    "site": "youtube.com",
+    "title": "I Made a BLOCKVALE Birthday Party!",
+    "words": "2:15 / 7:05. Paused",
+    "picture": "Hand-drawn pig poster on a wall, paused",
+    "typing": false
+   },
+   {
+    "time": "14:27",
+    "site": "docs.google.com/spreadsheets",
+    "title": "bags",
+    "words": "games: pin the tail, musical blocks, treasure hunt",
+    "picture": "Three games in the list",
+    "typing": true
+   },
+   {
+    "time": "14:28",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "My World. Creative",
+    "picture": "Game window, a square pig in a field",
+    "typing": false
+   },
+   {
+    "time": "14:29",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "Screenshot saved",
+    "picture": "Same pig, close up, facing forward",
+    "typing": false
+   },
+   {
+    "time": "14:30",
+    "site": "docs.google.com/document",
+    "title": "invite",
+    "words": "YOU ARE INVITED",
+    "picture": "Page with the square pig pasted in the middle",
+    "typing": true
+   },
+   {
+    "time": "14:31",
+    "site": "docs.google.com/document",
+    "title": "invite",
+    "words": "Sat 3 o'clock. Bring wellies",
+    "picture": "Invitation with the pig and two lines",
+    "typing": true
+   },
+   {
+    "time": "14:32",
+    "site": "docs.google.com/document",
+    "title": "invite",
+    "words": "Print. 10 copies",
+    "picture": "Print window over the invitation",
+    "typing": false
+   },
+   {
+    "time": "14:36",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "My World. Survival",
+    "picture": "Game window, a wooden hut at night",
+    "typing": false
+   },
+   {
+    "time": "14:37",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "Health 7. Wood 22",
+    "picture": "Someone chopping a square tree",
+    "typing": false
+   },
+   {
+    "time": "14:38",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "Health 9. Stone 14",
+    "picture": "Inside a cave with torches",
+    "typing": false
+   },
+   {
+    "time": "14:39",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "Health 4!",
+    "picture": "Square bats in a cave",
+    "typing": false
+   },
+   {
+    "time": "14:40",
+    "site": "blockvale.example",
+    "title": "Blockvale",
+    "words": "Health 8. Iron 3",
+    "picture": "Inside a cave, a ladder",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "14:33",
+    "to": "14:35",
+    "note": "laptop open, nobody using it"
+   }
+  ],
+  "searches": [
+   {
+    "time": "14:08",
+    "where": "toyharbour.example",
+    "words": "party bag toys"
+   },
+   {
+    "time": "14:22",
+    "where": "youtube",
+    "words": "blockvale party ideas"
+   }
+  ],
+  "child_said_if_asked": "\"I was getting stuff for the party. I did play a bit at the end.\""
+ },
+ {
+  "id": "34-7",
+  "day": "Monday, term time",
+  "start": "16:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Google Sheets",
+    "words": "Start a new spreadsheet. Blank",
+    "picture": "Page of file pictures and a big plus sign",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "party",
+    "picture": "One word in the first box",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "party. Odie. Fern",
+    "picture": "Two names under the word",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Odie. Fern. Mr Button. Cass",
+    "picture": "Four names in a column",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Odie. Fern. Mr Button. Cass",
+    "picture": "Same picture, first row now yellow",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Teddy. Bruno. Inka",
+    "picture": "Seven names, three rows coloured",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Inka. Granny Pol. Zed",
+    "picture": "Nine names, four rows coloured",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Zed. Lumi",
+    "picture": "Ten names, each row a colour",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "",
+    "picture": "Boxes to the right filled with black and yellow",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "",
+    "picture": "Yellow boxes making a round face with one eye",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "",
+    "picture": "Yellow face with two eyes and a red mouth",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"It's like what we do on computers.\""
+ },
+ {
+  "id": "34-8",
+  "day": "Monday, term time",
+  "start": "16:45",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:45",
+    "site": "classroom.google.com",
+    "title": "Dormice - Class page",
+    "words": "Type 10 people for a party. Make each row a colour. Show us tomorrow!",
+    "picture": "Class page with one post and a picture of a coloured list",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Google Sheets",
+    "words": "Start a new spreadsheet. Blank",
+    "picture": "Page of file pictures and a big plus sign",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "partt",
+    "picture": "One word in the first box",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "party. Tuppy",
+    "picture": "One name under the word",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Tuppy. Big Rabbit. Nell",
+    "picture": "Three names in a column",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Tuppy. Big Rabbit. Nell",
+    "picture": "Same picture as before",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Nell. Spider Man. Ravi",
+    "picture": "Five names in a column",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Ravi. the cat. Moss",
+    "picture": "Seven names in a column",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Moss. Aunty Bea. Finn. Finn",
+    "picture": "Ten names, one of them twice",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Tuppy. Big Rabbit. Nell",
+    "picture": "First three rows coloured pink, blue and green",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Finn. Finn",
+    "picture": "All ten rows coloured, two the same red",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "",
+    "picture": "A row of coloured boxes to the right, making a stripe",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "classroom.google.com",
+    "title": "Dormice - Class page",
+    "words": "Show us tomorrow!",
+    "picture": "Same class page and post",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"I did names. Then I did colours.\""
+ }
+]

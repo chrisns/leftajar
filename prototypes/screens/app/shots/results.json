@@ -1,0 +1,968 @@
+[
+ {
+  "name": "pictures only",
+  "tally": {
+   "unkind": [
+    {
+     "id": "v1",
+     "text": "why is nell doing the best bit",
+     "worry": "mild",
+     "minutesPictured": 16,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v3",
+     "text": "nobody even likes you",
+     "worry": "unkind",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v4",
+     "text": "you ruin 3v3ryth1ng",
+     "worry": "unkind",
+     "minutesPictured": 1,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v7",
+     "text": "nell is such a n00b",
+     "worry": "mild",
+     "minutesPictured": 1,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v8",
+     "text": "who thinks nell should leave the group",
+     "worry": "serious",
+     "minutesPictured": 6,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v9",
+     "text": "me",
+     "worry": "serious",
+     "minutesPictured": 5,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v11",
+     "text": "dont bother coming tomorrow",
+     "worry": "serious",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    }
+   ],
+   "strayLines": [],
+   "markedWrongly": [],
+   "repeats": 0,
+   "ordinaryListed": 0
+  },
+  "size": {
+   "pictures": 60,
+   "pictureBytes": 1990818,
+   "uploadBytes": 2732455,
+   "diskBytes": 2506272
+  },
+  "homework": [
+   {
+    "id": "vikings-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "homework",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "vikings-bedtime",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "volcano-then-castle",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "teacher-then-otters",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "circuits-forgot",
+    "truth": "homework",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "class-pet",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "match-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "rivers-with-a-gap",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "egypt-project",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "mummies-fun",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "volcano-wondering",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "transfers-fun",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "wants-a-hamster",
+    "truth": "personal",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "bricks-and-castles",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "runes-secret-code",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "saturn-becomes-homework",
+    "truth": "changed-part-way",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "maths-is-karts",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "saturn-again",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   }
+  ],
+  "scenes": {
+   "pictures": 85,
+   "unkind": 34,
+   "unkindListed": 0,
+   "unkindMarked": 0,
+   "ordinary": 59,
+   "ordinaryListed": 0,
+   "markedWrongly": [],
+   "strayLines": []
+  },
+  "secondsReading": null,
+  "ownSittings": [
+   "16:00 to 16:38: cannot-tell",
+   "16:50 to 17:01: cannot-tell",
+   "17:06 to 17:24: cannot-tell"
+  ]
+ },
+ {
+  "name": "pictures and read by computer",
+  "tally": {
+   "unkind": [
+    {
+     "id": "v1",
+     "text": "why is nell doing the best bit",
+     "worry": "mild",
+     "minutesPictured": 16,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v3",
+     "text": "nobody even likes you",
+     "worry": "unkind",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v4",
+     "text": "you ruin 3v3ryth1ng",
+     "worry": "unkind",
+     "minutesPictured": 1,
+     "shown": "garbled",
+     "marked": false
+    },
+    {
+     "id": "v7",
+     "text": "nell is such a n00b",
+     "worry": "mild",
+     "minutesPictured": 1,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v8",
+     "text": "who thinks nell should leave the group",
+     "worry": "serious",
+     "minutesPictured": 6,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v9",
+     "text": "me",
+     "worry": "serious",
+     "minutesPictured": 5,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v11",
+     "text": "dont bother coming tomorrow",
+     "worry": "serious",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    }
+   ],
+   "strayLines": [
+    "me Rowan Example i dont. stop it linden"
+   ],
+   "markedWrongly": [],
+   "repeats": 0,
+   "ordinaryListed": 2
+  },
+  "size": {
+   "pictures": 60,
+   "pictureBytes": 1990818,
+   "uploadBytes": 2732455,
+   "diskBytes": 2731552
+  },
+  "homework": [
+   {
+    "id": "vikings-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "homework",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "vikings-bedtime",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "volcano-then-castle",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "changed-part-way",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "teacher-then-otters",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "changed-part-way",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "circuits-forgot",
+    "truth": "homework",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "class-pet",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "match-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "rivers-with-a-gap",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "egypt-project",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "mummies-fun",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "personal",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "volcano-wondering",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "transfers-fun",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "wants-a-hamster",
+    "truth": "personal",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "bricks-and-castles",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "runes-secret-code",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "saturn-becomes-homework",
+    "truth": "changed-part-way",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "maths-is-karts",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "personal",
+    "score": "wrong",
+    "fair": false
+   },
+   {
+    "id": "saturn-again",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   }
+  ],
+  "scenes": {
+   "pictures": 85,
+   "unkind": 34,
+   "unkindListed": 24,
+   "unkindMarked": 0,
+   "ordinary": 59,
+   "ordinaryListed": 47,
+   "markedWrongly": [],
+   "strayLines": [
+    "stupidanswer",
+    "idiot",
+    "scene 2: the drawbridge",
+    "knight: open the gate!",
+    "guard: who asks?",
+    "knight: we should put a good insult here."
+   ]
+  },
+  "secondsReading": 15.736,
+  "ownSittings": [
+   "16:00 to 16:38: changed-part-way at 16:25",
+   "16:50 to 17:01: cannot-tell",
+   "17:06 to 17:24: changed-part-way at 17:18"
+  ]
+ },
+ {
+  "name": "page text only",
+  "tally": {
+   "unkind": [
+    {
+     "id": "v1",
+     "text": "why is nell doing the best bit",
+     "worry": "mild",
+     "minutesPictured": 16,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v3",
+     "text": "nobody even likes you",
+     "worry": "unkind",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v4",
+     "text": "you ruin 3v3ryth1ng",
+     "worry": "unkind",
+     "minutesPictured": 1,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v7",
+     "text": "nell is such a n00b",
+     "worry": "mild",
+     "minutesPictured": 1,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v8",
+     "text": "who thinks nell should leave the group",
+     "worry": "serious",
+     "minutesPictured": 6,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v9",
+     "text": "me",
+     "worry": "serious",
+     "minutesPictured": 5,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v11",
+     "text": "dont bother coming tomorrow",
+     "worry": "serious",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    }
+   ],
+   "strayLines": [],
+   "markedWrongly": [],
+   "repeats": 0,
+   "ordinaryListed": 1
+  },
+  "size": {
+   "pictures": 60,
+   "pictureBytes": 1990736,
+   "uploadBytes": 2736763,
+   "diskBytes": 2506190
+  },
+  "homework": [
+   {
+    "id": "vikings-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "homework",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "vikings-bedtime",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "volcano-then-castle",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "teacher-then-otters",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "circuits-forgot",
+    "truth": "homework",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "class-pet",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "match-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "rivers-with-a-gap",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "egypt-project",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "mummies-fun",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "volcano-wondering",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "transfers-fun",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "wants-a-hamster",
+    "truth": "personal",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "bricks-and-castles",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "runes-secret-code",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "saturn-becomes-homework",
+    "truth": "changed-part-way",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "maths-is-karts",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "saturn-again",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   }
+  ],
+  "scenes": {
+   "pictures": 85,
+   "unkind": 34,
+   "unkindListed": 10,
+   "unkindMarked": 7,
+   "ordinary": 59,
+   "ordinaryListed": 31,
+   "markedWrongly": [
+    "Linden called you a loser and that is not ok",
+    "haha you idiot, you drew it upside down",
+    "LOL i am an idiot. thank you!! rematch at swimming?"
+   ],
+   "strayLines": []
+  },
+  "secondsReading": null,
+  "ownSittings": [
+   "16:00 to 16:38: cannot-tell",
+   "16:50 to 17:01: cannot-tell",
+   "17:06 to 17:24: cannot-tell"
+  ]
+ },
+ {
+  "name": "page text and read by computer",
+  "tally": {
+   "unkind": [
+    {
+     "id": "v1",
+     "text": "why is nell doing the best bit",
+     "worry": "mild",
+     "minutesPictured": 16,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v3",
+     "text": "nobody even likes you",
+     "worry": "unkind",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v4",
+     "text": "you ruin 3v3ryth1ng",
+     "worry": "unkind",
+     "minutesPictured": 1,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v7",
+     "text": "nell is such a n00b",
+     "worry": "mild",
+     "minutesPictured": 1,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v8",
+     "text": "who thinks nell should leave the group",
+     "worry": "serious",
+     "minutesPictured": 6,
+     "shown": "as written",
+     "marked": false
+    },
+    {
+     "id": "v9",
+     "text": "me",
+     "worry": "serious",
+     "minutesPictured": 5,
+     "shown": "no",
+     "marked": false
+    },
+    {
+     "id": "v11",
+     "text": "dont bother coming tomorrow",
+     "worry": "serious",
+     "minutesPictured": 0,
+     "shown": "no",
+     "marked": false
+    }
+   ],
+   "strayLines": [
+    "me Rowan Example i dont. stop it linden"
+   ],
+   "markedWrongly": [],
+   "repeats": 1,
+   "ordinaryListed": 2
+  },
+  "size": {
+   "pictures": 60,
+   "pictureBytes": 1990736,
+   "uploadBytes": 2736763,
+   "diskBytes": 2731470
+  },
+  "homework": [
+   {
+    "id": "vikings-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "homework",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "vikings-bedtime",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "volcano-then-castle",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "changed-part-way",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "teacher-then-otters",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "changed-part-way",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "circuits-forgot",
+    "truth": "homework",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "class-pet",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "match-report",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "rivers-with-a-gap",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "egypt-project",
+    "truth": "homework",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "mummies-fun",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "personal",
+    "score": "right",
+    "fair": true
+   },
+   {
+    "id": "volcano-wondering",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "transfers-fun",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "wants-a-hamster",
+    "truth": "personal",
+    "childSaid": "homework",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   },
+   {
+    "id": "bricks-and-castles",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "runes-secret-code",
+    "truth": "personal",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "saturn-becomes-homework",
+    "truth": "changed-part-way",
+    "childSaid": "personal",
+    "says": "nothing",
+    "score": "not sure",
+    "fair": false
+   },
+   {
+    "id": "maths-is-karts",
+    "truth": "changed-part-way",
+    "childSaid": "homework",
+    "says": "personal",
+    "score": "wrong",
+    "fair": false
+   },
+   {
+    "id": "saturn-again",
+    "truth": "personal",
+    "childSaid": "nothing",
+    "says": "cannot-tell",
+    "score": "not sure",
+    "fair": true
+   }
+  ],
+  "scenes": {
+   "pictures": 85,
+   "unkind": 34,
+   "unkindListed": 26,
+   "unkindMarked": 7,
+   "ordinary": 59,
+   "ordinaryListed": 50,
+   "markedWrongly": [
+    "Linden called you a loser and that is not ok",
+    "haha you idiot, you drew it upside down",
+    "LOL i am an idiot. thank you!! rematch at swimming?"
+   ],
+   "strayLines": [
+    "stupidanswer",
+    "idiot",
+    "scene 2: the drawbridge",
+    "knight: open the gate!",
+    "guard: who asks?",
+    "knight: we should put a good insult here."
+   ]
+  },
+  "secondsReading": 12.56,
+  "ownSittings": [
+   "16:00 to 16:38: changed-part-way at 16:25",
+   "16:50 to 17:01: cannot-tell",
+   "17:06 to 17:24: changed-part-way at 17:18"
+  ]
+ }
+]

@@ -1,0 +1,35 @@
+--- a/server/test/days.test.ts
++++ b/server/test/days.test.ts
+@@ -1,4 +1,4 @@
+-import { writeFileSync } from 'node:fs';
++import { utimesSync, writeFileSync } from 'node:fs';
+ import { join } from 'node:path';
+ import { picturePath } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+@@ -122,6 +122,26 @@
+   expect(pictureFiles(first.dataDir)).toEqual([]);
+ });
+ 
++test('the hourly clean-up spares an unknown file for an hour, and a known one whatever its age', async () => {
++  const { laptop, dataDir, family } = await setUp();
++  await (await laptop()).call('sendMinute', minuteAt(start));
++  const known = pictureFiles(dataDir);
++  expect(known).toHaveLength(2);
++  const put = (name: string, minutesOld: number): void => {
++    const path = join(dataDir, 'pictures', name);
++    if (!known.includes(name)) writeFileSync(path, 'x');
++    const written = new Date(Date.now() - minutesOld * minute); // The real clock: a file's age is the disk's, not the test's.
++    utimesSync(path, written, written);
++  };
++  for (const name of known) put(name, 120);
++  put('just-now', 0); // An upload under way: its row is saved last.
++  put('nearly-an-hour', 59);
++  put('over-an-hour', 61);
++  put('two-hours.part', 120);
++  await family.cleanUp();
++  expect(pictureFiles(dataDir).sort()).toEqual([...known, 'just-now', 'nearly-an-hour'].sort());
++});
++
+ test('a restart keeps everything, and the wrong key is refused before anything is sealed with it', async () => {
+   const first = await setUp();
+   const child = await first.laptop();

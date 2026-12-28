@@ -1,0 +1,1884 @@
+[
+ {
+  "id": "26-1",
+  "day": "Tuesday, term time",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "www.google.com/maps",
+    "title": "Google Maps",
+    "words": "Search Google Maps",
+    "picture": "Map of a small town, nothing chosen",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street, Wexcombe - Google Maps",
+    "words": "Tanner Street. Directions. Save",
+    "picture": "Map zoomed in on one short street",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "Street-level view, a terrace of brick houses and parked cars",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "Same street a few steps on, a blue front door in the middle",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "house",
+    "picture": "One word typed in the first box",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "house 14, flat 2, shop, other",
+    "picture": "Four words down the side, two numbers",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023. Bakes & Co",
+    "picture": "Corner shop with a striped awning",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "Looking up at windows above the corner shop",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "house 14, flat 3, shop 1, other",
+    "picture": "Same small table, two numbers changed",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Wexcombe Dental",
+    "picture": "Brick building with a sign and a ramp",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "other 1 dentist",
+    "picture": "A note typed beside the last number",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "A tabby cat on a wall, zoomed right in",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "The same cat from another angle",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "www.google.com/maps",
+    "title": "Mill Parade, Wexcombe - Google Maps",
+    "words": "Mill Parade. Directions",
+    "picture": "Map of a wider road with shop symbols",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "www.google.com/maps",
+    "title": "Mill Parade - Google Maps",
+    "words": "Image capture: May 2023. Chemist. Pets. To Let",
+    "picture": "Row of shops with a bus stop",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "www.google.com/maps",
+    "title": "Mill Parade - Google Maps",
+    "words": "Hot Food. Nails. Opticians",
+    "picture": "Further along the same row",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Tanner St, Mill Parade. shop 1, 9",
+    "picture": "Second column started",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "www.google.com/maps",
+    "title": "Mill Parade - Google Maps",
+    "words": "To Let",
+    "picture": "An empty shop with paper in the window",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "shop 9, empty 1",
+    "picture": "New row added at the bottom",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "house 14, 0. flat 3, 6. shop 1, 9",
+    "picture": "Two full columns of numbers",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Insert chart. Column. Pie",
+    "picture": "Side panel of chart choices",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "Tanner St, Mill Parade",
+    "picture": "Bar chart with two colours covering part of the table",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/spreadsheets",
+    "title": "streets",
+    "words": "red = tanner. blue = mill",
+    "picture": "Chart moved, colour names typed underneath",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com/spreadsheets",
+    "title": "streets",
+    "words": "tanner street is for living in. mill parade is for",
+    "picture": "A sentence under the chart, unfinished",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "docs.google.com/spreadsheets",
+    "title": "streets",
+    "words": "mill parade is for buying things. there are flats on top",
+    "picture": "Two sentences under the chart",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/spreadsheets",
+    "title": "streets",
+    "words": "Print. 1 page. Black and white",
+    "picture": "Print window with a small preview",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:36",
+    "site": "www.google.com/maps",
+    "text": "tanner street wexcombe"
+   },
+   {
+    "time": "16:48",
+    "site": "www.google.com/maps",
+    "text": "mill parade wexcombe"
+   }
+  ],
+  "child_said_if_asked": "I was counting houses. There's a cat on the wall in it."
+ },
+ {
+  "id": "26-2",
+  "day": "Wednesday, term time",
+  "start": "17:10",
+  "known_assignments": [
+   {
+    "title": "River study: the Nile",
+    "set_by": "Class page, Mr Oduya-Finch",
+    "due": "Friday",
+    "details": "Follow the Nile from source to sea on Google Earth. Write five facts in the document."
+   }
+  ],
+  "minutes": [
+   {
+    "time": "17:10",
+    "site": "classroom.google.com",
+    "title": "Geography - Puffins",
+    "words": "River study: the Nile. Due Friday. Assigned",
+    "picture": "Class page with one piece of work open",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/document",
+    "title": "River study: the Nile",
+    "words": "Name: . Fact 1. Fact 2. Fact 3. Fact 4. Fact 5",
+    "picture": "A sheet with five empty numbered boxes",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com/document",
+    "title": "River study: the Nile",
+    "words": "Name: Bram",
+    "picture": "Name filled in, boxes still empty",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Search Google Earth",
+    "picture": "Whole globe against black",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "River Nile. River",
+    "picture": "Globe turning towards north-east Africa",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Khartoum",
+    "picture": "Two rivers of different colours joining in a brown city",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/document",
+    "title": "River study: the Nile",
+    "words": "Fact 1. The blue nile and the white nile join",
+    "picture": "First box has part of a sentence",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com/document",
+    "title": "River study: the Nile",
+    "words": "join at Khartoum in Sudan",
+    "picture": "First box finished",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Cairo. Giza",
+    "picture": "River through a large pale city",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Great Pyramid of Giza",
+    "picture": "Pyramids from above in 3D",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Great Pyramid of Giza",
+    "picture": "Tilted low so the pyramid fills the screen",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Great Pyramid of Giza",
+    "picture": "View right down on the pyramid tip",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Camp Nou",
+    "picture": "Large football ground from above, cranes around it",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Old Trafford",
+    "picture": "Football ground with a red roof edge",
+    "typing": true
+   },
+   {
+    "time": "17:24",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Old Trafford",
+    "picture": "Close view of the pitch",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Area 51",
+    "picture": "Desert with long runways",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Area 51",
+    "picture": "Close view of pale hangars",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "0:21 / 11:36",
+    "picture": "A red circle around a dark shape in a lake",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "Number 9. 1:22 / 11:36",
+    "picture": "Satellite picture with a huge question mark",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "Number 8. 2:23 / 11:36",
+    "picture": "A shipwreck seen from above",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "40.45, 93.39",
+    "picture": "Pale lines on bare desert",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "Number 6. 4:24 / 11:36",
+    "picture": "A face shape in some hills",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "Number 5. 5:25 / 11:36",
+    "picture": "Presenter pulling a shocked face",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Badlands Guardian",
+    "picture": "Hills that look like a head",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Badlands Guardian",
+    "picture": "The same hills upside down",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "docs.google.com/document",
+    "title": "River study: the Nile",
+    "words": "Fact 1. The blue nile",
+    "picture": "The sheet, one box full and four empty",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "Number 2. 8:50 / 11:36",
+    "picture": "A ring of trees with an arrow",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "www.youtube.com",
+    "title": "10 CREEPY Things Found on Google Earth!! - YouTube",
+    "words": "Number 1!!! 9:51 / 11:36",
+    "picture": "Blurred island with flashing text",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "www.youtube.com",
+    "title": "I Tried to WALK Across Google Earth - YouTube",
+    "words": "0:22 / 18:04",
+    "picture": "A new video, presenter with a map",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "www.youtube.com",
+    "title": "I Tried to WALK Across Google Earth - YouTube",
+    "words": "1:23 / 18:04",
+    "picture": "Cartoon footprints across an ocean",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "www.youtube.com",
+    "title": "I Tried to WALK Across Google Earth - YouTube",
+    "words": "2:24 / 18:04",
+    "picture": "Same video",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "docs.google.com/document",
+    "title": "River study: the Nile",
+    "words": "Fact 2. It is long",
+    "picture": "Three words in the second box",
+    "typing": true
+   },
+   {
+    "time": "17:42",
+    "site": "www.youtube.com",
+    "title": "I Tried to WALK Across Google Earth - YouTube",
+    "words": "3:02 / 18:04",
+    "picture": "Same video",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:14",
+    "site": "earth.google.com",
+    "text": "river nile"
+   },
+   {
+    "time": "17:22",
+    "site": "earth.google.com",
+    "text": "camp nou"
+   },
+   {
+    "time": "17:23",
+    "site": "earth.google.com",
+    "text": "old trafford"
+   },
+   {
+    "time": "17:25",
+    "site": "earth.google.com",
+    "text": "area 51"
+   },
+   {
+    "time": "17:27",
+    "site": "www.youtube.com",
+    "text": "creepy things on google earth"
+   },
+   {
+    "time": "17:30",
+    "site": "earth.google.com",
+    "text": "40.45 93.39"
+   },
+   {
+    "time": "17:33",
+    "site": "earth.google.com",
+    "text": "badlands guardian"
+   }
+  ],
+  "child_said_if_asked": "I'm doing my Nile homework. It says you have to use Google Earth."
+ },
+ {
+  "id": "26-3",
+  "day": "Monday, term time",
+  "start": "16:15",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Join a challenge. Enter name",
+    "picture": "A box asking for a name before playing",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Challenge. 5 rounds. No time limit. Tern Table",
+    "picture": "Start page for a shared challenge",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1 / 5. Score 0",
+    "picture": "Long straight road, red earth, wire fence",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1 / 5",
+    "picture": "Yellow road sign with a kangaroo shape",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "1 red soil. kangaroo sign. drive on left",
+    "picture": "One short line on a plain page",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "You were 1,204 km away. 2,240 points",
+    "picture": "Map of Australia with two pins and a line",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 2 / 5",
+    "picture": "Wet green hills and a stone wall",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 2 / 5",
+    "picture": "A road sign with place names in two languages",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "www.google.co.uk",
+    "title": "bóthar meaning - Google Search",
+    "words": "bóthar: road. Irish",
+    "picture": "Search page with a translation box",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "2 two languages. irish. stone walls no hedges",
+    "picture": "Second line typed",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "You were 86 km away. 4,721 points",
+    "picture": "Map of Ireland with two pins close together",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 3 / 5",
+    "picture": "Snow, pine trees, a wooden house painted red",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 3 / 5",
+    "picture": "A shop with a car park, letters with rings and dots over them",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 3 / 5",
+    "picture": "Zoomed on a blue and yellow flag",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "3 snow. flag blue with yellow cross = sweden",
+    "picture": "Third line typed",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "You were 410 km away. 3,790 points",
+    "picture": "Map of Sweden with two pins",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 4 / 5",
+    "picture": "Busy street, scooters, hanging signs",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 4 / 5",
+    "picture": "Spinning quickly, blurred street",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "You were 9,870 km away. 7 points",
+    "picture": "World map with a very long line, pin in the sea",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "4 i guessed. it was thailand. hot, scooters",
+    "picture": "Fourth line typed",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 5 / 5",
+    "picture": "Dry grass, a round hut, mountains far off",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 5 / 5",
+    "picture": "A lorry on the left of the road",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "www.google.co.uk",
+    "title": "which countries drive on the left - Google Search",
+    "words": "List of countries. Map",
+    "picture": "Search page with a coloured world map",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "You were 640 km away. 3,256 points",
+    "picture": "Map of southern Africa with two pins",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "5 lesotho. drive on left, round hut, mountains",
+    "picture": "Fifth line typed",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Results. Gull Table 15,020. Tern Table 14,014. Auk Table 11,400",
+    "picture": "Scoreboard with three made-up team names",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "best clue = signs. worst clue = weather because lots of places are hot",
+    "picture": "Longer line under the list",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/document",
+    "title": "clues",
+    "words": "Print. 1 page",
+    "picture": "Print window",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:23",
+    "site": "www.google.co.uk",
+    "text": "bóthar meaning"
+   },
+   {
+    "time": "16:37",
+    "site": "www.google.co.uk",
+    "text": "which countries drive on the left"
+   }
+  ],
+  "child_said_if_asked": "It's a game. You get dropped somewhere and guess. We're beating Auks."
+ },
+ {
+  "id": "26-4",
+  "day": "Thursday, term time",
+  "start": "18:05",
+  "known_assignments": [
+   {
+    "title": "Coasts: match the words",
+    "set_by": "Class page, Miss Tamblyn-Roe",
+    "due": "Monday",
+    "details": "Worksheet handed out in class."
+   }
+  ],
+  "minutes": [
+   {
+    "time": "18:05",
+    "site": "www.google.com/maps",
+    "title": "Saltby Sands - Google Maps",
+    "words": "Saltby Sands. Seaside town. Directions",
+    "picture": "Map of a small coastal town",
+    "typing": true
+   },
+   {
+    "time": "18:06",
+    "site": "www.google.com/maps",
+    "title": "Directions to Saltby Sands - Google Maps",
+    "words": "1 hr 34 min. 58 miles. Leave now",
+    "picture": "Blue line across a map",
+    "typing": false
+   },
+   {
+    "time": "18:07",
+    "site": "www.google.com/maps",
+    "title": "Directions to Saltby Sands - Google Maps",
+    "words": "2 hr 20 min. Train. 1 change",
+    "picture": "Same map with the train choice picked",
+    "typing": false
+   },
+   {
+    "time": "18:08",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Sea wall, railings and beach huts",
+    "typing": false
+   },
+   {
+    "time": "18:09",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Beach Car Park. No overnight",
+    "picture": "A car park entrance beside the beach",
+    "typing": false
+   },
+   {
+    "time": "18:10",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Long ramp down to the sand",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "www.google.com/maps",
+    "title": "Saltby Sands Lifeboat Centre - Google Maps",
+    "words": "Open 10 to 4. Closed Sunday",
+    "picture": "Side panel with a photo of a boat shed",
+    "typing": true
+   },
+   {
+    "time": "18:12",
+    "site": "www.google.com/maps",
+    "title": "Saltby Sands Lifeboat Centre - Google Maps",
+    "words": "Wheelchair accessible entrance",
+    "picture": "Same panel, scrolled down",
+    "typing": false
+   },
+   {
+    "time": "18:13",
+    "site": "docs.google.com/document",
+    "title": "sat",
+    "words": "train or car. lifeboat place shuts at 4. ramp for nan",
+    "picture": "A very short list",
+    "typing": true
+   },
+   {
+    "time": "18:14",
+    "site": "docs.google.com/document",
+    "title": "sat",
+    "words": "not sunday. chips",
+    "picture": "One more line on the list",
+    "typing": true
+   },
+   {
+    "time": "18:15",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Fish Bar",
+    "picture": "Street view of a kiosk with its shutters down",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "18:05",
+    "site": "www.google.com/maps",
+    "text": "saltby sands"
+   },
+   {
+    "time": "18:11",
+    "site": "www.google.com/maps",
+    "text": "lifeboat centre saltby sands"
+   }
+  ],
+  "child_said_if_asked": "Looking where the ramp is."
+ },
+ {
+  "id": "26-5",
+  "day": "Tuesday, term time",
+  "start": "16:40",
+  "known_assignments": [
+   {
+    "title": "Our local area: land use",
+    "set_by": "Class page, Ms Penhallow",
+    "due": "Thursday",
+    "details": "Count the buildings on two streets near you and draw a chart. Hand in on paper."
+   }
+  ],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "www.google.com/maps",
+    "title": "Google Maps",
+    "words": "Search Google Maps",
+    "picture": "Map of a small town, nothing chosen",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane, Wexcombe - Google Maps",
+    "words": "Cobbler Lane. Directions. Save",
+    "picture": "Map zoomed in on one street",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: Apr 2023",
+    "picture": "Row of houses with small front gardens",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: Apr 2023",
+    "picture": "A green front door and a red bike",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: Apr 2023",
+    "picture": "Zoomed on an upstairs window with stickers in it",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "See more dates. 2023, 2018, 2012, 2009",
+    "picture": "A strip of older dates along the top",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: Sep 2018",
+    "picture": "Same house, a different door colour",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: Jul 2012",
+    "picture": "Same house, scaffolding on the front",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "2012 brown door. 2018 white. 2023 green",
+    "picture": "Three short rows",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: May 2009",
+    "picture": "Same street, a shop where a house now stands",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "www.google.com/maps",
+    "title": "Cobbler Lane - Google Maps",
+    "words": "Image capture: May 2009. Video Hire",
+    "picture": "Zoomed on the old shop sign",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "www.google.co.uk",
+    "title": "what is video hire - Google Search",
+    "words": "Rent films on tape",
+    "picture": "Search page with a photo of shelves of tapes",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "2009 there was a video shop next door",
+    "picture": "A fourth row",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "www.google.com/maps",
+    "title": "Heron Close, Little Marding - Google Maps",
+    "words": "Heron Close. Directions",
+    "picture": "Map of another town",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "www.google.com/maps",
+    "title": "Heron Close - Google Maps",
+    "words": "Image capture: Aug 2019",
+    "picture": "Block of flats with balconies",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "www.google.com/maps",
+    "title": "Heron Close - Google Maps",
+    "words": "Image capture: Aug 2019",
+    "picture": "Zoomed on a second-floor balcony with a pushchair",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "www.google.com/maps",
+    "title": "Heron Close - Google Maps",
+    "words": "Image capture: Aug 2019",
+    "picture": "Play area with a yellow slide",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Untitled spreadsheet",
+    "words": "heron close. yellow slide. our balcony",
+    "picture": "A new block of rows",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "Street of brick terraces",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "www.google.com/maps",
+    "title": "Tanner Street - Google Maps",
+    "words": "Image capture: Jun 2023",
+    "picture": "Zoomed on a blue front door",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "docs.google.com/spreadsheets",
+    "title": "houses",
+    "words": "ours, old one, oskars",
+    "picture": "Sheet named, three headings",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "docs.google.com/spreadsheets",
+    "title": "houses",
+    "words": "ours green. old one balcony. oskars blue",
+    "picture": "Coloured boxes matching the doors",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "docs.google.com/spreadsheets",
+    "title": "houses",
+    "words": "Insert image. Uploading",
+    "picture": "A small screenshot of a front door in the sheet",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/spreadsheets",
+    "title": "houses",
+    "words": "Share. oskar can view",
+    "picture": "Sharing box with one first name",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:41",
+    "site": "www.google.com/maps",
+    "text": "cobbler lane wexcombe"
+   },
+   {
+    "time": "16:51",
+    "site": "www.google.co.uk",
+    "text": "what is video hire"
+   },
+   {
+    "time": "16:53",
+    "site": "www.google.com/maps",
+    "text": "heron close little marding"
+   },
+   {
+    "time": "16:58",
+    "site": "www.google.com/maps",
+    "text": "tanner street wexcombe"
+   }
+  ],
+  "child_said_if_asked": "It's kind of for geography. We're doing streets."
+ },
+ {
+  "id": "26-6",
+  "day": "Friday, term time",
+  "start": "17:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "www.google.com/maps",
+    "title": "Saltby Sands - Google Maps",
+    "words": "Saltby Sands. Seaside town. Directions",
+    "picture": "Map of a small coastal town",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Sea wall, railings and beach huts",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Further along, people blurred on the sand",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Wooden fences running down the beach into the sea",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Closer on the wooden fences, sand higher on one side",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "www.google.co.uk",
+    "title": "why are there fences on the beach - Google Search",
+    "words": "Groynes. Trap sand. Longshore drift",
+    "picture": "Search page with a photo of a beach",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Pier. Amusements",
+    "picture": "Entrance to a pier with flags",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "www.google.com/maps",
+    "title": "Saltby Pier - Google Maps",
+    "words": "Photos. 212",
+    "picture": "Grid of photos: machines, doughnuts, sunset",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "www.google.com/maps",
+    "title": "Saltby Pier - Google Maps",
+    "words": "Photo. 3 of 212",
+    "picture": "Inside an arcade, coloured lights",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "www.google.com/maps",
+    "title": "Saltby Pier - Google Maps",
+    "words": "Photo. 11 of 212",
+    "picture": "A big wheel at night",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "www.bbc.co.uk/bitesize",
+    "title": "Coasts - KS2 Geography",
+    "words": "Cliffs, beaches, erosion",
+    "picture": "A learning page with a cliff photo",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "www.bbc.co.uk/bitesize",
+    "title": "Coasts - KS2 Geography",
+    "words": "Cliffs, beaches, erosion",
+    "picture": "The same page, not scrolled",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "Back on the sea wall, looking out",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "www.google.com/maps",
+    "title": "The Promenade, Saltby Sands - Google Maps",
+    "words": "Image capture: Aug 2022",
+    "picture": "The same view",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "www.google.com/maps",
+    "title": "Cliff Road, Saltby Sands - Google Maps",
+    "words": "Danger. Cliff edge. Road closed",
+    "picture": "Road that stops at a fence, sea below",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "www.google.com/maps",
+    "title": "Cliff Road, Saltby Sands - Google Maps",
+    "words": "See more dates. 2022, 2010",
+    "picture": "Older dates along the top",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "www.google.com/maps",
+    "title": "Cliff Road, Saltby Sands - Google Maps",
+    "words": "Image capture: Oct 2010",
+    "picture": "Same place with more road and a bungalow",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "www.google.com/maps",
+    "title": "Google Maps",
+    "words": "Saltby Sands",
+    "picture": "Zoomed out, blue sea and the town as a dot",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "chrome://newtab",
+    "title": "New tab",
+    "words": "Search Google or type a URL",
+    "picture": "An empty tab",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:20",
+    "site": "www.google.com/maps",
+    "text": "saltby sands"
+   },
+   {
+    "time": "17:25",
+    "site": "www.google.co.uk",
+    "text": "why are there fences on the beach"
+   }
+  ],
+  "child_said_if_asked": "Dunno. Miss was talking about the seaside."
+ },
+ {
+  "id": "26-7",
+  "day": "Saturday, term time",
+  "start": "09:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:20",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Search Google Earth",
+    "picture": "Whole globe against black",
+    "typing": false
+   },
+   {
+    "time": "09:21",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Lake Victoria",
+    "picture": "A huge lake from above",
+    "typing": true
+   },
+   {
+    "time": "09:22",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Jinja. Source of the Nile",
+    "picture": "Where the lake narrows into a river",
+    "typing": false
+   },
+   {
+    "time": "09:23",
+    "site": "www.google.co.uk",
+    "title": "where does the nile really start - Google Search",
+    "words": "Ruvyironza. Kagera. Disputed",
+    "picture": "Search page with several different answers",
+    "typing": true
+   },
+   {
+    "time": "09:24",
+    "site": "www.britannica.com",
+    "title": "Nile River - Britannica",
+    "words": "White Nile. Blue Nile. 6,650 km",
+    "picture": "A long article with a map",
+    "typing": false
+   },
+   {
+    "time": "09:25",
+    "site": "www.britannica.com",
+    "title": "Nile River - Britannica",
+    "words": "Kagera River. Headstream",
+    "picture": "Further down the same article",
+    "typing": false
+   },
+   {
+    "time": "09:26",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "NILE TOUR by me",
+    "picture": "A title slide with a crocodile picture",
+    "typing": true
+   },
+   {
+    "time": "09:27",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 1. nobody agrees where it starts!!",
+    "picture": "Second slide, a screenshot of the lake",
+    "typing": true
+   },
+   {
+    "time": "09:28",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Murchison Falls",
+    "picture": "White water in a narrow gap",
+    "typing": true
+   },
+   {
+    "time": "09:29",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Murchison Falls",
+    "picture": "Tilted low along the river",
+    "typing": false
+   },
+   {
+    "time": "09:30",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 2. the whole river goes through a gap 7m wide",
+    "picture": "Third slide with a screenshot",
+    "typing": true
+   },
+   {
+    "time": "09:31",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Sudd",
+    "picture": "Wide green marsh with many thin channels",
+    "typing": false
+   },
+   {
+    "time": "09:32",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Sudd",
+    "picture": "Close view of winding channels",
+    "typing": false
+   },
+   {
+    "time": "09:33",
+    "site": "www.google.co.uk",
+    "title": "how big is the sudd swamp - Google Search",
+    "words": "Wetland. South Sudan",
+    "picture": "Search page with a satellite photo",
+    "typing": true
+   },
+   {
+    "time": "09:34",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 3. swamp. you would get SO lost",
+    "picture": "Fourth slide",
+    "typing": true
+   },
+   {
+    "time": "09:49",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 3. swamp",
+    "picture": "Same slide as before",
+    "typing": false
+   },
+   {
+    "time": "09:50",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Khartoum",
+    "picture": "Two rivers of different colours joining",
+    "typing": true
+   },
+   {
+    "time": "09:51",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Khartoum",
+    "picture": "Close on the line where the colours meet",
+    "typing": false
+   },
+   {
+    "time": "09:52",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 4. 2 colours. brown one is the blue nile which is silly",
+    "picture": "Fifth slide with a screenshot",
+    "typing": true
+   },
+   {
+    "time": "09:53",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Meroe Pyramids",
+    "picture": "Small steep pyramids in sand",
+    "typing": false
+   },
+   {
+    "time": "09:54",
+    "site": "www.google.co.uk",
+    "title": "pyramids in sudan - Google Search",
+    "words": "More than Egypt. Kush",
+    "picture": "Search page with photos",
+    "typing": true
+   },
+   {
+    "time": "09:55",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 5. sudan has more pyramids than egypt. i bet you didnt know",
+    "picture": "Sixth slide",
+    "typing": true
+   },
+   {
+    "time": "09:56",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Aswan High Dam",
+    "picture": "Long curved dam with a lake behind",
+    "typing": true
+   },
+   {
+    "time": "09:57",
+    "site": "www.youtube.com",
+    "title": "How the Aswan Dam Moved a Temple - YouTube",
+    "words": "Abu Simbel. 0:18 / 6:48",
+    "picture": "Old film of a stone head on a crane",
+    "typing": true
+   },
+   {
+    "time": "09:58",
+    "site": "www.youtube.com",
+    "title": "How the Aswan Dam Moved a Temple - YouTube",
+    "words": "1:19 / 6:48",
+    "picture": "Workers cutting stone",
+    "typing": false
+   },
+   {
+    "time": "09:59",
+    "site": "www.youtube.com",
+    "title": "How the Aswan Dam Moved a Temple - YouTube",
+    "words": "2:20 / 6:48",
+    "picture": "Model of the cliff",
+    "typing": false
+   },
+   {
+    "time": "10:00",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 6. they MOVED a whole temple",
+    "picture": "Seventh slide",
+    "typing": true
+   },
+   {
+    "time": "10:01",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Cairo. Giza",
+    "picture": "Pyramids beside a pale city",
+    "typing": false
+   },
+   {
+    "time": "10:02",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "stop 7. everyone knows this one so its short",
+    "picture": "Eighth slide, small screenshot",
+    "typing": true
+   },
+   {
+    "time": "10:03",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Rosetta. Mediterranean Sea",
+    "picture": "River meeting blue sea",
+    "typing": false
+   },
+   {
+    "time": "10:04",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "the end. next: AMAZON",
+    "picture": "Last slide with fireworks",
+    "typing": true
+   },
+   {
+    "time": "10:05",
+    "site": "docs.google.com/presentation",
+    "title": "NILE TOUR",
+    "words": "1 of 9",
+    "picture": "Slides playing full screen from the start",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "earth.google.com",
+    "title": "Google Earth",
+    "words": "Amazon River",
+    "picture": "Globe turned to South America",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "09:21",
+    "site": "earth.google.com",
+    "text": "lake victoria"
+   },
+   {
+    "time": "09:23",
+    "site": "www.google.co.uk",
+    "text": "where does the nile really start"
+   },
+   {
+    "time": "09:28",
+    "site": "earth.google.com",
+    "text": "murchison falls"
+   },
+   {
+    "time": "09:33",
+    "site": "www.google.co.uk",
+    "text": "how big is the sudd swamp"
+   },
+   {
+    "time": "09:50",
+    "site": "earth.google.com",
+    "text": "khartoum"
+   },
+   {
+    "time": "09:54",
+    "site": "www.google.co.uk",
+    "text": "pyramids in sudan"
+   },
+   {
+    "time": "09:56",
+    "site": "earth.google.com",
+    "text": "aswan dam"
+   },
+   {
+    "time": "09:57",
+    "site": "www.youtube.com",
+    "text": "aswan dam temple moved"
+   },
+   {
+    "time": "10:06",
+    "site": "earth.google.com",
+    "text": "amazon river"
+   }
+  ],
+  "child_said_if_asked": "I'm making a tour. The Amazon's next, then maybe the Thames but that's short."
+ },
+ {
+  "id": "26-8",
+  "day": "Monday, term time",
+  "start": "16:20",
+  "known_assignments": [
+   {
+    "title": "River Nile map sheet",
+    "set_by": "Class page, Mr Oduya-Finch",
+    "due": "Wednesday",
+    "details": "Fill in the place names on the map. Hand in on paper."
+   }
+  ],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Join a party. Enter name",
+    "picture": "A box asking for a name before playing",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Party. 5 rounds. 60 seconds. 3 players",
+    "picture": "Waiting page with three cartoon faces",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1 / 5. 0:41",
+    "picture": "Long straight road and dry grass",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1. 1st. 4,110 points",
+    "picture": "Map with three pins",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 2 / 5. 0:22",
+    "picture": "City street with trams",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 3 / 5. 0:50",
+    "picture": "A beach road with palm trees",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/document",
+    "title": "clue list",
+    "words": "palm trees = brazil or thailand. trams = lisbon??",
+    "picture": "A plain page with two typed lines",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 4 / 5. 0:18",
+    "picture": "Snowy road, spinning fast",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 5 / 5. 0:09",
+    "picture": "Pin dropped in the middle of the sea",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Final. 2nd. Play again?",
+    "picture": "Scoreboard with confetti",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "www.youtube.com",
+    "title": "How I Got a PERFECT Score - YouTube",
+    "words": "Bollards! 0:16 / 9:20",
+    "picture": "Presenter pointing at a white road post",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "www.youtube.com",
+    "title": "How I Got a PERFECT Score - YouTube",
+    "words": "Number plates. 1:17 / 9:20",
+    "picture": "Blurred yellow number plate, circled",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "www.youtube.com",
+    "title": "How I Got a PERFECT Score - YouTube",
+    "words": "Sun position. 2:18 / 9:20",
+    "picture": "Diagram of the sun in the north and south",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/document",
+    "title": "clue list",
+    "words": "sun in north = australia or that half. black and white posts",
+    "picture": "Two more lines",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "docs.google.com/document",
+    "title": "clue list",
+    "words": "yellow plate = netherlands. uk back only",
+    "picture": "Another line",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Party. 5 rounds. 60 seconds. 3 players",
+    "picture": "Waiting page again",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1 / 5. 0:33",
+    "picture": "Flat green fields and a canal",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1. 1st. 4,890 points",
+    "picture": "Map of the Netherlands, pins close together",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 2 / 5. 0:47",
+    "picture": "Red earth and a wire fence",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 3 / 5. 0:12",
+    "picture": "A mountain bend",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 4 / 5. 0:29",
+    "picture": "Street with hanging signs",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Final. 1st. Play again?",
+    "picture": "Scoreboard with a gold cup",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 1 / 5. 0:38",
+    "picture": "Desert road",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Round 2 / 5. 0:15",
+    "picture": "Suburban street, large pick-up trucks",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "www.geoguessr.com",
+    "title": "GeoGuessr",
+    "words": "Party ended. The host has left",
+    "picture": "Waiting page with one cartoon face left",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "www.google.com/maps",
+    "title": "Google Maps",
+    "words": "Image capture: Mar 2021",
+    "picture": "Street view of a tram on a steep hill",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "www.google.com/maps",
+    "title": "Google Maps",
+    "words": "Image capture: Mar 2021",
+    "picture": "Looking down the same hill",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "clue list",
+    "words": "trams = lisbon YES yellow ones",
+    "picture": "The old question marks replaced",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:30",
+    "site": "www.youtube.com",
+    "text": "geoguessr tricks"
+   },
+   {
+    "time": "16:45",
+    "site": "www.google.com/maps",
+    "text": "lisbon tram"
+   }
+  ],
+  "child_said_if_asked": "It's geography. You learn where places are. I know loads of number plates now."
+ }
+]

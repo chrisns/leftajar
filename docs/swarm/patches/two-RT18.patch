@@ -1,0 +1,278 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -101,6 +101,8 @@
+ 
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
++Leave **Google online login frequency** and **Google online unlock frequency** empty. A number of days there makes the laptop ask for the internet at sign-in, or at the lock screen, once they are up. On a trip with no internet, that would shut a child out of their homework.
++
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+ 
+ If you also use Google's own blocking (`URLBlocklist`), put the homework and help sites in `URLAllowlist`. Leftajar cannot open what Google shuts. The lists are `builtInSites` in `contract/src/sites.ts` and `helpSites` in `contract/src/private.ts`.
+@@ -183,6 +185,16 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++## Before a trip
++
++**The day before.** Put the holiday dates and limits in now: you cannot do it while you are away. Leave the laptop open and signed in on the home Wi-Fi until your page no longer says "Still to arrive" or "has not had the newest limits yet" for it, and Version says "the newest". Send out no new version in the last few days before you go: a bad one could not be put right until you are home.
++
++**While you are away.** No pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. Limits still work, but "Stop fun", extra time and answers to questions do not arrive, so talk instead. A child who has never signed in on that laptop needs the internet the first time.
++
++**A week or longer?** The first days' pictures will go, and your page will not mention them. That is the promise made to the children: 7 days from when they were taken, then deleted. Older ones can sit on the laptop itself until it is home, and then go. Tell the child so. If you want to talk about something, look at the laptop together while you are away.
++
++**Back home.** Plug the laptop in, sign in as the child, and leave the lid open on the home Wi-Fi until "Still to arrive" has gone. Allow about 20 minutes after a week of ordinary use. Older days fill in first and today comes last. That same evening, look at the oldest day first: it is the next to go. If a parent at home changed the limits meanwhile, they count at once: tell the child first if there is less time.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -18,7 +18,7 @@
+ - **In use** means unlocked, and touched in the last two minutes, or making sound, or playing a video.
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+ - **Missed time** in one run of the browser was sleep, so it is `not-in-use`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+-- **The shelf** holds 3,000 pictures, 300 MB or 7 days. What is dropped becomes a `no-room` gap.
++- **The shelf** holds 4,000 pictures, 600 MB or 7 days. Only the 7 days wait until home next answers. What is dropped becomes a `no-room` gap.
+ - **Words of a page** are copied only from Google documents, by `find/`, just after the picture and under the same check. They wait on the shelf until their minute has gone, and never hold one up.
+ - **Joining as another child** throws away what the last one had waiting.
+ - **An update** goes in when nobody has touched the laptop for a minute, or after an hour. Half-typed work or a running game holds it back, for a day at most. Chrome's page says it may put one in sooner, when our worker is asleep.
+--- a/extension/src/enforce/link.ts
++++ b/extension/src/enforce/link.ts
+@@ -41,7 +41,9 @@
+     tools.sure.now = false;
+     // A server from before 0.2. Pictures and updates carry on, and we keep what we hold.
+     if (error instanceof ApiError && error.code === 'not-found') return 'old-server';
+-    if (!(error instanceof TypeError)) await tools.change((s) => { s.data.trouble = 'Talking to home: ' + plain(error); }); // being away is no trouble
++    // Being away is no trouble. Some networks refuse the address, and others never answer.
++    const away = error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError');
++    if (!away) await tools.change((s) => { s.data.trouble = 'Talking to home: ' + plain(error); });
+     return 'away';
+   }
+ }
+--- a/extension/src/shelf.ts
++++ b/extension/src/shelf.ts
+@@ -41,8 +41,8 @@
+ /** Far more than ever wait while things work. Past it the oldest go, and the parent page says those pictures were not read. */
+ export const mostWords = 1000;
+ export const minuteMs = 60_000;
+-/** Whichever comes first. About three weeks of use, so age normally ends it, when home is next reached. */
+-export const room = { pictures: 3000, characters: 300_000_000, days: 7 };
++/** Whichever comes first. Room for a week away at four hours a day with two windows, so age normally ends it, when home is next reached. */
++export const room = { pictures: 4000, characters: 600_000_000, days: 7 };
+ 
+ export function describe(minute: MinuteUpload, deviceId: string): Waiting {
+   const pictures = minute.windows.flatMap((w) => (w.pictured ? [w.picture] : []));
+--- a/extension/test/enforce/home.test.ts
++++ b/extension/test/enforce/home.test.ts
+@@ -47,6 +47,33 @@
+   expect((await control()).used.funSeconds).toBeGreaterThan(3590);
+   expect(laptop.saved.unsent).toEqual([]);
+ });
++test('a network where home never answers is being away, and no trouble', async () => {
++  const { laptop, home, control } = await joined();
++  await laptop.boot();
++  home.net.silent = true;
++  await laptop.pass(120);
++  await laptop.sleep(90); // on waking it asks home the time, by another way
++  expect(laptop.saved.trouble).toBeNull();
++  home.net.silent = false;
++  const before = Date.parse((await control()).laptops[0]!.lastCheckIn!);
++  await laptop.pass(120);
++  expect(Date.parse((await control()).laptops[0]!.lastCheckIn!)).toBeGreaterThan(before);
++});
++test('limits changed while it is away: home knows the laptop has the old ones, until it is back', async () => {
++  const { laptop, home, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  await laptop.boot();
++  await laptop.pass(60);
++  home.net.online = false;
++  await alex('saveRules', { childId: 'child-1', basedOn: 1, from: 'today', draft: { ...juniper, trustMinutes: juniper.trustMinutes + 5 } });
++  await laptop.pass(600);
++  const newest = async (): Promise<number> => Math.max(...(await control()).rules.map((r) => r.version));
++  expect([(await control()).laptops[0]!.rulesVersion, await newest()]).toEqual([1, 2]);
++  home.net.online = true;
++  await laptop.pass(60);
++  await laptop.pass(60); // the next check-in says what it now holds
++  expect([(await control()).laptops[0]!.rulesVersion, await newest()]).toEqual([2, 2]);
++});
+ test('a parent gives, stops and takes back; the child is told by name, and each order is answered', async () => {
+   const { laptop, alex, control } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+--- a/extension/test/enforce/home.ts
++++ b/extension/test/enforce/home.ts
+@@ -20,11 +20,12 @@
+       children: [{ childId: 'child-1', name: 'Juniper', updates: null }, { childId: 'child-2', name: 'Rowan', updates: null }],
+     },
+   });
+-  /** Set to drop a reply after the server has acted on it, or to be out of reach. */
+-  const net = { online: true, loseNextReply: null as string | null };
++  /** Set to drop a reply after the server has acted on it, to be out of reach, or on a network where home never answers at all. */
++  const net = { online: true, silent: false, loseNextReply: null as string | null };
+   const sent: { name: string; body: string }[] = [];
+   const fetch = async (request: Request): Promise<Response> => {
+     if (!net.online) throw new TypeError('Failed to fetch');
++    if (net.silent) throw new DOMException('signal timed out', 'TimeoutError');
+     const name = new URL(request.url).pathname.replace('/api/', '');
+     sent.push({ name, body: await request.clone().text() });
+     const reply = await family.fetch(request);
+--- a/extension/test/parts.test.ts
++++ b/extension/test/parts.test.ts
+@@ -38,6 +38,14 @@
+   expect(drop({ pictures: 9, characters: 250, days: 7 })).toEqual(['w1']);
+ });
+ 
++it('has room for a week away: four hours a day, two windows, pictures up to 100 KB', () => {
++  const [day, minute] = [86_400_000, 60_000];
++  const week = Array.from({ length: 7 * 240 }, (_, n) => ({ id: 'w' + n, deviceId: 'd', at: Math.floor(n / 240) * day + (n % 240) * minute, pictures: 2, tries: 0 }));
++  const lost = (each: number): number => overflow(week.map((w) => ({ ...w, characters: 2 * each }))).length;
++  // 60 KB and 100 KB a picture, as the text they wait as.
++  expect({ small: lost(80_000), usual: lost(138_000) }).toEqual({ small: 0, usual: 0 });
++});
++
+ it('reads a typed address and takes addresses out of notes', () => {
+   expect(tidyOrigin(' home.example/setup ')).toBe('https://home.example');
+   expect(tidyOrigin('http://127.0.0.1:81')).toBe('http://127.0.0.1:81');
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -307,6 +307,30 @@
+   expect(spaces(l).every((s) => Math.abs(s - 60) < 5)).toBe(true);
+   expect(l.server.heartbeats.some((h) => h.waiting >= 119)).toBe(true);
+   expect(l.saved.problems).toEqual([]);
++});
++
++it('comes home after a fortnight away still joined, and sends the last week at its true times', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.online = false;
++  l.server.minutes = [];
++  const left = l.time;
++  for (let day = 0; day < 14; day += 1) { await l.pass(120, { kill: day % 7 === 3 }); await l.sleep(22 * 60); }
++  // Nothing goes for its age while home cannot say what the time is.
++  expect(l.shelf.minutes.size).toBeGreaterThanOrEqual(1680);
++  const back = l.time;
++  l.online = true;
++  await l.pass(2);
++  const week = 7 * 86_400_000;
++  const old = at(l).filter((t) => t < back);
++  expect(old.length).toBeGreaterThanOrEqual(840);
++  expect(old.length).toBeLessThan(860);
++  expect(old[0]! - left).toBeGreaterThanOrEqual(week - 60_000);
++  expect(old).toEqual(old.toSorted((a, b) => a - b));
++  expect(new Set(old.map((t) => new Date(t).getUTCDate())).size).toBe(7);
++  expect(l.shelf.minutes.size).toBeLessThanOrEqual(1);
++  expect([l.chrome.badge, l.saved.refused]).toEqual(['', false]);
+ });
+ 
+ it('drops the oldest when full and says so', async () => {
+--- a/parent/src/cards.ts
++++ b/parent/src/cards.ts
+@@ -45,6 +45,7 @@
+     ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
+     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
+     ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
++    ${oldLimits(child)}
+     <div class="buttons">${giveButton(childId, name, control, at, sender)}
+       ${fun.stop ? html`<button data-do="start" data-owner="${childId}" ${held(sender)}>${fun.now === 'stopped' ? 'Start fun again' : 'Do not stop'}</button>`
+         : html`<button data-do="stop" data-owner="${childId}" aria-label="Stop fun for ${name}">Stop fun</button>`}
+@@ -62,6 +63,12 @@
+   const today = rulesFor(control.rules, control.day);
+   return today !== null && control.laptops.some((l) => l.canObey && l.rulesRefused === null && l.rulesVersion < today.version);
+ };
++/** Those that start tomorrow too: before a trip, a parent must see that they have arrived. */
++const oldLimits = (child: ShownChild): Html[] => {
++  const newest = Math.max(0, ...child.control.rules.map((r) => r.version));
++  return child.control.laptops.filter((l) => l.canObey && l.rulesRefused === null && l.rulesVersion < newest)
++    .map((l) => html`<p class="unheard">${nameOf(child, l.deviceId)} has not had the newest limits yet. It gets them when it is next on, on the home Wi-Fi.</p>`);
++};
+ const tooOld = (child: ShownChild): Html[] => child.control.laptops.filter((l) => !l.canObey)
+   .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is too old to count or stop anything. It takes pictures, and must update first.</p>`);
+ const rulesComing = (control: ChildControl): Html | false => { const waiting = waitingRules(control); return waiting !== null && html`<p>${waiting.savedBy} set some. They start tomorrow.</p>`; };
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -186,7 +186,7 @@
+         ${child.laptops.map((laptop) => laptopLine(laptop, overview, now, zone))}
+         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
+     </section>`}
+-    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
++    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
+ }
+ 
+ /** The first thing seen: both children, side by side, as they are now. */
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -114,6 +114,7 @@
+   await page.getByRole('region', { name: 'Rowan now' }).getByText('Last heard from 36 min ago').waitFor();
+   await page.getByText('0.0.9, 0.1.0 is on its way').waitFor();
+   await page.getByText('3 minutes of pictures').waitFor();
++  await page.getByText('Pictures are kept for 7 days from when they were taken, then deleted. After a trip, look at the oldest day first.').waitFor();
+   await audit(page);
+   await shot(page, 'home-phone');
+   await shot(page, 'home-phone-full', true);
+--- a/parent/test/mended-browser.ts
++++ b/parent/test/mended-browser.ts
+@@ -152,6 +152,7 @@
+   const c = await h.control(); const t = await time(p);
+   say('card:', t); say('newest rules', c.rules.at(-1)!.version, '| laptop holds', c.laptops[0]!.rulesVersion, '| Changed today shown:', await p.getByRole('region', { name: 'Changed today' }).count());
+   assert.match(await p.locator('main').innerText(), /Not on the laptop yet|waiting for the laptop/, 'nothing says the laptop does not have it');
++  assert.match(await p.locator('main').innerText(), /has not had the newest limits yet/, 'nothing says which laptop has the old limits');
+ });
+ await check('I taken back, laptop has not heard', () => home(eve, (d) => { d.days.holiday.funMinutes = 60; }), async (h) => {
+   await h.plays('2026-12-22T15:00:00Z', 60); await h.sam('press', { childId: 'juniper', id: randomUUID(), press: { kind: 'give', minutes: 60 } }); await h.hear();
+--- /dev/null
++++ b/parent/test/old-limits.test.ts
+@@ -0,0 +1,29 @@
++import { expect, test } from 'vitest';
++import type { ChildControl, Rules } from '@leftajar/contract';
++import { exampleRules } from '@leftajar/contract/example';
++import { drawTime } from '../src/cards.ts';
++
++const day = '2026-12-22';
++const first = exampleRules.juniper;
++const second: Rules = { ...first, version: first.version + 1 };
++const laptop = (deviceId: string, rulesVersion: number, more: Partial<ChildControl['laptops'][number]> = {}): ChildControl['laptops'][number] =>
++  ({ deviceId, canObey: true, rulesVersion, rulesRefused: null, lastCheckIn: '2026-12-22T12:00:00Z', ...more });
++const names = { blue: 'Blue laptop', red: 'Red laptop' };
++/** The names said to be behind. */
++const behind = (rules: Rules[], ...laptops: ChildControl['laptops']): string[] => [...drawTime({
++  childId: 'juniper', name: 'Juniper', laptops: Object.entries(names).map(([deviceId, name]) => ({ deviceId, name, version: '0.2.0', lastHeardAt: null, lastPictureAt: null, waiting: 0, picturesFailing: false })),
++  control: { childId: 'juniper', day, rules, orders: [], asks: [], unseenFlags: [], used: { day, funSeconds: 0, trustSeconds: 0 }, laptops },
++}, '2026-12-22T12:00:00Z', 'Europe/London', undefined).text.matchAll(/>([^<>]*) has not had the newest limits yet\. It gets them when it is next on, on the home Wi-Fi\./g)].map((m) => m[1]!);
++
++test('a laptop away from home is named while it has the old limits, and no longer once it has the new', () => {
++  expect(behind([second], laptop('blue', first.version), laptop('red', second.version))).toEqual(['Blue laptop']);
++  expect(behind([second], laptop('blue', second.version), laptop('red', second.version))).toEqual([]);
++});
++test('limits that start tomorrow are named too, so a parent can see before a trip that they have arrived', () => {
++  const tomorrow: Rules = { ...second, startsOn: '2026-12-23' };
++  expect(behind([first, tomorrow], laptop('blue', first.version))).toEqual(['Blue laptop']);
++  expect(behind([first, tomorrow], laptop('blue', tomorrow.version))).toEqual([]);
++});
++test('one that refused them, or is too old for any, has its own line and not this one', () => {
++  expect(behind([second], laptop('blue', first.version, { rulesRefused: 'No' }), laptop('red', 0, { canObey: false }))).toEqual([]);
++});
+--- a/server/src/minutes.ts
++++ b/server/src/minutes.ts
+@@ -3,8 +3,8 @@
+ import { get, run, transaction } from './db.ts';
+ import { removePictures, writePicture } from './picture-files.ts';
+ 
+-/** All that a laptop's shelf can hold (3000 pictures) and then a whole day: room to catch up after a fortnight away, not to fill the disk. */
+-const mostMinutesADay = 4500;
++/** All that a laptop's shelf can hold (4000 pictures) and then a whole day: room to catch up after a fortnight away, not to fill the disk. */
++const mostMinutesADay = 5500;
+ const clockSlackMs = 10 * minuteMs;
+ type Kept = { id: string; full: string; small: string | null };
+ 
+--- a/server/test/control/mended.test.ts
++++ b/server/test/control/mended.test.ts
+@@ -85,7 +85,7 @@
+   const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+   const add = db.prepare("INSERT INTO minutes (laptop_id, id, child_id, at, received_at, sealed) VALUES (?, ?, 'juniper', ?, ?, x'00')");
+   db.exec('BEGIN');
+-  for (let i = 0; i < 3000 + 1439; i += 1) add.run(blue.deviceId, 'old-' + i, start - 5 * day + i * minute, start);
++  for (let i = 0; i < 4000 + 1439; i += 1) add.run(blue.deviceId, 'old-' + i, start - 5 * day + i * minute, start);
+   db.exec('COMMIT');
+   db.close();
+   clock.now = start + minute;

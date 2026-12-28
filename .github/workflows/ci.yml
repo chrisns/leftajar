@@ -1,0 +1,118 @@
+# Checks leftajar/, version 0.1, and only that. leftajar-next/ is unfinished and some of its tests are known to fail, so it is left
+# out here on purpose: see its README. prototypes/ is a record and is left out too.
+# No secrets, no deploy and no release: those are done by a person, from their own computer.
+name: CI
+
+# Pushes to main only, so a pull request is not checked twice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push stops the run it replaces, to save minutes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: leftajar
+
+jobs:
+  check:
+    name: Types and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+          cache-dependency-path: leftajar/package-lock.json
+      - run: npm ci
+      - name: Every part of the whole system has a job below
+        run: |
+          node proof/scripts/all.ts --list > "$RUNNER_TEMP/parts"
+          while read -r part; do
+            grep -qF -- "$part" ../.github/workflows/ci.yml || { echo "No job runs: $part"; exit 1; }
+          done < "$RUNNER_TEMP/parts"
+      # Without kubectl the deploy tests would be left out and nobody would be told.
+      - run: kubectl version --client
+      - run: npm run typecheck
+      - run: npm test
+
+  # Each on a computer of its own, because they share server/dist and parent/dist, and because most of the time is real minutes passing.
+  # A job is charged by the whole minute, so the three short ones share.
+  whole:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Whole system
+            run: node proof/scripts/all.ts proof/scripts/prove.ts
+            browser: true
+          - name: Extension, real minutes
+            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part clock"
+            browser: true
+          - name: Extension, what is pictured
+            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part pages"
+            browser: true
+          - name: Parent page, real server and known picture
+            run: node proof/scripts/all.ts parent/test/browser.ts parent/test/with-server.ts extension/scripts/known-page.ts
+            browser: true
+          - name: Fresh install
+            run: node proof/scripts/all.ts proof/scripts/fresh-install.ts
+            browser: false
+    steps:
+      # It takes seconds. Once it hung for 17 minutes and left the tests no time, so it is stopped at 3 and tried once more.
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.checkout.outcome != 'success'
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+          cache-dependency-path: leftajar/package-lock.json
+      - run: npm ci
+      # The lock file fixes Playwright's version, and that fixes the browser's.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: matrix.browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('leftajar/package-lock.json') }}
+      # .npmrc keeps packages from running code as they install, so the browser is fetched by name. It is not fetched again if the cache had it.
+      - run: npx playwright install --with-deps chromium
+        if: matrix.browser
+      - run: ${{ matrix.run }}
+
+  # The one check to require. A job that was skipped or cancelled counts as failed.
+  passed:
+    name: CI passed
+    needs: [check, whole]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        working-directory: .
+        env:
+          ALL: ${{ needs.check.result == 'success' && needs.whole.result == 'success' }}
+          RESULTS: ${{ needs.check.result }}, ${{ needs.whole.result }}
+        run: echo "$RESULTS"; test "$ALL" = true

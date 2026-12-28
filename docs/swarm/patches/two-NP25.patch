@@ -1,0 +1,52 @@
+--- a/parent/src/judge.ts
++++ b/parent/src/judge.ts
+@@ -1,5 +1,5 @@
+ import {
+-  addDays, coversHelp, playDay, pot, standing, whatIsWrongWithCorrection, within, whatIsWrongWith,
++  addDays, playDay, pot, standing, whatIsWrongWithCorrection, within, whatIsWrongWith,
+   type Answer, type AnswerInput, type Correction, type CorrectionInput, type Counted, type DayNotes, type RulesDraft,
+ } from '@leftajar/contract';
+ import type { Held } from './fun.ts';
+@@ -76,6 +76,5 @@
+ 
+ /** null if these rules may be saved, or what to tell the parent. The same test as the server's and the laptop's. */
+ export function problemWith(rules: RulesDraft): string | null {
+-  if (rules.sites.some(coversHelp)) return 'A help site can have no rule. It is always open and never noted.';
+   return whatIsWrongWith(rules);
+ }
+--- a/parent/src/sheet.ts
++++ b/parent/src/sheet.ts
+@@ -96,8 +96,8 @@
+ 
+ export type Choice = { value: string; words: string };
+ /** A row of buttons, one of them chosen. */
+-export const chips = (name: string, label: string, choices: readonly Choice[], chosen: string | null, quietLabel = false): Html =>
+-  html`<div class="ask-row" role="group" aria-label="${label}">${!quietLabel && html`<h3>${label}</h3>`}<div class="chips">${choices.map(({ value, words }) =>
++export const chips = (name: string, label: string, choices: readonly Choice[], chosen: string | null): Html =>
++  html`<div class="ask-row" role="group" aria-label="${label}"><h3>${label}</h3><div class="chips">${choices.map(({ value, words }) =>
+     html`<button type="button" data-tap="${name}" data-value="${value}" aria-pressed="${String(value === chosen)}">${words}</button>`)}</div></div>`;
+ export const well = (...lines: (string | null | false)[]): Html => html`<div class="well" aria-live="polite">${lines.filter((l) => l !== null && l !== false).map((l) => html`<p>${l}</p>`)}</div>`;
+ export const stepper = (name: string, label: string, words: string, less: boolean, more: boolean): Html =>
+--- a/parent/test/judge.test.ts
++++ b/parent/test/judge.test.ts
+@@ -2,7 +2,7 @@
+ import { whatIsWrongWith, type Call, type Input } from '@leftajar/contract';
+ import { arrivalWords, kindWords } from '../src/say.ts';
+ import { heldBy } from '../src/fun.ts';
+-import { countedAs, outcomeOf, type Says } from '../src/judge.ts';
++import { countedAs, outcomeOf, problemWith, type Says } from '../src/judge.ts';
+ import { edited, firstRules, setSite, siteSaves } from '../src/saving.ts';
+ import { drawTold, countedLine } from '../src/told.ts';
+ import { readSite } from '../src/typed-site.ts';
+@@ -86,6 +86,11 @@
+   expect(twice.sites).toEqual([{ domain: 'a.example', path: null, kind: 'just-play' }]);
+   expect(first.sites).toEqual([]);
+ });
++test('the page refuses rules in the same words as the server', () => {
++  const helped = edited(firstRules('Europe/London', today), [setSite({ domain: 'childline.org.uk', path: null }, 'closed')]);
++  expect(problemWith(helped)).toMatch(/help site/);
++  expect(problemWith(helped)).toBe(whatIsWrongWith(helped));
++});
+ test('typed addresses', () => {
+   const words = (typed: string) => { const r = readSite(typed); return 'problem' in r ? (r.help ? 'help' : 'no') : r.choices.map((c) => c.domain + (c.path ?? '')); };
+   expect(words('https://www.bbc.co.uk/bitesize/topics/x?a=1#b')).toEqual(['bbc.co.uk', 'bbc.co.uk/bitesize', 'bbc.co.uk/bitesize/topics/x']);

@@ -1,0 +1,20 @@
+{
+  "name": "@leftajar/release",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "prove": "cd .. && npm run prove",
+    "release": "node src/cli.ts release",
+    "promote": "node src/cli.ts promote",
+    "undo": "node src/cli.ts undo",
+    "status": "node src/cli.ts status",
+    "restage": "node src/cli.ts restage",
+    "create-key": "node src/cli.ts create-key"
+  },
+  "dependencies": {
+    "@leftajar/contract": "0.0.0"
+  }
+}

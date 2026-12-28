@@ -1,0 +1,124 @@
+--- a/README.md
++++ b/README.md
+@@ -57,7 +57,7 @@
+ - Both sides ignore fields they do not know.
+ - A new field from a laptop is optional or has a default. A reply can gain fields, not new reasons or kinds.
+ - Never remove, rename or tighten what is there, above all in `HeartbeatReply`: that is how an old version learns there is an update.
+-- `contract/test/wire/` holds what each version sends and must be able to read. Add a file for each release. Never edit one afterwards.
++- `contract/test/wire/` holds what each version sends and must be able to read. Never edit one after its release. If a call has changed since the newest file, a test fails and says what to do. Otherwise a release needs no new file.
+ 
+ ## Rules the contract cannot enforce
+ 
+--- a/contract/test/wire.test.ts
++++ b/contract/test/wire.test.ts
+@@ -1,12 +1,14 @@
++import { createHash } from 'node:crypto';
+ import { readdirSync, readFileSync } from 'node:fs';
+ import { expect, test } from 'vitest';
+-import { isNewer, routes, type RouteName } from '../src/index.ts';
++import * as z from 'zod';
++import { isNewer, limits, routes, type RouteName } from '../src/index.ts';
+ 
+ /**
+  * What each released version of the extension sends, and what it must be able to read. Laptops update late, so a new
+- * server meets old ones. Never edit a file here after its release: add one for the new version.
++ * server meets old ones. Never edit a file here after its release. A new version needs its own only if a call changed.
+  */
+-type Wire = { laptopSends: Record<string, unknown>; serverReplies: Record<string, unknown> };
++type Wire = { shape: string; laptopSends: Record<string, unknown>; serverReplies: Record<string, unknown> };
+ const directory = new URL('wire/', import.meta.url);
+ const oldestFirst = readdirSync(directory).sort((a, b) => (isNewer(a.replace('.json', ''), b.replace('.json', '')) ? 1 : -1));
+ const versions = oldestFirst.map((file) => ({ file, wire: JSON.parse(readFileSync(new URL(file, directory), 'utf8')) as Wire }));
+@@ -19,8 +21,31 @@
+       ? { ...Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, fromTheFuture(inner)])), inventedLater: { deep: true } }
+       : value;
+ 
+-test('every laptop call has a sample in every version', () => {
+-  const fromLaptop = Object.entries(routes).filter(([name, r]) => r.caller === 'laptop' || name === 'pair').map(([name]) => name).sort();
++const fromLaptop = Object.entries(routes).filter(([name, r]) => r.caller === 'laptop' || name === 'pair').map(([name]) => name).sort();
++
++/**
++ * A fingerprint of every laptop call and its reply, whatever order the fields are written in. Of a rule written as code
++ * (refine) it sees only that there is one, not what it says. A new version of Zod may change it too.
++ */
++function shapeOf(calls: string[]): string {
++  const asSent = (schema: z.ZodType) => z.toJSONSchema(schema, {
++    io: 'input',
++    override: ({ zodSchema, jsonSchema }) => { jsonSchema.rules = zodSchema._zod.def.checks?.filter((c) => c._zod.def.check === 'custom').length; },
++  });
++  const inOrder = (key: string, value: unknown): unknown =>
++    Array.isArray(value) ? (key === 'required' ? [...value].sort() : value)
++      : value !== null && typeof value === 'object' ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value;
++  const all = calls.map((name) => [name, asSent(known(name).input), asSent(known(name).output)]);
++  return createHash('sha256').update(JSON.stringify([limits, all], inOrder)).digest('hex').slice(0, 16);
++}
++
++test('the newest sample was made for the calls as they are now', () => {
++  const { file, wire } = versions.at(-1)!;
++  const shape = shapeOf(fromLaptop);
++  expect(wire.shape, `What a laptop sends or reads has changed since wire/${file}. If that version has been released, copy the file to one for the next version. If not, change it. Bring its samples up to date, then set its "shape" to "${shape}"`).toBe(shape);
++});
++
++test('every laptop call is in the newest sample', () => {
+   const latest = versions.at(-1)!.wire;
+   expect(Object.keys(latest.laptopSends).sort()).toEqual(fromLaptop);
+   expect(Object.keys(latest.serverReplies).sort()).toEqual(fromLaptop);
+--- a/contract/test/wire/0.1.0.json
++++ b/contract/test/wire/0.1.0.json
+@@ -1,4 +1,5 @@
+ {
++  "shape": "b3c24ffc3c059fa5",
+   "laptopSends": {
+     "pair": {
+       "code": "ABCD2345",
+@@ -109,12 +110,16 @@
+       "deviceId": "laptop-1",
+       "token": "ttttttttttttttttttttttttttttttttttttttttttt",
+       "childName": "Juniper",
+-      "keptDays": 7
++      "keptDays": 7,
++      "childId": "child-1",
++      "serverTime": "2026-12-08T17:00:00Z",
++      "timeZone": "Europe/London"
+     },
+     "heartbeat": {
+       "serverTime": "2026-12-08T17:00:00Z",
+       "newestVersion": "0.1.1",
+-      "keptDays": 7
++      "keptDays": 7,
++      "timeZone": "Europe/London"
+     },
+     "sendMinute": {},
+     "sendGaps": {},
+--- a/release/src/cli.ts
++++ b/release/src/cli.ts
+@@ -1,4 +1,4 @@
+-import { existsSync, readFileSync } from 'node:fs';
++import { readFileSync } from 'node:fs';
+ import { join } from 'node:path';
+ import { createKey } from './key.ts';
+ import { NotStaged, Records, pathOf } from './records.ts';
+@@ -14,7 +14,6 @@
+ npm run create-key                                   once, ever`;
+ 
+ const home = new URL('..', import.meta.url).pathname;
+-const contract = new URL('../../contract/', import.meta.url).pathname;
+ 
+ function say({ release: made, channels, warnings }: Made): void {
+   console.log(`\nVersion ${made.version} is ready for: ${channels.join(', ')}`);
+@@ -36,14 +35,7 @@
+ 
+ function main([command, ...given]: string[]): void {
+   switch (command) {
+-    case 'release': {
+-      const made = release(home, workspace, given[0] ?? 'patch');
+-      say(made);
+-      if (!existsSync(join(contract, 'test/wire', `${made.release.version}.json`))) {
+-        console.log(`\nSTILL TO DO: contract/test/wire/${made.release.version}.json, a record of what this version sends. See README.md.`);
+-      }
+-      return;
+-    }
++    case 'release': return say(release(home, workspace, given[0] ?? 'patch'));
+     case 'promote': if (!given[0]) throw new Error(usage); return say(promote(home, given[0]));
+     case 'undo': if (!given[0]) throw new Error(usage); return say(undo(home, workspace, given[0], given.slice(1)));
+     case 'status': return status();

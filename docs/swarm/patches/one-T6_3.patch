@@ -1,0 +1,84 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -16,6 +16,17 @@
+ | Second child's | `https://leftajar.example.com/update/child-2/update.xml` |
+ | Family address | The private address of the family server, `FAMILY_HOST` in `deploy/addresses.env`. Written below as `https://FAMILY_HOST` |
+ 
++## What it costs
++
++About 50p a year in electricity, if the server is on anyway. Reading words from pictures and a tunnel, if they are added, make it about £1.40. The accounts, and the certificate for use at home, are free. Only these would cost real money:
++
++- **A paid Google licence for a child:** about £85 a year each with VAT on the cheapest plan, or £170 on the next one up. Steps 1 and 3 guard against one by accident. Step 3 also tests whether you need one.
++- **Enrolling the laptops:** Google's list price is £40 a year each. **This guide does not do it.** It would also mean wiping them, but the price is for the licences: wiping costs nothing.
++- **A tunnel on a name two levels below your domain:** about £113 a year for a certificate. A name one level below is free.
++- **A server kept on only for this:** about £31 a year for each 10 watts it draws.
++
++Prices are from December 2026. The electricity is an estimate: nobody has measured it.
++
+ ## Before you start
+ 
+ 1. **Agree the update address.** `baseAddress` in `release/settings.json` is `https://leftajar.example.com`, and `UPDATE_HOST` in `deploy/addresses.env` must be the same name. The first release fixes it for good.
+@@ -62,6 +73,21 @@
+ 
+ You should see Cloud Identity Free and no paid licence. If there is a paid one, remove it and go back to step 1. Look at **Billing** again the next day.
+ 
++### Try Google Docs
++
++A free account has no storage of its own. Google says it can share a family's paid storage, if there is one, but some people found that it could not. **Unproven** here. You do not need the laptop for this.
++
++1. In a private window on your own computer, sign in to drive.google.com as the pretend child.
++2. Upload a photo.
++3. Make a Google document, type in it, close it and open it again.
++4. Share it with your own account. As yourself, add a comment. The pretend child should see it.
++
++You should be able to do all of it, with no message about storage. "0 bytes used" is only an empty Drive. "0 bytes of 0 bytes", or a storage limit reached, means it has failed. If Drive does not open at all, look first at **Apps > Google Workspace > Drive and Docs**: it must be **On** for `Leftajar`, and a change can take a day.
++
++**Do 2 and 3 again a week later. Until both tries have worked, move no real child's documents.** Everything else here can go on without it.
++
++If it fails, do not buy a licence yet. Make a document in your own account, share it with the pretend child as an editor, and see if they can type in it. It uses your storage, not theirs. If that works, homework can be done that way for nothing. If not, choose between keeping homework in the school account and paying for a licence.
++
+ ## 4. Set the policies on `Trial`
+ 
+ ### The extension
+@@ -187,6 +213,8 @@
+ 
+ If a command says `NOT FINISHED`, the version is recorded but some channel still has the old one. Put right what it says and give the same command again.
+ 
++**Do not move a real child's documents** to a new account until Google Docs has worked twice for the pretend child, a week apart. See "Try Google Docs" in step 3.
++
+ **For a real child**, once there are limits you are happy with. The order matters: the `child-1` address holds nothing until the first two are done, and nothing would install.
+ 
+ 1. `npm run promote -- child-1`, then copy what is inside `staged` to the server.
+@@ -230,6 +258,7 @@
+ 
+ - Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
++- Google Docs on a free account: whether it has any storage, and still has it a week later.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+--- /dev/null
++++ b/release/test/install-cost.test.ts
+@@ -0,0 +1,22 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// A free account may have no room for documents, and a paid licence would be the biggest bill.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++/** From a heading to the next one of the same size. */
++const section = (heading: string): string => install.split(/^## /m).find((part) => part.startsWith(heading)) ?? '';
++
++test('a parent reads what costs money before they start', () => {
++  const cost = section('What it costs');
++  for (const trap of ['paid Google licence', 'Enrolling', 'tunnel', 'server kept on']) expect(cost, trap).toContain(trap);
++  expect(install.indexOf('## What it costs')).toBeLessThan(install.indexOf('## Before you start'));
++});
++
++test('Google Docs is tried on the pretend child, and no real documents move until it works', () => {
++  const pretend = section('3. Make the pretend child');
++  expect(pretend).toContain('drive.google.com');
++  expect(pretend).toContain('move no real child\'s documents');
++  expect(pretend).toContain('a week later');
++  const real = install.slice(install.indexOf('**Do not move a real child\'s documents'));
++  expect(real.indexOf('**For a real child**'), 'said again where a real child starts').toBeGreaterThan(0);
++});

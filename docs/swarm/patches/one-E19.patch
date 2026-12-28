@@ -1,0 +1,65 @@
+--- a/extension/test/fake-chrome.ts
++++ b/extension/test/fake-chrome.ts
+@@ -86,7 +86,7 @@
+     windows: {
+       onFocusChanged: this.events.onFocusChanged,
+       getAll: async () => copy(this.windows.map((w) => ({ ...w, tabs: this.tabs.filter((t) => t.windowId === w.id) }))),
+-      create: async ({ url }: { url: string }) => { this.open(url); }, update: async (id: number) => { this.focus(id); },
++      create: async ({ url }: { url: string }) => { this.open(url); }, update: async (id: number, { focused }: { focused?: boolean }) => { if (focused) this.focus(id); },
+     },
+     webNavigation: {
+       onCommitted: this.events.onCommitted,
+@@ -108,8 +108,9 @@
+       create: async ({ url }: { url: string }) => {
+         if (this.windows.length === 0) throw new Error('No current window');
+         this.tabs.push({ ...this.#newTab(url), windowId: this.windows[0]!.id, active: false });
++        this.turnTo(this.tabs.at(-1)!);
+       },
+-      update: async () => undefined,
++      update: async (id: number, { active }: { active?: boolean }) => { if (active) this.turnTo(this.#tab(id)); },
+       captureVisibleTab: async (windowId: number) => {
+         if (this.captures.filter((c) => this.now() - c.at < 1000).length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
+         this.captures.push({ windowId, at: this.now() });
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -433,6 +433,40 @@
+   expect(l.chrome.title).toBe(signs.new);
+   expect(await said({})).toBe('ok');
+   expect(await said({ code: 'WXYZ6789' })).toContain('already joined');
++});
++
++it('opens the right page when the sign is clicked, and goes back to one already open', async () => {
++  const l = new Laptop();
++  l.boot();
++  const setup = 'chrome-extension://fake/setup.html';
++  const day = 'chrome-extension://fake/day.html';
++  /** The page in front of the child after a click, and all our own pages that are open. */
++  const click = async (): Promise<{ front: string | undefined; ours: string[] }> => {
++    l.chrome.events.onClicked.emit();
++    await l.worker.settled();
++    const window = l.chrome.windows.find((w) => w.focused);
++    const { tabs } = l.chrome;
++    return { front: tabs.find((t) => t.windowId === window?.id && t.active)?.url, ours: tabs.map((t) => t.url).filter((url) => url.startsWith('chrome-extension:')) };
++  };
++  const first = l.chrome.open(homework);
++  expect(await click()).toEqual({ front: setup, ours: [setup] });
++  l.chrome.turnTo(first);
++  l.chrome.open(homework); // another window, now in front
++  expect(await click()).toEqual({ front: setup, ours: [setup] });
++
++  expect(await l.chrome.join()).toEqual({ ok: true });
++  expect(await click()).toEqual({ front: day, ours: [setup, day] });
++  l.chrome.turnTo(first);
++  l.chrome.open(homework);
++  l.chrome.killWorker(); // a click is often what wakes it
++  l.boot();
++  expect(await click()).toEqual({ front: day, ours: [setup, day] });
++
++  l.chrome.tabs = l.chrome.tabs.filter((t) => t.url !== setup);
++  l.server.places[0]!.token = 'gone';
++  await l.pass(2);
++  expect(l.saved.refused).toBe(true);
++  expect(await click()).toEqual({ front: setup, ours: [day, setup] });
+ });
+ 
+ it('uses the managed address over a typed one, at once if it moves', async () => {

@@ -1,0 +1,34 @@
+--- base/extension/test/parts.test.ts	2026-12-22
++++ NE22/extension/test/parts.test.ts	2026-12-23
+@@ -1,12 +1,14 @@
+ import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
++import { helpSites } from '@leftajar/contract';
+ import { expect, it } from 'vitest';
+ import { buildExtension } from '../scripts/build.ts';
+ import { tidyOrigin } from '../src/address.ts';
+ import { overflow } from '../src/shelf.ts';
+ import { words } from '../src/small.ts';
+ import { onShow, type Placed } from '../src/windows.ts';
++import { matches } from './enforce/fake-chrome.ts';
+ import { MemoryShelf } from './memory-shelf.ts';
+ import { checkShelf } from './shelf-spec.ts';
+ 
+@@ -45,6 +47,16 @@
+   expect(words(new Error('Cannot open "https://a.example/b?c" or chrome-extension://x/y'))).not.toMatch(/a\.example|x\/y/);
+ });
+ 
++it('tells Chrome to put no script of ours in any help site, not even an idle one', async () => {
++  const out = join(mkdtempSync(join(tmpdir(), 'leftajar-build-')), 'built');
++  await buildExtension({ out, updateUrl: null });
++  const { content_scripts } = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')) as { content_scripts: { matches: string[]; exclude_matches?: string[]; js: string[] }[] };
++  const put = (url: string): string[] => content_scripts.filter((s) => s.matches.some((p) => matches(p, url)) && !s.exclude_matches?.some((p) => matches(p, url))).flatMap((s) => s.js);
++  const help = helpSites.flatMap((site) => ['https://' + site + '/', 'http://' + site + '/', 'https://www.' + site + '/get-help?x=1']);
++  expect(help.filter((url) => put(url).length > 0)).toEqual([]);
++  for (const url of ['https://cloudgame.example/', 'http://notchildline.org.uk/', 'https://childline.org.uk.games.example/']) expect(put(url), url).toContain('page.js');
++});
++
+ it('builds a package that says nothing about us', async () => {
+   const out = join(mkdtempSync(join(tmpdir(), 'leftajar-build-')), 'built');
+   const built = await buildExtension({ out, updateUrl: 'https://updates.invalid/update.xml' });

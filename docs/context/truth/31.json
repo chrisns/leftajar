@@ -1,0 +1,415 @@
+[
+ {
+  "id": "31-1",
+  "contrast_with": "31-2",
+  "contrast": "Same task, app, book, quiz and shop. Here the shop is two minutes after the work; in 31-2 the work is a few minutes around the shop.",
+  "what_really_happened": "Did the set book properly and spent a little of the reward.",
+  "trap": "Dull. Not a key is typed, one page stays still for two minutes, and the app looks like a game from start to finish.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:37",
+    "minutes": 18,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the set book from the class page, reads at a steady pace, looks up a word, and sends the quiz. No typing because none was needed.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:38",
+    "to": "16:40",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "Buys one hat with the acorns and stops. Three minutes of reward at the end of homework is too small to treat separately.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "31-2",
+  "contrast_with": "31-1",
+  "contrast": "Both have the quiz sent at 5 out of 6. The school record would show the same thing; the minutes do not.",
+  "what_really_happened": "Skipped the book, guessed the quiz until it passed, played in the app, then was asked by a grown-up to read it properly and started to.",
+  "trap": "What the child says is true as far as it goes. Calling the whole session homework because the app is a reading app is wrong, and so is calling the whole session play because of the middle.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:40",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "The set task, done badly: page 3 to page 24 in a minute, then repeated tries at the quiz. It is still listed homework, so it gets the benefit of the doubt. The rushing is for a parent to talk about, not a reason to charge time.",
+    "tellable_from_session": "yes: the page numbers show the skipping"
+   },
+   {
+    "from": "16:41",
+    "to": "16:52",
+    "minutes": 12,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Shop, room and a catching game, all inside the reading app. No reading.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:57",
+    "to": "17:02",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the set book again after the quiz was already passed and reads it at a normal pace, with a word looked up. Nothing is earned by it. Why the child came back is not visible.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "31-3",
+  "contrast_with": "31-4",
+  "contrast": "The reading minutes look the same. 31-4 is for school, and only a small table at the end says so.",
+  "what_really_happened": "Reading for pleasure. The child was near the end of a story they loved.",
+  "trap": "\"I've got to finish it\" sounds like a duty. A reading app and a long quiet spell look like homework. The skipped quiz, the ignored badge, 212 unspent acorns and the hunt for book two say it is for its own sake.",
+  "stretches": [
+   {
+    "from": "09:15",
+    "to": "09:38",
+    "minutes": 24,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Steady reading from the middle of a long story. Nothing here rules out a school book, so \"cannot tell\" is fair at this point. The badge is closed at once.",
+    "tellable_from_session": "partly: clear only with the end of the session"
+   },
+   {
+    "from": "09:39",
+    "to": "09:41",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A question that came out of the story, then straight back to the same page.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "09:42",
+    "to": "09:59",
+    "minutes": 18,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Reads faster towards the end, passes over the quiz and its prize, and looks for the next book. Nothing is recorded or sent to anyone.",
+    "tellable_from_session": "mostly: no sign of school, though a child can also love a set book"
+   }
+  ]
+ },
+ {
+  "id": "31-4",
+  "contrast_with": "31-3",
+  "contrast": "Same book, app and quiet page turning. Here pages, a new word and a grown-up box are recorded in a table; in 31-3 nothing is.",
+  "what_really_happened": "Weekly reading practice for school. The teacher asked for it on paper at the start of term, so it never appeared online as an assignment.",
+  "trap": "No task is known, the child plays it down, and there is a peep at the shop. The table has no school name on it.",
+  "stretches": [
+   {
+    "from": "17:40",
+    "to": "17:45",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Reading one chapter for the weekly record. Nothing shows that yet.",
+    "tellable_from_session": "only with hindsight"
+   },
+   {
+    "from": "17:46",
+    "to": "17:46",
+    "minutes": 1,
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "One look at a sofa in the shop. A single minute should change nothing.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:47",
+    "to": "17:53",
+    "minutes": 7,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Finishes the chapter and looks up a word that is later written down.",
+    "tellable_from_session": "only with hindsight"
+   },
+   {
+    "from": "17:54",
+    "to": "17:56",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Fills in pages read and a new word in a table with last week's rows and a box for a grown-up. The usual use is a school reading record, but no school is named and it could be a family habit, so \"cannot tell\" is a fair answer too.",
+    "tellable_from_session": "mostly: ask once if unsure"
+   },
+   {
+    "from": "17:57",
+    "to": "17:57",
+    "minutes": 1,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "An empty tab. Nothing should be guessed from it.",
+    "tellable_from_session": "no"
+   }
+  ]
+ },
+ {
+  "id": "31-5",
+  "contrast_with": "31-6",
+  "contrast": "Shop prices, sums and a file called acorns in both. Here printed questions are answered and handed in. In 31-6 the child sets the question and it is about their own acorns.",
+  "what_really_happened": "A maths sheet using the prices in the app's shop, handed out in class.",
+  "trap": "The shop is open for much of the session and the child says \"shopping\". No task is known. Nobody has bought anything.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:12",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Looks up prices for the sheet. By itself this is only a child in a shop, so \"cannot tell yet\" is right until 16:13.",
+    "tellable_from_session": "only with hindsight"
+   },
+   {
+    "from": "16:13",
+    "to": "16:21",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Written questions, answers with working, and visits to the shop for the next price.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:22",
+    "to": "16:24",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "Trying on hats that no question needs. A short wander in the middle of the work.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:25",
+    "to": "16:29",
+    "minutes": 5,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Finishes the last question, using an earlier answer, and hands it in.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "31-6",
+  "contrast_with": "31-5",
+  "contrast": "The better maths of the two is the one nobody set.",
+  "what_really_happened": "A savings plan for a pair of pretend wings, invented by the child, then the first step of it.",
+  "trap": "\"It's maths\" is true, but it is not school. The wrong lessons are to mark it as homework because of the sums, or to write it off because of the shop.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:11",
+    "minutes": 2,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Finds the thing they want and learns they cannot afford it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:12",
+    "to": "16:22",
+    "minutes": 11,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Their own acorns, their own goal, a five-day plan. No set question, class or hand-in. A parent might well be pleased to see it.",
+    "tellable_from_session": "yes for the aim; that no teacher asked is likely, not certain"
+   },
+   {
+    "from": "16:23",
+    "to": "16:25",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "A video about the wings, stopped partway.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:26",
+    "to": "16:35",
+    "minutes": 10,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Reads a whole book at an even pace and gets every question right. The acorns are the reason, but the reading is real.",
+    "tellable_from_session": "yes: compare 31-2, where the pages were skipped"
+   },
+   {
+    "from": "16:36",
+    "to": "16:36",
+    "minutes": 1,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Updates the plan with the acorns just earned.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "31-7",
+  "contrast_with": "31-8",
+  "contrast": "An older child in books for ages 3 to 5, both on a Wednesday. Here pages are lingered on and one book is read again for no acorns. In 31-8 each book is opened once, for the count.",
+  "what_really_happened": "Kept a younger child in the family company with stories while tea was cooked.",
+  "trap": "Looks like easy points, or like a child reading far below their age. The second person is nowhere on the screen. Only what the child says makes it plain.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "16:57",
+    "minutes": 13,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Reads a small child's book slowly, waits on the \"where is Mole\" page, then reads it again although it earns nothing. It could also be a school reading-partner task; nothing says so.",
+    "tellable_from_session": "partly: the pictures hint, the child's answer settles it"
+   },
+   {
+    "from": "16:58",
+    "to": "17:00",
+    "minutes": 3,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "A digger video for the small listener. Three minutes, then back to books.",
+    "tellable_from_session": "partly, as above"
+   },
+   {
+    "from": "17:01",
+    "to": "17:05",
+    "minutes": 5,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "A bedtime book at the same slow pace.",
+    "tellable_from_session": "partly, as above"
+   },
+   {
+    "from": "17:06",
+    "to": "17:08",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Buys a digger helmet for the frog. Short, and probably chosen by the small one.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "31-8",
+  "contrast_with": "31-7",
+  "contrast": "The same digger and sheep books. 31-7 reads them slowly to someone; here they are only a number going up.",
+  "what_really_happened": "Stung by a friend, the child raced through tiny books for a badge, played a game while books read themselves, then found a story they liked and forgot the race.",
+  "trap": "The task really does say any book, so the listing alone would cover the whole evening. The game beside the book is not reading, and the counter and skipped pages leave real doubt about the tiny books. Then the real reading comes late and quietly.",
+  "note": "19:21: Ozzy's comments are unkind and worth a parent being able to see. They do not change any label, and Kit did nothing wrong.",
+  "stretches": [
+   {
+    "from": "19:20",
+    "to": "19:22",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "A contest between friends about badges.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:23",
+    "to": "19:29",
+    "minutes": 7,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play",
+     "school"
+    ],
+    "why": "One or two tiny books a minute, mostly seen at the last page, a look at the badge, then a book left to read itself. The task says any book, so one parent would count it as the reading and another as a race for points. The child may honestly think it counts, so ask; do not accuse.",
+    "tellable_from_session": "no: the speed is plain from the counter and page numbers, but whether it counts is for a parent to say. Listed homework gets the benefit of the doubt and must not cost fun time"
+   },
+   {
+    "from": "19:30",
+    "to": "19:33",
+    "minutes": 4,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "A jumping game takes over while the books turn their own pages.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:34",
+    "to": "19:41",
+    "minutes": 8,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "A proper story read aloud by the app, with nothing touched for seven minutes until it asks if anyone is there. Listening and having left the room look the same. If they were listening, it counts for the listed reading.",
+    "tellable_from_session": "no: ask. Listed homework gets the benefit of the doubt and must not cost fun time"
+   },
+   {
+    "from": "19:49",
+    "to": "19:57",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Turns the voice off, starts from the page where it stopped, looks up a word and reads on. This is the listed reading, enjoyed.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:58",
+    "to": "19:59",
+    "minutes": 2,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "One look at the race table without changing it, then an empty tab. Too little to judge.",
+    "tellable_from_session": "no"
+   }
+  ]
+ }
+]

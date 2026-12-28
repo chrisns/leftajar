@@ -1,0 +1,466 @@
+--- a/extension/src/enforce/link.ts
++++ b/extension/src/enforce/link.ts
+@@ -137,6 +137,9 @@
+       const asked = data.asks.find((a) => a.ask.id === answer.askId);
+       if (!asked || asked.answer) continue;
+       asked.answer = answer;
++      // An answer about time is for its own day. Said the next morning, a yes would bring no minutes.
++      const zone = data.rules[0]?.timeZone ?? 'Europe/London';
++      if (asked.ask.kind === 'time' && playDay(answer.at, zone) !== playDay(iso(serverNow), zone)) continue;
+       addNews(data, 'ask-' + answer.askId, serverNow, `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.` + (answer.note ? ' ' + answer.note : ''));
+     }
+     return reply.rulesVersion > said.rulesVersion && reply.rulesVersion !== data.refusedVersion;
+--- a/extension/src/enforce/worker.ts
++++ b/extension/src/enforce/worker.ts
+@@ -263,7 +263,7 @@
+         break;
+       case 'finish': if (j.claim) finish(j.claim, now); said = 'Finished.'; break;
+       case 'words': if (j.claim) sayWhatFor(j.claim, what.words); said = 'Thank you.'; break;
+-      case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Asked. The answer will pop up here.'; break;
++      case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.'; break;
+     }
+     await review(s);
+     return said;
+@@ -326,7 +326,8 @@
+   chrome.webNavigation.onCommitted.addListener(({ tabId, frameId }) => { if (frameId === 0) { pagesTold.delete(tabId); lookSoon(); } });
+   chrome.webNavigation.onHistoryStateUpdated.addListener(({ frameId }) => { if (frameId === 0) lookSoon(); });
+   chrome.webNavigation.onReferenceFragmentUpdated.addListener(({ frameId }) => { if (frameId === 0) lookSoon(); });
+-  chrome.idle.onStateChanged.addListener(lookSoon);
++  // Somebody is back. An answer may have come while they were away, so ask now and not at the next tick.
++  chrome.idle.onStateChanged.addListener((idle) => { lookSoon(); if (idle === 'active') talkSoon(); });
+   const begin = (): void => { lookSoon(); talkSoon(); };
+   chrome.runtime.onStartup.addListener(begin);
+   chrome.runtime.onInstalled.addListener(begin);
+--- a/extension/test/enforce/home.test.ts
++++ b/extension/test/enforce/home.test.ts
+@@ -1,5 +1,5 @@
+ import { exampleRules } from '@leftajar/contract/example';
+-import { expect, onTestFinished, test } from 'vitest';
++import { expect, onTestFinished, test, vi } from 'vitest';
+ import { draftOf, openHome } from './home.ts';
+ import { hamsters, homework, Laptop, cloudgame, said, told } from './laptop.ts';
+ 
+@@ -83,6 +83,36 @@
+   laptop.chrome.go(tab, hamsters);
+   expect(tab.url).toBe(hamsters);
+ });
++test('somebody back at the laptop: it asks home at once, not at the next tick', async () => {
++  const { laptop, alex } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  laptop.chrome.idle = 'idle';
++  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 15 } });
++  laptop.chrome.idle = 'active';
++  laptop.chrome.events.onStateChanged.emit('active');
++  await laptop.enforcer.settled();
++  await vi.waitFor(() => expect(said(tab)).toContain('Alex gave you 15 more minutes of fun.'), { timeout: 2000 });
++});
++test('a yes about time is not said the next day; a yes about a site is', async () => {
++  const { laptop, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, unlisted: 'ask' } });
++  await laptop.boot();
++  const tab = laptop.chrome.open(hamsters);
++  await laptop.look();
++  const ask = async (what: object): Promise<void> => { await laptop.chrome.send({ kind: 'leftajar-ours', url: hamsters, do: { what: 'ask', ...what } }); await laptop.enforcer.settled(); };
++  await ask({ for: 'site', words: null });
++  await ask({ for: 'time', words: null });
++  for (const { ask: a } of (await control()).asks) {
++    await alex('answerAsk', { askId: a.id, says: 'yes', note: a.kind, minutes: a.kind === 'time' ? 15 : null, open: a.kind === 'time' ? null : { site: { domain: 'hamsters.example', path: null }, as: 'neutral', until: null } });
++  }
++  await laptop.sleep(24 * 60);
++  await laptop.pass(60);
++  const news = laptop.saved.news.map((n) => n.text);
++  expect(news).toContain('Alex said yes. site');
++  expect(news).not.toContain('Alex said yes. time');
++});
+ test('what was said about homework reaches home, and grows there', async () => {
+   const { laptop, alex, place } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+--- a/extension/test/enforce/mended.test.ts
++++ b/extension/test/enforce/mended.test.ts
+@@ -265,12 +265,12 @@
+   const tab = l.chrome.open(cloudgame);
+   await l.look();
+   const ask = () => l.act({ what: 'ask', for: 'time', words: null }, tab);
+-  expect(await ask()).toContain('Asked');
++  expect(await ask()).toContain('Saved for your grown-ups');
+   expect(await ask()).toContain('already');
+   await l.sleep(8 * 24 * 60);
+   await l.pass(60);
+   await home.family.cleanUp();
+-  expect(await ask()).toContain('Asked');
++  expect(await ask()).toContain('Saved for your grown-ups');
+ });
+ test.each([['ask', false], ['ask', true], ['press', false], ['press', true]] as const)('a crafted address in one %s does not keep a stop away (worker killed: %s)', async (how, kill) => {
+   const { l, alex, control } = await online(undefined, { ...draftOf(exampleRules.juniper), unlisted: 'ask' });
+--- a/parent/src/cards.ts
++++ b/parent/src/cards.ts
+@@ -91,14 +91,24 @@
+   return waiting.length > 0 && html`<section class="asks" aria-label="Asked for">${waiting.map(({ child, ask }) => {
+     const sender = senders.get(ask.id);
+     const busy = sender?.state === 'busy' && 'disabled';
+-    const what = ask.kind === 'time' ? askWhat(ask.minutes) : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null });
++    const no = child.control.asks.findLast(({ ask: a, answer }) => answer?.says === 'no' && (a.kind === 'time' ? ask.kind === 'time' : ask.kind === 'site' && a.url === ask.url))?.answer;
++    const what = askedFor(ask);
+     const yes = ask.kind === 'time' ? html`<button class="main" data-do="yes" data-ask="${ask.id}" ${busy}>${busy ? 'Sending' : 'Give ' + minutesOf(ask.minutes)}</button><button data-do="yes-but" data-ask="${ask.id}" aria-label="Another amount for ${child.name}" ${busy}>Other</button>`
+       : html`<button class="main" data-do="yes-but" data-ask="${ask.id}">Look and answer</button>`;
+     return html`<div class="asking" data-key="${ask.id}"><p><b>${child.name}</b> asks for <b>${what}</b> <small>${sayWhen(ask.at, Date.parse(at), timeZone)}</small></p>
+-      ${ask.words && html`<p class="quote">“${ask.words}”</p>`}<div class="buttons">${yes}<button class="quiet" data-do="no" data-ask="${ask.id}" aria-label="Say no to ${child.name}" ${busy}>No</button></div>
++      ${ask.words && html`<p class="quote">“${ask.words}”</p>`}${no && html`<p class="soft">${no.by} said no at ${clockAt(no.at, timeZone)}.</p>`}<div class="buttons">${yes}<button class="quiet" data-do="no" data-ask="${ask.id}" aria-label="Say no to ${child.name}" ${busy}>No</button></div>
+       ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="ask-again" data-ask="${ask.id}">Try again</button>`}</p>`}</div>`;
+   })}</section>`;
+ }
++const askedFor = (ask: Ask): string => (ask.kind === 'time' ? askWhat(ask.minutes) : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null }));
++/** Today's answers, whoever gave them. A no is shown nowhere else on a parent's page. */
++export function drawAnswered(children: readonly ShownChild[], timeZone: string): Html | false {
++  const rows = children.flatMap((child) => child.control.asks.flatMap(({ ask, answer }) => (answer ? [{ child, ask, answer }] : [])))
++    .sort((a, b) => Date.parse(b.answer.at) - Date.parse(a.answer.at));
++  return rows.length > 0 && html`<section class="changed" aria-label="Answered today"><h2>Answered today</h2><ul>${rows.map(({ child, ask, answer }) => html`<li data-key="${ask.id}"><div>
++    <p>${child.name} asked for ${askedFor(ask)}: <b>${answer.by} said ${answer.says}</b>, ${clockAt(answer.at, timeZone)}</p>
++    ${answer.note && html`<p class="quote">“${answer.note}”</p>`}</div></li>`)}</ul></section>`;
++}
+ export const askOf = (children: readonly ShownChild[], askId: string): { child: ShownChild; ask: Ask; answer: AskAnswer | null } | null => {
+   for (const child of children) for (const { ask, answer } of child.control.asks) if (ask.id === askId) return { child, ask, answer };
+   return null;
+--- a/parent/src/control.ts
++++ b/parent/src/control.ts
+@@ -1,5 +1,5 @@
+ import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
+-import { askOf, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
++import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
+ import type { Strip } from './day.ts';
+ import { funNow, heldBy, ofKind, withMore } from './fun.ts';
+ import { html, type Html } from './html.ts';
+@@ -46,7 +46,7 @@
+   const at = (): string => iso(options.now());
+   const senderOf = (id: string): Sender => {
+     let sender = senders.get(id);
+-    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null)));
++    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? `${e.message}. Nothing was changed.` : null)));
+     return sender;
+   };
+   const sheets = createSheets(options.root, options.fillIn);
+@@ -63,8 +63,9 @@
+     maySearch = reply.maySearch ?? false;
+     state = 'on';
+   }
+-  const again = async (): Promise<void> => {
+-    try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); }
++  const again = async (withNotes = true): Promise<void> => {
++    // Drawn before the notes, which are slow, or an answered card would stay.
++    try { await refreshControl(); options.changed(); if (withNotes) await refreshNotes(); } catch (error) { failed(error); }
+     options.changed();
+     sheets.draw();
+     hurry();
+@@ -90,7 +91,7 @@
+   function hurry(): void {
+     clearTimeout(hurrying);
+     const waiting = children.some((c) => c.control.orders.some((o) => o.laptops.some((l) => l.arrival === 'waiting')));
+-    if (waiting && performance.now() < until && !signal.aborted) hurrying = setTimeout(() => { void again(); }, 4000);
++    if (waiting && performance.now() < until && !signal.aborted) hurrying = setTimeout(() => { void again(false); }, 4000);
+   }
+   signal.addEventListener('abort', () => { clearTimeout(hurrying); sheets.remove(); });
+ 
+@@ -103,10 +104,10 @@
+   /** What became of a tap whose own place on the page has gone. */
+   let notice: string | null = null;
+   /** An answer that did nothing takes its question off the page, so it is said at the top. */
+-  async function settle(id: string, missed = false): Promise<void> {
++  async function settle(id: string, missed = false, askId = id): Promise<void> {
+     await host.refresh();
+     const sender = senderOf(id);
+-    const asked = askOf(children, id);
++    const asked = askOf(children, askId);
+     if ((sender.state !== 'refused' && !missed) || !asked?.answer) return;
+     notice = `${asked.answer.by} had already said ${asked.answer.says} to ${asked.child.name}. Your tap changed nothing.`;
+     options.changed();
+@@ -125,20 +126,30 @@
+     void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }]).then(async (done) => {
+       const waits = !askId || askOf(children, askId)?.answer === null;
+       if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
+-      await settle(id, look && !waits);
++      await settle(id, look && !waits, askId);
+     });
+   }
++  /** A question about time this page is showing. Minutes given now are its answer, or the other parent's yes would add a second lot. */
++  const timeAsked = (childId: string): string | undefined => host.child(childId).control.asks.findLast((a) => a.answer === null && a.ask.kind === 'time')?.ask.id;
+ 
+   return {
+     /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
+-    async refresh(): Promise<void> { try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); } sheets.draw(); },
++    async refresh(): Promise<void> { try { await refreshControl(); } catch (error) { failed(error); } sheets.draw(); },
++    /** Once the days are here. It is the slow part, and no question waits for it. */
++    async readNotes(): Promise<void> {
++      // The laptops may be newer than when refresh() ran.
++      const newest = options.overview().children;
++      children = children.map((c) => ({ ...c, laptops: newest.find((n) => n.childId === c.childId)?.laptops ?? c.laptops }));
++      try { await refreshNotes(); } catch (error) { failed(error); }
++      sheets.draw();
++    },
+     asks: (): Html | false => state !== 'old' && html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
+     time(childId: string): Html | false {
+       if (state === 'old' || state === 'asking') return false;
+       const child = children.find((c) => c.childId === childId);
+       return html`${state === 'lost' && html`<p class="alarm">Time left could not be read just now.</p>`}${child && drawTime(child, at(), options.timeZone(), senders.get(childId))}`;
+     },
+-    orders: (): Html | false => drawOrders(children, at(), options.timeZone(), senders),
++    orders: (): Html | false => html`${drawAnswered(children, options.timeZone())}${drawOrders(children, at(), options.timeZone(), senders)}`,
+     under: (childId: string) => (strip: Strip, deviceId: string): Html | false => {
+       const child = children.find((c) => c.childId === childId);
+       const known = notes.get(childId);
+@@ -166,8 +177,14 @@
+       if (notice !== null) { notice = null; options.changed(); }
+       switch (pressed.dataset.do) {
+         case 'seen': return true;
+-        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
+-        case 'give': sheets.open(giveSheet(host, owner)); return true;
++        case 'give-15': {
++          const [id, question] = [newId(), timeAsked(owner)];
++          give(owner, owner, 15, question, question
++            ? () => host.call('answerAsk', { askId: question, says: 'yes', note: null, minutes: 15, open: null })
++            : () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } }));
++          return true;
++        }
++        case 'give': { const question = timeAsked(owner); sheets.open(giveSheet(host, owner, question ? { askId: question } : {})); return true; }
+         case 'stop': sheets.open(stopSheet(host, owner)); return true;
+         case 'start': {
+           // Every stop still to come or running, or one would be left behind.
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -93,6 +93,9 @@
+     async function refresh(first = false): Promise<void> {
+       const mine = ++turn;
+       const { date } = state;
++      const redraw = (): void => { if (mine === turn && !signal.aborted) draw(); };
++      // A child may be waiting for an answer. That waits for no picture, and a day that cannot be read does not hide it.
++      const asked = control.refresh().then(redraw);
+       try {
+         const latest = first ? overview : await call('overview', {}, signal);
+         const read = (localDate: string | null) => Promise.all(latest.children.map(({ childId }) => call('day', { childId, localDate }, signal)));
+@@ -105,7 +108,7 @@
+         state.todays = new Map(latest.children.map((c, i) => [c.childId, fresh[i]!]));
+         for (const day of [...days, ...todays]) viewer.refresh(day);
+         // The pictures are shown first, and do not wait for this.
+-        void control.refresh().then(() => { state.settled = true; if (mine === turn) draw(); });
++        void asked.then(() => control.readNotes()).then(() => { state.settled = true; redraw(); });
+       } catch (error) {
+         if (mine !== turn || signal.aborted) return;
+         if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }
+--- a/parent/src/sheets/give.ts
++++ b/parent/src/sheets/give.ts
+@@ -11,7 +11,7 @@
+ 
+ /** More fun today. If it will not fit before fun shuts, says so and offers to move that too. */
+ export function giveSheet(host: Host, childId: string, given: { minutes?: number; /** Answers this ask instead of pressing. */ askId?: string } = {}): Sheet {
+-  const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'This has been answered already. Nothing was added.' : null));
++  const sender = senderFor(host, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was added.` : null));
+   let chosen = given.minutes ?? 15;
+   let later = false;
+   let checking = false;
+@@ -21,13 +21,18 @@
+     if (!fun) return null;
+     const willBe = withMore(heldOf(host, childId), fun, chosen, at);
+     const tight = willBe > fun.room;
+-    // What does not fit goes on after fun shuts: up to the next five minutes, and never past the end of the day of play.
++    // What does not fit goes on after fun shuts, but no more than is given now: fun left over from the day is no reason to shut later.
++    // Up to the next five minutes, and never past the end of the day of play.
+     const from = Math.max(Date.parse(at), Date.parse(fun.shuts));
+-    const needed = Math.min(Math.ceil((from + (willBe - fun.room) * 1000) / (5 * minute)) * 5 * minute, Date.parse(endOfDay(fun.pot.day, host.timeZone())));
++    const needed = Math.min(Math.ceil((from + Math.min(willBe - fun.room, chosen * 60) * 1000) / (5 * minute)) * 5 * minute, Date.parse(endOfDay(fun.pot.day, host.timeZone())));
+     // Later is no help while a stop goes on longer than fun would.
+     const mayMove = tight && !(fun.stop && Date.parse(fun.stop.until) >= from);
+-    return { fun, at, willBe, tight, mayMove, needed: new Date(needed).toISOString(), fits: fun.room };
++    const fits = fun.room + (later && mayMove ? (needed - from) / 1000 : 0);
++    return { fun, at, willBe, tight, mayMove, needed: new Date(needed).toISOString(), fits };
+   };
++  // Minutes that open nothing are a broken promise, so then the later time is chosen already. The button says it.
++  const first = look();
++  later = first !== null && first.mayMove && first.fits < 60;
+   return {
+     title: () => `More fun for ${host.child(childId).name}`,
+     body: () => {
+@@ -41,7 +46,7 @@
+         ${chips('minutes', 'How much more?', [...new Set([...amounts, chosen])].sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) })), String(chosen))}
+         ${mayMove && chips('later', `Fun shuts at ${clockAt(fun.shuts, zone)}`, [{ value: '', words: 'Leave it at ' + clockAt(fun.shuts, zone) }, { value: 'yes', words: 'Move it to ' + clockAt(needed, zone) }], later ? 'yes' : '')}
+         ${well(`${name} will have ${minutes(willBe)} left today.`,
+-          tight && !(later && mayMove) && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
++          willBe - fits >= 60 && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
+           fun.now === 'stopped' && `Fun is stopped until ${clockAt(fun.stop!.until, zone)}. This does not start it again.`)}
+         <p class="soft">Only for today. Homework never uses it.</p>
+         ${control.laptops.some((l) => !l.canObey) && html`<p class="soft">A laptop that is too old will not hear this.</p>`}`;
+--- a/parent/src/sheets/open-site.ts
++++ b/parent/src/sheets/open-site.ts
+@@ -14,7 +14,7 @@
+ 
+ /** Open a site for a while or for always. With an ask, this is the answer to it. */
+ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { kind: 'site' }> | null = null): Sheet {
+-  const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? 'This has been answered already. Nothing was changed.' : 'The rules were changed a moment ago. Look again, then press once more.'));
++  const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? `${e.message}. Nothing was changed.` : 'The rules were changed a moment ago. Look again, then press once more.'));
+   // One page asked for is not a wish for the whole site, so start with the narrowest.
+   const picker = createPicker(ask?.url ?? '', true);
+   let as: OpenAs | null = null;
+@@ -69,7 +69,7 @@
+ 
+ /** A no, with a line for the child if there is one to give. */
+ export function sayNoSheet(host: Host, childId: string, ask: Ask): Sheet {
+-  const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null));
++  const sender = senderFor(host, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was changed.` : null));
+   let note = '';
+   const quick = ['Not today', 'After tea', 'Come and talk to me'];
+   return {
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -191,13 +191,61 @@
+   await card(page, 'Juniper').getByText('Only 17 min of it fits').waitFor();
+   await button(page, 'Give Juniper another amount').click();
+   await sheet(page).getByText(/Only 17 min of it fits before fun shuts/).waitFor();
+-  await sheet(page).getByRole('button', { name: /Move it to 18:35/ }).click();
++  await sheet(page).getByRole('button', { name: /Move it to 17:15/ }).click();
+   await shot(page, 'give-tight');
+-  await sheet(page).getByRole('button', { name: 'Give 15 min, until 18:35' }).click();
++  await sheet(page).getByRole('button', { name: 'Give 15 min, until 17:15' }).click();
+   await gone(page);
+-  await card(page, 'Juniper').getByText('Fun shuts at 18:35').waitFor();
++  await card(page, 'Juniper').getByText('Fun shuts at 17:15').waitFor();
++  assert.deepEqual(said(home, 'press').map((p) => (p['press'] as { kind: string }).kind), ['give', 'fun-until']);
++});
++// T15.1. Rowan has a question about time open.
++await check('T15 minutes from the card answer the question on show', {}, async (page, home) => {
++  await button(page, 'Give Rowan 15 min').click();
++  await page.getByText('I am nearly at the end').waitFor({ state: 'detached' });
++  assert.deepEqual([said(home, 'answerAsk').length, said(home, 'press').length], [1, 0]);
++  assert.equal(home.kids['rowan']!.asks[0]!.answer?.by, 'Alex');
++});
++await check('T15 minutes from the sheet answer it too', {}, async (page, home) => {
++  await button(page, 'Give Rowan another amount').click();
++  await sheet(page).getByRole('button', { name: '30 min' }).click();
++  await sheet(page).getByRole('button', { name: 'Give 30 min' }).click();
++  await gone(page);
++  assert.deepEqual([said(home, 'answerAsk').length, said(home, 'press').length], [1, 0]);
++});
++await check('T15 the other parent\'s no is on show, and on the next card', {}, async (page, home) => {
++  const kid = home.kids['rowan']!;
++  kid.asks[0]!.answer = { askId: 'ask-time', says: 'no', note: 'After tea', by: 'Sam', at: '2026-12-22T16:42:00Z' };
++  kid.asks.push({ ask: { id: 'again', at: '2026-12-22T16:43:00Z', kind: 'time', minutes: 15, words: null }, deviceId: 'rowan-laptop', answer: null });
++  await aMinuteLater(page);
++  await page.getByRole('region', { name: 'Answered today' }).getByText('Sam said no').waitFor();
++  await page.getByRole('region', { name: 'Asked for' }).getByText('Sam said no at 16:42.').waitFor();
++  await audit(page);
++});
++await check('T15 a sheet that is too late says who answered', { expect: /409/ }, async (page, home) => {
++  await button(page, 'Say no to Rowan').first().click();
++  home.kids['rowan']!.asks[0]!.answer = { askId: 'ask-time', says: 'yes', note: null, by: 'Sam', at: '2026-12-22T16:42:00Z' };
++  await sheet(page).getByRole('button', { name: 'Say no', exact: true }).click();
++  await sheet(page).getByText('Sam has already said yes. Nothing was changed.').waitFor();
++});
++await check('T15 after fun has shut, the later time is chosen already', { before: (h) => { h.kids['juniper']!.rules[0]!.nights.other.funCloses = '16:30'; } }, async (page, home) => {
++  await button(page, 'Give Juniper 15 min').click();
++  await sheet(page).waitFor();
++  assert.equal(said(home, 'press').length, 0);
++  await sheet(page).getByRole('button', { name: 'Give 15 min, until 17:00' }).click();
++  await gone(page);
+   assert.deepEqual(said(home, 'press').map((p) => (p['press'] as { kind: string }).kind), ['give', 'fun-until']);
+ });
++await check('T15 the question waits for no day and no note', { expect: /502/ }, async (page) => {
++  await page.route('**/api/day', (route) => route.fulfill({ status: 502, body: '' }));
++  await page.reload();
++  await page.getByRole('region', { name: 'Asked for' }).getByText('I am nearly at the end').waitFor();
++});
++await check('T15 on waking, the question does not queue behind the overview', {}, async (page, home) => {
++  await page.route('**/api/overview', () => undefined);
++  home.kids['rowan']!.asks[0]!.ask.words = 'new words';
++  await aMinuteLater(page);
++  await page.getByText('new words').waitFor();
++});
+ await check('stop fun, then start it again', {}, async (page, home) => {
+   await button(page, 'Stop fun for Juniper').click();
+   await sheet(page).getByText('Homework and help stay open.').waitFor();
+@@ -234,7 +282,7 @@
+   await sheet(page).getByRole('button', { name: 'After tea' }).click();
+   home.kids['rowan']!.asks[0]!.answer = { askId: 'ask-time', says: 'yes', note: null, by: 'Sam', at: '2026-12-22T16:42:00Z' };
+   await sheet(page).getByRole('button', { name: 'Say no', exact: true }).click();
+-  await sheet(page).getByText('This has been answered already. Nothing was changed.').waitFor();
++  await sheet(page).getByText('Sam has already said yes. Nothing was changed.').waitFor();
+   assert.equal(home.kids['rowan']!.asks[0]!.answer.by, 'Sam');
+   await sheet(page).getByRole('button', { name: 'Close' }).click();
+   await button(page, 'Say no to Rowan').click();
+--- a/parent/test/control-household.ts
++++ b/parent/test/control-household.ts
+@@ -105,7 +105,7 @@
+       const child = Object.values(kids).find((k) => k.asks.some((a) => a.ask.id === askId));
+       const asked = child?.asks.find((a) => a.ask.id === askId);
+       if (!child || !asked) throw new ApiError('not-found', 'No such ask');
+-      if (asked.answer) throw new ApiError('conflict', 'Already answered');
++      if (asked.answer) throw new ApiError('conflict', `${asked.answer.by} has already said ${asked.answer.says}`);
+       const by = { by: caller.name, at: now };
+       if (given) push(child, { id: 'for-' + askId, ...by, what: { kind: 'give', day, minutes: given } });
+       if (open?.until) push(child, { id: 'for-' + askId, ...by, what: { kind: 'open-site', site: open.site, as: open.as, from: now, to: open.until } });
+--- a/parent/test/mended-browser.ts
++++ b/parent/test/mended-browser.ts
+@@ -239,6 +239,9 @@
+   const p = await h.open('Alex'); say('before:', await time(p)); await btn(p, 'Give Juniper 15 min').click(); await p.waitForTimeout(800); await h.hear(); await refresh(p);
+   const t = await time(p); say('after:', t, '| sheet open:', await sheet(p).isVisible());
+   assert.equal((await h.control()).orders.length, 0);
++  // The later time is chosen already (T15.1), and the button says it. Leaving it says what that costs.
++  await sheet(p).getByRole('button', { name: /Give 15 min, until/ }).waitFor();
++  await sheet(p).getByRole('button', { name: /Leave it at/ }).click();
+   await sheet(p).getByText(/None of it can be used/).waitFor();
+ });
+ await check("P tomorrow's free minutes said as today's", () => home(eve), async (h) => {
+@@ -297,7 +300,7 @@
+   const askId = await askTime(h); const p = await h.open('Alex');
+   await p.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: /Another amount/ }).click();
+   await h.sam('answerAsk', { askId, says: 'no', note: null, minutes: null, open: null });
+-  await sheet(p).locator('button[type=submit]').click(); await sheet(p).getByText(/answered already/).waitFor();
++  await sheet(p).locator('button[type=submit]').click(); await sheet(p).getByText(/Sam has already said no/).waitFor();
+   assert.equal((await h.control()).orders.length, 0);
+ });
+ await browser.close();
+--- a/server/src/control/asks.ts
++++ b/server/src/control/asks.ts
+@@ -1,6 +1,6 @@
+ import { createHash } from 'node:crypto';
+ import { decide } from '@leftajar/rules';
+-import { addDays, ApiError, covers, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
++import { addDays, ApiError, covers, playDay, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
+ import { addNew, ordersNow } from './orders.ts';
+ import { addSite, mustBeOpenable, noRules, rulesOn } from './rules.ts';
+ import { close, dayNow, endOfDay, open, parent, type ControlCore } from './shared.ts';
+@@ -80,12 +80,13 @@
+ export const recentAnswers = (core: ControlCore, childId: string): AskAnswer[] =>
+   all<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE child_id = ? AND at > ? ORDER BY at, rowid', childId, core.now() - answerDays * dayMs).map((r) => answerFrom(core, r).answer);
+ 
+-/** For a parent: every one still waiting, oldest first, then today's answered ones. */
++/** For a parent: every one still waiting, oldest first, then today's answered ones. One about time is only for its own day, as on the laptop. */
+ export function asksToShow(core: ControlCore, childId: string): ChildControl['asks'] {
+   const dayBegan = endOfDay(addDays(dayNow(core), -1), core.household.timeZone);
+   const answers = new Map(all<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE child_id = ?', childId).map((r) => [r.ask_id, r]));
+   const asks = all<Row>(core.db, 'SELECT * FROM asks WHERE child_id = ? AND at > ? ORDER BY at, rowid', childId, keptSince(core))
+     .map((row) => ({ row, answered: answers.get(row.id) })).filter(({ answered }) => !answered || answered.at >= dayBegan);
+   return [...asks.filter((a) => !a.answered), ...asks.filter((a) => a.answered)]
+-    .map(({ row, answered }) => ({ ask: open<Ask>(core, row.sealed, aboutAsk(row.id)), deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }));
++    .map(({ row, answered }) => ({ ask: open<Ask>(core, row.sealed, aboutAsk(row.id)), deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }))
++    .filter(({ ask, answer }) => answer !== null || ask.kind !== 'time' || playDay(ask.at, core.household.timeZone) >= dayNow(core));
+ }
+--- a/server/test/control/asks.test.ts
++++ b/server/test/control/asks.test.ts
+@@ -24,6 +24,18 @@
+   expect((await control()).asks).toEqual([{ ask: time, deviceId: blue.deviceId, answer: answered }]);
+ });
+ 
++test('a question about time is for its own day, which turns at 04:00. One about a site waits', async () => {
++  const { blue, clock, control } = await ready();
++  clock.now = Date.parse(at('23:51'));
++  await blue.call('ask', { ...time, at: at('23:50') });
++  await blue.call('ask', { ...site, at: at('23:50') });
++  const kinds = async () => (await control()).asks.map((a) => a.ask.kind);
++  clock.now = Date.parse(at('23:51')) + 4 * 3_600_000; // 03:51
++  expect(await kinds()).toEqual(['time', 'site']);
++  clock.now += 10 * 60_000; // 04:01
++  expect(await kinds()).toEqual(['site']);
++});
++
+ test('two parents answer at once: one wins, whole', async () => {
+   const { alex, sam, blue } = await ready();
+   await blue.call('ask', time);

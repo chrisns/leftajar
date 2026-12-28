@@ -1,0 +1,22 @@
+--- a/extension/worker.js	2026-12-22
++++ b/extension/worker.js	2026-12-22
+@@ -67,15 +67,17 @@
+ 
+ let busy = null;
+ const takeBoth = () => (busy ??= (async () => {
++  const takenAt = Date.now(); // TEST ONLY
+   await check();
+-  if (await chrome.idle.queryState(60) === 'locked') return { skipped: 'locked' };
++  if (await chrome.idle.queryState(60) === 'locked') { await fetch('http://127.0.0.1:8000/minute', { method: 'POST', body: JSON.stringify({ takenAt, skipped: 'locked' }) }).catch(() => {}); return { skipped: 'locked' }; }
+   const minute = { rebuilt: await rebuild(await getOrder()), shared: await stillPicture() };
+   await chrome.storage.local.set({ minute });
++  await fetch('http://127.0.0.1:8000/minute', { method: 'POST', body: JSON.stringify({ takenAt, ...minute }) }).catch(() => {}); // TEST ONLY
+   return minute;
+ })().finally(() => { busy = null; }));
+ 
+ chrome.alarms.onAlarm.addListener(() => takeBoth());
+-chrome.alarms.get('minute').then((alarm) => { if (!alarm) chrome.alarms.create('minute', { periodInMinutes: 1 }); });
++chrome.alarms.get('minute').then((alarm) => { if (!alarm) chrome.alarms.create('minute', { when: Math.ceil(Date.now() / 60000) * 60000, periodInMinutes: 1 }); });
+ chrome.idle.onStateChanged.addListener((state) => { if (state === 'active') check(); });
+ chrome.action.onClicked.addListener(() => chrome.tabs.create({ url: 'start.html' }));
+ chrome.runtime.onMessage.addListener((message, _from, reply) => {

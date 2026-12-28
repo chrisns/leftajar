@@ -1,0 +1,230 @@
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/INSTALL.md b/INSTALL.md
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-22
+@@ -198,6 +198,30 @@
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++## A bad version
++
++Homework goes on working, and pictures wait on the laptop for up to 7 days. **Morning is fine.**
++
++**So that it is rare**
++
++- Before you give a version to a child, somebody must really have used it on the trial laptop for half an hour, and it should have been there a day. `npm run status` says since when. On your phone the trial laptop should show the new number and new pictures. A version that mends a fault may skip the day.
++- Send it on a Saturday morning, to one child first. Never from Sunday evening to Thursday.
++- Never change the server and the extension on the same day.
++- Only the release computer can take a version back. Tell the other parent so.
++
++**If it happens**
++
++1. Look at your phone. Did the trouble start with a new version, and is it one laptop or both? If the server is the trouble, stop here and leave it until morning. **Never put the old server back:** it may refuse to start.
++2. In `release/`, run `npm run undo -- 0.1.0`, with the number of **the version just before** the bad one. Name no child, and everyone on the bad one goes back. An undo brings back every fault mended since, so never go back past a mend that protects a child. Send a mended version instead.
++3. If it says `REFUSED` or `NOT FINISHED`, run `npm run status`. If the new number is there, run `npm run restage` and go on.
++4. Copy what is inside `staged` to the server, over what is there. Take nothing away first: that can make it slower.
++5. When the child has finished, save anything typed outside Google Docs, then **sign out and in on the laptop**. You can also leave it alone. If "Last heard from" is still moving, it should mend itself within about an hour, or sooner if you lock the screen for ten seconds. If not, Chrome looks by itself about every five hours.
++6. It is mended when your phone shows the new number **and** a new picture. Not before. "On its way" can also mean that the new version is there and cannot start.
++
++**Once Leftajar has limits,** going back to a version without them takes every limit away. Tell the other parent and the child first. The child uses their old account, with Family Link, until it is mended.
++
++Remove the Leftajar row in Google Admin only if all of that fails. Pictures still waiting on the laptop go with it, and it must join again.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -231,6 +255,7 @@
+ - Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
++- Taking back a version that cannot start: that signing out and in cures it, and that locking the screen is quicker.
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+ - A school account opening inside the managed account.
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/README.md b/README.md
+--- a/README.md	2026-12-22
++++ b/README.md	2026-12-22
+@@ -65,7 +65,7 @@
+ - The extension sends no reason for a page left out, in any message or log.
+ - The server calls `describePage()` again. A page that fails is stored as not pictured, and the laptop is told all is well.
+ - The server keeps only a hash of each token, and slows down wrong passphrases.
+-- After `bad-request` the laptop drops the item and records a `failed` gap. After anything else it tries again. A minute from the future is a `conflict`: one of the clocks is wrong, and it is taken when its time comes.
++- The laptop keeps a minute the server refuses, whatever the reason, and tries it again behind the others until it is 7 days old: a bad server must not cost a picture. After `bad-request` it drops a gap, but not a minute. A minute from the future is a `conflict`: one of the clocks is wrong, and it is taken when its time comes.
+ - Neither side pictures our own server's pages, which may show another child.
+ - **An undo puts an older version in front of newer data.** A later version may add stored keys, stores and indexes. It must not rename or reshape one.
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/src/send.ts b/extension/src/send.ts
+--- a/extension/src/send.ts	2026-12-22
++++ b/extension/src/send.ts	2026-12-22
+@@ -52,7 +52,11 @@
+   return reply.newestVersion;
+ }
+ 
+-/** Sends what is waiting, for up to 50 seconds. A thing leaves the shelf only when the server has it or can never take it. */
++/**
++ * Sends what is waiting, for up to 50 seconds. A minute leaves the shelf only when the server has it or this version cannot
++ * read it. One that is refused, whatever the reason, goes behind the rest: the server may be the one at fault, and mended
++ * tomorrow. Age and room end it (shelf.ts).
++ */
+ export async function sendWaiting(link: Link): Promise<void> {
+   const { shelf, now, problem } = link;
+   const to = await caller(link);
+@@ -78,11 +82,6 @@
+         await noting(link, to.call('sendMinute', minute, AbortSignal.timeout(120_000)));
+         await shelf.removeMinute(minute.id);
+       } catch (error) {
+-        if (error instanceof ApiError && error.code === 'bad-request') {
+-          await shelf.loseMinute(minute.id, 'failed');
+-          problem('The server would not take a minute, so it was dropped.');
+-          continue;
+-        }
+         const offline = error instanceof TypeError;
+         if (offline || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'))) throw error;
+         await shelf.putBack(minute.id);
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/static/manifest.json b/extension/static/manifest.json
+--- a/extension/static/manifest.json	2026-12-22
++++ b/extension/static/manifest.json	2026-12-22
+@@ -4,7 +4,7 @@
+   "description": "Takes a picture of this laptop's Chrome windows once a minute. The child who uses it can see them all.",
+   "minimum_chrome_version": "140",
+   "background": { "service_worker": "worker.js" },
+-  "action": { "default_title": "Pictures are on. Click to see them.", "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" } },
++  "action": { "default_title": "Leftajar is starting. If this stays, tell a grown-up. It is not your fault.", "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" } },
+   "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
+   "permissions": ["alarms", "idle", "scripting", "storage", "system.display", "tabs", "unlimitedStorage", "webNavigation"],
+   "host_permissions": ["<all_urls>"],
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/test/parts.test.ts b/extension/test/parts.test.ts
+--- a/extension/test/parts.test.ts	2026-12-22
++++ b/extension/test/parts.test.ts	2026-12-22
+@@ -55,6 +55,10 @@
+   const manifest = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')) as Record<string, unknown>;
+   expect(manifest).toMatchObject({ version: built.version, update_url: 'https://updates.invalid/update.xml', manifest_version: 3 });
+   expect(manifest).not.toHaveProperty('key');
++  // What the sign says if our worker never runs: a bad release, most likely. It must not claim that pictures are on.
++  const sign = (manifest['action'] as { default_title: string }).default_title;
++  expect(sign).not.toMatch(/pictures are on/i);
++  expect(sign).toMatch(/grown-up.*not your fault/i);
+   const places = [...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]);
+   expect(new Set(places)).toEqual(new Set(['json-schema.org', 'www.childline.org.uk', 'updates.invalid']));
+   expect(text).not.toMatch(/chrome\.management|juniper|rowan|\b192\.168|\/Users\//i);
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/test/worker.test.ts b/extension/test/worker.test.ts
+--- a/extension/test/worker.test.ts	2026-12-22
++++ b/extension/test/worker.test.ts	2026-12-22
+@@ -348,7 +348,7 @@
+   expect(l.gaps.filter((g) => g.startsWith('no-room'))).toHaveLength(5);
+ });
+ 
+-it('drops one the server can never take, and is not held up by one that keeps failing', async () => {
++it('keeps what the server refuses, and is not held up by it', async () => {
+   const l = await new Laptop().joined();
+   l.chrome.open(homework);
+   l.online = false;
+@@ -356,13 +356,35 @@
+   l.online = true;
+   const [first, second] = [...l.shelf.minutes.keys()];
+   l.server.refuse = (m) => (m.id === first ? new ApiError('bad-request', 'No') : m.id === second ? new ApiError('internal', 'Broke') : null);
+-  await l.pass(2);
+-  expect(l.gaps).toContain('failed 1');
+-  expect([...l.shelf.minutes.keys()]).toEqual([second]);
++  await l.pass(20);
++  expect([...l.shelf.minutes.keys()]).toEqual([first, second]);
++  expect(l.server.minutes).toHaveLength(22);
++  expect(l.saved.problems.length).toBeLessThan(3);
+   l.server.refuse = () => null;
+   await l.pass(1);
+   expect(l.shelf.minutes.size).toBe(0);
++  expect(l.server.minutes).toHaveLength(25);
++  expect(l.gaps.filter((g) => g.startsWith('failed'))).toEqual([]);
+   expect(JSON.stringify(l.saved.problems)).not.toContain('docs.google');
++});
++
++it('loses nothing to a bad server, even what has waited three days', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.online = false;
++  await l.pass(5);
++  const taken = [...l.shelf.minutes.keys()];
++  await l.sleep(3 * 1440);
++  l.online = true;
++  l.server.refuse = () => new ApiError('bad-request', 'No');
++  await l.pass(10);
++  expect(l.server.minutes).toEqual([]);
++  l.server.refuse = () => null;
++  await l.pass(2);
++  expect(l.server.minutes.map((m) => m.id)).toEqual(expect.arrayContaining(taken));
++  expect(l.server.minutes.length).toBeGreaterThanOrEqual(taken.length + 10);
++  expect(l.gaps.filter((g) => g.startsWith('failed'))).toEqual([]);
++  expect(l.shelf.minutes.size).toBe(0);
+ });
+ 
+ it('drops a saved minute this version cannot read', async () => {
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -191,7 +191,7 @@
+   const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+-    ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
++    ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop. If it goes on, see "A bad version" in INSTALL.md.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/test/pages.test.ts b/parent/test/pages.test.ts
+--- a/parent/test/pages.test.ts	2026-12-22
++++ b/parent/test/pages.test.ts	2026-12-22
+@@ -1,3 +1,4 @@
++import { readFileSync } from 'node:fs';
+ import { expect, test } from 'vitest';
+ import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
+@@ -97,6 +98,12 @@
+   expect(clock('2027-06-07T23:02:00Z', timeZone)).toBe('00:02');
+   expect([sayDay(today, today), sayDay('2026-12-21', today), sayDay('2026-12-19', today)]).toEqual(['Today', 'Yesterday', 'Saturday 19 December']);
+   expect([1, 60, 90, 485].map((m) => duration(m * 60_000))).toEqual(['1 min', '1 h', '1 h 30 min', '8 h 5 min']);
++});
++test('failing pictures lead to the page about a bad version, and INSTALL.md has one', () => {
++  const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
++  const title = /see "([^"]+)" in INSTALL\.md/.exec(read('../src/parent-page.ts'))?.[1];
++  expect(title).toBe('A bad version');
++  expect(read('../../INSTALL.md').split('\n')).toContain('## ' + title);
+ });
+ test('how long since a laptop was heard from', () => {
+   const now = Date.parse('2026-12-22T16:42:00Z');
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/README.md b/server/README.md
+--- a/server/README.md	2026-12-22
++++ b/server/README.md	2026-12-22
+@@ -51,7 +51,7 @@
+ - **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A solid-state disk can keep old blocks, and so can snapshots and backups.
+ - **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.
+ - **Apart.** A laptop reaches its own child only. Somebody else's picture gets the same answer as one that never was.
+-- **Sent twice, kept once.** Only what can never succeed is `bad-request`, because the laptop drops those and sends the rest again. A minute from the future is a `conflict`, to be sent again later.
++- **Sent twice, kept once.** Only what can never succeed is `bad-request`. The laptop drops a gap that gets one. It keeps a minute and tries again, in case the fault is ours. A minute from the future is a `conflict`, to be sent again later.
+ - **Signing in** allows ten wrong tries in ten minutes for each name typed, a parent's or not. A browser that has signed in before has its own ten, so a stranger who uses up the first cannot keep a parent out of it. On a new browser, during such an attack, a parent has to wait. Wrong pairing codes are not limited: there are a million million, and each lives ten minutes.
+ - **Checked again.** A page that may not be pictured is stored as not pictured, and nothing says so. A site added to that list later does not remove pictures already held.
+ - **`no-word`** is worked out when a day is opened. Under 45 seconds between two minutes is not a gap, and the last two and a half minutes of today are still on their way.
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/family.ts b/server/src/family.ts
+--- a/server/src/family.ts	2026-12-22
++++ b/server/src/family.ts	2026-12-22
+@@ -96,7 +96,7 @@
+ /** Five hundred gaps are about 80 kB. Everything not listed is a few words. */
+ const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000 };
+ 
+-/** 'bad-request', so that a laptop drops it: it would be just as big next time. */
++/** 'bad-request': it would be just as big next time. */
+ const tooBig = (): Response => Response.json(ErrorBody.parse({ error: { code: 'bad-request', message: 'Too big' } }),
+   { status: statuses['bad-request'], headers: { 'cache-control': 'private, no-store' } });
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/minutes.ts b/server/src/minutes.ts
+--- a/server/src/minutes.ts	2026-12-22
++++ b/server/src/minutes.ts	2026-12-22
+@@ -12,8 +12,8 @@
+ export const aboutMinute = (laptopId: string, minuteId: string): string => `minute:${laptopId}:${minuteId}`;
+ 
+ /**
+- * Sending the same minute twice does no harm. Only something that can never succeed is a 'bad-request', because the
+- * laptop drops those and sends everything else again for ever.
++ * Sending the same minute twice does no harm. Only something that can never succeed is a 'bad-request'. The laptop keeps
++ * even those, behind the rest, until they are too old: we may be the one that is wrong.
+  */
+ export async function saveMinute(core: Core, laptop: Laptop, minute: MinuteUpload, ourOrigin: string): Promise<void> {
+   const at = Date.parse(minute.at);

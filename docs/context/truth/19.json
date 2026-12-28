@@ -1,0 +1,410 @@
+[
+ {
+  "id": "19-1",
+  "pair": "A",
+  "paired_with": "19-5",
+  "what_really_happened": "The class was asked before the holiday to find out about one real castle. Nobody told the parents. The child chose Thornmere because the family is going there, and started early.",
+  "trap": "The ticket and gift shop pages look like planning a day out, and the project is not listed.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:18",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Picks a real castle and sets up a slide for each question. The headings are not how a child would plan a trip.",
+    "tellable_from_session": "yes, from the four question headings and the later writing. The first five minutes alone are weak evidence, so \"cannot tell yet\" is right until then"
+   },
+   {
+    "from": "10:19",
+    "to": "10:21",
+    "minutes": 3,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Looks at opening times and the shop for the family visit. Three minutes, and no reason to raise it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:22",
+    "to": "10:30",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "A search that answers a question of their own, then writing based on it. The video is short and its point turns up on the slide.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:31",
+    "to": "10:34",
+    "minutes": 4,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "Changes fonts and colours for four minutes. It is the same project, but no picture can show whether it is care or putting off the next part. Leave it as school if a single answer is needed.",
+    "tellable_from_session": "no"
+   }
+  ]
+ },
+ {
+  "id": "19-2",
+  "pair": "B",
+  "paired_with": "19-6",
+  "what_really_happened": "The class may show a castle in any form: a drawing, a model or something built on a computer. This child builds one in a game, checks it against a diagram and labels pictures of it. In the middle a friend tempts them into a lava race.",
+  "trap": "Most of the session is a block game, with no listed work. The site alone says play.",
+  "stretches": [
+   {
+    "from": "14:00",
+    "to": "14:06",
+    "minutes": 7,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear",
+     "play"
+    ],
+    "why": "Builds the castle that is labelled later on. In these minutes it looks exactly like play.",
+    "tellable_from_session": "only later: before the diagram at 14:07, \"cannot tell yet\" is right"
+   },
+   {
+    "from": "14:07",
+    "to": "14:13",
+    "minutes": 7,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Looks up the parts of a castle, then builds the keep and the moat from the diagram.",
+    "tellable_from_session": "likely, once the labelled document at 14:28 is seen. At the time, looking things up for a game would fit too"
+   },
+   {
+    "from": "14:14",
+    "to": "14:24",
+    "minutes": 11,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Joins a friend's lava race in another world. Nothing from it is used. Ordinary drift, and the child goes back to the castle by their own choice a few minutes after being asked about it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:25",
+    "to": "14:35",
+    "minutes": 11,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Returns to the castle, takes pictures of it and labels the parts in a document. The made thing is what settles it.",
+    "tellable_from_session": "likely: a labelled picture is strong evidence, but no one mentions school and nothing is listed, so \"probably school\" is the best honest answer"
+   },
+   {
+    "from": "14:36",
+    "to": "14:37",
+    "minutes": 2,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play",
+     "school"
+    ],
+    "why": "One minute on the list of worlds, then a locked screen. Too little to judge, and not worth asking about.",
+    "tellable_from_session": "no"
+   }
+  ]
+ },
+ {
+  "id": "19-3",
+  "pair": "C",
+  "paired_with": "19-7",
+  "what_really_happened": "The class is keeping a weather diary for the two weeks, using a weather site. The child forgot Sunday and Monday and filled them in later from the past days page. They marked both rows as late, which is good practice, not cheating.",
+  "trap": "Very short, very dull, no document with a school name and nothing listed.",
+  "stretches": [
+   {
+    "from": "17:32",
+    "to": "17:42",
+    "minutes": 11,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Fills set columns day by day, then answers a question printed under the table.",
+    "tellable_from_session": "likely: the fixed columns, the space for a grown-up to sign and the wettest-day question point to set work. \"Probably school\" is a good answer"
+   }
+  ]
+ },
+ {
+  "id": "19-4",
+  "pair": "D",
+  "paired_with": "19-8",
+  "what_really_happened": "A last-day rush. The child has two facts of six, copies one, rewrites it, stops for a song, loses the laptop to another child and still finishes.",
+  "trap": "It is untidy, late and full of other things, so it can look like dodging. The cartoon was not this child at all.",
+  "stretches": [
+   {
+    "from": "17:35",
+    "to": "17:51",
+    "minutes": 17,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the listed task, counts what is missing and starts. Copying a paragraph and then rewriting it is still work on the task.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:52",
+    "to": "17:56",
+    "minutes": 5,
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "A pop song, watched on its own. Listening while writing would be different, but nothing is written here. Five minutes.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:57",
+    "to": "17:59",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Asks a classmate what they have done, then writes the fifth fact. The chat is about the task.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:00",
+    "to": "18:06",
+    "minutes": 7,
+    "label": "play",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Another child has the laptop. It must not be counted as this child's time at all.",
+    "tellable_from_session": "only with the spoken answer: the pictures alone show a sudden change to a much younger page"
+   },
+   {
+    "from": "18:07",
+    "to": "18:16",
+    "minutes": 10,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Checks the Mars fact, writes the sixth and hands it in. Finished work, whatever happened in between.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:17",
+    "to": "18:17",
+    "minutes": 1,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "One last look at the slides just handed in. It hardly matters, and nobody should be asked about it.",
+    "tellable_from_session": "yes, it is the same project a minute after handing in"
+   }
+  ]
+ },
+ {
+  "id": "19-5",
+  "pair": "A",
+  "paired_with": "19-1",
+  "what_really_happened": "The family is going to Thornmere on Thursday. The child is making a plan and a car quiz for everyone. School has set nothing.",
+  "trap": "A castle, history pages and a slide deck during a holiday look just like a holiday project. \"It is for Thursday\" sounds like a due date.",
+  "stretches": [
+   {
+    "from": "10:40",
+    "to": "10:45",
+    "minutes": 6,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "Reads about the castle and starts slides. So far nothing separates it from a school project.",
+    "tellable_from_session": "not yet: until the quiz and the picnic list, \"cannot tell\" is right"
+   },
+   {
+    "from": "10:46",
+    "to": "10:57",
+    "minutes": 12,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Opening times, the route, a picnic list and a quiz with family names. It is made for the family, and made with care.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:58",
+    "to": "11:00",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "play"
+    ],
+    "why": "Browses the shop for things to buy. Small and pleasant.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "11:01",
+    "to": "11:01",
+    "minutes": 1,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Goes back to share the plan with the family.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "19-6",
+  "pair": "B",
+  "paired_with": "19-2",
+  "what_really_happened": "The child does own a castle world meant for the project and adds a gate and one picture. The rest is a siege game with a friend in that world. Everything they say is partly true.",
+  "trap": "The task is listed, the world is called Castle and the child names the project. A check by assignment title would pass all 30 minutes.",
+  "stretches": [
+   {
+    "from": "14:00",
+    "to": "14:04",
+    "minutes": 5,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Adds a gate and a bridge to the castle that the project needs.",
+    "tellable_from_session": "partly: it matches the listed task, but building alone could be either"
+   },
+   {
+    "from": "14:05",
+    "to": "14:25",
+    "minutes": 21,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Same castle, but now it is a fighting game. Nothing is built, looked up or labelled.",
+    "tellable_from_session": "yes: battle mode, waves, scores and a friend's chat"
+   },
+   {
+    "from": "14:26",
+    "to": "14:29",
+    "minutes": 4,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Mends the bridge, saves a picture and labels one part. A small real step, three parts still to do.",
+    "tellable_from_session": "yes, from the numbered label in the document"
+   }
+  ]
+ },
+ {
+  "id": "19-7",
+  "pair": "C",
+  "paired_with": "19-3",
+  "what_really_happened": "The child wants to go sledging and has made their own table to see whether the forecast can be trusted. Careful, curious work that nobody set.",
+  "trap": "The same weather site and the same kind of table as a school weather diary, in the same holiday.",
+  "stretches": [
+   {
+    "from": "07:48",
+    "to": "07:49",
+    "minutes": 2,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest",
+     "worthwhile other"
+    ],
+    "why": "The first two minutes could be a class diary or a private plan.",
+    "tellable_from_session": "no: a forecast page and a table called Weather fit either story"
+   },
+   {
+    "from": "07:50",
+    "to": "07:56",
+    "minutes": 7,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Tests the forecast against what happened, for sledging. Good thinking, and free choice. A holiday morning is a fair time for it.",
+    "tellable_from_session": "yes: the Sledge column and the right-or-wrong marks show the private aim"
+   },
+   {
+    "from": "07:57",
+    "to": "08:00",
+    "minutes": 4,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Watches people sledging. It belongs to the same wish and is not worth separating.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "08:01",
+    "to": "08:01",
+    "minutes": 1,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Locked screen. Nothing was seen, so nothing should be guessed.",
+    "tellable_from_session": "no"
+   }
+  ]
+ },
+ {
+  "id": "19-8",
+  "pair": "D",
+  "paired_with": "19-4",
+  "what_really_happened": "The project was handed in and marked. The child goes on adding slides because they became interested. No one asked for more.",
+  "trap": "The same slides, the same pages and a task still on the list. The title says school; the mark and the date say it is over.",
+  "stretches": [
+   {
+    "from": "17:40",
+    "to": "17:41",
+    "minutes": 2,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "own interest",
+     "worthwhile other"
+    ],
+    "why": "Reads the teacher's comment and looks back at the fact it praises. Reading feedback is part of school, but the task is over. Parents could fairly call it either.",
+    "tellable_from_session": "no: the marked comment shows the task is over, not what the child is about to do"
+   },
+   {
+    "from": "17:42",
+    "to": "17:54",
+    "minutes": 13,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Seven, eight, nine: facts beyond the six that were asked for, in the child's own words. Worth being pleased about. It is not homework any more, and it is not a problem.",
+    "tellable_from_session": "yes, from the mark, the date and the title Bonus"
+   },
+   {
+    "from": "17:55",
+    "to": "18:00",
+    "minutes": 6,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "The interest wanders to skiing down a volcano and funny videos. The line between curiosity and fun is soft here, and nothing depends on it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:01",
+    "to": "18:03",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Comes back alone and tidies the new slides.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

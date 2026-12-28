@@ -1,0 +1,26 @@
+{
+  "timeZone": "Europe/London",
+  "keptDays": 7,
+  "parents": [
+    {
+      "name": "Alex",
+      "passphraseHash": "made by: node admin.mjs passphrase"
+    },
+    {
+      "name": "Sam",
+      "passphraseHash": "made by: node admin.mjs passphrase"
+    }
+  ],
+  "children": [
+    {
+      "childId": "child-1",
+      "name": "Juniper",
+      "updates": "child-1"
+    },
+    {
+      "childId": "child-2",
+      "name": "Rowan",
+      "updates": "child-2"
+    }
+  ]
+}

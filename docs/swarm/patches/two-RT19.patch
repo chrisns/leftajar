@@ -1,0 +1,518 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -98,6 +98,8 @@
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
++| URL blocking | Add `chrome://set-time` to the blocked list | `URLBlocklist` | `chrome://set-time` | Offline, the clock can be changed there, and fun time and picture times go by it |
++| Disabled system features | Tick Crosh | `SystemFeaturesDisableList` | `["crosh"]` | The other way to the clock |
+ 
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
+@@ -158,6 +160,8 @@
+ | Shut the lid for ten minutes | "Not in use" |
+ | Restart, and sign in again | Pictures go on, with nothing to set up |
+ 
++**When a laptop has been away from the internet,** the times on its pictures come from its own clock, and that can be wrong. A flat battery does it too. Do not judge a late night by those times alone. Ask. A lid shut while away can show as "No word" and not "Not in use", because the laptop cannot always tell sleep from a changed clock there.
++
+ ## 9. Prove it updates
+ 
+ Do this before any real child depends on it.
+@@ -183,6 +187,8 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**Then, on each real child's laptop,** check the sign-in screen has no **Browse as Guest** button. Signed in as the owner, under Settings > Privacy and security > Manage other people, limit who can sign in to the accounts the family uses on it, school ones included. Leftajar is not running as a guest or in another account. Nothing there is pictured, and a clock changed there can win fun time after bedtime.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -17,7 +17,8 @@
+ 
+ - **In use** means unlocked, and touched in the last two minutes, or making sound, or playing a video.
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+-- **Missed time** in one run of the browser was sleep, so it is `not-in-use`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
++- **Missed time** in one run of the browser was sleep, so it is `not-in-use`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`. The same if only the clock on the wall says that time passed, and home had not answered just before: away from the internet anybody can set the clock, and a clock put forward looks just like sleep.
++- **A wrong clock** is put right by the heartbeat, and what waits is moved with it. If the clock goes back while home is away, we carry on from the last minute, until the clock jumps forward past that again: then the internet has most likely mended it. What is still ahead once home has said the time was made while the clock was wrong, so it is dropped and shows as `no-word`.
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days. What is dropped becomes a `no-room` gap.
+ - **Words of a page** are copied only from Google documents, by `find/`, just after the picture and under the same check. They wait on the shelf until their minute has gone, and never hold one up.
+ - **Joining as another child** throws away what the last one had waiting.
+--- a/extension/src/send.ts
++++ b/extension/src/send.ts
+@@ -2,7 +2,7 @@
+ import { inMessages } from '@leftajar/find/copy';
+ import { connection } from './address.ts';
+ import type { Shelf } from './shelf.ts';
+-import type { State } from './state.ts';
++import { remember, type State } from './state.ts';
+ 
+ export type Link = {
+   state: State; shelf: Shelf; now: () => number; stamp: (ms: number) => string;
+@@ -39,6 +39,8 @@
+   if (!to) return null;
+   // Broken storage must not stop this. The failing pictures are reported below.
+   const waiting = await shelf.count(to.deviceId).catch(() => 0);
++  const answered = (homeAnswered: boolean): Promise<void> => remember({ homeAnswered }).catch(() => undefined);
++  await answered(false);
+   const began = now();
+   const reply = await noting(link, to.call('heartbeat', {
+     sentAt: stamp(began), version: chrome.runtime.getManifest().version, waiting, picturesFailing: state.data.failedInARow >= failingAfter,
+@@ -48,10 +50,13 @@
+   await state.change((d) => {
+     // Small differences are the network. Following them would make minutes overlap.
+     if (Math.abs(offset - d.clockOffsetMs) > 2000) d.clockOffsetMs = Math.round(offset);
++    d.carriedMs = 0;
+     d.keptDays = reply.keptDays;
+   });
+-  const old = await shelf.settle(to.deviceId, stampMs(link, now()), before - state.data.clockOffsetMs).catch(() => 0); // broken storage must not stop this either
++  await answered(true);
++  const { old, neverWas } = await shelf.settle(to.deviceId, stampMs(link, now()), before - state.data.clockOffsetMs).catch(() => ({ old: 0, neverWas: 0 })); // broken storage must not stop this either
+   if (old > 0) problem('Pictures over a week old were waiting, so they were dropped.');
++  if (neverWas > 0) problem('Pictures were dropped, because the clock was wrong when they were taken.');
+   return reply.newestVersion;
+ }
+ 
+--- a/extension/src/shelf-database.ts
++++ b/extension/src/shelf-database.ts
+@@ -1,5 +1,5 @@
+ import type { Gap, GapReason, MinuteUpload, PageWords } from '@leftajar/contract';
+-import { describe, gapBack, gapFor, isOld, mostWords, movedBack, overflow, sendingOrder, wordsOrder, type KeptWords, type Shelf, type Waiting } from './shelf.ts';
++import { describe, gapBack, gapFor, isOld, mostWords, movedBack, overflow, sendingOrder, wordsOrder, type KeptWords, type Settled, type Shelf, type Waiting } from './shelf.ts';
+ 
+ const name = 'leftajar';
+ /** upgrades[0] makes version 1. Only ever add to the end: a laptop may come from any earlier version. */
+@@ -53,10 +53,13 @@
+   async #waiting(stores: Stores, deviceId: string): Promise<Waiting[]> {
+     return (await done<Waiting[]>(stores.waiting.getAll())).filter((w) => w.deviceId === deviceId);
+   }
+-  async #swapForGap(stores: Stores, waiting: Waiting, reason: GapReason): Promise<void> {
++  async #drop(stores: Stores, waiting: Waiting): Promise<void> {
+     for (const w of await done<KeptWords[]>(stores.words.getAll())) if (w.minuteId === waiting.id) stores.words.delete(w.id);
+     stores.minutes.delete(waiting.id);
+     stores.waiting.delete(waiting.id);
++  }
++  async #swapForGap(stores: Stores, waiting: Waiting, reason: GapReason): Promise<void> {
++    await this.#drop(stores, waiting);
+     stores.gaps.put({ id: 'lost-' + waiting.id, deviceId: waiting.deviceId, gap: gapFor(waiting, reason) } satisfies KeptGap);
+   }
+ 
+@@ -69,21 +72,23 @@
+       return going.length;
+     });
+   }
+-  settle(deviceId: string, now: number, ahead: number): Promise<number> {
++  settle(deviceId: string, now: number, ahead: number): Promise<Settled> {
+     return this.#step('readwrite', async (stores) => {
+       const waiting = await this.#waiting(stores, deviceId);
++      let neverWas = 0;
+       for (const w of waiting.filter((one) => one.at > now)) {
+         const minute = await done<MinuteUpload | undefined>(stores.minutes.get(w.id));
+         const moved = minute && movedBack(minute, now, ahead);
+-        if (moved) { stores.minutes.put(moved); stores.waiting.put({ ...w, at: Date.parse(moved.at) }); }
++        if (moved === 'never was') { await this.#drop(stores, w); neverWas += 1; } else if (moved) { stores.minutes.put(moved); stores.waiting.put({ ...w, at: Date.parse(moved.at) }); }
+       }
+       for (const kept of await done<KeptGap[]>(stores.gaps.getAll())) {
+         const moved = kept.deviceId === deviceId ? gapBack(kept.gap, now, ahead) : null;
+-        if (moved) stores.gaps.put({ ...kept, gap: moved } satisfies KeptGap);
++        if (moved === 'never was') stores.gaps.delete(kept.id);
++        else if (moved) stores.gaps.put({ ...kept, gap: moved } satisfies KeptGap);
+       }
+       const old = waiting.filter((w) => isOld(w, now));
+       for (const w of old) await this.#swapForGap(stores, w, 'no-room');
+-      return old.length;
++      return { old: old.length, neverWas };
+     });
+   }
+   has(id: string): Promise<boolean> {
+--- a/extension/src/shelf.ts
++++ b/extension/src/shelf.ts
+@@ -6,9 +6,10 @@
+   addMinute(minute: MinuteUpload, deviceId: string): Promise<number>;
+   /**
+    * Once home has said what the time is. A clock that ran ahead by so much dated things in the future: those are moved back with it.
++   * What is still in the future after that never was: the clock was wrong then, and nobody knows by how much. It goes, and leaves nothing.
+    * Then what is over a week old goes, as above. Never by the laptop's own clock: one wrong minute would empty the shelf.
+    */
+-  settle(deviceId: string, now: number, ahead: number): Promise<number>;
++  settle(deviceId: string, now: number, ahead: number): Promise<Settled>;
+   has(id: string): Promise<boolean>;
+   /** The same id again replaces the gap. */
+   addGap(gap: Gap, deviceId: string): Promise<void>;
+@@ -34,6 +35,8 @@
+   forgetOthers(deviceId: string): Promise<void>;
+ };
+ 
++/** How many minutes went, and why. */
++export type Settled = { old: number; neverWas: number };
+ /** Kept beside each minute, so counting never loads a picture. */
+ export type Waiting = { id: string; deviceId: string; at: number; pictures: number; characters: number; tries: number };
+ /** The words of one picture's page. */
+@@ -52,13 +55,19 @@
+   };
+ }
+ export const isOld = (waiting: Waiting, now: number): boolean => waiting.at < now - room.days * 86_400_000;
++/** As far ahead as the server lets a time be. */
++const slackMs = 10 * minuteMs;
++/** Ahead of home's time and of the laptop's own, which was wrong when this was made and has been put right since. */
++const neverWas = (at: string, now: number, ahead: number): boolean => Date.parse(at) - Math.max(0, ahead) > now + slackMs;
+ /** null for one that happened. */
+-export function movedBack(minute: MinuteUpload, now: number, ahead: number): MinuteUpload | null {
++export function movedBack(minute: MinuteUpload, now: number, ahead: number): MinuteUpload | 'never was' | null {
+   if (Date.parse(minute.at) <= now) return null;
++  if (neverWas(minute.at, now, ahead)) return 'never was';
+   const back = (at: string): string => new Date(Math.min(now, Date.parse(at) - Math.max(0, ahead))).toISOString();
+   return { ...minute, at: back(minute.at), windows: minute.windows.map((w) => (w.pictured ? { ...w, picture: { ...w.picture, takenAt: back(w.picture.takenAt) } } : w)) };
+ }
+-export function gapBack(gap: Gap, now: number, ahead: number): Gap | null {
++export function gapBack(gap: Gap, now: number, ahead: number): Gap | 'never was' | null {
++  if (neverWas(gap.to, now, ahead)) return 'never was';
+   if (Date.parse(gap.from) <= now || ahead <= 0) return null;
+   const back = (at: string): string => new Date(Date.parse(at) - ahead).toISOString();
+   return { ...gap, from: back(gap.from), to: back(gap.to) };
+--- a/extension/src/state.ts
++++ b/extension/src/state.ts
+@@ -18,6 +18,8 @@
+   refused: z.boolean().catch(false),
+   /** Added to this laptop's clock to get the server's. */
+   clockOffsetMs: Millis.catch(0),
++  /** How much of that is our own guess, because the clock went back while home was away. */
++  carriedMs: Millis.catch(0),
+   keptDays: z.number().int().min(0).nullable().catch(null),
+   /** When the last minute began, by this laptop's clock. */
+   lastMinute: Millis.nullable().catch(null),
+@@ -89,6 +91,8 @@
+   alive: boolean;
+   /** The timer was found missing or stuck, so missed time was our fault and not sleep. */
+   timerLost: boolean;
++  /** The last try to reach home worked. Until it does, a jump in the time may be the clock and not sleep. */
++  homeAnswered: boolean;
+   /** Window ids, last used first. */
+   windowOrder: number[];
+   updateWaiting: { version: string; since: number };
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -133,10 +133,26 @@
+ 
+   async function restartIfQuiet({ state }: Worker): Promise<void> {
+     if (!picturing && !sending) await applyUpdate(state, deps.now(), deps.quiet);
++  }
++
++  /** The clock went back. Ask home the time. If home is away, carry on from the last minute. */
++  async function ifClockWentBack(worker: Worker): Promise<void> {
++    const { state } = worker;
++    const { lastMinute: last } = state.data;
++    if (last === null || last <= deps.now() + minuteMs) return;
++    // These were noted by the old clock, and by the new one they would say something false.
++    await state.change((d) => { d.unsure = []; d.unfinished = null; });
++    await heartbeat(worker).catch(() => state.change((d) => {
++      const by = last + minuteMs - deps.now();
++      d.clockOffsetMs += by;
++      d.carriedMs += by;
++      d.lastMinute = last - by; // the same moment by the new clock, so that this is done once
++    }));
+   }
+ 
+   async function oneMinute(worker: Worker): Promise<void> {
+     const { state, stamp, problem } = worker;
++    await ifClockWentBack(worker);
+     const at = deps.now();
+     const { lastMinute: last, unfinished, joined } = state.data;
+     if (!joined || (last !== null && at >= last && at - last < tooSoonMs)) return;
+@@ -144,14 +160,18 @@
+     // In the same run of the browser, time with no alarm was sleep. After a restart we do not know, and say nothing: the server shows 'no-word'.
+     const alive = await recall('alive') === true;
+     const lost = await recall('timerLost') === true;
++    // Both clocks agree that the time passed, so nobody need be asked.
++    const sure = began !== null && Math.abs(deps.steady() - began.steady - (at - began.wall)) < minuteMs / 2;
+     await remember({ alive: true, timerLost: false });
+     if (alive && unfinished) await addGap(worker, joined.deviceId, unfinished.at, unfinished.at + minuteMs, 'failed');
+     if (alive && !lost && last !== null && at - last > 1.5 * minuteMs) {
+-      // Both clocks agree that the time passed, so nobody need be asked.
+-      const sure = began !== null && Math.abs(deps.steady() - began.steady - (at - began.wall)) < minuteMs / 2;
+       if (sure) await addGap(worker, joined.deviceId, last + minuteMs, at, 'not-in-use');
+-      else await state.change((d) => { d.unsure = [...d.unsure, { from: last + minuteMs, to: at, offsetMs: d.clockOffsetMs }].slice(-200); });
++      // Out of touch with home, anybody can set the clock, and nobody can say later what it was. Then say nothing.
++      else if (await recall('homeAnswered') === true) await state.change((d) => { d.unsure = [...d.unsure, { from: last + minuteMs, to: at, offsetMs: d.clockOffsetMs }].slice(-200); });
+     }
++    // The clock has jumped past all we carried on by. Most likely the internet put it right while home is still out of reach, so go by it again.
++    const { carriedMs } = state.data;
++    if (carriedMs > 0 && !sure && last !== null && at - carriedMs >= last) await state.change((d) => { d.clockOffsetMs -= carriedMs; d.carriedMs = 0; });
+     began = { steady: deps.steady(), wall: at };
+ 
+     const id = newId();
+--- /dev/null
++++ b/extension/test/clock.test.ts
+@@ -0,0 +1,190 @@
++import { expect, it } from 'vitest';
++import { homework, Laptop } from './laptop.ts';
++
++/** Away from the internet ChromeOS lets anybody set the clock. A flat battery can do it too. */
++const hour = 3_600_000;
++async function away(): Promise<Laptop> {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.server.gaps.clear();
++  l.online = false;
++  await l.pass(1);
++  return l;
++}
++async function restart(l: Laptop, wrongBy: number): Promise<void> {
++  l.wrongBy = wrongBy;
++  l.chrome.captures = []; // Chrome counts these by a steady clock, so the old ones are long past
++  l.chrome.restartBrowser();
++  l.boot();
++  await l.worker.settled();
++}
++/** ChromeOS puts the clock right before we speak to home. */
++async function backOnline(l: Laptop, how = 'signed out and in'): Promise<void> {
++  l.online = true;
++  if (how === 'signed out and in') return restart(l, 0);
++  l.wrongBy = 0;
++  l.time += 80_000; // the alarm has stopped, so our own pulse or a click brings the next minute
++  l.chrome.events.onActivated.emit({ tabId: l.chrome.tabs[0]!.id });
++  await l.worker.settled();
++}
++const times = (l: Laptop): number[] => l.server.minutes.map((m) => Date.parse(m.at));
++const waiting = (l: Laptop): number[] => [...l.shelf.minutes.values()].map((m) => m.waiting.at);
++
++it('never says "not in use" because the clock was put forward while away', async () => {
++  const l = await away();
++  l.wrongBy = 2 * hour;
++  await l.ring(); // Chrome rings at once: the minute is long past by the new time
++  await l.pass(1);
++  l.time += 3 * hour; // long enough for the false time to have come
++  await backOnline(l);
++  await l.pass(2);
++  expect(l.gaps).toEqual([]);
++  expect(l.server.minutes.length).toBeGreaterThan(3);
++});
++
++it('still says a shut lid was not in use, if home answered just before', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.server.gaps.clear();
++  l.online = false;
++  l.chrome.killWorker(); // so that only the clock on the wall is left to go by
++  l.time += 45 * 60_000;
++  l.boot();
++  l.chrome.alarm!.scheduledTime = l.now();
++  await l.ring();
++  l.online = true;
++  await l.pass(1);
++  expect(l.gaps).toEqual(['not-in-use 44']);
++});
++
++it.each(['signed out and in', 'left on'])('files nothing at a time that has not come, once the clock is right again (%s)', async (how) => {
++  const l = await away();
++  const good = waiting(l).length;
++  l.wrongBy = 2 * hour;
++  await l.ring();
++  await l.pass(3);
++  l.chrome.idle = 'locked'; // a true reason, at a false time
++  await l.pass(5);
++  l.chrome.idle = 'active';
++  const before = times(l).length;
++  await backOnline(l, how);
++  await l.pass(1.5);
++  expect(l.shelf.minutes.size).toBe(0);
++  expect(l.shelf.kept.size).toBe(0);
++  expect(l.gaps).toEqual([]);
++  // What was taken before the clock was touched, and what was taken since. Not the four at false times.
++  expect(times(l).length).toBe(before + good + 2);
++  const at = times(l).slice(before);
++  expect(at.filter((t) => t > l.time - 3 * 60_000)).toHaveLength(2);
++  expect(l.saved.problems.map((p) => p.what)).toEqual(['Pictures were dropped, because the clock was wrong when they were taken.']);
++});
++
++it.each([['5 hours', 5], ['30 days', 720]])('carries on from the time it had when the clock is put back %s while away', async (_, hours) => {
++  const l = await away();
++  await l.pass(2);
++  const began = l.time;
++  await restart(l, -hours * hour);
++  await l.pass(2);
++  const kept = waiting(l);
++  expect(kept.length).toBeGreaterThanOrEqual(5);
++  expect(kept).toEqual(kept.toSorted((a, b) => a - b));
++  for (const at of kept) expect(Math.abs(at - began)).toBeLessThan(5 * 60_000);
++  await backOnline(l);
++  await l.pass(2);
++  expect(l.shelf.minutes.size).toBe(0);
++  expect(times(l)).toEqual(times(l).toSorted((a, b) => a - b));
++  expect(Math.abs(times(l).at(-1)! - l.time)).toBeLessThan(65_000);
++});
++
++it('a clock put forward and then right again, all while away: every picture gets its true time', async () => {
++  const l = await away();
++  const began = times(l).at(-1)!;
++  l.wrongBy = 2 * hour;
++  await l.ring();
++  await l.pass(5);
++  await restart(l, 0);
++  await l.pass(5);
++  l.online = true;
++  await l.pass(2);
++  expect(l.shelf.minutes.size).toBe(0);
++  expect(times(l).length).toBeGreaterThan(12);
++  for (const t of times(l)) expect(t).toBeLessThanOrEqual(l.time);
++  expect(Math.max(...times(l)) - began).toBeLessThan(20 * 60_000);
++});
++
++it('asks home the time, and does not guess, when the clock went back and home answers', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(3);
++  l.time += 6 * hour; // shut down for a while
++  const before = l.server.minutes.length;
++  await restart(l, -8 * hour);
++  await l.pass(2);
++  expect(l.server.minutes.length).toBeGreaterThanOrEqual(before + 2);
++  for (const at of times(l).slice(before)) expect(Math.abs(at - l.time)).toBeLessThan(3 * 60_000);
++});
++
++it('does not turn a shut lid into hours of "not in use" when the clock then goes back', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  l.server.gaps.clear();
++  l.online = false;
++  l.chrome.killWorker();
++  l.time += 45 * 60_000;
++  l.boot();
++  l.chrome.alarm!.scheduledTime = l.now();
++  await l.ring();
++  await restart(l, -5 * hour);
++  l.online = true;
++  await l.pass(2);
++  expect(l.gaps.filter((g) => Number(g.split(' ')[1]) > 46)).toEqual([]);
++});
++
++it.each([['put back', -5], ['put forward', 2]])('goes by the clock again once the internet has mended it, though home is still out of reach (%s)', async (_, hours) => {
++  const l = await away();
++  await restart(l, hours * hour);
++  if (hours > 0) await l.ring();
++  await l.pass(3);
++  await restart(l, 0); // on somebody else's Wi-Fi
++  await l.pass(2);
++  l.time += 14 * hour;
++  await restart(l, 0); // the next day, still away
++  const morning = l.time;
++  await l.pass(3);
++  l.time += 10 * hour; // home by the evening
++  await backOnline(l);
++  await l.pass(2);
++  const day = times(l).filter((t) => t > morning - hour && t < l.time - hour);
++  expect(day.length).toBeGreaterThanOrEqual(3);
++  for (const t of day) expect(Math.abs(t - morning)).toBeLessThan(5 * 60_000);
++});
++
++it.each(['home has said the time since', 'our own count agrees that the time passed'])('keeps to the time it carried on from through a long sleep, when %s', async (why) => {
++  const l = await away();
++  await restart(l, -hour);
++  await l.pass(2);
++  if (why.startsWith('home')) {
++    l.online = true; // home is there, but nothing has mended the clock
++    await l.pass(2);
++    l.online = false;
++    await l.pass(1);
++    l.chrome.killWorker(); // so that there is no count of our own to go by
++    l.boot();
++  }
++  await l.sleep(3 * 60);
++  await l.pass(1);
++  for (const at of waiting(l).slice(-2)) expect(Math.abs(at - l.time)).toBeLessThan(5 * 60_000);
++});
++
++it('says nothing of a minute that was cut short just before the clock went back', async () => {
++  const l = await away();
++  l.chrome.killWorker();
++  Object.assign(l.chrome.local.kept, { unfinished: { id: crypto.randomUUID(), at: l.now() } });
++  l.wrongBy = -5 * hour;
++  l.boot();
++  await l.ring();
++  expect(l.shelf.kept.size).toBe(0);
++});
+--- a/extension/test/memory-shelf.ts
++++ b/extension/test/memory-shelf.ts
+@@ -1,5 +1,5 @@
+ import type { Gap, GapReason, MinuteUpload, PageWords } from '@leftajar/contract';
+-import { describe, gapBack, gapFor, isOld, mostWords, movedBack, overflow, room, sendingOrder, wordsOrder, type KeptWords, type Shelf, type Waiting } from '../src/shelf.ts';
++import { describe, gapBack, gapFor, isOld, mostWords, movedBack, overflow, room, sendingOrder, wordsOrder, type KeptWords, type Settled, type Shelf, type Waiting } from '../src/shelf.ts';
+ 
+ /** Node has no IndexedDB. Both this and the real one must pass shelf-spec.ts. */
+ export class MemoryShelf implements Shelf {
+@@ -12,9 +12,12 @@
+   full = false;
+ 
+   #of(deviceId: string): Waiting[] { return [...this.minutes.values()].map((m) => m.waiting).filter((w) => w.deviceId === deviceId); }
+-  #swap(waiting: Waiting, reason: GapReason): void {
++  #drop(waiting: Waiting): void {
+     this.minutes.delete(waiting.id);
+     for (const [id, w] of this.words) if (w.minuteId === waiting.id) this.words.delete(id);
++  }
++  #swap(waiting: Waiting, reason: GapReason): void {
++    this.#drop(waiting);
+     this.kept.set('lost-' + waiting.id, { gap: gapFor(waiting, reason), deviceId: waiting.deviceId });
+   }
+   async addMinute(minute: MinuteUpload, deviceId: string): Promise<number> {
+@@ -24,15 +27,19 @@
+     going.forEach((w) => { this.#swap(w, 'no-room'); });
+     return going.length;
+   }
+-  async settle(deviceId: string, now: number, ahead: number): Promise<number> {
++  async settle(deviceId: string, now: number, ahead: number): Promise<Settled> {
++    let neverWas = 0;
+     for (const kept of this.minutes.values()) {
+       const moved = kept.waiting.deviceId === deviceId ? movedBack(kept.minute, now, ahead) : null;
+-      if (moved) { kept.minute = moved; kept.waiting.at = Date.parse(moved.at); }
++      if (moved === 'never was') { this.#drop(kept.waiting); neverWas += 1; } else if (moved) { kept.minute = moved; kept.waiting.at = Date.parse(moved.at); }
+     }
+-    for (const kept of this.kept.values()) if (kept.deviceId === deviceId) kept.gap = gapBack(kept.gap, now, ahead) ?? kept.gap;
++    for (const [id, kept] of this.kept) {
++      const moved = kept.deviceId === deviceId ? gapBack(kept.gap, now, ahead) : null;
++      if (moved === 'never was') this.kept.delete(id); else if (moved) kept.gap = moved;
++    }
+     const old = this.#of(deviceId).filter((w) => isOld(w, now));
+     old.forEach((w) => { this.#swap(w, 'no-room'); });
+-    return old.length;
++    return { old: old.length, neverWas };
+   }
+   async has(id: string): Promise<boolean> { return this.minutes.has(id); }
+   async addGap(gap: Gap, deviceId: string): Promise<void> { this.kept.set(gap.id, { gap, deviceId }); }
+--- a/extension/test/parts.test.ts
++++ b/extension/test/parts.test.ts
+@@ -28,7 +28,7 @@
+   expect(ids([win(1, 5000, 0, 400, 400)], [1], [])).toEqual([1]);
+ });
+ 
+-it('has a stand-in shelf that behaves', async () => { expect(await checkShelf(new MemoryShelf())).toHaveLength(17); });
++it('has a stand-in shelf that behaves', async () => { expect(await checkShelf(new MemoryShelf())).toHaveLength(18); });
+ 
+ it('drops by number and by size, oldest first', () => {
+   const all = [3, 1, 2].map((n) => ({ id: 'w' + n, deviceId: 'd', at: n, pictures: 2, characters: 100, tries: 0 }));
+--- a/extension/test/shelf-spec.ts
++++ b/extension/test/shelf-spec.ts
+@@ -66,11 +66,19 @@
+ 
+   const week = (room.days * 1440 + 10) * 60_000;
+   is('drops nothing for its age by the laptop\'s own clock', [await shelf.addMinute(minute(room.days * 1440 + 10), 'one'), await shelf.count('one'), await shelf.has('m1'), await shelf.has('m2')], [0, 2, true, false]);
+-  is('drops what is over a week old once home has said the time, and says so', [await shelf.settle('one', start + week, 0), await shelf.count('one'), (await shelf.gaps('one', 5)).map((g) => [g.id, g.reason])], [1, 1, [['lost-m1', 'no-room']]]);
++  is('drops what is over a week old once home has said the time, and says so', [await shelf.settle('one', start + week, 0), await shelf.count('one'), (await shelf.gaps('one', 5)).map((g) => [g.id, g.reason])], [{ old: 1, neverWas: 0 }, 1, [['lost-m1', 'no-room']]]);
+   await shelf.addGap({ ...gap, id: 'later', from: new Date(start + week + 60_000).toISOString(), to: new Date(start + week + 120_000).toISOString() }, 'one');
+   await shelf.settle('one', start + week - 3_600_000, 3_600_000);
+   const [moved] = await shelf.newest('one', 1);
+   is('moves back what a clock that ran ahead put in the future', [moved!.at, moved!.windows.map((w) => w.pictured && w.picture.takenAt), (await shelf.gaps('one', 5)).find((g) => g.id === 'later')?.from], [new Date(start + week - 3_600_000).toISOString(), [new Date(start + week - 3_600_000).toISOString()], new Date(start + week + 60_000 - 3_600_000).toISOString()]);
+   await shelf.removeGaps(await shelf.gaps('one', 5));
++
++  const now = start + week;
++  const ahead = (id: string, minutes: number) => ({ ...gap, id, from: new Date(now).toISOString(), to: new Date(now + minutes * 60_000).toISOString() });
++  for (const n of [5, 60]) { await shelf.addMinute(minute(room.days * 1440 + 10 + n), 'one'); await shelf.addWords('m' + (room.days * 1440 + 10 + n), [words(n)], 'one'); await shelf.addGap(ahead('ahead' + n, n), 'one'); }
++  is('drops what is still ahead when the clock is right again, with its words, and leaves no gap', [
++    await shelf.settle('one', now, 0), await shelf.has('m' + (room.days * 1440 + 15)), await shelf.has('m' + (room.days * 1440 + 70)),
++    (await shelf.gaps('one', 5)).map((g) => g.id), await shelf.nextWords('one', 8),
++  ], [{ old: 0, neverWas: 1 }, true, false, ['ahead5'], []]);
+   return passed;
+ }

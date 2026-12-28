@@ -1,0 +1,25 @@
+{
+ "manifest_version": 3,
+ "name": "Leftajar probe",
+ "version": "0.0.2",
+ "permissions": [
+  "storage",
+  "tabs",
+  "webRequest",
+  "webRequestBlocking",
+  "declarativeNetRequest",
+  "management",
+  "idle",
+  "alarms"
+ ],
+ "host_permissions": [
+  "<all_urls>"
+ ],
+ "background": {
+  "service_worker": "bg.js"
+ },
+ "storage": {
+  "managed_schema": "schema.json"
+ },
+ "update_url": "http://127.0.0.1:8000/update.xml"
+}

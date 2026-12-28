@@ -1,0 +1,47 @@
+diff --color -ruN -x node_modules -x dist -x shots -x .DS_Store base/parent/src/words.ts T13_1/parent/src/words.ts
+--- base/parent/src/words.ts	2026-12-23
++++ T13_1/parent/src/words.ts	2026-12-23
+@@ -20,17 +20,17 @@
+ 
+ /** What the child is told, on the setup page and under their pictures. Each line must be true of this version. */
+ export const notice = (keptDays: number | null): string[] => [
+-  'This laptop takes a picture of your Chrome windows once a minute, while it is being used. It does this for homework too.',
+-  'The pictures show all that is on the page. That means what you type, and what your friends type. The name and address of the page are kept with them.',
+-  'It never uses the camera. It does not look at you.',
+-  'Your grown-ups can see the pictures. So can you, all of them.',
+-  'It leaves out help pages like Childline, bank pages, and pages where you type a password. It does not say which one it was.',
+-  'It leaves out a search for a help service by name too, like "Childline". It does take pictures of other searches.',
+-  'Pictures miss a lot, so please tell a grown-up if something is wrong.',
++  'Once a minute, this laptop takes a picture of your Chrome windows. It does this while you use it, homework too. It does this even when our sign is hidden.',
++  'The pictures show what you type, and what your friends type. The page\'s name and address are kept too.',
++  'It never turns on the camera or the microphone. If a page shows your face, the picture can too.',
++  'Your grown-ups can see the pictures. So can you, all of them. Click the Leftajar sign.',
++  'It leaves out banks, password pages, and help pages like Childline. Nobody is told which page was left out.',
++  'It leaves out a search for a help service by name. Other searches are pictured.',
++  'Your grown-ups might not look at them all. If something is wrong or upsets you, tell a grown-up.',
+   keptDays === null ? 'The pictures are kept for a while and then go.' : `The pictures are kept for ${count(keptDays, 'day')}. Then they go.`,
+ ];
+ 
+ /** When the page itself breaks. Leaving the last thing up would look like a quiet day. */
+-export const pageBroke = 'This page has gone wrong, so do not trust what is not here. It is a fault of ours. Reload it to try again.';
++export const pageBroke = 'This page has gone wrong, and some things may be missing. It is our fault, not yours. Reload the page to try again.';
+ 
+ export const count = (n: number, one: string, many = one + 's'): string => n + ' ' + (n === 1 ? one : many);
+diff --color -ruN -x node_modules -x dist -x shots -x .DS_Store base/parent/test/notice.test.ts T13_1/parent/test/notice.test.ts
+--- base/parent/test/notice.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ T13_1/parent/test/notice.test.ts	2026-12-23
+@@ -0,0 +1,14 @@
++import { expect, test } from 'vitest';
++import { notice } from '../src/words.ts';
++
++// Read aloud to a child once, before the first picture. A new line must push an old one out.
++const most = 160;
++const longest = 12;
++test('the list read to a child stays short', () => {
++  for (const days of [7, null]) {
++    const sentences = notice(days).flatMap((line) => line.split(/(?<=[.?!])\s+/));
++    const length = (s: string): number => s.trim().split(/\s+/).length;
++    expect(sentences.filter((s) => length(s) > longest)).toEqual([]);
++    expect(sentences.reduce((sum, s) => sum + length(s), 0)).toBeLessThanOrEqual(most);
++  }
++});

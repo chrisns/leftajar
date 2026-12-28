@@ -1,0 +1,110 @@
+diff -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/src/control/asks.ts b/server/src/control/asks.ts
+--- a/server/src/control/asks.ts	2026-12-22
++++ b/server/src/control/asks.ts	2026-12-22
+@@ -1,6 +1,6 @@
+ import { createHash } from 'node:crypto';
+ import { decide } from '@leftajar/rules';
+-import { addDays, ApiError, covers, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
++import { addDays, ApiError, covers, isHelpSite, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
+ import { addNew, ordersNow } from './orders.ts';
+ import { addSite, mustBeOpenable, noRules, rulesOn } from './rules.ts';
+ import { close, dayNow, endOfDay, open, parent, type ControlCore } from './shared.ts';
+@@ -12,6 +12,9 @@
+ /** What an answer is kept for, whatever the days of the pictures. So it holds no address: only a print of the whole, to know the same answer again. */
+ export const answerDays = 7;
+ const aboutAsk = (id: string): string => `ask:${id}`;
++const askFrom = (core: ControlCore, row: Row): Ask => open<Ask>(core, row.sealed, aboutAsk(row.id));
++/** Kept before its site was put on the help list. Nobody is shown it, and one such row would make the whole reply to the parents fail. */
++const isForHelp = (ask: Ask): boolean => ask.kind === 'site' && isHelpSite(ask.url);
+ const aboutAnswer = (id: string): string => `ask-answer:${id}`;
+ type KeptAnswer = Pick<AskAnswerInput, 'says' | 'note'> & { /** Not there in a row from before 0.3, which has the whole answer. */ print?: string };
+ const printOf = (input: AskAnswerInput): string => createHash('sha256').update(JSON.stringify(input)).digest('hex');
+@@ -34,14 +37,15 @@
+ export function answerAsk(core: ControlCore, by: string, input: AskAnswerInput): { childId: string; answer: AskAnswer } {
+   return transaction(core.db, () => {
+     const row = get<Row>(core.db, 'SELECT * FROM asks WHERE id = ? AND at > ?', input.askId, keptSince(core));
+-    if (!row) throw new ApiError('not-found', 'No such question');
++    const ask = row && askFrom(core, row);
++    if (!ask || isForHelp(ask)) throw new ApiError('not-found', 'No such question');
+     const before = get<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE ask_id = ?', input.askId);
+     if (before) {
+       const first = answerFrom(core, before);
+       if (before.by_parent === by && first.print === printOf(input)) return { childId: row.child_id, answer: first.answer };
+       throw new ApiError('conflict', `${before.by_parent} has already said ${first.answer.says}`);
+     }
+-    if (input.says === 'yes') sayYes(core, by, row.child_id, open<Ask>(core, row.sealed, aboutAsk(row.id)), input);
++    if (input.says === 'yes') sayYes(core, by, row.child_id, ask, input);
+     const answer: AnswerRow = { ask_id: row.id, child_id: row.child_id, by_parent: by, at: core.now(), sealed: close(core, { says: input.says, note: input.note, print: printOf(input) } satisfies KeptAnswer, aboutAnswer(row.id)) };
+     run(core.db, 'INSERT INTO ask_answers (ask_id, child_id, by_parent, at, sealed) VALUES (?, ?, ?, ?, ?)', answer.ask_id, answer.child_id, by, answer.at, answer.sealed);
+     const gave = [...(input.minutes === null ? [] : [`${input.minutes} minutes`]), ...(input.open === null ? [] : [`a site as ${input.open.as}, ${input.open.until === null ? 'always' : 'until ' + input.open.until}`])];
+@@ -85,7 +89,13 @@
+   const dayBegan = endOfDay(addDays(dayNow(core), -1), core.household.timeZone);
+   const answers = new Map(all<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE child_id = ?', childId).map((r) => [r.ask_id, r]));
+   const asks = all<Row>(core.db, 'SELECT * FROM asks WHERE child_id = ? AND at > ? ORDER BY at, rowid', childId, keptSince(core))
+-    .map((row) => ({ row, answered: answers.get(row.id) })).filter(({ answered }) => !answered || answered.at >= dayBegan);
++    .map((row) => ({ row, ask: askFrom(core, row), answered: answers.get(row.id) })).filter(({ ask, answered }) => !isForHelp(ask) && (!answered || answered.at >= dayBegan));
+   return [...asks.filter((a) => !a.answered), ...asks.filter((a) => a.answered)]
+-    .map(({ row, answered }) => ({ ask: open<Ask>(core, row.sealed, aboutAsk(row.id)), deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }));
++    .map(({ row, ask, answered }) => ({ ask, deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }));
++}
++
++/** Any answer stays its week: it names no site. */
++export function cleanAsks(core: ControlCore, oldest: number): void {
++  run(core.db, 'DELETE FROM asks WHERE at <= ?', oldest);
++  for (const row of all<Row>(core.db, 'SELECT * FROM asks')) if (isForHelp(askFrom(core, row))) run(core.db, 'DELETE FROM asks WHERE id = ?', row.id);
+ }
+diff -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/src/control/clean-up.ts b/server/src/control/clean-up.ts
+--- a/server/src/control/clean-up.ts	2026-12-22
++++ b/server/src/control/clean-up.ts	2026-12-22
+@@ -1,4 +1,4 @@
+-import { answerDays } from './asks.ts';
++import { answerDays, cleanAsks } from './asks.ts';
+ import { cleanRules } from './rules.ts';
+ import { dayNow, type ControlCore } from './shared.ts';
+ import { dayMs, keptSince } from '../core.ts';
+@@ -19,7 +19,7 @@
+     // One for a day still to come counts towards the most that may be taken from it.
+     run(db, 'DELETE FROM corrections WHERE to_at <= ? AND day < ?', oldest, dayNow(core));
+     run(db, 'DELETE FROM orders WHERE ends_at <= ?', oldest);
+-    run(db, 'DELETE FROM asks WHERE at <= ?', oldest);
++    cleanAsks(core, oldest);
+     run(db, 'DELETE FROM ask_answers WHERE at <= ?', now - answerDays * dayMs);
+     run(db, 'DELETE FROM searches WHERE at <= ?', oldest);
+     // Never one that no parent has opened.
+diff -ruN --exclude=node_modules --exclude=dist --exclude=shots a/server/test/control/asks.test.ts b/server/test/control/asks.test.ts
+--- a/server/test/control/asks.test.ts	2026-12-22
++++ b/server/test/control/asks.test.ts	2026-12-22
+@@ -1,5 +1,8 @@
+ import { closest, type AskAnswerInput } from '@leftajar/contract';
++import { join } from 'node:path';
+ import { expect, test } from 'vitest';
++import { all, openDatabase, run } from '../../src/db.ts';
++import { createSeal } from '../../src/seal.ts';
+ import { at, checking, day, drafts, everything, failsAs, ready, start } from './helpers.ts';
+ 
+ const time = { kind: 'time' as const, id: 'ask-1', at: at('16:59'), words: 'nearly at the end', minutes: 20 };
+@@ -89,4 +92,24 @@
+   const red = await laptop('rowan');
+   await blue.call('ask', time);
+   await expect(red.call('ask', time)).rejects.toEqual(failsAs('bad-request'));
++});
++
++test('an ask kept from before its site was put on the help list is not shown, not answered and soon gone', async () => {
++  const { alex, blue, control, dataDir, family, key } = await ready();
++  for (const id of ['ask-2', 'ask-3']) await blue.call('ask', { ...site, id });
++  await blue.call('ask', time);
++  const no = await alex.call('answerAsk', yes({ askId: 'ask-3', says: 'no' }));
++  // As an older version kept them: it did not know the site was one of these.
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  for (const id of ['ask-2', 'ask-3']) run(db, 'UPDATE asks SET sealed = ? WHERE id = ?', createSeal(key).close(Buffer.from(JSON.stringify({ ...site, id, url: 'https://www.childline.org.uk/get-support/' })), 'ask:' + id), id);
++  const kept = () => all<{ id: string }>(db, 'SELECT id FROM asks ORDER BY id').map((r) => r.id);
++
++  expect((await control()).asks).toEqual([{ ask: time, deviceId: blue.deviceId, answer: null }]);
++  await expect(alex.call('answerAsk', yes({ askId: 'ask-2', says: 'no' }))).rejects.toEqual(failsAs('not-found'));
++  expect(kept()).toEqual(['ask-1', 'ask-2', 'ask-3']);
++  await family.cleanUp();
++  expect(kept()).toEqual(['ask-1']);
++  db.close();
++  expect((await control()).asks).toHaveLength(1);
++  expect((await blue.call('checkIn', checking())).askAnswers).toEqual([no]); // It names no site, and the child was promised an answer.
+ });

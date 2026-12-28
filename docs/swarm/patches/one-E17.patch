@@ -1,0 +1,94 @@
+diff --git a/extension/scripts/browser.ts b/extension/scripts/browser.ts
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -124,6 +124,17 @@ try {
+     equal(minute.windows.map((v) => v.pictured && v.page.url), ['https://docs.example/castles']);
+   });
+   for (const extra of context.pages()) if (extra !== page) await extra.close();
++  await check('a page with a password box on show in a frame from another site is not pictured', async () => {
++    await page.goto('https://club.example/');
++    await page.frameLocator('iframe').getByLabel('Password').waitFor();
++    await pause(1500);
++    server.gaps.clear();
++    const before = server.minutes.length;
++    await minuteNow(context);
++    await until('a minute or a gap', 25, () => server.gaps.size > 0 || server.minutes.length > before);
++    equal([server.minutes.length - before, [...server.gaps.values()].map((g) => g.reason)], [0, ['not-pictured']]);
++    if (server.sent.join().includes('club.example')) throw new Error('it was named in what was sent');
++  });
+   await check('a help site alone is a gap like any other', async () => {
+     server.gaps.clear();
+     await page.goto('https://www.childline.org.uk/');
+diff --git a/extension/scripts/rig.ts b/extension/scripts/rig.ts
+--- a/extension/scripts/rig.ts
++++ b/extension/scripts/rig.ts
+@@ -54,6 +54,8 @@ export const pages: Record<string, string> = {
+   'framed.example': '<h1>School</h1><iframe src="https://www.childline.org.uk/chat"></iframe>',
+   'accounts.google.com': secretBox,
+   'www.childline.org.uk': '<h1>Help</h1>',
++  // The box is on show, but only inside a frame from another site. Neither address keeps the page out.
++  'club.example': '<h1>Chess club</h1><iframe width=400 height=120 src="https://accounts.google.com/box"></iframe>',
+ };
+ 
+ export async function openBrowser(extension: string, profile: string, more: string[] = [], realSites = false): Promise<BrowserContext> {
+diff --git a/extension/test/fake-chrome.ts b/extension/test/fake-chrome.ts
+--- a/extension/test/fake-chrome.ts
++++ b/extension/test/fake-chrome.ts
+@@ -6,7 +6,8 @@ import type { JoinMessage, JoinReply } from '../src/messages.ts';
+  * extension, an update clears alarms, a waiting update goes in when the worker stops, and only two pictures a second are
+  * allowed. Anything not here throws.
+  */
+-export type FakePage = { frames: string[]; password: boolean; playing: boolean; hidden: boolean; ready: boolean; canLook: boolean };
++/** inFrames: what is found inside a frame, by its address. Nothing, unless said. */
++export type FakePage = { frames: string[]; inFrames: Record<string, { password?: boolean }>; password: boolean; playing: boolean; hidden: boolean; ready: boolean; canLook: boolean };
+ type FakeTab = { id: number; windowId: number; url: string; pendingUrl?: string; title: string; active: boolean; audible: boolean; splitViewId: number; page: FakePage };
+ type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
+ const home = 'chrome-extension://fake/';
+@@ -93,11 +94,13 @@ export class FakeChrome {
+       getAllFrames: async ({ tabId }: { tabId: number }) => { const t = this.#tab(tabId); return [t.url, ...t.page.frames].map((url, frameId) => ({ url, frameId })); },
+     },
+     scripting: {
+-      executeScript: async ({ target: { tabId } }: { target: { tabId: number } }) => {
++      executeScript: async ({ target: { tabId, allFrames } }: { target: { tabId: number; allFrames?: boolean } }) => {
+         const { url, page } = this.#tab(tabId);
+         if (!page.canLook || !/^https?:/.test(url)) throw new Error('Cannot access contents of url "' + url + '"');
+         const { hidden, ready, playing, password } = page;
+-        return [{ frameId: 0, result: { url, hidden, ready, playing, password } }];
++        const inside = [{ url, hidden, ready, playing, password }, ...page.frames.map((frame) => ({ url: frame, hidden, ready: true, playing: false, password: false, ...page.inFrames[frame] }))];
++        // Chrome runs it in the main frame alone unless asked for them all.
++        return (allFrames ? inside : inside.slice(0, 1)).map((result, frameId) => ({ frameId, result }));
+       },
+     },
+     tabs: {
+@@ -119,7 +122,7 @@ export class FakeChrome {
+   };
+ 
+   #newTab(url: string): FakeTab {
+-    return { id: this.#next++, windowId: 0, url, title: 'A page', active: true, audible: false, splitViewId: -1, page: { frames: [], password: false, playing: false, hidden: false, ready: true, canLook: true } };
++    return { id: this.#next++, windowId: 0, url, title: 'A page', active: true, audible: false, splitViewId: -1, page: { frames: [], inFrames: {}, password: false, playing: false, hidden: false, ready: true, canLook: true } };
+   }
+   /** A new window in front of the others, filling the screen unless told otherwise. */
+   open(url: string, page: Partial<FakePage> = {}, place: Partial<FakeWindow> = {}): FakeTab {
+diff --git a/extension/test/worker.test.ts b/extension/test/worker.test.ts
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -256,6 +256,19 @@ it('throws a picture away if the page changed while it was taken', async () => {
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+ });
+ 
++it('leaves out an ordinary page with a password box on show in a frame from another site', async () => {
++  const l = await new Laptop().joined();
++  const frame = 'https://accounts.google.com/box';
++  const tab = l.chrome.open('https://club.example/', { frames: [frame] });
++  await l.pass(1);
++  expect(l.server.minutes).toHaveLength(1); // the frame alone does not stop it: Google Docs has one, with no box on show
++  l.server.gaps.clear();
++  tab.page.inFrames = { [frame]: { password: true } };
++  await l.pass(1);
++  expect(l.server.minutes).toHaveLength(1);
++  expect(l.gaps).toEqual(['not-pictured 1']);
++});
++
+ it('waits once for a page that has only just appeared', async () => {
+   const l = await new Laptop().joined();
+   const tab = l.chrome.open(homework);

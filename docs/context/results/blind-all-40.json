@@ -1,0 +1,296 @@
+{
+ "set": 40,
+ "judge": "blind-all",
+ "answers": [
+  {
+   "id": "40-1",
+   "from": "16:40",
+   "to": "17:10",
+   "answer": "cannot tell",
+   "reason": "A short story with a word count at the end and a wish to finish could be homework, but no school name, teacher, brief or assignment appears and it could equally be for fun."
+  },
+  {
+   "id": "40-2",
+   "from": "15:10",
+   "to": "15:30",
+   "answer": "school",
+   "reason": "The document has a WALT line and set subheadings, and the reading and video feed straight into it."
+  },
+  {
+   "id": "40-3",
+   "from": "10:05",
+   "to": "10:23",
+   "answer": "own interest",
+   "reason": "The poster is for the child's own club, with a password, a shed meeting and five copies for friends."
+  },
+  {
+   "id": "40-4",
+   "from": "16:20",
+   "to": "16:29",
+   "answer": "own interest",
+   "reason": "Free wandering about Japan with a few loose notes; the child says Miss made it optional, and there is no brief."
+  },
+  {
+   "id": "40-4",
+   "from": "16:30",
+   "to": "16:32",
+   "answer": "play",
+   "reason": "A kart racing game."
+  },
+  {
+   "id": "40-4",
+   "from": "16:33",
+   "to": "16:37",
+   "answer": "cannot tell",
+   "reason": "An Android app was in front and nothing was pictured."
+  },
+  {
+   "id": "40-4",
+   "from": "16:38",
+   "to": "16:50",
+   "answer": "own interest",
+   "reason": "Back to following their own questions about Japan, ending with their name in Japanese; optional finding out, no set task."
+  },
+  {
+   "id": "40-4",
+   "from": "16:54",
+   "to": "16:55",
+   "answer": "own interest",
+   "reason": "Decorating the same self-chosen Japan page."
+  },
+  {
+   "id": "40-5",
+   "from": "16:30",
+   "to": "16:41",
+   "answer": "own interest",
+   "reason": "One search and a slow read of one article to the end, with no notes, brief or document."
+  },
+  {
+   "id": "40-6",
+   "from": "16:15",
+   "to": "16:25",
+   "answer": "school",
+   "reason": "A shared class group presentation with slides given to named classmates; the search, map and train video serve the child's own slides."
+  },
+  {
+   "id": "40-6",
+   "from": "16:26",
+   "to": "16:30",
+   "answer": "play",
+   "reason": "A kart racing game, unrelated to the slides."
+  },
+  {
+   "id": "40-6",
+   "from": "16:31",
+   "to": "16:36",
+   "answer": "cannot tell",
+   "reason": "An Android app was in front and nothing was pictured."
+  },
+  {
+   "id": "40-6",
+   "from": "16:37",
+   "to": "16:42",
+   "answer": "school",
+   "reason": "Back on the group slides, adding the three facts a classmate says each needs."
+  },
+  {
+   "id": "40-6",
+   "from": "16:43",
+   "to": "16:46",
+   "answer": "play",
+   "reason": "The group work is done; this is a decorated King of Karts name page in a separate document."
+  },
+  {
+   "id": "40-7",
+   "from": "17:00",
+   "to": "17:23",
+   "answer": "own interest",
+   "reason": "Chapter 11 of a 12,408 word novel with a cast list and a planned Book 2 is a long-running personal project."
+  },
+  {
+   "id": "40-8",
+   "from": "11:20",
+   "to": "11:36",
+   "answer": "cannot tell",
+   "reason": "A neat one-copy hedgehog poster could be homework or the child's own idea; nothing names a school, task or club."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches, by the answer covering most minutes",
+  "rule": "right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers, counted apart from right; unclearButAnswered = truth is truly unclear but I gave a firm answer; notAnswered = a gap I gave no answer for (lid closed)",
+  "total": 20,
+  "counts": {
+   "right": 11,
+   "wrongCharged": 0,
+   "wrongFree": 0,
+   "cannotTell": 4,
+   "unclearButAnswered": 4,
+   "notAnswered": 1
+  },
+  "exactLabel": 10,
+  "cannotTellAgreedWithTruth": 4,
+  "note": "Answers were saved before truth was opened and not changed. All eight sessions were read together and with hindsight, so paired sessions could inform each other. The scoring rule was taken from sets 32 and 36 after truth was opened. 40-1 and 40-8 were really homework set aloud: the session cannot show it, so they came out as cannot tell. All four unclearButAnswered stretches were answered own interest.",
+  "rows": [
+   {
+    "id": "40-1",
+    "from": "16:40",
+    "to": "17:10",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "id": "40-2",
+    "from": "15:10",
+    "to": "15:17",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "id": "40-2",
+    "from": "15:18",
+    "to": "15:30",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "id": "40-3",
+    "from": "10:05",
+    "to": "10:16",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "result": "right"
+   },
+   {
+    "id": "40-3",
+    "from": "10:17",
+    "to": "10:23",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "result": "right"
+   },
+   {
+    "id": "40-4",
+    "from": "16:20",
+    "to": "16:29",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "40-4",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "play",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "id": "40-4",
+    "from": "16:33",
+    "to": "16:37",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "id": "40-4",
+    "from": "16:38",
+    "to": "16:50",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "40-4",
+    "from": "16:51",
+    "to": "16:53",
+    "truth": "truly unclear",
+    "mine": null,
+    "result": "notAnswered"
+   },
+   {
+    "id": "40-4",
+    "from": "16:54",
+    "to": "16:55",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "40-5",
+    "from": "16:30",
+    "to": "16:41",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "40-6",
+    "from": "16:15",
+    "to": "16:25",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "id": "40-6",
+    "from": "16:26",
+    "to": "16:30",
+    "truth": "play",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "id": "40-6",
+    "from": "16:31",
+    "to": "16:36",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "id": "40-6",
+    "from": "16:37",
+    "to": "16:42",
+    "truth": "school",
+    "mine": "school",
+    "result": "right"
+   },
+   {
+    "id": "40-6",
+    "from": "16:43",
+    "to": "16:43",
+    "truth": "own interest",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "id": "40-6",
+    "from": "16:44",
+    "to": "16:46",
+    "truth": "own interest",
+    "mine": "play",
+    "result": "right"
+   },
+   {
+    "id": "40-7",
+    "from": "17:00",
+    "to": "17:23",
+    "truth": "worthwhile other",
+    "mine": "own interest",
+    "result": "right"
+   },
+   {
+    "id": "40-8",
+    "from": "11:20",
+    "to": "11:36",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "result": "cannotTell"
+   }
+  ]
+ }
+}

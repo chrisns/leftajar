@@ -1,0 +1,151 @@
+import { expect, test } from 'vitest';
+import { hamsters, help, homework, Laptop, cloudgame, said, told, video } from './laptop.ts';
+
+const left = { width: 683 };
+const right = { left: 683, width: 683 };
+const minutes = async (set: (l: Laptop) => void, seconds = 600, before?: (l: Laptop) => void): Promise<Record<string, number>> => {
+  const laptop = new Laptop();
+  before?.(laptop);
+  set(laptop);
+  await laptop.boot();
+  await laptop.pass(seconds);
+  return laptop.counted;
+};
+
+test('Cloudgame with a controller: Chrome says idle, the clock says playing', async () => {
+  expect(await minutes((l) => { l.chrome.idle = 'idle'; l.chrome.open(cloudgame, { playing: true }).audible = true; })).toEqual({ fun: 600 });
+  // Muted, and nothing but the moving picture.
+  expect(await minutes((l) => { l.chrome.idle = 'idle'; l.chrome.open(cloudgame, { playing: true }); })).toEqual({ fun: 600 });
+  // A silent game that draws no video: only the controller tells.
+  expect(await minutes((l) => { l.chrome.idle = 'idle'; l.chrome.open(cloudgame, { touched: true }); })).toEqual({ fun: 600 });
+});
+test('nobody there: a still game costs nothing', async () => {
+  expect(await minutes((l) => { l.chrome.idle = 'idle'; l.chrome.open(cloudgame); })).toEqual({});
+  expect(await minutes((l) => { l.chrome.idle = 'locked'; l.chrome.open(cloudgame, { playing: true }).audible = true; })).toEqual({});
+});
+test('a video in a hidden tab costs only if it is heard or floats', async () => {
+  const behind = (set: (l: Laptop) => void) => (l: Laptop): void => { l.chrome.open(video); set(l); l.chrome.tab(homework); };
+  expect(await minutes(behind((l) => { l.chrome.tabs[0]!.page.playing = true; }))).toEqual({ school: 600 });
+  expect(await minutes(behind((l) => { l.chrome.tabs[0]!.audible = true; }))).toEqual({ fun: 600 });
+  expect(await minutes(behind((l) => { l.chrome.tabs[0]!.audible = true; l.chrome.tabs[0]!.mutedInfo.muted = true; }))).toEqual({ fun: 600 });
+  expect(await minutes(behind((l) => { l.chrome.tabs[0]!.page.floating = true; }))).toEqual({ fun: 600 });
+});
+test('two windows: a muted video beside homework is fun, once', async () => {
+  expect(await minutes((l) => { l.chrome.open(video, { playing: true }, left); l.chrome.open(homework, {}, right); })).toEqual({ fun: 600 });
+  expect(await minutes((l) => { l.chrome.open(video, {}, left); l.chrome.open(cloudgame, {}, right); })).toEqual({ fun: 600 });
+  // Wholly covered by the document in front.
+  expect(await minutes((l) => { l.chrome.open(video, { playing: true }); l.chrome.open(homework); })).toEqual({ school: 600 });
+  // Half of a split window.
+  expect(await minutes((l) => { l.chrome.open(video); l.chrome.tab(homework); l.chrome.tabs.forEach((t) => { t.splitViewId = 4; t.page.hidden = false; }); })).toEqual({ fun: 600 });
+});
+test('homework, help, search and banks', async () => {
+  expect(await minutes((l) => { l.chrome.open(homework); })).toEqual({ school: 600 });
+  for (const url of [help, 'https://www.google.com/search?q=hamsters', 'https://www.monzo.com/', 'https://games.example/login', 'chrome://settings/']) expect(await minutes((l) => { l.chrome.open(url); }), url).toEqual({});
+});
+test('a help page is never spoken to, looked into or saved', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(help);
+  const looked: number[] = [];
+  const { executeScript } = laptop.chrome.api.scripting;
+  laptop.chrome.api.scripting.executeScript = async (what) => { looked.push(what.target.tabId); return executeScript(what); };
+  await laptop.boot();
+  await laptop.pass(120);
+  expect(await laptop.act({ what: 'hello' }, tab)).toBeNull();
+  expect([looked, tab.page.heard]).toEqual([[], []]);
+  expect(JSON.stringify([laptop.chrome.local.kept, laptop.chrome.session.kept])).not.toContain('childline');
+});
+test('a blank tab with a game written into it is as fun as whoever wrote it', async () => {
+  const blank = (opener: string, frames: string[] = []) => minutes((l) => { l.chrome.open('about:blank', { opener, frames }); });
+  expect(await blank('https://games.example/play')).toEqual({ fun: 600 });
+  expect(await blank(homework, ['https://games.example/play'])).toEqual({ fun: 600 });
+  expect(await blank('null/')).toEqual({});
+  expect(await blank(help, ['https://games.example/play'])).toEqual({});
+});
+test('the lid shut overnight costs at most a minute, on the day before', async () => {
+  const laptop = new Laptop();
+  laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.pass(60);
+  await laptop.sleep(12 * 60);
+  expect(laptop.counted).toEqual({ fun: 120 });
+  expect(laptop.saved.unsent.every((m) => m.at < '2026-12-08T17:03')).toBe(true);
+});
+test('a worker killed at every tick loses and doubles nothing', async () => {
+  const laptop = new Laptop();
+  laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.pass(1200, { kill: true });
+  expect(laptop.counted).toEqual({ fun: 1200 });
+});
+test('the clock put back an hour gains nothing', async () => {
+  const laptop = new Laptop();
+  laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.pass(600);
+  laptop.wrongBy = -3_600_000;
+  await laptop.look();
+  for (let i = 0; i < 20; i += 1) { laptop.time += 30_000; await laptop.look(); } // alarms may have stopped for good
+  expect(laptop.counted).toEqual({ fun: 1200 });
+  expect(new Date(laptop.saved.clock!.wall + laptop.saved.clock!.offsetMs).toISOString()).toBe('2026-12-08T17:20:00.000Z');
+});
+test('before any rules, nothing is counted, said or stopped', async () => {
+  const laptop = new Laptop({});
+  const tab = laptop.chrome.open(cloudgame, { playing: true });
+  await laptop.boot();
+  await laptop.pass(600);
+  expect([laptop.counted, tab.page.heard, laptop.chrome.floor, laptop.chrome.now, laptop.chrome.marks]).toEqual([{}, [], [], [], []]);
+});
+
+test('the buttons: free time first, then fun, and a video is claimed alone', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  expect(told(tab)?.strip).toEqual({ time: '1 hr of fun left', buttons: ['for-school', 'finding-out'], claim: null });
+  await laptop.act({ what: 'press', button: 'finding-out' }, tab);
+  expect(told(tab)?.strip).toEqual({ time: '30 min free left', buttons: [], claim: { button: 'finding-out', words: null } });
+  await laptop.pass(35 * 60);
+  expect(laptop.counted).toEqual({ trust: 1800, fun: 300 });
+  expect(laptop.saved.unsent.at(-1)?.claimId).toBe(laptop.saved.claims[0]?.claim.id);
+
+  laptop.chrome.go(tab, video);
+  await laptop.look();
+  expect(told(tab)?.strip).toMatchObject({ buttons: ['for-school'], claim: null });
+  expect(await laptop.act({ what: 'press', button: 'finding-out' }, tab)).toContain('Error');
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  await laptop.act({ what: 'words', words: ' volcano poster ' }, tab);
+  const claim = laptop.saved.claims.at(-1)!;
+  expect(claim.claim).toMatchObject({ button: 'for-school', words: 'volcano poster', page: { url: 'https://www.youtube.com/watch' } });
+  await laptop.pass(120);
+  const before = laptop.counted['fun']!;
+  expect(laptop.counted['school']).toBeGreaterThan(110); // trust time has gone, and For school stays free
+  // Autoplay moves on by itself. The page's own rules never see that.
+  laptop.chrome.slip(tab, 'https://www.youtube.com/watch?v=next');
+  await laptop.look();
+  await laptop.pass(120);
+  expect(laptop.counted['fun']).toBeGreaterThan(before + 110);
+});
+test('a claim reaches back only as far as the page, and ends when it is left', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(homework);
+  await laptop.boot();
+  await laptop.pass(60);
+  laptop.chrome.go(tab, hamsters);
+  await laptop.look();
+  await laptop.pass(120);
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  const [claimed] = laptop.saved.claims;
+  expect([claimed!.claim.from, claimed!.claim.pressedAt]).toEqual(['2026-12-08T17:01:00.000Z', '2026-12-08T17:03:00.000Z']);
+  expect(laptop.counted).toMatchObject({ fun: 120 }); // a late press changes no count
+  laptop.chrome.go(tab, homework);
+  await laptop.look();
+  await laptop.pass(11 * 60);
+  expect(laptop.saved.claims[0]!.claim.finishedAt).toBe('2026-12-08T17:03:00.000Z');
+});
+test('free time running out is said before it becomes fun time', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'finding-out' }, tab);
+  await laptop.pass(21 * 60);
+  expect(said(tab)).toEqual(['About 10 min of free time left. After that this page uses fun time.']);
+});

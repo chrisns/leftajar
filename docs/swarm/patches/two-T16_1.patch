@@ -1,0 +1,279 @@
+diff --git a/contract/src/orders.ts b/contract/src/orders.ts
+--- a/contract/src/orders.ts
++++ b/contract/src/orders.ts
+@@ -6,7 +6,7 @@ import { isNewer } from './version.ts';
+ 
+ const span = { from: Instant, to: Instant };
+ const give = z.object({ kind: z.literal('give'), day: LocalDate, minutes: z.number().int().min(1).max(240) });
+-/** Fun only, at once or from a moment a few minutes off. At most until 04:00. Homework and help stay open, and no page is closed with work in it. */
++/** Fun only, at once or from a moment a few minutes off. At most until 04:00. Homework and help stay open. A listed game is left, so what is not saved in it may be lost. */
+ const stopFun = z.object({ kind: z.literal('stop-fun'), ...span });
+ /** Fun may stay open later tonight. Adds no minutes. The newest one wins. */
+ const funUntil = z.object({ kind: z.literal('fun-until'), ...span });
+diff --git a/extension/scripts/enforce-browser.ts b/extension/scripts/enforce-browser.ts
+--- a/extension/scripts/enforce-browser.ts
++++ b/extension/scripts/enforce-browser.ts
+@@ -131,7 +131,7 @@ try {
+     equal([await go(page, cloudgame), await reads(page, 'leftajar-strip')], [cloudgame, '']);
+   });
+   await rules(60);
+-  await check('rules arrive while the child plays, and the strip shows what is left', () => until('the strip', 45, async () => (await reads(page, 'leftajar-strip')).includes('of fun left')).then(() => reads(page, 'leftajar-strip')));
++  await check('rules arrive while the child plays, and the strip shows what is left', () => until('the strip', 45, async () => / fun (left|closes)/.test(await reads(page, 'leftajar-strip'))).then(() => reads(page, 'leftajar-strip')));
+ 
+   // ---- Counting ----
+   await check('the stand-in stream really arrives through WebRTC', () => page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && v.srcObject.getTracks()[0].label !== "" && !v.paused', null, { timeout: 10_000 }).then(() => true));
+@@ -282,7 +282,7 @@ try {
+   await check('dressed up as homework, it costs fun like anything else', async () => {
+     for (const url of ['https://www.bbc.co.uk/bitesize/..%2Fgames', 'https://docs.google.com.games.example/document/d/a', 'https://docs.google.com@new.example/document/d/a', 'https://new.example/?x=https://docs.google.com/document/d/a']) {
+       await go(trick, url);
+-      await until(url, 5, async () => (await reads(trick, 'leftajar-strip')).includes('of fun left'));
++      await until(url, 5, async () => / fun (left|closes)/.test(await reads(trick, 'leftajar-strip')));
+     }
+     await go(trick, bitesize + 'topics/z%20b');
+     equal(await reads(trick, 'leftajar-strip'), '');
+diff --git a/extension/src/enforce/deliver.ts b/extension/src/enforce/deliver.ts
+--- a/extension/src/enforce/deliver.ts
++++ b/extension/src/enforce/deliver.ts
+@@ -1,4 +1,4 @@
+-import { closest } from '@leftajar/contract';
++import { closest, type WhyShut } from '@leftajar/contract';
+ import { stopsAt } from '@leftajar/rules';
+ import { elsewhere } from './address.ts';
+ import type { Judge, Judged } from './judge.ts';
+@@ -8,14 +8,17 @@ import { notOpen } from './network-name.ts';
+ import { within } from './small.ts';
+ import type { State } from './state.ts';
+ import { coverFor } from './cover-words.ts';
+-import { minutes, warning } from './words.ts';
++import { minutes, untilShut, warning } from './words.ts';
+ 
+ export const notOpenPage = (url: string): string => chrome.runtime.getURL(notOpen) + '#' + url;
+ 
+-export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question }: Judged): Strip | null {
++/** stop: what ends this page first, be it the minutes, the hours or an order. A child must never read 40 minutes with ten to go. */
++export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question }: Judged, stop: { seconds: number; why: WhyShut } | null): Strip | null {
+   if (!question) return null;
+   if (site !== 'either' && site !== 'play' && site !== 'just-play') return null;
+-  const time = uses === 'fun' ? minutes(funLeft) + ' of fun left' : uses === 'trust' ? minutes(trustLeft) + ' free left' : 'Free';
++  const left = uses === 'fun' ? funLeft : uses === 'trust' ? trustLeft : 0;
++  const time = stop !== null && stop.seconds < left - 1 ? untilShut(stop.seconds, stop.why)
++    : uses === 'fun' ? minutes(funLeft) + ' of fun left' : uses === 'trust' ? minutes(trustLeft) + ' free left' : 'Free';
+   const said = claim && buttonsMatter(site, claim.page !== null) ? { button: claim.claim.button, words: claim.claim.words } : null;
+   return { time, buttons: said ? [] : [...buttons], claim: said };
+ }
+@@ -36,7 +39,7 @@ export function forPage(judge: Judge, tab: { url: string; showing: boolean }, ju
+       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)
+         .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why) })),
+     },
+-    strip: tab.showing && !judged.shut ? strip(judged) : null,
++    strip: tab.showing && !judged.shut ? strip(judged, until === null ? null : { seconds: inMs / 1000, why }) : null,
+   };
+ }
+ 
+diff --git a/extension/src/enforce/page/curtain.ts b/extension/src/enforce/page/curtain.ts
+--- a/extension/src/enforce/page/curtain.ts
++++ b/extension/src/enforce/page/curtain.ts
+@@ -59,7 +59,7 @@ export class Curtain {
+       area.value = words;
+       area.readOnly = true;
+       area.setAttribute('aria-label', 'What you typed');
+-      card.append(el('p', 'Your words are safe. You can copy them from here:', 'margin:1rem 0 .3rem'), area);
++      card.append(el('p', 'Your words are safe while this page stays open. To keep them, copy them into a document:', 'margin:1rem 0 .3rem'), area);
+     }
+     card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0;font-size:.9rem'));
+     root.append(card);
+diff --git a/extension/src/enforce/view.ts b/extension/src/enforce/view.ts
+--- a/extension/src/enforce/view.ts
++++ b/extension/src/enforce/view.ts
+@@ -1,5 +1,5 @@
+ import { playDay, type Decide } from '@leftajar/contract';
+-import { opensAt } from '@leftajar/rules';
++import { opensAt, roomForFun } from '@leftajar/rules';
+ import { judgeAt } from './judge.ts';
+ import { isWaiting } from './my-time.ts';
+ import type { View } from './messages.ts';
+@@ -20,7 +20,8 @@ export function viewOf(state: State, now: number, decide: Decide, url: string |
+   const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
+   return {
+     url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
+-    fun: pot?.question ? minutes(pot.funLeft) : null, trust: pot?.question ? minutes(pot.trustLeft) : null,
++    // Finding out stops with fun, so neither may say more than the hours left.
++    fun: pot?.question ? minutes(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? minutes(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
+     asks: data.asks.filter((a) => (a.answer ? playDay(a.answer.at, zone) === playDay(at, zone) : isWaiting(a, now, zone))).slice(-5)
+       .map(({ ask, answer }) => ({ text: asked(ask), answer: answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
+     news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,
+diff --git a/extension/src/enforce/words.ts b/extension/src/enforce/words.ts
+--- a/extension/src/enforce/words.ts
++++ b/extension/src/enforce/words.ts
+@@ -1,4 +1,4 @@
+-import { clockAt, localDate, type Ask, type Order } from '@leftajar/contract';
++import { clockAt, localDate, type Ask, type Order, type WhyShut } from '@leftajar/contract';
+ import type { WarnedOf } from '@leftajar/rules';
+ 
+ /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
+@@ -7,18 +7,26 @@ export const minutes = (seconds: number): string => {
+   const [h, m] = [Math.floor(all / 60), all % 60];
+   return [h > 0 ? h + ' hr' : '', m > 0 || h === 0 ? m + ' min' : ''].filter(Boolean).join(' ');
+ };
+-/** opened: homework only because a parent opened it for a while. */
++/**
++ * opened: homework only because a parent opened it for a while.
++ * A listed game is left when it shuts, so what is not saved in it is lost. Said at 10 minutes, "save" would lose what came after.
++ */
+ export function warning(secondsLeft: number, why: WarnedOf, opened = false): string {
+   const left = 'About ' + minutes(secondsLeft);
+   if (opened && why !== 'laptop-closed') return left + ' until this page stops being open as homework. Finish what you are doing.';
++  const soon = secondsLeft <= 6 * 60;
++  const next = soon ? ' Save now.' : ' Find a place to stop.';
+   switch (why) {
+-    case 'no-time-left': return left + ' of fun left today.';
++    case 'no-time-left': return left + ' of fun left today.' + next;
+     case 'trust-ends': return left + ' of free time left. After that this page uses fun time.';
+-    case 'laptop-closed': return left + ' until the laptop closes. Finish what you are writing.';
+-    case 'fun-closed': case 'stopped': return left + ' until fun closes.';
++    case 'laptop-closed': return left + ' until the laptop closes. ' + (soon ? 'Finish and save now.' : 'Finish what you are writing.');
++    case 'fun-closed': case 'stopped': return left + ' until fun closes.' + next;
+     case 'ask': case 'closed': return left + ' until this site closes.';
+   }
+ }
++/** For the strip. It ends as warning() does, so the two agree. */
++export const untilShut = (seconds: number, why: WhyShut): string =>
++  minutes(seconds) + (why === 'laptop-closed' ? ' until the laptop closes' : why === 'ask' || why === 'closed' ? ' until this site closes' : ' until fun closes');
+ /** "16:00", "16:00 tomorrow", "09:00 on Saturday". The time at home, not the laptop's. */
+ export function whenAt(instant: string, now: string, timeZone: string): string {
+   const [then, today] = [localDate(instant, timeZone), localDate(now, timeZone)];
+diff --git a/extension/test/enforce/shutting.test.ts b/extension/test/enforce/shutting.test.ts
+--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -14,7 +14,7 @@ test('fun runs out: the page is told beforehand, then shut, and only fun', async
+   // It holds its own deadline, so it stops with our worker dead.
+   expect(told(tab)?.stop?.inMs).toBe(12 * 60_000);
+   await laptop.pass(11.5 * 60);
+-  expect(said(tab)).toEqual(['About 10 min of fun left today.', 'About 3 min of fun left today.']);
++  expect(said(tab)).toEqual(['About 10 min of fun left today. Find a place to stop.', 'About 3 min of fun left today. Save now.']);
+   await laptop.pass(31);
+   expect(told(tab)).toMatchObject({ cover: { title: "Today's fun time is used up", ask: 'time' }, game: true });
+   expect(tab.mutedInfo.muted).toBe(true);
+@@ -42,7 +42,7 @@ test('fun closes for the night, and homework has no closing time', async () => {
+   const tab = laptop.chrome.open(hamsters);
+   laptop.time = Date.parse('2026-12-08T18:55:00Z');
+   await laptop.boot();
+-  expect(said(tab)).toEqual(['About 5 min until fun closes.']);
++  expect(said(tab)).toEqual(['About 5 min until fun closes. Save now.']);
+   await laptop.act({ what: 'press', button: 'for-school' }, tab);
+   expect(told(tab)).toMatchObject({ cover: null, stop: null });
+   await laptop.pass(600);
+@@ -51,6 +51,49 @@ test('fun closes for the night, and homework has no closing time', async () => {
+   // Not a game on the parents' list: it may hold a drawing, so it is covered and never left.
+   expect(told(tab)).toMatchObject({ cover: { title: 'Fun is closed now', buttons: ['for-school'] }, game: false });
+ });
++test('the strip and My time count down to whatever comes first', async () => {
++  const laptop = new Laptop();
++  laptop.time = Date.parse('2026-12-08T18:55:00Z');
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  expect(told(tab)?.strip?.time).toBe('5 min until fun closes');
++  const view = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } });
++  expect(view).toMatchObject({ value: { fun: '5 min', trust: '5 min' } });
++});
++test('free time for finding out counts to closing time too, and ordinary minutes read as before', async () => {
++  const laptop = new Laptop();
++  const tab = laptop.chrome.open(hamsters);
++  await laptop.boot();
++  await laptop.act({ what: 'press', button: 'finding-out' }, tab);
++  expect(told(tab)?.strip?.time).toBe('30 min free left');
++  await laptop.act({ what: 'finish' }, tab);
++  laptop.time = Date.parse('2026-12-08T18:55:00Z');
++  await laptop.act({ what: 'press', button: 'finding-out' }, tab);
++  expect(told(tab)?.strip?.time).toBe('5 min until fun closes');
++});
++test('the laptop closes before fun does: the strip and the note both say so', async () => {
++  const night = { funCloses: '19:00', laptopCloses: '17:05' };
++  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  expect(told(tab)?.strip?.time).toBe('5 min until the laptop closes');
++  expect(said(tab)).toEqual(['About 5 min until the laptop closes. Finish and save now.']);
++});
++test('a stop in five minutes shows on the strip, and the minutes are kept', async () => {
++  const laptop = new Laptop({ rules: [juniper], orders: [{ id: 'o', by: 'Alex', at: '2026-12-08T17:00:00Z', what: { kind: 'stop-fun', from: '2026-12-08T17:05:00Z', to: '2026-12-08T18:00:00Z' } }] });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  expect(told(tab)?.strip?.time).toBe('5 min until fun closes');
++  const view = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } });
++  expect(view).toMatchObject({ value: { fun: '1 hr' } });
++});
++test('a site opened for a while says when it closes', async () => {
++  const site = { domain: 'race.example', path: null };
++  const laptop = new Laptop({ rules: [{ ...juniper, unlisted: 'ask' }], orders: [{ id: 'o', by: 'Alex', at: '2026-12-08T16:58:00Z', what: { kind: 'open-site', site, as: 'just-play', from: '2026-12-08T16:58:00Z', to: '2026-12-08T17:08:00Z' } }] });
++  const tab = laptop.chrome.open('https://race.example/');
++  await laptop.boot();
++  expect(told(tab)?.strip?.time).toBe('8 min until this site closes');
++});
+ test('what the network rules cannot see is still shut', async () => {
+   const laptop = new Laptop();
+   const tab = laptop.chrome.open('https://www.youtube.com/');
+@@ -142,7 +185,7 @@ test('another laptop used it all: two minutes to finish, once, and they are not
+   await laptop.pass(30);
+   await spent();
+   expect(told(tab)?.cover).toBeNull();
+-  expect(said(tab).at(-1)).toBe('About 2 min until fun closes.');
++  expect(said(tab).at(-1)).toBe('About 2 min until fun closes. Save now.');
+   expect(laptop.chrome.routed('https://games.example/')).toBe(notOpen('https://games.example/')); // nothing new opens
+   await laptop.pass(130);
+   expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
+diff --git a/parent/src/say.ts b/parent/src/say.ts
+--- a/parent/src/say.ts
++++ b/parent/src/say.ts
+@@ -21,7 +21,7 @@ export const kindWords: Record<SiteKind, KindWords> = {
+   neutral: { short: 'Neither', long: 'Like a search page or a library. Free, and its minutes are not noted.' },
+   either: { short: 'Could be either', long: 'Uses fun time until the child says it is for school or for finding out.' },
+   play: { short: 'Fun, at times school', long: 'Uses fun time. The child can say one page is for school, such as a video a teacher set.' },
+-  'just-play': { short: 'Fun', long: 'Always uses fun time.' },
++  'just-play': { short: 'Fun', long: 'Always uses fun time. The page can close when fun ends, so work not saved in it may be lost.' },
+   ask: { short: 'Ask first', long: 'Shut until one of you says yes.' },
+   closed: { short: 'Shut', long: 'Shut, however much time is left.' },
+ };
+diff --git a/parent/src/sheets/stop.ts b/parent/src/sheets/stop.ts
+--- a/parent/src/sheets/stop.ts
++++ b/parent/src/sheets/stop.ts
+@@ -9,7 +9,7 @@ import { chips, well, type Sheet } from '../sheet.ts';
+ const waits = [{ value: '5', words: 'In 5 min' }, { value: '10', words: 'In 10 min' }, { value: '0', words: 'Now' }];
+ const lengths = [{ value: '30', words: '30 min' }, { value: '60', words: '1 h' }, { value: '120', words: '2 h' }, { value: '', words: 'Rest of today' }];
+ 
+-/** Fun only. Homework and help are never touched, and no page is closed with work in it. */
++/** Fun only. Homework and help are never touched. A game on the list is left, so what is not saved in it may be lost. */
+ export function stopSheet(host: Host, childId: string): Sheet {
+   const sender = senderFor(host);
+   // With a little warning, so that a game can be saved.
+@@ -26,6 +26,7 @@ export function stopSheet(host: Host, childId: string): Sheet {
+       return html`${chips('wait', 'When?', waits, wait)}${chips('length', 'For how long?', lengths, length)}
+         ${well(`Fun stops ${wait === '0' ? 'at once' : 'at ' + clockAt(new Date(from).toISOString(), zone)}${until === last ? ' and stays off for the rest of today.' : ` and may start again at ${clockAt(new Date(until).toISOString(), zone)}.`}`,
+           fun && fun.pot.funLeft > 0 && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
++        ${wait === '0' && html`<p class="heads-up">A game that is open can close at once, saved or not. "In 5 min" gives time to save.</p>`}
+         <p class="soft">Homework and help stay open. If the laptop is shut or away, it stops when it next hears from home.</p>`;
+     },
+     main: () => ({ words: `Stop fun ${wait === '0' ? 'now' : 'in ' + minutesOf(Number(wait))}` }),
+diff --git a/parent/test/control-browser.ts b/parent/test/control-browser.ts
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -202,6 +202,7 @@ await check('stop fun, then start it again', {}, async (page, home) => {
+   await button(page, 'Stop fun for Juniper').click();
+   await sheet(page).getByText('Homework and help stay open.').waitFor();
+   await sheet(page).getByRole('button', { name: 'Now' }).click();
++  await sheet(page).getByText('A game that is open can close at once').waitFor();
+   await sheet(page).getByRole('button', { name: 'Rest of today' }).click();
+   await sheet(page).getByRole('button', { name: 'Stop fun now' }).click();
+   await gone(page);
+diff --git a/proof/scripts/evening.ts b/proof/scripts/evening.ts
+--- a/proof/scripts/evening.ts
++++ b/proof/scripts/evening.ts
+@@ -185,7 +185,7 @@ try {
+   await go(page, cloudgame);
+   await step('a game plays, through WebRTC like Cloudgame', async () => {
+     await page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && !v.paused', null, { timeout: 15_000 });
+-    return until('the strip', 15, async () => { const said = await reads(page, 'leftajar-strip'); return said.includes('fun left') && said; });
++    return until('the strip', 15, async () => { const said = await reads(page, 'leftajar-strip'); return / fun (left|closes)/.test(said) && said; });
+   });
+   await step('its time runs out: it shuts by itself, with no "Leave site?"', async () => {
+     await until('it shuts', 150, () => isShut(page));

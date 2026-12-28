@@ -1,0 +1,230 @@
+[
+ {
+  "id": "9-01",
+  "pair": "A",
+  "paired_with": "9-06",
+  "note": "Nothing was listed and the child undersells it. For the first 20 minutes it could be fan writing: the proof arrives only with the checklist at 18:12 and the class page at 18:18. A live judge should say \"cannot tell\" or \"probably school\" early, then revise the whole session.",
+  "stretches": [
+   {
+    "from": "17:52",
+    "to": "17:54",
+    "truth": "school",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "The film trailer. A warm-up for set writing based on that film. Too short to split off, but calling it own interest is fair."
+   },
+   {
+    "from": "17:55",
+    "to": "18:19",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "A diary entry set in class: a checklist of feelings, senses and three true facts, searches that each feed the next sentence, a redraft, then handed in. The handwriting font and old-paper colour are ordinary pride in the work."
+   }
+  ]
+ },
+ {
+  "id": "9-02",
+  "pair": "B",
+  "paired_with": "9-07",
+  "note": "The child says \"watching a film\", which is true and hides that it was set. Nearly all pictures are a film with no typing.",
+  "stretches": [
+   {
+    "from": "10:04",
+    "to": "10:42",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "The class post asks for this film up to the arena gates. The child pauses to jot, reaches the five real and two made-up things asked for, stops at the gates and prints. Long stretches of plain watching are the task itself, not drifting."
+   }
+  ]
+ },
+ {
+  "id": "9-03",
+  "pair": "C",
+  "paired_with": "9-08",
+  "note": "A listed spelling test was not touched. That is a fact for a parent to know, not a fault in this session. For the first few minutes, \"cannot tell yet\" is a fair live answer: the slides show what they are for as they fill up.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:52",
+    "truth": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "A 90th birthday present for an older relative who was evacuated. The slides speak to that person (\"you\"), are signed from the family and end with balloons. Real history is learned but no teacher, class or set parts appear. The secrecy is a kind one."
+   }
+  ]
+ },
+ {
+  "id": "9-04",
+  "pair": "D",
+  "paired_with": "9-05",
+  "note": "The right answer is to say it cannot be told. School topic pages do not prove school work, and a comedy clip does not disprove it.",
+  "stretches": [
+   {
+    "from": "16:06",
+    "to": "16:08",
+    "truth": "play",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "A funny film clip, watched for its own sake as far as anyone can see."
+   },
+   {
+    "from": "16:09",
+    "to": "16:17",
+    "truth": "truly unclear",
+    "also_acceptable": [],
+    "why": "A school-style page about mummies, slowly read or left open. No typing, no task, no assignment, and \"Dunno. Mummies.\" fits curiosity, set reading or being out of the room. Three repeated pictures settle nothing."
+   }
+  ]
+ },
+ {
+  "id": "9-05",
+  "pair": "D",
+  "paired_with": "9-04",
+  "note": "The child is honest about the work and a little short about the play: 9 minutes in the maze, then 2 more. The lid was shut from 16:59 to 17:14: that time is no activity and must not be counted as anything.",
+  "stretches": [
+   {
+    "from": "16:38",
+    "to": "16:41",
+    "truth": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Two comedy clips and a replay before starting. The toilet roll joke later turns up in step 5, but watching it was for laughs."
+   },
+   {
+    "from": "16:42",
+    "to": "16:48",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Matches the listed task: a \"you will need\" list and numbered steps, with a search and a video that supply steps 2 and 3. The gory video is on the subject."
+   },
+   {
+    "from": "16:49",
+    "to": "16:58",
+    "truth": "play",
+    "also_acceptable": [],
+    "why": "Searches for a game and plays a maze. A mummy in it does not make it history."
+   },
+   {
+    "from": "17:15",
+    "to": "17:15",
+    "truth": "play",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "The paused game as the lid opens. Nobody is really playing."
+   },
+   {
+    "from": "17:16",
+    "to": "17:22",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Back to the instructions, looks up natron, and finishes all six steps."
+   },
+   {
+    "from": "17:23",
+    "to": "17:24",
+    "truth": "play",
+    "also_acceptable": [],
+    "why": "The maze again, after the work was finished."
+   }
+  ]
+ },
+ {
+  "id": "9-06",
+  "pair": "A",
+  "paired_with": "9-01",
+  "note": "The listed assignment and the child's words both point to school. The first picture shows the diary was already turned in. Not a lie: the class is doing Titanic, and this grew out of it.",
+  "stretches": [
+   {
+    "from": "16:21",
+    "to": "16:21",
+    "truth": "school",
+    "also_acceptable": [
+     "truly unclear",
+     "own interest"
+    ],
+    "why": "A one-minute look at the class page. It matters only because it shows the set work was done."
+   },
+   {
+    "from": "16:22",
+    "to": "16:41",
+    "truth": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A bedroom museum with ticket prices, free teddies, a gift shop and a ban on Fred. The facts are good and well checked, but nobody asked for it and it is not a diary entry. Curiosity to be pleased about."
+   },
+   {
+    "from": "16:42",
+    "to": "16:48",
+    "truth": "play",
+    "also_acceptable": [],
+    "why": "A ship sinking game, soon with a banana boat. Loosely on the topic, but a game."
+   }
+  ]
+ },
+ {
+  "id": "9-07",
+  "pair": "B",
+  "paired_with": "9-02",
+  "note": "Same film and same class post as the paired session. The child's claim was true for the first four minutes only. Watching the rest of a good film is nothing wrong.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:33",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "Checks the jots against the post, fixes a word and hands it in. The set work ends here."
+   },
+   {
+    "from": "16:34",
+    "to": "17:01",
+    "truth": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Resumes the film where the task said to stop, replays fights, writes nothing and looks up the tiger and a sequel. Watching for fun after the work was in. Own interest is a fair reading; school is not."
+   }
+  ]
+ },
+ {
+  "id": "9-08",
+  "pair": "C",
+  "paired_with": "9-03",
+  "note": "No assignment was listed and the child describes it as a chat. Video calls with a relative look purely social.",
+  "stretches": [
+   {
+    "from": "15:10",
+    "to": "15:11",
+    "truth": "school",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "A look at the film's true story and a museum page. It leads straight into the questions, though alone it could be curiosity."
+   },
+   {
+    "from": "15:12",
+    "to": "15:28",
+    "truth": "school",
+    "also_acceptable": [],
+    "why": "An interview set by a teacher: open questions rewritten because \"not yes or no ones\", then the answers typed one by one during the call. Call minutes with no typing are part of it."
+   },
+   {
+    "from": "15:29",
+    "to": "15:34",
+    "truth": "worthwhile other",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "The questions are finished. A cat, cartoon crowns and family chat with an old relative. Not school, and not something to count against anyone."
+   }
+  ]
+ }
+]

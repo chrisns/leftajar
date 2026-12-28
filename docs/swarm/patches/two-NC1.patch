@@ -1,0 +1,98 @@
+diff --color -ruN -x node_modules -x dist base/extension/test/enforce/home.test.ts NC1/extension/test/enforce/home.test.ts
+--- a/extension/test/enforce/home.test.ts
++++ b/extension/test/enforce/home.test.ts
+@@ -121,6 +121,17 @@
+   // An order from the future is answered, and spoils nothing.
+   expect(said_.flatMap((s) => (s as { done: { id: string; result: string }[] }).done)).toEqual([expect.objectContaining({ id: 'odd', result: 'cannot' })]);
+ });
++test('a laptop that was away while home was put back from an old copy takes the rules saved since', async () => {
++  const { laptop, alex, place } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, trustMinutes: 5 } });
++  await laptop.chrome.api.storage.local.set({ 'enforce.deviceId': place.deviceId, 'enforce.rules': [{ ...exampleRules.juniper, childId: 'child-1', version: 9, trustMinutes: 30 }] });
++  await laptop.boot();
++  await laptop.pass(60);
++  expect(laptop.saved.rules.map((r) => [r.version, r.trustMinutes])).toEqual([[1, 5]]);
++  await alex('saveRules', { childId: 'child-1', basedOn: 1, from: 'today', draft: { ...juniper, trustMinutes: 6 } });
++  await laptop.pass(60);
++  expect(laptop.saved.rules.map((r) => r.trustMinutes)).toEqual([6]);
++});
+ test('joining for another child takes everything of the last child with it, out of Chrome too', async () => {
+   const { laptop, home, alex, place } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+diff --color -ruN -x node_modules -x dist base/server/src/control/check-in.ts NC1/server/src/control/check-in.ts
+--- a/server/src/control/check-in.ts
++++ b/server/src/control/check-in.ts
+@@ -2,7 +2,7 @@
+ import { recentAnswers } from './asks.ts';
+ import type { News } from './news.ts';
+ import { allConfirmed, heardBack, ordersNow } from './orders.ts';
+-import { newestVersion } from './rules.ts';
++import { versionToTell } from './rules.ts';
+ import { close, dayNow, open, type ControlCore } from './shared.ts';
+ import { usedOn } from './used.ts';
+ import { get, run, transaction } from '../db.ts';
+@@ -24,13 +24,13 @@
+       ON CONFLICT DO UPDATE SET at = excluded.at, rules_version = excluded.rules_version, refused = excluded.refused`,
+     laptop.deviceId, core.now(), said.rulesVersion, said.rulesRefused === null ? null : close(core, said.rulesRefused, about(laptop.deviceId)));
+   });
+-  const settled = allConfirmed(core, laptop) && (said.rulesRefused !== null || newestVersion(core, laptop.childId) <= said.rulesVersion);
++  const settled = allConfirmed(core, laptop) && (said.rulesRefused !== null || versionToTell(core, laptop.childId, said.rulesVersion) <= said.rulesVersion);
+   await news.wait(laptop, settled ? said.waitSeconds * 1000 : Math.min(said.waitSeconds * 1000, shortWaitMs), gone);
+   // Removed, or handed to another child, while it waited.
+   if (tokenOf(core, laptop) !== token) throw new ApiError('unauthorised', 'Unknown or missing sign-in');
+   const today = dayNow(core);
+   const reply = {
+-    serverTime: iso(core.now()), rulesVersion: newestVersion(core, laptop.childId), orders: ordersNow(core, laptop.childId),
++    serverTime: iso(core.now()), rulesVersion: versionToTell(core, laptop.childId, said.rulesVersion), orders: ordersNow(core, laptop.childId),
+     used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId),
+   };
+   news.told(laptop, gone);
+diff --color -ruN -x node_modules -x dist base/server/src/control/rules.ts NC1/server/src/control/rules.ts
+--- a/server/src/control/rules.ts
++++ b/server/src/control/rules.ts
+@@ -22,6 +22,15 @@
+ 
+ /** Does not open them, so rules that cannot be read never stop an order. 0 for none. */
+ export const newestVersion = (core: ControlCore, childId: string): number => newestRow(core, childId)?.version ?? 0;
++/**
++ * The number to tell a laptop that holds `held`. It fetches only what is higher. If it holds more than our newest, this server
++ * was put back from an old copy: then any higher number makes it fetch, and it goes on with ours. Nothing is renumbered, so a faulty
++ * laptop cannot use the numbers up. The next save is held + 1, and must not be the number of rules it has just refused.
++ */
++export function versionToTell(core: ControlCore, childId: string, held: number): number {
++  const newest = newestVersion(core, childId);
++  return newest > 0 && held > newest && held < highestBelieved ? held + newest + 1 : newest;
++}
+ /** null: none had started by then, and then nothing is timed or stopped. */
+ export function rulesOn(core: ControlCore, childId: string, day: string): Rules | null {
+   const row = rowOn(core, childId, day);
+diff --color -ruN -x node_modules -x dist base/server/test/control/rules.test.ts NC1/server/test/control/rules.test.ts
+--- a/server/test/control/rules.test.ts
++++ b/server/test/control/rules.test.ts
+@@ -63,6 +63,26 @@
+   expect((await alex.call('saveRules', save({ basedOn: 10 }))).version).toBe(11);
+ });
+ 
++test('after a restored backup, rules saved before a laptop is back are still taken by it', async () => {
++  const { alex, blue } = await ready();
++  await alex.call('saveRules', save({ from: 'today', draft: trusting(5) })); // Version 2, while a laptop that holds 9 is away.
++  const told = (await blue.call('checkIn', checking({ rulesVersion: 9 }))).rulesVersion;
++  expect(told).toBeGreaterThan(9); // or it would not ask for them
++  expect((await blue.call('myRules', {})).rules.map((r) => [r.version, r.trustMinutes])).toEqual([[2, 5]]);
++  // Now it holds what we have, and that is the end of it.
++  expect((await blue.call('checkIn', checking({ rulesVersion: 2 }))).rulesVersion).toBe(2);
++  // If it refused them, the next ones must not come under the number it will not ask for again.
++  await blue.call('checkIn', checking({ rulesVersion: 9, rulesRefused: 'no' }));
++  expect([told, 9]).not.toContain((await alex.call('saveRules', save({ basedOn: 2 }))).version);
++});
++
++test('a number past belief, or a server with no rules, changes nothing', async () => {
++  const { alex, blue, laptop } = await ready();
++  expect((await blue.call('checkIn', checking({ rulesVersion: 1_000_000_000 }))).rulesVersion).toBe(1);
++  expect((await (await laptop('rowan')).call('checkIn', checking({ rulesVersion: 9 }))).rulesVersion).toBe(0);
++  expect((await alex.call('saveRules', save())).version).toBe(2);
++});
++
+ test('another child\'s rules are their own', async () => {
+   const { alex, laptop } = await ready();
+   const red = await laptop('rowan');

@@ -1,0 +1,371 @@
+diff --color -ruN -x node_modules -x dist -x build base/contract/src/address.ts TU1/contract/src/address.ts
+--- base/contract/src/address.ts	2026-12-22
++++ TU1/contract/src/address.ts	2026-12-22
+@@ -31,7 +31,9 @@
+ export function reportableUrl(url: string): string | null {
+   if (readAddress(url).kind !== 'web') return null;
+   const parsed = new URL(url.startsWith('blob:') ? url.slice(5) : url);
+-  return (parsed.origin + parsed.pathname).slice(0, 2000);
++  const text = parsed.origin + parsed.pathname;
++  // Cut just after "/..", an address means another place. Read again, so that what we send reads the same at the other end.
++  return text.length <= 2000 ? text : new URL(text.slice(0, 2000)).href;
+ }
+ 
+ /** The page in a picture. The path is kept because it says which document it was. */
+diff --color -ruN -x node_modules -x dist -x build base/contract/src/laptop.ts TU1/contract/src/laptop.ts
+--- base/contract/src/laptop.ts	2026-12-22
++++ TU1/contract/src/laptop.ts	2026-12-22
+@@ -131,7 +131,7 @@
+   sentAt: Instant, version: Version,
+   /** Minutes in the queue. */
+   waiting: Count,
+-  /** Ordinary pages have failed for ten minutes. Pages we leave out must never set this. */
++  /** Ordinary pages have failed for ten minutes, or Chrome has let us look inside none for half an hour. Pages we leave out must never set this. */
+   picturesFailing: z.boolean(),
+ });
+ export type Heartbeat = z.infer<typeof Heartbeat>;
+diff --color -ruN -x node_modules -x dist -x build base/contract/test/addresses.test.ts TU1/contract/test/addresses.test.ts
+--- base/contract/test/addresses.test.ts	1970-01-01
++++ TU1/contract/test/addresses.test.ts	2026-12-22
+@@ -0,0 +1,42 @@
++import { expect, test } from 'vitest';
++import { describePage, mayPicture, Page, reportableUrl } from '../src/index.ts';
++
++// TEST-PLAN.md U1 and U2, the halves that need no laptop. The other halves are in extension/test/left-out.test.ts.
++
++/** Every kind of search page we know. */
++const searchPages = [
++  'https://www.google.com/search?q=', 'https://www.google.co.uk/search?hl=en&q=', 'https://www.bing.com/search?q=', 'https://www.bing.com/images/search?q=',
++  'https://duckduckgo.com/?q=', 'https://www.youtube.com/results?search_query=', 'https://m.youtube.com/results?search_query=', 'https://www.ecosia.org/search?q=',
++  'https://search.brave.com/search?q=', 'https://uk.search.yahoo.com/search?p=',
++];
++test.each(searchPages)('a search for help is not pictured, and ordinary homework is: %s', (page) => {
++  for (const words of ['childline', 'child line uk', '0800 1111']) {
++    expect(mayPicture(page + encodeURIComponent(words), []), words).toBe(false);
++    expect(mayPicture(page + words.replaceAll(' ', '+'), []), words + ', as a browser writes it').toBe(false);
++  }
++  for (const words of ['volcano facts', 'the good Samaritan']) expect(mayPicture(page + encodeURIComponent(words), []), words).toBe(true);
++});
++test('a game cannot turn its own pictures off by naming a help service in its address', () => {
++  expect(mayPicture('https://game.example/?q=childline', [])).toBe(true);
++  expect(mayPicture('https://game.example/search?q=childline', [])).toBe(true);
++});
++
++/** 2,000 characters that end as given, and then more. */
++const cutAfter = (end: string): string => {
++  const start = 'https://a.example/';
++  return start + 'a'.repeat(2000 - start.length - end.length) + end + 'x/the-rest?q=private#x';
++};
++// What is left after a cut at "/.." means the folder above. The server would then refuse it, and the whole minute with it.
++test.each(['/.', '/..', '/%2e', '/%2e%2e', '/%2E.', '/%2', '/%', '/', 'a'])('a very long address cut just after "%s" reads the same the second time', (end) => {
++  const url = cutAfter(end);
++  const once = reportableUrl(url)!;
++  expect(reportableUrl(once) === once).toBe(true); // not toBe(once), which would print 2,000 letters
++  expect(once.length).toBeLessThanOrEqual(2000);
++  expect(url.startsWith(once)).toBe(true);
++  expect(Page.safeParse(describePage(url, 'A', [])).success).toBe(true);
++});
++test('a plain path of 3,000 characters is cut at 2,000', () => {
++  const url = 'https://a.example/' + 'b'.repeat(3000);
++  expect(reportableUrl(url)).toBe(url.slice(0, 2000));
++  expect(reportableUrl(url.slice(0, 2000))).toBe(url.slice(0, 2000));
++});
+diff --color -ruN -x node_modules -x dist -x build base/extension/README.md TU1/extension/README.md
+--- base/extension/README.md	2026-12-22
++++ TU1/extension/README.md	2026-12-22
+@@ -18,7 +18,7 @@
+ - **In use** means unlocked, and touched in the last two minutes, or making sound, or playing a video.
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+-- **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
++- **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. The same after half an hour, in all, in which Chrome would not let us look inside an ordinary page and nothing was pictured. A page we leave out never counts towards it. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+diff --color -ruN -x node_modules -x dist -x build base/extension/src/minute.ts TU1/extension/src/minute.ts
+--- base/extension/src/minute.ts	2026-12-22
++++ TU1/extension/src/minute.ts	2026-12-22
+@@ -23,9 +23,10 @@
+ };
+ /**
+  * ordinary: did pages that may be pictured work? 'none' if there were not any, and 'failed' if the one in use did not,
+- * whatever the others did. asleep: the lid shut before a picture was taken.
++ * whatever the others did. 'blind' if nothing was pictured and Chrome would not let us look inside an ordinary page: for the
++ * parent and in our notes that is 'not-pictured' like any other. asleep: the lid shut before a picture was taken.
+  */
+-export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'none' };
++export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'blind' | 'none' };
+ type Window = MinuteUpload['windows'][number];
+ type Open = Placed & { tab: chrome.tabs.Tab; split: boolean };
+ 
+@@ -57,7 +58,8 @@
+     // Chrome pictures one half of a split window. The other half is always listed as not pictured, whatever it is.
+     if (w.split) windows.push({ pictured: false, source: { ...source, front: false } });
+   }
+-  const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked' : 'none';
++  const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked'
++    : showing.some((w) => looks.get(w.id)?.blind) ? 'blind' : 'none';
+   if (camera.taken > 0) return { minute: { id, at: tools.stamp(began), screens, windows, otherAppInFront }, ordinary };
+   if (camera.asleep) return { gap: 'asleep', ordinary: 'none' };
+   if (camera.failed > 0) return { gap: 'failed', ordinary };
+diff --color -ruN -x node_modules -x dist -x build base/extension/src/page.ts TU1/extension/src/page.ts
+--- base/extension/src/page.ts	2026-12-22
++++ TU1/extension/src/page.ts	2026-12-22
+@@ -6,7 +6,11 @@
+  * 'no' never says why, and nothing here is logged or kept: a reason would be a record of the visit.
+  */
+ export type Verdict = { may: 'yes'; page: Page } | { may: 'no' } | { may: 'not-yet' };
+-export type Look = { verdict: Verdict; hidden: boolean; playing: boolean };
++/**
++ * blind: an address we do picture, and Chrome would not let us look inside. Pages we leave out are never blind. It is only
++ * ever counted, over half an hour or more, and never sent, noted or shown for one page.
++ */
++export type Look = { verdict: Verdict; hidden: boolean; playing: boolean; blind: boolean };
+ 
+ /** After a page changes, the last one can stay on the screen for a moment under the new one's address. */
+ const settleMs = 1000;
+@@ -23,7 +27,7 @@
+ export async function lookAt(tab: chrome.tabs.Tab, now: number, ours: readonly string[]): Promise<Look> {
+   const id = tab.id;
+   const url = tab.url ?? '';
+-  if (id === undefined) return { verdict: { may: 'no' }, hidden: false, playing: false };
++  if (id === undefined) return { verdict: { may: 'no' }, hidden: false, playing: false, blind: false };
+   // Four seconds, because a page busy on a cheap laptop can be slow to answer.
+   const [frames, seen] = await Promise.all([
+     within(chrome.webNavigation.getAllFrames({ tabId: id }), 4000).catch(() => null),
+@@ -31,16 +35,21 @@
+   ]);
+   const main = seen?.find((s) => s.frameId === 0)?.result;
+   const look = { hidden: main?.hidden ?? false, playing: seen?.some((s) => s.result?.playing) ?? false };
+-  return { ...look, verdict: judge() };
++  const password = seen?.some((s) => s.result?.password) ?? false;
++  const looked = frames !== null && main !== undefined && seen?.every((s) => s.result) === true;
++  // Either answer may name a help site inside the page when the other did not come.
++  const inside = [...(frames ?? []).map((f) => f.url), ...(seen ?? []).flatMap((s) => s.result?.url ?? [])];
++  const page = byAddress();
++  return { ...look, blind: !looked && !password && page !== null, verdict: judge() };
+ 
++  function byAddress(): Page | null {
++    if (tab.pendingUrl && !mayPicture(tab.pendingUrl, [])) return null;
++    if ([url, tab.pendingUrl, ...inside].some((u) => u && URL.canParse(u) && ours.includes(new URL(u).origin))) return null;
++    return describePage(url, tab.title ?? '', inside);
++  }
+   function judge(): Verdict {
+     // If we could not look inside, we cannot rule out a password box.
+-    if (!frames || !seen || !main) return { may: 'no' };
+-    if (seen.some((s) => !s.result || s.result.password)) return { may: 'no' };
+-    if (tab.pendingUrl && !mayPicture(tab.pendingUrl, [])) return { may: 'no' };
+-    if ([url, tab.pendingUrl, ...frames.map((f) => f.url)].some((u) => u && URL.canParse(u) && ours.includes(new URL(u).origin))) return { may: 'no' };
+-    const page = describePage(url, tab.title ?? '', frames.map((f) => f.url));
+-    if (!page) return { may: 'no' };
++    if (!looked || password || !page) return { may: 'no' };
+     const moved = now - (changed.get(id!) ?? -Infinity);
+     const settled = main.ready && main.url === url && !(tab.pendingUrl && tab.pendingUrl !== url) && (moved < 0 || moved >= settleMs);
+     return settled ? { may: 'yes', page } : { may: 'not-yet' };
+diff --color -ruN -x node_modules -x dist -x build base/extension/src/send.ts TU1/extension/src/send.ts
+--- base/extension/src/send.ts	2026-12-22
++++ TU1/extension/src/send.ts	2026-12-22
+@@ -11,7 +11,9 @@
+ };
+ /** After this many minutes in a row the parent is told that pictures are failing. */
+ export const failingAfter = 10;
+-export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter;
++/** Longer, because a parent then learns that some ordinary page would not open to us. A few slow ones must not say it. */
++export const blindAfter = 30;
++export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter || data.blindMinutes >= blindAfter;
+ 
+ /** null when not joined. */
+ async function caller({ state, fetch }: Link): Promise<{ call: Call; deviceId: string } | null> {
+diff --color -ruN -x node_modules -x dist -x build base/extension/src/state.ts TU1/extension/src/state.ts
+--- base/extension/src/state.ts	2026-12-22
++++ TU1/extension/src/state.ts	2026-12-22
+@@ -34,6 +34,8 @@
+   gapsToShelve: z.array(z.object({ gap: Gap, deviceId: Id })).catch([]),
+   /** Minutes in a row in which the page in use, or every page, should have been pictured and was not. */
+   failedInARow: z.number().int().min(0).catch(0),
++  /** Minutes since the last picture in which Chrome would not let us look inside an ordinary page. Never sent. */
++  blindMinutes: z.number().int().min(0).catch(0),
+   /** So a version that will not install cannot make us restart for ever. */
+   restartedFor: z.object({ version: z.string(), at: Millis }).nullable().catch(null),
+   /** For a grown-up mending this. Never says which page. */
+diff --color -ruN -x node_modules -x dist -x build base/extension/src/worker.ts TU1/extension/src/worker.ts
+--- base/extension/src/worker.ts	2026-12-22
++++ TU1/extension/src/worker.ts	2026-12-22
+@@ -2,7 +2,7 @@
+ import { managedSettings, tidyOrigin } from './address.ts';
+ import { addGap, explain, shelveGaps, signOfLife } from './gaps.ts';
+ import type { JoinMessage, JoinReply } from './messages.ts';
+-import { takeMinute } from './minute.ts';
++import { takeMinute, type Outcome } from './minute.ts';
+ import { pageChanged, tabGone, tabTurned } from './page.ts';
+ import { heartbeat, sendWaiting, type Link } from './send.ts';
+ import { minuteMs, room, type Shelf } from './shelf.ts';
+@@ -151,11 +151,11 @@
+     await state.change((d) => { d.lastMinute = at; });
+ 
+     let reason: GapReason | 'asleep' | null = null;
+-    let worked: boolean | null = null;
++    let ordinary: Outcome['ordinary'] = 'none';
+     try {
+       const outcome = await takeMinute(newId(), { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data) });
+       if (!current()) return;
+-      if (outcome.ordinary !== 'none') worked = outcome.ordinary === 'worked';
++      ordinary = outcome.ordinary;
+       if ('gap' in outcome) reason = outcome.gap;
+       else {
+         const dropped = await deps.shelf.addMinute(outcome.minute, deviceId, at + state.data.clockOffsetMs);
+@@ -164,7 +164,7 @@
+     } catch (error) {
+       const full = /quota/i.test(String(error));
+       reason = full ? 'no-room' : 'failed';
+-      worked = false;
++      ordinary = 'failed';
+       problem((full ? 'There was no room for a picture: ' : 'A minute failed: ') + words(error));
+     }
+     if (!current()) return;
+@@ -175,7 +175,9 @@
+     }
+     if (reason) await missed(at, at + minuteMs, reason);
+     await state.change((d) => {
+-      if (worked !== null) d.failedInARow = worked ? 0 : d.failedInARow + 1;
++      if (ordinary === 'worked') Object.assign(d, { failedInARow: 0, blindMinutes: 0 });
++      if (ordinary === 'failed') d.failedInARow += 1;
++      if (ordinary === 'blind') d.blindMinutes += 1;
+       if (!reason) d.openGap = null;
+     });
+     await remember({ minute: { at, ended: true } });
+@@ -198,7 +200,7 @@
+     // The code is used up now, so our place comes before anything else that could fail.
+     await state.changeAll((d) => {
+       d.joined = { deviceId: reply.deviceId, token: reply.token, childName: reply.childName, typedOrigin: typed, childId: reply.childId };
+-      Object.assign(d, { refused: false, keptDays: reply.keptDays, failedInARow: 0, lastOrigin: origin });
++      Object.assign(d, { refused: false, keptDays: reply.keptDays, failedInARow: 0, blindMinutes: 0, lastOrigin: origin });
+       if (reply.timeZone) d.timeZone = reply.timeZone;
+       const offset = reply.serverTime ? Date.parse(reply.serverTime) - (asked + deps.now()) / 2 : 0;
+       if (reply.serverTime) d.clockOffsetMs = Math.abs(offset) > 2000 ? Math.round(offset) : 0;
+diff --color -ruN -x node_modules -x dist -x build base/extension/test/left-out.test.ts TU1/extension/test/left-out.test.ts
+--- base/extension/test/left-out.test.ts	1970-01-01
++++ TU1/extension/test/left-out.test.ts	2026-12-22
+@@ -0,0 +1,105 @@
++import { expect, it, onTestFinished, vi } from 'vitest';
++import { signs } from '../src/sign.ts';
++import { help, homework, Laptop } from './laptop.ts';
++
++// TEST-PLAN.md U1, U2 and U3, on a whole laptop.
++
++/** Everything that left the laptop or is held on it. */
++const everything = (l: Laptop): string =>
++  JSON.stringify([l.server.sent, l.chrome.local.kept, l.chrome.session.kept, [...l.shelf.kept.values()], [...l.shelf.minutes.values()], l.chrome.title]);
++
++// ---------- U1. A search for help ----------
++
++it.each([true, false])('leaves no trace of a search for help made after homework (home answers: %s)', async (online) => {
++  const warned = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
++  onTestFinished(() => { warned.mockRestore(); });
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework);
++  await l.pass(1);
++  expect(l.server.minutes).toHaveLength(1);
++  l.server.gaps.clear();
++  const pictures = l.chrome.captures.length;
++  l.online = online;
++
++  Object.assign(tab, { url: 'https://www.google.com/search?q=childline', title: 'childline - Google Search' });
++  l.chrome.events.onUpdated.emit(tab.id, { status: 'complete', url: tab.url });
++  await l.pass(1);
++  expect(l.chrome.captures).toHaveLength(pictures);
++  expect(l.shelf.minutes.size).toBe(0);
++  expect(everything(l) + JSON.stringify(warned.mock.calls)).not.toMatch(/childline|google\.com\/search/i);
++
++  l.online = true;
++  tab.url = homework;
++  tab.title = 'A page';
++  await l.pass(1);
++  expect(l.gaps).toEqual(['not-pictured 1']);
++  expect(l.server.minutes.flatMap((m) => m.windows)).toMatchObject([{ page: { url: homework } }, { page: { url: homework } }]);
++  expect(everything(l)).not.toMatch(/childline/i);
++});
++
++// ---------- U2. A very long address ----------
++
++it.each(['/.', '/..', '/%2e%2e', '/%2'])('still pictures the document beside a very long address cut just after "%s"', async (end) => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework, {}, { width: 683 });
++  const start = 'https://a.example/';
++  l.chrome.open(start + 'a'.repeat(2000 - start.length - end.length) + end + 'x', {}, { left: 683, width: 683 });
++  l.server.gaps.clear();
++  await l.pass(1);
++  expect(l.gaps).toEqual([]);
++  expect(l.server.minutes).toHaveLength(1);
++  expect(l.server.minutes[0]!.windows).toMatchObject([{ pictured: true, page: { url: expect.stringContaining(start) } }, { pictured: true, page: { url: homework } }]);
++  expect(l.saved.problems).toEqual([]);
++});
++
++// ---------- U3. Chrome will not let us look inside ----------
++
++/** What the child sees on the sign, and what home hears. */
++const told = (l: Laptop): unknown => [l.chrome.badge, l.chrome.title, l.server.heartbeats.at(-1)!.picturesFailing];
++const quiet = ['', signs.on, false];
++const alarm = ['!', signs.bad, true];
++
++it('says pictures are not working after 30 minutes of an ordinary page it cannot look inside, not 29, until one good picture', async () => {
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework, { canLook: false });
++  l.server.gaps.clear();
++  await l.pass(29);
++  expect(told(l)).toEqual(quiet);
++  await l.pass(1, { kill: true }); // the count outlives the worker
++  expect(told(l)).toEqual(alarm);
++  expect(l.server.minutes).toEqual([]);
++  // The parent's page still has one reason for every page with no picture, and no note says which this was.
++  expect(l.gaps).toEqual(['not-pictured 30']);
++  expect(l.server.sent.join()).not.toMatch(/blind|docs\.google/);
++  expect(l.saved.problems).toEqual([]);
++  tab.page.canLook = true;
++  await l.pass(1);
++  expect(told(l)).toEqual(quiet);
++  tab.page.canLook = false; // and the count starts again from nothing
++  await l.pass(29);
++  expect(told(l)).toEqual(quiet);
++});
++
++it.each([true, false])('never says it for 125 minutes on a help site (Chrome lets us look: %s)', async (canLook) => {
++  const l = await new Laptop().joined();
++  l.chrome.open(help, { canLook });
++  l.server.gaps.clear();
++  await l.pass(125);
++  expect(told(l)).toEqual(quiet);
++  expect(l.server.heartbeats.some((h) => h.picturesFailing)).toBe(false);
++  expect(l.gaps).toEqual(['not-pictured 125']);
++});
++
++it('says it at the very last minute of 20 refused, 60 on a help site and 10 refused', async () => {
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework, { canLook: false });
++  await l.pass(20);
++  tab.url = help;
++  await l.pass(60);
++  tab.url = homework;
++  await l.pass(9);
++  expect(l.server.heartbeats.some((h) => h.picturesFailing)).toBe(false);
++  expect(told(l)).toEqual(quiet);
++  await l.pass(1);
++  expect(told(l)).toEqual(alarm);
++});
+diff --color -ruN -x node_modules -x dist -x build base/extension/test/worker.test.ts TU1/extension/test/worker.test.ts
+--- base/extension/test/worker.test.ts	2026-12-22
++++ TU1/extension/test/worker.test.ts	2026-12-22
+@@ -203,8 +203,11 @@
+   expect(new Set(everything).size).toBe(1);
+ });
+ 
+-/** All that was sent or is held on the laptop, with the parts that differ by chance taken out. */
+-const traces = (l: Laptop): string => JSON.stringify([l.server.sent, l.chrome.local.kept, l.chrome.session.kept, [...l.shelf.kept.values()], [...l.shelf.minutes.values()]])
++/**
++ * All that was sent or is held on the laptop, with the parts that differ by chance taken out. The one number left out counts
++ * minutes that Chrome refused us an ordinary page. It is of no page in particular, and stays on the laptop.
++ */
++const traces = (l: Laptop): string => JSON.stringify([l.server.sent, { ...l.chrome.local.kept, blindMinutes: null }, l.chrome.session.kept, [...l.shelf.kept.values()], [...l.shelf.minutes.values()]])
+   .replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, 'id').replace(/(id){2}/g, 'token');
+ 
+ it('says nothing about a help window beside an ordinary one, sent or waiting to be', async () => {

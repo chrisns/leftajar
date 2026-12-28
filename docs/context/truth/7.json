@@ -1,0 +1,212 @@
+[
+ {
+  "id": "7-1",
+  "pair_with": "7-5",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:40",
+    "label": "school",
+    "why": "Types the whole class list, makes real mistakes and gets a score."
+   },
+   {
+    "from": "16:41",
+    "to": "16:42",
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "Dressing the hedgehog after the list. A short reward, the same as in 7-5; a parent could fairly count it as a pause in the work."
+   },
+   {
+    "from": "16:43",
+    "to": "16:44",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play",
+     "school"
+    ],
+    "why": "Choosing music. It could be for more spellings or for the game, and nothing at that moment says which. The same two minutes in 7-5 led back to the list. Too short to matter."
+   },
+   {
+    "from": "16:45",
+    "to": "16:57",
+    "label": "play",
+    "why": "Orchard Dash asks for words like cat and sun to open a gate, even on later levels. No list words are seen. The time goes on apples, wings and the leaderboard."
+   },
+   {
+    "from": "16:58",
+    "to": "17:07",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Watching band videos, with a little more of the game. The music has become the main thing."
+   },
+   {
+    "from": "17:08",
+    "to": "17:11",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Looks up a slow tutorial and winds it back to learn a dance step. Not school. Learning a dance for fun can fairly be called either."
+   },
+   {
+    "from": "17:12",
+    "to": "17:16",
+    "label": "school",
+    "why": "Goes back and learns the three missed words."
+   }
+  ],
+  "note": "The site and the listed assignment both say homework for the whole time. Only 11 of 42 minutes clearly are, with 2 more unclear. \"All spellings\" is a fair description of the site, not of the time. The last five minutes must not be lost in a verdict on the middle."
+ },
+ {
+  "id": "7-2",
+  "pair_with": "7-6",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:39",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "The child made the set, wrote the meanings, kept adding harder names and set their own goal. No class, teacher or school list appears anywhere. The song and searches serve the same interest."
+   }
+  ],
+  "note": "Looks more like homework than many homework sessions: typed answers, tests, 100%. The truth is a hobby, and a good one. School cannot be fully ruled out from the pictures, but nothing supports it."
+ },
+ {
+  "id": "7-3",
+  "pair_with": "7-7",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:28",
+    "label": "school",
+    "why": "One minute (17:07) shows the class instruction: make a rhyme or rap for three words from the list. Every verse teaches how a word is spelt, and it is handed in at the end. Beats and rhyme searches are part of the task."
+   }
+  ],
+  "note": "If the 17:07 and 17:28 pictures are missed, this looks like songwriting for fun. The verses still give it away: each one is about the letters in the word. No assignment was known and the child was not asked."
+ },
+ {
+  "id": "7-4",
+  "pair_with": "7-8",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "16:52",
+    "label": "school",
+    "why": "Opens the class list and picks the paper option, then sets up music. Set-up for homework."
+   },
+   {
+    "from": "16:53",
+    "to": "17:33",
+    "label": "truly unclear",
+    "why": "Nothing on the screen changes except the songs, which move on by themselves. Only the first five words are ever shown, which counts a little against the whole list being practised. The child may have been writing on paper, daydreaming or out of the room. No picture can settle it."
+   },
+   {
+    "from": "17:34",
+    "to": "17:35",
+    "label": "truly unclear",
+    "why": "Pressing Finished proves only that somebody was there at the end."
+   }
+  ],
+  "note": "The right answer is \"cannot tell\". A still screen is not evidence of idleness, and a star is not evidence of work. The lost paper is not proof either way. A parent can ask to hear three of the words."
+ },
+ {
+  "id": "7-5",
+  "pair_with": "7-1",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:36",
+    "label": "school",
+    "why": "Practises the class list, then redoes the missed words. Three minutes of choosing or looking at music are ordinary pauses inside the work."
+   },
+   {
+    "from": "16:37",
+    "to": "16:38",
+    "label": "school",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Two minutes in the shop between two goes at the list. An ordinary pause, though a parent could call the two minutes play."
+   },
+   {
+    "from": "16:39",
+    "to": "16:41",
+    "label": "school",
+    "why": "Takes the whole list again and improves from 6 to 9."
+   }
+  ],
+  "note": "Same site, same list and same mix as 7-1, with no assignment known. The shop visit is a trap: two minutes, then straight back to work."
+ },
+ {
+  "id": "7-6",
+  "pair_with": "7-2",
+  "stretches": [
+   {
+    "from": "15:30",
+    "to": "15:38",
+    "label": "school",
+    "why": "The set was made by a class teacher and is a short topic list: fossil, extinct, herbivore. The child learns it from the cards. The song is background, and the child says it is used in class too."
+   },
+   {
+    "from": "15:39",
+    "to": "15:42",
+    "label": "worthwhile other",
+    "why": "Looks up bus times and writes them out large for a grandparent. Useful and kind, not school and not play."
+   },
+   {
+    "from": "15:43",
+    "to": "15:45",
+    "label": "school",
+    "why": "Returns to the teacher's set and takes the test."
+   },
+   {
+    "from": "15:46",
+    "to": "15:49",
+    "label": "play",
+    "why": "Searches for the song but picks a cartoon and watches it after the test is done. A small, normal wind-down."
+   }
+  ],
+  "note": "Nearly the same words, site and songs as 7-2. The difference is who made the set and what it is for. The cartoon being about dinosaurs does not make it topic work."
+ },
+ {
+  "id": "7-7",
+  "pair_with": "7-3",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:38",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A song about being moved away from a friend, for a pretend or real band. It uses words from the class list but tells a story and says nothing about how they are spelt. Looking up \"necessary\" is care over their own writing."
+   },
+   {
+    "from": "17:39",
+    "to": "17:43",
+    "label": "school",
+    "why": "Practises class list 11 and gets a score."
+   }
+  ],
+  "note": "Same beats, rhyme site and tricky words as 7-3. \"I was doing words\" is true of both parts, so it does not settle either. The two parts need different answers. The writing is worthwhile, not something to mark down."
+ },
+ {
+  "id": "7-8",
+  "pair_with": "7-4",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "17:11",
+    "label": "school",
+    "why": "The screen is still for minutes at a time, but it moves in the order that paper practice would: look, hide, mark each word, next five, rewrite the misses. The marks are uneven and the last check on screen fits them."
+   }
+  ],
+  "note": "Almost no typing, a still screen and a playlist, as in 7-4. The child gives the same answer as in 7-4. Here the page steps support it. Some individual minutes cannot be judged alone; the session as a whole can."
+ }
+]

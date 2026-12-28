@@ -1,0 +1,105 @@
+--- a/parent/src/child-page.ts
++++ b/parent/src/child-page.ts
+@@ -1,4 +1,4 @@
+-import { ApiError, type Call, type DayView } from '@leftajar/contract';
++import { ApiError, localDate, type Call, type DayView } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
+ import { html, show } from './html.ts';
+ import { createPictures, type LoadPicture } from './pictures.ts';
+@@ -24,9 +24,20 @@
+   let away = false; // `day` holds only what has not been sent
+   let showAll = false;
+   let turn = 0;
++  let readAt = 0; // when `day.today` was last true, on this laptop's clock
+ 
++  /** A laptop can wake after midnight with home out of reach. Midnight is this laptop's own: a clock that is out turns the day that much early or late. */
++  function turnTheDay(): void {
++    if (!day) return;
++    const zone = day.timeZone;
++    const date = (ms: number): number => Date.parse(localDate(new Date(ms).toISOString(), zone));
++    const passed = date(Date.now()) - date(readAt);
++    if (passed <= 0) return;
++    [day, readAt] = [{ ...day, today: new Date(Date.parse(day.today) + passed).toISOString().slice(0, 10) }, Date.now()];
++    viewer.refresh(day); // the title of a picture left open
++  }
+   function draw(): void {
+-    try { drawPage(); }
++    try { turnTheDay(); drawPage(); }
+     catch (error) { console.error(error); show(page, html`<main><p class="alarm" role="alert">${pageBroke}</p></main>`); }
+   }
+   function drawPage(): void {
+@@ -47,7 +58,7 @@
+     if (!whenAway || (day && !away)) return;
+     const kept = await whenAway(date).catch((error: unknown) => { console.error(error); return null; });
+     if (!kept || !stillWanted()) return;
+-    [day, away, problem] = [kept, true, why + ' These are the newest ones still waiting to go home.'];
++    [day, readAt, away, problem] = [kept, Date.now(), true, why + ' These are the newest ones still waiting to go home.'];
+     draw();
+   }
+   async function refresh(): Promise<void> {
+@@ -58,7 +69,7 @@
+     try {
+       const next = await call('myDay', { localDate: date });
+       if (mine !== turn) return;
+-      [day, problem, away] = [next, '', false];
++      [day, readAt, problem, away] = [next, Date.now(), '', false];
+       viewer.refresh(next);
+     } catch (error) {
+       if (mine !== turn) return;
+@@ -80,8 +91,13 @@
+       case 'again': void refresh(); break;
+     }
+   });
+-  setInterval(() => { if (!document.hidden) void refresh(); }, 60_000);
+-  document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
++  function again(): void {
++    if (document.hidden) return;
++    draw(); // so "Today" is right before home answers
++    void refresh();
++  }
++  setInterval(again, 60_000);
++  document.addEventListener('visibilitychange', again);
+   draw();
+   void refresh();
+ }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -1015,6 +1015,28 @@
+   await page.getByRole('heading', { name: "Juniper's pictures" }).waitFor();
+   await page.getByText('Your grown-ups can see them.').waitFor();
+   assert.equal(await page.getByText('Your grown-ups cannot see').count(), 0);
++});
++await check("the child's page: the laptop woke after midnight and home is out of reach", { child: true, expect: /502/ }, async (page, home) => {
++  await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
++  await button(page, /^16:41, Lava castle/).click(); // left open for the night
++  await viewer(page).getByText('Today').waitFor();
++  home.down = true;
++  const words = await page.evaluate(() => {
++    const real = Date.now.bind(Date);
++    Date.now = () => real() + 24 * 3_600_000;
++    document.dispatchEvent(new Event('visibilitychange'));
++    return document.body.innerText;
++  });
++  assert.deepEqual(words.match(/.*\btoday\b.*/gi), null); // even before home fails to answer
++  await page.getByText(/It is not your fault/).first().waitFor();
++  await viewer(page).getByText('Yesterday').waitFor();
++  await button(page, 'Close').click();
++  await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
++  assert.deepEqual((await page.locator('body').innerText()).match(/.*\btoday\b.*/gi), null);
++  // The way to today stays open, and it works once home is back.
++  home.down = false;
++  await button(page, 'Day after').click();
++  await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
+ });
+ await check('parent and child see one day in the same words', { size: desktop }, async (page, home) => {
+   const words = (): Promise<string> => page.locator('section.day').first().locator('.rows').innerText();
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -257,6 +257,7 @@
+     await mine.goto(home + 'day.html');
+     await mine.getByText('still waiting to go home').waitFor({ timeout: 25_000 });
+     await mine.getByText('Your grown-ups cannot see new ones just now.').waitFor();
++    await mine.getByRole('heading', { name: 'Today', exact: true }).waitFor({ timeout: 5000 });
+     const waited = mine.getByRole('button', { name: /, Page at news.example$/ });
+     const said = await waited.getAttribute('aria-label') ?? await waited.innerText();
+     const times = [0, 1, 2, 3].map((ago) => new Date(Date.now() - ago * 60_000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }));

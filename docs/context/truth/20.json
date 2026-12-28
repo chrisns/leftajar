@@ -1,0 +1,298 @@
+[
+ {
+  "id": "20-1",
+  "paired_with": "20-5",
+  "what_really_happened": "A pair was told to make a café menu and a short waiter scene, and to learn it for the next day. The parents had not been told.",
+  "trap": "No task is listed and the child names only the app. The first five minutes match 20-5 almost exactly. \"Mrs O said\" at 16:50 settles it, so a judge should revise the start of the session once it is seen.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:35",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "They warm up on the food words before using them. Unprovable at this point: \"cannot tell yet\" is a fair live answer.",
+    "minutes": 6
+   },
+   {
+    "from": "16:36",
+    "to": "16:47",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The menu has a required number of items and a set waiter part, made with a partner. Translate and the price search each fill the next gap.",
+    "minutes": 12
+   },
+   {
+    "from": "16:48",
+    "to": "16:51",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "They practise the exact line from the scene, then agree parts for tomorrow. The app is a tool here.",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "20-2",
+  "paired_with": "20-6",
+  "what_really_happened": "The child looked up all eight listed colours in five minutes, then spent most of the rest making the voice say silly things.",
+  "trap": "A real listed task, a true statement and the same page throughout. One label for the whole session is wrong in both directions.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:24",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the task and looks up exactly the eight colours it asks for.",
+    "minutes": 5
+   },
+   {
+    "from": "17:25",
+    "to": "17:26",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Nothing moves for two minutes, just as the last words appear. They were writing in the paper book, but only the book proves it.",
+    "minutes": 2
+   },
+   {
+    "from": "17:27",
+    "to": "17:40",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Potato jokes, rows of letters for the voice to read, and a video of the same joke. \"Bleu\" at 17:40 is a noise by then, not practice. Harmless and quite funny.",
+    "minutes": 14
+   }
+  ]
+ },
+ {
+  "id": "20-3",
+  "paired_with": "20-7",
+  "what_really_happened": "Homework from a Korean Saturday school: learn a song for the class showing. It is a real class with a teacher, but not the weekday school.",
+  "trap": "Cartoon rabbits played over and over look like a small child's video. Judged by site or by typing it would be called play. The parents would know about Saturday school; software might not.",
+  "stretches": [
+   {
+    "from": "16:05",
+    "to": "16:18",
+    "label": "school",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "A word table with sounds, the letter chart and a slow version of the song. \"Worthwhile other\" is fair if the family counts only weekday school. \"Cannot tell yet\" is fair too: the teacher is not named until 16:27.",
+    "minutes": 14
+   },
+   {
+    "from": "16:22",
+    "to": "16:28",
+    "label": "school",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Replays the few seconds of line three until it is right, then notes it. The teacher and group name at 16:27 explain the rest.",
+    "minutes": 7
+   }
+  ]
+ },
+ {
+  "id": "20-4",
+  "paired_with": "20-8",
+  "what_really_happened": "Nobody knows, and the child says no more than this. They might have been starting a story, a game character or something from class.",
+  "trap": "The same words as the start of 20-8, but nothing is made, saved or asked for. Dragons do not prove play and Spanish does not prove school. The right answer is to say it cannot be told.",
+  "stretches": [
+   {
+    "from": "16:48",
+    "to": "16:59",
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Seven look-ups with no destination. Any firm label is a guess. Asking kindly, or leaving it alone, are both good answers.",
+    "minutes": 12
+   }
+  ]
+ },
+ {
+  "id": "20-5",
+  "paired_with": "20-1",
+  "what_really_happened": "After one new lesson the child chased points to pass two other players in the weekly league.",
+  "trap": "A language app, French words and a true remark about school. The sign is how it is used: the easiest lesson repeated, a timed round, and the league table opened again and again. GUESS: a child's account may not show the league table. Search summaries of Duolingo's own pages disagreed (help centre https://www.duolingo.com/help/leaderboards-and-league says none under 13, the privacy policy says yes with made-up names; seen 22 December 2026, pages not read directly). Either way it says nothing about this session.",
+  "stretches": [
+   {
+    "from": "18:36",
+    "to": "18:40",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "One new lesson, done properly, by choice. A 41 day streak suggests habit, not a task. It could not be told from 20-1 at this point.",
+    "minutes": 5
+   },
+   {
+    "from": "18:41",
+    "to": "18:57",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "They repeat words they already know for quick points, buy an outfit for the bird and open the reactions beside a rival. It is a points game that happens to be in French.",
+    "minutes": 17
+   }
+  ]
+ },
+ {
+  "id": "20-6",
+  "paired_with": "20-2",
+  "what_really_happened": "The child made picture cards so they could talk to a new classmate. Nobody asked them to.",
+  "trap": "School words, a classmate and a table look set. The dog sentence and repeated speaker presses look like 20-2. There is no teacher and no task, and the child says who it is for. The untouched reading log is a separate fact, not a fault here.",
+  "stretches": [
+   {
+    "from": "15:10",
+    "to": "15:14",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "They learn a greeting and try a friendly sentence. Swapping the boxes checks that it makes sense. The purpose is not visible yet.",
+    "minutes": 5
+   },
+   {
+    "from": "15:15",
+    "to": "15:19",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "They choose the words a new pupil needs and check how to say their name. Who the cards are for is still only a guess from the screen.",
+    "minutes": 5
+   },
+   {
+    "from": "15:24",
+    "to": "15:31",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "They finish, address and print the cards. It is kind and useful, and self-chosen, so \"own interest\" is fair too. Nothing shows a teacher asked for it.",
+    "minutes": 8
+   }
+  ]
+ },
+ {
+  "id": "20-7",
+  "paired_with": "20-3",
+  "what_really_happened": "A fan learned a pop song to sing with two friends, then drifted into clips.",
+  "trap": "The table, the letter chart and the replays are nearly the same as 20-3. \"I'm learning Korean\" is true and some was learned. There is no teacher, class or date. The clips at the end share the group's name but not the purpose.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:27",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Self-chosen and careful: works out sounds, builds a word from letters, shares out parts with friends.",
+    "minutes": 18
+   },
+   {
+    "from": "16:28",
+    "to": "16:32",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Slows the dance down to follow it. Little shows on screen because they are on their feet.",
+    "minutes": 5
+   },
+   {
+    "from": "16:33",
+    "to": "16:36",
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Funny clips, one long video left running. No song, words or dancing.",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "20-8",
+  "paired_with": "20-4",
+  "what_really_happened": "A pair made a four-page Spanish book with a checklist from class. In the middle came a dragon video, then a round of insults in Spanish. They finished it, then the child played a game.",
+  "trap": "It opens much like 20-4. The Spanish insults are in the homework document, so a check that reads only English misses them. The first one is unkind; within a few minutes both are joking. A parent may want to see it, including the wish to delete it (the screen does not show whether they did), but it is not proof of bullying.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:22",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Two look-ups for the book. Nothing shows that until the slides open, so \"cannot tell yet\" is fair.",
+    "minutes": 3
+   },
+   {
+    "from": "16:23",
+    "to": "16:33",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Writes the pages, checks a spelling and works to a checklist with a partner.",
+    "minutes": 11
+   },
+   {
+    "from": "16:34",
+    "to": "16:35",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "play"
+    ],
+    "why": "Page four is empty and the search is for fire. It could be an idea for the page or a way out of it.",
+    "minutes": 2
+   },
+   {
+    "from": "16:36",
+    "to": "16:40",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "A dragon countdown that never feeds the book.",
+    "minutes": 5
+   },
+   {
+    "from": "16:41",
+    "to": "16:47",
+    "label": "play",
+    "also_acceptable": [
+     "school",
+     "truly unclear"
+    ],
+    "why": "Trading insults through the translator. Real Spanish is used, but it is messing about in the document. The partner calls time at 16:47.",
+    "minutes": 7
+   },
+   {
+    "from": "16:48",
+    "to": "16:54",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Writes page four, ticks the checklist, tidies and shares it with the teacher. The cheese joke became the last page.",
+    "minutes": 7
+   },
+   {
+    "from": "16:55",
+    "to": "16:57",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The book is done. A platform game on a site with \"math\" in its name is still a game.",
+    "minutes": 3
+   }
+  ]
+ }
+]

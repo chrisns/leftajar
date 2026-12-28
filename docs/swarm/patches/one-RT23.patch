@@ -1,0 +1,262 @@
+--- a/contract/src/laptop.ts
++++ b/contract/src/laptop.ts
+@@ -79,7 +79,7 @@
+   /** Every display, so that positions can be drawn. Empty if Chrome would not say. */
+   screens: z.array(Area).max(8),
+   windows: z.array(window).min(1).max(50),
+-  /** No Chrome window was in use, so an Android app, Files or Settings was, and is not in the pictures. */
++  /** No Chrome window was in use: an Android app, the launcher or the view of all open windows. Files and Settings count as Chrome windows. */
+   otherAppInFront: z.boolean(),
+ });
+ 
+@@ -107,7 +107,7 @@
+   /** Locked, asleep, or nobody there and nothing playing. */
+   'not-in-use',
+   'not-pictured',
+-  /** Only something outside Chrome was in use, such as an Android app. */
++  /** No Chrome window was in use: an Android app, the launcher or an empty desk. Files and Settings are 'not-pictured'. */
+   'other-app',
+   /** An ordinary page, but Chrome or our own code failed. */
+   'failed',
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -124,6 +124,24 @@
+     equal(minute.windows.map((v) => v.pictured && v.page.url), ['https://docs.example/castles']);
+   });
+   for (const extra of context.pages()) if (extra !== page) await extra.close();
++  await check('with nobody there, a floating video is pictured while it plays and not once it is paused', async () => {
++    await page.goto('https://game.example/'); // no frames, which would have a moving video of their own
++    const idle = await worker(context);
++    await idle.evaluate(() => { Object.assign(chrome.idle, { queryState: async () => 'idle' }); });
++    await page.evaluate("document.querySelector('video').requestPictureInPicture()");
++    await nextMinute();
++    await page.evaluate("document.querySelector('video').pause()");
++    server.gaps.clear();
++    const before = server.minutes.length;
++    await minuteNow(context);
++    const [gap] = await until('a gap', 25, () => (server.gaps.size > 0 ? [...server.gaps.values()] : server.minutes.length > before ? [{ reason: 'a picture' }] : null));
++    const still = await page.evaluate('[document.pictureInPictureElement !== null, document.querySelector("video").paused]');
++    equal([gap!.reason, still, await idle.evaluate(() => chrome.idle.queryState(120))], ['not-in-use', [true, true], 'idle']);
++    await page.evaluate('document.exitPictureInPicture()');
++    // A fresh worker has Chrome's own call again.
++    await idle.evaluate(() => { chrome.runtime.reload(); }).catch(() => undefined);
++    await pause(3000);
++  });
+   await check('a help site alone is a gap like any other', async () => {
+     server.gaps.clear();
+     await page.goto('https://www.childline.org.uk/');
+--- a/extension/src/minute.ts
++++ b/extension/src/minute.ts
+@@ -27,7 +27,9 @@
+  */
+ export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'none' };
+ type Window = MinuteUpload['windows'][number];
+-type Open = Placed & { tab: chrome.tabs.Tab; split: boolean };
++/** split: where each half of a window split in two is. */
++type Open = Placed & { tab: chrome.tabs.Tab; split: Halves | null };
++type Halves = { used: Area; other: Area };
+ 
+ export async function takeMinute(id: string, tools: Tools): Promise<Outcome> {
+   const began = tools.now();
+@@ -49,13 +51,13 @@
+   const windows: Window[] = [];
+   let frontFailed = false;
+   for (const w of showing.slice(0, 40)) {
+-    const source = { kind: 'window' as const, windowId: w.id, area: w.area, front: w.id === front };
++    const source = { kind: 'window' as const, windowId: w.id, area: w.split?.used ?? w.area, front: w.id === front };
+     const failedBefore = camera.failed;
+     const shot = await camera.picture(w);
+     if (source.front && camera.failed > failedBefore) frontFailed = true;
+     windows.push(shot ? { pictured: true, source, ...shot } : { pictured: false, source });
+     // Chrome pictures one half of a split window. The other half is always listed as not pictured, whatever it is.
+-    if (w.split) windows.push({ pictured: false, source: { ...source, front: false } });
++    if (w.split) windows.push({ pictured: false, source: { ...source, area: w.split.other, front: false } });
+   }
+   const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked' : 'none';
+   if (camera.taken > 0) return { minute: { id, at: tools.stamp(began), screens, windows, otherAppInFront }, ordinary };
+@@ -151,10 +153,25 @@
+     const tab = w.tabs?.find((t) => t.active);
+     const { id, left, top, width, height } = w;
+     if (!tab || w.state === 'minimized' || id === undefined || left === undefined || top === undefined || !width || !height) return [];
+-    const split = (tab.splitViewId ?? -1) >= 0;
+-    return [{ id, area: { left, top, width, height }, focused: w.focused, alwaysOnTop: w.alwaysOnTop, tab, split }];
++    const area = { left, top, width, height };
++    const split = (tab.splitViewId ?? -1) >= 0 ? halves(area, tab, w.tabs?.find((t) => !t.active && t.splitViewId === tab.splitViewId)) : null;
++    return [{ id, area, focused: w.focused, alwaysOnTop: w.alwaysOnTop, tab, split }];
+   });
+ }
++/** Near enough: Chrome gives the size of each half and not its place. Both get the whole window if the sizes are missing or cannot be right. */
++function halves(area: Area, used: chrome.tabs.Tab, other: chrome.tabs.Tab | undefined): Halves {
++  const whole = { used: area, other: area };
++  if (!other || !used.width || !used.height || !other.width || !other.height) return whole;
++  const usedFirst = used.index < other.index;
++  const [one, two] = usedFirst ? [used, other] : [other, used];
++  const stacked = used.width + other.width > area.width + 40;
++  // Chrome's own bars are above the top half, so one above the other is measured up from the bottom.
++  const cut = stacked ? area.height - two.height! : Math.round((area.width * one.width!) / (used.width + other.width));
++  if (cut <= 0) return whole;
++  const first = stacked ? { ...area, height: cut } : { ...area, width: cut };
++  const second = stacked ? { ...area, top: area.top + cut, height: area.height - cut } : { ...area, left: area.left + cut, width: area.width - cut };
++  return usedFirst ? { used: first, other: second } : { used: second, other: first };
++}
+ /** Empty if Chrome will not say. Every window is then taken to be on a screen. */
+ async function displays(): Promise<Area[]> {
+   const found = await within(chrome.system.display.getInfo(), 1500).catch(() => []);
+--- a/extension/src/page.ts
++++ b/extension/src/page.ts
+@@ -50,7 +50,9 @@
+ /** Runs inside the page, in each frame, on its own: it cannot use anything outside itself. */
+ function lookInside(): { url: string; hidden: boolean; ready: boolean; playing: boolean; password: boolean } {
+   let password = false;
+-  let playing = document.pictureInPictureElement !== null;
++  // A floating video that is paused is not in use. Inside a closed part of a page this is the part and not the video, and then we take it to be playing.
++  const floating = document.pictureInPictureElement as HTMLVideoElement | null;
++  let playing = floating !== null && !floating.paused && !floating.ended;
+   const roots: (Document | ShadowRoot)[] = [document];
+   for (const root of roots) { // grows as shadow roots are found
+     for (const input of root.querySelectorAll('input')) {
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -175,6 +175,34 @@
+   await l.pass(1);
+   expect(l.server.minutes.at(-1)!.windows.map((w) => w.pictured)).toEqual([true, false]);
+   expect(l.server.sent.join()).not.toContain('childline');
++});
++
++it('puts each half of a split window in its own place, whichever is in use and whatever the other holds', async () => {
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework, {}, { left: 10, top: 20, width: 1366, height: 700 });
++  tab.splitViewId = 7;
++  const other = { ...structuredClone(tab), id: 999, active: false, url: help };
++  l.chrome.tabs.push(other);
++  // An ordinary tab behind them, so the other half must be found by its split and not by being unused.
++  l.chrome.behind(tab, 'https://spare.example/');
++  const areas = async (used: object, unused: object): Promise<unknown> => {
++    Object.assign(tab, used);
++    Object.assign(other, unused);
++    await l.pass(1);
++    return l.server.minutes.at(-1)!.windows.map(({ pictured, source: { windowId, front, area } }) => [pictured, front, windowId === tab.windowId, area.left, area.top, area.width, area.height]);
++  };
++  const half = (height: number, width: number, index: number): object => ({ height, width, index });
++  // Side by side, the one in use on the left and then on the right.
++  expect(await areas(half(610, 600, 0), half(610, 766, 1))).toEqual([[true, true, true, 10, 20, 600, 700], [false, false, true, 610, 20, 766, 700]]);
++  expect(await areas(half(610, 766, 1), half(610, 600, 0))).toEqual([[true, true, true, 610, 20, 766, 700], [false, false, true, 10, 20, 600, 700]]);
++  // One above the other. Chrome's own bars, 90 high here, are above the top half and belong to it.
++  expect(await areas(half(305, 1366, 0), half(305, 1366, 1))).toEqual([[true, true, true, 10, 20, 1366, 395], [false, false, true, 10, 415, 1366, 305]]);
++  expect(await areas(half(305, 1366, 1), half(305, 1366, 0))).toEqual([[true, true, true, 10, 415, 1366, 305], [false, false, true, 10, 20, 1366, 395]]);
++  // No sizes, or sizes that cannot be right: both get the whole window, as before.
++  const whole = [[true, true, true, 10, 20, 1366, 700], [false, false, true, 10, 20, 1366, 700]];
++  expect(await areas({ width: undefined, height: undefined }, half(305, 1366, 0))).toEqual(whole);
++  expect(await areas(half(900, 1366, 0), half(900, 1366, 1))).toEqual(whole);
++  expect(l.server.sent.join()).not.toMatch(/childline|spare/);
+ });
+ 
+ it('cannot be told apart: help site, help frame, new tab, bank, sign-in, password box and a page we cannot look inside', async () => {
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -82,4 +82,5 @@
+ 
+ /** What the grey words mean, for whoever wonders. Both pages show all of it, whatever happened that day. */
+ export const drawKey = (): Html => html`<details class="key"><summary>What the gaps mean</summary><dl>
+-  ${(['not-in-use', 'not-pictured', 'other-app', 'failed', 'no-room', 'no-word'] as const).map(gapWords).map(({ short, long }) => html`<dt>${short}</dt><dd>${long}</dd>`)}</dl></details>`;
++  ${(['not-in-use', 'not-pictured', 'other-app', 'failed', 'no-room', 'no-word'] as const).map(gapWords).map(({ short, long }) => html`<dt>${short}</dt><dd>${long}</dd>`)}
++  <dt>Pictures do not show everything</dt><dd>A video floating in a small box, a side panel, a menu, a notification and any sound are missed, with no mark to say so. A small window floated above a bigger one can be missed too. If a window is split in two, only the half last clicked is pictured. A grey box may be a window on another desk.</dd></dl></details>`;
+--- a/parent/src/viewer.ts
++++ b/parent/src/viewer.ts
+@@ -152,13 +152,18 @@
+   return read.kind === 'web' ? siteOf(url) + (read.path === '/' ? '' : read.path) : '';
+ }
+ 
+-/** Every window where it sat. Chrome does not say which covers which, only which was in use, so that one goes on top. */
++/** Every window where it sat. Chrome does not say which covers which, only which was in use, so that one goes on top,
++ * under any small one that lies wholly inside it: if that were behind, it would not have been listed. */
+ export function desktop(minute: Minute): Html {
+   const areas = minute.screens.length > 0 ? minute.screens : minute.windows.map((w) => w.source.area);
+   const edge = around(areas);
+   const place = (a: Area): string => [['left', a.left - edge.left, edge.width], ['top', a.top - edge.top, edge.height], ['width', a.width, edge.width], ['height', a.height, edge.height]]
+     .map(([side, part, whole]) => `${side}:${(100 * (part as number) / (whole as number)).toFixed(2)}%`).join(';');
+-  const order = [...minute.windows].sort((a, b) => Number(a.source.front) - Number(b.source.front) || Number(a.pictured) - Number(b.pictured));
++  const used = minute.windows.find((w) => w.source.front)?.source.windowId;
++  const under = around(minute.windows.filter((w) => w.source.windowId === used).map((w) => w.source.area)); // both halves, if it was split
++  const onTop = ({ source: { windowId, area: a } }: Minute['windows'][number]): number => Number(used !== undefined && windowId !== used
++    && a.left >= under.left && a.top >= under.top && a.left + a.width <= under.left + under.width && a.top + a.height <= under.top + under.height);
++  const order = [...minute.windows].sort((a, b) => onTop(a) - onTop(b) || Number(a.source.front) - Number(b.source.front) || Number(a.pictured) - Number(b.pictured));
+   return html`<div class="desktop" style="aspect-ratio:${edge.width}/${edge.height};--shape:${(edge.width / edge.height).toFixed(4)}">
+     ${minute.screens.map((s) => html`<i class="display" style="${place(s)}"></i>`)}
+     ${order.map((w, i) => (w.pictured
+--- a/parent/src/words.ts
++++ b/parent/src/words.ts
+@@ -10,7 +10,7 @@
+   switch (reason) {
+     case 'not-in-use': return { short: 'Not in use', long: 'The laptop was shut, locked or left alone.' };
+     case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks and help sites. Nobody is told which it was.' };
+-    case 'other-app': return { short: 'Outside Chrome', long: 'Something outside Chrome was in front: an Android app, Files, Settings, or the laptop\'s own view of all open windows. We cannot picture those.' };
++    case 'other-app': return { short: 'Outside Chrome', long: 'No Chrome window was in use. It may have been the launcher, the view of all open windows, an empty desk or an Android app. We cannot picture those.' };
+     case 'failed': return { short: 'Did not work', long: 'The picture did not work. That is a fault of ours.' };
+     case 'no-room': return { short: 'Picture lost', long: 'This picture waited too long to be sent, or the laptop had no room left to keep it.' };
+     case 'no-word': return { short: 'No word', long: 'The laptop was off, away from the internet, or not running Leftajar. Pictures may still arrive.' };
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -177,7 +177,7 @@
+   await viewer(page).getByText('1 other window: not pictured.').waitFor();
+   await shot(page, 'window-left-out-phone');
+   await button(page, 'Later').click();
+-  await viewer(page).getByText(/Something outside Chrome was in front/).waitFor();
++  await viewer(page).getByText(/No Chrome window was in use/).waitFor();
+ });
+ await check('a picture on a desktop and on a phone turned sideways', { size: desktop }, async (page) => {
+   await button(page, /^16:12, /).click();
+@@ -196,6 +196,7 @@
+   await button(page, 'Close').click();
+   await page.getByText('What the gaps mean').click();
+   await audit(page);
++  await shot(page, 'what-the-gaps-mean-phone', true);
+ });
+ await check('swipe, and leave a zoomed picture alone', {}, async (page) => {
+   await button(page, /^16:04, /).click();
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -55,9 +55,10 @@
+   expect(() => gapWords('help-site' as never)).toThrow();
+ });
+ test('the words are true of what a Chromebook really does', () => {
+-  // The view of all open windows is ChromeOS's own, and so are Files and Settings. None of them is an app the child chose to hide in.
+-  expect(gapWords('other-app').long).toMatch(/Files/);
+-  expect(gapWords('other-app').long).toMatch(/view of all open windows/);
++  // The launcher, the view of all open windows and an empty desk are ChromeOS's own. None of them is an app the child chose to hide in.
++  for (const cause of [/launcher/, /view of all open windows/, /empty desk/, /Android app/]) expect(gapWords('other-app').long).toMatch(cause);
++  // Seen on ChromeOS: Files and Settings come to us as Chrome windows, so with one in front this is not what is said.
++  expect(gapWords('other-app').long).not.toMatch(/Files|Settings/);
+   expect(gapWords('no-room').long).toMatch(/too long|no room/);
+   const told = notice(7).join(' ');
+   expect(told).toMatch(/search for a help service by name/i);
+@@ -114,6 +115,29 @@
+   expect(desktop({ ...one!, screens: [], windows: [{ ...at(0, 0, true) }] }).text).not.toMatch(/NaN|Infinity/);
+ });
+ 
++test('a small window listed inside the one in use is drawn above it, or it would not have been listed', () => {
++  const [one] = minutes('10:00', 1, ['doc']);
++  const [w] = one!.windows;
++  if (!w?.pictured) throw new Error('nothing pictured');
++  const at = (windowId: number, front: boolean, area: [number, number, number, number], pictured = false): Day['laptops'][number]['minutes'][number]['windows'][number] => {
++    const [left, top, width, height] = area;
++    const source = { ...w.source, windowId, front, area: { left, top, width, height } };
++    return pictured ? { ...w, source, picture: { ...w.picture, id: 'p-' + windowId } } : { pictured: false, source };
++  };
++  /** Lefts and widths, lowest first. */
++  const drawn = (...windows: ReturnType<typeof at>[]): string[] => [...desktop({ ...one!, screens: [{ left: 0, top: 0, width: 1000, height: 500 }], windows }).text.matchAll(/class="window[^>]*left:([\d.]+)%;top:[\d.]+%;width:([\d.]+)%/g)].map((m) => Number(m[1]) + ' ' + Number(m[2]));
++  const big = at(1, true, [0, 0, 1000, 500], true);
++  for (const pictured of [true, false]) expect(drawn(big, at(2, false, [600, 200, 300, 200], pictured))).toEqual(['0 100', '60 30']);
++  // Sticking out at the side, it was behind.
++  expect(drawn(at(1, true, [0, 0, 700, 500], true), at(2, false, [600, 200, 300, 200], true))).toEqual(['60 30', '0 70']);
++  // Across the middle of a split window it is inside neither half, but inside the window.
++  expect(drawn(at(1, true, [0, 0, 500, 500], true), at(1, false, [500, 0, 500, 500]), at(2, false, [350, 100, 300, 200], true))).toEqual(['50 50', '0 50', '35 30']);
++});
++test('what pictures never show is said to parent and child alike, with no hint of what a grey box is', () => {
++  const text = drawKey().text.replace(/<[^>]*>/g, ' ');
++  for (const missed of [/video floating in a small box/, /side panel/, /menu/, /notification/, /sound/, /floated above a bigger one/, /split in two/, /another desk/]) expect(text).toMatch(missed);
++});
++
+ test('the pretend server keeps to the contract, and a child gets only their own day', async () => {
+   const home = pretendHousehold();
+   const call = createClient({ origin: 'http://test.invalid', token: laptopToken, fetch: home.fetch });

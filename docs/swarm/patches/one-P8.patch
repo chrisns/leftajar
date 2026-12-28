@@ -1,0 +1,59 @@
+--- a/parent/src/html.ts
++++ b/parent/src/html.ts
+@@ -46,7 +46,9 @@
+ 
+ function patchAttributes(from: Element, to: Element): void {
+   const samePicture = from.hasAttribute('data-picture') && from.getAttribute('data-picture') === to.getAttribute('data-picture');
+-  for (const { name } of [...from.attributes]) if (!to.hasAttribute(name) && !(samePicture && loaded.includes(name))) from.removeAttribute(name);
++  // A panel that a person has opened stays open, and a strip remembers the place findInStrip reached.
++  const theirs = from.nodeName === 'DETAILS' ? 'open' : 'data-at';
++  for (const { name } of [...from.attributes]) if (!to.hasAttribute(name) && !(samePicture && loaded.includes(name)) && name !== theirs) from.removeAttribute(name);
+   for (const { name, value } of [...to.attributes]) if (from.getAttribute(name) !== value) from.setAttribute(name, value);
+   // Once a person has touched a control its attribute no longer moves it, so set the control itself.
+   if (from instanceof HTMLInputElement && to instanceof HTMLInputElement) {
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -268,6 +268,43 @@
+   const fetched = home.calls.filter((c) => c.startsWith('picture')).length - before;
+   assert.ok(fetched <= 2, fetched + ' pictures fetched again');
+ });
++for (const child of [false, true]) {
++  await check('a minute later: an opened panel stays open: ' + (child ? 'child' : 'parent'), { child }, async (page, home) => {
++    await page.clock.install();
++    await page.reload();
++    const panel = page.locator('details', { hasText: 'What the gaps mean' });
++    const open = (): Promise<boolean> => panel.evaluate((d) => (d as HTMLDetailsElement).open);
++    const aMinuteLater = async (time: string): Promise<void> => {
++      home.days.juniper![today]![0]!.minutes.push(...minutes(time, 1, ['race']));
++      await page.clock.runFor(61_000);
++      await button(page, new RegExp('^' + time + ', ')).waitFor();
++    };
++    await panel.locator('summary').click();
++    assert.equal(await open(), true);
++    await aMinuteLater('16:42');
++    assert.equal(await open(), true, 'it shut by itself');
++    await panel.locator('summary').click();
++    await aMinuteLater('16:43');
++    assert.equal(await open(), false, 'it opened by itself');
++  });
++}
++await check('a minute later: a site button goes on to the next place', {}, async (page, home) => {
++  await page.clock.install();
++  await page.reload();
++  const strip = day(page, 'Juniper').locator('.strip').nth(1);
++  const at = (): Promise<number> => strip.locator('.film').evaluate((f) => f.scrollLeft);
++  const docs = strip.getByRole('button', { name: 'Find docs.google.com in this strip' });
++  await docs.click();
++  await docs.click(); // the second of three
++  const second = await at();
++  assert.ok(second > 0);
++  home.days.juniper![today]![0]!.minutes.push(...minutes('16:42', 1, ['race']));
++  await page.clock.runFor(61_000);
++  await button(page, /^16:42, /).waitFor();
++  await docs.click();
++  const third = await at();
++  assert.ok(third > second, 'went from ' + second + ' to ' + third);
++});
+ await check('home is out of reach, then back', { expect: /502|HTTP 502/ }, async (page, home) => {
+   home.down = true;
+   await button(page, 'Day before').click();

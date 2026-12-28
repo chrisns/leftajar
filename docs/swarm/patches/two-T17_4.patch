@@ -1,0 +1,182 @@
+--- a/deploy/family.env.example
++++ b/deploy/family.env.example
+@@ -1,3 +1,6 @@
+ # Copy to family.env, and keep a second copy of the key in a password manager. Make it with: node admin.mjs new-key
+ # Lose it and every picture held is lost. Anyone with it and the disk can open them, and k3s keeps both on one machine.
+ LEFTAJAR_PICTURE_KEY=
++# Leave empty until a child has the "tell them" button. Then make a NEW one (node admin.mjs new-key), never the picture key.
++# A home automation system, if a household has one, can send it as "Bearer <key>" to https://<FAMILY_HOST>/waiting and read a number.
++LEFTAJAR_WAITING_KEY=
+--- a/deploy/family.yaml
++++ b/deploy/family.yaml
+@@ -51,6 +51,13 @@
+                 secretKeyRef:
+                   name: family
+                   key: LEFTAJAR_PICTURE_KEY
++            # Lets a home automation system, if a household has one, ask how many children's "tell them" nobody has opened, so that phones can ring. Without it nobody can ask.
++            - name: LEFTAJAR_WAITING_KEY
++              valueFrom:
++                secretKeyRef:
++                  name: family
++                  key: LEFTAJAR_WAITING_KEY
++                  optional: true
+           ports:
+             - name: http
+               containerPort: 8080
+--- a/server/src/control/flags.ts
++++ b/server/src/control/flags.ts
+@@ -76,6 +76,10 @@
+ export const unseenFlags = (core: ControlCore, childId: string): Flag[] =>
+   all<Row>(core.db, 'SELECT * FROM flags WHERE child_id = ? AND seen_at IS NULL ORDER BY at, id', childId).map((r) => asFlag(core, r));
+ 
++/** What may ring a phone: a child told us, and neither parent has opened it. Never a question, a mark, a guess or a picture. */
++export const howManyTold = (core: ControlCore): number =>
++  all<Row>(core.db, 'SELECT * FROM flags WHERE seen_at IS NULL').filter((r) => asFlag(core, r).raised.who === 'child').length;
++
+ // ---------- The family's own words ----------
+ 
+ export function saveWords(core: ControlCore, by: string, { basedOn, ...words }: Input<'saveWords'>): void {
+--- a/server/src/family-main.ts
++++ b/server/src/family-main.ts
+@@ -22,7 +22,7 @@
+   household: parseHousehold(readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD'))),
+   pictureKey: readPictureKey(need(env, 'LEFTAJAR_PICTURE_KEY')),
+   onInternalError: logError, onProblem: logProblem,
+-  findInDay, reader, maySearch,
++  findInDay, reader, maySearch, waitingKey: env['LEFTAJAR_WAITING_KEY'] || null,
+ });
+ const hourly = setInterval(() => {
+   family.cleanUp().catch((error: unknown) => { logProblem('Old pictures were NOT all deleted. Trying again in an hour'); logError(error); });
+--- a/server/src/family.ts
++++ b/server/src/family.ts
+@@ -3,6 +3,7 @@
+ import { addedBodyLimits, ApiError, createFetchHandler, ErrorBody, isNewer, limits, statuses } from '@leftajar/contract';
+ import { cleanUp } from './clean-up.ts';
+ import { createControl } from './control/control.ts';
++import { howManyTold } from './control/flags.ts';
+ import { keepReading, wordsRead, type Reader } from './control/reading.ts';
+ import type { ControlCore } from './control/shared.ts';
+ import { databaseFile, openDatabase } from './db.ts';
+@@ -12,6 +13,7 @@
+ import { loadParentPage } from './parent-page.ts';
+ import { watchChannel } from './release.ts';
+ import { checkKey, createSeal } from './seal.ts';
++import { hash } from './secrets.ts';
+ import { identifyParent } from './sign-in.ts';
+ 
+ const strayAgeMs = 3_600_000;
+@@ -44,8 +46,11 @@
+   reader?: Reader | null;
+   /** Off unless the parents have settled that they may. */
+   maySearch?: boolean;
++  /** Lets one program at home ask how many children's "tell them" nobody has opened, and nothing else. null: nobody may. */
++  waitingKey?: string | null;
+ }): Promise<Family> {
+-  const { dataDir, onInternalError } = options;
++  const { dataDir, onInternalError, waitingKey = null } = options;
++  if (waitingKey !== null && waitingKey.length < 40) throw new Error('LEFTAJAR_WAITING_KEY is too short. Make it with: node admin.mjs new-key');
+   const pictureDir = join(dataDir, 'pictures');
+   mkdirSync(pictureDir, { recursive: true, mode: 0o700 });
+   const db = openDatabase(join(dataDir, databaseFile));
+@@ -85,9 +90,17 @@
+   });
+   const page = options.parentDir === null ? () => new Response('Not found', { status: 404 }) : loadParentPage(options.parentDir);
+ 
++  /** A number. Never which child, what they chose or when. A wrong key gets what an unknown address gets. */
++  function waiting(request: Request): Response {
++    const right = waitingKey !== null && hash(request.headers.get('authorization') ?? '') === hash('Bearer ' + waitingKey);
++    if (!right || request.method !== 'GET') return new Response('Not found', { status: 404 });
++    return Response.json({ waiting: howManyTold(core) }, { headers: { 'cache-control': 'private, no-store' } });
++  }
++
+   async function answer(request: Request): Promise<Response> {
+     const { pathname } = new URL(request.url);
+     if (pathname === '/health') return new Response('ok');
++    if (pathname === '/waiting') return waiting(request);
+     if (!pathname.startsWith('/api/')) return page(request);
+     const limit = bodyLimits[pathname] ?? 20_000;
+     if (Number(request.headers.get('content-length') ?? 0) > limit) return tooBig();
+--- a/server/test/control/helpers.ts
++++ b/server/test/control/helpers.ts
+@@ -39,7 +39,7 @@
+ 
+ /** One family server on a real port of this computer. `old` is version 0.1's own, untouched. */
+ export async function setUp(options: {
+-  dataDir?: string; key?: Buffer; at?: number; old?: boolean | '0.2'; household?: Household; reader?: Reader; maySearch?: boolean; findInDay?: ControlCore['findInDay']; readPictures?: ControlCore['readPictures'];
++  dataDir?: string; key?: Buffer; at?: number; old?: boolean | '0.2'; household?: Household; reader?: Reader; maySearch?: boolean; waitingKey?: string | null; findInDay?: ControlCore['findInDay']; readPictures?: ControlCore['readPictures'];
+ } = {}) {
+   const dataDir = options.dataDir ?? temporary();
+   const key = options.key ?? randomBytes(32);
+@@ -48,7 +48,7 @@
+   const family = await (options.old === '0.2' ? openSecondFamily : options.old ? openOldFamily : openFamily)({
+     dataDir, releaseDir: temporary(), parentDir: null, household: options.household ?? household, pictureKey: key,
+     now: () => clock.now, onInternalError, onProblem: () => {}, ...(options.findInDay ? { findInDay: options.findInDay } : {}), ...(options.readPictures ? { readPictures: options.readPictures } : {}),
+-    ...(options.old ? {} : { reader: options.reader ?? null, maySearch: options.maySearch ?? false }),
++    ...(options.old ? {} : { reader: options.reader ?? null, maySearch: options.maySearch ?? false, waitingKey: options.waitingKey ?? null }),
+   });
+   const http = createHttpServer({ fetch: family.fetch, origin: 'http://server.test', onInternalError });
+   let replying = 0;
+--- /dev/null
++++ b/server/test/control/ring.test.ts
+@@ -0,0 +1,61 @@
++import { expect, test } from 'vitest';
++import { at, drafts, ready, setUp } from './helpers.ts';
++
++const key = 'made-up-key-for-the-ring-test-0123456789abcdef';
++const bearer = { authorization: 'Bearer ' + key };
++const told = (id: string) => ({ id, at: at('16:59'), pictureId: null, what: 'someone-was-horrible' as const });
++
++test('the number counts what children told us, and nothing else', async () => {
++  const { alex, sam, blue, laptop, origin } = await ready({ waitingKey: key });
++  const green = await laptop('rowan');
++  const number = async (): Promise<string> => {
++    const reply = await fetch(origin + '/waiting', { headers: bearer });
++    expect([reply.status, reply.headers.get('cache-control')]).toEqual([200, 'private, no-store']);
++    return reply.text();
++  };
++  expect(await number()).toBe('{"waiting":0}');
++
++  // A question about time never moves it.
++  await alex.call('saveRules', { childId: 'rowan', basedOn: 0, from: 'today', draft: drafts.rowan });
++  await blue.call('ask', { kind: 'time', id: 'ask-1', at: at('16:59'), words: 'nearly at the end', minutes: 20 });
++  expect(await number()).toBe('{"waiting":0}');
++
++  await blue.call('raiseFlag', told('told-1'));
++  await blue.call('raiseFlag', told('told-1')); // tried again
++  await green.call('raiseFlag', told('told-2'));
++  expect(await number()).toBe('{"waiting":2}');
++
++  await alex.call('sawFlag', { childId: 'juniper', flagId: 'told-1' });
++  expect(await number()).toBe('{"waiting":1}');
++
++  // Nor does a picture a parent marks.
++  const minute = { id: 'm-1', at: at('16:58'), screens: [{ left: 0, top: 0, width: 1366, height: 768 }], otherAppInFront: false,
++    windows: [{ pictured: true as const, source: { kind: 'window' as const, windowId: 1, area: { left: 0, top: 0, width: 1366, height: 768 }, front: true }, page: { url: 'https://docs.example/a', title: 'A' },
++      picture: { id: 'p-1', takenAt: at('16:58'), mime: 'image/jpeg' as const, full: '/9j/4AAQ', small: '/9j/4AAQ' } }] };
++  await blue.call('sendMinute', minute);
++  await sam.call('flagPicture', { id: 'mark-1', childId: 'juniper', pictureId: 'p-1', words: 'look at this' });
++  expect(await number()).toBe('{"waiting":1}');
++
++  await sam.call('sawFlag', { childId: 'rowan', flagId: 'told-2' });
++  expect(await number()).toBe('{"waiting":0}');
++});
++
++test('only the key opens it, and without a key there is nothing there', async () => {
++  const { alex, blue, origin } = await ready({ waitingKey: key });
++  await blue.call('raiseFlag', told('told-1'));
++  const status = async (headers: Record<string, string>, method = 'GET', at = origin): Promise<number> => (await fetch(at + '/waiting', { method, headers })).status;
++  expect(await status(bearer)).toBe(200);
++  expect(await status({})).toBe(404);
++  expect(await status({ authorization: 'Bearer ' + key + 'x' })).toBe(404);
++  expect(await status({ authorization: key })).toBe(404);
++  expect(await status({ cookie: alex.cookie })).toBe(404);
++  expect(await status({ authorization: 'Bearer ' + blue.token })).toBe(404);
++  expect(await status(bearer, 'POST')).toBe(404);
++  const without = await setUp();
++  expect(await status(bearer, 'GET', without.origin)).toBe(404);
++  expect(await status({ authorization: 'Bearer ' }, 'GET', without.origin)).toBe(404);
++});
++
++test('a key short enough to guess stops the server', async () => {
++  await expect(setUp({ waitingKey: 'short' })).rejects.toThrow('LEFTAJAR_WAITING_KEY is too short');
++});

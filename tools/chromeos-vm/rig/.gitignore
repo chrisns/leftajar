@@ -1,0 +1,7 @@
+# Made for each run. Never commit.
+inside/pol*.json
+__pycache__/
+*.png
+*.jpg
+*.log
+*.jsonl

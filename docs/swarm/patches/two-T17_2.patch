@@ -1,0 +1,237 @@
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/scripts/enforce-browser.ts T17_2/extension/scripts/enforce-browser.ts
+--- base/extension/scripts/enforce-browser.ts	2026-12-22
++++ T17_2/extension/scripts/enforce-browser.ts	2026-12-23
+@@ -191,7 +191,7 @@
+   });
+   await check('and so does a warning', async () => {
+     const id = await press({ kind: 'stop-fun', inMinutes: 5, forMinutes: 30 });
+-    const said = await until('the warning', 15, async () => { const all = await reads(page, 'leftajar-note'); return all.includes('until fun closes') && all; });
++    const said = await until('the warning', 15, async () => { const all = await reads(page, 'leftajar-note'); return all.includes('will stop fun at') && all; });
+     await takeBack(id);
+     return said;
+   });
+@@ -223,6 +223,22 @@
+     await typing.mouse.click(60, 100);
+     await typing.keyboard.type('XX');
+     equal([await typing.locator('#t').inputValue(), words.includes('Your words are safe'), await cover(homework), await homework.locator('#t').inputValue()], ['Hamsters sleep all day', true, '', 'The keep had four floors']);
++  });
++  await check('a note can be read on a covered page', async () => {
++    const top = { x: 340, y: 0, width: 680, height: 200 };
++    await until('older notes to go', 20, async () => await reads(typing, 'leftajar-note') === '');
++    const bare = await typing.screenshot({ clip: top });
++    const id = await press({ kind: 'give', minutes: 5 });
++    const said = await until('the note', 10, () => reads(typing, 'leftajar-note'));
++    await pause(700); // longer than the cover takes to climb back on top
++    const under = [bare.equals(await typing.screenshot({ clip: top }))];
++    // The page opens something of its own: the cover climbs over that, and the note must come with it.
++    await typing.evaluate(() => { const theirs = document.createElement('div'); theirs.popover = 'manual'; document.documentElement.append(theirs); theirs.showPopover(); setTimeout(() => { theirs.remove(); }, 300); });
++    await pause(700);
++    under.push(bare.equals(await typing.screenshot({ clip: top })));
++    await takeBack(id);
++    if (under.includes(true)) throw new Error('It is there, but under the cover: ' + under.join());
++    return said;
+   });
+   await check('a page that tears the cover down gets it back', async () => {
+     await typing.evaluate(() => { document.querySelector('leftajar-cover')!.remove(); document.body.inert = false; });
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/link.ts T17_2/extension/src/enforce/link.ts
+--- base/extension/src/enforce/link.ts	2026-12-22
++++ T17_2/extension/src/enforce/link.ts	2026-12-23
+@@ -137,6 +137,12 @@
+       const asked = data.asks.find((a) => a.ask.id === answer.askId);
+       if (!asked || asked.answer) continue;
+       asked.answer = answer;
++      const zone = data.rules[0]?.timeZone ?? 'Europe/London';
++      const isTime = asked.ask.kind === 'time';
++      // Yesterday's answer about time changes nothing today.
++      if (isTime && playDay(answer.at, zone) !== playDay(iso(serverNow), zone)) continue;
++      // The minutes or the site came in the same moment, and that line has the name in it. A site opened for good has no such line.
++      if (answer.says === 'yes' && !answer.note && (isTime || reply.orders.some((o) => o.what?.kind === 'open-site' && o.by === answer.by && Math.abs(Date.parse(o.at ?? '') - Date.parse(answer.at)) < 2000))) continue;
+       addNews(data, 'ask-' + answer.askId, serverNow, `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.` + (answer.note ? ' ' + answer.note : ''));
+     }
+     return reply.rulesVersion > said.rulesVersion && reply.rulesVersion !== data.refusedVersion;
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/page/box.ts T17_2/extension/src/enforce/page/box.ts
+--- base/extension/src/enforce/page/box.ts	2026-12-22
++++ T17_2/extension/src/enforce/page/box.ts	2026-12-23
+@@ -1,5 +1,7 @@
+ export const hardened = (css: string): string => ('all:initial;' + css).replaceAll(';', '!important;') + '!important';
+ const ours = new WeakSet<EventTarget>();
++/** Our own notes. The curtain lets these lie on top of it, and nothing else. */
++export const ourNotes = new WeakSet<EventTarget>();
+ /**
+  * What a child types into a box of ours is not for the page to hear. Called before the page has run, so ours is the first listener on the
+  * window and nothing after it is told. The typing itself still happens. On a page that was open before we were, its own may come first.
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/page/corner.ts T17_2/extension/src/enforce/page/corner.ts
+--- base/extension/src/enforce/page/corner.ts	2026-12-22
++++ T17_2/extension/src/enforce/page/corner.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import type { Act, Say, Strip } from '../messages.ts';
+-import { box, button, buttonWords, el, statusLine } from './box.ts';
++import { box, button, buttonWords, el, ourNotes, statusLine } from './box.ts';
+ 
+ const noteMs = 12_000;
+ /** The small strip with the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
+@@ -26,6 +26,7 @@
+     const line = el('div', text);
+     line.setAttribute('role', 'status');
+     root.append(line);
++    ourNotes.add(host);
+     document.documentElement.append(host);
+     host.showPopover();
+     this.#notes.set(id, host);
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/page/curtain.ts T17_2/extension/src/enforce/page/curtain.ts
+--- base/extension/src/enforce/page/curtain.ts	2026-12-22
++++ T17_2/extension/src/enforce/page/curtain.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import type { Act, Cover } from '../messages.ts';
+-import { box, button, buttonWords, el, hardened, statusLine } from './box.ts';
++import { box, button, buttonWords, el, hardened, ourNotes, statusLine } from './box.ts';
+ import type { Typed } from './typed.ts';
+ 
+ const name = 'leftajar-cover';
+@@ -26,7 +26,7 @@
+     document.addEventListener('enterpictureinpicture', () => { if (this.#cover) this.#hold(); }, { capture: true, signal });
+     document.addEventListener('fullscreenchange', () => { if (this.#cover) { this.#hold(); this.#raise(); } }, { signal });
+     // Whatever the page opens above it, it goes above that. A page that takes it away or hides it gets it back within a quarter of a second.
+-    document.addEventListener('toggle', (event) => { if (this.#cover && event.target !== this.#made?.frame && (event as ToggleEvent).newState === 'open') this.#raise(); }, { capture: true, signal });
++    document.addEventListener('toggle', (event) => { if (this.#cover && event.target !== this.#made?.frame && !(event.target && ourNotes.has(event.target)) && (event as ToggleEvent).newState === 'open') this.#raise(); }, { capture: true, signal });
+     const mend = setInterval(() => { if (this.#cover) this.#mend(); }, 250);
+     signal.addEventListener('abort', () => { clearInterval(mend); });
+   }
+@@ -80,6 +80,8 @@
+     if (!frame.isConnected) document.documentElement.append(frame);
+     frame.close();
+     frame.showModal();
++    // A note that was up already is still to be read.
++    document.querySelectorAll<HTMLElement>('leftajar-note').forEach((note) => { if (ourNotes.has(note)) { note.hidePopover(); note.showPopover(); } });
+   }
+   #whole(): boolean {
+     if (!this.#made) return false;
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/words.ts T17_2/extension/src/enforce/words.ts
+--- base/extension/src/enforce/words.ts	2026-12-22
++++ T17_2/extension/src/enforce/words.ts	2026-12-23
+@@ -1,5 +1,6 @@
+ import { clockAt, localDate, type Ask, type Order } from '@leftajar/contract';
+ import type { WarnedOf } from '@leftajar/rules';
++import type { Data } from './state.ts';
+ 
+ /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
+ export const minutes = (seconds: number): string => {
+@@ -31,10 +32,22 @@
+   const until = (to: string): string => whenAt(to, now, timeZone);
+   switch (what.kind) {
+     case 'give': return `${by} gave you ${what.minutes} more minutes of fun.`;
+-    case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}.` : `${by} has stopped fun until ${until(what.to)}.`;
++    case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}. Save before then.` : `${by} has stopped fun until ${until(what.to)}.`;
+     case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
+     case 'open-site': return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.`;
+     case 'correct': return what.minutes > 0 ? `${by} gave you back ${what.minutes} minutes.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
+   }
++}
++/** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
++const overHomework: Record<Order['what']['kind'], boolean> = { give: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
++export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
++/** What has not been said yet, in words that are true now, because it may have waited. */
++export function freshNews({ news: all, orders }: Pick<Data, 'news' | 'orders'>, now: number, timeZone: string): Fresh[] {
++  return all.filter((n) => !n.said).flatMap(({ id, text }): Fresh[] => {
++    const order = orders.find((o) => 'order-' + o.id === id);
++    if (!order) return [{ id, text, overHomework: id.startsWith('ask-'), stop: false }];
++    if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
++    return [{ id, text: news(order, new Date(now).toISOString(), timeZone), overHomework: overHomework[order.what.kind], stop: order.what.kind === 'stop-fun' }];
++  });
+ }
+ export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/worker.ts T17_2/extension/src/enforce/worker.ts
+--- base/extension/src/enforce/worker.ts	2026-12-22
++++ T17_2/extension/src/enforce/worker.ts	2026-12-23
+@@ -12,7 +12,7 @@
+ import { notOpen } from './network-name.ts';
+ import { plain, within } from './small.ts';
+ import { State } from './state.ts';
+-import { warning } from './words.ts';
++import { freshNews, warning } from './words.ts';
+ import { viewOf } from './view.ts';
+ 
+ export type Deps = {
+@@ -161,6 +161,10 @@
+   function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number): Map<number, Say[]> {
+     const showing = seen.tabs.filter((t) => (t.showing || t.busy) && !judged.get(t.id)!.shut);
+     const say = new Map<number, Say[]>();
++    // Homework, searching and the like have no deadline. What does not touch them waits for another page.
++    const calm = (t: OpenTab): boolean => { const j = judged.get(t.id)!; return j.shut === null && j.deadline === null; };
++    const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London');
++    const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
+     // The one that stops soonest speaks for all: what is left is shared.
+     const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)
+       .toSorted((a, b) => Date.parse(a.deadline ?? '9999-01-01') - Date.parse(b.deadline ?? '9999-01-01'))[0];
+@@ -170,11 +174,11 @@
+       // The page may have said it already, by its own clock. It knows by the id.
+       const point = due && (told?.points[due.why] ?? []).toSorted((a, b) => a - b)[0];
+       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
+-      if (due) for (const t of showing) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
++      // "Alex will stop fun at 17:05" is this warning, with a name to it.
++      if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
+     }
+-    const fresh = data.news.filter((n) => !n.said).map(({ id, text }) => ({ id, text }));
+     // On a covered page as well: "15 more minutes" is good news there.
+-    for (const t of seen.tabs.filter((one) => one.showing)) if (fresh.length > 0) say.set(t.id, [...(say.get(t.id) ?? []), ...fresh]);
++    for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text }) => ({ id, text }))]);
+     return say;
+   }
+ 
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/test/enforce/home.test.ts T17_2/extension/test/enforce/home.test.ts
+--- base/extension/test/enforce/home.test.ts	2026-12-22
++++ T17_2/extension/test/enforce/home.test.ts	2026-12-23
+@@ -83,6 +83,53 @@
+   laptop.chrome.go(tab, hamsters);
+   expect(tab.url).toBe(hamsters);
+ });
++test('one decision is one note, and news of fun waits for the homework to end', async () => {
++  const { laptop, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const game = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  await laptop.act({ what: 'ask', for: 'time', words: null }, game);
++  await alex('answerAsk', { askId: (await control()).asks[0]!.ask.id, says: 'yes', note: null, minutes: 15, open: null });
++  await laptop.pass(60);
++  expect(said(game)).toEqual(['Alex gave you 15 more minutes of fun.']);
++  const doc = laptop.chrome.open(homework);
++  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 5, forMinutes: 30 } });
++  await alex('press', { childId: 'child-1', id: 'five', press: { kind: 'give', minutes: 5 } });
++  await laptop.pass(60);
++  expect(said(doc)).toEqual(['Alex gave you 5 more minutes of fun.']);
++  laptop.chrome.go(doc, cloudgame);
++  await laptop.look();
++  expect(said(doc)).toEqual(['Alex gave you 5 more minutes of fun.', 'Alex will stop fun at 17:06. Save before then.']);
++});
++test('a yes to a site is one note, also when it is opened for good', async () => {
++  const { laptop, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  await laptop.boot();
++  const heard: string[][] = [];
++  for (const [domain, until] of [['hamsters.example', '2026-12-08T20:00:00Z'], ['badgers.example', null]] as const) {
++    const tab = laptop.chrome.open(`https://${domain}/care`);
++    await laptop.act({ what: 'ask', for: 'site', words: null }, tab);
++    const { ask } = (await control()).asks.find((a) => a.answer === null)!;
++    await alex('answerAsk', { askId: ask.id, says: 'yes', note: null, minutes: null, open: { site: { domain, path: null }, as: 'neutral', until } });
++    await laptop.pass(60);
++    heard.push(said(tab));
++  }
++  expect(heard).toEqual([['Alex opened hamsters.example until 20:00.'], ['Alex said yes.']]);
++});
++test("yesterday's answer about time is not said today", async () => {
++  const { laptop, home, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  await laptop.act({ what: 'ask', for: 'time', words: null }, tab);
++  home.net.online = false;
++  await alex('answerAsk', { askId: (await control()).asks[0]!.ask.id, says: 'no', note: null, minutes: null, open: null });
++  await laptop.sleep(24 * 60);
++  home.net.online = true;
++  await laptop.pass(90);
++  expect(laptop.saved.asks[0]?.answer?.says).toBe('no');
++  expect(said(tab).filter((s) => s.includes('Alex said'))).toEqual([]);
++});
+ test('what was said about homework reaches home, and grows there', async () => {
+   const { laptop, alex, place } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });

@@ -1,0 +1,118 @@
+diff --color -ruN -x node_modules -x dist base/extension/src/enforce/link.ts NE17/extension/src/enforce/link.ts
+--- base/extension/src/enforce/link.ts	2026-12-22
++++ NE17/extension/src/enforce/link.ts	2026-12-23
+@@ -33,9 +33,9 @@
+     // What comes with it is acted on now: the last check-in below may be held open for half a minute.
+     if (!tools.sure.now) { await checkIn(tools, line, 0); tools.look(); }
+     await sendCounted(tools, line);
+-    await sendClaims(tools, line);
+-    await sendAsks(tools, line);
+-    await checkIn(tools, line, waitSeconds);
++    const refused = await sendClaims(tools, line);
++    const unsent = await sendAsks(tools, line);
++    await checkIn(tools, line, waitSeconds, unsent ?? refused);
+     return 'told';
+   } catch (error) {
+     tools.sure.now = false;
+@@ -75,11 +75,13 @@
+   data.used = [...data.used.filter((u) => !days.has(u.day)), ...used].filter((u) => u.day <= today).sort((a, b) => (a.day < b.day ? -1 : 1)).slice(-4);
+ }
+ 
+-export async function sendClaims(tools: Tools, given?: Line): Promise<void> {
++/** Gives back what a grown-up should know, or null. */
++export async function sendClaims(tools: Tools, given?: Line): Promise<string | null> {
+   const line = given ?? await tools.line();
+-  if (!line) return;
++  if (!line) return null;
+   const claims = await tools.change((s) => s.data.claims.filter((c) => c.unsent).slice(0, 100).map((c) => structuredClone(c.claim)));
+-  if (claims.length === 0) return;
++  if (claims.length === 0) return null;
++  let trouble: string | null = null;
+   try {
+     try { await line.call('sendClaims', { claims }, AbortSignal.timeout(20_000)); } catch (error) {
+       if (claims.length === 1 || !(malformed(error) || (error instanceof ApiError && error.code === 'bad-request'))) throw error;
+@@ -91,25 +93,30 @@
+   } catch (error) {
+     // It will never be taken. Said to a grown-up, and let go, or it would block the queue for ever.
+     if (!malformed(error) && !(error instanceof ApiError && error.code === 'bad-request')) throw error;
+-    await tools.change((s) => { s.data.trouble = 'The server would not take what was said about homework.'; });
++    trouble = 'The server would not take what was said about homework.';
++    await tools.change((s) => { s.data.trouble = trouble; });
+   }
+   const sent = new Set(claims.map((c) => JSON.stringify(c)));
+   await tools.change((s) => { if (still(s, line)) for (const c of s.data.claims) if (sent.has(JSON.stringify(c.claim))) c.unsent = false; });
++  return trouble;
+ }
+ 
+-export async function sendAsks(tools: Tools, given?: Line): Promise<void> {
++/** As above. */
++export async function sendAsks(tools: Tools, given?: Line): Promise<string | null> {
+   const line = given ?? await tools.line();
+-  if (!line) return;
++  if (!line) return null;
++  let trouble: string | null = null;
+   for (const { ask } of await tools.change((s) => s.data.asks.filter((a) => a.unsent))) {
+     try { await line.call('ask', ask, AbortSignal.timeout(20_000)); } catch (error) {
+       if (!malformed(error) && !(error instanceof ApiError && (error.code === 'bad-request' || error.code === 'conflict'))) throw error;
+-      if (malformed(error)) await tools.change((s) => { s.data.trouble = 'A question could not be sent: ' + plain(error); });
++      if (malformed(error)) { trouble = 'A question could not be sent: ' + plain(error); await tools.change((s) => { s.data.trouble = trouble; }); }
+     }
+     await tools.change((s) => { const mine = still(s, line) && s.data.asks.find((a) => a.ask.id === ask.id); if (mine) mine.unsent = false; });
+   }
++  return trouble;
+ }
+ 
+-async function checkIn(tools: Tools, line: Line, waitSeconds: number): Promise<void> {
++async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: string | null = null): Promise<void> {
+   const said = await tools.change(({ data, broken }) => ({
+     waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200),
+   }));
+@@ -128,7 +135,7 @@
+       data.unsent = notAfter(data.unsent, serverNow);
+     }
+     const answered = new Set(said.done.map((d) => d.id));
+-    data.trouble = null; // the next look says it again if it is still so
++    data.trouble = trouble; // what this talk itself had to say. The next look says its own again if it is still so
+     data.toAnswer = data.toAnswer.filter((d) => !answered.has(d.id));
+     takeOrders(s, reply.orders, iso(serverNow));
+     take(data, reply.used, serverNow);
+diff --color -ruN -x node_modules -x dist base/extension/test/enforce/home.test.ts NE17/extension/test/enforce/home.test.ts
+--- base/extension/test/enforce/home.test.ts	2026-12-22
++++ NE17/extension/test/enforce/home.test.ts	2026-12-23
+@@ -1,3 +1,4 @@
++import { ApiError } from '@leftajar/contract';
+ import { exampleRules } from '@leftajar/contract/example';
+ import { expect, onTestFinished, test } from 'vitest';
+ import { draftOf, openHome } from './home.ts';
+@@ -93,6 +94,31 @@
+   const [claim] = (await place.call('myNotes', { localDate: null })).claims;
+   expect(claim).toMatchObject({ button: 'for-school', finishedAt: null, deviceId: place.deviceId });
+   expect(Date.parse(claim!.to) - Date.parse(claim!.from)).toBeGreaterThan(200_000);
++});
++test('homework that home would not take: a note says so after that talk, while away too, until a talk goes well', async () => {
++  const { laptop, home, alex, place } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  let refusing = true;
++  laptop.line = async () => ({ ...place, call: (async (name: string, ...rest: unknown[]) => {
++    if (name === 'sendClaims' && refusing) throw new ApiError('bad-request', 'No.');
++    return (place.call as (...all: unknown[]) => Promise<unknown>)(name, ...rest);
++  }) as never });
++  const tab = laptop.chrome.open(hamsters);
++  await laptop.boot();
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  const before = home.sent.length;
++  await laptop.pass(30);
++  expect(home.sent.slice(before).map((s) => s.name)).toContain('checkIn'); // the talk went on to its end
++  expect(laptop.saved.claims[0]?.unsent).toBe(false);
++  const note = 'The server would not take what was said about homework.';
++  expect(laptop.saved.trouble).toBe(note);
++  home.net.online = false;
++  await laptop.pass(60);
++  expect(laptop.saved.trouble).toBe(note);
++  home.net.online = true;
++  refusing = false;
++  await laptop.pass(120);
++  expect(laptop.saved.trouble).toBeNull();
+ });
+ test('a server from before 0.2: nothing changes, and it is not pestered', async () => {
+   const { laptop, home } = await joined({ old: true });

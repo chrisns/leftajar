@@ -1,0 +1,70 @@
+--- a/server/src/control/orders.ts
++++ b/server/src/control/orders.ts
+@@ -74,8 +74,20 @@
+   });
+ }
+ 
+-/** Everything that still matters, oldest first. */
+-export const ordersNow = (core: ControlCore, childId: string): Order[] => read(core, childId, core.now()).map(({ order }) => order);
++/**
++ * Everything that still matters, oldest first. A "fun until" that is over still matters while one it replaced would be running:
++ * a laptop goes by the newest it is given, so without it the older, longer one would come back. That older one ends by 04:00, so a day back is enough.
++ */
++export function ordersNow(core: ControlCore, childId: string): Order[] {
++  const now = core.now();
++  let olderRuns = false;
++  return read(core, childId, now - dayMs).filter(({ order: { what }, row }) => {
++    const runs = row.ends_at > now;
++    if (what.kind !== 'fun-until') return runs;
++    olderRuns ||= runs;
++    return olderRuns;
++  }).map(({ order }) => order);
++}
+ function read(core: ControlCore, childId: string, endingAfter: number): { order: Order; row: Row }[] {
+   return all<Row>(core.db, 'SELECT * FROM orders WHERE child_id = ? AND ends_at > ? AND taken_back_at IS NULL ORDER BY at, rowid', childId, endingAfter)
+     .map((row) => ({ row, order: { id: row.id, by: row.by_parent, at: iso(row.at), what: open<Kept>(core, row.sealed, about(childId, row.id)).what } }));
+--- a/server/test/control/orders.test.ts
++++ b/server/test/control/orders.test.ts
+@@ -1,5 +1,6 @@
+ import { join } from 'node:path';
+ import { readable } from '@leftajar/contract';
++import { decide } from '@leftajar/rules';
+ import { expect, test } from 'vitest';
+ import { openDatabase } from '../../src/db.ts';
+ import type { ControlCore } from '../../src/control/shared.ts';
+@@ -80,6 +81,35 @@
+   expect((await blue.call('checkIn', checking())).orders).toEqual([]);
+ });
+ 
++test('a shorter "fun until" that is over still stands in the place of the longer one', async () => {
++  const { alex, sam, blue, control, clock } = await ready();
++  const press = (by: typeof alex, id: string, to: string) => by.call('press', { childId: 'juniper', id, press: { kind: 'fun-until', to: at(to) } });
++  await press(alex, 'longer', '21:00');
++  clock.now = start + minute;
++  await press(sam, 'shorter', '19:30');
++  clock.now = Date.parse(at('19:40'));
++  const orders = readable((await blue.call('checkIn', checking())).orders);
++  const [rules] = (await control()).rules;
++  const game = decide({ url: 'https://play.invalid/', now: at('19:40'), rules: { ...rules!, unlisted: 'just-play' }, orders, used: null, claim: null });
++  expect(game.shut).toBe('fun-closed');
++  expect(orders.map((o) => o.id)).toEqual(['longer', 'shorter']);
++  // Once the longer one would be over too, neither is needed.
++  clock.now = Date.parse(at('21:00'));
++  expect((await blue.call('checkIn', checking())).orders).toEqual([]);
++});
++
++test('a "fun until" that a longer one replaced goes when it is over, and neither comes back the next day', async () => {
++  const { alex, blue, clock } = await ready();
++  const press = (id: string, to: string) => alex.call('press', { childId: 'juniper', id, press: { kind: 'fun-until', to: at(to) } });
++  await press('shorter', '19:30');
++  clock.now = start + minute;
++  await press('longer', '21:00');
++  clock.now = Date.parse(at('19:40'));
++  expect((await blue.call('checkIn', checking())).orders.map((o) => o.id)).toEqual(['longer']);
++  clock.now = Date.parse(at('17:00', '2026-12-09'));
++  expect((await blue.call('checkIn', checking())).orders).toEqual([]);
++});
++
+ test('an order ends by itself, and a laptop that was away is shown as too late, not as waiting', async () => {
+   const { alex, blue, control, clock } = await ready();
+   await alex.call('press', { childId: 'juniper', id: 'stop', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } });

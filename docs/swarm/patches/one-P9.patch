@@ -1,0 +1,89 @@
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -41,6 +41,24 @@
+     }
+   }
+ 
++  /** They want the pictures off this phone, so those go first, whatever home says. */
++  async function signOut(): Promise<void> {
++    stop();
++    page.replaceChildren();
++    show(page, html`${bannerLine}<p class="loading">One moment</p>`);
++    try { await call('signOut', {}, AbortSignal.timeout(20_000)); }
++    catch (error) {
++      if (!(error instanceof ApiError && error.code === 'unauthorised')) {
++        console.error(error);
++        // "May": home could have signed them out and only its answer been lost.
++        show(page, html`${bannerLine}<main class="sign-in"><h1>You may still be signed in</h1><p role="alert">Signing out did not work. The pictures are off the screen, but anyone who opens this page on this phone at home could see them. Try again on the home Wi-Fi.</p><button class="main wide" data-do="out">Try again</button></main>`);
++        page.querySelector('button')!.addEventListener('click', () => void signOut(), { once: true });
++        return;
++      }
++    }
++    signIn();
++  }
++
+   function signIn(problem = ''): void {
+     stop();
+     // Drawn afresh, so no name, passphrase or old day is left behind.
+@@ -123,7 +141,7 @@
+         case 'date': state.date = date || null; state.moving = true; state.showAll.clear(); draw(); void refresh(); break;
+         case 'again': void refresh(); break;
+         case 'join': void join(owner); break;
+-        case 'sign-out': void call('signOut', {}).then(() => { signIn(); }, () => { state.lost = true; draw(); }); break;
++        case 'sign-out': void signOut(); break;
+       }
+     }, { signal });
+ 
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -294,10 +294,50 @@
+   await page.getByText('You have been signed out. Sign in again.').waitFor();
+   assert.equal(await page.getByText('Lava castle').count(), 0);
+   await signIn(page);
++  await button(page, 'Sign out').click();
++  await page.getByLabel('Your name').waitFor();
++  assert.equal(home.signedIn, false);
++});
++await check('a sign out that does not reach home hides the pictures and says so', { expect: /502|ERR_INTERNET_DISCONNECTED|Failed to fetch/ }, async (page, home) => {
++  let lose = (): void => undefined;
++  const lost = new Promise<void>((done) => { lose = done; });
++  await page.route('**/api/signOut', async (route) => { await lost; await route.abort('internetdisconnected'); }, { times: 1 });
++  await page.getByText('Lava castle').first().waitFor();
++  const asked = page.waitForRequest('**/api/signOut');
+   await button(page, 'Sign out').click();
++  await asked;
++  // Before home has answered at all.
++  assert.equal(await page.locator('img').count(), 0, 'pictures still up while signing out');
++  assert.equal(await page.getByText('Lava castle').count(), 0);
++  lose();
++  const failed = page.getByRole('heading', { name: 'You may still be signed in' });
++  await failed.waitFor();
++  assert.equal(await page.locator('img').count(), 0);
++  assert.equal(home.signedIn, true);
++  await audit(page);
++  await shot(page, 'sign-out-failed-phone');
++  home.down = true;
++  await button(page, 'Try again').click();
++  await page.getByText('One moment').waitFor({ state: 'detached' });
++  await failed.waitFor();
++  home.down = false;
++  await button(page, 'Try again').click();
+   await page.getByLabel('Your name').waitFor();
+   assert.equal(home.signedIn, false);
+ });
++await check('a failed sign out, small phone and very big text', { size: small, bigText: true, expect: /502/ }, async (page, home) => {
++  home.down = true;
++  await button(page, 'Sign out').click();
++  await page.getByRole('heading', { name: 'You may still be signed in' }).waitFor();
++  await audit(page);
++  await shot(page, 'sign-out-failed-small-big', true);
++});
++await check('signing out when home has already ended it goes to the sign-in form', {}, async (page, home) => {
++  home.signedIn = false;
++  await button(page, 'Sign out').click();
++  await page.getByLabel('Your name').waitFor();
++  assert.equal(await page.getByText(/still be signed in|Cannot reach home/).count(), 0);
++});
+ await check('pictures that have since gone', { before: (home) => { home.picturesGone = true; }, expect: /404/ }, async (page) => {
+   await page.getByText('This picture could not be opened').first().waitFor();
+   await button(page, /^16:41, /).first().click();

@@ -1,0 +1,52 @@
+--- a/extension/scripts/enforce-browser.ts
++++ b/extension/scripts/enforce-browser.ts
+@@ -85,12 +85,15 @@
+ const saved = async <T>(key: string): Promise<T> => (await worker()).evaluate(async (k) => (await chrome.storage.local.get(k))[k], 'enforce.' + key) as Promise<T>;
+ /** Chrome would call a child with a controller idle, so the script says which. */
+ const somebodyThere = async (state: 'active' | 'idle'): Promise<void> => (await worker()).evaluate((s) => chrome.storage.session.set({ testIdle: s }), state);
+-/** Fun seconds so far: those home knows and those still here. */
+-async function fun(as: 'fun' | 'school' = 'fun'): Promise<number> {
+-  const [used, unsent, notes] = [await saved<{ funSeconds: number }[]>('used'), await saved<{ as: string; seconds: number }[]>('unsent'), await saved<{ as: string; ms: number }[]>('notes')];
+-  const here = (unsent ?? []).filter((m) => m.as === as).reduce((s, m) => s + m.seconds, 0) + (notes ?? []).filter((m) => m.as === as).reduce((s, m) => s + m.ms / 1000, 0);
+-  return here + (as === 'fun' ? used?.at(-1)?.funSeconds ?? 0 : 0);
++/** Fun seconds so far, those home knows and those still here, and the moment they were counted up to. Read in one go, or a minute on its way home is missed or seen twice. */
++async function counted(as: 'fun' | 'school' = 'fun'): Promise<{ seconds: number; at: number }> {
++  type Kept = { 'enforce.used'?: { funSeconds: number }[]; 'enforce.unsent'?: { as: string; seconds: number }[]; 'enforce.notes'?: { as: string; ms: number }[]; 'enforce.clock': { wall: number } };
++  const { 'enforce.used': used, 'enforce.unsent': unsent, 'enforce.notes': notes, 'enforce.clock': clock } =
++    await (await worker()).evaluate(() => chrome.storage.local.get(['enforce.used', 'enforce.unsent', 'enforce.notes', 'enforce.clock'])) as Kept;
++  const here = (unsent ?? []).filter((m) => m.as === as).reduce((s, m) => s + m.seconds, 0) + (notes ?? []).filter((m) => m.as === as).reduce((s, m) => s + m.ms / 1000, 0);
++  return { seconds: here + (as === 'fun' ? used?.at(-1)?.funSeconds ?? 0 : 0), at: clock.wall };
+ }
++const fun = async (as: 'fun' | 'school' = 'fun'): Promise<number> => (await counted(as)).seconds;
+ /** What was added in this many seconds, looking at both ends. */
+ async function costOf(seconds: number, as: 'fun' | 'school' = 'fun'): Promise<number> {
+   const look = async (): Promise<void> => { await (await worker()).evaluate(() => chrome.alarms.create('enforce-next', { when: Date.now() + 50 })); await pause(2000); };
+@@ -302,7 +305,9 @@
+   const stops = await until('new rules', 45, async () => {
+     const held = await saved<{ version: number }[]>('rules');
+     return held.some((r) => r.version === version) && held;
+-  }).then(async () => Date.now() + ((left + 5 * 60) - await fun()) * 1000);
++  }).then(() => counted()).then(({ seconds, at }) => at + (left + 5 * 60 - seconds) * 1000);
++  let went = 0;
++  page.on('framenavigated', (frame) => { if (frame === page.mainFrame() && isNotOpen(frame.url())) went ||= Date.now(); });
+   await pause(2500);
+   await (await worker()).evaluate(() => chrome.storage.local.set({ testDead: true }));
+   void (await worker()).evaluate(() => { for (;;); }).catch(() => undefined);
+@@ -321,12 +326,14 @@
+   });
+   await check('the game keeps its own deadline', async () => {
+     await page.bringToFront();
+-    if (page.url() !== cloudgame) throw new Error('it went too early');
+-    await until('it goes', Math.max(0, stops - Date.now()) / 1000 + 45, () => isNotOpen(page.url()));
++    // It asks us once more and gives us four seconds to answer. The rest is for a slow computer.
++    await until('it goes', Math.max(0, stops - Date.now()) / 1000 + 15, () => went > 0);
++    const late = (went - stops) / 1000;
++    if (late < -3 || late > 15) throw new Error(late.toFixed(1) + ' s from its time');
+     await page.getByText('Childline').waitFor({ timeout: 10_000 });
+     await pause(1000);
+     await shot(page, 'not-open-worker-dead');
+-    return ((Date.now() - stops) / 1000).toFixed(0) + ' s from the moment worked out here';
++    return late.toFixed(1) + ' s from the moment worked out here';
+   });
+   await check('and the half-typed page is covered with its words kept', async () => {
+     await until('the cover', 45, () => cover(typing));

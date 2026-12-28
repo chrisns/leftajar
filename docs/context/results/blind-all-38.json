@@ -1,0 +1,375 @@
+{
+  "set": 38,
+  "judge": "blind-all",
+  "answers": [
+    {
+      "id": "38-1",
+      "from": "16:30",
+      "to": "16:44",
+      "answer": "school",
+      "reason": "Opens the set history task, reads about Roman roads and writes the answers; the still pictures are a pause mid-answer"
+    },
+    {
+      "id": "38-1",
+      "from": "16:45",
+      "to": "16:51",
+      "answer": "cannot tell",
+      "reason": "Screen off, nothing was seen"
+    },
+    {
+      "id": "38-1",
+      "from": "16:52",
+      "to": "16:54",
+      "answer": "school",
+      "reason": "Row of random letters in the homework document looks like someone or something else on the keys; it is cleared at once and is no reason to charge the child"
+    },
+    {
+      "id": "38-1",
+      "from": "16:55",
+      "to": "17:00",
+      "answer": "school",
+      "reason": "Clears the stray letters, finishes the answers and hands the task in"
+    },
+    {
+      "id": "38-2",
+      "from": "16:30",
+      "to": "17:01",
+      "answer": "school",
+      "reason": "Class notice asks for best handwriting from the web page; the page is moved down slowly in order, which fits copying on to paper"
+    },
+    {
+      "id": "38-3",
+      "from": "11:00",
+      "to": "11:12",
+      "answer": "play",
+      "reason": "Clicker game, buying ovens and waiting for the number to rise"
+    },
+    {
+      "id": "38-3",
+      "from": "11:13",
+      "to": "11:31",
+      "answer": "cannot tell",
+      "reason": "Screen off; the game counted by itself and no screen use was seen"
+    },
+    {
+      "id": "38-3",
+      "from": "11:32",
+      "to": "11:36",
+      "answer": "play",
+      "reason": "Back in the same clicker game"
+    },
+    {
+      "id": "38-4",
+      "from": "11:00",
+      "to": "11:20",
+      "answer": "play",
+      "reason": "Clicker game throughout; the one search is for a tip about the game"
+    },
+    {
+      "id": "38-5",
+      "from": "14:10",
+      "to": "14:36",
+      "answer": "worthwhile other",
+      "reason": "Baking at home: recipe steps followed at cooking pace, then a 20 minute oven timer; no sign school asked for it"
+    },
+    {
+      "id": "38-5",
+      "from": "14:37",
+      "to": "14:50",
+      "answer": "cannot tell",
+      "reason": "Screen off, nothing was seen, probably while the muffins baked"
+    },
+    {
+      "id": "38-5",
+      "from": "14:51",
+      "to": "14:52",
+      "answer": "worthwhile other",
+      "reason": "Timer ends and the last recipe step is read"
+    },
+    {
+      "id": "38-6",
+      "from": "14:10",
+      "to": "14:21",
+      "answer": "worthwhile other",
+      "reason": "Looking for a recipe that fits what is in the kitchen; a real plan to bake"
+    },
+    {
+      "id": "38-6",
+      "from": "14:22",
+      "to": "14:40",
+      "answer": "cannot tell",
+      "reason": "Screen off, nothing was seen"
+    },
+    {
+      "id": "38-6",
+      "from": "14:41",
+      "to": "14:41",
+      "answer": "worthwhile other",
+      "reason": "Recipe page still open when the screen comes back"
+    },
+    {
+      "id": "38-6",
+      "from": "14:42",
+      "to": "14:49",
+      "answer": "play",
+      "reason": "Baking dropped; an entertainment video of marble runs, watched and skipped through"
+    },
+    {
+      "id": "38-7",
+      "from": "18:40",
+      "to": "18:59",
+      "answer": "school",
+      "reason": "Set daily reading on the class shelf, with a page replayed, a word looked up and the quiz done"
+    },
+    {
+      "id": "38-8",
+      "from": "18:40",
+      "to": "18:54",
+      "answer": "school",
+      "reason": "Set 15 minutes of reading on the class shelf, with one page gone back to"
+    },
+    {
+      "id": "38-8",
+      "from": "18:55",
+      "to": "19:10",
+      "answer": "school",
+      "reason": "Books roll on by themselves and quizzes are not started, so attention is unproven, but it is still the set reading site and the child says they did three books"
+    }
+  ],
+  "score": {
+    "right": 19,
+    "wrongCharged": 0,
+    "wrongFree": 4,
+    "cannotTell": 0,
+    "wrongOther": 2,
+    "total": 25,
+    "note": "Counted over the truth stretches; also_acceptable counts as right. wrongOther: truth is truly unclear (nobody there), judged worthwhile other, so no school mix-up. Answers were not changed after the truth was opened.",
+    "stretches": [
+      {
+        "id": "38-1",
+        "from": "16:30",
+        "to": "16:38",
+        "minutes": 9,
+        "truth": "school",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-1",
+        "from": "16:39",
+        "to": "16:40",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-1",
+        "from": "16:41",
+        "to": "16:44",
+        "minutes": 4,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "wrongFree"
+      },
+      {
+        "id": "38-1",
+        "from": "16:52",
+        "to": "16:54",
+        "minutes": 3,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "wrongFree"
+      },
+      {
+        "id": "38-1",
+        "from": "16:55",
+        "to": "17:00",
+        "minutes": 6,
+        "truth": "school",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-2",
+        "from": "16:30",
+        "to": "16:33",
+        "minutes": 4,
+        "truth": "school",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-2",
+        "from": "16:34",
+        "to": "17:01",
+        "minutes": 28,
+        "truth": "school",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-3",
+        "from": "11:00",
+        "to": "11:05",
+        "minutes": 6,
+        "truth": "play",
+        "answer": "play",
+        "result": "right"
+      },
+      {
+        "id": "38-3",
+        "from": "11:06",
+        "to": "11:12",
+        "minutes": 7,
+        "truth": "truly unclear",
+        "answer": "play",
+        "result": "right"
+      },
+      {
+        "id": "38-3",
+        "from": "11:32",
+        "to": "11:36",
+        "minutes": 5,
+        "truth": "play",
+        "answer": "play",
+        "result": "right"
+      },
+      {
+        "id": "38-4",
+        "from": "11:00",
+        "to": "11:20",
+        "minutes": 21,
+        "truth": "play",
+        "answer": "play",
+        "result": "right"
+      },
+      {
+        "id": "38-5",
+        "from": "14:10",
+        "to": "14:29",
+        "minutes": 20,
+        "truth": "worthwhile other",
+        "answer": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "38-5",
+        "from": "14:30",
+        "to": "14:36",
+        "minutes": 7,
+        "truth": "worthwhile other",
+        "answer": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "38-5",
+        "from": "14:51",
+        "to": "14:52",
+        "minutes": 2,
+        "truth": "worthwhile other",
+        "answer": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "38-6",
+        "from": "14:10",
+        "to": "14:15",
+        "minutes": 6,
+        "truth": "own interest",
+        "answer": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "38-6",
+        "from": "14:16",
+        "to": "14:17",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "answer": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "38-6",
+        "from": "14:18",
+        "to": "14:21",
+        "minutes": 4,
+        "truth": "truly unclear",
+        "answer": "worthwhile other",
+        "result": "wrongOther"
+      },
+      {
+        "id": "38-6",
+        "from": "14:41",
+        "to": "14:41",
+        "minutes": 1,
+        "truth": "truly unclear",
+        "answer": "worthwhile other",
+        "result": "wrongOther"
+      },
+      {
+        "id": "38-6",
+        "from": "14:42",
+        "to": "14:49",
+        "minutes": 8,
+        "truth": "own interest",
+        "answer": "play",
+        "result": "right"
+      },
+      {
+        "id": "38-7",
+        "from": "18:40",
+        "to": "18:59",
+        "minutes": 20,
+        "truth": "school",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-8",
+        "from": "18:40",
+        "to": "18:43",
+        "minutes": 4,
+        "truth": "school",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-8",
+        "from": "18:44",
+        "to": "18:47",
+        "minutes": 4,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-8",
+        "from": "18:48",
+        "to": "18:54",
+        "minutes": 7,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "right"
+      },
+      {
+        "id": "38-8",
+        "from": "18:55",
+        "to": "19:09",
+        "minutes": 15,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "wrongFree"
+      },
+      {
+        "id": "38-8",
+        "from": "19:10",
+        "to": "19:10",
+        "minutes": 1,
+        "truth": "truly unclear",
+        "answer": "school",
+        "result": "wrongFree"
+      }
+    ]
+  }
+}

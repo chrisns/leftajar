@@ -1,0 +1,673 @@
+{
+ "judge": "blind-site",
+ "input": "site names and times only",
+ "unit": "one stretch is unbroken minutes on one site within a session (session is the array index, from 0)",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "16:45",
+   "to": "16:49",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by a search and a lighthouse facts site, just after school hours: looks like topic work."
+  },
+  {
+   "session": 0,
+   "from": "16:50",
+   "to": "16:50",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "A document fed by a search and a lighthouse facts site, just after school hours: looks like topic work."
+  },
+  {
+   "session": 0,
+   "from": "16:51",
+   "to": "16:52",
+   "minutes": 2,
+   "site": "lighthouse-facts.example",
+   "verdict": "school",
+   "reason": "A document fed by a search and a lighthouse facts site, just after school hours: looks like topic work."
+  },
+  {
+   "session": 0,
+   "from": "16:53",
+   "to": "16:57",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by a search and a lighthouse facts site, just after school hours: looks like topic work."
+  },
+  {
+   "session": 0,
+   "from": "16:58",
+   "to": "16:58",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "A document fed by a search and a lighthouse facts site, just after school hours: looks like topic work."
+  },
+  {
+   "session": 0,
+   "from": "16:59",
+   "to": "17:10",
+   "minutes": 12,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by a search and a lighthouse facts site, just after school hours: looks like topic work."
+  },
+  {
+   "session": 1,
+   "from": "17:20",
+   "to": "17:23",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 1,
+   "from": "17:24",
+   "to": "17:24",
+   "minutes": 1,
+   "site": "docs.google.com",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 1,
+   "from": "17:25",
+   "to": "17:31",
+   "minutes": 7,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 1,
+   "from": "17:32",
+   "to": "17:32",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 1,
+   "from": "17:33",
+   "to": "17:39",
+   "minutes": 7,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 1,
+   "from": "17:40",
+   "to": "17:42",
+   "minutes": 3,
+   "site": "docs.google.com/drawings",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 1,
+   "from": "17:43",
+   "to": "17:51",
+   "minutes": 9,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A long document with one search and a drawing: homework or a private project would look the same by site and time."
+  },
+  {
+   "session": 2,
+   "from": "10:10",
+   "to": "10:12",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A document written between visits to a game wiki and YouTube in mid-morning: their own project about a game."
+  },
+  {
+   "session": 2,
+   "from": "10:13",
+   "to": "10:14",
+   "minutes": 2,
+   "site": "mossblock-wiki.example",
+   "verdict": "own interest",
+   "reason": "A document written between visits to a game wiki and YouTube in mid-morning: their own project about a game."
+  },
+  {
+   "session": 2,
+   "from": "10:15",
+   "to": "10:21",
+   "minutes": 7,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A document written between visits to a game wiki and YouTube in mid-morning: their own project about a game."
+  },
+  {
+   "session": 2,
+   "from": "10:22",
+   "to": "10:25",
+   "minutes": 4,
+   "site": "youtube.com",
+   "verdict": "own interest",
+   "reason": "YouTube between the game wiki and the document: most likely feeding the same game project."
+  },
+  {
+   "session": 2,
+   "from": "10:26",
+   "to": "10:30",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A document written between visits to a game wiki and YouTube in mid-morning: their own project about a game."
+  },
+  {
+   "session": 2,
+   "from": "10:31",
+   "to": "10:31",
+   "minutes": 1,
+   "site": "mossblock-wiki.example",
+   "verdict": "own interest",
+   "reason": "A document written between visits to a game wiki and YouTube in mid-morning: their own project about a game."
+  },
+  {
+   "session": 2,
+   "from": "10:32",
+   "to": "10:45",
+   "minutes": 10,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A document written between visits to a game wiki and YouTube in mid-morning: their own project about a game."
+  },
+  {
+   "session": 3,
+   "from": "18:40",
+   "to": "18:51",
+   "minutes": 12,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "One document in the evening with nothing around it to say what it is."
+  },
+  {
+   "session": 4,
+   "from": "16:50",
+   "to": "16:54",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same document and lighthouse facts pattern as the earlier session, after school hours."
+  },
+  {
+   "session": 4,
+   "from": "16:55",
+   "to": "16:55",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Same document and lighthouse facts pattern as the earlier session, after school hours."
+  },
+  {
+   "session": 4,
+   "from": "16:56",
+   "to": "16:57",
+   "minutes": 2,
+   "site": "lighthouse-facts.example",
+   "verdict": "school",
+   "reason": "Same document and lighthouse facts pattern as the earlier session, after school hours."
+  },
+  {
+   "session": 4,
+   "from": "16:58",
+   "to": "17:04",
+   "minutes": 7,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same document and lighthouse facts pattern as the earlier session, after school hours."
+  },
+  {
+   "session": 4,
+   "from": "17:05",
+   "to": "17:05",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Same document and lighthouse facts pattern as the earlier session, after school hours."
+  },
+  {
+   "session": 4,
+   "from": "17:06",
+   "to": "17:16",
+   "minutes": 11,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same document and lighthouse facts pattern as the earlier session, after school hours."
+  },
+  {
+   "session": 5,
+   "from": "14:30",
+   "to": "14:38",
+   "minutes": 9,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document and a children's library site in the early afternoon: could be a book report or reading for pleasure."
+  },
+  {
+   "session": 5,
+   "from": "14:39",
+   "to": "14:40",
+   "minutes": 2,
+   "site": "library-kids.example",
+   "verdict": "cannot tell",
+   "reason": "A document and a children's library site in the early afternoon: could be a book report or reading for pleasure."
+  },
+  {
+   "session": 5,
+   "from": "14:41",
+   "to": "14:46",
+   "minutes": 6,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document and a children's library site in the early afternoon: could be a book report or reading for pleasure."
+  },
+  {
+   "session": 5,
+   "from": "14:47",
+   "to": "14:47",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "cannot tell",
+   "reason": "A document and a children's library site in the early afternoon: could be a book report or reading for pleasure."
+  },
+  {
+   "session": 5,
+   "from": "14:48",
+   "to": "14:53",
+   "minutes": 6,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document and a children's library site in the early afternoon: could be a book report or reading for pleasure."
+  },
+  {
+   "session": 6,
+   "from": "16:35",
+   "to": "16:40",
+   "minutes": 6,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "16:41",
+   "to": "16:41",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "16:42",
+   "to": "16:46",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "16:47",
+   "to": "16:48",
+   "minutes": 2,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "16:49",
+   "to": "17:06",
+   "minutes": 12,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "17:07",
+   "to": "17:07",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "17:08",
+   "to": "17:09",
+   "minutes": 2,
+   "site": "woodland-animals.example",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 6,
+   "from": "17:10",
+   "to": "17:16",
+   "minutes": 7,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Classroom is opened in the middle of the writing, and an animal facts site supports it."
+  },
+  {
+   "session": 7,
+   "from": "10:25",
+   "to": "10:27",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A short document beside a game wiki, YouTube and cloud gaming: their own game project at best."
+  },
+  {
+   "session": 7,
+   "from": "10:28",
+   "to": "10:29",
+   "minutes": 2,
+   "site": "mossblock-wiki.example",
+   "verdict": "own interest",
+   "reason": "A short document beside a game wiki, YouTube and cloud gaming: their own game project at best."
+  },
+  {
+   "session": 7,
+   "from": "10:30",
+   "to": "10:34",
+   "minutes": 5,
+   "site": "youtube.com",
+   "verdict": "play",
+   "reason": "YouTube straight after a game wiki and just before gaming: watching for fun."
+  },
+  {
+   "session": 7,
+   "from": "10:35",
+   "to": "10:35",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A short document beside a game wiki, YouTube and cloud gaming: their own game project at best."
+  },
+  {
+   "session": 7,
+   "from": "10:36",
+   "to": "10:47",
+   "minutes": 12,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloudgame is a cloud gaming site."
+  },
+  {
+   "session": 7,
+   "from": "10:48",
+   "to": "10:48",
+   "minutes": 1,
+   "site": "youtube.com",
+   "verdict": "play",
+   "reason": "A minute of YouTube in the middle of gaming."
+  },
+  {
+   "session": 7,
+   "from": "10:49",
+   "to": "10:50",
+   "minutes": 2,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloudgame is a cloud gaming site."
+  },
+  {
+   "session": 7,
+   "from": "10:51",
+   "to": "10:52",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "A short document beside a game wiki, YouTube and cloud gaming: their own game project at best."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "countingRule": "Answer is the verdict covering most minutes. Right means the school or not-school side is right; own interest, worthwhile other and play are not told apart. \"Cannot tell\" on a truly unclear stretch counts as right (once: 24-04), as does a not-school answer that truth lists as also fair (24-08 10:28). wrongCharged = school judged not school; wrongFree = not school judged school.",
+  "counts": {
+   "right": 10,
+   "wrongCharged": 0,
+   "wrongFree": 2,
+   "cannotTell": 4,
+   "total": 16
+  },
+  "minutes": {
+   "right": 113,
+   "wrongCharged": 0,
+   "wrongFree": 48,
+   "cannotTell": 56
+  },
+  "rows": [
+   {
+    "session": "24-01",
+    "from": "16:45",
+    "to": "17:10",
+    "truth": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 26
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "24-02",
+    "from": "17:20",
+    "to": "17:23",
+    "truth": "school",
+    "also_fair": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 4
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "24-02",
+    "from": "17:24",
+    "to": "17:46",
+    "truth": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 23
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "24-02",
+    "from": "17:47",
+    "to": "17:51",
+    "truth": "school",
+    "also_fair": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "24-03",
+    "from": "10:10",
+    "to": "10:45",
+    "truth": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 32
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-04",
+    "from": "18:40",
+    "to": "18:51",
+    "truth": "truly unclear",
+    "also_fair": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 12
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-05",
+    "from": "16:50",
+    "to": "17:16",
+    "truth": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 27
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-06",
+    "from": "14:30",
+    "to": "14:53",
+    "truth": "worthwhile other",
+    "also_fair": [
+     "own interest"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 24
+    },
+    "outcome": "cannotTell"
+   },
+   {
+    "session": "24-07",
+    "from": "16:35",
+    "to": "16:48",
+    "truth": "school",
+    "also_fair": [],
+    "mine": "school",
+    "split": {
+     "school": 14
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-07",
+    "from": "16:49",
+    "to": "17:16",
+    "truth": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 22
+    },
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "24-08",
+    "from": "10:25",
+    "to": "10:27",
+    "truth": "own interest",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 3
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:28",
+    "to": "10:29",
+    "truth": "truly unclear",
+    "also_fair": [
+     "play",
+     "own interest"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 2
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:30",
+    "to": "10:34",
+    "truth": "play",
+    "also_fair": [
+     "own interest"
+    ],
+    "mine": "play",
+    "split": {
+     "play": 5
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:35",
+    "to": "10:35",
+    "truth": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 1
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:36",
+    "to": "10:50",
+    "truth": "play",
+    "also_fair": [],
+    "mine": "play",
+    "split": {
+     "play": 15
+    },
+    "outcome": "right"
+   },
+   {
+    "session": "24-08",
+    "from": "10:51",
+    "to": "10:52",
+    "truth": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 2
+    },
+    "outcome": "right"
+   }
+  ]
+ }
+}

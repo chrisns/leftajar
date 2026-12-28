@@ -1,0 +1,61 @@
+--- a/extension/src/enforce/judge.ts
++++ b/extension/src/enforce/judge.ts
+@@ -19,6 +19,9 @@
+ /** Kindest first. Between two readings of one address the last wins. */
+ const strictness = (v: Judged): number => ['help', 'ours', 'school', 'neutral', 'either', 'play', 'just-play', 'ask', 'closed'].indexOf(v.site) + (v.shut ? 100 : 0);
+ 
++/** A play page is claimed alone. What was said of another page does not speak for it, and is not kept alive by it. */
++const speaksFor = (claim: Claimed, site: Verdict['site']): boolean => site !== 'play' || claim.page !== null;
++
+ /** Everything about one moment. Make a new one at each look. */
+ export function judgeAt(state: State, now: number, decide: Decide): Judge {
+   const { data } = state;
+@@ -41,7 +44,7 @@
+     const claim = claimOn(url);
+     const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim?.claim ?? null };
+     const verdict = decide(question);
+-    return { ...verdict, buttons: verdict.site === 'play' && !isAlone(url) ? [] : verdict.buttons, question, claim };
++    return { ...verdict, buttons: verdict.site === 'play' && !isAlone(url) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
+   }
+   return {
+     rules, broken: state.broken, sites,
+--- a/extension/test/enforce/counting.test.ts
++++ b/extension/test/enforce/counting.test.ts
+@@ -141,6 +141,37 @@
+   await laptop.pass(11 * 60);
+   expect(laptop.saved.claims[0]!.claim.finishedAt).toBe('2026-12-08T17:03:00.000Z');
+ });
++test('YouTube does not keep alive what was said of another page, and a video for school still speaks for itself', async () => {
++  const laptop = new Laptop();
++  const tab = laptop.chrome.open(hamsters);
++  await laptop.boot();
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  await laptop.pass(5 * 60);
++  laptop.chrome.go(tab, video);
++  await laptop.look();
++  await laptop.pass(20 * 60);
++  const [hamster] = laptop.saved.claims;
++  const spent = laptop.saved.unsent.filter((m) => m.as === 'fun');
++  expect.soft(hamster!.claim.finishedAt).toBe('2026-12-08T17:05:00.000Z'); // when it was left
++  expect.soft(spent.length).toBeGreaterThan(18);
++  expect.soft(spent.filter((m) => m.claimId !== null)).toEqual([]);
++
++  // A second claim on hamsters is still running when the video is claimed by itself.
++  laptop.chrome.go(tab, hamsters);
++  await laptop.look();
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  await laptop.pass(60);
++  laptop.chrome.go(tab, video);
++  await laptop.look();
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  await laptop.pass(20 * 60);
++  const [, again, own] = laptop.saved.claims;
++  expect(again!.claim.finishedAt).toBe('2026-12-08T17:26:00.000Z');
++  expect(own!.claim).toMatchObject({ finishedAt: null, page: { url: 'https://www.youtube.com/watch' } });
++  expect(own!.claim.to > '2026-12-08T17:45').toBe(true); // it moves along once a minute
++  expect(laptop.saved.unsent.at(-1)?.claimId).toBe(own!.claim.id);
++  expect(laptop.saved.unsent.filter((m) => m.as === 'fun')).toHaveLength(spent.length);
++});
+ test('free time running out is said before it becomes fun time', async () => {
+   const laptop = new Laptop();
+   const tab = laptop.chrome.open(hamsters);

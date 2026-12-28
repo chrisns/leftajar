@@ -1,0 +1,33 @@
+diff --git a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
+ import { mkdirSync } from 'node:fs';
+ import { chromium, type Page } from 'playwright';
+ import { buildPage, buildPages } from '../scripts/build.ts';
++import { gapWords } from '../src/words.ts';
+ import { gap, minutes, now, pretendHousehold, today, type Pretend } from './household.ts';
+ import { serve } from './serve.ts';
+ 
+@@ -155,12 +156,21 @@ await check('every minute and gap can be stepped to', {}, async (page, home) =>
+   await viewer(page).getByRole('slider').fill('0');
+   const [laptop] = home.days.juniper![today]!;
+   const seen = new Set<string>();
++  const steps: string[] = [];
+   for (let i = 0; i < 100; i += 1) {
++    steps.push([await viewer(page).locator('header b').innerText(), ...await viewer(page).getByRole('heading').allInnerTexts()].join(' '));
+     for (const key of await viewer(page).locator('img').evaluateAll((all) => all.map((img) => (img as HTMLElement).dataset.picture!))) seen.add(key);
+     if (await button(page, 'Later').isDisabled()) break;
+     await button(page, 'Later').click();
+   }
+   assert.equal(seen.size, laptop!.minutes.flatMap((m) => m.windows.filter((w) => w.pictured)).length);
++  // Each minute under its title (two windows have none until one is picked), each gap under its own words. London keeps UTC in December.
++  const all = [
++    ...laptop!.minutes.map((m) => m.at.slice(11, 16) + (m.windows.length === 1 && m.windows[0]!.pictured ? ' ' + m.windows[0]!.page.title : '')),
++    ...laptop!.gaps.map((g) => g.from.slice(11, 16) + ' ' + gapWords(g.reason).short),
++  ].sort();
++  assert.equal(all.filter((stop) => !steps.includes(stop)).join(', '), '');
++  assert.deepEqual(steps, all);
+ });
+ await check('two windows sit where they were', {}, async (page) => {
+   await button(page, /^16:12, /).click();

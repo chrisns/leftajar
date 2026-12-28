@@ -1,0 +1,74 @@
+diff --color -ruN -x node_modules -x dist base/INSTALL.md RT1/INSTALL.md
+--- base/INSTALL.md	2026-12-22
++++ RT1/INSTALL.md	2026-12-22
+@@ -95,6 +95,10 @@
+ | Incognito mode | Disallow incognito mode | `IncognitoModeAvailability` | `1` | A forced extension does not run there |
+ | Screenshot | Leave it allowing screenshots | `DisableScreenshots` | not set, or `false` | Turning screenshots off turns our pictures off |
+ | Task manager | Block users from ending processes with the Chrome task manager | `TaskManagerEndProcessEnabled` | `false` | It could be stopped there |
++| SafeSites URL filter | Filter sites for adult content | `SafeSitesFilterBehavior` | `1` | Off unless set. Google is sent the address of each page, to check it |
++| SafeSearch for Google Search queries | Always use Safe Search | `ForceGoogleSafeSearch` | `true` | Off unless set |
++| Restricted Mode for YouTube | Enforce at least Moderate. Or Strict, for a younger child | `ForceYouTubeRestrict` | `1`, or `2` for Strict | Off unless set |
++| Generative AI policy defaults | Do not allow GenAI features | `GenAiDefaultSettings` | `2` | Takes away Chrome's own AI buttons. It does not block AI websites |
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
+@@ -105,13 +109,16 @@
+ 
+ If you also use Google's own blocking (`URLBlocklist`), put the homework and help sites in `URLAllowlist`. Leftajar cannot open what Google shuts. The lists are `builtInSites` in `contract/src/sites.ts` and `helpSites` in `contract/src/private.ts`.
+ 
+-Before a real child uses an account like this, also decide on `ForceGoogleSafeSearch` (`true`) and `ForceYouTubeRestrict` (`1` moderate, `2` strict). Google leaves both off outside schools.
++**No real child without the adult-site filter, SafeSearch and the YouTube row.** Google leaves all three off outside schools. You may choose how strict YouTube is, not whether it is set. Then open childline.org.uk and any other help site you want your child to reach. If the filter shuts one, add it under **URL blocking**, as an exception (`URLAllowlist`), which overrules the filter.
+ 
+ ## 5. Add the pretend child to a laptop
+ 
+ Do this with the laptop's usual child out of the room, and their work saved.
+ 
+ 1. **Check the space.** Settings > System preferences > Storage management. Have well over 2 GB free. A nearly full Chromebook can clear out the files of people who are signed out. Copy anything precious in Downloads to Drive first.
++
++   **Do this for everyone on the laptop, not only this child,** and tell the children which two buttons wipe things. **Remove this user**, by a name on the sign-in screen, takes two presses and no password, and that person's files on this laptop go with it. **Powerwash**, in Settings, wipes the laptop for everybody. Family Link hides that button from a child, and an account like this one probably shows it. **Unproven**: both are from Chromium's source. After a powerwash a parent must be the first to sign in, because the first person in owns the laptop.
++
+ 2. Sign out. Do not choose Powerwash or Reset, whatever goes wrong.
+ 3. At the sign-in screen choose **Add person**.
+ 4. If the laptop belongs to a child's account, it asks for a parent. Use your Family Link parent access code or password. If it belongs to yours and **Limit who can sign-in** is on, add the pretend child to that list first, under Settings > Privacy and security > Manage other people.
+@@ -142,7 +149,7 @@
+ The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
+ 
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+-2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
++2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child. Then say: "Press the sign any time to see what we see."
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+ You should see "This laptop has joined", and the **!** goes from the sign.
+@@ -158,6 +165,8 @@
+ | Shut the lid for ten minutes | "Not in use" |
+ | Restart, and sign in again | Pictures go on, with nothing to set up |
+ 
++One picture a minute misses most of the pages of a child who clicks fast. That is normal, and nothing is broken.
++
+ ## 9. Prove it updates
+ 
+ Do this before any real child depends on it.
+@@ -220,3 +229,5 @@
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
++- Whether **Powerwash** shows in this account's Settings, and whether **Remove this user** asks for a password. Look at the first. Do not press either on a laptop that matters.
++- The adult-site filter and the AI setting on this kind of account, and that the filter leaves help sites alone.
+diff --color -ruN -x node_modules -x dist base/release/test/install-content.test.ts RT1/release/test/install-content.test.ts
+--- base/release/test/install-content.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ RT1/release/test/install-content.test.ts	2026-12-22
+@@ -0,0 +1,14 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// INSTALL.md is typed into Google's console by hand, so a missing row there is as bad as a missing line of code.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++
++test('what Google leaves open to a child outside schools is shut by a setting', () => {
++  // Rows of "The settings around it": | setting | choose | `Policy` | `value` | why |
++  const rows = [...install.matchAll(/^\|[^|]*\|[^|]*\| `(\w+)` \| `([^`]+)`[^|]*\|[^|]*\|$/gm)];
++  expect(Object.fromEntries(rows.map((row) => [row[1], row[2]]))).toMatchObject({
++    IncognitoModeAvailability: '1', // there before: shows that the rows are being read
++    SafeSitesFilterBehavior: '1', ForceGoogleSafeSearch: 'true', ForceYouTubeRestrict: '1', GenAiDefaultSettings: '2',
++  });
++});

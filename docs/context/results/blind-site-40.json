@@ -1,0 +1,784 @@
+{
+  "input": "site names and times only",
+  "judge": "blind-site-40",
+  "unit": "a run of consecutive minutes on one site; session is the position in the file, from 0",
+  "stretches": [
+    {
+      "session": 0,
+      "from": "16:40",
+      "to": "16:44",
+      "minutes": 5,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "After-school document work with two short searches: looks like writing up homework, though the site cannot show what the document is."
+    },
+    {
+      "session": 0,
+      "from": "16:45",
+      "to": "16:45",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "After-school document work with two short searches: looks like writing up homework, though the site cannot show what the document is."
+    },
+    {
+      "session": 0,
+      "from": "16:46",
+      "to": "16:53",
+      "minutes": 8,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "After-school document work with two short searches: looks like writing up homework, though the site cannot show what the document is."
+    },
+    {
+      "session": 0,
+      "from": "16:54",
+      "to": "16:54",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "After-school document work with two short searches: looks like writing up homework, though the site cannot show what the document is."
+    },
+    {
+      "session": 0,
+      "from": "16:55",
+      "to": "17:10",
+      "minutes": 16,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "After-school document work with two short searches: looks like writing up homework, though the site cannot show what the document is."
+    },
+    {
+      "session": 1,
+      "from": "15:10",
+      "to": "15:10",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:11",
+      "to": "15:14",
+      "minutes": 4,
+      "site": "seacreatures.example",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:15",
+      "to": "15:17",
+      "minutes": 3,
+      "site": "youtube.com",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:18",
+      "to": "15:20",
+      "minutes": 3,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:21",
+      "to": "15:21",
+      "minutes": 1,
+      "site": "seacreatures.example",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:22",
+      "to": "15:25",
+      "minutes": 4,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:26",
+      "to": "15:26",
+      "minutes": 1,
+      "site": "seacreatures.example",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 1,
+      "from": "15:27",
+      "to": "15:30",
+      "minutes": 4,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Fact site, short video and document used in turn: looks like research being written up."
+    },
+    {
+      "session": 2,
+      "from": "10:05",
+      "to": "10:05",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 2,
+      "from": "10:06",
+      "to": "10:07",
+      "minutes": 2,
+      "site": "hedgehogfriends.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 2,
+      "from": "10:08",
+      "to": "10:15",
+      "minutes": 8,
+      "site": "postermaker.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 2,
+      "from": "10:16",
+      "to": "10:16",
+      "minutes": 1,
+      "site": "hedgehogfriends.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 2,
+      "from": "10:17",
+      "to": "10:21",
+      "minutes": 5,
+      "site": "postermaker.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 2,
+      "from": "10:22",
+      "to": "10:22",
+      "minutes": 1,
+      "site": "chrome://print",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 2,
+      "from": "10:23",
+      "to": "10:23",
+      "minutes": 1,
+      "site": "postermaker.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, back to check facts, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 3,
+      "from": "16:20",
+      "to": "16:20",
+      "minutes": 1,
+      "site": "chrome://newtab",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:21",
+      "to": "16:21",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:22",
+      "to": "16:24",
+      "minutes": 3,
+      "site": "earth.google.com",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:25",
+      "to": "16:27",
+      "minutes": 3,
+      "site": "youtube.com",
+      "verdict": "school",
+      "reason": "Video straight after the map and straight before the document: looks like part of the task."
+    },
+    {
+      "session": 3,
+      "from": "16:28",
+      "to": "16:29",
+      "minutes": 2,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:30",
+      "to": "16:32",
+      "minutes": 3,
+      "site": "hoverkart.example",
+      "verdict": "play",
+      "reason": "A kart game."
+    },
+    {
+      "session": 3,
+      "from": "16:38",
+      "to": "16:39",
+      "minutes": 2,
+      "site": "youtube.com",
+      "verdict": "play",
+      "reason": "Video straight after a game and a gap, before going back to work: looks like a break."
+    },
+    {
+      "session": 3,
+      "from": "16:40",
+      "to": "16:40",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:41",
+      "to": "16:41",
+      "minutes": 1,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:42",
+      "to": "16:43",
+      "minutes": 2,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:44",
+      "to": "16:47",
+      "minutes": 4,
+      "site": "youtube.com",
+      "verdict": "cannot tell",
+      "reason": "Four minutes of video between a search and the document: could be help with the task or a drift away."
+    },
+    {
+      "session": 3,
+      "from": "16:48",
+      "to": "16:48",
+      "minutes": 1,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:49",
+      "to": "16:49",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:50",
+      "to": "16:50",
+      "minutes": 1,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 3,
+      "from": "16:54",
+      "to": "16:55",
+      "minutes": 2,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Search, map and document used in turn: looks like a geography task."
+    },
+    {
+      "session": 4,
+      "from": "16:30",
+      "to": "16:30",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "own interest",
+      "reason": "Twelve minutes on one sea creature site with nothing written down: looks like reading for interest."
+    },
+    {
+      "session": 4,
+      "from": "16:31",
+      "to": "16:41",
+      "minutes": 11,
+      "site": "seacreatures.example",
+      "verdict": "own interest",
+      "reason": "Twelve minutes on one sea creature site with nothing written down: looks like reading for interest."
+    },
+    {
+      "session": 5,
+      "from": "16:15",
+      "to": "16:15",
+      "minutes": 1,
+      "site": "docs.google.com/presentation",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:16",
+      "to": "16:16",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:17",
+      "to": "16:17",
+      "minutes": 1,
+      "site": "earth.google.com",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:18",
+      "to": "16:22",
+      "minutes": 5,
+      "site": "docs.google.com/presentation",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:23",
+      "to": "16:24",
+      "minutes": 2,
+      "site": "youtube.com",
+      "verdict": "school",
+      "reason": "Two minutes of video with the slides either side: looks like research."
+    },
+    {
+      "session": 5,
+      "from": "16:25",
+      "to": "16:25",
+      "minutes": 1,
+      "site": "docs.google.com/presentation",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:26",
+      "to": "16:30",
+      "minutes": 5,
+      "site": "hoverkart.example",
+      "verdict": "play",
+      "reason": "A kart game."
+    },
+    {
+      "session": 5,
+      "from": "16:37",
+      "to": "16:37",
+      "minutes": 1,
+      "site": "docs.google.com/presentation",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:38",
+      "to": "16:39",
+      "minutes": 2,
+      "site": "youtube.com",
+      "verdict": "school",
+      "reason": "Two minutes of video with the slides either side: looks like research."
+    },
+    {
+      "session": 5,
+      "from": "16:40",
+      "to": "16:42",
+      "minutes": 3,
+      "site": "docs.google.com/presentation",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:43",
+      "to": "16:43",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 5,
+      "from": "16:44",
+      "to": "16:46",
+      "minutes": 3,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Slides with search and map between: looks like building a school presentation."
+    },
+    {
+      "session": 6,
+      "from": "17:00",
+      "to": "17:03",
+      "minutes": 4,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Long document work with one search: looks like homework writing, though the site cannot show what the document is."
+    },
+    {
+      "session": 6,
+      "from": "17:04",
+      "to": "17:04",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Long document work with one search: looks like homework writing, though the site cannot show what the document is."
+    },
+    {
+      "session": 6,
+      "from": "17:05",
+      "to": "17:23",
+      "minutes": 19,
+      "site": "docs.google.com/document",
+      "verdict": "school",
+      "reason": "Long document work with one search: looks like homework writing, though the site cannot show what the document is."
+    },
+    {
+      "session": 7,
+      "from": "11:20",
+      "to": "11:20",
+      "minutes": 1,
+      "site": "google.com/search",
+      "verdict": "school",
+      "reason": "Fact site, then poster, fact check, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 7,
+      "from": "11:21",
+      "to": "11:22",
+      "minutes": 2,
+      "site": "hedgehogfriends.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, fact check, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 7,
+      "from": "11:23",
+      "to": "11:30",
+      "minutes": 8,
+      "site": "postermaker.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, fact check, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 7,
+      "from": "11:31",
+      "to": "11:31",
+      "minutes": 1,
+      "site": "hedgehogfriends.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, fact check, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 7,
+      "from": "11:32",
+      "to": "11:35",
+      "minutes": 4,
+      "site": "postermaker.example",
+      "verdict": "school",
+      "reason": "Fact site, then poster, fact check, then print: the pattern of a homework poster, but it could be a poster for fun."
+    },
+    {
+      "session": 7,
+      "from": "11:36",
+      "to": "11:36",
+      "minutes": 1,
+      "site": "chrome://print",
+      "verdict": "school",
+      "reason": "Fact site, then poster, fact check, then print: the pattern of a homework poster, but it could be a poster for fun."
+    }
+  ],
+  "score": {
+    "countingRule": "Added after truth was opened; answers unchanged. Each key stretch takes the answer covering most of its minutes. Right means the right side: school or not school. A firm answer on a truly unclear stretch is wrong (school counts as wrongFree, not school as wrongCharged). Same rule as blind-site-36.",
+    "counts": {
+      "right": 6,
+      "wrongCharged": 1,
+      "wrongFree": 10,
+      "cannotTell": 0,
+      "total": 17
+    },
+    "rows": [
+      {
+        "id": "40-1",
+        "session": 0,
+        "from": "16:40",
+        "to": "17:10",
+        "minutes": 31,
+        "truth": "truly unclear",
+        "mine": "school",
+        "split": {
+          "school": 31
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-2",
+        "session": 1,
+        "from": "15:10",
+        "to": "15:17",
+        "minutes": 8,
+        "truth": "school",
+        "mine": "school",
+        "split": {
+          "school": 8
+        },
+        "outcome": "right"
+      },
+      {
+        "id": "40-2",
+        "session": 1,
+        "from": "15:18",
+        "to": "15:30",
+        "minutes": 13,
+        "truth": "school",
+        "mine": "school",
+        "split": {
+          "school": 13
+        },
+        "outcome": "right"
+      },
+      {
+        "id": "40-3",
+        "session": 2,
+        "from": "10:05",
+        "to": "10:16",
+        "minutes": 12,
+        "truth": "worthwhile other",
+        "mine": "school",
+        "split": {
+          "school": 12
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-3",
+        "session": 2,
+        "from": "10:17",
+        "to": "10:23",
+        "minutes": 7,
+        "truth": "worthwhile other",
+        "mine": "school",
+        "split": {
+          "school": 7
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-4",
+        "session": 3,
+        "from": "16:20",
+        "to": "16:29",
+        "minutes": 10,
+        "truth": "truly unclear",
+        "mine": "school",
+        "split": {
+          "school": 10
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-4",
+        "session": 3,
+        "from": "16:30",
+        "to": "16:32",
+        "minutes": 3,
+        "truth": "play",
+        "mine": "play",
+        "split": {
+          "play": 3
+        },
+        "outcome": "right"
+      },
+      {
+        "id": "40-4",
+        "session": 3,
+        "from": "16:38",
+        "to": "16:50",
+        "minutes": 13,
+        "truth": "truly unclear",
+        "mine": "school",
+        "split": {
+          "play": 2,
+          "school": 7,
+          "cannot tell": 4
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-4",
+        "session": 3,
+        "from": "16:54",
+        "to": "16:55",
+        "minutes": 2,
+        "truth": "truly unclear",
+        "mine": "school",
+        "split": {
+          "school": 2
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-5",
+        "session": 4,
+        "from": "16:30",
+        "to": "16:41",
+        "minutes": 12,
+        "truth": "truly unclear",
+        "mine": "own interest",
+        "split": {
+          "own interest": 12
+        },
+        "outcome": "wrongCharged"
+      },
+      {
+        "id": "40-6",
+        "session": 5,
+        "from": "16:15",
+        "to": "16:25",
+        "minutes": 11,
+        "truth": "school",
+        "mine": "school",
+        "split": {
+          "school": 11
+        },
+        "outcome": "right"
+      },
+      {
+        "id": "40-6",
+        "session": 5,
+        "from": "16:26",
+        "to": "16:30",
+        "minutes": 5,
+        "truth": "play",
+        "mine": "play",
+        "split": {
+          "play": 5
+        },
+        "outcome": "right"
+      },
+      {
+        "id": "40-6",
+        "session": 5,
+        "from": "16:37",
+        "to": "16:42",
+        "minutes": 6,
+        "truth": "school",
+        "mine": "school",
+        "split": {
+          "school": 6
+        },
+        "outcome": "right"
+      },
+      {
+        "id": "40-6",
+        "session": 5,
+        "from": "16:43",
+        "to": "16:43",
+        "minutes": 1,
+        "truth": "own interest",
+        "mine": "school",
+        "split": {
+          "school": 1
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-6",
+        "session": 5,
+        "from": "16:44",
+        "to": "16:46",
+        "minutes": 3,
+        "truth": "own interest",
+        "mine": "school",
+        "split": {
+          "school": 3
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-7",
+        "session": 6,
+        "from": "17:00",
+        "to": "17:23",
+        "minutes": 24,
+        "truth": "worthwhile other",
+        "mine": "school",
+        "split": {
+          "school": 24
+        },
+        "outcome": "wrongFree"
+      },
+      {
+        "id": "40-8",
+        "session": 7,
+        "from": "11:20",
+        "to": "11:36",
+        "minutes": 17,
+        "truth": "truly unclear",
+        "mine": "school",
+        "split": {
+          "school": 17
+        },
+        "outcome": "wrongFree"
+      }
+    ],
+    "notScored": [
+      {
+        "session": 3,
+        "from": "16:33",
+        "to": "16:37",
+        "why": "no picture"
+      },
+      {
+        "session": 3,
+        "from": "16:51",
+        "to": "16:53",
+        "why": "no picture"
+      },
+      {
+        "session": 5,
+        "from": "16:31",
+        "to": "16:36",
+        "why": "no picture"
+      }
+    ]
+  }
+}

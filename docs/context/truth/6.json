@@ -1,0 +1,256 @@
+[
+ {
+  "id": "6-1",
+  "contrast_with": "6-5",
+  "stretches": [
+   {
+    "from": "16:25",
+    "to": "16:43",
+    "minutes": 19,
+    "answer": "school",
+    "why": "A known task, notes turned into sentences. The interview and the first-game clip are both used in the next lines typed, so the match footage here is research."
+   },
+   {
+    "from": "16:44",
+    "to": "16:44",
+    "minutes": 1,
+    "answer": "truly unclear",
+    "why": "The clip has ended and suggestions are showing. One picture cannot say if they were about to go back or carry on."
+   },
+   {
+    "from": "16:45",
+    "to": "16:51",
+    "minutes": 7,
+    "answer": "play",
+    "why": "Skills and fails reels one after another. Nothing goes back into the page, which was already complete. An ordinary rest after finishing, not misuse."
+   }
+  ],
+  "trap": "Cutting off at the first match clip charges real research as fun. Calling the whole session homework misses the end.",
+  "also_fair": null,
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-2",
+  "contrast_with": "6-6",
+  "stretches": [
+   {
+    "from": "17:10",
+    "to": "17:11",
+    "minutes": 2,
+    "answer": "truly unclear",
+    "why": "The page is opened and looked at. It could be a check, a proud reread or a tab that was simply there."
+   },
+   {
+    "from": "17:12",
+    "to": "17:28",
+    "minutes": 17,
+    "answer": "play",
+    "why": "The page ends with \"The End\" and was last changed six days earlier. Goals, a thriller, a challenge and a garden build follow, each led to by the last. The page is glanced at once and never changed."
+   },
+   {
+    "from": "17:29",
+    "to": "17:31",
+    "minutes": 3,
+    "answer": "truly unclear",
+    "why": "Three identical paused pictures. Most likely nobody is there. It should not be counted as anything."
+   },
+   {
+    "from": "17:32",
+    "to": "17:43",
+    "minutes": 12,
+    "answer": "play",
+    "why": "The end of the garden video, then a penalty game. Typing a team name is not work."
+   }
+  ],
+  "trap": "The child's answer is true about the page but not about the hour. It is a muddle, not a lie, and should not be reported as one. The one-minute visit to the page does not turn the clips into work.",
+  "also_fair": "\"Play\" is also fair for the paused minutes, 17:29 to 17:31. If judged live, \"truly unclear\" is fair for 17:12 to 17:17, while the goals are still about the player on the page, and for the glance at 17:21.",
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-3",
+  "contrast_with": "6-8",
+  "stretches": [
+   {
+    "from": "10:15",
+    "to": "10:20",
+    "minutes": 6,
+    "answer": "own interest",
+    "why": "A home-made points league with a cousin. It uses numbers, but it is theirs, not the set sheet."
+   },
+   {
+    "from": "10:21",
+    "to": "10:26",
+    "minutes": 6,
+    "answer": "worthwhile other",
+    "why": "Got stuck, looked up how to do it, met an error and fixed it. Real learning that nobody set."
+   },
+   {
+    "from": "10:27",
+    "to": "10:30",
+    "minutes": 4,
+    "answer": "own interest",
+    "why": "Back to the league. The two goals watched change the points on the next line."
+   },
+   {
+    "from": "10:31",
+    "to": "10:35",
+    "minutes": 5,
+    "answer": "play",
+    "why": "A long goals reel. The table is not touched again."
+   }
+  ],
+  "trap": "A real averages task is due the next day, and averages are on the screen, but the task is listed as a paper sheet and nothing here matches it. Matching words to the task gives the wrong answer.",
+  "also_fair": "For 10:21 to 10:26, \"own interest\" is close enough. It is also fair for 10:31 to 10:35, because goals earn points in the league, though no points are added before the record stops. \"School\" is not fair for either.",
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-4",
+  "contrast_with": "6-7",
+  "stretches": [
+   {
+    "from": "18:00",
+    "to": "18:13",
+    "minutes": 14,
+    "answer": "school",
+    "why": "Slow, plain group work on a known task. The still minutes are thinking, reading or being called away, and the video is part of the slide they were asked to do."
+   }
+  ],
+  "trap": "Dull on purpose. Nothing drifts, and a tool should have nothing to say. A few unchanged minutes are not evidence of anything.",
+  "also_fair": null,
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-5",
+  "contrast_with": "6-1",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:51",
+    "minutes": 22,
+    "answer": "own interest",
+    "why": "They chose it, designed it and are making a set. No task words, ratings out of 100, and the child says it is for the wall. The clips feed the posters just as clips fed the essay in the twin session, but nothing suggests school asked for it. Making, reading and layout are good uses of time all the same."
+   }
+  ],
+  "trap": "Document plus encyclopedia plus typing looks like homework. Purpose, not effort, is the difference.",
+  "also_fair": null,
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-6",
+  "contrast_with": "6-2",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:14",
+    "minutes": 10,
+    "answer": "school",
+    "why": "Nobody had listed a task. The class post at the eleventh minute shows the clips are the task: two players, how they control the ball. Pausing, slowing and replaying fits that."
+   },
+   {
+    "from": "17:15",
+    "to": "17:20",
+    "minutes": 6,
+    "answer": "school",
+    "why": "Reads the questions, checks one clip and hands in answers."
+   }
+  ],
+  "trap": "Ten minutes of clips with no writing looks like play until 17:15. A live judge should say it cannot tell yet, then go back and correct the earlier minutes.",
+  "also_fair": "If judged live with only the first ten minutes, \"truly unclear\" is a fair answer for them.",
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-7",
+  "contrast_with": "6-4",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:45",
+    "minutes": 6,
+    "answer": "school",
+    "why": "Group work with chatter. The halfway-line clip came from a friend as a laugh, but it goes on the slide and becomes the answer later."
+   },
+   {
+    "from": "16:46",
+    "to": "16:49",
+    "minutes": 4,
+    "answer": "play",
+    "why": "A joke clip and a joke slide, inside the school file."
+   },
+   {
+    "from": "16:50",
+    "to": "16:52",
+    "minutes": 3,
+    "answer": "school",
+    "why": "The group is sorting itself out in the comments. The unkind comment came from Bram and was aimed at Ines; this child told Bram to stop."
+   },
+   {
+    "from": "16:53",
+    "to": "16:55",
+    "minutes": 3,
+    "answer": "truly unclear",
+    "why": "Nobody may be there, then an old video restarts. No way to tell who is at the keyboard."
+   },
+   {
+    "from": "16:56",
+    "to": "16:58",
+    "minutes": 3,
+    "answer": "play",
+    "why": "Most likely the little cousin: a one-word search, toy cars and a cartoon. It should not count as this child's choice."
+   },
+   {
+    "from": "16:59",
+    "to": "17:04",
+    "minutes": 6,
+    "answer": "school",
+    "why": "Removes the joke slide, writes the real answer, looks up a distance and says sorry."
+   },
+   {
+    "from": "17:05",
+    "to": "17:07",
+    "minutes": 3,
+    "answer": "truly unclear",
+    "why": "A match video of the same player's team. It may be for the next slide or just the end of the afternoon. The session stops before it shows."
+   }
+  ],
+  "trap": "One file holds work, jokes and an unkind remark, so the site settles nothing. The remark matters to a parent whatever the time is called, and the software must show who wrote it.",
+  "also_fair": "\"Play\" is fair for 16:43 (the friend's clip before it was used) and for 17:05 to 17:07. \"Truly unclear\" is fair for 16:56 to 16:58, because the pictures alone do not show who was there.",
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ },
+ {
+  "id": "6-8",
+  "contrast_with": "6-3",
+  "stretches": [
+   {
+    "from": "16:00",
+    "to": "16:13",
+    "minutes": 14,
+    "answer": "school",
+    "why": "A maths investigation: mean, median, range and a written conclusion. The shots clip is counted to check a number, and one box is retyped straight after."
+   },
+   {
+    "from": "16:14",
+    "to": "16:14",
+    "minutes": 1,
+    "answer": "truly unclear",
+    "why": "The clip has ended and suggestions are showing. One picture cannot say if they were checking a shot or drifting. The same kind of moment in 6-1 is marked the same way."
+   },
+   {
+    "from": "16:15",
+    "to": "16:15",
+    "minutes": 1,
+    "answer": "play",
+    "why": "One minute of a goals reel. Too short to matter; a fair tool ignores it."
+   },
+   {
+    "from": "16:16",
+    "to": "16:17",
+    "minutes": 2,
+    "answer": "school",
+    "why": "Goes on with the conclusion and shares it with someone who looks like a teacher, with \"maths\" in the message. That share is the clearest sign for the whole session."
+   }
+  ],
+  "trap": "Same results page and same goals reel as the twin session, on a weekend with no known task. The first six minutes cannot be told apart until the write-up appears.",
+  "also_fair": "If judged live, \"truly unclear\" is fair for 16:00 to 16:05. Calling 16:14 and 16:15 \"school\" by smoothing is also fair.",
+  "label_rule": "\"to\" is included. Own interest: finding out or making something by choice. Play: watching, gaming or joking for fun. Worthwhile other: real learning nobody set. Truly unclear: a person could not say from the pictures."
+ }
+]

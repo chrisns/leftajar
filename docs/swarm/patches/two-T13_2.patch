@@ -1,0 +1,667 @@
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/scripts/enforce-browser.ts T13_2/extension/scripts/enforce-browser.ts
+--- a/extension/scripts/enforce-browser.ts	2026-12-22
++++ b/extension/scripts/enforce-browser.ts	2026-12-23
+@@ -8,6 +8,7 @@
+ import { parseArgs } from 'node:util';
+ import { exampleRules } from '@leftajar/contract/example';
+ import { createHttpServer } from '@leftajar/server';
++import { build } from 'esbuild';
+ import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
+ import { draftOf, openHome } from '../test/enforce/home.ts';
+ import { buildExtension } from './build.ts';
+@@ -224,6 +225,11 @@
+     await typing.keyboard.type('XX');
+     equal([await typing.locator('#t').inputValue(), words.includes('Your words are safe'), await cover(homework), await homework.locator('#t').inputValue()], ['Hamsters sleep all day', true, '', 'The keep had four floors']);
+   });
++  await check('Childline opens from the cover, in a tab of its own', async () => {
++    const [helped] = await Promise.all([context.waitForEvent('page', { timeout: 5000 }), pressOurs(typing, 'leftajar-cover', 'childline.org.uk')]);
++    await helped.waitForURL(childline);
++    await helped.close();
++  });
+   await check('a page that tears the cover down gets it back', async () => {
+     await typing.evaluate(() => { document.querySelector('leftajar-cover')!.remove(); document.body.inert = false; });
+     await pause(600);
+@@ -259,7 +265,7 @@
+     await mine.getByRole('button', { name: 'Ask for 15 more minutes' }).click();
+     const ask = await until('it reaches home', 10, async () => (await control()).asks[0]?.ask);
+     await alex('answerAsk', { askId: ask.id, says: 'no', note: 'Tea is ready', minutes: null, open: null });
+-    await mine.getByText('Alex said not this time. Tea is ready').first().waitFor({ timeout: 20_000 });
++    await mine.getByText('Alex said no. Tea is ready').first().waitFor({ timeout: 20_000 });
+     await shot(mine, 'my-time');
+     await mine.close();
+     equal(ask.words, 'one more race');
+@@ -288,6 +294,25 @@
+     equal(await reads(trick, 'leftajar-strip'), '');
+   });
+   await trick.close();
++
++  await check('a long note stays long enough to read, and the next goes below it, also on a site with small letters', async () => {
++    const script = path(work, 'notes.js');
++    await build({ outfile: script, bundle: true, format: 'iife', stdin: { loader: 'ts', resolveDir: new URL('../src/enforce/page', import.meta.url).pathname,
++      contents: 'import { Corner } from "./corner.ts"; const corner = new Corner(async () => "", new AbortController().signal); Object.assign(globalThis, { say: (id: string, text: string) => { corner.say({ id, text }); } });' } });
++    const other = await chromium.launch({ channel: 'chromium' });
++    try {
++      const small = await other.newPage({ viewport: { width: 1366, height: 768 } });
++      await small.clock.install();
++      await small.setContent('<style>html{font-size:10px}</style>');
++      await small.addScriptTag({ path: script });
++      await small.evaluate('say("long", "word ".repeat(62).trim()); say("short", "Tea is ready")');
++      const [long, short] = await small.evaluate(() => [...document.querySelectorAll('leftajar-note')].map((n) => n.getBoundingClientRect()).map(({ top, bottom }) => ({ top, bottom })));
++      if (short!.top < long!.bottom) throw new Error(`one lies over the other: ${short!.top} is above ${long!.bottom}`);
++      const left = [];
++      for (const seconds of [13, 27, 10]) { await small.clock.runFor(seconds * 1000); left.push(await small.locator('leftajar-note').count()); }
++      equal(left, [1, 1, 0]); // after 13, 40 and 50 seconds
++    } finally { await other.close(); }
++  });
+ 
+   // ---- Our worker dead ----
+   await page.bringToFront();
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/scripts/made-up.ts T13_2/extension/scripts/made-up.ts
+--- a/extension/scripts/made-up.ts	2026-12-22
++++ b/extension/scripts/made-up.ts	2026-12-23
+@@ -36,9 +36,9 @@
+   try { return find((await session.send('DOM.getDocument', { depth: -1, pierce: true })).root as Node, (n) => n.nodeName === name.toUpperCase()); } finally { await session.detach(); }
+ }
+ export const reads = async (page: Page, name: string): Promise<string> => { const n = await ours(page, name).catch(() => null); return n ? text(n) : ''; };
+-/** A real press of the mouse in the middle of one of our buttons, or of a box to type in, by what it asks. */
++/** A real press of the mouse in the middle of one of our buttons or links, or of a box to type in, by what it asks. */
+ export async function pressOurs(page: Page, name: string, label: string): Promise<void> {
+-  const button = find((await ours(page, name))!, (n) => (n.nodeName === 'BUTTON' && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
++  const button = find((await ours(page, name))!, (n) => (['BUTTON', 'A'].includes(n.nodeName) && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
+   if (!button) throw new Error('No button ' + label);
+   const session = await page.context().newCDPSession(page);
+   const { model } = await session.send('DOM.getBoxModel', { backendNodeId: button.backendNodeId });
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/cover-words.ts T13_2/extension/src/enforce/cover-words.ts
+--- a/extension/src/enforce/cover-words.ts	2026-12-22
++++ b/extension/src/enforce/cover-words.ts	2026-12-23
+@@ -10,7 +10,7 @@
+   stopped: ['A grown-up has stopped fun for now', 'Homework still works. If you are not sure why, go and ask.', null],
+   ask: ['This site needs a yes first', 'Nobody has said no. It is not on the list yet.', 'site'],
+   closed: ['This site is closed', 'If you need it for school, or it looks like a mistake, you can ask.', 'site'],
+-  'laptop-closed': ['The laptop is closed for the night', 'What you were doing is kept here.', null],
++  'laptop-closed': ['The laptop is closed for the night', 'Homework is closed now too. If you need something, go and tell a grown-up.', null],
+   fault: ['Leftajar has gone wrong', 'It is not your fault. Homework still works. Please tell a grown-up, and try turning the laptop off and on.', null],
+ };
+ export function coverFor(why: Why, buttons: Verdict['buttons'] = []): Cover {
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/deliver.ts T13_2/extension/src/enforce/deliver.ts
+--- a/extension/src/enforce/deliver.ts	2026-12-22
++++ b/extension/src/enforce/deliver.ts	2026-12-23
+@@ -3,24 +3,30 @@
+ import { elsewhere } from './address.ts';
+ import type { Judge, Judged } from './judge.ts';
+ import type { OpenTab, Seen } from './look.ts';
+-import type { ForPage, Say, Strip } from './messages.ts';
++import type { Cover, ForPage, Say, Strip } from './messages.ts';
+ import { notOpen } from './network-name.ts';
+ import { within } from './small.ts';
+ import type { State } from './state.ts';
+ import { coverFor } from './cover-words.ts';
+-import { minutes, warning } from './words.ts';
++import { minutes, opensWords, warning } from './words.ts';
+ 
+ export const notOpenPage = (url: string): string => chrome.runtime.getURL(notOpen) + '#' + url;
+ 
+-export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question }: Judged): Strip | null {
++export function strip({ site, uses, buttons, claim, funLeft, trustLeft, deadline, question }: Judged): Strip | null {
+   if (!question) return null;
+   if (site !== 'either' && site !== 'play' && site !== 'just-play') return null;
+-  const time = uses === 'fun' ? minutes(funLeft) + ' of fun left' : uses === 'trust' ? minutes(trustLeft) + ' free left' : 'Free';
++  // The buttons' minutes end in fun time or, once fun is used up or shut, in a cover. No deadline: "For school" that stays free.
++  const shutsIn = deadline === null ? null : (Date.parse(deadline) - Date.parse(question.now)) / 1000;
++  const time = uses === 'fun' ? minutes(funLeft) + ' of fun left'
++    : uses !== 'trust' || shutsIn === null ? 'Not using fun time'
++      : shutsIn <= trustLeft + 1 ? minutes(Math.min(shutsIn, trustLeft)) + ' before this page shuts' : minutes(trustLeft) + ' before this uses fun time';
+   const said = claim && buttonsMatter(site, claim.page !== null) ? { button: claim.claim.button, words: claim.claim.words } : null;
+   return { time, buttons: said ? [] : [...buttons], claim: said };
+ }
+ const buttonsMatter = (site: Judged['site'], alone: boolean): boolean => site === 'either' || (site === 'play' && alone);
+ 
++const withTime = (cover: Cover, opens: string | null): Cover => (opens ? { ...cover, body: cover.body + ' ' + opensWords(opens) } : cover);
++
+ /** What one page is told. graceUntil: it was open and in use, and something far away shut it with no warning. */
+ export function forPage(judge: Judge, tab: { url: string; showing: boolean }, judged: Judged, now: number, offsetMs: number, say: Say[], graceUntil: number | null): ForPage {
+   const until = graceUntil ?? (judged.deadline === null ? null : Date.parse(judged.deadline));
+@@ -28,13 +34,13 @@
+   const inMs = until === null ? 0 : Math.max(0, until - now);
+   return {
+     kind: 'leftajar-page', say,
+-    cover: judged.shut && graceUntil === null ? coverFor(judged.shut, judged.buttons) : null,
++    cover: judged.shut && graceUntil === null ? withTime(coverFor(judged.shut, judged.buttons), judge.opens(judged)) : null,
+     // Only a site the parents themselves put down as a game. One that is merely on no list may hold a drawing.
+     game: closest(judge.sites, tab.url)?.kind === 'just-play' && !judge.heldWork(tab.url),
+     stop: until === null ? null : {
+       inMs, at: until - offsetMs, cover: coverFor(why, []),
+       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)
+-        .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why) })),
++        .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why, false, judged.uses) })),
+     },
+     strip: tab.showing && !judged.shut ? strip(judged) : null,
+   };
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/judge.ts T13_2/extension/src/enforce/judge.ts
+--- a/extension/src/enforce/judge.ts	2026-12-22
++++ b/extension/src/enforce/judge.ts	2026-12-23
+@@ -1,8 +1,9 @@
+ import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
+-import { usedNow } from '@leftajar/rules';
++import { opensAt, usedNow } from '@leftajar/rules';
+ import { isAlone, isAtHome, onePage, straightened } from './address.ts';
+ import type { Claimed, State } from './state.ts';
+ import type { Why } from './cover-words.ts';
++import { whenAt } from './words.ts';
+ 
+ export type Judged = Omit<Verdict, 'shut'> & { shut: Why | null; /** Asked with this. null when nobody was asked. */ question: Question | null; claim: Claimed | null };
+ export type Judge = {
+@@ -12,6 +13,8 @@
+   broken: boolean;
+   sites: readonly SiteRule[];
+   of: (url: string) => Judged;
++  /** When a shut page opens by itself, in words. null: it does not, or we cannot say. */
++  opens: (judged: Judged) => string | null;
+   /** A parent opened it as homework these last days, so it may hold a child's work, whatever the list calls it. */
+   heldWork: (url: string) => boolean;
+ };
+@@ -46,6 +49,13 @@
+   return {
+     rules, broken: state.broken, sites,
+     heldWork: (url) => data.work.some((site) => covers(site, url)),
++    opens({ shut, question }) {
++      // Tomorrow never comes for a site that is closed.
++      if (!shut || !question || shut === 'closed' || shut === 'ask') return null;
++      // Without the button: it ends by itself long before the page opens again.
++      const then = opensAt({ ...question, claim: null }, data.rules);
++      return then && whenAt(then, at, question.rules?.timeZone ?? 'Europe/London');
++    },
+     of(address) {
+       const url = destination(address);
+       // First, whatever the rules say and whether or not they work.
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/link.ts T13_2/extension/src/enforce/link.ts
+--- a/extension/src/enforce/link.ts	2026-12-22
++++ b/extension/src/enforce/link.ts	2026-12-23
+@@ -2,7 +2,7 @@
+ import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
+ import { plain } from './small.ts';
+ import type { Data, State } from './state.ts';
+-import { news } from './words.ts';
++import { answerNews, news } from './words.ts';
+ 
+ export type Line = { call: Call; deviceId: string };
+ type Tools = {
+@@ -137,7 +137,7 @@
+       const asked = data.asks.find((a) => a.ask.id === answer.askId);
+       if (!asked || asked.answer) continue;
+       asked.answer = answer;
+-      addNews(data, 'ask-' + answer.askId, serverNow, `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.` + (answer.note ? ' ' + answer.note : ''));
++      addNews(data, 'ask-' + answer.askId, serverNow, answerNews(asked.ask, answer));
+     }
+     return reply.rulesVersion > said.rulesVersion && reply.rulesVersion !== data.refusedVersion;
+   });
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/our-page.ts T13_2/extension/src/enforce/our-page.ts
+--- a/extension/src/enforce/our-page.ts	2026-12-22
++++ b/extension/src/enforce/our-page.ts	2026-12-23
+@@ -7,6 +7,7 @@
+ import { within } from './small.ts';
+ import { State } from './state.ts';
+ import { viewOf } from './view.ts';
++import { opensWords } from './words.ts';
+ import { button, buttonWords, statusLine } from './page/box.ts';
+ 
+ /**
+@@ -61,7 +62,7 @@
+   why.placeholder = 'Say why, if you like';
+   why.setAttribute('aria-label', 'Say why, if you like');
+   why.maxLength = 300;
+-  const childline = p('Childline is always open, and nothing here records it: 0800 1111 or ');
++  const childline = p('Leftajar never shuts Childline, and never pictures or counts it: 0800 1111 or ');
+   const link = document.createElement('a');
+   link.href = 'https://www.childline.org.uk/';
+   link.textContent = 'childline.org.uk';
+@@ -69,15 +70,15 @@
+   const parts: (HTMLElement | null | false)[] = [
+     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
+     p(v.cover?.title ?? (!wanted ? 'My time' : mayGo ? 'This page should be open now' : 'This page cannot open just now'), 'h1'),
+-    v.cover ? p(v.cover.body) : null, v.opens ? p('It opens at ' + v.opens + '.') : null,
+-    v.fun === null ? p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for finding out: ${v.trust}.`),
++    v.cover ? p(v.cover.body) : null, v.opens ? p(opensWords(v.opens)) : null,
++    v.fun === null ? p('No limits have been set.') : p(`Fun time left today: ${v.fun}. Left for "Just finding out": ${v.trust}.`),
+     ...(v.cover?.buttons ?? []).map((b) => button(buttonWords[b], async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
+     wants && why, wants && button(wants === 'site' ? 'Ask for this site' : 'Ask for 15 more minutes', () => send({ what: 'ask', for: wants, words: why.value || null }).then((said) => { why.value = ''; return String(said); }), status),
+     mayGo ? button('Open it', async () => { sessionStorage.clear(); location.replace(wanted!); return 'Opening.'; }, status) : null,
+     status,
+     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
+     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
+-    alone ? p('Leftajar is not answering, so nothing new can open. Homework still works. Please tell a grown-up: turning the laptop off and on may mend it.', 'p', 'soft') : null,
++    alone ? p('Leftajar is not answering. It is not your fault. Please tell a grown-up. Turning the laptop off and on may mend it.', 'p', 'soft') : null,
+     childline,
+     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
+   ];
+@@ -90,7 +91,7 @@
+   sessionStorage.setItem('tries', JSON.stringify([...tries, Date.now()]));
+   return true;
+ }
+-const again = (): void => { show().catch((error: unknown) => { main.replaceChildren(p('This page is not open', 'h1'), p('Homework still works. Please tell a grown-up. (' + String(error) + ')')); }); };
++const again = (): void => { show().catch((error: unknown) => { main.replaceChildren(p('This page is not open', 'h1'), p('Something went wrong. It is not your fault. Please tell a grown-up. (' + String(error) + ')'), p('Leftajar never shuts Childline: 0800 1111 or childline.org.uk')); }); };
+ // Any site may put this page in a frame with an address of its choosing, so in a frame it does nothing.
+ if (top === self) {
+   again();
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/page/corner.ts T13_2/extension/src/enforce/page/corner.ts
+--- a/extension/src/enforce/page/corner.ts	2026-12-22
++++ b/extension/src/enforce/page/corner.ts	2026-12-23
+@@ -1,7 +1,8 @@
+ import type { Act, Say, Strip } from '../messages.ts';
+ import { box, button, buttonWords, el, statusLine } from './box.ts';
+ 
+-const noteMs = 12_000;
++/** Three seconds to notice it, then 90 words a minute: a young child who reads well. */
++const noteMs = (text: string): number => Math.max(12_000, 3000 + text.split(/\s+/).length * 667);
+ /** The small strip with the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
+ export class Corner {
+   #strip: { host: HTMLElement; key: string } | null = null;
+@@ -22,14 +23,15 @@
+   say({ id, text }: Say): void {
+     if (this.#said.has(id) || !text) return;
+     this.#said.add(id);
+-    const { host, root } = box('leftajar-note', `inset:${1 + this.#notes.size * 5}rem auto auto 50%;transform:translateX(-50%);max-width:34rem;padding:.8rem 1.4rem;border-radius:.8rem;background:#1f2933;color:#fff;font-size:22px;pointer-events:none;box-shadow:0 2px 12px #0008`);
++    const below = Math.max(0, ...[...this.#notes.values()].map((n) => n.getBoundingClientRect().bottom));
++    const { host, root } = box('leftajar-note', `inset:calc(${below}px + 1rem) auto auto 50%;transform:translateX(-50%);max-width:34rem;padding:.8rem 1.4rem;border-radius:.8rem;background:#1f2933;color:#fff;font-size:22px;pointer-events:none;box-shadow:0 2px 12px #0008`);
+     const line = el('div', text);
+     line.setAttribute('role', 'status');
+     root.append(line);
+     document.documentElement.append(host);
+     host.showPopover();
+     this.#notes.set(id, host);
+-    setTimeout(() => { host.remove(); this.#notes.delete(id); }, noteMs);
++    setTimeout(() => { host.remove(); this.#notes.delete(id); }, noteMs(text));
+   }
+   /** More time brings a warning back: these are still to come. */
+   forget(ids: readonly string[]): void { for (const id of ids) this.#said.delete(id); }
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/page/curtain.ts T13_2/extension/src/enforce/page/curtain.ts
+--- a/extension/src/enforce/page/curtain.ts	2026-12-22
++++ b/extension/src/enforce/page/curtain.ts	2026-12-23
+@@ -61,7 +61,11 @@
+       area.setAttribute('aria-label', 'What you typed');
+       card.append(el('p', 'Your words are safe. You can copy them from here:', 'margin:1rem 0 .3rem'), area);
+     }
+-    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0;font-size:.9rem'));
++    const childline = el('p', 'Leftajar never shuts Childline: 0800 1111 or ', 'margin:1.2rem 0 0');
++    const link = el('a', 'childline.org.uk');
++    Object.assign(link, { href: 'https://www.childline.org.uk/', target: '_blank', rel: 'noopener noreferrer' });
++    childline.append(link);
++    card.append(childline);
+     root.append(card);
+     this.#raise();
+   }
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/page/main.ts T13_2/extension/src/enforce/page/main.ts
+--- a/extension/src/enforce/page/main.ts	2026-12-22
++++ b/extension/src/enforce/page/main.ts	2026-12-23
+@@ -28,7 +28,9 @@
+   let checking = false;
+ 
+   const ask = (what: FromPage['do'], ms = 4000): Promise<unknown> => Promise.race([
+-    chrome.runtime.sendMessage<FromPage, Reply | undefined>({ kind: 'leftajar-page', do: what }).then((r) => { if (!r) throw new Error('No answer'); if (!r.ok) throw new Error(r.message); return r.value; }),
++    // Chrome can throw at once or refuse later, in its own words. Both are no answer.
++    Promise.resolve().then(() => chrome.runtime.sendMessage<FromPage, Reply | undefined>({ kind: 'leftajar-page', do: what })).catch(() => undefined)
++      .then((r) => { if (!r) throw new Error('Leftajar did not answer. Try again in a moment.'); if (!r.ok) throw new Error(r.message); return r.value; }),
+     new Promise<never>((_, fail) => { setTimeout(() => { fail(new Error('Leftajar did not answer. Try again in a moment.')); }, ms); }),
+   ]);
+   const act = (what: Exclude<FromPage['do'], { what: 'hello' | 'here' }>): Promise<string> => ask(what).then(String);
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/view.ts T13_2/extension/src/enforce/view.ts
+--- a/extension/src/enforce/view.ts	2026-12-22
++++ b/extension/src/enforce/view.ts	2026-12-23
+@@ -1,11 +1,10 @@
+ import { playDay, type Decide } from '@leftajar/contract';
+-import { opensAt } from '@leftajar/rules';
+ import { judgeAt } from './judge.ts';
+ import { isWaiting } from './my-time.ts';
+ import type { View } from './messages.ts';
+ import type { State } from './state.ts';
+ import { coverFor } from './cover-words.ts';
+-import { asked, minutes, whenAt } from './words.ts';
++import { answerWords, asked, minutes } from './words.ts';
+ 
+ /** What our own page shows. It works this out alone, from what is saved, when our worker does not answer. */
+ export function viewOf(state: State, now: number, decide: Decide, url: string | null): View {
+@@ -16,13 +15,11 @@
+   const pot = judge.rules ? judge.of('https://unlisted.invalid/') : null;
+   const at = new Date(now).toISOString();
+   const zone = judge.rules?.timeZone ?? 'Europe/London';
+-  // Tomorrow never comes for a site that is closed.
+-  const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
+   return {
+-    url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
++    url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: about && judge.opens(about),
+     fun: pot?.question ? minutes(pot.funLeft) : null, trust: pot?.question ? minutes(pot.trustLeft) : null,
+     asks: data.asks.filter((a) => (a.answer ? playDay(a.answer.at, zone) === playDay(at, zone) : isWaiting(a, now, zone))).slice(-5)
+-      .map(({ ask, answer }) => ({ text: asked(ask), answer: answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
++      .map(({ ask, unsent, answer }) => ({ text: asked(ask), answer: answer ? answerWords(answer) : unsent ? 'not sent home yet, so go and ask' : null })),
+     news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,
+   };
+ }
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/words.ts T13_2/extension/src/enforce/words.ts
+--- a/extension/src/enforce/words.ts	2026-12-22
++++ b/extension/src/enforce/words.ts	2026-12-23
+@@ -1,4 +1,4 @@
+-import { clockAt, localDate, type Ask, type Order } from '@leftajar/contract';
++import { clockAt, dayTurnsAt, localDate, type Ask, type AskAnswer, type Order, type Verdict } from '@leftajar/contract';
+ import type { WarnedOf } from '@leftajar/rules';
+ 
+ /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
+@@ -7,13 +7,17 @@
+   const [h, m] = [Math.floor(all / 60), all % 60];
+   return [h > 0 ? h + ' hr' : '', m > 0 || h === 0 ? m + ' min' : ''].filter(Boolean).join(' ');
+ };
+-/** opened: homework only because a parent opened it for a while. */
+-export function warning(secondsLeft: number, why: WarnedOf, opened = false): string {
++/**
++ * opened: homework only because a parent opened it for a while.
++ * uses: what the page takes from now. The buttons' minutes can be the last ones when fun is already gone.
++ */
++export function warning(secondsLeft: number, why: WarnedOf, opened = false, uses: Verdict['uses'] = null): string {
+   const left = 'About ' + minutes(secondsLeft);
+   if (opened && why !== 'laptop-closed') return left + ' until this page stops being open as homework. Finish what you are doing.';
++  if (uses === 'trust' && (why === 'no-time-left' || why === 'fun-closed')) return left + ' until this page shuts.';
+   switch (why) {
+     case 'no-time-left': return left + ' of fun left today.';
+-    case 'trust-ends': return left + ' of free time left. After that this page uses fun time.';
++    case 'trust-ends': return left + ' left before this page uses fun time.';
+     case 'laptop-closed': return left + ' until the laptop closes. Finish what you are writing.';
+     case 'fun-closed': case 'stopped': return left + ' until fun closes.';
+     case 'ask': case 'closed': return left + ' until this site closes.';
+@@ -26,15 +30,24 @@
+   const clock = clockAt(instant, timeZone);
+   return days === 0 ? clock : days === 1 ? clock + ' tomorrow' : clock + ' on ' + new Date(then).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+ }
++/** The day of play turns at four, and no child is told to be up for it. */
++export const opensWords = (when: string): string => (when.startsWith(dayTurnsAt) ? `This page opens ${when.slice(6) || 'in the'} morning.` : `This page opens at ${when}.`);
+ /** A parent's order, told to the child. */
+ export function news({ by, what }: Order, now: string, timeZone: string): string {
+-  const until = (to: string): string => whenAt(to, now, timeZone);
++  const until = (to: string): string => (clockAt(to, timeZone) === dayTurnsAt && Date.parse(to) - Date.parse(now) < 86_400_000 ? 'the end of today' : whenAt(to, now, timeZone));
+   switch (what.kind) {
+     case 'give': return `${by} gave you ${what.minutes} more minutes of fun.`;
+     case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}.` : `${by} has stopped fun until ${until(what.to)}.`;
+     case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
+     case 'open-site': return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.`;
+-    case 'correct': return what.minutes > 0 ? `${by} gave you back ${what.minutes} minutes.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
++    case 'correct': return what.minutes > 0 ? `${by} gave you back ${what.minutes} minutes.` : `${by} took off ${-what.minutes} minutes. Not right? Go and say so.`;
+   }
+ }
+ export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
++/** A no always leaves a way to talk. */
++const andThen = ({ says, note }: AskAnswer): string => (note ? ' ' + note : says === 'no' ? ' You can go and ask why.' : '');
++/** For the page that has the question beside it. */
++export const answerWords = (answer: AskAnswer): string => `${answer.by} said ${answer.says}.${andThen(answer)}`;
++/** Pops up alone, so it names the question. After a yes to time the minutes have a line of their own, and may not be the number asked for. */
++export const answerNews = (ask: Ask, answer: AskAnswer): string =>
++  `${answer.by} said ${answer.says}${ask.kind === 'time' && answer.says === 'yes' ? '' : ' to ' + asked(ask)}.${andThen(answer)}`;
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/src/enforce/worker.ts T13_2/extension/src/enforce/worker.ts
+--- a/extension/src/enforce/worker.ts	2026-12-22
++++ b/extension/src/enforce/worker.ts	2026-12-23
+@@ -170,7 +170,7 @@
+       // The page may have said it already, by its own clock. It knows by the id.
+       const point = due && (told?.points[due.why] ?? []).toSorted((a, b) => a - b)[0];
+       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
+-      if (due) for (const t of showing) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
++      if (due) for (const t of showing) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened, judged.get(t.id)!.uses) }]);
+     }
+     const fresh = data.news.filter((n) => !n.said).map(({ id, text }) => ({ id, text }));
+     // On a covered page as well: "15 more minutes" is good news there.
+@@ -263,7 +263,7 @@
+         break;
+       case 'finish': if (j.claim) finish(j.claim, now); said = 'Finished.'; break;
+       case 'words': if (j.claim) sayWhatFor(j.claim, what.words); said = 'Thank you.'; break;
+-      case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Asked. The answer will pop up here.'; break;
++      case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.'; break;
+     }
+     await review(s);
+     return said;
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/test/enforce/counting.test.ts T13_2/extension/test/enforce/counting.test.ts
+--- a/extension/test/enforce/counting.test.ts	2026-12-22
++++ b/extension/test/enforce/counting.test.ts	2026-12-23
+@@ -102,7 +102,7 @@
+   await laptop.boot();
+   expect(told(tab)?.strip).toEqual({ time: '1 hr of fun left', buttons: ['for-school', 'finding-out'], claim: null });
+   await laptop.act({ what: 'press', button: 'finding-out' }, tab);
+-  expect(told(tab)?.strip).toEqual({ time: '30 min free left', buttons: [], claim: { button: 'finding-out', words: null } });
++  expect(told(tab)?.strip).toEqual({ time: '30 min before this uses fun time', buttons: [], claim: { button: 'finding-out', words: null } });
+   await laptop.pass(35 * 60);
+   expect(laptop.counted).toEqual({ trust: 1800, fun: 300 });
+   expect(laptop.saved.unsent.at(-1)?.claimId).toBe(laptop.saved.claims[0]?.claim.id);
+@@ -147,5 +147,5 @@
+   await laptop.boot();
+   await laptop.act({ what: 'press', button: 'finding-out' }, tab);
+   await laptop.pass(21 * 60);
+-  expect(said(tab)).toEqual(['About 10 min of free time left. After that this page uses fun time.']);
++  expect(said(tab)).toEqual(['About 10 min left before this page uses fun time.']);
+ });
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/test/enforce/fake-chrome.ts T13_2/extension/test/enforce/fake-chrome.ts
+--- a/extension/test/enforce/fake-chrome.ts	2026-12-22
++++ b/extension/test/enforce/fake-chrome.ts	2026-12-23
+@@ -11,7 +11,7 @@
+   /** Can hold our script, and has it. */
+   canHold: boolean; script: boolean; typed: boolean;
+   /** Everything our worker told it. */
+-  heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
++  heard: { kind: string; cover?: { title: string; body: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number; warnings: { text: string }[] } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
+ };
+ export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
+ type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/test/enforce/home.test.ts T13_2/extension/test/enforce/home.test.ts
+--- a/extension/test/enforce/home.test.ts	2026-12-22
++++ b/extension/test/enforce/home.test.ts	2026-12-23
+@@ -83,6 +83,21 @@
+   laptop.chrome.go(tab, hamsters);
+   expect(tab.url).toBe(hamsters);
+ });
++test('an answer says what it answers, and an ask that has not gone says so', async () => {
++  const { laptop, alex, control, home } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  home.net.online = false;
++  await laptop.act({ what: 'ask', for: 'time', words: null }, tab);
++  const view = async (): Promise<unknown> => { const r = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }); return r !== 'ignored' && r.ok && r.value; };
++  expect(await view()).toMatchObject({ asks: [{ text: '15 more minutes', answer: 'not sent home yet, so go and ask' }] });
++  home.net.online = true;
++  await laptop.pass(60);
++  await alex('answerAsk', { askId: (await control()).asks[0]!.ask.id, says: 'no', note: null, minutes: null, open: null });
++  await laptop.pass(60);
++  expect(said(tab)).toContain('Alex said no to 15 more minutes. You can go and ask why.');
++});
+ test('what was said about homework reaches home, and grows there', async () => {
+   const { laptop, alex, place } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/test/enforce/mended.test.ts T13_2/extension/test/enforce/mended.test.ts
+--- a/extension/test/enforce/mended.test.ts	2026-12-22
++++ b/extension/test/enforce/mended.test.ts	2026-12-23
+@@ -265,12 +265,12 @@
+   const tab = l.chrome.open(cloudgame);
+   await l.look();
+   const ask = () => l.act({ what: 'ask', for: 'time', words: null }, tab);
+-  expect(await ask()).toContain('Asked');
++  expect(await ask()).toContain('Saved for your grown-ups');
+   expect(await ask()).toContain('already');
+   await l.sleep(8 * 24 * 60);
+   await l.pass(60);
+   await home.family.cleanUp();
+-  expect(await ask()).toContain('Asked');
++  expect(await ask()).toContain('Saved for your grown-ups');
+ });
+ test.each([['ask', false], ['ask', true], ['press', false], ['press', true]] as const)('a crafted address in one %s does not keep a stop away (worker killed: %s)', async (how, kill) => {
+   const { l, alex, control } = await online(undefined, { ...draftOf(exampleRules.juniper), unlisted: 'ask' });
+diff --color -ruN -x node_modules -x dist -x build -x shots base/extension/test/enforce/shutting.test.ts T13_2/extension/test/enforce/shutting.test.ts
+--- a/extension/test/enforce/shutting.test.ts	2026-12-22
++++ b/extension/test/enforce/shutting.test.ts	2026-12-23
+@@ -1,5 +1,6 @@
+ import { helpSites } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
++import { answerNews, news, opensWords } from '../../src/enforce/words.ts';
+ import { matches } from './fake-chrome.ts';
+ import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, told, video } from './laptop.ts';
+ 
+@@ -50,6 +51,44 @@
+   await laptop.act({ what: 'finish' }, tab);
+   // Not a game on the parents' list: it may hold a drawing, so it is covered and never left.
+   expect(told(tab)).toMatchObject({ cover: { title: 'Fun is closed now', buttons: ['for-school'] }, game: false });
++});
++test('a cover says when the page opens, and the last button minutes say that it will shut', async () => {
++  const laptop = new Laptop({ rules: [{ ...juniper, schoolPastTrust: 'uses-fun' }], used: leaving(1) });
++  const tab = laptop.chrome.open(hamsters, {}, { width: 683 });
++  const doc = laptop.chrome.open(homework, {}, { left: 683, width: 683 });
++  await laptop.boot();
++  await laptop.pass(90);
++  const shut = 'Homework still works, and never uses fun time. This page opens at 15:30 tomorrow.';
++  expect(told(tab)?.cover?.body).toBe(shut);
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  expect(told(tab)?.strip?.time).toBe('30 min before this page shuts');
++  // What the page says by its own clock, too.
++  expect(told(tab)?.stop?.warnings.map((w) => w.text)).toEqual(['About 10 min until this page shuts.', 'About 3 min until this page shuts.']);
++  await laptop.pass(21 * 60);
++  expect(said(tab).at(-1)).toBe('About 10 min until this page shuts.');
++  expect(said(doc).join()).not.toContain('this page shuts'); // homework beside it does not
++  await laptop.pass(10 * 60);
++  expect(told(tab)?.cover?.body).toBe(shut); // and not "in the morning", because of the button
++});
++test('no child is told to be up at four, or that days away is the morning', () => {
++  expect(['04:00', '04:00 tomorrow', '04:00 on Saturday', '15:30 tomorrow'].map(opensWords)).toEqual(['This page opens in the morning.', 'This page opens tomorrow morning.', 'This page opens on Saturday morning.', 'This page opens at 15:30 tomorrow.']);
++  const today = { by: 'Alex', at: '2026-12-08T17:00:00Z', id: 'o' };
++  const site = { domain: 'hamsters.example', path: null };
++  expect(news({ ...today, what: { kind: 'open-site', site, as: 'either', from: today.at, to: '2026-12-09T04:00:00Z' } }, today.at, 'Europe/London')).toBe('Alex opened hamsters.example until the end of today.');
++  expect(news({ ...today, what: { kind: 'open-site', site, as: 'either', from: today.at, to: '2026-12-10T04:00:00Z' } }, today.at, 'Europe/London')).toBe('Alex opened hamsters.example until 04:00 on Thursday.');
++});
++test('a yes to a site names the site, and a no keeps the reason given', () => {
++  const answer = { askId: 'a', by: 'Alex', at: '2026-12-08T17:00:00Z', note: null };
++  const base = { id: 'a', at: answer.at, words: null };
++  expect(answerNews({ ...base, kind: 'site', url: hamsters, title: 'Hamsters' }, { ...answer, says: 'yes' })).toBe('Alex said yes to hamsters.example.');
++  expect(answerNews({ ...base, kind: 'time', minutes: 15 }, { ...answer, says: 'no', note: 'Tea is ready' })).toBe('Alex said no to 15 more minutes. Tea is ready');
++});
++test('"For school" that stays free counts down to nothing', async () => {
++  const laptop = new Laptop();
++  const tab = laptop.chrome.open(hamsters);
++  await laptop.boot();
++  await laptop.act({ what: 'press', button: 'for-school' }, tab);
++  expect(told(tab)?.strip?.time).toBe('Not using fun time');
+ });
+ test('what the network rules cannot see is still shut', async () => {
+   const laptop = new Laptop();
+diff --color -ruN -x node_modules -x dist -x build -x shots base/parent/src/child-now.ts T13_2/parent/src/child-now.ts
+--- a/parent/src/child-now.ts	2026-12-22
++++ b/parent/src/child-now.ts	2026-12-23
+@@ -1,4 +1,4 @@
+-import { clockAt, reportableUrl, type Ask, type AskAnswer, type Call, type Claim, type DayNotes, type DayView } from '@leftajar/contract';
++import { clockAt, playDay, reportableUrl, type Ask, type AskAnswer, type Call, type Claim, type DayNotes, type DayView } from '@leftajar/contract';
+ import { drawRules, funWords } from './cards.ts';
+ import type { Strip } from './day.ts';
+ import { funNow, type Held } from './fun.ts';
+@@ -149,7 +149,7 @@
+       const { big, small, lines } = funWords(fun, zone());
+       return html`<section class="card my-time" aria-label="My time"><div><p class="big">${big}</p><p class="small">${small}</p></div>
+         <div>${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)} It never uses your fun time.</p></div>
+-        <div class="buttons"><button class="main" data-do="ask-time">Ask for more time</button><button data-do="ask-site">Ask for a site</button></div>
++        <div class="buttons"><button class="main" data-do="ask-time" ${now.asks.some((a) => a.ask.kind === 'time' && a.answer === null && playDay(a.ask.at, zone()) === playDay(at(), zone())) && 'disabled'}>Ask for more time</button><button data-do="ask-site">Ask for a site</button></div>
+         ${told(now, at(), zone())}</section>`;
+     },
+     under: (strip: Strip, deviceId: string): Html | false => {
+diff --color -ruN -x node_modules -x dist -x build -x shots base/parent/src/look.ts T13_2/parent/src/look.ts
+--- a/parent/src/look.ts	2026-12-22
++++ b/parent/src/look.ts	2026-12-23
+@@ -17,6 +17,7 @@
+   const [first, rest] = [notes.toLookAt.filter((r) => r.kind !== 'the-rest'), notes.toLookAt.filter((r) => r.kind === 'the-rest')];
+   const zone = day.timeZone;
+   return html`<section class="look" aria-label="To look at"><h3>To look at</h3>
++    ${owner === 'me' && html`<p>This is the list your grown-ups get, word for word. "You" here means them. Being on it does not mean you did anything wrong.</p>`}
+     <p class="soft">${readingWords(notes.reading)}</p>
+     ${first.length > 0 && html`<ul>${first.map((row, i) => drawRow(row, day, owner, i))}</ul>`}
+     ${notes.notShown.map(({ kind, rows }) => html`<p class="soft">${kindTitles[kind]}: ${rows} more, not shown here. They are in the pictures below.</p>`)}
+diff --color -ruN -x node_modules -x dist -x build -x shots base/parent/src/say.ts T13_2/parent/src/say.ts
+--- a/parent/src/say.ts	2026-12-22
++++ b/parent/src/say.ts	2026-12-23
+@@ -43,7 +43,7 @@
+     case 'correct': return what.minutes > 0 ? minutesOf(what.minutes) + ' given back' + when : minutesOf(-what.minutes) + ' taken off' + when;
+     case 'stop-fun': return `Fun ${Date.parse(what.from) > Date.parse(at) ? 'stops at ' + clockAt(what.from, timeZone) : 'stopped'} until ${untilWords(what.to, timeZone, at)}`;
+     case 'fun-until': return 'Fun may go on until ' + clockAt(what.to, timeZone);
+-    case 'open-site': return `${siteWords(what.site)} open as ${kindWords[what.as].short.toLowerCase()} until ${untilWords(what.to, timeZone, at)}`;
++    case 'open-site': return `${siteWords(what.site)} open${what.as === 'either' ? '' : ' as ' + kindWords[what.as].short.toLowerCase()} until ${untilWords(what.to, timeZone, at)}`;
+     default: throw new Error('No words for this order: ' + String(what satisfies never));
+   }
+ }
+@@ -82,7 +82,7 @@
+     : `Homework${laptopOpens === null ? '' : ' from ' + laptopOpens}${laptopCloses === null ? '' : ' until ' + laptopCloses}.`;
+ 
+ export const unlistedWords: Record<RulesDraft['unlisted'], string> = {
+-  either: 'A site on no list uses fun time, unless the child says it is for school or for finding out.',
++  either: 'A site on no list uses fun time, until somebody presses "For school" or "Just finding out" on it.',
+   'just-play': 'A site on no list uses fun time.',
+   ask: 'A site on no list stays shut until a grown-up says yes.',
+ };
+diff --color -ruN -x node_modules -x dist -x build -x shots base/parent/src/words.ts T13_2/parent/src/words.ts
+--- a/parent/src/words.ts	2026-12-22
++++ b/parent/src/words.ts	2026-12-23
+@@ -20,20 +20,21 @@
+ 
+ /** What the child is told, on the setup page and under their pictures. Each line must be true of this version. */
+ export const notice = (keptDays: number | null): string[] => [
+-  'This laptop takes a picture of your Chrome windows once a minute, while it is being used. It does this for homework too.',
+-  'The pictures show all that is on the page. That means what you type, and what your friends type. The name and address of the page are kept with them.',
+-  'On Google documents it copies the comments that are showing, so that your grown-ups can read them. It does not copy what you have not sent yet.',
+-  'A computer at home reads the words in the pictures. It does not send them to anybody else.',
+-  'It never uses the camera. It does not look at you.',
+-  'Your grown-ups can see the pictures. So can you, all of them.',
+-  'It leaves out help pages like Childline, bank pages, and pages where you type a password. It does not say which one it was.',
+-  'Pictures miss a lot, so please tell a grown-up if something is wrong.',
+-  keptDays === null ? 'The pictures are kept for a while and then go.' : `The pictures are kept for ${count(keptDays, 'day')}. Then they go.`,
+-  'It counts the minutes you spend on fun. Homework does not use them up. It does not count or note help pages.',
+-  'When your fun time is gone, or it is late, fun pages shut. You are told before. Help pages never shut.',
++  'This laptop takes a picture of your Chrome windows once a minute. It does this while it is in use, homework too. It does this even when our sign is hidden.',
++  'The pictures show what you type and what you search for. They show what your friends type too.',
++  'We keep the page\'s name and address with each picture.',
++  'It also copies the comments showing in Google documents. Your grown-ups can read them. It does not copy one you have not sent yet.',
++  'A computer at home may read the words in the pictures. It does not send them to anybody else. You can see what your grown-ups search for.',
++  'It never turns on the camera or the microphone. A video call can be pictured, faces too.',
++  'Your grown-ups can see the pictures. So can you, all of them. Click the Leftajar sign.',
++  'It leaves out banks, password pages, and help pages like Childline. Nobody is told which page was left out.',
++  'Pictures miss a lot. Your grown-ups might not look at them all. If something is wrong or upsets you, tell a grown-up.',
++  keptDays === null ? 'The pictures are kept for some days, then they go. Ask how many.' : `The pictures are kept for ${count(keptDays, 'day')}. Then they go.`,
++  'If there are limits, it counts your minutes of fun. Homework sites do not use them up. Help pages are never counted.',
++  'Then fun pages shut when time is gone, or it is late. Homework may shut at night too. You usually get a warning first. Help pages never shut.',
+ ];
+ 
+ /** When the page itself breaks. Leaving the last thing up would look like a quiet day. */
+-export const pageBroke = 'This page has gone wrong, so do not trust what is not here. It is a fault of ours. Reload it to try again.';
++export const pageBroke = 'This page has gone wrong, and some things may be missing. It is our fault, not yours. Reload the page to try again.';
+ 
+ export const count = (n: number, one: string, many = one + 's'): string => n + ' ' + (n === 1 ? one : many);
+diff --color -ruN -x node_modules -x dist -x build -x shots base/parent/test/control-browser.ts T13_2/parent/test/control-browser.ts
+--- a/parent/test/control-browser.ts	2026-12-22
++++ b/parent/test/control-browser.ts	2026-12-23
+@@ -441,12 +441,14 @@
+   await sheet(page).getByRole('button', { name: 'Ask for 15 min' }).click();
+   await gone(page);
+   await page.getByText(/No answer yet\? Go and ask them/).waitFor();
++  assert.ok(await button(page, 'Ask for more time').isDisabled());
+   const [asked] = home.kids['juniper']!.asks;
+   assert.equal(asked!.ask.words, 'One more level');
+   asked!.answer = { askId: asked!.ask.id, says: 'no', note: 'After tea', by: 'Sam', at: '2026-12-22T16:42:00Z' };
+   home.kids['juniper']!.orders.push({ id: 'g', by: 'Alex', at: '2026-12-22T16:20:00Z', what: { kind: 'give', day: '2026-12-22', minutes: 10 } });
+   await aMinuteLater(page);
+   await page.getByText('Sam said no. “After tea”').waitFor();
++  assert.ok(await button(page, 'Ask for more time').isEnabled());
+   await page.getByText('1 h 47 min', { exact: true }).waitFor();
+   await shot(page, 'child-told');
+   await audit(page);
+diff --color -ruN -x node_modules -x dist -x build -x shots base/parent/test/notice.test.ts T13_2/parent/test/notice.test.ts
+--- a/parent/test/notice.test.ts	1970-01-01
++++ b/parent/test/notice.test.ts	2026-12-23
+@@ -0,0 +1,13 @@
++import { expect, test } from 'vitest';
++import { notice } from '../src/words.ts';
++
++// Read aloud to a child once, before the first picture. A new line must push an old one out.
++const most = 260;
++test('the list read to a child stays short', () => {
++  for (const days of [7, null]) {
++    const sentences = notice(days).flatMap((line) => line.split(/(?<=\.) /));
++    const words = sentences.map((s) => s.split(' ').length);
++    expect(sentences.filter((_, i) => words[i]! > 12)).toEqual([]);
++    expect(words.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(most);
++  }
++});

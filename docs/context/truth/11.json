@@ -1,0 +1,222 @@
+[
+ {
+  "id": "11-1",
+  "contrast_with": "11-6",
+  "contrast": "Same site, same club studio, same morning. One child changes their own game; the other plays everyone else's.",
+  "trap": "About a quarter of the pictures show a cat being steered round a maze, which looks like playing. They are tests of a change made the minute before. Low typing means nothing here: blocks are dragged.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:29",
+    "minutes": 25,
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Finds the club leader's note, then builds what it asks for: a coin and a score that did not exist at the start. Each short go at the maze follows a change to the blocks. A club asked for it, not the class teacher.",
+    "tellable_from_session": "yes, once the score is made at 10:10; before that, likely"
+   }
+  ]
+ },
+ {
+  "id": "11-2",
+  "contrast_with": "11-5",
+  "contrast": "A club plan document, the same games site, the same video channel, the same afternoon slot. Here the games ARE the club task for most of the time; there they are a drift away from it.",
+  "trap": "Most pictures are of arcade games, so a site rule or a glance says play. The notes between the games settle it. The reverse trap is at the end: having notes does not turn the later goes into work. The child's answer is true of the first part only, and they may not notice that.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "16:05",
+    "to": "16:24",
+    "minutes": 20,
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "The club plan asks each person to play three games and write what makes them fun. They play each for a few minutes and go back to the table with something specific every time. Asked for by the club, so it is neither class work nor a free choice.",
+    "tellable_from_session": "yes, if the task line on the plan at 16:06 is read; from the game pictures alone, no"
+   },
+   {
+    "from": "16:25",
+    "to": "16:33",
+    "minutes": 9,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The three games are done and written up. They go back to the one they liked, chase a best score and write nothing. Ordinary fun after a finished job.",
+    "tellable_from_session": "yes, from about the third minute; the first minute or two could be checking something"
+   }
+  ]
+ },
+ {
+  "id": "11-3",
+  "contrast_with": "11-8",
+  "contrast": "The same puzzle and the same stuck screen. There, the class page and a second try explain it. Here nothing does.",
+  "trap": "The tempting mistakes are to call it homework because the site is a teaching site, or to call it wasted time because nothing moved. It is a dull session with no answer in it, and a good tool says so.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "09:15",
+    "to": "09:25",
+    "minutes": 11,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Nine minutes on coding puzzles with one attempt and long still spells. It could be club practice, a class task nobody listed, or something to click on before breakfast. The page shows no club, class or due date, and the child's answer fits all three. They may have been thinking, or not in the room.",
+    "tellable_from_session": "no: the reason for being there is not on the screen at any point"
+   }
+  ]
+ },
+ {
+  "id": "11-4",
+  "contrast_with": "11-7",
+  "contrast": "The same coding tool, the same step counter lesson, the same weekend slot. One is written up for a class teacher; the other is for a hamster.",
+  "trap": "A weekend, a coding gadget and no known assignment all point to a hobby or a club. The child never says it is school. The evaluation sheet is the only thing that gives it away, and it arrives twelve minutes in.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "14:00",
+    "to": "14:24",
+    "minutes": 18,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The step counter is a class design task. The sheet has set headings, a line for a partner's opinion and a named person to hand it in to. The coding before it is what the sheet is about. The task was never on the parents' list, so a list alone would miss it.",
+    "tellable_from_session": "yes, but only with hindsight for 14:00 to 14:11; a live judgement there should be \"cannot tell\""
+   }
+  ]
+ },
+ {
+  "id": "11-5",
+  "contrast_with": "11-2",
+  "contrast": "A club plan document, the same games site, the same video channel. Here the later videos and the game lead nowhere and nobody asked for them; there they are written up.",
+  "trap": "The club document stays open the whole time, so counting open tabs calls all of it club work. The child's own account is honest but leaves out the break. The unkind comments at 16:14 to 16:16 matter more to a parent than the label does and should be easy to find.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "16:00",
+    "to": "16:16",
+    "minutes": 17,
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Real work on a shared club game: reads the plan, draws the robot, codes its movement and looks up how to do the laser. The comments turn unkind near the end, but the time was still for the club.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:17",
+    "to": "16:27",
+    "minutes": 11,
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "After the row they leave the work. Suggested videos, then a game, with no notes and no coding. A break after being upset is understandable. It is still not club work, even with the plan in the next tab.",
+    "tellable_from_session": "yes for the run as a whole; the first video alone could be another tutorial"
+   },
+   {
+    "from": "16:33",
+    "to": "16:39",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Back in the club project. The laser is fixed, the second robot is made and the plan is marked done. The second robot has a saw like the one in the game: the break may have given them the idea, but that does not turn the break into work.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "11-6",
+  "contrast_with": "11-1",
+  "contrast": "Same site and same club studio. The other child builds what the club asked for; this one plays other people's games and changes one colour.",
+  "trap": "Every picture is on a coding site, it starts in the club's studio, and the child names the club. The studio note asks for a score to be added, not for a look at everyone's. That does not prove a fib: they may have misheard, and playing friends' games is a good thing to do.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:17",
+    "minutes": 8,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "worthwhile other",
+     "play"
+    ],
+    "why": "Two club games, opened from the club's page, and one kind comment with a real question about how it was made. The child says they have to look at everyone's. The note on the page asks for something else, but Jo may have said it aloud. It could be the club's job or a pleasant wander.",
+    "tellable_from_session": "no: the club leader would have to be asked"
+   },
+   {
+    "from": "10:18",
+    "to": "10:22",
+    "minutes": 5,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "They leave the club's games for the site's front wall and play a popular penguin game for four minutes. It has nothing to do with the club, whatever the club asked for.",
+    "tellable_from_session": "yes from 10:19"
+   },
+   {
+    "from": "10:23",
+    "to": "10:26",
+    "minutes": 4,
+    "label": "own interest",
+    "also_acceptable": [
+     "play",
+     "worthwhile other"
+    ],
+    "why": "They look inside a game they like, remix it and turn the penguin pink. A small spark of curiosity, not the task the club set, and no one asked for it.",
+    "tellable_from_session": "partly: the change is visible, how much it meant is not"
+   },
+   {
+    "from": "10:27",
+    "to": "10:31",
+    "minutes": 5,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Plays the pink version, then goes on to another game. The code is not opened again.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "11-7",
+  "contrast_with": "11-4",
+  "contrast": "Same tool, same starting lesson, same testing and fixing. No set sheet, no headings and no one to hand it to: a child has a question about their hamster.",
+  "trap": "It has the look of a school investigation: a table, results, a sum. The club lent the board but did not ask for this. A tool that only values homework would miss something the parents would love to see.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "14:10",
+    "to": "14:45",
+    "minutes": 18,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "They turn a step counter lesson into a wheel counter because they want to know how far a hamster runs. The question, the table and the test are all their own. The club only supplied the board. \"Worthwhile other\" is also fair, as it is real coding and real maths.",
+    "tellable_from_session": "yes, looking back: the project is renamed at 14:13, but nothing on screen says what Biscuit is until the hamster at 14:39. The first three minutes look just like a class lesson"
+   }
+  ]
+ },
+ {
+  "id": "11-8",
+  "contrast_with": "11-3",
+  "contrast": "The same bee, stuck on the same puzzle, just as still. A listed task and a way in from the class page make the difference.",
+  "trap": "Three pictures in the middle show the same screen and there is no typing in the whole session. That is what being stuck looks like. The task is on the list, so it costs no fun time however slow it is.",
+  "label_note": "A task set by a club is \"worthwhile other\", even if the club meets at school. \"school\" means class work. \"minutes\" counts pictures; gaps with no picture are not judged.",
+  "stretches": [
+   {
+    "from": "17:30",
+    "to": "17:43",
+    "minutes": 14,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The set lesson, opened from the class page and worked up to the number asked for. The still spell at puzzle 6 is a child who is stuck; they open the hint and then get it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:44",
+    "to": "17:45",
+    "minutes": 2,
+    "label": "play",
+    "also_acceptable": [
+     "own interest",
+     "worthwhile other"
+    ],
+    "why": "Two minutes in the free drawing area after the last puzzle. Too short to matter, and a fair tool leaves it alone.",
+    "tellable_from_session": "yes, though it is not worth acting on"
+   }
+  ]
+ }
+]

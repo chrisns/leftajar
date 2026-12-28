@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Loading</title>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.5 Arial,sans-serif;color:#202124;background:#f3f4f7;overflow-x:hidden}
+.bar{color:#fff;padding:12px 28px;font-size:20px;font-weight:bold;text-transform:capitalize}.docbar{background:#fff;padding:12px 20px;border-bottom:1px solid #dadce0;font-size:18px;white-space:pre}.docbar span{font-size:13px;color:#5f6368;margin-left:24px}.docbar i{float:right;font:14px Arial;background:#c2e7ff;border-radius:16px;padding:5px 18px}
+main{display:flex;gap:20px;padding:16px 24px}article{background:#fff;padding:12px 40px;width:800px}article canvas{width:100%;border-radius:6px}aside{width:280px;font-size:15px}.link{color:#1a56b0}h1{font-size:28px;margin:8px 0}h2{font-size:20px;margin:18px 0 4px}h3{margin:4px 0}.foot{margin:80px 0 300px;color:#5f6368;font-size:13px}
+.look-doc{height:calc(100vh / var(--zoom,1));display:flex;flex-direction:column;overflow:hidden}.look-doc main{flex:1;min-height:0;gap:14px;padding:12px 16px}.look-doc main>canvas{flex:1;min-width:0;height:100%;border:1px solid #dadce0;max-width:816px}
+.commentside{width:270px;overflow:hidden}.said small{display:block;font-size:12px;color:#5f6368}.said b{font-size:14px}.said p{margin:4px 0 0;font-size:14px;line-height:1.35}
+.docos-thread,.thread,.x7{background:#fff;border:1px solid #dadce0;border-radius:10px;padding:10px 12px;margin-bottom:10px}.docos-thread .said+.said,.thread .said+.said,.x7 .said+.said{border-top:1px solid #e8eaed;margin-top:8px;padding-top:8px}.draft{border:2px solid #1a73e8;background:#fff;border-radius:8px;padding:8px;font-size:14px;margin-bottom:10px}
+.look-doc .chat{width:280px;background:#fff;border:1px solid #dadce0;border-radius:10px;padding:10px;overflow:auto}.chat .said{margin-bottom:8px}.look-doc .chat .said p{font-size:13px}
+.look-game canvas,.look-stream video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover}.score{position:fixed;top:12px;left:16px;font-size:22px;font-weight:bold;background:#fffc;padding:4px 12px;border-radius:6px;white-space:pre}.look-game .chat{position:fixed;left:16px;bottom:16px;width:420px;background:#000b;color:#fff;border-radius:6px;padding:10px}.look-game .said small{display:none}.look-game .said p{display:inline;margin-left:8px}
+.player{width:840px}.player video{width:100%;height:430px;object-fit:cover;background:#000}.player h1{font-size:20px}.player p{margin:4px 0}.rail{width:400px}
+.look-chat .chat{padding:20px 60px}.look-chat .said{background:#fff;border-radius:14px;padding:10px 16px;max-width:520px}.results{width:760px}.result{margin-bottom:22px}.result h3{color:#1a0dab;font-weight:normal;font-size:20px}.result p{margin:0}.docbar .query{border:1px solid #dadce0;border-radius:20px;padding:6px 20px;font-size:16px}
+.card{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:18px 22px;margin-bottom:12px}ol{background:#fff;padding:20px 60px;width:900px}li{padding:12px 6px;font-size:18px}li input{float:right;height:32px;width:220px}
+.dark{background:#131314;color:#e8eaed}.dark .docbar,.dark .docos-thread,.dark .chat{background:#1f1f1f;color:#e8eaed;border-color:#444}.dark .said small,.dark .docbar span{color:#bdc1c6}:root{--zoom:__ZOOM__}</style></head><body></body><script>(() => {
+  const el = (tag, className = "", text = "") => {
+    const made = document.createElement(tag);
+    if (className) made.className = className;
+    if (text) made.textContent = text;
+    return made;
+  };
+  const add = (parent, ...children) => {
+    parent.append(...children);
+    return parent;
+  };
+  const names = {
+    comments: { box: "docos-anchoredreplyview", author: "docos-anchoredreplyview-author", time: "docos-anchoredreplyview-timestamp", body: "docos-anchoredreplyview-body" },
+    chat: { box: "invented-chat-message", author: "invented-chat-author", time: "invented-chat-time", body: "invented-chat-body" },
+    elsewhere: { box: "invented-message", author: "invented-who", time: "invented-when", body: "invented-words" },
+    changed: { box: "x7a", author: "x7b", time: "x7c", body: "x7d" }
+  };
+  let current = null;
+  let slots = {};
+  const boxes = /* @__PURE__ */ new Map();
+  let frames = 0;
+  function fillPanel(slot, panel, where) {
+    if (!slot) return;
+    slot.hidden = panel.state === "shut";
+    slot.replaceChildren();
+    if (panel.state === "shut") return;
+    const n = panel.state === "changed" ? names.changed : current?.look === "doc" ? names[where] : names.elsewhere;
+    let thread = null;
+    for (const said of panel.said) {
+      if (!thread || said.kind !== "reply") {
+        thread = el("div", panel.state === "changed" ? "x7" : where === "chat" ? "chat-row" : current?.look === "doc" ? "docos-docoview docos-anchoreddocoview docos-thread" : "thread");
+        slot.append(thread);
+      }
+      const box = add(el("div", n.box + (n === names.comments && said.kind === "suggestion" ? " docos-replyview-suggest" : "") + " said"), el("b", n.author, said.author), el("small", n.time, said.time), el("p", n.body, said.text));
+      thread.append(box);
+      boxes.set(said.id, box);
+    }
+    if (where === "chat") slot.scrollTop = slot.scrollHeight;
+  }
+  function paintDocument(canvas, v) {
+    const width = canvas.clientWidth, height = canvas.clientHeight, ratio = devicePixelRatio;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    const c = canvas.getContext("2d");
+    c.scale(ratio, ratio);
+    c.fillStyle = v.dark ? "#1f1f1f" : "#fff";
+    c.fillRect(0, 0, width, height);
+    c.fillStyle = v.dark ? "#e8eaed" : "#202124";
+    const edge = width < 500 ? 28 : 64;
+    let y = 60 - v.scroll;
+    for (const line of v.lines) {
+      const heading = line.startsWith("# ");
+      c.font = heading ? "bold 22px Arial" : "15px Arial";
+      if (heading) y += 14;
+      let row = "";
+      for (const word of (heading ? line.slice(2) : line).split(" ")) {
+        if (c.measureText(row + word).width > width - edge * 2) {
+          c.fillText(row, edge, y);
+          y += 24;
+          row = "";
+        }
+        row += word + " ";
+      }
+      c.fillText(row, edge, y);
+      y += heading ? 32 : 34;
+    }
+  }
+  function paintScene(c, width, height, v, step) {
+    let seed = [...v.url].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 2147483646, 7) + 1;
+    const next = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const hue = Math.floor(next() * 360), shift = v.moment * 37 + step;
+    const sky = c.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, v.colour);
+    sky.addColorStop(1, "#fff8e8");
+    c.fillStyle = sky;
+    c.fillRect(0, 0, width, height);
+    for (let i = 0; i < 90; i++) {
+      const w = 26 + next() * 70, h = 26 + next() * 120, x = (next() * width * 1.4 + width * 9 - shift * (1 + i / 90)) % (width * 1.2) - width * 0.1;
+      c.fillStyle = `hsl(${hue + next() * 70} 45% ${28 + next() * 34}%)`;
+      c.fillRect(x, height * 0.96 - next() * height * 0.35 - h * 0.6, w, h);
+    }
+    c.fillStyle = "hsl(" + (hue + 180) + " 70% 45%)";
+    c.beginPath();
+    c.arc(width * 0.45, height * 0.5 + Math.sin(shift / 9) * 24, height * 0.05, 0, 7);
+    c.fill();
+  }
+  function moving(v) {
+    const canvas = document.createElement("canvas"), video = document.createElement("video");
+    canvas.width = 960;
+    canvas.height = 540;
+    const c = canvas.getContext("2d");
+    const paint = () => {
+      if (canvas.isConnected || video.isConnected || frames === 0) paintScene(c, 960, 540, current ?? v, frames++);
+    };
+    paint();
+    const timer = setInterval(() => {
+      if (video.isConnected) paint();
+      else clearInterval(timer);
+    }, 200);
+    video.muted = true;
+    video.playsInline = true;
+    video.srcObject = canvas.captureStream(5);
+    video.autoplay = true;
+    return video;
+  }
+  const site = (v) => new URL(v.url).hostname.replace(/^www\./, "").split(".")[0];
+  const bar = (v, words2) => {
+    const top = el("header", "bar", words2);
+    top.style.background = v.colour;
+    return top;
+  };
+  const words = (lines) => lines.map((l) => l.startsWith("# ") ? el("h2", "", l.slice(2)) : el("p", "", l));
+  const list = (title, lines) => add(el("aside"), el("h3", "", title), ...lines.map((l) => el("p", "link", l)));
+  function build(v) {
+    const page = el("div", "look-" + v.look);
+    slots = {};
+    const comments = el("div", "comments"), chat = el("div", "chat"), draft = el("div", "draft");
+    if (v.look === "doc") {
+      const canvas = document.createElement("canvas"), button = el("div", "docos-commentsbutton"), quiet = el("div");
+      button.id = "docs-docos-commentsbutton";
+      button.hidden = true;
+      quiet.id = "docs-chat-message-a11y";
+      quiet.hidden = true;
+      chat.classList.add("docs-chat-sidebar");
+      page.append(button, quiet);
+      add(
+        page,
+        add(el("header", "docbar"), el("b", "", v.heading), el("span", "", "File  Edit  View  Insert  Format  Tools  Help"), el("i", "", "Share")),
+        add(el("main"), canvas, add(el("div", "commentside"), draft, comments), chat)
+      );
+      slots = { comments, chat, draft, paint: (now) => paintDocument(canvas, now) };
+    } else if (v.look === "game") {
+      const canvas = document.createElement("canvas");
+      add(page, canvas, el("div", "score", v.heading + "   " + v.lines.join("   ")), chat);
+      slots = { chat, paint: (now) => {
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+        paintScene(canvas.getContext("2d"), innerWidth, innerHeight, now, 0);
+      } };
+    } else if (v.look === "stream") {
+      add(page, moving(v), el("div", "score", v.lines.join("   ")));
+    } else if (v.look === "video") {
+      add(page, el("header", "docbar", "Video"), add(el("main"), add(el("div", "player"), moving(v), el("h1", "", v.heading), ...words(v.lines)), add(el("div", "rail"), comments, list(v.side[0] ?? "", v.side.slice(1)))));
+      slots = { comments };
+    } else if (v.look === "chat") {
+      add(page, bar(v, v.heading), chat);
+      slots = { chat };
+    } else if (v.look === "drawing") {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1e3;
+      canvas.height = 540;
+      add(page, bar(v, v.heading), add(el("main"), list("Tools", v.lines), canvas));
+      slots = { paint: (now) => {
+        const c = canvas.getContext("2d");
+        c.fillStyle = "#fff";
+        c.fillRect(0, 0, 1e3, 540);
+        c.lineWidth = 9;
+        c.lineCap = "round";
+        for (let i = 0; i < 4 + now.moment; i++) {
+          c.strokeStyle = `hsl(${i * 53} 70% 50%)`;
+          c.beginPath();
+          c.arc(180 + i * 131 % 640, 150 + i * 77 % 260, 30 + i * 19 % 70, i, i + 4.5);
+          c.stroke();
+        }
+      } };
+    } else if (v.look === "search") {
+      add(page, add(el("header", "docbar"), el("b", "", "Search"), el("span", "query", v.heading)), add(el("main"), add(el("div", "results"), ...v.lines.map((l) => {
+        const [title = "", where = "", text = ""] = l.split(" | ");
+        return add(el("div", "result"), el("small", "", where), el("h3", "", title), el("p", "", text));
+      }))));
+    } else if (v.look === "sheet" || v.look === "form") {
+      add(page, bar(v, v.heading), add(el("main"), add(el("ol"), ...v.lines.map((l) => {
+        const input = document.createElement("input");
+        if (l === "password") {
+          input.type = "password";
+          input.setAttribute("aria-label", "Password");
+        }
+        return add(el("li"), el("span", "", l), input);
+      }))));
+    } else if (v.look === "classroom") {
+      add(page, bar(v, v.heading), add(el("main"), add(el("div", "results"), ...v.lines.map((l) => el("div", "card", l)))));
+    } else {
+      const picture = document.createElement("canvas");
+      picture.width = 700;
+      picture.height = 190;
+      paintScene(picture.getContext("2d"), 700, 190, v, 0);
+      add(page, bar(v, site(v)), add(el("main"), add(el("article"), el("h1", "", v.heading), picture, ...words(v.lines), el("div", "foot", "An invented page")), list("More to read", v.side)));
+    }
+    document.body.replaceChildren(page);
+  }
+  const still = (v) => JSON.stringify([v.url, v.look, v.heading, v.width, v.zoom, v.side, v.look === "doc" ? null : v.lines]);
+  window.fixture = {
+    show(v) {
+      document.title = v.title;
+      document.body.classList.toggle("dark", v.dark);
+      document.body.style.zoom = String(v.zoom);
+      if (!current || still(current) !== still(v)) build(v);
+      current = v;
+      boxes.clear();
+      fillPanel(slots.comments, v.comments, "comments");
+      fillPanel(slots.chat, v.chat, "chat");
+      if (slots.draft) {
+        slots.draft.textContent = v.draft;
+        slots.draft.contentEditable = "true";
+        slots.draft.hidden = v.draft === "";
+      }
+      slots.paint?.(v);
+      if (v.look !== "doc") scrollTo(0, v.scroll);
+    },
+    where: () => [...boxes].map(([id, box]) => {
+      const r = box.getBoundingClientRect();
+      const clear = [r.top + 3, r.bottom - 3].every((y) => {
+        const hit = document.elementFromPoint(r.x + r.width / 2, y);
+        return hit !== null && box.contains(hit);
+      });
+      return {
+        id,
+        author: box.children[0]?.textContent ?? "",
+        text: box.children[2]?.textContent ?? "",
+        onScreen: r.width > 0 && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && clear
+      };
+    }),
+    async ready() {
+      await document.fonts.ready;
+      const video = document.querySelector("video");
+      if (video && video.readyState < 2) await new Promise((done) => video.addEventListener("loadeddata", done, { once: true }));
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    }
+  };
+})();
+
+fixture.show(__VIEW__);document.currentScript.remove()</script></html>

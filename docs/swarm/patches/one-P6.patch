@@ -1,0 +1,77 @@
+--- a/parent/src/viewer.ts
++++ b/parent/src/viewer.ts
+@@ -34,6 +34,8 @@
+     now.close = false;
+     draw();
+     dialog.querySelector('.stage')?.scrollTo(0, 0);
++    // The picture or button that was pressed may be gone, and with it the arrow keys. The slider is always there.
++    if (!dialog.contains(document.activeElement) || document.activeElement!.matches(':disabled')) dialog.querySelector('input')!.focus();
+   }
+   function shut(): void {
+     if (!dialog.open) return;
+@@ -128,7 +130,7 @@
+ 
+ function gapView(stop: Extract<Stop, { kind: 'gap' }>, timeZone: string): Html {
+   const { short, long } = gapWords(stop.gap.reason);
+-  return html`<div class="stage" data-key="gap"><div class="hole"><h2>${short}</h2><p>${clock(iso(stop.from), timeZone)} to ${clock(iso(stop.to), timeZone)}, ${duration(stop.to - stop.from)}</p><p>${long}</p></div></div><div class="about"></div>`;
++  return html`<div class="stage" data-key="gap"><div class="hole"><h2>${short}</h2><p>${clock(iso(stop.from), timeZone)} to ${clock(iso(stop.to), timeZone)}, ${duration(stop.to - stop.from)}</p><p>${long}</p></div></div><div class="about" data-key="about"></div>`;
+ }
+ 
+ function minuteView({ pictureId, close }: Showing, minute: Minute): Html {
+@@ -139,7 +141,7 @@
+   return html`${alone
+     ? html`<div class="stage${close ? ' close' : ''}" data-key="one"><button class="one" data-zoom aria-label="${close ? 'Fit the screen' : 'Make it bigger'}">${picture(alone.picture.id, 'full', alone.page.title)}</button></div>`
+     : html`<div class="stage" data-key="screen">${desktop(minute)}</div>`}
+-    <div class="about">
++    <div class="about" data-key="about">
+       ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">Whole screen</button>${seen.map((w) =>
+         html`<button data-window="${w.picture.id}" aria-pressed="${String(w === alone)}">${w.page.title || siteOf(w.page.url)}</button>`)}</div>`}
+       ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -196,7 +196,45 @@
+   await button(page, 'Close').click();
+   await page.getByText('What the gaps mean').click();
+   await audit(page);
++});
++await check('a drag goes on across gaps, and the keyboard is still there', {}, async (page) => {
++  await button(page, /^16:08, Inside a volcano/).click();
++  const slider = viewer(page).getByRole('slider');
++  const same = await slider.elementHandle();
++  await button(page, 'Earlier').click(); // 16:07, a gap
++  await viewer(page).getByText(/Nobody is told which it was/).waitFor();
++  assert.ok(await same!.evaluate((s) => s.isConnected), 'the slider was replaced');
++  assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Earlier');
++  await page.keyboard.press('ArrowRight');
++  await viewer(page).locator('header').getByText('16:08').waitFor();
++  // One press of the mouse, to the last stop and back to the first, over every gap and two-window minute.
++  const box = (await slider.boundingBox())!;
++  const [at, last] = await slider.evaluate((s) => [Number((s as HTMLInputElement).value), Number((s as HTMLInputElement).max)] as const);
++  const y = box.y + box.height / 2;
++  await page.mouse.move(box.x + 12 + (box.width - 24) * at / last, y);
++  await page.mouse.down();
++  await page.mouse.move(box.x + box.width - 2, y, { steps: 60 });
++  assert.equal(await slider.inputValue(), String(last), 'the drag stopped on the way');
++  await page.mouse.move(box.x + 1, y, { steps: 60 });
++  assert.equal(await slider.inputValue(), '0', 'the drag stopped on the way back');
++  await page.mouse.up();
++  assert.ok(await same!.evaluate((s) => s.isConnected), 'the slider was replaced');
+ });
++await check('the arrow keys go on when the button that was pressed has gone', {}, async (page) => {
++  await button(page, /^16:08, Inside a volcano/).click();
++  await button(page, 'Make it bigger').click();
++  await button(page, 'Fit the screen').click(); // the keyboard is on the picture, and a gap has none
++  await page.keyboard.press('ArrowLeft');
++  await viewer(page).getByText(/Nobody is told which it was/).waitFor();
++  await page.keyboard.press('ArrowRight');
++  await viewer(page).locator('header').getByText('16:08').waitFor();
++  await viewer(page).getByRole('slider').fill('1');
++  await button(page, 'Earlier').click(); // the first stop, where Earlier can no longer be pressed
++  assert.ok(await button(page, 'Earlier').isDisabled());
++  await page.keyboard.press('ArrowRight');
++  await page.keyboard.press('ArrowRight');
++  assert.equal(await viewer(page).getByRole('slider').inputValue(), '2');
++});
+ await check('swipe, and leave a zoomed picture alone', {}, async (page) => {
+   await button(page, /^16:04, /).click();
+   const swipe = (from: number, to: number): Promise<void> => page.locator('.stage').evaluate((stage, [a, b]) => {

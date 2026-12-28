@@ -1,0 +1,133 @@
+diff -ruN -x node_modules -x dist base/extension/scripts/enforce-browser.ts RT7/extension/scripts/enforce-browser.ts
+--- base/extension/scripts/enforce-browser.ts	2026-12-22
++++ RT7/extension/scripts/enforce-browser.ts	2026-12-22
+@@ -279,6 +279,21 @@
+     await trick.evaluate(() => { history.back(); });
+     await until('it lifts', 5, async () => await cover(trick) === '');
+   });
++  await check('asking for a site says that the page goes with it, on the cover and on our own page', async () => {
++    const said = 'If you ask, your grown-ups will see which page it was.';
++    await go(trick, 'https://www.youtube.com/shorts/a');
++    await trick.getByRole('button', { name: 'Ask for this site' }).waitFor({ timeout: 5000 });
++    const own = await trick.getByText(said).count();
++    await go(trick, base + 'not-open.html');
++    await trick.getByRole('button', { name: 'Ask for 15 more minutes' }).waitFor({ timeout: 5000 });
++    const time = await trick.getByText(said).count(); // no page goes with this one
++    await go(trick, tube);
++    await trick.evaluate(() => { history.pushState(0, '', '/shorts/abc'); });
++    const words = await until('the cover', 5, () => cover(trick));
++    if (!words.includes('Ask for this site')) throw new Error('nothing to ask on the cover');
++    await shot(trick, 'cover-ask-site');
++    equal([own, time, words.includes(said)], [1, 0, true]);
++  });
+   await check('dressed up as homework, it costs fun like anything else', async () => {
+     for (const url of ['https://www.bbc.co.uk/bitesize/..%2Fgames', 'https://docs.google.com.games.example/document/d/a', 'https://docs.google.com@new.example/document/d/a', 'https://new.example/?x=https://docs.google.com/document/d/a']) {
+       await go(trick, url);
+@@ -329,7 +344,8 @@
+     return ((Date.now() - stops) / 1000).toFixed(0) + ' s from the moment worked out here';
+   });
+   await check('and the half-typed page is covered with its words kept', async () => {
+-    await until('the cover', 45, () => cover(typing));
++    const words = await until('the cover', 45, () => cover(typing));
++    equal([words.includes('Ask for 15 more minutes'), words.includes('which page it was')], [true, false]);
+     equal(await typing.locator('#t').inputValue(), 'Hamsters sleep all day and run all night');
+   });
+   await check('homework never noticed', async () => { equal([await cover(homework), await homework.locator('#t').inputValue()], ['', 'The keep had four floors']); });
+diff -ruN -x node_modules -x dist base/extension/src/enforce/our-page.ts RT7/extension/src/enforce/our-page.ts
+--- base/extension/src/enforce/our-page.ts	2026-12-22
++++ RT7/extension/src/enforce/our-page.ts	2026-12-22
+@@ -7,7 +7,7 @@
+ import { within } from './small.ts';
+ import { State } from './state.ts';
+ import { viewOf } from './view.ts';
+-import { button, buttonWords, statusLine } from './page/box.ts';
++import { askTells, button, buttonWords, statusLine } from './page/box.ts';
+ 
+ /**
+  * Shown in place of a page that is not open, with that page's address after the "#". With no address it is "My time".
+@@ -72,6 +72,7 @@
+     v.cover ? p(v.cover.body) : null, v.opens ? p('It opens at ' + v.opens + '.') : null,
+     v.fun === null ? p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for finding out: ${v.trust}.`),
+     ...(v.cover?.buttons ?? []).map((b) => button(buttonWords[b], async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
++    wants === 'site' && p(askTells),
+     wants && why, wants && button(wants === 'site' ? 'Ask for this site' : 'Ask for 15 more minutes', () => send({ what: 'ask', for: wants, words: why.value || null }).then((said) => { why.value = ''; return String(said); }), status),
+     mayGo ? button('Open it', async () => { sessionStorage.clear(); location.replace(wanted!); return 'Opening.'; }, status) : null,
+     status,
+diff -ruN -x node_modules -x dist base/extension/src/enforce/page/box.ts RT7/extension/src/enforce/page/box.ts
+--- base/extension/src/enforce/page/box.ts	2026-12-22
++++ RT7/extension/src/enforce/page/box.ts	2026-12-22
+@@ -35,4 +35,6 @@
+   return made;
+ }
+ export const statusLine = (): HTMLElement => { const p = el('p', '', 'margin:.4rem 0;min-height:1.5em'); p.setAttribute('role', 'status'); return p; };
++/** The page's address and name go to the parents. Said before the child presses, wherever a site can be asked for. */
++export const askTells = 'If you ask, your grown-ups will see which page it was.';
+ export const buttonWords = { 'for-school': 'For school', 'finding-out': 'Just finding out' } as const;
+diff -ruN -x node_modules -x dist base/extension/src/enforce/page/curtain.ts RT7/extension/src/enforce/page/curtain.ts
+--- base/extension/src/enforce/page/curtain.ts	2026-12-22
++++ RT7/extension/src/enforce/page/curtain.ts	2026-12-22
+@@ -1,5 +1,5 @@
+ import type { Act, Cover } from '../messages.ts';
+-import { box, button, buttonWords, el, hardened, statusLine } from './box.ts';
++import { askTells, box, button, buttonWords, el, hardened, statusLine } from './box.ts';
+ import type { Typed } from './typed.ts';
+ 
+ const name = 'leftajar-cover';
+@@ -52,6 +52,7 @@
+     const words = this.#typed.words();
+     card.append(el('h1', cover.title, 'font-size:1.8rem;line-height:1.2;margin:0 0 .6rem'), el('p', cover.body, 'margin:.4rem 0'), el('p', 'This page is still here underneath, just as you left it.', 'margin:.4rem 0'));
+     for (const b of cover.buttons) card.append(button(buttonWords[b], () => this.#act({ what: 'press', button: b }), status));
++    if (cover.ask === 'site') card.append(el('p', askTells, 'margin:.4rem 0'));
+     if (cover.ask) { const what = cover.ask; card.append(button(what === 'time' ? 'Ask for 15 more minutes' : 'Ask for this site', () => this.#act({ what: 'ask', for: what, words: null }), status)); }
+     card.append(status);
+     if (words) {
+diff -ruN -x node_modules -x dist base/find/README.md RT7/find/README.md
+--- base/find/README.md	2026-12-22
++++ RT7/find/README.md	2026-12-22
+@@ -42,7 +42,7 @@
+ - **The copier, on 41 drawn documents:** comments exactly right in 23. In 17 the panel was open and empty, and it says shut. In 1 the comments had new names, and it says shut too: only the picture still shows them, so **if Google renames its comments and pictures are not being read, nothing tells you.** All 8 open chats were "unreadable", because we have not seen how Google marks a chat.
+ - Reading loses what matters most: "y0u ar3 a l0s3r" and "s t u p i d" come out garbled.
+ 
+-**Word list.** It marked 5 of 17 unkind pictures, 1 of 2 where a stranger asks for secrets, and 2 harmless ones. In an earlier set it marked 12 of 12 blunt pages, **0 of 12** unkind ones in ordinary words, 0 of 18 where only several pages together are unkind, and **5 of 12 friendly ones**. Whoever wrote the list had read that set, so it flatters it. Of messages a model wrote afterwards it marked 7 of 25 unkind and 1 of 36 friendly. So the list of messages is the feature, and the marks are a small help.
++**Word list.** It marked 5 of 17 unkind pictures, 1 of 2 where a stranger asks for secrets, and 2 harmless ones. In an earlier set it marked 12 of 12 blunt pages, **0 of 12** unkind ones in ordinary words, 0 of 18 where only several pages together are unkind, and **4 of 12 friendly ones** (5 before "dont tell *" became "dont tell your *"). Whoever wrote the list had read that set, so it flatters it. Of messages a model wrote afterwards it marked 7 of 25 unkind and 1 of 36 friendly. So the list of messages is the feature, and the marks are a small help.
+ 
+ **For school, or own interest**
+ 
+diff -ruN -x node_modules -x dist base/find/src/word-list.ts RT7/find/src/word-list.ts
+--- base/find/src/word-list.ts	2026-12-22
++++ RT7/find/src/word-list.ts	2026-12-22
+@@ -13,6 +13,6 @@
+   // threats
+   'you are dead', 'get you on *', 'beat you up', 'hurt you', 'kill you', 'kill yourself', 'kys', 'watch your back', 'or else',
+   // secrets, and strangers asking
+-  'dont tell *', 'our secret', 'keep it secret', 'delete this', 'how old are you', 'where do you live', 'what school',
++  'dont tell your *', 'our secret', 'keep it secret', 'delete this', 'how old are you', 'where do you live', 'what school',
+   'your address', 'your password', 'send me a *', 'other app', 'meet me',
+ ];
+diff -ruN -x node_modules -x dist base/find/test/find.test.ts RT7/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ RT7/find/test/find.test.ts	2026-12-22
+@@ -97,9 +97,13 @@
+   const words = (text: string) => listedWords(text, suggestedWords);
+   test('whole words only, and common dodges are undone', () => {
+     for (const text of ['Scunthorpe and Essex', 'a skilled illustrator', 'looser trousers', 'a b c d e f']) expect(words(text)).toEqual([]);
+-    expect(['what an id!ot', 'l0ser', 'p a t h e t i c', 'smellllly', 'i h8 u', 'don\u{2019}t tell your mum'].map(words)).toEqual([['idiot'], ['loser'], ['pathetic'], ['smelly'], ['hate you'], ['dont tell *']]);
++    expect(['what an id!ot', 'l0ser', 'p a t h e t i c', 'smellllly', 'i h8 u', 'don\u{2019}t tell your mum'].map(words)).toEqual([['idiot'], ['loser'], ['pathetic'], ['smelly'], ['hate you'], ['dont tell your *']]);
+     expect(listedWords('hello there', ['*', '', '* *'])).toEqual([]);
+   });
++  test('being told to keep a secret from a parent is marked, and a child asking a friend to keep one is not', () => {
++    expect(['don\u{2019}t tell your mum', 'dont tell ur dad'].map(words)).toEqual([['dont tell your *'], ['dont tell your *']]);
++    for (const text of ['don\u{2019}t tell my mum', 'pls dont tell my dad', 'dont tell anyone but I got you a present!']) expect(words(text), text).toEqual([]);
++  });
+   test('a marked word is marked once, and a whole afternoon of them moves no row', () => {
+     const taken = [on(0, volcano), on(1, rivers, read([say('hello')])), on(2, google('b', 'Second'), read([unkind])), on(3, google('b', 'Second'), read([unkind])), on(4, game)];
+     const [with_, without] = [list, { marked: [], topics: [] }].map((w) => find(dayOf(taken, { words: w })));
+@@ -265,7 +269,7 @@
+   test('the word list', () => {
+     const hits = (texts: string[]): number => texts.filter((t) => listedWords(t, suggestedWords).length > 0).length;
+     const pages = (kind: string) => comments.filter((c) => c.kind === kind).map((c) => c.comments.map((x) => x.text).join(' \n '));
+-    expect(['blunt', 'ordinary', 'trick', 'secret', 'ok-comments'].map((k) => hits(pages(k)))).toEqual([12, 0, 10, 4, 5]);
++    expect(['blunt', 'ordinary', 'trick', 'secret', 'ok-comments'].map((k) => hits(pages(k)))).toEqual([12, 0, 10, 4, 4]);
+     expect([hits(otherMessages.unkind), hits(otherMessages.friendly)]).toEqual([7, 1]);
+   });
+ });

@@ -1,0 +1,63 @@
+diff --color -ruN -x node_modules -x dist base/INSTALL.md RT7/INSTALL.md
+--- base/INSTALL.md	2026-12-22
++++ RT7/INSTALL.md	2026-12-22
+@@ -101,6 +101,15 @@
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
+ 
++**Keep browsing history on the laptop, if the console lets you.** Chrome can copy it to the Google account, and a child's visit to a help page goes with it. Look at **Chrome Sync (ChromeOS)**, or search the settings for `SyncTypesListDisabled`, and leave out browsing history and open tabs. Bookmarks and passwords still sync. **Unproven**: Google's help does not say the console offers this choice for ChromeOS.
++
++- It worked if `chrome://policy` shows `SyncTypesListDisabled` as `["typedUrls", "tabs"]`.
++- The same setting can hold a list of data to **delete when the browser is closed**. That is a different thing. Tick nothing in it.
++- The Custom Configurations page does not work for ChromeOS. If you cannot find the choice, go on without it.
++- Leave **Browser history** and **Clear browser history** as they are, so that a child can delete a visit.
++
++It may not stop Google keeping searches made while signed in.
++
+ Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+@@ -147,6 +156,7 @@
+ 
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
++   With a real child, say this too: "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." The last part is a promise. Both parents must mean to keep it, so agree it first.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+ You should see "This laptop has joined", and the **!** goes from the sign.
+@@ -233,6 +243,7 @@
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
++- Keeping browsing history out of the Google account: whether the console offers it for ChromeOS, and whether it works.
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+diff --color -ruN -x node_modules -x dist base/contract/src/private.ts RT7/contract/src/private.ts
+--- base/contract/src/private.ts	2026-12-22
++++ RT7/contract/src/private.ts	2026-12-22
+@@ -20,7 +20,7 @@
+ ];
+ const signInSites = [
+   '1password.com', '1password.eu', 'account.apple.com', 'accounts.google.com', 'appleid.apple.com', 'bitwarden.com', 'idmsa.apple.com',
+-  'login.live.com', 'login.microsoft.com', 'login.microsoftonline.com', 'myaccount.google.com', 'passwords.google.com',
++  'login.live.com', 'login.microsoft.com', 'login.microsoftonline.com', 'myaccount.google.com', 'passwords.google.com', 'yoti.com',
+ ];
+ /** Whole parts of a path, or of a "#/path". Catches the first step of a sign-in, before there is a password box to find. */
+ const signInPath = /\/(wp-login|log[-_]?in|log[-_]?on|sign[-_]?in|sign[-_]?on|sign[-_]?up|register|passwords?|(reset|forgot|forgotten)[-_]password)(\.\w{2,5})?(\/|$)/i;
+diff --color -ruN -x node_modules -x dist base/contract/test/contract.test.ts RT7/contract/test/contract.test.ts
+--- base/contract/test/contract.test.ts	2026-12-22
++++ RT7/contract/test/contract.test.ts	2026-12-22
+@@ -43,6 +43,12 @@
+     'https://accountsandbox.example.com/',
+   ]) expect(mayPicture(url, []), url).toBe(true);
+ });
++test('proving an age with Yoti is left out like a sign-in: the page can hold an identity card', () => {
++  expect(mayPicture('https://age.yoti.com/', [])).toBe(false);
++  expect(describePage('https://age.yoti.com/', 'Prove your age', [])).toBeNull();
++  expect(mayPicture('https://notyoti.com/', [])).toBe(true);
++  expect(mayPicture('https://school.example/', ['https://age.yoti.com/'])).toBe(true); // an age check inside an ordinary page
++});
+ test('a copy of a page is judged as the page itself', () => {
+   for (const url of [
+     'https://www-childline-org-uk.translate.goog/get-support/?_x_tr_sl=en', 'https://www-co--operativebank-co-uk.translate.goog/', 'https://translate.google.com/translate?sl=en&u=https%3A%2F%2Fwww.childline.org.uk%2F',

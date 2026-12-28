@@ -1,0 +1,106 @@
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -7,7 +7,7 @@
+ import { build } from 'esbuild';
+ import type { MinuteUpload } from '@leftajar/contract';
+ import { buildExtension } from './build.ts';
+-import { boxes, everythingKept, join, minuteNow, openBrowser, pause, Receiver, until, worker } from './rig.ts';
++import { boxes, everythingKept, join, minuteNow, openBrowser, pages, pause, Receiver, until, worker } from './rig.ts';
+ 
+ const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+ if (keep) mkdirSync(keep, { recursive: true });
+@@ -31,7 +31,7 @@
+ const nextMinute = async (): Promise<MinuteUpload> => {
+   const before = server.minutes.length;
+   await minuteNow(context);
+-  await until('a minute arrives', 25, () => server.minutes.length > before);
++  await until('a minute arrives', 45, () => server.minutes.length > before);
+   return last();
+ };
+ /** What the page carries when bundled here, run where its database is. */
+@@ -139,6 +139,43 @@
+     equal(minute.windows.map((v) => v.pictured && v.page.url), ['https://docs.example/castles']);
+   });
+   for (const extra of context.pages()) if (extra !== page) await extra.close();
++  // Any page can do these to keep itself out of the pictures. That is accepted: they are what protects a password or a call for help.
++  const box = (style: string): string => '<input type="password" style="' + style + '">';
++  const address = (to: string): string => '<script>history.replaceState(null, "", "' + to + '")</script>';
++  const later = (what: string): string => '<script>addEventListener("load", () => setTimeout(() => { ' + what + ' }, 500))</script>';
++  const hiding: Record<string, string> = {
++    'faded.example': box('opacity:0'), 'speck.example': box('width:1px;height:1px;padding:0;border:0'), 'aside.example': box('position:fixed;left:-9999px'),
++    'way-in.example': address('/login/'), 'joining.example': address('/register/'),
++    'veiled.example': '<iframe style="opacity:0" src="https://www.childline.org.uk/chat"></iframe>',
++    'alert.example': later('alert("Wait")'), 'endless.example': later('while (true) {}'),
++  };
++  for (const [host, html] of Object.entries(hiding)) pages[host] = '<h1>A game</h1>' + html;
++  await check('a page that hides from the camera is left out just as a help site is, and the page beside it never is', async () => {
++    const w = await worker(context);
++    const place = (id: number, n: number) => w.evaluate(async ([win, left, top]) => { await chrome.windows.update(win!, { left: left!, top: top!, width: 340, height: 250 }); }, [id, (n % 4) * 342, Math.floor(n / 4) * 256]);
++    await place(await w.evaluate(async () => (await chrome.windows.getAll())[0]!.id!), 0);
++    const hosts = [...Object.keys(hiding), 'www.childline.org.uk'];
++    for (const [i, host] of hosts.entries()) {
++      const [opened, id] = await Promise.all([context.waitForEvent('page'), w.evaluate(async () => (await chrome.windows.create({ url: 'about:blank' }))!.id!)]);
++      opened.on('dialog', () => {}); // left open: Playwright would close it at once
++      await opened.goto('https://' + host + '/');
++      await place(id, i + 1);
++    }
++    await pause(1500);
++    for (const stuck of context.pages().filter((p) => /alert|endless/.test(p.url()))) {
++      if (await Promise.race([stuck.evaluate('true'), pause(2000)])) throw new Error(stuck.url() + ' still answers, so this proves nothing');
++    }
++    for (let n = 1; n <= 3; n += 1) {
++      const { windows } = await nextMinute();
++      equal(windows.flatMap((v) => (v.pictured ? v.page.url : [])), ['https://docs.example/castles']);
++      const bare = windows.filter((v) => !v.pictured).map((v) => JSON.stringify([Object.keys(v).toSorted(), Object.keys(v.source).toSorted()]));
++      equal([bare.length, new Set(bare).size], [hosts.length, 1]);
++    }
++    const text = server.sent.join() + await everythingKept(context);
++    equal(hosts.filter((host) => text.includes(host)), []);
++  });
++  for (const extra of context.pages()) if (extra !== page) await extra.close();
++  await (await worker(context)).evaluate(async () => { await chrome.windows.update((await chrome.windows.getAll())[0]!.id!, { left: 0, top: 0, width: 1366, height: 768 }); });
+   await check('a page with a password box on show in a frame from another site is not pictured', async () => {
+     await page.goto('https://club.example/');
+     await page.frameLocator('iframe').getByLabel('Password').waitFor();
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -363,6 +363,21 @@
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+ });
+ 
++it('loses only the window whose page never stops changing its address, and tells of it as of a help site', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework, {}, { width: 683 });
++  const restless = l.chrome.open('https://restless.example/', {}, { left: 683, width: 683 });
++  let n = 0;
++  l.chrome.capture = async (tab) => { if (tab.id === restless.id) restless.url = 'https://restless.example/' + (n += 1); return 'QUJD'; };
++  await l.pass(3);
++  const moving = l.server.minutes.slice(-3).map((m) => m.windows);
++  expect(moving.map((windows) => windows.map((w) => w.pictured))).toEqual(Array(3).fill([false, true]));
++  restless.url = help;
++  await l.pass(1);
++  expect(moving.map(([w]) => w)).toEqual(Array(3).fill(l.server.minutes.at(-1)!.windows[0]));
++  expect(traces(l)).not.toMatch(/restless|childline/);
++});
++
+ it('leaves out an ordinary page with a password box on show in a frame from another site', async () => {
+   const l = await new Laptop().joined();
+   const frame = 'https://accounts.google.com/box';
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -821,6 +821,7 @@
+     home.down = true;
+     await refresh(page);
+     await alarm.waitFor();
++    if (child) await page.getByText('Your grown-ups cannot see new ones just now. If something is wrong, please tell one.').waitFor();
+     await same('home gone');
+     // A finger is down on a picture at the moment home comes back.
+     await film.locator('.frame').nth(3).hover();
+@@ -828,6 +829,7 @@
+     home.down = false;
+     await refresh(page);
+     await alarm.waitFor({ state: 'detached' });
++    assert.equal(await page.getByText('Your grown-ups cannot see').count(), 0);
+     await same('home back');
+     await page.mouse.up();
+     await viewer(page).waitFor();

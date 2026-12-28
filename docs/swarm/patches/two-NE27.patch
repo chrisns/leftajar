@@ -1,0 +1,50 @@
+--- a/extension/src/enforce/look.ts
++++ b/extension/src/enforce/look.ts
+@@ -5,12 +5,12 @@
+ import { onShow, type Placed } from '../windows.ts';
+ 
+ export type OpenTab = {
+-  id: number; windowId: number; title: string;
++  id: number; windowId: number;
+   /** As Chrome gives it, and as we judge it. They differ for a blank tab that somebody else filled, and for a page made elsewhere. */
+   shown: string; url: string;
+   showing: boolean;
+   /** Sound, a moving video or a floating one, muted or not; or a controller touched just now. Chrome calls all of these idle. */
+-  busy: boolean; audible: boolean; muted: boolean; discarded: boolean;
++  busy: boolean; muted: boolean; discarded: boolean;
+ };
+ export type Seen = { state: 'active' | 'idle' | 'locked'; tabs: OpenTab[] };
+ 
+@@ -62,8 +62,8 @@
+   const frames = worth ? await within(chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: lookInside, injectImmediately: true }), patienceMs) : null;
+   const main = frames?.find((f) => f.frameId === 0)?.result;
+   return {
+-    id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
+-    audible, muted: tab.mutedInfo?.muted === true,
++    id, windowId: tab.windowId, shown, url, inFront, hidden: main?.hidden ?? false, discarded,
++    muted: tab.mutedInfo?.muted === true,
+     busy: audible || (frames?.some((f) => f.result?.floating) ?? false), moving: frames?.some((f) => f.result?.playing || f.result?.touched) ?? false,
+   };
+ }
+--- a/extension/src/enforce/messages.ts
++++ b/extension/src/enforce/messages.ts
+@@ -34,7 +34,7 @@
+ export type Reply = { ok: true; value: unknown } | { ok: false; message: string };
+ 
+ export type View = {
+-  url: string | null; cover: Cover | null; opens: string | null;
++  cover: Cover | null; opens: string | null;
+   /** Time left today, in words. null before a parent has saved any rules. */
+   fun: string | null; trust: string | null;
+   asks: { text: string; answer: string | null }[]; news: string[];
+--- a/extension/src/enforce/view.ts
++++ b/extension/src/enforce/view.ts
+@@ -19,7 +19,7 @@
+   // Tomorrow never comes for a site that is closed.
+   const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
+   return {
+-    url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
++    cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
+     fun: pot?.question ? minutes(pot.funLeft) : null, trust: pot?.question ? minutes(pot.trustLeft) : null,
+     asks: data.asks.filter((a) => (a.answer ? playDay(a.answer.at, zone) === playDay(at, zone) : isWaiting(a, now, zone))).slice(-5)
+       .map(({ ask, answer }) => ({ text: asked(ask), answer: answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),

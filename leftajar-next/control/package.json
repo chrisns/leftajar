@@ -1,0 +1,10 @@
+{
+  "name": "@leftajar-next/control",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@leftajar-next/contract": "0.0.0"
+  }
+}

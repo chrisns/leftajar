@@ -1,0 +1,112 @@
+--- a/parent/src/child-page.ts
++++ b/parent/src/child-page.ts
+@@ -30,16 +30,18 @@
+     catch (error) { console.error(error); show(page, html`<main><p class="alarm" role="alert">${pageBroke}</p></main>`); }
+   }
+   function drawPage(): void {
++    const nothingYet = day !== null && !away && day.localDate === day.today && !day.laptops.some((l) => l.minutes.length > 0);
+     show(page, html`${banner && html`<p class="banner">${banner}</p>`}<main>
+       <header class="hello"><h1>${day ? `${day.childName}'s pictures` : 'My pictures'}</h1>
+-        <p>Your laptop takes a picture each minute while you use it. ${problem ? 'Your grown-ups cannot see new ones just now. If something is wrong, please tell one.' : 'Your grown-ups can see them. These are the same ones.'}</p></header>
++        <p>Your laptop takes a picture each minute while you use it. It shows what you type, and what your friends type.</p>
++        <p>${problem ? 'Your grown-ups cannot see new ones just now. If something is wrong, please tell one.' : 'Your grown-ups can see the pictures. So can you.'}</p>
++        <p>Want to talk to someone else? Call Childline on <b>0800 1111</b>. It is free. <a class="button" href="https://www.childline.org.uk/" target="_blank" rel="noopener noreferrer">Go to Childline</a></p>
++        <p>Use this button. A search might still be seen. Chrome may still list your visit in its History.</p></header>
+       ${problem && html`<p class="alarm" role="alert">${problem} <button data-do="again">Try again</button></p>`}
+       ${!day && !problem && html`<p class="loading">One moment</p>`}
+-      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${drawDay(day, { owner: 'me', showAll })}</section>${drawKey()}`}
++      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${drawDay(day, { owner: 'me', showAll })}</section>${nothingYet && html`<p data-key="nothing-yet">This page is never pictured. Open another page for two minutes, then come back.</p>`}<p data-key="no-blame">A gap does not mean you did anything wrong.</p>${drawKey()}`}
+       <section class="told" data-key="told"><h2>What this laptop does</h2><ul>
+-        ${[...notice(day?.keptDays ?? null), 'A gap does not mean you did anything wrong.'].map((line) => html`<li>${line}</li>`)}</ul>
+-        <p>Want to talk to someone else? Call Childline on <b>0800 1111</b>. It is free.</p>
+-        <a class="button" href="https://www.childline.org.uk/" target="_blank" rel="noopener noreferrer">Go to Childline</a></section></main>`);
++        ${notice(day?.keptDays ?? null).map((line) => html`<li>${line}</li>`)}</ul></section></main>`);
+     pictures.fillIn(page);
+   }
+   /** Only while no day from home is up. One that is already there stays. */
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -85,6 +85,6 @@
+ }
+ 
+ /** What the grey words mean, for whoever wonders. Both pages show all of it, whatever happened that day. */
+-export const drawKey = (): Html => html`<details class="key"><summary>What the gaps mean</summary><dl>
++export const drawKey = (): Html => html`<details class="key" data-key="gaps"><summary>What the gaps mean</summary><dl>
+   ${(['not-in-use', 'not-pictured', 'other-app', 'failed', 'no-room', 'no-word'] as const).map(gapWords).map(({ short, long }) => html`<dt>${short}</dt><dd>${long}</dd>`)}
+   <dt>Pictures do not show everything</dt><dd>A video floating in a small box, a side panel, a menu, a notification and any sound are missed, with no mark to say so. A small window floated above a bigger one can be missed too. If a window is split in two, only the half last clicked is pictured. A grey box may be a window on another desk.</dd></dl></details>`;
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -808,7 +808,7 @@
+     const place = (): Promise<number> => film.evaluate((f) => f.scrollLeft);
+     await film.evaluate((f) => { f.scrollLeft = 200; });
+     await film.locator('.frame').nth(3).focus();
+-    await page.evaluate(() => { scrollTo(0, 300); }); // the alarm is off the top, so nothing moves under the finger when it goes
++    await film.evaluate((f) => { f.scrollIntoView(); }); // the alarm is off the top, so nothing moves under the finger when it goes
+     await film.locator('.frame').nth(3).hover(); // this may move the strip a little
+     const before = await place();
+     assert.ok(before > 100, 'the strip is at its start anyway');
+@@ -838,13 +838,14 @@
+     await page.route(days, (route) => route.fulfill({ status: 502 }));
+     await page.reload();
+     await page.getByRole('alert').waitFor();
+-    const under = page.locator(child ? '.told a' : '.laptops button').first();
+-    await under.focus();
++    // Nothing under the child's alarm can be pressed now that Childline is above it, so ask only whether their list is the same one.
++    const under = page.locator(child ? '.told' : '.laptops button').first();
++    if (!child) await under.focus();
+     const it = await under.elementHandle();
+     await page.unroute(days);
+     await refresh(page);
+     await page.getByRole('navigation', { name: 'Day' }).waitFor();
+-    assert.equal(await it!.evaluate((e) => e === document.activeElement), true, 'made anew, and the focus was lost');
++    assert.equal(await it!.evaluate((e, pressable) => (pressable ? e === document.activeElement : e.isConnected), !child), true, 'made anew, or the focus was lost');
+   });
+ }
+ await check('home is out of reach from the start', { signIn: false, before: (home) => { home.down = true; }, expect: /502/ }, async (page, home) => {
+@@ -992,6 +993,13 @@
+ await check("the child's page", { child: true, size: { width: 1366, height: 680 } }, async (page) => {
+   await page.getByRole('heading', { name: "Juniper's pictures" }).waitFor();
+   await page.getByRole('navigation', { name: 'Day' }).waitFor();
++  for (const [what, found] of [['Childline', page.getByRole('link', { name: 'Go to Childline' })], ['a picture', page.locator('.frame').first()]] as const) {
++    const box = (await found.boundingBox())!;
++    console.log('      ' + what + ' ends at ' + Math.round(box.y + box.height));
++    assert.ok(box.y + box.height < 680, what + ' is not on the first screen');
++  }
++  await page.locator('.hello').getByText('what you type, and what your friends type').waitFor();
++  await page.getByText('A gap does not mean you did anything wrong.').waitFor();
+   await audit(page);
+   await shot(page, 'child-laptop');
+   await shot(page, 'child-laptop-full', true);
+@@ -1008,14 +1016,30 @@
+   await page.getByText(/It is not your fault/).waitFor();
+   // A child who is being hurt must not think that somebody has seen it.
+   await page.getByText('Your grown-ups cannot see new ones just now. If something is wrong, please tell one.').waitFor();
+-  assert.equal(await page.getByText('Your grown-ups can see them.').count(), 0);
++  assert.equal(await page.locator('.hello').getByText('Your grown-ups can see the pictures.').count(), 0);
++  // The way to help does not wait for home.
++  const helpBox = async () => (await page.getByRole('link', { name: 'Go to Childline' }).boundingBox())!;
+   await audit(page);
++  await page.setViewportSize({ width: 1366, height: 680 });
++  const help = await helpBox();
++  assert.ok(help.y + help.height < 680, 'Childline is not on the first screen while home is away');
+   home.down = false;
+   await button(page, 'Try again').click();
+   await page.getByRole('heading', { name: "Juniper's pictures" }).waitFor();
+-  await page.getByText('Your grown-ups can see them.').waitFor();
++  await page.locator('.hello').getByText('Your grown-ups can see the pictures. So can you.').waitFor();
+   assert.equal(await page.getByText('Your grown-ups cannot see').count(), 0);
++  assert.equal((await helpBox()).y, help.y, 'the Childline button jumped as home came back, so a press could miss it');
+ });
++await check('a day with nothing yet says how to get a picture', { child: true, before: (home) => {
++  // Yesterday has only gaps, so it is a day that can be chosen and has no picture either.
++  for (const laptop of Object.values(home.days.juniper!).flat()) laptop.minutes = [];
++} }, async (page) => {
++  await page.getByText('This page is never pictured. Open another page for two minutes, then come back.').waitFor();
++  await button(page, 'Day before').click();
++  await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
++  await page.getByText('No pictures on this day.').waitFor();
++  assert.equal(await page.getByText('Open another page for two minutes').count(), 0);
++});
+ await check('parent and child see one day in the same words', { size: desktop }, async (page, home) => {
+   const words = (): Promise<string> => page.locator('section.day').first().locator('.rows').innerText();
+   const parents = await words();

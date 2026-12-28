@@ -1,0 +1,1885 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -31,6 +31,8 @@ To put it on a laptop, follow `INSTALL.md`.
+         <-- newest version, server's time, days kept
+ 
+  parent page --overview, day----> server     children, laptops, one day
++ parent page --keepPicture------> server     held past its days, and the child sees it
++ parent page --lockPictures-----> server     nobody can open it again
+  laptop ------myDay-------------> server     the same day, own child only
+  both --------GET picture-------> server     full or small
+ ```
+diff --git a/contract/src/api.ts b/contract/src/api.ts
+--- a/contract/src/api.ts
++++ b/contract/src/api.ts
+@@ -1,7 +1,7 @@
+ import * as z from 'zod';
+ import * as l from './laptop.ts';
+-import { Id, Instant, LocalDate, ShortText } from './primitives.ts';
+-import { DayView, Overview } from './views.ts';
++import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
++import { DayView, Kept, Overview } from './views.ts';
+ 
+ const Nothing = z.object({});
+ const route = <C extends 'anyone' | 'laptop' | 'parent', I extends z.ZodType, O extends z.ZodType>(
+@@ -39,6 +39,20 @@ export const routes = {
+   /** Lost or stolen. Its token stops at once. Its pictures stay until their days are up. Only a new code brings it back. */
+   removeLaptop: route('parent', z.object({ deviceId: Id }), Nothing),
+   day: route('parent', z.object({ childId: Id, localDate: whichDay }), DayView),
++  /**
++   * Holds this picture past its days, with those of the same laptop from ten minutes before to five after. null looks again
++   * in two weeks; ninety days is the most. 'not-found' if the picture has been deleted: nothing is kept then.
++   */
++  keepPicture: route('parent', z.object({ pictureId: Id, note: ShortText, reviewOn: LocalDate.nullable() }), Kept),
++  /** Later only, and ninety days from today at most. Either parent may. */
++  keepLonger: route('parent', z.object({ keepId: Id, reviewOn: LocalDate }), Kept),
++  /** 'conflict' unless it is the caller's own and the other parent has not asked for longer. */
++  letGo: route('parent', z.object({ keepId: Id }), Nothing),
++  /**
++   * For a sexual or naked picture of anyone under 18. Takes every copy of the same page from the same sitting as well. After
++   * this no call gives anybody the pictures, the page or its title, and there is no call that undoes it.
++   */
++  lockPictures: route('parent', z.object({ pictureIds: z.array(Id).min(1).max(l.limits.picturesInAMinute) }), z.object({ pictures: Count })),
+   signOut: route('parent', Nothing, Nothing),
+ };
+ export type Routes = typeof routes;
+diff --git a/contract/src/views.ts b/contract/src/views.ts
+--- a/contract/src/views.ts
++++ b/contract/src/views.ts
+@@ -3,6 +3,18 @@ import { Minute, ShownGap } from './laptop.ts';
+ import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
+ import { Version } from './version.ts';
+ 
++/** Pictures a parent holds past their days. Both parents and the child get all of it, so the note is facts only. */
++export const Kept = z.object({
++  keepId: Id, /** Only this laptop's pictures. */ deviceId: Id, by: ShortText, keptAt: Instant, note: ShortText,
++  /** A parent who asked for it to be kept longer. */
++  extendedBy: ShortText.nullable(),
++  /** The first and the last moment held, and how many pictures are there now. */
++  from: Instant, to: Instant, pictures: Count,
++  /** When a parent has promised to look again, and when they are deleted if nobody does. */
++  reviewOn: LocalDate, goesOn: LocalDate,
++});
++export type Kept = z.infer<typeof Kept>;
++
+ /** One child, one day. The child's own view is this same shape, so neither side can see more than the other. */
+ export const DayView = z.object({
+   childName: ShortText, localDate: LocalDate, today: LocalDate,
+@@ -11,6 +23,10 @@ export const DayView = z.object({
+   timeZone: z.string(), keptDays: Count,
+   /** Apart, because two laptops can be on at once. Oldest first within each. */
+   laptops: z.array(z.object({ deviceId: Id, name: ShortText, minutes: z.array(Minute), gaps: z.array(ShownGap) })),
++  /** Everything kept for this child, whichever day it is. Left out by an older server. */
++  kept: z.array(Kept).optional(),
++  /** How many pictures are locked away, and nothing else about them. Left out by an older server. */
++  putAway: Count.optional(),
+ });
+ export type DayView = z.infer<typeof DayView>;
+ 
+@@ -35,6 +51,8 @@ export const Overview = z.object({
+     /** What this child's laptops are offered, null for nothing. Left out by an older server. */
+     newestVersion: Version.nullable().optional(),
+   })),
++  /** Once for each press of "Lock this away". Never the page, nor when it was on screen. Left out by an older server. */
++  lockedAway: z.array(z.object({ childId: Id, at: Instant, by: ShortText, pictures: Count })).optional(),
+   /** Soon there will be no room for pictures. Left out by an older server. */
+   homeNearlyFull: z.boolean().optional(),
+ });
+diff --git a/contract/test/wire/0.1.0.json b/contract/test/wire/0.1.0.json
+--- a/contract/test/wire/0.1.0.json
++++ b/contract/test/wire/0.1.0.json
+@@ -1,5 +1,5 @@
+ {
+-  "shape": "82884c0ab046128b",
++  "shape": "87ceb7c378bc24a0",
+   "laptopSends": {
+     "pair": {
+       "code": "ABCD2345",
+@@ -265,7 +265,23 @@
+             }
+           ]
+         }
+-      ]
++      ],
++      "kept": [
++        {
++          "keepId": "keep-1",
++          "deviceId": "laptop-1",
++          "by": "Alex",
++          "keptAt": "2026-12-08T18:00:00Z",
++          "note": "Unkind words. School told.",
++          "extendedBy": null,
++          "from": "2026-12-08T16:50:00Z",
++          "to": "2026-12-08T17:05:00Z",
++          "pictures": 16,
++          "reviewOn": "2026-12-22",
++          "goesOn": "2026-12-29"
++        }
++      ],
++      "putAway": 1
+     }
+   }
+ }
+diff --git a/contract/test/wire/0.1.0.schemas.ts b/contract/test/wire/0.1.0.schemas.ts
+--- a/contract/test/wire/0.1.0.schemas.ts
++++ b/contract/test/wire/0.1.0.schemas.ts
+@@ -44,5 +44,9 @@ export const replies: Record<string, z.ZodType> = {
+   myDay: z.object({
+     childName: ShortText, localDate: LocalDate, today: LocalDate, days: z.array(LocalDate), timeZone: z.string(), keptDays: Count,
+     laptops: z.array(z.object({ deviceId: Id, name: ShortText, minutes: z.array(Minute), gaps: z.array(ShownGap) })),
++    kept: z.array(z.object({
++      keepId: Id, deviceId: Id, by: ShortText, keptAt: Instant, note: ShortText, extendedBy: ShortText.nullable(), from: Instant, to: Instant, pictures: Count, reviewOn: LocalDate, goesOn: LocalDate,
++    })).optional(),
++    putAway: Count.optional(),
+   }),
+ };
+diff --git a/deploy/README.md b/deploy/README.md
+--- a/deploy/README.md
++++ b/deploy/README.md
+@@ -51,8 +51,12 @@ No restart. Both servers check the file against its sha256. If it is damaged or
+ kubectl -n leftajar exec deployment/family -- node admin.mjs laptops
+ kubectl -n leftajar exec deployment/family -- node admin.mjs remove-laptop <id>
+ kubectl -n leftajar exec deployment/family -- node admin.mjs record
++kubectl -n leftajar exec deployment/family -- node admin.mjs locked
++kubectl -n leftajar exec deployment/family -- node admin.mjs delete-locked <id>   # only once the police have said so
+ ```
+ 
+ ## Each release of the server
+ 
+ Update it before the extension. Build with a new tag, import it, change `newTag` in `kustomization.yaml`, apply. Laptops queue while it restarts.
++
++**There is no going back to a server from before "Keep this".** It refuses to start on the newer database, on purpose, because it would delete what is kept and locked away. If a new one is bad, mend it and go forward. You have a week before laptops lose pictures.
+diff --git a/extension/test/server.ts b/extension/test/server.ts
+--- a/extension/test/server.ts
++++ b/extension/test/server.ts
+@@ -74,7 +74,7 @@ export class TestServer {
+           }],
+         };
+       },
+-      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody,
++      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody,
+     } satisfies Handlers,
+   });
+ }
+diff --git a/parent/README.md b/parent/README.md
+--- a/parent/README.md
++++ b/parent/README.md
+@@ -27,4 +27,5 @@ When home does not answer it shows `whenAway()` instead, which is what the lapto
+ 
+ - Both pages take their words for a gap from `src/words.ts`. Every page left out gets the same ones, in a strip, in a break and inside a minute.
+ - Pictures are joined by page address and time, never because they look alike. Every one can be reached.
++- **Keep this** and **Lock this away** are only on the parent's page. What is kept is shown to the child in the same words (`src/kept.ts`). For what is locked away the child gets one quiet line, and the parent the steps from docs/topics/screens-custody.md, section 6C.
+ - Times are the household's, and "now" is the server's. The phone's clock is used only to count how long ago that was.
+diff --git a/parent/src/care.ts b/parent/src/care.ts
+new file mode 100644
+--- /dev/null
++++ b/parent/src/care.ts
+@@ -0,0 +1,132 @@
++import { ApiError, type Call, type DayView, type Kept } from '@leftajar/contract';
++import { html, show, type Html } from './html.ts';
++import { clock, longDate } from './times.ts';
++import { count } from './words.ts';
++
++export type CareOptions = {
++  call: Call; signal: AbortSignal;
++  /** Takes every picture off the page at once. */ hide: () => void;
++  /** Something has changed at home. */ refresh: () => void;
++  signedOut: () => void;
++};
++const addDays = (date: string, days: number): string => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
++const codeOf = (error: unknown): string | null => (error instanceof ApiError ? error.code : null);
++
++/** "Keep this", "Lock this away", and what a parent does about either later. */
++export function createCare(root: HTMLElement, { call, signal, hide, refresh, signedOut }: CareOptions) {
++  const dialog = document.createElement('dialog');
++  dialog.className = 'care';
++  root.append(dialog);
++  let opened = 0;
++  let hidden = false;
++
++  /** Drawn afresh, so that a note typed for one picture is never under another. */
++  function ask(inside: Html): number {
++    dialog.replaceChildren();
++    show(dialog, inside);
++    if (!dialog.open) dialog.showModal();
++    return ++opened;
++  }
++  const shut = (): void => { opened += 1; dialog.close(); };
++  dialog.addEventListener('click', (event) => { if ((event.target as Element).closest('[data-done]')) shut(); });
++  // Cancelled or done, by any way out: what `hide` took off the page comes back, less anything locked.
++  dialog.addEventListener('close', () => { dialog.replaceChildren(); if (hidden) refresh(); hidden = false; });
++  const done = html`<button class="wide" type="button" data-done>Done</button>`;
++
++  /** Sends the form. A failure is said under it, and what was typed stays. */
++  function onSend(mine: number, send: (typed: FormData) => Promise<Html>, words: (code: string | null) => string): void {
++    const form = dialog.querySelector('form')!;
++    form.addEventListener('submit', (event) => {
++      event.preventDefault();
++      const button = form.querySelector<HTMLButtonElement>('button.main')!;
++      const said = form.querySelector<HTMLElement>('[role=alert]')!;
++      button.disabled = true;
++      said.hidden = true;
++      send(new FormData(form)).then((inside) => { refresh(); if (mine === opened) ask(inside); }, (error: unknown) => {
++        if (signal.aborted) return;
++        const code = codeOf(error);
++        if (code === 'unauthorised') { signedOut(); return; }
++        if (code === null || code === 'internal') { console.error(error); refresh(); }
++        button.disabled = false;
++        said.textContent = words(code);
++        said.hidden = false;
++      });
++    });
++  }
++  const dateField = (today: string, value: string, from: string): Html =>
++    html`<label>Look again by<input name="reviewOn" type="date" required value="${value}" min="${from}" max="${addDays(today, 90)}"></label>`;
++  const wrongDate = 'That date will not do. Choose one from tomorrow to 90 days away.';
++  const noAnswer = 'We could not tell whether that worked. Close this and look under "Kept for longer" before you try again.';
++
++  return {
++    keep(day: DayView, at: string, pictureId: string): void {
++      const mine = ask(html`<h2 tabindex="-1" autofocus>Keep this</h2>
++        <p>Not for a naked or sexual picture of anyone under 18. For that, use <b>Lock this away</b>.</p>
++        <p>This holds the pictures from 10 minutes before ${clock(at, day.timeZone)} to 5 minutes after, past the ${count(day.keptDays, 'day')}.</p>
++        <p>${day.childName} and the other parent will see that you kept them, when, and your note.</p>
++        <p><b>There is no second copy.</b> If the computer at home breaks, they are lost. Write down what you saw as well.</p>
++        <p>Is the worry about somebody at home? Then do not press Keep. Ring the police, or the NSPCC on 0808 800 5000, from another phone.</p>
++        <form><p class="alarm" role="alert" hidden></p>
++          <label>What happened, and who was told. Facts only<input name="note" required pattern=".*\\S.*" title="Say what happened" maxlength="300" autocomplete="off"></label>
++          ${dateField(day.today, addDays(day.today, 14), addDays(day.today, 1))}
++          <button class="main wide">Keep</button></form><button class="wide" type="button" data-done>Cancel</button>`);
++      onSend(mine, async (typed) => {
++        const kept = await call('keepPicture', { pictureId, note: String(typed.get('note')), reviewOn: String(typed.get('reviewOn')) }, signal);
++        return html`<h2>${count(kept.pictures, 'picture')} kept</h2><p>Look again by ${longDate(kept.reviewOn)}. If nobody does, they are deleted on ${longDate(kept.goesOn)}.</p><p>Tell ${day.childName} yourself, before they find it on their page.</p>${done}`;
++      }, (code) => (code === 'not-found' ? 'That picture has already been deleted, so nothing was kept. It cannot be brought back.' : code === 'conflict' ? 'That one is kept already. Look under "Kept for longer".'
++        : code === 'bad-request' ? wrongDate : noAnswer));
++    },
++    longer(day: DayView, kept: Kept): void {
++      const first = [kept.reviewOn, day.today].sort().at(-1)!;
++      const later = [addDays(first, 14), addDays(day.today, 90)].sort()[0]!;
++      const mine = ask(html`<h2>Keep for longer</h2><p>${day.childName} will see this. While a school or the police are dealing with it, do this each time.</p>
++        <form><p class="alarm" role="alert" hidden></p>${dateField(day.today, later, addDays(first, 1))}<button class="main wide">Keep for longer</button></form><button class="wide" type="button" data-done>Cancel</button>`);
++      onSend(mine, async (typed) => {
++        const now = await call('keepLonger', { keepId: kept.keepId, reviewOn: String(typed.get('reviewOn')) }, signal);
++        return html`<h2>Kept for longer</h2><p>Look again by ${longDate(now.reviewOn)}.</p>${done}`;
++      }, (code) => (code === 'not-found' ? 'Those have already been deleted. They cannot be brought back.' : code === 'bad-request' ? wrongDate : noAnswer));
++    },
++    letGo(day: DayView, kept: Kept): void {
++      const mine = ask(html`<h2>Let these go?</h2><p>Those older than ${count(day.keptDays, 'day')} are deleted at once and cannot be brought back. The rest go when their days are up.</p>
++        <form><p class="alarm" role="alert" hidden></p><button class="main wide">Let go</button></form><button class="wide" type="button" data-done>Cancel</button>`);
++      onSend(mine, async () => { await call('letGo', { keepId: kept.keepId }, signal); return html`<h2>Let go</h2>${done}`; },
++        (code) => (code === 'conflict' ? `Another parent wants these kept, so they stay until ${longDate(kept.goesOn)}. Talk to them.` : code === 'not-found' ? 'Those have already been let go or deleted.' : noAnswer));
++    },
++    /** The picture is off the screen before anything is asked: the first thing to do is to stop looking. */
++    lock(day: DayView, at: string, pictureIds: string[]): void {
++      hide();
++      hidden = true;
++      const sure = (problem = ''): void => {
++        const mine = ask(html`<h2 tabindex="-1" autofocus>Lock this away</h2>${problem && html`<p class="alarm" role="alert">${problem}</p>`}
++          <p>Only for a naked or sexual picture of anyone under 18. That includes one a child took of themselves, and one made by a computer.</p>
++          <p>It locks every picture of that page around ${clock(at, day.timeZone)}, so you do not have to look for them. After that nobody can open them here, you included, and it cannot be undone.</p>
++          <button class="main wide" type="button" data-lock>Lock it away</button><button class="wide" type="button" data-done>Cancel</button>`);
++        dialog.querySelector<HTMLButtonElement>('[data-lock]')!.addEventListener('click', (event) => {
++          (event.target as HTMLButtonElement).disabled = true;
++          call('lockPictures', { pictureIds }, signal).then(({ pictures }) => { refresh(); if (mine === opened) ask(steps(`${count(pictures, 'picture')} locked away`)); }, (error: unknown) => {
++            if (signal.aborted) return;
++            if (codeOf(error) === 'unauthorised') { signedOut(); return; }
++            refresh();
++            if (mine !== opened) return;
++            if (codeOf(error) === 'not-found') ask(steps('That picture is not here any more', 'It was deleted when its days were up, or it is locked away already. Still ring the police.'));
++            else { console.error(error); sure('It may not be locked. The server at home did not answer. Try again. If it still fails, ring the police all the same.'); }
++          });
++        });
++      };
++      sure();
++    },
++    /** For whoever comes back to it later. */
++    steps(): void { ask(steps('Pictures locked away')); },
++    remove(): void { if (dialog.open) dialog.close(); dialog.remove(); },
++  };
++}
++
++/** From docs/topics/screens-custody.md, section 6C. Change it there first. */
++export const steps = (title: string, more = ''): Html => html`<h2>${title}</h2>${more && html`<p>${more}</p>`}<ol>
++  <li><b>Close this page.</b> Do not look for more.</li>
++  <li><b>Do not copy it, photograph it or send it</b> to anyone. Not the other parent, not the school, not the police.</li>
++  <li><b>Ring the police today.</b> 999 if a child is in danger now, otherwise 101. Say what your home system did, that the picture is still on the computer at home, and that whoever runs that computer could still reach it. Ask if it should be kept, collected or deleted.</li>
++  <li>Write down the time, the name, the reference and what they said.</li>
++  <li>Switch the laptop off. Do not reset it. Ask the police what to do with it.</li>
++  <li>Tell your child they are not in trouble and that you will help.</li></ol>
++  <p>It is not deleted after the usual days. When the police say so, whoever runs the computer at home deletes it there.</p><button class="wide" type="button" data-done>Done</button>`;
+diff --git a/parent/src/child-page.ts b/parent/src/child-page.ts
+--- a/parent/src/child-page.ts
++++ b/parent/src/child-page.ts
+@@ -1,6 +1,7 @@
+ import { ApiError, type Call, type DayView } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
+ import { html, show } from './html.ts';
++import { drawKept, putAwayWords } from './kept.ts';
+ import { createPictures, type LoadPicture } from './pictures.ts';
+ import { createViewer } from './viewer.ts';
+ import { notice, pageBroke } from './words.ts';
+@@ -35,7 +36,7 @@ export function startChildPage({ root, call, loadPicture, banner, whenAway }: Ch
+         <p>Your laptop takes a picture each minute while you use it. ${problem ? 'Your grown-ups cannot see new ones just now. If something is wrong, please tell one.' : 'Your grown-ups can see them. These are the same ones.'}</p></header>
+       ${problem && html`<p class="alarm" role="alert">${problem} <button data-do="again">Try again</button></p>`}
+       ${!day && !problem && html`<p class="loading">One moment</p>`}
+-      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${drawDay(day, { owner: 'me', showAll })}</section>${drawKey()}`}
++      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${drawDay(day, { owner: 'me', showAll })}</section>${drawKept(day, false)}${(day.putAway ?? 0) > 0 && html`<p class="nothing" data-key="put-away">${putAwayWords}</p>`}${drawKey()}`}
+       <section class="told" data-key="told"><h2>What this laptop does</h2><ul>
+         ${[...notice(day?.keptDays ?? null), 'A gap does not mean you did anything wrong.'].map((line) => html`<li>${line}</li>`)}</ul>
+         <p>Want to talk to someone else? Call Childline on <b>0800 1111</b>. It is free.</p>
+diff --git a/parent/src/kept.ts b/parent/src/kept.ts
+new file mode 100644
+--- /dev/null
++++ b/parent/src/kept.ts
+@@ -0,0 +1,26 @@
++import { localDate, type DayView, type Kept } from '@leftajar/contract';
++import { html, type Html } from './html.ts';
++import { clock, longDate, sayDay } from './times.ts';
++import { count } from './words.ts';
++
++/** What is kept past its days, in the same words for a parent and for the child. Only a parent gets the buttons. */
++export function drawKept(day: DayView, forParent: boolean): Html | false {
++  const kept = day.kept ?? [];
++  return kept.length > 0 && html`<section class="kept" data-key="kept" aria-label="${day.childName}'s kept pictures"><h3>Kept for longer</h3>
++    ${kept.map((k) => html`<div data-key="${k.keepId}"><p><b>${sayDay(dateOf(k, day), day.today)}, ${clock(k.from, day.timeZone)} to ${clock(k.to, day.timeZone)}</b>, ${count(k.pictures, 'picture')}</p>
++      <p>${k.by} kept ${k.pictures === 1 ? 'it' : 'them'} on ${longDate(localDate(k.keptAt, day.timeZone))}.${k.extendedBy && ` ${k.extendedBy} asked for longer.`} The note says: ${k.note}</p>
++      <p>${forParent ? 'Look again' : 'A grown-up will look again'} by ${longDate(k.reviewOn)}. If nobody does, ${k.pictures === 1 ? 'it is' : 'they are'} deleted on ${longDate(k.goesOn)}.</p>
++      <p class="row"><button data-do="date" data-date="${dateOf(k, day)}">See that day</button>${forParent && html`<button class="quiet" data-do="longer" data-owner="${k.keepId}">Keep for longer</button><button class="quiet" data-do="let-go" data-owner="${k.keepId}">Let go</button>`}</p></div>`)}
++    ${forParent && html`<p>There is no second copy of these.</p>`}</section>`;
++}
++const dateOf = (k: Kept, day: DayView): string => localDate(k.from, day.timeZone);
++
++/** Is it time to look again? From three days before. */
++export const dueSoon = (day: DayView): Kept[] => (day.kept ?? []).filter((k) => Date.parse(k.reviewOn) - Date.parse(day.today) <= 3 * 86_400_000);
++
++/** The stretch that holds this moment on this laptop already, if there is one. */
++export const keeping = (day: DayView, laptopId: string, at: string): Kept | undefined =>
++  day.kept?.find((k) => k.deviceId === laptopId && Date.parse(k.from) <= Date.parse(at) && Date.parse(at) <= Date.parse(k.to));
++
++/** For the child, about pictures locked away. It must not shame or frighten, and it never says what they were. */
++export const putAwayWords = 'Some pictures have been put away, and nobody can open them now. You have not done anything wrong. You can ask a grown-up about it.';
+diff --git a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -1,9 +1,11 @@
+ import { ApiError, isNewer, localDate, type Call, type DayView, type LaptopView, type Overview } from '@leftajar/contract';
++import { createCare } from './care.ts';
+ import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
+ import { html, show, type Html } from './html.ts';
++import { drawKept, dueSoon } from './kept.ts';
+ import { createPictures, picture, type LoadPicture } from './pictures.ts';
+ import { inFrontOf, latestMinute, siteOf } from './strips.ts';
+-import { clock, sayDay, sayWhen } from './times.ts';
++import { clock, longDate, sayDay, sayWhen } from './times.ts';
+ import { createViewer, type Viewer } from './viewer.ts';
+ import { count, gapWords, pageBroke } from './words.ts';
+ 
+@@ -95,12 +97,26 @@ export function startParentPage(options: ParentPage): void {
+ 
+   function signedIn(overview: Overview): void {
+     const pictures = createPictures(options.loadPicture);
+-    const viewer: Viewer = createViewer(root, pictures);
++    const viewer: Viewer = createViewer(root, pictures, {
++      keep: (day, minute, [first]) => { care.keep(day, minute.at, first!); },
++      lock: (day, minute, ids) => { care.lock(day, minute.at, ids); },
++    });
+     const state: State = { overview, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() };
+     const ending = new AbortController();
+     const { signal } = ending;
+     let turn = 0;
+-    stop = () => { ending.abort(); clearInterval(timer); viewer.remove(); pictures.forget(); if (joining.open) joining.close(); stop = () => undefined; };
++    const care = createCare(root, {
++      call, signal, refresh: () => void refresh(), signedOut: () => { signIn('You have been signed out. Sign in again.'); },
++      hide: () => {
++        turn += 1; // A refresh under way would put them back.
++        state.days.clear();
++        state.todays.clear();
++        viewer.hide();
++        pictures.forget();
++        draw();
++      },
++    });
++    stop = () => { ending.abort(); care.remove(); clearInterval(timer); viewer.remove(); pictures.forget(); if (joining.open) joining.close(); stop = () => undefined; };
+ 
+     const draw = (): void => {
+       try { turnTheDay(); show(page, html`${bannerLine}${home(state)}`); pictures.fillIn(page); }
+@@ -184,6 +200,13 @@ export function startParentPage(options: ParentPage): void {
+         case 'more': state.showAll.add(owner); draw(); break;
+         case 'date': state.date = date || null; state.moving = true; state.showAll.clear(); draw(); void refresh(); break;
+         case 'again': Object.assign(state, { lost: false, checking: true }); draw(); void refresh(); break;
++        case 'longer': case 'let-go': {
++          const day = [...state.days.values()].find((d) => d.kept?.some((k) => k.keepId === owner));
++          const kept = day?.kept?.find((k) => k.keepId === owner);
++          if (day && kept) care[pressed.dataset.do === 'longer' ? 'longer' : 'letGo'](day, kept);
++          break;
++        }
++        case 'steps': care.steps(); break;
+         case 'join': void join(owner); break;
+         case 'lost': void cutOff(owner); break;
+         case 'sign-out': void signOut(); break;
+@@ -251,17 +274,19 @@ export function home(state: State): Html {
+       : checking && html`<p class="checking" role="status">Checking. This is how things were at ${asOf}.</p>`}
+     ${overview.homeNearlyFull && html`<p class="alarm">The computer at home is nearly full. Pictures may stop. Whoever looks after it should make room.</p>`}
+     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
++    ${(overview.lockedAway ?? []).map((l) => html`<p class="alarm" data-key="locked-${l.at}">${count(l.pictures, 'picture')} from ${overview.children.find((c) => c.childId === l.childId)?.name ?? 'a child'}'s laptop, locked away by ${l.by} on ${longDate(dateOf(Date.parse(l.at), zone))}. If nobody has rung the police about it, do it today. <button data-do="steps">What to do</button></p>`)}
++    ${views.flatMap((day) => dueSoon(day).map((k) => html`<p class="alarm" data-key="due-${k.keepId}">${day.childName}'s kept pictures: look again by ${longDate(k.reviewOn)}, or they are deleted on ${longDate(k.goesOn)}. See "Kept for longer", below.</p>`))}
+     <div class="now" data-key="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+       const day = days.get(childId);
+-      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}</section>`;
++      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawKept(day, true)}</section>`;
+     })}</div>${drawKey()}`}
+     <section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
+       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
+         ${child.laptops.map((laptop) => laptopLine(laptop, offered(child, overview), now, zone))}
+         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
+     </section>
+-    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones. They show what was open on a child's account, not who was sitting there.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
++    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones. They show what was open on a child's account, not who was sitting there. "Keep this", on a picture, holds it for longer. There is no second copy of anything here.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
+ }
+ 
+ /**
+diff --git a/parent/src/style.css b/parent/src/style.css
+--- a/parent/src/style.css
++++ b/parent/src/style.css
+@@ -118,9 +118,17 @@ main > footer { margin-top: 24px; font-size: .875rem; color: var(--soft); displa
+ main > footer button { color: var(--ink); }
+ 
+ dialog { color: var(--ink); border: 0; }
+-.joining { margin: auto; width: min(400px, calc(100vw - 24px)); background: var(--card); border-radius: 18px; padding: 18px; }
+-.joining[open] { display: grid; gap: 12px; }
+-.joining h2 { font-size: 1.25rem; }
++.joining, .care { margin: auto; width: min(400px, calc(100vw - 24px)); background: var(--card); border-radius: 18px; padding: 18px; }
++.joining[open], .care[open] { display: grid; gap: 12px; }
++.joining h2, .care h2 { font-size: 1.25rem; }
++.row { display: flex; flex-wrap: wrap; gap: 8px; }
++.care::backdrop { background: var(--ground); }
++.care form, .care label { display: grid; gap: 12px; } .care label { gap: 4px; font-weight: 600; }
++.care input { width: 100%; min-height: 48px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); padding: 8px 12px; font-weight: 400; }
++.care ol { padding-left: 1.2rem; display: grid; gap: 8px; }
++.kept { background: var(--card); border-radius: 14px; padding: 12px; margin-top: 14px; display: grid; gap: 12px; font-size: .875rem; }
++.day .kept h3 { margin: 0; } .kept + .nothing { margin-top: 14px; }
++.kept p { overflow-wrap: anywhere; } .kept .row { margin-top: 6px; }
+ .joining::backdrop { background: #000a; }
+ .code { font: 650 2.125rem/1.3 ui-monospace, Menlo, Consolas, monospace; text-align: center; letter-spacing: .04em; background: var(--ground); border-radius: 12px; padding: 12px 4px; user-select: all; }
+ 
+@@ -152,6 +160,7 @@ dialog { color: var(--ink); border: 0; }
+ .windows { display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px 10px; padding: 3px 14px; }
+ .windows button { flex: none; color: var(--ink); max-width: 14rem; font-size: .875rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .windows [aria-pressed=true] { background: var(--ink); color: #101214; }
++.viewer .row { margin: 8px 0; } .viewer .row button { color: var(--ink); }
+ .viewer footer { padding: 4px 14px max(12px, env(safe-area-inset-bottom)); }
+ .viewer footer input { width: 100%; height: 44px; margin: 0; accent-color: var(--main); }
+ .viewer footer div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 480px; margin: 0 auto; }
+diff --git a/parent/src/viewer.ts b/parent/src/viewer.ts
+--- a/parent/src/viewer.ts
++++ b/parent/src/viewer.ts
+@@ -1,8 +1,9 @@
+ import { readAddress, type Area, type DayView, type Minute } from '@leftajar/contract';
+ import { html, show, type Html } from './html.ts';
++import { keeping } from './kept.ts';
+ import { picture, type Pictures } from './pictures.ts';
+ import { countWindows, seenIn, siteOf, stopsOf, type LaptopDay, type Stop } from './strips.ts';
+-import { clock, duration, sayDay } from './times.ts';
++import { clock, duration, longDate, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+ type Showing = { day: DayView; laptopId: string; stops: Stop[]; at: number; /** null shows the whole screen. */ pictureId: string | null; close: boolean };
+@@ -10,8 +11,11 @@ const iso = (ms: number): string => new Date(ms).toISOString();
+ /** The slider, or an arrow key held down, passes hundreds of minutes. Only where it rests this long is anything fetched. */
+ const restMs = 150;
+ 
++/** What a parent can do about the minute on show. The child's page has none of it. */
++export type Care = Record<'keep' | 'lock', (day: DayView, minute: Minute, /** What is on show: one window, or all of them. */ pictureIds: string[]) => void>;
++
+ /** One minute at a time, filling the screen. Steps through the gaps too, so none is passed over in silence. */
+-export function createViewer(root: HTMLElement, pictures: Pictures) {
++export function createViewer(root: HTMLElement, pictures: Pictures, care?: Care) {
+   const dialog = document.createElement('dialog');
+   dialog.className = 'viewer';
+   dialog.setAttribute('aria-label', 'Pictures, one at a time');
+@@ -26,7 +30,7 @@ export function createViewer(root: HTMLElement, pictures: Pictures) {
+     clearTimeout(resting);
+     const stop = current();
+     if (!now || !stop) return;
+-    show(dialog, screen(now, stop));
++    show(dialog, screen(now, stop, care !== undefined));
+     if (passing) resting = setTimeout(fetchHere, restMs); else fetchHere();
+   }
+   function fetchHere(): void {
+@@ -70,8 +74,16 @@ export function createViewer(root: HTMLElement, pictures: Pictures) {
+   }
+ 
+   dialog.addEventListener('click', (event) => {
+-    const pressed = (event.target as Element).closest<HTMLElement>('[data-step], [data-window], [data-zoom], [data-shut]');
++    const pressed = (event.target as Element).closest<HTMLElement>('[data-step], [data-window], [data-zoom], [data-shut], [data-care]');
+     if (!pressed || !now) return;
++    const wanted = pressed.dataset.care;
++    if (wanted === 'keep' || wanted === 'lock') {
++      const stop = current();
++      if (stop?.kind !== 'minute') return;
++      const alone = seenIn(stop.minute).filter((w) => w.picture.id === now!.pictureId);
++      care?.[wanted](now.day, stop.minute, (alone.length > 0 ? alone : seenIn(stop.minute)).map((w) => w.picture.id));
++      return;
++    }
+     if (pressed.dataset.step) go(now.at + Number(pressed.dataset.step));
+     else if (pressed.dataset.window !== undefined) { now.pictureId = pressed.dataset.window || null; now.close = false; draw(); }
+     else if (pressed.dataset.zoom !== undefined) zoom(event);
+@@ -124,18 +136,20 @@ export function createViewer(root: HTMLElement, pictures: Pictures) {
+       Object.assign(now, { day, stops, at: same >= 0 ? same : Math.max(0, stops.findLastIndex((s) => s.from <= stop.from)) });
+       draw();
+     },
++    /** At once, without waiting for the browser to go back. */
++    hide(): void { if (dialog.open) { shut(); history.back(); } },
+     remove(): void { clearTimeout(resting); removeEventListener('popstate', shut); if (dialog.open) dialog.close(); dialog.remove(); },
+   };
+ }
+ export type Viewer = ReturnType<typeof createViewer>;
+ 
+-function screen(now: Showing, stop: Stop): Html {
++function screen(now: Showing, stop: Stop, care: boolean): Html {
+   const { day, stops, at } = now;
+   const name = day.laptops.length > 1 && day.laptops.find((l) => l.deviceId === now.laptopId)?.name;
+   const time = clock(iso(stop.from), day.timeZone);
+   return html`<header><p><b>${time}</b> <span>${sayDay(day.localDate, day.today)}${name && ', ' + name}</span></p>
+       <button data-shut aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></header>
+-    ${stop.kind === 'minute' ? minuteView(now, stop.minute) : gapView(stop, day.timeZone)}
++    ${stop.kind === 'minute' ? minuteView(now, stop.minute, care && careButtons(now, stop.minute)) : gapView(stop, day.timeZone)}
+     <footer><input type="range" min="0" max="${stops.length - 1}" value="${at}" aria-label="Time of day" aria-valuetext="${time}" ${stops.length < 2 && 'disabled'}>
+       <div><button data-step="-1" ${at === 0 && 'disabled'}>Earlier</button><button data-step="1" ${at === stops.length - 1 && 'disabled'}>Later</button></div></footer>`;
+ }
+@@ -145,7 +159,13 @@ function gapView(stop: Extract<Stop, { kind: 'gap' }>, timeZone: string): Html {
+   return html`<div class="stage" data-key="gap"><div class="hole"><h2>${short}</h2><p>${clock(iso(stop.from), timeZone)} to ${clock(iso(stop.to), timeZone)}, ${duration(stop.to - stop.from)}</p><p>${long}</p></div></div><div class="about" data-key="about"></div>`;
+ }
+ 
+-export function minuteView({ pictureId, close }: Pick<Showing, 'pictureId' | 'close'>, minute: Minute): Html {
++/** Side by side, so that neither has to be looked for. */
++const careButtons = ({ day, laptopId }: Showing, minute: Minute): Html => {
++  const kept = keeping(day, laptopId, minute.at);
++  return html`${kept && html`<p>${kept.by} has kept this. Look again by ${longDate(kept.reviewOn)}.</p>`}<p class="row" data-key="care">${!kept && html`<button data-care="keep">Keep this</button>`}<button data-care="lock">Lock this away</button></p>`;
++};
++
++export function minuteView({ pictureId, close }: Pick<Showing, 'pictureId' | 'close'>, minute: Minute, care: Html | false = false): Html {
+   const seen = seenIn(minute);
+   const alone = minute.windows.length === 1 ? seen[0] : seen.find((w) => w.picture.id === pictureId);
+   const { unseen, half } = countWindows(minute);
+@@ -157,6 +177,7 @@ export function minuteView({ pictureId, close }: Pick<Showing, 'pictureId' | 'cl
+       ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">Whole screen</button>${seen.map((w) =>
+         html`<button data-window="${w.picture.id}" aria-pressed="${String(w === alone)}">${w.page.title || siteOf(w.page.url)}</button>`)}</div>`}
+       ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
++      ${care}
+       ${half && html`<p>A window was split in two. Only the half last clicked was pictured.</p>`}
+       ${minute.otherAppInFront && html`<p>${gapWords('other-app').long}</p>`}
+       ${!close && html`<p class="hint">${alone ? 'Tap the picture to make it bigger.' : 'Tap a window to see it alone.'}</p>`}
+diff --git a/parent/src/words.ts b/parent/src/words.ts
+--- a/parent/src/words.ts
++++ b/parent/src/words.ts
+@@ -28,6 +28,7 @@ export const notice = (keptDays: number | null): string[] => [
+   'It leaves out a search for a help service by name too, like "Childline". It does take pictures of other searches.',
+   'Pictures miss a lot, so please tell a grown-up if something is wrong.',
+   keptDays === null ? 'The pictures are kept for a while and then go.' : `The pictures are kept for ${count(keptDays, 'day')}. Then they go.`,
++  'A grown-up can keep some for longer, if something needs sorting out. "My pictures" then says who kept them, why, and until when.',
+ ];
+ 
+ /** When the page itself breaks. Leaving the last thing up would look like a quiet day. */
+diff --git a/parent/test/browser.ts b/parent/test/browser.ts
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -106,6 +106,76 @@ await check('sign in, with a wrong passphrase first', { signIn: false }, async (
+   await page.getByText('That name or passphrase is not right.').waitFor();
+   await signIn(page);
+ });
++await check('Keep this, then keep for longer, then let go', { expect: /404/ }, async (page, home) => {
++  await button(page, /^16:04, Rivers project/).first().click();
++  await audit(page);
++  await shot(page, 'care-phone');
++  await button(page, 'Keep this').click();
++  await audit(page);
++  await shot(page, 'keep-phone');
++  await page.getByLabel('What happened').fill('  '); // Refused by the browser, as an empty one is.
++  await button(page, 'Keep').click();
++  assert.equal(await page.getByLabel('What happened').evaluate((field: HTMLInputElement) => field.validity.patternMismatch), true);
++  assert.equal(home.calls.includes('keepPicture'), false);
++  await page.getByLabel('What happened').fill('Unkind words. School told.');
++  await button(page, 'Keep').click();
++  await button(page, 'Done').click();
++  await page.goBack();
++  const kept = page.getByRole('region', { name: "Juniper's kept pictures" });
++  await kept.getByText('Unkind words. School told.').waitFor();
++  await audit(page);
++  await button(page, 'Keep for longer').click();
++  await page.getByLabel('Look again by').fill('2027-02-01');
++  await page.getByRole('dialog').getByRole('button', { name: 'Keep for longer' }).click();
++  await button(page, 'Done').click();
++  await kept.getByText('Look again by Monday 1 February').waitFor();
++  await button(page, 'Let go').click();
++  await page.getByRole('dialog').getByRole('button', { name: 'Let go' }).click();
++  await button(page, 'Done').click();
++  await kept.waitFor({ state: 'detached' });
++  // One that went while the page was open is refused in plain words, and what was typed stays.
++  await button(page, /^16:04, Rivers project/).first().click();
++  await button(page, 'Keep this').click();
++  for (const l of home.days['juniper']![today]!) l.minutes = [];
++  await page.getByLabel('What happened').fill('Too late');
++  await button(page, 'Keep').click();
++  await page.getByText('already been deleted, so nothing was kept').waitFor();
++  assert.equal(await page.getByLabel('What happened').inputValue(), 'Too late');
++});
++await check('Lock this away: off the screen first, back if cancelled, and what to do if home does not answer', { size: small, expect: /502|ApiError|internal/i }, async (page, home) => {
++  const open = async (): Promise<void> => { await button(page, /^16:33, Lava castle/).first().click(); await button(page, 'Lock this away').click(); await page.getByRole('heading', { name: 'Lock this away' }).waitFor(); };
++  await open();
++  assert.equal(await page.locator('img').count(), 0);
++  await audit(page);
++  await shot(page, 'lock-small-phone');
++  await button(page, 'Cancel').click();
++  await open();
++  home.down = true;
++  await button(page, 'Lock it away').click();
++  await page.getByText('It may not be locked.').waitFor();
++  home.down = false;
++  await button(page, 'Lock it away').click();
++  await page.getByRole('heading', { name: '9 pictures locked away' }).waitFor();
++  await audit(page);
++  await shot(page, 'lock-steps-small-phone');
++  await button(page, 'Done').click();
++  await page.getByText('9 pictures from Juniper\'s laptop, locked away by Alex').waitFor();
++  assert.equal(await day(page, 'Juniper').getByText('Lava castle').count(), 0);
++  await audit(page);
++});
++await check('the child is told what is kept, and nothing alarming about what is locked away', { child: true, before: (home) => {
++  home.kept['juniper'] = [{ keepId: 'k', deviceId: 'juniper-laptop', by: 'Alex', extendedBy: null, keptAt: now, note: 'Unkind words. School told.', from: '2026-12-22T15:54:00Z', to: '2026-12-22T16:09:00Z', pictures: 10, reviewOn: '2027-01-05', goesOn: '2027-01-12' }];
++  home.overview.lockedAway = [{ childId: 'juniper', at: now, by: 'Alex', pictures: 9 }];
++} }, async (page) => {
++  await page.getByText('A grown-up will look again by Tuesday 5 January.').waitFor();
++  await page.getByText('Some pictures have been put away').waitFor();
++  assert.doesNotMatch(await page.locator('body').innerText(), /police|naked|sexual|locked/i);
++  await button(page, /^16:04, Rivers project/).first().click();
++  assert.equal(await button(page, /Keep this|Lock this away/).count(), 0);
++  await page.goBack();
++  await audit(page);
++  await shot(page, 'child-kept', true);
++});
+ await check('both children on the first screen, then the whole day', {}, async (page) => {
+   for (const child of ['Juniper', 'Rowan']) {
+     const box = await page.getByRole('region', { name: child + ' now' }).boundingBox();
+diff --git a/parent/test/household.ts b/parent/test/household.ts
+--- a/parent/test/household.ts
++++ b/parent/test/household.ts
+@@ -1,7 +1,7 @@
+ // A pretend household behind the real contract. No real person, page or picture.
+ import { readFileSync } from 'node:fs';
+ import {
+-  ApiError, createFetchHandler, localDate, type Caller, type DayView, type FetchHandler, type Minute, type Overview, type ShownGap,
++  ApiError, createFetchHandler, localDate, type Caller, type DayView, type FetchHandler, type Kept, type Minute, type Overview, type ShownGap,
+ } from '@leftajar/contract';
+ 
+ export const timeZone = 'Europe/London';
+@@ -68,13 +68,13 @@ const rowan = (): Laptops => [
+ 
+ export type Pretend = {
+   signedIn: boolean; down: boolean; picturesGone: boolean; timeZone: string; overview: Overview;
+-  days: Record<string, Record<string, Laptops>>; fetch: FetchHandler; /** Which calls were made. */ calls: string[];
++  days: Record<string, Record<string, Laptops>>; kept: Record<string, Kept[]>; fetch: FetchHandler; /** Which calls were made. */ calls: string[];
+ };
+ 
+ export function pretendHousehold(): Pretend {
+   const laptop = (deviceId: string, name: string, more: object) => ({ deviceId, name, version: '0.1.0', lastHeardAt: '2026-12-22T16:42:01Z', lastPictureAt: '2026-12-22T16:41:03Z', waiting: 0, picturesFailing: false, chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' }, ...more });
+   const home: Pretend = {
+-    signedIn: false, down: false, picturesGone: false, timeZone, calls: [],
++    signedIn: false, down: false, picturesGone: false, timeZone, calls: [], kept: {},
+     overview: { serverTime: now, newestVersion: '0.1.0', children: [
+       { childId: 'juniper', name: 'Juniper', laptops: [laptop('juniper-laptop', "Juniper's laptop", {})] },
+       { childId: 'rowan', name: 'Rowan', laptops: [laptop('rowan-laptop', "Rowan's laptop", { version: '0.0.9', lastHeardAt: '2026-12-22T16:06:10Z', lastPictureAt: '2026-12-22T15:45:02Z', waiting: 3 })] },
+@@ -90,8 +90,17 @@ export function pretendHousehold(): Pretend {
+     if (!child) throw new ApiError('not-found', 'No such child');
+     const kept = home.days[childId] ?? {};
+     const date = wanted ?? localDate(now, timeZone);
+-    return { childName: child.name, localDate: date, today, timeZone: home.timeZone, keptDays: 7, days: Object.keys(kept).sort().reverse(), laptops: kept[date] ?? [] };
++    return { childName: child.name, localDate: date, today, timeZone: home.timeZone, keptDays: 7, days: Object.keys(kept).sort().reverse(), laptops: kept[date] ?? [],
++      kept: home.kept[childId] ?? [], putAway: (home.overview.lockedAway ?? []).filter((l) => l.childId === childId).reduce((sum, l) => sum + l.pictures, 0) };
+   };
++  const find = (pictureId: string) => {
++    for (const [childId, dates] of Object.entries(home.days)) for (const laptop of Object.values(dates).flat()) {
++      const minute = laptop.minutes.find((m) => m.windows.some((w) => w.pictured && w.picture.id === pictureId));
++      if (minute) return { childId, laptop, minute };
++    }
++    return null;
++  };
++  const later = (date: string, days: number): string => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+   const notHere = async (): Promise<never> => { throw new Error('The pages never make this call'); };
+   const api = createFetchHandler({
+     handlers: {
+@@ -102,6 +111,31 @@ export function pretendHousehold(): Pretend {
+         return { name };
+       },
+       signOut: async () => { home.signedIn = false; return {}; },
++      keepPicture: async ({ pictureId, note, reviewOn }) => {
++        const found = find(pictureId);
++        if (!found) throw new ApiError('not-found', 'Deleted');
++        const from = Date.parse(found.minute.at) - 10 * 60_000;
++        const kept: Kept = { keepId: 'k' + ++made, deviceId: found.laptop.deviceId, by: 'Alex', extendedBy: null, keptAt: now, note, from: new Date(from).toISOString(), to: new Date(from + 15 * 60_000).toISOString(),
++          pictures: found.laptop.minutes.filter((m) => Date.parse(m.at) >= from && Date.parse(m.at) <= from + 15 * 60_000).length, reviewOn: reviewOn ?? '2027-01-05', goesOn: later(reviewOn ?? '2027-01-05', 7) };
++        (home.kept[found.childId] ??= []).push(kept);
++        return kept;
++      },
++      keepLonger: async ({ keepId, reviewOn }) => {
++        const kept = Object.values(home.kept).flat().find((k) => k.keepId === keepId);
++        if (!kept) throw new ApiError('not-found', 'Gone');
++        return Object.assign(kept, { reviewOn, goesOn: later(reviewOn, 7) });
++      },
++      letGo: async ({ keepId }) => { for (const [childId, kept] of Object.entries(home.kept)) home.kept[childId] = kept.filter((k) => k.keepId !== keepId); return {}; },
++      lockPictures: async ({ pictureIds }) => {
++        const found = find(pictureIds[0]!);
++        if (!found) throw new ApiError('not-found', 'Gone');
++        const url = found.minute.windows.flatMap((w) => (w.pictured && pictureIds.includes(w.picture.id) ? [w.page.url] : []))[0];
++        const locked = found.laptop.minutes.filter((m) => m.windows.some((w) => w.pictured && w.page.url === url));
++        found.laptop.minutes = found.laptop.minutes.filter((m) => !locked.includes(m));
++        found.laptop.gaps.push(...locked.map((m) => ({ from: m.at, to: new Date(Date.parse(m.at) + 60_000).toISOString(), reason: 'not-pictured' as const })));
++        (home.overview.lockedAway ??= []).push({ childId: found.childId, at: now, by: 'Alex', pictures: locked.length });
++        return { pictures: locked.length };
++      },
+       overview: async () => home.overview,
+       day: async ({ childId, localDate: date }) => day(childId, date),
+       myDay: async ({ localDate: date }, { caller }) => day(caller.childId, date),
+diff --git a/parent/test/pages.test.ts b/parent/test/pages.test.ts
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -5,6 +5,8 @@ import { dateBar, drawDay, drawKey } from '../src/day.ts';
+ import { home as drawHome, laptopLine } from '../src/parent-page.ts';
+ import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
++import { steps } from '../src/care.ts';
++import { drawKept, dueSoon, keeping, putAwayWords } from '../src/kept.ts';
+ import { desktop, minuteView } from '../src/viewer.ts';
+ import { gapWords, notice } from '../src/words.ts';
+ import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
+@@ -280,6 +282,39 @@ test('a full laptop: make room before a restart. A nearly full server says so, a
+   expect(drawn({ homeNearlyFull: true })).toContain('The computer at home is nearly full.');
+   expect(drawn({ homeNearlyFull: false })).not.toContain('The computer at home is nearly full.');
+ });
++const kept = { keepId: 'k1', deviceId: 'a', by: 'Alex', extendedBy: null, keptAt: '2026-12-20T18:00:00Z', note: 'Unkind <b>words</b>', from: '2026-12-08T16:50:00Z', to: '2026-12-08T17:05:00Z', pictures: 16, reviewOn: '2026-12-26', goesOn: '2027-01-02' };
++test('what is kept is told to the child in full: who, when, why and until when, with no button to end it', () => {
++  const held: Day = { ...day(), kept: [kept] };
++  const [theirs, ours] = [false, true].map((forParent) => String((drawKept(held, forParent) || { text: '' }).text).replace(/\s+/g, ' '));
++  for (const text of [theirs!, ours!]) {
++    for (const said of ['Tuesday 8 December, 16:50 to 17:05', '16 pictures', 'Alex kept them on Sunday 20 December', 'Unkind &lt;b&gt;words', 'Saturday 26 December', 'deleted on Saturday 2 January', 'data-date="2026-12-08"']) expect(text).toContain(said);
++  }
++  expect(theirs).not.toMatch(/let-go|longer"|second copy/);
++  expect(ours).toMatch(/let-go.*There is no second copy/);
++  expect(drawKept(day(), true)).toBe(false); // and with an older server, which says nothing of it
++  expect([dueSoon(held).length, dueSoon({ ...held, today: '2026-12-23' }).length]).toEqual([0, 1]);
++});
++test('a picture from the same time on another laptop is not called kept', () => {
++  const held: Day = { ...day(), kept: [kept] };
++  expect(['a', 'b'].map((laptopId) => keeping(held, laptopId, '2026-12-08T17:00:00Z')?.keepId)).toEqual(['k1', undefined]);
++});
++test('a parent is told when to look again, and that something is locked away, whichever day is on show', () => {
++  const { overview } = pretendHousehold();
++  const text = drawHome({ overview: { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1 }] }, fetched: Date.now(), date: null, days: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() }).text;
++  expect(text).toContain("1 picture from Juniper's laptop, locked away by Sam on Monday 21 December. If nobody has rung the police");
++  expect(text).toContain("Juniper's kept pictures: look again by Wednesday 23 December");
++});
++test('locking away: close, do not copy or send, ring 999 or 101, and nothing that shames or frightens the child', () => {
++  const text = steps('1 picture locked away').text;
++  for (const said of [/Close this page/, /Do not copy it, photograph it or send it/, /999 if a child is in danger now, otherwise 101/, /not in trouble/]) expect(text).toMatch(said);
++  expect(putAwayWords).toContain('not done anything wrong');
++  expect(putAwayWords).not.toMatch(/police|naked|sexual|rude|bad|trouble|lock/i);
++});
++test("the child's pictures have neither button", () => {
++  const [m] = minutes('10:00', 1, ['doc']);
++  expect(minuteView({ pictureId: null, close: false }, m!).text).not.toMatch(/Keep this|Lock this away/);
++});
++
+ test('a laptop says which Chrome it runs, once it has told us', () => {
+   const { overview } = pretendHousehold();
+   const now = Date.parse('2026-12-22T16:42:00Z');
+diff --git a/parent/test/with-server.ts b/parent/test/with-server.ts
+--- a/parent/test/with-server.ts
++++ b/parent/test/with-server.ts
+@@ -90,6 +90,33 @@ try {
+   await page.goBack();
+   console.log('ok    a help site an older laptop pictured is only "Not pictured", alone or beside another window');
+ 
++  await page.getByRole('button', { name: '16:31, Page doc-note' }).click();
++  await page.getByRole('button', { name: 'Keep this' }).click();
++  await page.getByText('There is no second copy.').first().waitFor();
++  await page.getByLabel('What happened').fill('Unkind words. School told.');
++  await page.getByRole('button', { name: 'Keep', exact: true }).click();
++  await page.getByRole('heading', { name: /pictures kept$/ }).waitFor();
++  await page.getByRole('button', { name: 'Done' }).click();
++  await page.getByText('Alex has kept this.').waitFor();
++  assert.equal(await page.getByRole('button', { name: 'Keep this' }).count(), 0);
++  await page.goBack();
++  await page.getByText('Alex kept them on Tuesday 22 December. The note says: Unkind words. School told.').waitFor();
++  assert.equal((await laptop('myDay', { localDate: null })).kept?.[0]?.note, 'Unkind words. School told.');
++  console.log('ok    a picture is kept, and the child is told');
++
++  await page.getByRole('button', { name: '16:35, Types of volcano' }).click();
++  await page.getByRole('button', { name: 'Lock this away' }).click();
++  await page.getByRole('heading', { name: 'Lock this away' }).waitFor();
++  assert.equal(await page.locator('img').count(), 0); // off the screen before anything is asked
++  await page.getByRole('button', { name: 'Lock it away' }).click();
++  await page.getByRole('heading', { name: /locked away$/ }).waitFor();
++  await page.getByText('999 if a child is in danger now, otherwise 101').waitFor();
++  await page.getByRole('button', { name: 'Done' }).click();
++  await page.getByText(/locked away by Alex on Tuesday 22 December/).waitFor();
++  assert.doesNotMatch(await page.content(), /Types of volcano|volcanofacts/);
++  assert.doesNotMatch(JSON.stringify(await laptop('myDay', { localDate: null })), /volcanofacts/);
++  console.log('ok    a picture is locked away, and its page is nowhere to be read');
++
+   await page.getByRole('button', { name: 'Sign out' }).click();
+   await page.getByLabel('Your name').waitFor();
+   assert.deepEqual([faults, errors], [[], []]);
+diff --git a/server/README.md b/server/README.md
+--- a/server/README.md
++++ b/server/README.md
+@@ -45,13 +45,18 @@ In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs
+ 
+ `node admin.mjs` lists laptops, prints who looked at what, and removes a lost laptop when the parent page is down (**Cut off this laptop** does it there). It works while the server runs.
+ 
++`node admin.mjs locked` lists what is locked away: an id, the child, the laptop and when, never the page. `node admin.mjs delete-locked <id>` deletes it for good. **Only when the police have said so.** It is the only way out, and there is no button for it. Copies still waiting on a laptop that was off are refused for the rest of the week, so they cannot bring it back. The laptop drops its own copies as it sends them, or after `keptDays`.
++
+ ## What it promises
+ 
+ - **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment, and on k3s it sits in a Secret on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
+ - **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A solid-state disk can keep old blocks, and so can snapshots and backups.
++- **Kept.** "Keep this" holds the pictures of one laptop from ten minutes before to five after, until the day a parent chose to look again (14 days, 90 at most each time) and seven days more. Then they are deleted. Nothing already past its days comes back. The gaps around them still go at `keptDays`. Either parent may keep them longer, and only whoever kept them can let them go. Both parents and the child see who, when, why and until when. The note is sealed. **There is no second copy.**
++- **Locked away.** For a sexual or naked picture of anyone under 18. It takes every picture of that page, on that laptop, from that sitting (not left for ten minutes), and more that arrive from it are not kept. No call gives anybody the picture, the page or its title. The files stay, sealed, until somebody deletes them with `admin.mjs`. **This is a promise by the program:** whoever holds the data directory and the key can still open them.
+ - **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. The same person opening the same day again within the hour is not written twice. Opening a full picture also sends the ones just before and after it, and each gets a line, looked at or not. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.
+ - **Apart.** A laptop reaches its own child only. Somebody else's picture gets the same answer as one that never was.
+ - **Sent twice, kept once.** Only what can never succeed is `bad-request`. The laptop drops a gap that gets one. It keeps a minute and tries again, in case the fault is ours. A minute from the future is a `conflict`, to be sent again later.
+ - **Signing in** allows ten wrong tries in ten minutes for each name typed, a parent's or not. A browser that has signed in before has its own ten, so a stranger who uses up the first cannot keep a parent out of it. On a new browser, during such an attack, a parent has to wait. Wrong pairing codes are not limited: there are a million million, and each lives ten minutes.
+ - **Checked again.** A page that may not be pictured is stored as not pictured, and nothing says so. A site added to that list later does not remove pictures already held.
++- **Never back.** A server from before "Keep this" refuses to start on a database this one has opened, and changes nothing. That is on purpose: its clean-up would delete what is kept and what is locked away. Mend a bad server with a newer one. Laptops hold a week of pictures meanwhile.
+ - **`no-word`** is worked out when a day is opened. Under 45 seconds between two minutes is not a gap, and the last two and a half minutes of today are still on their way.
+diff --git a/server/src/admin.ts b/server/src/admin.ts
+--- a/server/src/admin.ts
++++ b/server/src/admin.ts
+@@ -5,6 +5,7 @@ import { Writable } from 'node:stream';
+ import { recordDays } from './clean-up.ts';
+ import { all, databaseFile, openDatabase, type Db } from './db.ts';
+ import { removeLaptop } from './laptops.ts';
++import { allLocks, deleteLocked } from './locks.ts';
+ import { newPictureKey } from './seal.ts';
+ import { hashPassphrase } from './secrets.ts';
+ import { need } from './settings.ts';
+@@ -14,22 +15,31 @@ const usage = `node admin.mjs new-key                  a new picture key
+ node admin.mjs passphrase               type one, get the passphraseHash for the household file
+ node admin.mjs laptops                  every laptop, removed ones too
+ node admin.mjs remove-laptop <id>       a lost laptop: its token stops at once, its pictures stay until their days are up
+-node admin.mjs record [days]            who looked at what, newest last (kept ${recordDays} days)`;
++node admin.mjs record [days]            who looked at what, newest last (kept ${recordDays} days)
++node admin.mjs locked                   what is locked away, and when it was on screen. Never the pictures or their page
++node admin.mjs delete-locked <id>       for good, everywhere here. ONLY once the police have said to delete it`;
+ 
+ const [command, argument] = process.argv.slice(2);
+ switch (command) {
+   case 'new-key': console.log(newPictureKey()); break;
+   case 'passphrase': console.log(await hashPassphrase(await askQuietly('Passphrase: '))); break;
+-  case 'laptops': withDatabase((db) => {
++  case 'laptops': await withDatabase((db) => {
+     for (const row of all<Record<string, string | number | null>>(db, 'SELECT * FROM laptops ORDER BY child_id, paired_at')) {
+       console.log([row['id'], row['child_id'], row['name'], row['version'], 'heard ' + when(row['last_heard_at']), row['removed_at'] === null ? '' : 'REMOVED'].join('  '));
+     }
+   }); break;
+-  case 'remove-laptop': withDatabase((db) => {
++  case 'remove-laptop': await withDatabase((db) => {
+     removeLaptop({ db, now: Date.now }, { kind: 'server', name: 'admin.mjs' }, argument ?? '');
+     console.log('Removed. It can only come back with a new pairing code.');
+   }); break;
+-  case 'record': withDatabase((db) => {
++  case 'locked': await withDatabase((db) => {
++    for (const row of allLocks({ db })) console.log([row.id, row.child_id, 'laptop ' + row.laptop_id, when(row.from_at) + ' to ' + when(row.to_at), row.pictures + ' pictures', `locked by ${row.locked_by} ${when(row.locked_at)}`].join('  '));
++  }); break;
++  case 'delete-locked': await withDatabase(async (db) => {
++    const pictures = await deleteLocked({ db, now: Date.now, pictureDir: join(need(process.env, 'LEFTAJAR_DATA_DIR'), 'pictures') }, argument ?? '');
++    console.log(`Deleted ${pictures} locked pictures.`);
++  }); break;
++  case 'record': await withDatabase((db) => {
+     const days = Number(argument ?? recordDays);
+     if (!(days > 0)) throw new Error('days must be a number');
+     for (const row of all<Record<string, string | number | null>>(db, 'SELECT * FROM record WHERE at > ? ORDER BY seq', Date.now() - days * 86_400_000)) {
+@@ -40,11 +50,11 @@ switch (command) {
+ }
+ 
+ function when(at: string | number | null | undefined): string { return typeof at === 'number' ? new Date(at).toISOString() : 'never'; }
+-function withDatabase(work: (db: Db) => void): void {
++async function withDatabase(work: (db: Db) => void | Promise<void>): Promise<void> {
+   const path = join(need(process.env, 'LEFTAJAR_DATA_DIR'), databaseFile);
+   if (!existsSync(path)) throw new Error('There is no database there yet');
+   const db = openDatabase(path);
+-  try { work(db); } finally { db.close(); }
++  try { await work(db); } finally { db.close(); }
+ }
+ /** Nothing typed is shown. Also takes a line from a pipe. */
+ function askQuietly(question: string): Promise<string> {
+diff --git a/server/src/clean-up.ts b/server/src/clean-up.ts
+--- a/server/src/clean-up.ts
++++ b/server/src/clean-up.ts
+@@ -1,5 +1,7 @@
+ import { dayMs, keptSince, type Core } from './core.ts';
+ import { all, run, transaction } from './db.ts';
++import { heldNow, isHeld } from './keeps.ts';
++import { sittingMs } from './locks.ts';
+ import { removePictures, removeStrays } from './picture-files.ts';
+ 
+ /** The record of who looked is kept longer than the pictures. It names no site. */
+@@ -7,16 +9,20 @@ export const recordDays = 90;
+ 
+ /**
+  * Deletes what is past its days: at start, before anyone is answered, and every hour. The file goes first. If we stop
+- * between the two, the row brings us back here.
++ * between the two, the row brings us back here. What a parent keeps is passed over until its own date. What is locked away has
++ * no row in `pictures`, so it is never found here.
+  */
+ export async function cleanUp(core: Core, strayAgeMs: number): Promise<void> {
+   const { db } = core;
+   const oldest = keptSince(core);
+-  for (const picture of all<{ id: string; full_file: string; small_file: string | null }>(db, 'SELECT id, full_file, small_file FROM pictures WHERE at <= ?', oldest)) {
++  for (const picture of all<{ id: string; full_file: string; small_file: string | null }>(db, `SELECT id, full_file, small_file FROM pictures WHERE NOT ${isHeld('pictures')}`, ...heldNow(core))) {
+     await removePictures(core, [picture.full_file, ...(picture.small_file ? [picture.small_file] : [])]);
+     run(db, 'DELETE FROM pictures WHERE id = ?', picture.id);
+   }
+   transaction(db, () => {
++    run(db, 'DELETE FROM keeps WHERE goes_at <= ?', core.now());
++    // Its pictures deleted by admin.mjs, and too old for the laptop to send more of them.
++    run(db, 'DELETE FROM locks WHERE to_at <= ? AND NOT EXISTS (SELECT 1 FROM locked_pictures WHERE lock_id = locks.id)', oldest - sittingMs);
+     run(db, 'DELETE FROM minutes WHERE at <= ? AND NOT EXISTS (SELECT 1 FROM pictures WHERE laptop_id = minutes.laptop_id AND minute_id = minutes.id)', oldest);
+     run(db, 'DELETE FROM gaps WHERE to_at <= ?', oldest);
+     run(db, 'DELETE FROM codes WHERE expires_at <= ?', core.now());
+diff --git a/server/src/core.ts b/server/src/core.ts
+--- a/server/src/core.ts
++++ b/server/src/core.ts
+@@ -17,7 +17,8 @@ export const iso = (milliseconds: number): string => new Date(milliseconds).toIS
+ /** Anything at or before this moment is past its days. Every read checks it too, so nothing shows while it waits for clean-up. */
+ export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
+ 
+-export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'removed-laptop' | 'opened-day' | 'opened-full' | 'opened-small';
++export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'removed-laptop' | 'opened-day' | 'opened-full' | 'opened-small'
++  | 'kept' | 'kept-longer' | 'let-go' | 'locked' | 'deleted-locked';
+ /** 'server' is somebody at the server itself, whose name we cannot know. */
+ export type Who = { kind: 'parent' | 'laptop' | 'server'; name: string };
+ /** Who did what. Never put a site or a title in it: it outlives the pictures. */
+diff --git a/server/src/day-view.ts b/server/src/day-view.ts
+--- a/server/src/day-view.ts
++++ b/server/src/day-view.ts
+@@ -2,7 +2,9 @@ import { localDate, Minute, type DayView, type GapReason, type ShownGap } from '
+ import { iso, keptSince, minuteMs, type Core } from './core.ts';
+ import { all, get } from './db.ts';
+ import { addDays, dayBounds, type Span } from './days.ts';
++import { heldNow, isHeld, keptOf } from './keeps.ts';
+ import { childNamed, laptopsOf, type LaptopRow } from './laptops.ts';
++import { putAway } from './locks.ts';
+ import { aboutMinute } from './minutes.ts';
+ 
+ /** Minutes are not exactly sixty seconds apart. A whole missing minute is always longer than this. */
+@@ -19,21 +21,22 @@ export function dayView(core: Core, childId: string, wanted: string | null): Day
+   const date = wanted ?? today;
+   const bounds = dayBounds(date, timeZone);
+   const shown = { from: Math.max(bounds.from, keptSince(core) + 1), to: bounds.to };
+-  const laptops = (shown.from < shown.to ? laptopsOf(core, childId) : []) // A day past keeping has nothing, not a backwards gap.
+-    .map((laptop) => ({ laptop, minutes: minutesIn(core, laptop, shown), gaps: gapsIn(core, laptop, shown) }))
++  const pastKeeping = shown.from >= shown.to; // Then there are only pictures a parent keeps, and nothing is said of the time around them.
++  const laptops = laptopsOf(core, childId)
++    .map((laptop) => ({ laptop, minutes: minutesIn(core, laptop, bounds), gaps: pastKeeping ? [] : gapsIn(core, laptop, shown) }))
+     .map(({ laptop, minutes, gaps }) => ({
+       deviceId: laptop.id, name: laptop.name, minutes, inUse: laptop.removed_at === null && date === today,
+-      gaps: [...gaps, ...silences(core, laptop, shown, minutes, gaps)].sort((a, b) => a.from - b.from)
++      gaps: [...gaps, ...(pastKeeping ? [] : silences(core, laptop, shown, minutes, gaps))].sort((a, b) => a.from - b.from)
+         .map(({ from, to, reason }) => ({ from: iso(from), to: iso(to), reason })),
+     }))
+     .filter(({ minutes, gaps, inUse }) => inUse || minutes.length > 0 || gaps.length > 0)
+     .map(({ inUse, ...laptop }) => laptop);
+-  return { childName: childNamed(core, childId), localDate: date, today, days: daysHeld(core, childId, today), timeZone, keptDays, laptops };
++  return { childName: childNamed(core, childId), localDate: date, today, days: daysHeld(core, childId, today), timeZone, keptDays, laptops, kept: keptOf(core, childId), putAway: putAway(core, childId) };
+ }
+ 
+ function minutesIn(core: Core, laptop: LaptopRow, { from, to }: Span): Minute[] {
+   return all<{ id: string; sealed: Uint8Array }>(core.db,
+-    'SELECT id, sealed FROM minutes WHERE child_id = ? AND laptop_id = ? AND at >= ? AND at < ? ORDER BY at, id', laptop.child_id, laptop.id, from, to)
++    `SELECT id, sealed FROM minutes WHERE child_id = ? AND laptop_id = ? AND at >= ? AND at < ? AND ${isHeld('minutes')} ORDER BY at, id`, laptop.child_id, laptop.id, from, to, ...heldNow(core))
+     .map(({ id, sealed }) => ({ ...JSON.parse(core.seal.open(sealed, aboutMinute(laptop.id, id)).toString()) as Omit<Minute, 'id'>, id }));
+ }
+ 
+@@ -69,16 +72,18 @@ function silences(core: Core, laptop: LaptopRow, day: Span, minutes: readonly Mi
+   return silent;
+ }
+ 
+-/** Newest first. A day on which a joined laptop said nothing at all is one of them: silence must be seen. */
++/** Newest first, and then the older days that hold only what a parent keeps. A day on which a joined laptop said nothing at all is one of them: silence must be seen. */
+ function daysHeld(core: Core, childId: string, today: string): string[] {
+   const oldest = keptSince(core);
+   const laptops = laptopsOf(core, childId);
+   const held: string[] = [];
+   for (let date = today; ; date = addDays(date, -1)) {
+     const { from, to } = dayBounds(date, core.household.timeZone);
+-    if (to <= oldest) return held;
++    if (to <= oldest) break;
+     const since = Math.max(from, oldest + 1);
+     if (laptops.some((l) => l.paired_at < to && (l.removed_at ?? Infinity) > since) || get(core.db, `SELECT 1 WHERE EXISTS (SELECT 1 FROM minutes WHERE child_id = ? AND at >= ? AND at < ?)
+       OR EXISTS (SELECT 1 FROM gaps WHERE child_id = ? AND to_at > ? AND from_at < ?)`, childId, since, to, childId, since, to)) held.push(date);
+   }
++  const older = all<{ at: number }>(core.db, `SELECT at FROM minutes WHERE child_id = ? AND at <= ? AND ${isHeld('minutes')} ORDER BY at DESC`, childId, oldest, ...heldNow(core));
++  return [...new Set([...held, ...older.map(({ at }) => localDate(iso(at), core.household.timeZone))])];
+ }
+diff --git a/server/src/db.ts b/server/src/db.ts
+--- a/server/src/db.ts
++++ b/server/src/db.ts
+@@ -6,6 +6,7 @@ export const databaseFile = 'leftajar.sqlite';
+ /**
+  * Times are epoch milliseconds. A minute's addresses and titles are sealed; only what is searched for is plain.
+  * Add a new step for each change. Never edit one that has run on a real server.
++ * A server older than its database refuses to start. That is wanted: one from before step 3 would delete kept and locked pictures.
+  */
+ const migrations = [`
+   CREATE TABLE key_check (one INTEGER PRIMARY KEY CHECK (one = 1), sealed BLOB NOT NULL) STRICT;
+@@ -39,6 +40,19 @@ const migrations = [`
+ `, `
+   ALTER TABLE laptops ADD COLUMN chrome TEXT;
+   ALTER TABLE laptops ADD COLUMN chrome_since INTEGER;
++`, `
++  CREATE TABLE keeps (
++    id TEXT PRIMARY KEY, child_id TEXT NOT NULL, laptop_id TEXT NOT NULL REFERENCES laptops(id), from_at INTEGER NOT NULL, to_at INTEGER NOT NULL,
++    kept_at INTEGER NOT NULL, kept_by TEXT NOT NULL, extended_by TEXT, review_on TEXT NOT NULL, goes_at INTEGER NOT NULL, note BLOB NOT NULL
++  ) STRICT;
++  CREATE INDEX keeps_by_laptop ON keeps (laptop_id, from_at);
++  CREATE TABLE locks (
++    id TEXT PRIMARY KEY, child_id TEXT NOT NULL, laptop_id TEXT NOT NULL REFERENCES laptops(id), from_at INTEGER NOT NULL, to_at INTEGER NOT NULL,
++    locked_at INTEGER NOT NULL, locked_by TEXT NOT NULL, address BLOB NOT NULL
++  ) STRICT;
++  CREATE TABLE locked_pictures (
++    id TEXT PRIMARY KEY, lock_id TEXT NOT NULL REFERENCES locks(id), at INTEGER NOT NULL, full_file TEXT NOT NULL, small_file TEXT
++  ) STRICT;
+ `];
+ 
+ export function openDatabase(path: string): Db {
+diff --git a/server/src/handlers.ts b/server/src/handlers.ts
+--- a/server/src/handlers.ts
++++ b/server/src/handlers.ts
+@@ -1,9 +1,11 @@
+ import { statfs } from 'node:fs/promises';
+ import { ApiError, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
+-import { iso, keptSince, record, recordLook, type Core } from './core.ts';
++import { iso, record, recordLook, type Core } from './core.ts';
+ import { dayView } from './day-view.ts';
+ import { get } from './db.ts';
++import { heldNow, isHeld, keepLonger, keepPicture, letGo } from './keeps.ts';
+ import { childNamed, heardFrom, laptopViews, makeCode, pair, removeLaptop } from './laptops.ts';
++import { lockedAway, lockPictures } from './locks.ts';
+ import { saveGaps, saveMinute } from './minutes.ts';
+ import { readPicture } from './picture-files.ts';
+ import { createSignIn } from './sign-in.ts';
+@@ -30,6 +32,7 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
+       serverTime: iso(core.now()), newestVersion: await newestVersion(null),
+       children: await Promise.all(core.household.children.map(async ({ childId, name }) =>
+         ({ childId, name, newestVersion: await newestVersion(childId), laptops: laptopViews(core, childId) }))),
++      lockedAway: lockedAway(core),
+       homeNearlyFull: await nearlyFull(core),
+     }),
+     makePairingCode: async ({ childId }, { caller }) => makeCode(core, caller.name, childId),
+@@ -40,6 +43,10 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
+       recordLook(core, whoIs(caller), 'opened-day', childId, view.localDate);
+       return view;
+     },
++    keepPicture: async (input, { caller }) => keepPicture(core, caller, input),
++    keepLonger: async (input, { caller }) => keepLonger(core, caller, input),
++    async letGo({ keepId }, { caller }) { letGo(core, caller, keepId); return {}; },
++    lockPictures: async ({ pictureIds }, { caller }) => lockPictures(core, caller, pictureIds),
+     async signOut(_, { request, replyHeaders }) { signIn.end(request, replyHeaders); return {}; },
+   };
+ }
+@@ -52,12 +59,14 @@ const whoIs = (caller: Caller): { kind: Caller['kind']; name: string } =>
+ 
+ /** Another child's picture, a deleted one and one that never was all get the same answer. Noted down before it is handed over. */
+ export async function openPicture(core: Core, id: string, size: PictureSize, caller: Caller): Promise<Uint8Array<ArrayBuffer>> {
+-  const row = get<{ child_id: string; full_file: string; small_file: string | null }>(core.db,
+-    'SELECT child_id, full_file, small_file FROM pictures WHERE id = ? AND at > ?', id, keptSince(core));
++  const find = () => get<{ child_id: string; full_file: string; small_file: string | null }>(core.db,
++    `SELECT child_id, full_file, small_file FROM pictures WHERE id = ? AND ${isHeld('pictures')}`, id, ...heldNow(core));
++  const row = find();
+   const mine = row && (caller.kind === 'parent' || caller.childId === row.child_id) ? row : null;
+   const file = size === 'full' ? mine?.full_file : mine?.small_file;
+   const bytes = file ? await readPicture(core, file, id, size) : null;
+-  if (!mine || !bytes) throw new ApiError('not-found', 'No such picture');
++  // Asked again, because it may have been locked away while the file was read.
++  if (!mine || !bytes || !find()) throw new ApiError('not-found', 'No such picture');
+   record(core, whoIs(caller), size === 'full' ? 'opened-full' : 'opened-small', mine.child_id, id);
+   return bytes;
+ }
+diff --git a/server/src/keeps.ts b/server/src/keeps.ts
+new file mode 100644
+--- /dev/null
++++ b/server/src/keeps.ts
+@@ -0,0 +1,88 @@
++import { randomUUID } from 'node:crypto';
++import { existsSync } from 'node:fs';
++import { join } from 'node:path';
++import { ApiError, localDate, type Input, type Kept, type Parent } from '@leftajar/contract';
++import { iso, keptSince, minuteMs, record, type Core } from './core.ts';
++import { addDays, dayBounds } from './days.ts';
++import { all, get, run, transaction } from './db.ts';
++
++/** "Keep this". A comment without what came before it is easy to dispute. */
++const before = 10 * minuteMs;
++const after = 5 * minuteMs;
++const usualDays = 14;
++const mostDays = 90;
++/** After the day to look again. There is no other reminder than the page, and no second copy, so a busy week must not lose it. */
++const graceDays = 7;
++
++type Row = { id: string; laptop_id: string; from_at: number; to_at: number; kept_at: number; kept_by: string; extended_by: string | null; review_on: string; goes_at: number; note: Uint8Array };
++const about = (keepId: string): string => 'keep:' + keepId;
++
++/**
++ * SQL that is true of a row which may still be shown and must not be deleted: inside its days, or in a stretch somebody keeps.
++ * The one rule for showing and for cleaning up. It goes by time, so a picture that arrives late into a stretch is held as well.
++ */
++export const isHeld = (table: 'pictures' | 'minutes'): string =>
++  `(${table}.at > ? OR EXISTS (SELECT 1 FROM keeps WHERE keeps.laptop_id = ${table}.laptop_id AND ${table}.at BETWEEN keeps.from_at AND keeps.to_at AND keeps.goes_at > ?))`;
++/** The two values it needs, in order. */
++export const heldNow = (core: Core): [number, number] => [keptSince(core), core.now()];
++
++export function keepPicture(core: Core, { name }: Parent, { pictureId, note, reviewOn }: Input<'keepPicture'>): Kept {
++  return transaction(core.db, () => {
++    const picture = get<{ child_id: string; laptop_id: string; at: number; full_file: string }>(core.db,
++      `SELECT child_id, laptop_id, at, full_file FROM pictures WHERE id = ? AND ${isHeld('pictures')}`, pictureId, ...heldNow(core));
++    // The file is what matters: never promise to keep what is not there.
++    if (!picture || !existsSync(join(core.pictureDir, picture.full_file))) throw new ApiError('not-found', 'That picture has already been deleted. Nothing was kept');
++    const oldest = keptSince(core);
++    // Held already. A new stretch could take in neighbours that have had their days.
++    if (picture.at <= oldest) throw new ApiError('conflict', 'That picture is kept already. Keep it for longer instead');
++    const wanted = reviewOn ?? addDays(today(core), usualDays);
++    const id = randomUUID();
++    run(core.db, 'INSERT INTO keeps (id, child_id, laptop_id, from_at, to_at, kept_at, kept_by, review_on, goes_at, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
++      // Nothing past its days comes back, not even in the hour before it is cleaned up.
++      id, picture.child_id, picture.laptop_id, Math.max(picture.at - before, oldest + 1), picture.at + after, core.now(), name, wanted, goesAt(core, wanted),
++      core.seal.close(Buffer.from(note), about(id)));
++    record(core, { kind: 'parent', name }, 'kept', picture.child_id, id);
++    return keptOf(core, picture.child_id).find((k) => k.keepId === id)!;
++  });
++}
++
++export function keepLonger(core: Core, { name }: Parent, { keepId, reviewOn }: Input<'keepLonger'>): Kept {
++  return transaction(core.db, () => {
++    const row = live(core, keepId);
++    if (reviewOn <= row.review_on) throw new ApiError('bad-request', 'That is not later than it is now');
++    run(core.db, 'UPDATE keeps SET review_on = ?, goes_at = ? WHERE id = ?', reviewOn, goesAt(core, reviewOn), keepId);
++    // Whoever kept them asking again must not wipe out that the other parent asked.
++    if (name !== row.kept_by) run(core.db, 'UPDATE keeps SET extended_by = ? WHERE id = ?', name, keepId);
++    record(core, { kind: 'parent', name }, 'kept-longer', row.child_id, keepId);
++    return keptOf(core, row.child_id).find((k) => k.keepId === keepId)!;
++  });
++}
++
++/** Keep wins: one parent cannot delete what the other wants kept. It ends on its date in any case. */
++export function letGo(core: Core, { name }: Parent, keepId: string): void {
++  transaction(core.db, () => {
++    const row = live(core, keepId);
++    if (row.kept_by !== name || row.extended_by !== null) throw new ApiError('conflict', 'The other parent wants this kept');
++    run(core.db, 'DELETE FROM keeps WHERE id = ?', keepId);
++    record(core, { kind: 'parent', name }, 'let-go', row.child_id, keepId);
++  });
++}
++
++export const keptOf = (core: Core, childId: string): Kept[] =>
++  all<Row>(core.db, 'SELECT * FROM keeps WHERE child_id = ? AND goes_at > ? ORDER BY from_at, kept_at, id', childId, core.now()).map((row) => ({
++    keepId: row.id, deviceId: row.laptop_id, by: row.kept_by, extendedBy: row.extended_by, keptAt: iso(row.kept_at), note: core.seal.open(row.note, about(row.id)).toString(),
++    from: iso(row.from_at), to: iso(row.to_at), reviewOn: row.review_on, goesOn: addDays(row.review_on, graceDays),
++    pictures: get<{ n: number }>(core.db, 'SELECT COUNT(*) AS n FROM pictures WHERE laptop_id = ? AND at BETWEEN ? AND ?', row.laptop_id, row.from_at, row.to_at)!.n,
++  }));
++
++function live(core: Core, keepId: string): Row & { child_id: string } {
++  const row = get<Row & { child_id: string }>(core.db, 'SELECT * FROM keeps WHERE id = ? AND goes_at > ?', keepId, core.now());
++  if (!row) throw new ApiError('not-found', 'That is not kept any more');
++  return row;
++}
++const today = (core: Core): string => localDate(iso(core.now()), core.household.timeZone);
++/** The first moment of the day they go. Refuses a day to look again that is today, past, or too far off. */
++function goesAt(core: Core, reviewOn: string): number {
++  if (reviewOn <= today(core) || reviewOn > addDays(today(core), mostDays)) throw new ApiError('bad-request', `Choose a day from tomorrow to ${mostDays} days from today`);
++  return dayBounds(addDays(reviewOn, graceDays), core.household.timeZone).from;
++}
+diff --git a/server/src/locks.ts b/server/src/locks.ts
+new file mode 100644
+--- /dev/null
++++ b/server/src/locks.ts
+@@ -0,0 +1,120 @@
++import { randomUUID } from 'node:crypto';
++import { ApiError, type Minute, type Output, type Parent } from '@leftajar/contract';
++import { iso, minuteMs, record, type Core } from './core.ts';
++import { all, get, run, transaction } from './db.ts';
++import { heldNow, isHeld } from './keeps.ts';
++import { aboutMinute } from './minutes.ts';
++import { removePictures } from './picture-files.ts';
++
++/** "Lock this away", for a sexual or naked picture of anyone under 18. Read docs/topics/screens-custody.md, section 6, before changing it. */
++
++/** A page left for longer than this and opened again is another sitting. */
++export const sittingMs = 10 * minuteMs;
++const about = (lockId: string): string => 'lock:' + lockId;
++type PictureRow = { id: string; laptop_id: string; minute_id: string; child_id: string; at: number; full_file: string; small_file: string | null };
++type Opened = { id: string; at: number; plain: Omit<Minute, 'id'> };
++
++/**
++ * A page open for ten minutes is ten pictures, and nobody should have to look at each to lock it. So this takes every copy of
++ * the page from that sitting. The rows leave `pictures`, which is all that any call or clean-up reads, and the page leaves the
++ * minute. The files stay as they are. One transaction, so it is all done or not at all.
++ */
++export function lockPictures(core: Core, { name }: Parent, pictureIds: readonly string[]): Output<'lockPictures'> {
++  return transaction(core.db, () => {
++    let pictures = 0;
++    const now = core.now(); // One press is one moment, however many pages it takes.
++    for (const id of pictureIds) {
++      const picture = get<PictureRow>(core.db, `SELECT * FROM pictures WHERE id = ? AND ${isHeld('pictures')}`, id, ...heldNow(core));
++      if (picture) pictures += lockSitting(core, name, picture, now); // Not there if it went with the one before it.
++    }
++    if (pictures === 0) throw new ApiError('not-found', 'That picture has already been deleted or locked away');
++    return { pictures };
++  });
++}
++
++function lockSitting(core: Core, parent: string, picture: PictureRow, now: number): number {
++  const { db } = core;
++  const { laptop_id: laptopId, child_id: childId } = picture;
++  const start = open(core, laptopId, get<{ id: string; at: number; sealed: Uint8Array }>(db, 'SELECT id, at, sealed FROM minutes WHERE laptop_id = ? AND id = ?', laptopId, picture.minute_id)!);
++  const url = start.plain.windows.flatMap((w) => (w.pictured && w.picture.id === picture.id ? [w.page.url] : []))[0]!;
++  const sitting = [start, ...walk(core, laptopId, start, url, 'before'), ...walk(core, laptopId, start, url, 'after')];
++
++  const lockId = randomUUID();
++  const ats = sitting.map((m) => m.at);
++  run(db, 'INSERT INTO locks (id, child_id, laptop_id, from_at, to_at, locked_at, locked_by, address) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
++    lockId, childId, laptopId, Math.min(...ats), Math.max(...ats), now, parent, core.seal.close(Buffer.from(url), about(lockId)));
++  let locked = 0;
++  for (const { id, at, plain } of sitting) {
++    const windows: Minute['windows'] = plain.windows.map((w) => {
++      if (!w.pictured || w.page.url !== url) return w;
++      run(db, 'INSERT INTO locked_pictures (id, lock_id, at, full_file, small_file) SELECT id, ?, at, full_file, small_file FROM pictures WHERE id = ?', lockId, w.picture.id);
++      locked += run(db, 'DELETE FROM pictures WHERE id = ?', w.picture.id);
++      return { pictured: false, source: w.source };
++    });
++    if (windows.some((w) => w.pictured)) {
++      run(db, 'UPDATE minutes SET sealed = ? WHERE laptop_id = ? AND id = ?', core.seal.close(Buffer.from(JSON.stringify({ ...plain, windows })), aboutMinute(laptopId, id)), laptopId, id);
++    } else { // The same gap that a help site or a new tab leaves.
++      run(db, 'DELETE FROM minutes WHERE laptop_id = ? AND id = ?', laptopId, id);
++      run(db, "INSERT INTO gaps (laptop_id, id, child_id, from_at, to_at, reason) VALUES (?, ?, ?, ?, ?, 'not-pictured') ON CONFLICT DO NOTHING", laptopId, id, childId, at, at + minuteMs);
++    }
++  }
++  record(core, { kind: 'parent', name: parent }, 'locked', childId, lockId);
++  return locked;
++}
++
++const open = (core: Core, laptopId: string, { id, at, sealed }: { id: string; at: number; sealed: Uint8Array }): Opened =>
++  ({ id, at, plain: JSON.parse(core.seal.open(sealed, aboutMinute(laptopId, id)).toString()) as Omit<Minute, 'id'> });
++
++/** The other minutes of that page, one way through time, until it has been away for a while. */
++function walk(core: Core, laptopId: string, start: Opened, url: string, way: 'before' | 'after'): Opened[] {
++  const found: Opened[] = [];
++  let last = start.at;
++  // Minutes at the very same moment come on one side only.
++  const rows = core.db.prepare(`SELECT id, at, sealed FROM minutes WHERE laptop_id = ? AND id <> ? AND at ${way === 'before' ? '<' : '>='} ? AND ${isHeld('minutes')} ORDER BY at ${way === 'before' ? 'DESC' : 'ASC'}`)
++    .iterate(laptopId, start.id, start.at, ...heldNow(core)) as Iterable<{ id: string; at: number; sealed: Uint8Array }>;
++  for (const row of rows) {
++    if (Math.abs(row.at - last) > sittingMs) break;
++    const minute = open(core, laptopId, row);
++    if (!minute.plain.windows.some((w) => w.pictured && w.page.url === url)) continue;
++    found.push(minute);
++    last = row.at;
++  }
++  return found;
++}
++
++/**
++ * The locked sittings that a page at this moment belongs to: it was still open, or its pictures were still on their way. More
++ * copies would do nothing but harm, so they are not kept. The laptop is told all is well, as for any page we leave out.
++ */
++export function sittingsLocked(core: Core, laptopId: string, at: number, urls: readonly string[]): { lockId: string; url: string }[] {
++  return all<{ id: string; address: Uint8Array }>(core.db, 'SELECT id, address FROM locks WHERE laptop_id = ? AND ? BETWEEN from_at - ? AND to_at + ?', laptopId, at, sittingMs, sittingMs)
++    .map(({ id, address }) => ({ lockId: id, url: core.seal.open(address, about(id)).toString() })).filter(({ url }) => urls.includes(url));
++}
++/** The sitting goes on for as long as the page stays open. */
++export function stretch(core: Core, lockId: string, at: number): void {
++  run(core.db, 'UPDATE locks SET from_at = MIN(from_at, ?), to_at = MAX(to_at, ?) WHERE id = ?', at, at, lockId);
++}
++
++/** Not one whose pictures have been deleted: that is there only to refuse more of them. */
++const counted = 'SELECT locks.*, COUNT(*) AS pictures FROM locks JOIN locked_pictures ON lock_id = locks.id';
++export type LockRow = { id: string; child_id: string; laptop_id: string; from_at: number; to_at: number; locked_at: number; locked_by: string; pictures: number };
++export const allLocks = (core: Pick<Core, 'db'>): LockRow[] => all<LockRow>(core.db, counted + ' GROUP BY locks.id ORDER BY locked_at, locks.id');
++export const lockedAway = (core: Core): NonNullable<Output<'overview'>['lockedAway']> =>
++  all<LockRow>(core.db, counted + ' GROUP BY locks.child_id, locked_at, locked_by ORDER BY locked_at').map((row) => ({ childId: row.child_id, at: iso(row.locked_at), by: row.locked_by, pictures: row.pictures }));
++export const putAway = (core: Core, childId: string): number => allLocks(core).filter((row) => row.child_id === childId).reduce((sum, row) => sum + row.pictures, 0);
++
++/**
++ * For admin.mjs only, once the police have said so. The files go first: if we stop between, the rows bring us back here. The
++ * lock itself stays until clean-up, because the laptop may be off with more copies waiting.
++ */
++export async function deleteLocked(core: Pick<Core, 'db' | 'now' | 'pictureDir'>, lockId: string): Promise<number> {
++  const lock = allLocks(core).find((row) => row.id === lockId);
++  if (!lock) throw new Error('There is no such lock');
++  const files = all<{ full_file: string; small_file: string | null }>(core.db, 'SELECT full_file, small_file FROM locked_pictures WHERE lock_id = ?', lockId);
++  await removePictures(core, files.flatMap((f) => [f.full_file, ...(f.small_file ? [f.small_file] : [])]));
++  transaction(core.db, () => {
++    run(core.db, 'DELETE FROM locked_pictures WHERE lock_id = ?', lockId);
++    record(core, { kind: 'server', name: 'admin.mjs' }, 'deleted-locked', lock.child_id, lockId);
++  });
++  return lock.pictures;
++}
+diff --git a/server/src/minutes.ts b/server/src/minutes.ts
+--- a/server/src/minutes.ts
++++ b/server/src/minutes.ts
+@@ -1,6 +1,7 @@
+ import { ApiError, describePage, type Gap, type Laptop, type Minute, type MinuteUpload, type PictureUpload } from '@leftajar/contract';
+ import { dayMs, iso, keptSince, minuteMs, type Core } from './core.ts';
+ import { get, run, transaction } from './db.ts';
++import { sittingsLocked, stretch } from './locks.ts';
+ import { removePictures, syncNames, writePicture } from './picture-files.ts';
+ 
+ /** Twice the minutes in a day: room to catch up after a weekend away, not to fill the disk. */
+@@ -21,7 +22,9 @@ export async function saveMinute(core: Core, laptop: Laptop, minute: MinuteUploa
+   if (at <= keptSince(core) || seen(core, laptop, minute.id)) return;
+ 
+   // Our own pages may show another child. The laptop leaves them out as well.
+-  const allowed = ({ url, title }: { url: string; title: string }): boolean => new URL(url).origin !== ourOrigin && describePage(url, title, []) !== null;
++  const locked = sittingsLocked(core, laptop.deviceId, at, addresses(minute));
++  for (const { lockId } of locked) stretch(core, lockId, at);
++  const allowed = ({ url, title }: { url: string; title: string }): boolean => !locked.some((l) => l.url === url) && new URL(url).origin !== ourOrigin && describePage(url, title, []) !== null;
+   const windows = minute.windows.map((w) => (w.pictured && !allowed(w.page) ? { pictured: false as const, source: w.source } : w));
+   const pictures = windows.flatMap((w) => (w.pictured ? [w.picture] : []));
+   if (pictures.length === 0) return saveGaps(core, laptop, [{ id: minute.id, from: iso(at), to: iso(at + minuteMs), reason: 'not-pictured' }]);
+@@ -40,12 +43,17 @@ export async function saveMinute(core: Core, laptop: Laptop, minute: MinuteUploa
+   try {
+     const files = await writeAll(core, pictures, written);
+     await syncNames(core);
+-    kept = transaction(core.db, () => insert(core, laptop, minute.id, at, sealed, files));
++    kept = transaction(core.db, () => {
++      // Pressed while this one was being written. It comes again in a moment, and is left out then.
++      if (sittingsLocked(core, laptop.deviceId, at, addresses({ windows })).length > 0) throw new ApiError('conflict', 'Send that again');
++      return insert(core, laptop, minute.id, at, sealed, files);
++    });
+   } finally {
+     if (!kept) await removePictures(core, written);
+   }
+ }
+ 
++const addresses = ({ windows }: { windows: MinuteUpload['windows'] }): string[] => windows.flatMap((w) => (w.pictured ? [w.page.url] : []));
+ const seen = (core: Core, laptop: Laptop, minuteId: string): boolean =>
+   get(core.db, 'SELECT 1 FROM minutes WHERE laptop_id = ? AND id = ?', laptop.deviceId, minuteId) !== undefined;
+ /** Four base64 characters are three bytes: FF D8 FF is always "/9j/". */
+diff --git a/server/src/picture-files.ts b/server/src/picture-files.ts
+--- a/server/src/picture-files.ts
++++ b/server/src/picture-files.ts
+@@ -38,13 +38,13 @@ export async function readPicture(core: Core, name: string, pictureId: string, s
+   return sealed && new Uint8Array(core.seal.open(sealed, about(pictureId, size)));
+ }
+ 
+-export async function removePictures(core: Core, names: readonly string[]): Promise<void> {
++export async function removePictures(core: Pick<Core, 'pictureDir'>, names: readonly string[]): Promise<void> {
+   for (const name of names) await rm(join(core.pictureDir, name), { force: true });
+ }
+ 
+ /** Files left by a crash between writing a picture and noting it down. The age spares an upload in progress. */
+ export async function removeStrays(core: Core, olderThanMs: number): Promise<void> {
+-  const known = new Set(all<{ full_file: string; small_file: string | null }>(core.db, 'SELECT full_file, small_file FROM pictures')
++  const known = new Set(all<{ full_file: string; small_file: string | null }>(core.db, 'SELECT full_file, small_file FROM pictures UNION ALL SELECT full_file, small_file FROM locked_pictures')
+     .flatMap((row) => [row.full_file, row.small_file]));
+   for (const name of await readdir(core.pictureDir)) {
+     if (known.has(name)) continue;
+diff --git a/server/test/access.test.ts b/server/test/access.test.ts
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -311,7 +311,7 @@ test('a database from before that is brought up to date, with everything in it',
+   await close();
+   const path = join(dataDir, 'leftajar.sqlite');
+   const old = openDatabase(path);
+-  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; PRAGMA user_version = 1');
++  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; DROP TABLE keeps; DROP TABLE locked_pictures; DROP TABLE locks; PRAGMA user_version = 1');
+   old.close();
+   const db = openDatabase(path);
+   expect(all(db, 'SELECT id, name, chrome, chrome_since FROM laptops')).toEqual([{ id: child.deviceId, name: 'Blue laptop', chrome: null, chrome_since: null }]);
+diff --git a/server/test/keep.test.ts b/server/test/keep.test.ts
+new file mode 100644
+--- /dev/null
++++ b/server/test/keep.test.ts
+@@ -0,0 +1,404 @@
++import { execFileSync } from 'node:child_process';
++import { randomBytes, randomUUID } from 'node:crypto';
++import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { open as openFile, type FileHandle } from 'node:fs/promises';
++import { join } from 'node:path';
++import { DatabaseSync } from 'node:sqlite';
++import { picturePath, type DayView } from '@leftajar/contract';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { all, get, openDatabase, type Db } from '../src/db.ts';
++import { allLocks, deleteLocked } from '../src/locks.ts';
++import { aboutMinute } from '../src/minutes.ts';
++import { createSeal } from '../src/seal.ts';
++import { day, everything, failsAs, gap, minute, minuteAt, pictureFiles, pixels, setUp, shown, start, temporary } from './helpers.ts';
++
++const note = 'Unkind words in the castles document. School told.';
++const castles = 'https://docs.example/castles';
++type Home = Awaited<ReturnType<typeof setUp>>;
++const look = (home: Home): Db => { const db = openDatabase(join(home.dataDir, 'leftajar.sqlite')); onTestFinished(() => { db.close(); }); return db; };
++const times = (view: DayView): string[] => view.laptops.flatMap((l) => l.minutes).map((m) => m.at.slice(11, 16));
++const idsIn = (view: DayView): string[] => view.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [w.picture.id] : []));
++/** A picture a minute from 16:40 to 17:10, all of one page unless told otherwise. Gives the id of each. */
++async function halfAnHour(home: Home, page: (offset: number) => [string, string] = () => [castles, 'Castles']) {
++  const child = await home.laptop();
++  home.clock.now = start + 10 * minute;
++  const ids = new Map<number, string>();
++  for (let offset = -20; offset <= 10; offset += 1) {
++    const window = shown(...page(offset));
++    ids.set(offset, window.picture.id);
++    await child.call('sendMinute', minuteAt(start + offset * minute, [window]));
++  }
++  return { child, id: (offset: number): string => ids.get(offset)! };
++}
++/** null is the server's own choice, two weeks. */
++const keep = (pictureId: string, reviewOn: string | null = null) => ({ pictureId, note, reviewOn });
++
++test('Keep this holds ten minutes before to five after, past the seven days, and everything else still goes on time', async () => {
++  const home = await setUp();
++  const { child, id } = await halfAnHour(home);
++  const { call, get: open } = await home.parent();
++  const kept = await call('keepPicture', keep(id(0)));
++  expect(kept).toMatchObject({ by: 'Alex', note, pictures: 16, reviewOn: '2026-12-22', goesOn: '2026-12-29', keptAt: '2026-12-08T17:10:00.000Z', from: '2026-12-08T16:50:00.000Z', to: '2026-12-08T17:05:00.000Z' });
++
++  home.clock.now = start + 7 * day + 10 * minute; // The last ordinary one is exactly seven days old.
++  // Hidden before any clean-up, but not the kept ones.
++  for (const size of ['full', 'small'] as const) {
++    expect(await Promise.all([-20, -11, -10, 0, 5, 6, 10].map(async (offset) => (await open(picturePath(id(offset), size))).status))).toEqual([404, 404, 200, 200, 200, 404, 404]);
++  }
++  await home.family.cleanUp();
++  expect(pictureFiles(home.dataDir)).toHaveLength(32);
++  const db = look(home);
++  expect(all(db, 'SELECT id FROM minutes')).toHaveLength(16);
++  // Found by the parent and the child alike, on its own day.
++  const seen = await call('day', { childId: 'juniper', localDate: '2026-12-08' });
++  expect(await child.call('myDay', { localDate: '2026-12-08' })).toEqual(seen);
++  expect([times(seen)[0], times(seen).at(-1), times(seen).length]).toEqual(['16:50', '17:05', 16]);
++  expect(seen.days.at(-1)).toBe('2026-12-08');
++  home.clock.now += day;
++  const older = await call('day', { childId: 'juniper', localDate: '2026-12-08' });
++  expect([times(older).length, older.laptops[0]!.gaps]).toEqual([16, []]); // Nothing is claimed about the time around them.
++
++  home.clock.now = Date.parse('2026-12-28T23:59:59Z');
++  await home.family.cleanUp();
++  expect(times(await call('day', { childId: 'juniper', localDate: '2026-12-08' }))).toHaveLength(16);
++  home.clock.now += 1000; // Nobody looked again.
++  expect((await open(picturePath(id(0), 'full'))).status).toBe(404);
++  expect((await call('day', { childId: 'juniper', localDate: null })).kept).toEqual([]);
++  expect((await call('day', { childId: 'juniper', localDate: null })).days).not.toContain('2026-12-08');
++  await home.family.cleanUp();
++  expect(pictureFiles(home.dataDir)).toEqual([]);
++  expect([all(db, 'SELECT id FROM minutes'), all(db, 'SELECT id FROM keeps')]).toEqual([[], []]);
++});
++
++test('who kept it, when and why is there for both parents and that child, not for the other child, and is sealed on the disk', async () => {
++  const home = await setUp();
++  const { child, id } = await halfAnHour(home);
++  const kept = await (await home.parent('Sam')).call('keepPicture', keep(id(0)));
++  const alex = await (await home.parent('Alex')).call('day', { childId: 'juniper', localDate: null });
++  expect(alex.kept).toEqual([kept]);
++  expect(kept.by).toBe('Sam');
++  expect((await child.call('myDay', { localDate: null })).kept).toEqual([kept]);
++  expect((await (await home.laptop('rowan')).call('myDay', { localDate: null })).kept).toEqual([]);
++  expect(everything(home.dataDir).includes('Unkind words')).toBe(false);
++  expect(get(look(home), "SELECT who, child_id, detail FROM record WHERE did = 'kept'")).toEqual({ who: 'Sam', child_id: 'juniper', detail: kept.keepId });
++});
++
++test('a picture that arrives late into a kept stretch is kept, and one from another laptop is not', async () => {
++  const home = await setUp();
++  const [one, two] = [await home.laptop(), await home.laptop()];
++  const first = shown();
++  await one.call('sendMinute', minuteAt(start, [first]));
++  const { call } = await home.parent();
++  expect(await call('keepPicture', keep(first.picture.id))).toMatchObject({ pictures: 1, deviceId: one.deviceId });
++  home.clock.now = start + 6 * day;
++  await one.call('sendMinute', minuteAt(start + 3 * minute));
++  await two.call('sendMinute', minuteAt(start + 3 * minute));
++  home.clock.now = start + 8 * day;
++  await home.family.cleanUp();
++  const view = await call('day', { childId: 'juniper', localDate: '2026-12-08' });
++  expect(view.laptops.map((l) => [l.deviceId, l.minutes.length])).toEqual([[one.deviceId, 2]]);
++  expect(view.kept![0]!.pictures).toBe(2);
++});
++
++test('what is already gone is refused, and keeping its neighbour does not bring it back', async () => {
++  const home = await setUp();
++  const { id } = await halfAnHour(home);
++  const { call, get: open } = await home.parent();
++  home.clock.now = start + 7 * day; // 17:00 has just gone. 17:01 has a minute left. Nothing has been cleaned up yet.
++  await expect(call('keepPicture', keep(id(0)))).rejects.toMatchObject({ code: 'not-found', message: expect.stringContaining('already been deleted') });
++  await expect(call('keepPicture', keep('never-was'))).rejects.toEqual(failsAs('not-found'));
++  expect((await call('keepPicture', keep(id(1)))).pictures).toBe(6);
++  expect((await open(picturePath(id(0), 'full'))).status).toBe(404);
++  await home.family.cleanUp();
++  expect((await open(picturePath(id(1), 'full'))).status).toBe(200);
++  expect(all(look(home), 'SELECT id FROM pictures')).toHaveLength(10); // 17:01 to 17:10
++  await expect(call('keepPicture', keep(id(0)))).rejects.toEqual(failsAs('not-found'));
++});
++
++test('a picture whose file has been lost from the disk is refused, not promised', async () => {
++  const home = await setUp();
++  const { id } = await halfAnHour(home);
++  const { full_file } = get<{ full_file: string }>(look(home), 'SELECT full_file FROM pictures WHERE id = ?', id(0))!;
++  rmSync(join(home.dataDir, 'pictures', full_file));
++  const { call } = await home.parent();
++  await expect(call('keepPicture', keep(id(0)))).rejects.toEqual(failsAs('not-found'));
++  expect((await call('day', { childId: 'juniper', localDate: null })).kept).toEqual([]);
++});
++
++test('ninety days at most each time, longer but never shorter, and only whoever kept it can let it go', async () => {
++  const home = await setUp();
++  const { id } = await halfAnHour(home);
++  let [alex, sam] = [await home.parent('Alex'), await home.parent('Sam')];
++  for (const wrong of ['2026-12-08', '2026-12-01', '2027-03-09']) await expect(alex.call('keepPicture', keep(id(0), wrong)), wrong).rejects.toEqual(failsAs('bad-request'));
++  expect((await home.post('keepPicture', { ...keep(id(0)), note: ' ' }, { cookie: alex.cookie })).status).toBe(400); // Why, or not at all.
++  const { keepId } = await alex.call('keepPicture', keep(id(0), '2027-03-08'));
++  await expect(alex.call('keepLonger', { keepId, reviewOn: '2027-03-07' })).rejects.toEqual(failsAs('bad-request'));
++  home.clock.now = Date.parse('2027-03-14T12:00:00Z'); // After the date to look again, in the week that is left.
++  [alex, sam] = [await home.parent('Alex'), await home.parent('Sam')];
++  await expect(sam.call('keepLonger', { keepId, reviewOn: '2027-06-13' })).rejects.toEqual(failsAs('bad-request'));
++  expect(await sam.call('keepLonger', { keepId, reviewOn: '2027-06-12' })).toMatchObject({ by: 'Alex', extendedBy: 'Sam', goesOn: '2027-06-19', pictures: 16 });
++  home.clock.now += day;
++  expect((await alex.call('keepLonger', { keepId, reviewOn: '2027-06-13' })).extendedBy).toBe('Sam');
++  home.clock.now -= day;
++  // Sam still wants it kept, so Alex cannot end that, and Sam did not keep it.
++  await expect(alex.call('letGo', { keepId })).rejects.toEqual(failsAs('conflict'));
++  await expect(sam.call('letGo', { keepId })).rejects.toEqual(failsAs('conflict'));
++  await home.family.cleanUp();
++  expect(pictureFiles(home.dataDir)).toHaveLength(32);
++  home.clock.now = Date.parse('2027-06-19T23:00:00Z'); // Midnight in London, in summer.
++  await expect((await home.parent('Sam')).call('keepLonger', { keepId, reviewOn: '2027-07-01' })).rejects.toEqual(failsAs('not-found'));
++});
++
++test('let go, an old one goes at once and a new one waits for its seven days', async () => {
++  const home = await setUp();
++  const { id } = await halfAnHour(home);
++  const { call, get: open } = await home.parent();
++  const first = await call('keepPicture', keep(id(0)));
++  await call('letGo', { keepId: first.keepId });
++  await home.family.cleanUp();
++  expect((await open(picturePath(id(0), 'full'))).status).toBe(200);
++  const second = await call('keepPicture', keep(id(0)));
++  home.clock.now = start + 8 * day;
++  await call('letGo', { keepId: second.keepId });
++  expect((await open(picturePath(id(0), 'full'))).status).toBe(404);
++  await home.family.cleanUp();
++  expect(pictureFiles(home.dataDir)).toEqual([]);
++  await expect(call('letGo', { keepId: second.keepId })).rejects.toEqual(failsAs('not-found'));
++});
++
++test('one kept already is not kept twice once its days are up, and asking for longer yourself does not stop you letting go', async () => {
++  const home = await setUp();
++  const { id } = await halfAnHour(home);
++  const { call } = await home.parent();
++  const { keepId } = await call('keepPicture', keep(id(0)));
++  home.clock.now = start + 8 * day;
++  await expect(call('keepPicture', keep(id(5)))).rejects.toEqual(failsAs('conflict'));
++  expect((await call('keepLonger', { keepId, reviewOn: '2026-12-30' })).extendedBy).toBeNull();
++  await call('letGo', { keepId });
++});
++
++test('Lock this away takes every copy of that page from that sitting, and nobody can open one, find one or read its name', async () => {
++  const home = await setUp();
++  // The page from 16:45, left for a moment at 16:50, until 17:02. The same page again at 17:10 would be under ten minutes on, so end it there.
++  const { child, id } = await halfAnHour(home, (offset) => (offset >= -15 && offset <= 2 && offset !== -10 ? ['https://pictures.example/secret-name', 'Secret title'] : [castles, 'Castles']));
++  const parents = [await home.parent('Alex'), await home.parent('Sam')];
++  await parents[1]!.call('keepPicture', keep(id(0))); // Keeping it first changes nothing.
++  expect(await parents[0]!.call('lockPictures', { pictureIds: [id(0)] })).toEqual({ pictures: 17 });
++
++  const files = pictureFiles(home.dataDir);
++  expect(files).toHaveLength(62); // Every file is still there.
++  const locked = [-15, -11, -9, 0, 2];
++  for (const who of [...parents, child]) for (const size of ['full', 'small'] as const) for (const offset of locked) {
++    expect((await who.get(picturePath(id(offset), size))).status, String(offset)).toBe(404);
++  }
++  for (const view of [await child.call('myDay', { localDate: null }), await parents[1]!.call('day', { childId: 'juniper', localDate: null })]) {
++    expect(JSON.stringify(view)).not.toMatch(/secret/i);
++    for (const offset of locked) expect(JSON.stringify(view)).not.toContain(id(offset));
++    expect(view.putAway).toBe(17);
++    expect(idsIn(view)).toHaveLength(14);
++    // The same words as a help site or a new tab.
++    expect(view.laptops[0]!.gaps.map((g) => [g.from.slice(11, 16), g.to.slice(11, 16), g.reason])).toEqual([['16:45', '16:50', 'not-pictured'], ['16:51', '17:03', 'not-pictured']]);
++  }
++  expect((await parents[1]!.call('overview', {})).lockedAway).toEqual([{ childId: 'juniper', at: '2026-12-08T17:10:00.000Z', by: 'Alex', pictures: 17 }]);
++  expect(JSON.stringify(all(look(home), 'SELECT * FROM record'))).not.toMatch(/secret/i);
++  await expect(parents[0]!.call('keepPicture', keep(id(0)))).rejects.toEqual(failsAs('not-found'));
++  await expect(parents[0]!.call('lockPictures', { pictureIds: [id(0)] })).rejects.toEqual(failsAs('not-found'));
++
++  // No clean-up takes the locked ones, at any age, by the hour or at a start. All the rest go, titles beside them too.
++  home.clock.now = start + 400 * day;
++  await home.family.cleanUp();
++  expect(pictureFiles(home.dataDir)).toHaveLength(34);
++  await home.close();
++  const later = await setUp({ dataDir: home.dataDir, key: home.key, at: start + 401 * day });
++  expect(pictureFiles(later.dataDir)).toHaveLength(34);
++  expect(all(look(later), 'SELECT id FROM minutes')).toEqual([]);
++  // The bytes are whole, for the police.
++  const row = get<{ full_file: string }>(look(later), 'SELECT full_file FROM locked_pictures WHERE id = ?', id(0))!;
++  expect(createSeal(home.key).open(readFileSync(join(later.dataDir, 'pictures', row.full_file)), `picture:${id(0)}:full`).equals(pixels('pixel words '))).toBe(true);
++});
++
++test('a lock leaves the window beside it, which goes at seven days with its title', async () => {
++  const home = await setUp();
++  const child = await home.laptop();
++  const [bad, plain] = [shown('https://pictures.example/a', 'Bad'), shown(castles, 'Castles', 'x ', 2)];
++  await child.call('sendMinute', minuteAt(start, [bad, plain]));
++  const { call, get: open } = await home.parent();
++  await call('lockPictures', { pictureIds: [bad.picture.id] });
++  const [seen] = (await child.call('myDay', { localDate: null })).laptops[0]!.minutes;
++  expect(seen!.windows).toEqual([{ pictured: false, source: bad.source }, expect.objectContaining({ pictured: true, source: plain.source })]);
++  expect((await open(picturePath(plain.picture.id, 'full'))).status).toBe(200);
++  home.clock.now = start + 7 * day;
++  await home.family.cleanUp();
++  expect(pictureFiles(home.dataDir)).toHaveLength(2);
++  expect(all(look(home), 'SELECT id FROM minutes')).toEqual([]);
++});
++
++test('the whole screen can be locked without looking at each window', async () => {
++  const home = await setUp();
++  const windows = [shown('https://a.example/', 'A', 'a '), shown('https://b.example/', 'B', 'b ', 2)];
++  await (await home.laptop()).call('sendMinute', minuteAt(start, windows));
++  const { call } = await home.parent();
++  expect(await call('lockPictures', { pictureIds: windows.map((w) => w.picture.id) })).toEqual({ pictures: 2 });
++  // One press, so one line.
++  expect((await call('overview', {})).lockedAway).toMatchObject([{ pictures: 2 }]);
++});
++
++test('once the police have had it deleted, copies still waiting on the laptop do not bring it back', async () => {
++  const home = await setUp();
++  const child = await home.laptop();
++  const window = shown('https://pictures.example/secret-name', 'Bad');
++  const first = minuteAt(start, [window]);
++  await child.call('sendMinute', first);
++  const { call } = await home.parent();
++  await call('lockPictures', { pictureIds: [window.picture.id] });
++  const db = look(home);
++  const core = { db, now: () => home.clock.now, pictureDir: join(home.dataDir, 'pictures') };
++  const [lock] = allLocks(core);
++  expect(await deleteLocked(core, lock!.id)).toBe(1);
++  // The laptop was switched off, as the page says to. Now it is on again.
++  home.clock.now = start + 2 * day;
++  await child.call('sendMinute', first);
++  await child.call('sendMinute', minuteAt(start + minute, [shown('https://pictures.example/secret-name', 'Bad')]));
++  expect(pictureFiles(home.dataDir)).toEqual([]);
++  expect((await call('overview', {})).lockedAway).toEqual([]);
++  expect((await child.call('myDay', { localDate: null })).putAway).toBe(0);
++  await expect(deleteLocked(core, lock!.id)).rejects.toThrow('no such lock');
++  // Its address goes too, as soon as nothing from that time can arrive.
++  home.clock.now = start + 7 * day + 11 * minute;
++  await home.family.cleanUp();
++  expect(all(db, 'SELECT id FROM locks')).toEqual([]);
++});
++
++test('more copies of a locked page are not kept while it stays open, and the laptop is told all is well', async () => {
++  const home = await setUp();
++  const child = await home.laptop();
++  const page = 'https://pictures.example/a';
++  const first = minuteAt(start, [shown(page, 'Bad')]);
++  await child.call('sendMinute', first);
++  const [window] = first.windows;
++  await (await home.parent()).call('lockPictures', { pictureIds: [window?.pictured ? window.picture.id : ''] });
++  home.clock.now = start + 40 * minute;
++  // Sent again because the answer was lost, then eight and sixteen minutes on, then after it had been left for ten.
++  await child.call('sendMinute', first);
++  for (const offset of [8, 16]) await child.call('sendMinute', minuteAt(start + offset * minute, [shown(page, 'Bad')]));
++  expect(pictureFiles(home.dataDir)).toHaveLength(2);
++  await child.call('sendMinute', minuteAt(start + 17 * minute, [shown(castles)]));
++  await child.call('sendMinute', minuteAt(start + 27 * minute, [shown(page, 'Bad')]));
++  const { laptops } = await child.call('myDay', { localDate: null });
++  expect(laptops[0]!.minutes.map((m) => m.at.slice(11, 16))).toEqual(['17:17', '17:27']);
++  // Never from another laptop's sitting.
++  await (await home.laptop()).call('sendMinute', minuteAt(start, [shown(page, 'Bad')]));
++  expect(pictureFiles(home.dataDir)).toHaveLength(8);
++});
++
++test('a picture being opened as it is locked does not get out, nor does one on its way in', async () => {
++  const home = await setUp();
++  const child = await home.laptop();
++  const window = shown();
++  await child.call('sendMinute', minuteAt(start, [window]));
++  const { call, get: open } = await home.parent();
++  // A pipe in place of the file: the server waits in the middle of reading until we write to it.
++  const { full_file } = get<{ full_file: string }>(look(home), 'SELECT full_file FROM pictures')!;
++  const path = join(home.dataDir, 'pictures', full_file);
++  const sealed = readFileSync(path);
++  rmSync(path);
++  execFileSync('mkfifo', [path]);
++  const opening = open(picturePath(window.picture.id, 'full'));
++  const pipe = await openFile(path, 'w'); // Opens only once the server is reading.
++  await call('lockPictures', { pictureIds: [window.picture.id] });
++  await pipe.writeFile(sealed);
++  await pipe.close();
++  expect((await opening).status).toBe(404);
++
++  const next = minuteAt(start + minute, [shown()]);
++  const files = Object.getPrototypeOf(pipe) as FileHandle;
++  const other = shown('https://pictures.example/b', 'Bad');
++  await child.call('sendMinute', minuteAt(start, [other]));
++  next.windows = [shown('https://pictures.example/b', 'Bad')];
++  const real = files.sync;
++  vi.spyOn(files, 'sync').mockImplementationOnce(async function (this: FileHandle) {
++    await call('lockPictures', { pictureIds: [other.picture.id] });
++    return real.call(this);
++  });
++  onTestFinished(() => { vi.restoreAllMocks(); });
++  await expect(child.call('sendMinute', next)).rejects.toEqual(failsAs('conflict'));
++  await child.call('sendMinute', next);
++  home.clock.now += 2 * minute;
++  expect(idsIn(await child.call('myDay', { localDate: null }))).toEqual([]);
++});
++
++test('stopped half way through a clean-up, it finishes at the next start and touches nothing kept or locked', async () => {
++  const home = await setUp();
++  const { id } = await halfAnHour(home, (offset) => (offset === 9 ? ['https://pictures.example/a', 'Bad'] : [castles, 'Castles']));
++  const { call } = await home.parent();
++  await call('keepPicture', keep(id(0)));
++  await call('lockPictures', { pictureIds: [id(9)] });
++  const db = look(home);
++  // Killed after the first file went and before its row did.
++  const { full_file } = get<{ full_file: string }>(db, 'SELECT full_file FROM pictures WHERE id = ?', id(-20))!;
++  await home.close();
++  rmSync(join(home.dataDir, 'pictures', full_file));
++  const later = await setUp({ dataDir: home.dataDir, key: home.key, at: start + 7 * day + 10 * minute });
++  expect(all(db, 'SELECT id FROM pictures')).toHaveLength(16);
++  expect(all(db, 'SELECT id FROM locked_pictures')).toHaveLength(1);
++  expect(pictureFiles(later.dataDir)).toHaveLength(34);
++  expect((await (await later.parent()).call('day', { childId: 'juniper', localDate: '2026-12-08' })).kept).toHaveLength(1);
++});
++
++/** Makes what the 0.1.0 server left behind, from its own SQL: one picture at each of these times. */
++function oldServerLeft(ats: number[]) {
++  const [dataDir, key] = [temporary(), randomBytes(32)];
++  const seal = createSeal(key);
++  mkdirSync(join(dataDir, 'pictures'));
++  const db = new DatabaseSync(join(dataDir, 'leftajar.sqlite'));
++  db.exec(readFileSync(new URL('stored/0.1.0.sql', import.meta.url), 'utf8'));
++  db.prepare('INSERT INTO key_check (one, sealed) VALUES (1, ?)').run(seal.close(Buffer.from('key-check'), 'key-check'));
++  db.prepare("INSERT INTO laptops (id, install_id, child_id, name, paired_at, version) VALUES ('old', 'i', 'juniper', 'Blue laptop', ?, '0.1.0')").run(Math.min(...ats));
++  const ids = ats.map((at) => {
++    const [id, files] = [randomUUID(), [randomUUID(), randomUUID()]];
++    const { page, source } = shown();
++    const sealed = seal.close(Buffer.from(JSON.stringify({ at: new Date(at).toISOString(), screens: [], otherAppInFront: false, windows: [{ pictured: true, source, page, picture: { id, takenAt: new Date(at).toISOString(), hasSmall: true } }] })), aboutMinute('old', 'm-' + id));
++    db.prepare('INSERT INTO minutes (laptop_id, id, child_id, at, received_at, sealed) VALUES (?, ?, ?, ?, ?, ?)').run('old', 'm-' + id, 'juniper', at, at, sealed);
++    db.prepare('INSERT INTO pictures (id, laptop_id, minute_id, child_id, at, full_file, small_file) VALUES (?, ?, ?, ?, ?, ?, ?)').run(id, 'old', 'm-' + id, 'juniper', at, files[0]!, files[1]!);
++    for (const [i, size] of ['full', 'small'].entries()) writeFileSync(join(dataDir, 'pictures', files[i]!), seal.close(pixels(size), `picture:${id}:${size}`));
++    return id;
++  });
++  db.close();
++  return { dataDir, key, ids };
++}
++
++test('a database made by 0.1.0 is taken over: old pictures go, the rest can be kept and locked, and an undone server refuses it', async () => {
++  const { dataDir, key, ids } = oldServerLeft([start - 8 * day, start - 6 * day, start - day]);
++  const home = await setUp({ dataDir, key });
++  const { call, get: open } = await home.parent();
++  expect(await Promise.all(ids.map(async (id) => (await open(picturePath(id, 'full'))).status))).toEqual([404, 200, 200]);
++  expect(pictureFiles(dataDir)).toHaveLength(4);
++  await call('keepPicture', keep(ids[1]!));
++  await call('lockPictures', { pictureIds: [ids[2]!] });
++  home.clock.now = start + 7 * day;
++  await home.family.cleanUp();
++  expect(pictureFiles(dataDir)).toHaveLength(4);
++  // Older servers know steps 1 and 2, and refuse a database with more: theirs is the clean-up that would delete these.
++  expect(get<{ user_version: number }>(look(home), 'PRAGMA user_version')!.user_version).toBeGreaterThan(2);
++});
++
++test('a server older than its database refuses to start, and deletes nothing', async () => {
++  const home = await setUp();
++  await (await home.laptop()).call('sendMinute', minuteAt(start));
++  await home.close();
++  const db = look(home);
++  const { user_version: step } = get<{ user_version: number }>(db, 'PRAGMA user_version')!;
++  db.exec(`PRAGMA user_version = ${step + 1}`); // As a later version leaves it. To that one, this is the old server.
++  await expect(setUp({ dataDir: home.dataDir, key: home.key, at: start + 400 * day })).rejects.toThrow('this server only knows');
++  expect(pictureFiles(home.dataDir)).toHaveLength(2);
++});
++
++test('a laptop cannot keep, let go or lock', async () => {
++  const home = await setUp();
++  const { child, id } = await halfAnHour(home);
++  await expect(child.call('keepPicture', keep(id(0)))).rejects.toEqual(failsAs('forbidden'));
++  await expect(child.call('letGo', { keepId: 'x' })).rejects.toEqual(failsAs('forbidden'));
++  await expect(child.call('lockPictures', { pictureIds: [id(0)] })).rejects.toEqual(failsAs('forbidden'));
++  await expect(home.as(null)('lockPictures', { pictureIds: [id(0)] })).rejects.toEqual(failsAs('unauthorised'));
++  await child.call('sendGaps', { gaps: [gap(start, start + minute)] });
++});
+diff --git a/server/test/process.test.ts b/server/test/process.test.ts
+--- a/server/test/process.test.ts
++++ b/server/test/process.test.ts
+@@ -70,6 +70,38 @@ test('the family program: pair, send, stop, start again, and remove a lost lapto
+   expect(await second.stop()).toBe(0);
+ });
+ 
++test('what is kept and locked away outlives the server being killed, and only the command on the server deletes it', async () => {
++  const env = familyEnv();
++  const now = Date.now();
++  const before = await setUp({ dataDir: env.LEFTAJAR_DATA_DIR, key: Buffer.from(env.LEFTAJAR_PICTURE_KEY!, 'base64'), at: now });
++  const child = await before.laptop();
++  const sent = [minuteAt(now - 30 * minute), minuteAt(now - 10 * minute)];
++  for (const one of sent) await child.call('sendMinute', one);
++  await before.close();
++  const idOf = (i: number): string => { const [w] = sent[i]!.windows; return w?.pictured ? w.picture.id : ''; };
++
++  const first = await run('family-main', env);
++  const signedIn = await fetch(first.origin + '/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Alex', passphrase }) });
++  const cookie = signedIn.headers.get('set-cookie')!.split(';')[0]!;
++  const parent = (origin: string) => createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
++  const { keepId } = await parent(first.origin)('keepPicture', { pictureId: idOf(0), note: 'Kept', reviewOn: null });
++  await parent(first.origin)('lockPictures', { pictureIds: [idOf(1)] });
++  first.signal('SIGKILL');
++
++  const second = await run('family-main', env);
++  expect((await parent(second.origin)('day', { childId: 'juniper', localDate: null })).kept!.map((k) => k.keepId)).toEqual([keepId]);
++  const line = admin(env.LEFTAJAR_DATA_DIR, ['locked']);
++  expect(line).toMatch(/juniper.*1 pictures {2}locked by Alex/);
++  expect(line).not.toMatch(/castles/i);
++  expect(() => admin(env.LEFTAJAR_DATA_DIR, ['delete-locked', keepId])).toThrow();
++  expect(pictureFiles(env.LEFTAJAR_DATA_DIR)).toHaveLength(4);
++  admin(env.LEFTAJAR_DATA_DIR, ['delete-locked', line.split('  ')[0]!]); // While the server runs.
++  expect(pictureFiles(env.LEFTAJAR_DATA_DIR)).toHaveLength(2);
++  expect(admin(env.LEFTAJAR_DATA_DIR, ['locked'])).toBe('');
++  expect((await parent(second.origin)('overview', {})).lockedAway).toEqual([]);
++  expect(await second.stop()).toBe(0);
++});
++
+ test('the family program deletes old pictures every hour by itself, with nobody asking and no restart', async () => {
+   const env = familyEnv();
+   const now = Date.now();
+diff --git a/server/test/stored/0.1.0.sql b/server/test/stored/0.1.0.sql
+new file mode 100644
+--- /dev/null
++++ b/server/test/stored/0.1.0.sql
+@@ -0,0 +1,30 @@
++-- The database as the 0.1.0 server makes it. A copy, so that a change in server/src/db.ts cannot change it too. Never edit it.
++CREATE TABLE key_check (one INTEGER PRIMARY KEY CHECK (one = 1), sealed BLOB NOT NULL) STRICT;
++CREATE TABLE laptops (
++  id TEXT PRIMARY KEY, install_id TEXT NOT NULL, child_id TEXT NOT NULL, name TEXT NOT NULL, token_hash TEXT UNIQUE,
++  paired_at INTEGER NOT NULL, removed_at INTEGER, version TEXT NOT NULL, last_heard_at INTEGER, last_picture_at INTEGER,
++  waiting INTEGER NOT NULL DEFAULT 0, pictures_failing INTEGER NOT NULL DEFAULT 0,
++  UNIQUE (install_id, child_id)
++) STRICT;
++CREATE TABLE codes (child_id TEXT PRIMARY KEY, code_hash TEXT NOT NULL UNIQUE, expires_at INTEGER NOT NULL) STRICT;
++CREATE TABLE minutes (
++  laptop_id TEXT NOT NULL REFERENCES laptops(id), id TEXT NOT NULL, child_id TEXT NOT NULL, at INTEGER NOT NULL,
++  received_at INTEGER NOT NULL, sealed BLOB NOT NULL, PRIMARY KEY (laptop_id, id)
++) STRICT;
++CREATE INDEX minutes_by_time ON minutes (child_id, at);
++CREATE TABLE pictures (
++  id TEXT PRIMARY KEY, laptop_id TEXT NOT NULL, minute_id TEXT NOT NULL, child_id TEXT NOT NULL, at INTEGER NOT NULL,
++  full_file TEXT NOT NULL, small_file TEXT, FOREIGN KEY (laptop_id, minute_id) REFERENCES minutes(laptop_id, id)
++) STRICT;
++CREATE INDEX pictures_by_minute ON pictures (laptop_id, minute_id);
++CREATE TABLE gaps (
++  laptop_id TEXT NOT NULL REFERENCES laptops(id), id TEXT NOT NULL, child_id TEXT NOT NULL, from_at INTEGER NOT NULL,
++  to_at INTEGER NOT NULL, reason TEXT NOT NULL, PRIMARY KEY (laptop_id, id)
++) STRICT;
++CREATE INDEX gaps_by_time ON gaps (child_id, to_at);
++CREATE TABLE sessions (token_hash TEXT PRIMARY KEY, parent TEXT NOT NULL, proof TEXT NOT NULL, expires_at INTEGER NOT NULL) STRICT;
++CREATE TABLE record (
++  seq INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, who_kind TEXT NOT NULL, who TEXT NOT NULL, did TEXT NOT NULL,
++  child_id TEXT, detail TEXT
++) STRICT;
++PRAGMA user_version = 1;

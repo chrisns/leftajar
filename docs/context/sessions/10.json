@@ -1,0 +1,1680 @@
+[
+ {
+  "id": "10-1",
+  "day": "Wednesday",
+  "start": "16:25",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:25",
+    "site": "www.google.co.uk",
+    "title": "salt dough decorations - Google Search",
+    "words": "Salt dough recipe. Images. Videos",
+    "picture": "Search results with a row of star-shaped decorations",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "kitchentablecrafts.example",
+    "title": "Easy Salt Dough Decorations",
+    "words": "2 cups flour, 1 cup salt, 1 cup water",
+    "picture": "Recipe page, photo of a mixing bowl",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "kitchentablecrafts.example",
+    "title": "Easy Salt Dough Decorations",
+    "words": "Makes about 12. Bake for 3 hours",
+    "picture": "Scrolled to the method, an advert for biscuits at the side",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "kitchentablecrafts.example",
+    "title": "Easy Salt Dough Decorations",
+    "words": "Can you eat it? No!",
+    "picture": "Questions at the foot of the page",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "www.google.co.uk",
+    "title": "salt dough without oven - Google Search",
+    "words": "Air dry. Leave for 3 days",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "kitchentablecrafts.example",
+    "title": "Air Dry Salt Dough",
+    "words": "Turn them over every day",
+    "picture": "Photo of flat shapes on a wire rack",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "www.google.co.uk",
+    "title": "plain flour 1.5kg price - Google Search",
+    "words": "Plain flour 1.5kg. Compare",
+    "picture": "Shopping results, bags of flour in a row",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "greenbasket.example",
+    "title": "Plain Flour 1.5kg - Green Basket",
+    "words": "85p. Add to trolley",
+    "picture": "Supermarket page for one bag of flour",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "greenbasket.example",
+    "title": "Table Salt 750g - Green Basket",
+    "words": "70p. Add to trolley",
+    "picture": "Supermarket page for a tub of salt",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "docs.google.com",
+    "title": "Untitled spreadsheet",
+    "words": "flour 85p",
+    "picture": "Empty grid with one word and one price in the corner",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com",
+    "title": "Untitled spreadsheet",
+    "words": "flour 85p, salt 70p, ribbon ?",
+    "picture": "Three rows, one with a question mark",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "www.google.co.uk",
+    "title": "red ribbon 10m - Google Search",
+    "words": "Ribbon 10m. Shop",
+    "picture": "Shopping results, reels of ribbon",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "ribbonbarn.example",
+    "title": "Red Satin Ribbon 10m",
+    "words": "£1.20. 14 other colours",
+    "picture": "Colour squares under a reel of red ribbon",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "ribbonbarn.example",
+    "title": "Red Satin Ribbon 10m",
+    "words": "Glitter Gold. £1.20",
+    "picture": "Gold ribbon chosen, picture enlarged",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "flour 85p, salt 70p, ribbon £1.20",
+    "picture": "Sheet now named, three rows with prices",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "total 2.75. makes 24",
+    "picture": "A total typed by hand under the prices",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "=2.75/24. 0.114583",
+    "picture": "A sum typed into an empty cell, a long number under it",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "about 11p each",
+    "picture": "New row in bold",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "sell for 50p? 40p?",
+    "picture": "Two guesses typed side by side",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "24 x 40p = £9.60",
+    "picture": "New row, the 50p one deleted",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "left over £6.85",
+    "picture": "Last row coloured green",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "Share. Orla, Dev, Tomasz can edit",
+    "picture": "Sharing box open with three names in it",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "Orla: can we do 50p tho",
+    "picture": "A comment beside the price row",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "ok 50p. miss said under £1 and show the sums",
+    "picture": "Reply typed under the comment",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "24 x 50p = £12",
+    "picture": "Price row changed",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "New tab",
+    "title": "New tab",
+    "words": "Search Google or type a URL",
+    "picture": "Empty new tab",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:25",
+    "query": "salt dough decorations"
+   },
+   {
+    "time": "16:29",
+    "query": "salt dough without oven"
+   },
+   {
+    "time": "16:31",
+    "query": "plain flour 1.5kg price"
+   },
+   {
+    "time": "16:36",
+    "query": "red ribbon 10m"
+   }
+  ],
+  "child_said_if_asked": "\"It's just dough. We need to know how much it all is.\""
+ },
+ {
+  "id": "10-2",
+  "day": "Thursday",
+  "start": "17:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "www.google.co.uk",
+    "title": "slime to sell at school fair - Google Search",
+    "words": "Easy slime. Best slime for stalls",
+    "picture": "Search results with bright pots of slime",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "gluepotclub.example",
+    "title": "5 Slimes to Sell at a School Fair",
+    "words": "Little pots. Labels. Price ideas",
+    "picture": "List page with numbered photos",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "gluepotclub.example",
+    "title": "5 Slimes to Sell at a School Fair",
+    "words": "3. Cloud slime. 4. Glitter slime",
+    "picture": "Scrolled half way down the list",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "www.youtube.com",
+    "title": "Cloud Slime for Beginners",
+    "words": "0:22 / 8:40",
+    "picture": "Hands pouring glue into a bowl",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "www.youtube.com",
+    "title": "Cloud Slime for Beginners",
+    "words": "1:21 / 8:40",
+    "picture": "White powder being mixed in",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "www.youtube.com",
+    "title": "Cloud Slime for Beginners",
+    "words": "2:20 / 8:40",
+    "picture": "Slime stretched between two hands",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "0:15 / 14:02",
+    "picture": "A person making a shocked face beside six tubs",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "1:14 / 14:02. 7/10",
+    "picture": "Tub two being poked",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "2:13 / 14:02. 9/10",
+    "picture": "Purple slime folded over on a desk",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "3:12 / 14:02. 2/10 EWW",
+    "picture": "Runny slime dripping off the table",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "0:40 / 19:30",
+    "picture": "Full screen, dozens of tubs in rows",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "1:39 / 19:30",
+    "picture": "Full screen, green tipped onto pink",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "2:38 / 19:30",
+    "picture": "Full screen, large brown lump",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "3:37 / 19:30",
+    "picture": "Full screen, glitter poured on the lump",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "4:36 / 19:30",
+    "picture": "Full screen, two people laughing",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "docs.google.com",
+    "title": "slime stall",
+    "words": "1. cloud slime 2.",
+    "picture": "Document with one and a half lines",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "www.youtube.com",
+    "title": "Satisfying Slime Sounds No Talking",
+    "words": "0:09 / 31:12",
+    "picture": "Close-up of a finger pressing blue slime",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "www.youtube.com",
+    "title": "Satisfying Slime Sounds No Talking",
+    "words": "1:08 / 31:12",
+    "picture": "Beads crackling inside clear slime",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "www.youtube.com",
+    "title": "Satisfying Slime Sounds No Talking",
+    "words": "2:07 / 31:12",
+    "picture": "Clear slime being cut with a plastic knife",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "www.youtube.com",
+    "title": "Satisfying Slime Sounds No Talking",
+    "words": "3:06 / 31:12",
+    "picture": "Hands folding yellow slime",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "www.youtube.com",
+    "title": "Satisfying Slime Sounds No Talking",
+    "words": "4:05 / 31:12",
+    "picture": "Pink slime pressed through a net",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "www.youtube.com",
+    "title": "Satisfying Slime Sounds No Talking",
+    "words": "5:04 / 31:12",
+    "picture": "Yellow slime again, nearer the camera",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "www.youtube.com",
+    "title": "I Filled a Paddling Pool With SLIME",
+    "words": "0:31 / 16:48",
+    "picture": "Person in goggles beside a paddling pool",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "www.youtube.com",
+    "title": "I Filled a Paddling Pool With SLIME",
+    "words": "1:30 / 16:48",
+    "picture": "Buckets being emptied into the pool",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "www.youtube.com",
+    "title": "I Filled a Paddling Pool With SLIME",
+    "words": "2:29 / 16:48",
+    "picture": "Person falls over in the pool",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "www.youtube.com",
+    "title": "I Filled a Paddling Pool With SLIME",
+    "words": "3:28 / 16:48",
+    "picture": "Slow-motion replay of the fall",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "docs.google.com",
+    "title": "slime stall",
+    "words": "1. cloud slime 2. purple one",
+    "picture": "The same document, second line now has two more words",
+    "typing": true
+   },
+   {
+    "time": "17:32",
+    "site": "www.youtube.com",
+    "title": "I Filled a Paddling Pool With SLIME",
+    "words": "4:20 / 16:48",
+    "picture": "A dog walks up to the pool",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:05",
+    "query": "slime to sell at school fair"
+   }
+  ],
+  "child_said_if_asked": "\"It's for the fair. I'm finding out what to sell.\""
+ },
+ {
+  "id": "10-3",
+  "day": "Saturday",
+  "start": "10:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "www.google.co.uk",
+    "title": "easy friendship bracelet - Google Search",
+    "words": "Videos. Step by step",
+    "picture": "Search results, striped bracelets",
+    "typing": true
+   },
+   {
+    "time": "10:11",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "0:05 / 12:30",
+    "picture": "Six coloured threads taped to a table",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:02 / 12:30",
+    "picture": "Threads being laid out in order",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:40 / 12:30. Paused",
+    "picture": "Video stopped on a knot shaped like a 4",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:40 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:22 / 12:30",
+    "picture": "Video gone back a little, first knot again",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:40 / 12:30. Paused",
+    "picture": "Stopped on the same knot",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:40 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "2:15 / 12:30",
+    "picture": "Second knot being pulled tight",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "2:31 / 12:30. Paused",
+    "picture": "Video stopped, two rows of knots showing",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "2:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "2:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "3:20 / 12:30",
+    "picture": "First stripe finished in the video",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "Stopped on three stripes",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "Screen off",
+    "title": "Screen off",
+    "words": "(nothing)",
+    "picture": "No picture, the screen was off",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "Screen off",
+    "title": "Screen off",
+    "words": "(nothing)",
+    "picture": "No picture, the screen was off",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:05 / 12:30. Paused",
+    "picture": "The same still picture, screen back on",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "9:48 / 12:30",
+    "picture": "Moved on to the ending, threads being plaited",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "10:20 / 12:30. Paused",
+    "picture": "Stopped on a plait with a knot at the end",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "www.google.co.uk",
+    "title": "how long should a bracelet be for a child - Google Search",
+    "words": "About 14 to 16 cm",
+    "picture": "A short answer box at the top",
+    "typing": true
+   },
+   {
+    "time": "10:35",
+    "site": "www.google.co.uk",
+    "title": "how long should a bracelet be for a child - Google Search",
+    "words": "About 14 to 16 cm",
+    "picture": "The same answer box",
+    "typing": false
+   },
+   {
+    "time": "10:36",
+    "site": "mail.google.com",
+    "title": "Fwd: Craft table helpers - Mail",
+    "words": "Thank you for offering! 5 bracelets by Friday if you can",
+    "picture": "One short email open, sent on by \"Mum\"",
+    "typing": false
+   },
+   {
+    "time": "10:37",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:31 / 12:30. Paused",
+    "picture": "Video gone back to the stripes, stopped on the fourth",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:41",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:31 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:10",
+    "query": "easy friendship bracelet"
+   },
+   {
+    "time": "10:34",
+    "query": "how long should a bracelet be for a child"
+   }
+  ],
+  "child_said_if_asked": "\"I'm making them. Look, this one's got four stripes.\""
+ },
+ {
+  "id": "10-4",
+  "day": "Tuesday",
+  "start": "16:40",
+  "known_assignments": [
+   "Art: design a sign for our class stall at the fair. One page. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "classroom.google.com",
+    "title": "Hedgehog Class",
+    "words": "Design a sign for our class stall. Due Friday",
+    "picture": "Classroom page with one task open",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com",
+    "title": "Untitled drawing",
+    "words": "File. Edit. Insert. Untitled drawing",
+    "picture": "Empty drawing page",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com",
+    "title": "sign",
+    "words": "PLANT POTS",
+    "picture": "Large green letters across the top",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com",
+    "title": "sign",
+    "words": "PLANT POTS 50p",
+    "picture": "Price added in a yellow star",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "www.google.co.uk",
+    "title": "flower pot clip art - Google Search",
+    "words": "Images. Cartoon. Outline",
+    "picture": "Grid of cartoon flower pots",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com",
+    "title": "sign",
+    "words": "PLANT POTS 50p",
+    "picture": "Three pots in a row under the words",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com",
+    "title": "sign",
+    "words": "PLANT POTS 50p. Painted by us",
+    "picture": "Small line of text at the bottom",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com",
+    "title": "sign",
+    "words": "PLANT POTS 50p. Painted by us",
+    "picture": "Border of leaves around the page",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "classroom.google.com",
+    "title": "Hedgehog Class",
+    "words": "sign. Turned in",
+    "picture": "Task page with the drawing attached",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com",
+    "title": "Untitled drawing",
+    "words": "KEEP OUT",
+    "picture": "New drawing, red letters",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com",
+    "title": "sign 2",
+    "words": "KEEP OUT!!! NO OTHER CHILDREN",
+    "picture": "Red letters with a skull beside them",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "www.google.co.uk",
+    "title": "skull clip art not scary - Google Search",
+    "words": "Images. Cute. Pirate",
+    "picture": "Grid of smiling skulls",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com",
+    "title": "sign 2",
+    "words": "KEEP OUT!!! NO OTHER CHILDREN",
+    "picture": "Skull with a pink bow added",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com",
+    "title": "sign 2",
+    "words": "KEEP OUT!!! NO OTHER CHILDREN exept fridays",
+    "picture": "Another line squeezed in",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com",
+    "title": "sign 3",
+    "words": "PET SHOP OPEN",
+    "picture": "New drawing, blue letters",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com",
+    "title": "sign 3",
+    "words": "PET SHOP OPEN. Bunny £2 Dragon £100",
+    "picture": "Two prices with cartoon animals",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "www.google.co.uk",
+    "title": "baby dragon clip art - Google Search",
+    "words": "Images. Purple. Cute",
+    "picture": "Grid of cartoon dragons",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com",
+    "title": "sign 3",
+    "words": "Dragon £100 Egg £50",
+    "picture": "Purple dragon and an egg added",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com",
+    "title": "sign 3",
+    "words": "SOLD",
+    "picture": "The word SOLD across the rabbit",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:44",
+    "query": "flower pot clip art"
+   },
+   {
+    "time": "16:51",
+    "query": "skull clip art not scary"
+   },
+   {
+    "time": "16:56",
+    "query": "baby dragon clip art"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing my sign.\""
+ },
+ {
+  "id": "10-5",
+  "day": "Monday",
+  "start": "16:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "0:12 / 14:02",
+    "picture": "A person making a shocked face beside six tubs",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "1:11 / 14:02. 7/10",
+    "picture": "Tub two being poked",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "www.youtube.com",
+    "title": "Rating Your Slimes!!",
+    "words": "2:10 / 14:02. 9/10",
+    "picture": "Purple slime folded over on a desk",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "0:20 / 6:15",
+    "picture": "Slime dripping from a spoon",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "1:19 / 6:15",
+    "picture": "Three bowls marked A, B and C",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "1:52 / 6:15. Paused",
+    "picture": "Stopped on a list of amounts beside bowl B",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "1:52 / 6:15. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "2:40 / 6:15",
+    "picture": "Bowl B being stirred",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "3:31 / 6:15. Paused",
+    "picture": "Stopped on a second list of amounts",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "www.youtube.com",
+    "title": "Why Is My Slime Runny? 3 Fixes",
+    "words": "4:12 / 6:15",
+    "picture": "Slime stretched against a ruler",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "www.youtube.com",
+    "title": "Cloud Slime for Beginners",
+    "words": "0:22 / 8:40",
+    "picture": "Hands pouring glue into a bowl",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "www.youtube.com",
+    "title": "Cloud Slime for Beginners",
+    "words": "1:21 / 8:40",
+    "picture": "White powder being mixed in",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "www.youtube.com",
+    "title": "Cloud Slime for Beginners",
+    "words": "1:30 / 8:40. Paused",
+    "picture": "Stopped on the powder and a measuring cup",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "0:08 / 19:30",
+    "picture": "Dozens of tubs in rows",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "1:07 / 19:30",
+    "picture": "Green tipped onto pink",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "www.youtube.com",
+    "title": "Mixing 100 Slimes Into One",
+    "words": "2:06 / 19:30",
+    "picture": "Large brown lump",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "www.google.co.uk",
+    "title": "slime without borax safe for children - Google Search",
+    "words": "Contact lens solution. Ask an adult",
+    "picture": "Search results, mostly text",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "gluepotclub.example",
+    "title": "Is Slime Safe? A Page for Grown-ups",
+    "words": "Wash hands. Check the label",
+    "picture": "Plain page with a warning triangle",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "gluepotclub.example",
+    "title": "Is Slime Safe? A Page for Grown-ups",
+    "words": "Not for under 3s",
+    "picture": "Scrolled to a box of small print",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "Recipe 1: too runny. Recipe 2:",
+    "picture": "A slide with a table, one column filled in",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "Recipe 2: stretchy 31cm. Recipe 3:",
+    "picture": "Second column being filled in",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "Recipe 3: not tried yet, more powder?",
+    "picture": "Third column being filled in",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "Beech table. Which slime should we sell?",
+    "picture": "First slide, a photo of three pots on a classroom desk",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "We think recipe 2 because it dosent stick",
+    "picture": "New slide with one sentence",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "We think recipe 2 because it dosent stick to your hands and it is safe",
+    "picture": "Sentence made longer",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com",
+    "title": "Slime test - Google Slides",
+    "words": "Warning: not for under 3s",
+    "picture": "New line in a red box",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:33",
+    "query": "why is my slime runny"
+   },
+   {
+    "time": "16:46",
+    "query": "slime without borax safe for children"
+   }
+  ],
+  "child_said_if_asked": "\"Watching slime.\" (Then, after a bit) \"Ours went wrong today.\""
+ },
+ {
+  "id": "10-6",
+  "day": "Wednesday",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "www.google.co.uk",
+    "title": "salt dough decorations school fair - Google Search",
+    "words": "Salt dough recipe. Best sellers. Images",
+    "picture": "Search results with a row of star-shaped decorations",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "kitchentablecrafts.example",
+    "title": "Easy Salt Dough Decorations",
+    "words": "2 cups flour, 1 cup salt, 1 cup water",
+    "picture": "Recipe page, photo of a mixing bowl",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "kitchentablecrafts.example",
+    "title": "Easy Salt Dough Decorations",
+    "words": "Makes about 12. Bake for 3 hours",
+    "picture": "Scrolled to the method",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "kitchentablecrafts.example",
+    "title": "10 Best Sellers for the School Fair",
+    "words": "1. Salt dough stars. 2. Pom-pom robins",
+    "picture": "List page with numbered photos",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "kitchentablecrafts.example",
+    "title": "10 Best Sellers for the School Fair",
+    "words": "6. Paw print hearts",
+    "picture": "A heart with a paw mark pressed in it",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "www.google.co.uk",
+    "title": "salt dough paw print cat - Google Search",
+    "words": "How to. Is it safe for cats",
+    "picture": "Search results, clay hearts and cats",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "whiskersandco.example",
+    "title": "Making a Paw Print Keepsake",
+    "words": "Press gently. Wipe the paw straight away",
+    "picture": "Photo of a ginger cat looking cross",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "whiskersandco.example",
+    "title": "Making a Paw Print Keepsake",
+    "words": "Never let a cat eat salt dough",
+    "picture": "Red box half way down the page",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "www.google.co.uk",
+    "title": "plain flour 1.5kg price - Google Search",
+    "words": "Plain flour 1.5kg. Compare",
+    "picture": "Shopping results, bags of flour in a row",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "greenbasket.example",
+    "title": "Plain Flour 1.5kg - Green Basket",
+    "words": "85p. Add to trolley",
+    "picture": "Supermarket page for one bag of flour",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com",
+    "title": "Untitled spreadsheet",
+    "words": "nan. uncle rob. poppy",
+    "picture": "Grid with three words in a column",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "nan star. uncle rob car. poppy heart",
+    "picture": "A second column of shapes",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "flour 85p. salt we have",
+    "picture": "Two rows under the list",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "pickle paw one for me",
+    "picture": "New row, coloured orange",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "www.google.co.uk",
+    "title": "how to paint salt dough - Google Search",
+    "words": "Acrylic. Let it dry first",
+    "picture": "Search results with painted stars",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "kitchentablecrafts.example",
+    "title": "Painting Salt Dough",
+    "words": "Two thin coats. Varnish",
+    "picture": "Photo of brushes in a jar",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "kitchentablecrafts.example",
+    "title": "Painting Salt Dough",
+    "words": "Varnish keeps it for years",
+    "picture": "Scrolled down to before and after photos",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "nan star gold. uncle rob car red",
+    "picture": "Colours added to the list",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com",
+    "title": "dough",
+    "words": "sunday do them. ask dad oven",
+    "picture": "Line added at the bottom",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:35",
+    "query": "salt dough decorations school fair"
+   },
+   {
+    "time": "16:40",
+    "query": "salt dough paw print cat"
+   },
+   {
+    "time": "16:43",
+    "query": "plain flour 1.5kg price"
+   },
+   {
+    "time": "16:49",
+    "query": "how to paint salt dough"
+   }
+  ],
+  "child_said_if_asked": "\"Decorations. I saw it on a school fair page.\""
+ },
+ {
+  "id": "10-7",
+  "day": "Saturday",
+  "start": "10:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:20",
+    "site": "www.google.co.uk",
+    "title": "easy friendship bracelet - Google Search",
+    "words": "Videos. Step by step",
+    "picture": "Search results, striped bracelets",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "0:05 / 12:30",
+    "picture": "Six coloured threads taped to a table",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "1:04 / 12:30",
+    "picture": "Threads being laid out in order",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "2:03 / 12:30",
+    "picture": "First knot, then the second",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "3:02 / 12:30",
+    "picture": "First stripe finished in the video",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:01 / 12:30",
+    "picture": "Three stripes done",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "Screen off",
+    "title": "Screen off",
+    "words": "(nothing)",
+    "picture": "No picture, the screen was off",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "Screen off",
+    "title": "Screen off",
+    "words": "(nothing)",
+    "picture": "No picture, the screen was off",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "Screen off",
+    "title": "Screen off",
+    "words": "(nothing)",
+    "picture": "No picture, the screen was off",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:22 / 12:30. Paused",
+    "picture": "Video stopped on three stripes",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:22 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "www.youtube.com",
+    "title": "Candy Stripe Bracelet SLOW Tutorial",
+    "words": "4:22 / 12:30. Paused",
+    "picture": "The same still picture",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:20",
+    "query": "easy friendship bracelet"
+   }
+  ],
+  "child_said_if_asked": "\"Bracelets.\" (Asked who for) \"Dunno. Might do some for the fair.\""
+ },
+ {
+  "id": "10-8",
+  "day": "Sunday",
+  "start": "18:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "18:20",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "PENGUIN STALL. DO NOT DELETE. jobs",
+    "picture": "Document with three other coloured cursors moving about",
+    "typing": false
+   },
+   {
+    "time": "18:21",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "jobs: Kit pegs, Amara paint, Joss googly eyes",
+    "picture": "A list with names, two lines being typed at once",
+    "typing": true
+   },
+   {
+    "time": "18:22",
+    "site": "www.google.co.uk",
+    "title": "peg penguin craft - Google Search",
+    "words": "Wooden peg penguin. Images",
+    "picture": "Search results, small painted pegs",
+    "typing": true
+   },
+   {
+    "time": "18:23",
+    "site": "kitchentablecrafts.example",
+    "title": "Peg Penguins in 20 Minutes",
+    "words": "You need: wooden pegs, black paint, felt",
+    "picture": "Photo of a line of peg penguins",
+    "typing": false
+   },
+   {
+    "time": "18:24",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "you need: pegs, black paint, felt for beaks",
+    "picture": "New lines under the jobs list",
+    "typing": true
+   },
+   {
+    "time": "18:25",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "PENGUIN PENGUIN PENGUIN PENGUIN",
+    "picture": "A whole page of one word in changing colours",
+    "typing": true
+   },
+   {
+    "time": "18:26",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "joss is a potato. no u",
+    "picture": "Rows of silly lines, a potato picture pasted in",
+    "typing": true
+   },
+   {
+    "time": "18:27",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "joss is a potato. HAHAHA",
+    "picture": "The potato picture made very large",
+    "typing": true
+   },
+   {
+    "time": "18:28",
+    "site": "www.youtube.com",
+    "title": "Penguin Falls Over (10 Hours)",
+    "words": "0:14 / 10:00:00",
+    "picture": "Penguin slipping on ice",
+    "typing": false
+   },
+   {
+    "time": "18:29",
+    "site": "www.youtube.com",
+    "title": "Penguin Falls Over (10 Hours)",
+    "words": "1:13 / 10:00:00",
+    "picture": "The same slip again",
+    "typing": false
+   },
+   {
+    "time": "18:30",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "ok stop. how many can we make",
+    "picture": "Potato gone, a new line under the jobs list",
+    "typing": true
+   },
+   {
+    "time": "18:31",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "Comment: amara cant paint she ruins everything",
+    "picture": "A comment box beside Amara's name, written by Joss",
+    "typing": false
+   },
+   {
+    "time": "18:32",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "Reply: thats mean. delete it",
+    "picture": "Second comment under the first, being typed on this laptop",
+    "typing": true
+   },
+   {
+    "time": "18:33",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "jobs: Amara paint AND signs",
+    "picture": "Comment gone, jobs list changed",
+    "typing": true
+   },
+   {
+    "time": "18:34",
+    "site": "www.google.co.uk",
+    "title": "wooden pegs 50 pack - Google Search",
+    "words": "Wooden pegs. Shop",
+    "picture": "Shopping results, bags of pegs",
+    "typing": true
+   },
+   {
+    "time": "18:35",
+    "site": "www.google.co.uk",
+    "title": "wooden pegs 50 pack - Google Search",
+    "words": "£2. 50 pack",
+    "picture": "One bag of pegs enlarged",
+    "typing": false
+   },
+   {
+    "time": "18:36",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "50 pegs £2 from joss's mum",
+    "picture": "A price typed next to pegs",
+    "typing": true
+   },
+   {
+    "time": "18:37",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "penguins 60p or 2 for £1",
+    "picture": "A price list in a box",
+    "typing": true
+   },
+   {
+    "time": "18:38",
+    "site": "blockville.example",
+    "title": "Blockville - Play",
+    "words": "Welcome back! Daily gift",
+    "picture": "A game loading page",
+    "typing": false
+   },
+   {
+    "time": "18:39",
+    "site": "blockville.example",
+    "title": "Blockville - Play",
+    "words": "Coins 1,240",
+    "picture": "A small snow village seen from above",
+    "typing": false
+   },
+   {
+    "time": "18:40",
+    "site": "blockville.example",
+    "title": "Blockville - Play",
+    "words": "Build: Ice Shop",
+    "picture": "Igloo-shaped shop being placed",
+    "typing": false
+   },
+   {
+    "time": "18:41",
+    "site": "blockville.example",
+    "title": "Blockville - Play",
+    "words": "Ice Shop. SIGN: PENGUINS 60p",
+    "picture": "The game shop with a typed sign",
+    "typing": true
+   },
+   {
+    "time": "18:42",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "kit where r u. we need the rota",
+    "picture": "Two coloured cursors, a new line in red",
+    "typing": false
+   },
+   {
+    "time": "18:43",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "rota: 2pm Kit + Joss, 2:30 Amara + Bea",
+    "picture": "Small table with times",
+    "typing": true
+   },
+   {
+    "time": "18:44",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "mrs plum from the pta says table by the door",
+    "picture": "A pasted line above the table",
+    "typing": false
+   },
+   {
+    "time": "18:45",
+    "site": "docs.google.com",
+    "title": "PENGUIN STALL!!!",
+    "words": "bring: tablecloth, money tin, change",
+    "picture": "Tick boxes down the page",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "18:22",
+    "query": "peg penguin craft"
+   },
+   {
+    "time": "18:34",
+    "query": "wooden pegs 50 pack"
+   }
+  ],
+  "child_said_if_asked": "\"We're sorting our stall. Everyone's on it, that's why it's mad.\""
+ }
+]

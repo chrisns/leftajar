@@ -1,0 +1,17 @@
+[[279, 'sharing 1'], [910738, 'ended'], [952772, 'NotAllowedError: Permission denied'], [1013859, 'sharing 1']]
++50s 772 ms after 22292
++110s 1772 ms after 22240
++170s 1772 ms after 44842
++230s 1771 ms after 35042
++290s 1772 ms after 26942
++350s 1772 ms after 17782
++410s 1773 ms after 39260
++470s 1772 ms after 41490
++530s 1772 ms after 27822
++590s 1771 ms after 16748
++650s 1772 ms after 24990
++710s 1772 ms after 37826
++770s 1772 ms after 13330
++830s 1771 ms after 27996
++890s 1778 ms after 45082
++1010s 3859 ms after 22526

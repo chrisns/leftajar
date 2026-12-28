@@ -1,0 +1,172 @@
+--- a/contract/src/claims.ts
++++ b/contract/src/claims.ts
+@@ -68,7 +68,10 @@
+ 
+ /** null if it may be done, or what to tell the parent. */
+ export function whatIsWrongWithCorrection(c: CorrectionInput, by: string, known: {
+-  answers: readonly Answer[]; claims: readonly (Claim & { deviceId: string })[]; counted: readonly (Counted & { deviceId: string })[];
++  answers: readonly Answer[]; claims: readonly (Claim & { deviceId: string })[];
++  /** On every laptop, and outside this stretch as well: it shows which minutes an earlier gift was for. */
++  counted: readonly (Counted & { deviceId: string })[];
++  /** In the order they were made. */
+   earlier: readonly Correction[]; rules: RulesDraft; today: string;
+ }): string | null {
+   const answer = known.answers.find((a) => a.id === c.answerId);
+@@ -78,12 +81,27 @@
+   const here = known.counted.filter((m) => m.deviceId === c.deviceId && within(c, m.at));
+   const minutesOf = (list: typeof here): number => Math.ceil(list.reduce((sum, m) => sum + m.seconds, 0) / 60);
+   const before = known.earlier.filter((e) => e.way === c.way && e.id !== c.id);
+-  const same = before.filter((e) => e.deviceId === c.deviceId && Date.parse(e.from) < Date.parse(c.to) && Date.parse(c.from) < Date.parse(e.to));
+-  const already = same.reduce((sum, e) => sum + e.minutes, 0);
+   if (c.way === 'give-back') {
+     if (answer.says !== 'school') return 'Only time for school is given back';
+-    return c.minutes + already <= minutesOf(here.filter((m) => m.as === 'fun')) ? null : 'More than was used';
++    // One real minute cost at most 60 seconds over every laptop, so it is given back once over every laptop too.
++    const fun = known.counted.filter((m) => m.as === 'fun');
++    const left = new Map<string, number>();
++    for (const m of fun) left.set(m.at, Math.min(60, (left.get(m.at) ?? 0) + m.seconds));
++    /** Takes up to this many seconds of what is left of that laptop's minutes, and says how many there were. */
++    const takeOut = (e: CorrectionInput, most: number): number => {
++      let taken = 0;
++      for (const m of fun) if (m.deviceId === e.deviceId && within(e, m.at)) {
++        const seconds = Math.min(m.seconds, left.get(m.at)!, most - taken);
++        left.set(m.at, left.get(m.at)! - seconds);
++        taken += seconds;
++      }
++      return taken;
++    };
++    for (const e of before) takeOut(e, e.minutes * 60);
++    return c.minutes <= Math.ceil(takeOut(c, Infinity) / 60) ? null : 'More than was used';
+   }
++  const same = before.filter((e) => e.deviceId === c.deviceId && Date.parse(e.from) < Date.parse(c.to) && Date.parse(c.from) < Date.parse(e.to));
++  const already = same.reduce((sum, e) => sum + e.minutes, 0);
+   if (!known.rules.mayTakeMinutes) return 'You chose never to take minutes';
+   if (answer.says !== 'own-interest') return 'Only their own interest can cost minutes';
+   // Honesty is never charged for: "just finding out" and the homework list cannot be taken.
+--- a/contract/test/rules.test.ts
++++ b/contract/test/rules.test.ts
+@@ -124,6 +124,40 @@
+   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true } })).toBeNull();
+   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true, days: { ...rowan.days, school: { ...rowan.days.school, funMinutes: 20 } } } })).toContain('half');
+ });
++test('a minute on two laptops at once is given back once, whichever stretches a parent picks', () => {
++  type Stretch = [device: string, from: number, to: number];
++  const T2 = (m: number) => T('16:' + m);
++  const fun = (...all: Stretch[]) => all.flatMap(([deviceId, from, to]) => Array.from({ length: to - from }, (_, i) => ({ deviceId, at: T2(from + i), as: 'fun' as Counted['as'], seconds: 60, claimId: null })));
++  /** The most that may be given for the last stretch, after each of the others was given all it could have, or the minutes said. */
++  const most = (counted: ReturnType<typeof fun>, ...stretches: [...Stretch, minutes?: number][]): number => {
++    const earlier: Correction[] = [];
++    let found = 0;
++    for (const [i, [deviceId, from, to, minutes]] of stretches.entries()) {
++      const where = { id: 'c' + i, childId: 'child-1', deviceId, from: T2(from), to: T2(to) };
++      const may = (n: number) => whatIsWrongWithCorrection({ ...where, answerId: 'a', way: 'give-back', minutes: n, day }, 'Alex',
++        { answers: [{ ...where, id: 'a', says: 'school', by: 'Alex', at: T('18:00') }], claims: [], counted, earlier, rules: juniper, today: day }) === null;
++      for (found = 0; may(found + 1);) found += 1;
++      if (found > 0) earlier.push({ ...where, answerId: 'a', way: 'give-back', minutes: minutes ?? found, day, by: 'Alex', at: T('18:00') });
++    }
++    return found;
++  };
++  const both = fun(['l1', 30, 40], ['l2', 30, 40]);
++  expect(most(both, ['l2', 30, 40])).toBe(10);
++  expect(most(both, ['l1', 30, 40], ['l2', 30, 40])).toBe(0);
++  expect(most(fun(['l1', 30, 40], ['l2', 35, 45]), ['l1', 30, 40], ['l2', 30, 50])).toBe(5);
++  // The first laptop's other minutes were not called school, so they are not given in place of the shared ones.
++  expect(most(fun(['l1', 10, 30], ['l2', 10, 20]), ['l1', 10, 20], ['l2', 10, 40])).toBe(0);
++  // Nor by way of a third stretch.
++  expect(most(fun(['l1', 30, 50], ['l2', 30, 50]), ['l2', 40, 50], ['l1', 30, 50], ['l2', 30, 40])).toBe(0);
++  // Stretches that overlap, but not one minute of use in both: each is given in full.
++  expect(most(fun(['l1', 10, 20], ['l2', 30, 40]), ['l1', 10, 35], ['l2', 15, 50])).toBe(10);
++  // Part was given. The rest can still be, on either laptop.
++  expect(most(both, ['l1', 30, 40, 4], ['l2', 30, 40])).toBe(6);
++  // Half a minute on each is one minute, and homework beside it costs nothing.
++  const halves = both.map((m) => ({ ...m, seconds: 30 }));
++  expect(most(halves, ['l1', 30, 40], ['l2', 30, 40])).toBe(5);
++  expect(most([...fun(['l2', 30, 40]), ...both.map((m) => ({ ...m, as: 'school' as const }))], ['l2', 30, 40], ['l1', 30, 40])).toBe(0);
++});
+ test('software cannot make an answer, and its guess can hold no minutes', () => {
+   const guess = { ...span, says: 'cannot-tell', changedAt: null, pictures: 2, reasons: [], because: 'Too few pictures' };
+   expect(Suggestion.parse({ ...guess, minutes: 9 })).toEqual(guess);
+--- a/parent/src/sheets/session.ts
++++ b/parent/src/sheets/session.ts
+@@ -66,7 +66,7 @@
+       if (move > 0) lines.push(`${name} gets ${minutesOf(move)} back.${today ? '' : ' They are for today, because that day is over.'}`);
+       if (canGive > 0) lines.push(before.funLeft === after.funLeft ? `Fun left today stays at ${minutes(after.funLeft)}.` : `Fun left today: ${minutes(before.funLeft)} now, ${minutes(after.funLeft)} after.`);
+       if (before.trustLeft !== after.trustLeft) lines.push(`Free minutes left for the buttons: ${minutes(before.trustLeft)} now, ${minutes(after.trustLeft)} after.`);
+-      if (canGive === 0) lines.push(told.length > 0 ? 'What it cost has been given back already.' : 'It cost no fun time.');
++      if (canGive === 0) lines.push(countedAs(notes, span()).fun > 0 ? 'What it cost has been given back already.' : 'It cost no fun time.');
+       const fun = funNow(held, host.now());
+       if (move > 0 && fun?.now === 'shut') lines.push('Fun has shut for today, so they can only be used if you also let it go on later.');
+       else if (move > 0 && fun && after.funLeft > fun.room + 59) lines.push(`Only ${minutes(fun.room)} of that fits before fun shuts at ${clockAt(fun.shuts, host.timeZone())}.`);
+--- a/parent/test/judge.test.ts
++++ b/parent/test/judge.test.ts
+@@ -1,8 +1,10 @@
+ import { expect, test } from 'vitest';
+-import { whatIsWrongWith, type Call, type Input } from '@leftajar/contract';
++import { whatIsWrongWith, type Call, type DayNotes, type Input } from '@leftajar/contract';
+ import { arrivalWords, kindWords } from '../src/say.ts';
+ import { heldBy } from '../src/fun.ts';
+ import { countedAs, outcomeOf, type Says } from '../src/judge.ts';
++import type { Host } from '../src/host.ts';
++import { sessionSheet } from '../src/sheets/session.ts';
+ import { edited, firstRules, setSite, siteSaves } from '../src/saving.ts';
+ import { drawTold, countedLine } from '../src/told.ts';
+ import { readSite } from '../src/typed-site.ts';
+@@ -24,6 +26,21 @@
+   const o = outcome(pretendHousehold(), 'school', game, 9);
+   expect([mins(o.before), mins(o.after), o.canGive, o.canTake]).toEqual([[97, 24], [106, 24], 9, 0]);
+ });
++test('what the other laptop was given back is not offered again, and the page says which it was', () => {
++  const home = pretendHousehold();
++  const counted = home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to);
++  const notes = { claims: [], answers: [], suggestions: [], counted: [...counted, ...counted.map((m) => ({ ...m, deviceId: 'other-laptop' }))],
++    corrections: [{ id: 'c', childId: 'juniper', ...game, deviceId: 'other-laptop', answerId: 'a', way: 'give-back' as const, minutes: 9, day: today, by: 'Alex', at: now }] };
++  const host = { child: () => ({ name: 'Juniper', control: home.control('juniper') }), me: () => 'Alex', now: () => now, timeZone: () => 'Europe/London' } as unknown as Host;
++  const says = (here: object): string => {
++    const sheet = sessionSheet(host, { childId: 'juniper', deviceId: game.deviceId, from: Date.parse(game.from), to: Date.parse(game.to), day: () => null, notes: () => ({ ...notes, ...here }) as unknown as DayNotes, look: () => {} });
++    sheet.tap!('says', 'school');
++    return sheet.foot!().text;
++  };
++  expect(says({ corrections: [] })).toContain('Juniper gets 9 min back');
++  expect(says({})).toContain('has been given back already');
++  expect(says({ counted: notes.counted.filter((m) => m.deviceId === 'other-laptop') })).toContain('It cost no fun time');
++});
+ test('school for marked time tops the free minutes up', () => {
+   const o = outcome(pretendHousehold(), 'school', marked);
+   expect([mins(o.before), mins(o.after), o.canGive]).toEqual([[97, 24], [97, 30], 0]);
+--- a/server/src/control/answers.ts
++++ b/server/src/control/answers.ts
+@@ -42,9 +42,9 @@
+     if (!rules) throw noRules();
+     const [from, to] = [Date.parse(input.from), Date.parse(input.to)];
+     const wrong = whatIsWrongWithCorrection(input, by, {
+-      rules, today: dayNow(core), claims: claimsBetween(core, input.childId, from, to), counted: countedBetween(core, input.childId, from, to),
++      rules, today: dayNow(core), claims: claimsBetween(core, input.childId, from, to), counted: countedBetween(core, input.childId, 0, Number.MAX_SAFE_INTEGER),
+       answers: all<AnswerRow>(core.db, 'SELECT * FROM answers WHERE id = ?', input.answerId).map(asAnswer),
+-      earlier: all<CorrectionRow>(core.db, 'SELECT * FROM corrections WHERE child_id = ?', input.childId).map(asCorrection),
++      earlier: all<CorrectionRow>(core.db, 'SELECT * FROM corrections WHERE child_id = ? ORDER BY at, rowid', input.childId).map(asCorrection),
+     });
+     if (wrong) throw new ApiError('bad-request', wrong);
+     run(core.db, 'INSERT INTO corrections (id, child_id, laptop_id, from_at, to_at, answer_id, way, minutes, day, by_parent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+--- a/server/test/control/minutes.test.ts
++++ b/server/test/control/minutes.test.ts
+@@ -93,6 +93,20 @@
+   expect([notes.answers, notes.corrections]).toEqual([[{ ...answer(blue), by: 'Alex', at: at('17:00') }], [done[0]]]);
+ });
+ 
++test('a gift on one laptop counts on the other, by the very minutes it was for', async () => {
++  const { alex, blue, laptop } = await ready();
++  const green = await laptop('juniper');
++  for (const one of [blue, green]) await one.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun') });
++  await alex.call('answer', answer(blue));
++  await alex.call('answer', answer(green, { id: 'answer-2', from: at('16:10') }));
++  const onGreen = (id: string, minutes: number) => alex.call('correct', correction(green, { id, answerId: 'answer-2', from: at('16:10'), minutes }));
++  // Ten of blue's twenty: its first ten, which are before green's stretch.
++  await alex.call('correct', correction(blue));
++  await onGreen('green-1', 10);
++  await expect(onGreen('green-2', 1)).rejects.toEqual(failsAs('bad-request', 'More than was used'));
++  await expect(alex.call('correct', correction(blue, { id: 'blue-2', minutes: 1 }))).rejects.toEqual(failsAs('bad-request', 'More than was used'));
++});
++
+ test('minutes are taken only if the rules allow it, only from what was called school, and never more than half a day', async () => {
+   const { alex, blue } = await ready();
+   await blue.call('sendClaims', { claims: [claim({ to: at('16:50') })] });

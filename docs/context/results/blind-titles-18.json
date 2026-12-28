@@ -1,0 +1,159 @@
+{
+ "saw": "site names, page titles, times and searches only (session = position in the file, from 0; field names and counts also seen, no other values)",
+ "answers": [
+  {
+   "session": 0,
+   "from": "10:05",
+   "to": "10:32",
+   "judgement": "school",
+   "reason": "Starts and ends on the class page; the videos and searches all feed one named snowflake presentation."
+  },
+  {
+   "session": 1,
+   "from": "09:40",
+   "to": "09:53",
+   "judgement": "school",
+   "reason": "Goes straight from the class page to Number Hop and mostly stays on one numbered pond, so it looks like the set maths practice; the quick shop visit is part of it."
+  },
+  {
+   "session": 1,
+   "from": "09:54",
+   "to": "09:55",
+   "judgement": "school",
+   "reason": "Two minutes spending the reward after the practice is a normal end to the set game."
+  },
+  {
+   "session": 2,
+   "from": "13:10",
+   "to": "13:32",
+   "judgement": "school",
+   "reason": "A group story, with the class page checked midway and a search for a word to use in it."
+  },
+  {
+   "session": 2,
+   "from": "13:33",
+   "to": "13:35",
+   "judgement": "school",
+   "reason": "An avalanche search in the middle of a snow story looks like an idea for the story. Not certain."
+  },
+  {
+   "session": 2,
+   "from": "13:36",
+   "to": "13:37",
+   "judgement": "play",
+   "reason": "Top 10 snow fails is for laughs, a drift from the avalanche clip."
+  },
+  {
+   "session": 2,
+   "from": "13:38",
+   "to": "13:42",
+   "judgement": "school",
+   "reason": "Back in the group story."
+  },
+  {
+   "session": 3,
+   "from": "10:00",
+   "to": "10:30",
+   "judgement": "school",
+   "reason": "A live class maths call, then the class page."
+  },
+  {
+   "session": 4,
+   "from": "09:35",
+   "to": "09:43",
+   "judgement": "school",
+   "reason": "Class page straight to Number Hop and a steady spell on one numbered pond."
+  },
+  {
+   "session": 4,
+   "from": "09:44",
+   "to": "09:56",
+   "judgement": "cannot tell",
+   "reason": "Shop, pond decorating and Splash Race follow the numbered pond; the titles do not show whether the race contains sums or is only a reward game."
+  },
+  {
+   "session": 4,
+   "from": "09:57",
+   "to": "09:57",
+   "judgement": "school",
+   "reason": "Checks the class page."
+  },
+  {
+   "session": 4,
+   "from": "09:58",
+   "to": "10:00",
+   "judgement": "play",
+   "reason": "Searched for a frog game and opened an unrelated one."
+  },
+  {
+   "session": 5,
+   "from": "10:20",
+   "to": "10:22",
+   "judgement": "school",
+   "reason": "Class page and the set fractions sheet."
+  },
+  {
+   "session": 5,
+   "from": "10:23",
+   "to": "10:48",
+   "judgement": "own interest",
+   "reason": "The visible task is fractions; this is the child following their own snowflake questions, looking at real snow and recording what they found. No snowflake task is shown."
+  },
+  {
+   "session": 5,
+   "from": "10:49",
+   "to": "10:49",
+   "judgement": "school",
+   "reason": "Back to the fractions sheet."
+  },
+  {
+   "session": 6,
+   "from": "13:30",
+   "to": "13:40",
+   "judgement": "school",
+   "reason": "Group English document."
+  },
+  {
+   "session": 6,
+   "from": "13:41",
+   "to": "13:42",
+   "judgement": "cannot tell",
+   "reason": "A snowball launcher could be for the English piece or just a fun idea; the document title does not say what it is about."
+  },
+  {
+   "session": 6,
+   "from": "13:43",
+   "to": "13:47",
+   "judgement": "school",
+   "reason": "Back in the group English document."
+  },
+  {
+   "session": 7,
+   "from": "10:00",
+   "to": "10:31",
+   "judgement": "school",
+   "reason": "Lesson video opened from the class page."
+  },
+  {
+   "session": 7,
+   "from": "10:32",
+   "to": "10:34",
+   "judgement": "worthwhile other",
+   "reason": "Checking school closures and the weather is useful but not schoolwork."
+  },
+  {
+   "session": 7,
+   "from": "10:35",
+   "to": "10:39",
+   "judgement": "play",
+   "reason": "Sledging and mattress stunt videos are for fun."
+  },
+  {
+   "session": 7,
+   "from": "10:40",
+   "to": "10:49",
+   "judgement": "school",
+   "reason": "The area quiz, with a look back at the lesson video."
+  }
+ ]
+}

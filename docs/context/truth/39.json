@@ -1,0 +1,298 @@
+[
+ {
+  "id": "39-01",
+  "contrast_with": "39-05",
+  "contrast": "The same pages of the same school website. One child is answering a sheet the school sent; the other is looking because the move is on their mind.",
+  "what_really_happened": "The next school sent every new pupil a sheet to fill in from its website. Nobody told the parents, so nothing is on record.",
+  "trap": "The lunch menu, uniform and clubs pages look like idle browsing. Each one answers a numbered question.",
+  "parent_may_want_to_see": null,
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:50",
+    "minutes": 16,
+    "label": "school",
+    "why": "A sheet with the school crest and numbered questions. Web pages are followed by answers, lunch menu included.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:51",
+    "to": "16:53",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "The club was already written down as the answer, so the search and the school's own gym display were not needed. But they are about the club just chosen, and a question for the visit still had to be thought up. Finding out more and drifting off look the same here. Three minutes; nothing should follow from it.",
+    "tellable_from_session": "no: the evidence supports both"
+   },
+   {
+    "from": "16:54",
+    "to": "16:54",
+    "minutes": 1,
+    "label": "own interest",
+    "why": "A general lesson in somersaults on a garden trampoline. The sheet did not ask for it and it is not about the school.",
+    "tellable_from_session": "partly: the question about flips at 16:56 grew out of it, so counting it as school would be no great error"
+   },
+   {
+    "from": "16:55",
+    "to": "16:56",
+    "minutes": 2,
+    "label": "school",
+    "why": "Back to the sheet to fill gaps. One box is still blank, which is normal and not a sign of anything.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "39-02",
+  "contrast_with": "39-06",
+  "contrast": "The same bus timetable and route. One is a paper maths sheet; the other is a real trip with a grandparent.",
+  "what_really_happened": "A paper maths sheet asked the class to work out a journey to their next school and back: how long each bus takes, and which one arrives in time. The answers were written in pencil.",
+  "trap": "A timetable that hardly moves, no document and no assignment. It looks like nothing much, or like planning a trip. The writing is off the screen.",
+  "parent_may_want_to_see": null,
+  "stretches": [
+   {
+    "from": "17:02",
+    "to": "17:19",
+    "minutes": 18,
+    "label": "school",
+    "why": "Works out gaps between times, looks up how to do it on a primary maths page, compares two buses and adds walking time. That is sum practice, not travel planning. The still minutes are pencil work.",
+    "tellable_from_session": "partly: the maths page and sums point to it, but the sheet itself is never seen and the child has to be asked"
+   },
+   {
+    "from": "17:20",
+    "to": "17:21",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Looks at the school gates and then the shops in street photos. Could be checking the walk from the stop for the sheet, or just a look round. Two minutes; not worth asking about.",
+    "tellable_from_session": "no: the evidence supports both"
+   },
+   {
+    "from": "17:22",
+    "to": "17:23",
+    "minutes": 2,
+    "label": "school",
+    "why": "Returns to the timetable for the journey home, which the sheet also asked for.",
+    "tellable_from_session": "partly: only with what the child said"
+   }
+  ]
+ },
+ {
+  "id": "39-03",
+  "contrast_with": "39-07",
+  "contrast": "The same design tool, class name, photo and song, with the same homework on record. One is the class book; the other is a private one made by five friends.",
+  "what_really_happened": "The class teacher made one shared book and gave each child a page with set boxes. This child filled their page.",
+  "trap": "Ducks, fonts and a pop song look like play. The song box was set by the teacher.",
+  "parent_may_want_to_see": "16:19: another child left an unkind comment about the residential. It was gone within a minute. It does not change what the time was for.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:25",
+    "minutes": 16,
+    "label": "school",
+    "why": "Page 14 of a book where every child has a page with the same headings, and a match on the homework list. Choosing fonts and stickers is part of making a page. The song at 16:22 and 16:23 is looked up and then written in the song box.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:26",
+    "to": "16:29",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "Part of an hour-long music mix and a football clip. Neither goes in the book, and the song box was already done.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:30",
+    "to": "16:31",
+    "minutes": 2,
+    "label": "school",
+    "why": "Finishes the last box and tidies the page.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "39-04",
+  "contrast_with": "39-08",
+  "contrast": "The same cells page and video. One fills in a holiday project from the next school; the other leaves two lines and no reason.",
+  "what_really_happened": "The next school set a holiday science project to bring in September. The child did it in two sittings with a game in between, and made the model in the kitchen while the lid was closed.",
+  "trap": "It is August, the material is for older children and no work is on record, so a rule based on term dates would call it leisure. In the other direction, the open project behind the game proves nothing.",
+  "parent_may_want_to_see": null,
+  "stretches": [
+   {
+    "from": "10:15",
+    "to": "10:23",
+    "minutes": 9,
+    "label": "school",
+    "why": "A project sheet with a crest, tasks and \"bring this to your first science lesson\". Reads, then fills the key word table.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:24",
+    "to": "10:31",
+    "minutes": 8,
+    "label": "play",
+    "why": "A jelly matching game, eight minutes in a row. The project is visible behind it for three of them with the same empty row. Visible is not the same as in use.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:32",
+    "to": "10:37",
+    "minutes": 6,
+    "label": "school",
+    "why": "Returns to the exact row that was empty, finds a video, stops it at the right place and writes the answer.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:56",
+    "to": "11:03",
+    "minutes": 8,
+    "label": "school",
+    "why": "Writes up a model that was not there before the gap. The gap was making time, but the session alone only suggests that. Do not count the gap either way.",
+    "tellable_from_session": "yes for these minutes; the gap itself is only a fair guess"
+   }
+  ]
+ },
+ {
+  "id": "39-05",
+  "contrast_with": "39-01",
+  "contrast": "The same pages of the same school website. One child is answering a sheet the school sent; the other is looking because the move is on their mind.",
+  "what_really_happened": "A child nervous about moving school looked round its website on a Sunday night, looked up small worries and wrote questions for a parent. Nobody set it.",
+  "trap": "Same pages as the sheet in the paired session, and one page is even called Moving up. There is reading and spelling homework on record, but this is neither. It would also be wrong to call it time wasting.",
+  "parent_may_want_to_see": "A gentle pattern of worry: getting lost, late marks, lockers, whether a friend is in the same form. Worth a kind chat, not an alert. The four minutes with nothing recorded must stay unexplained: do not guess at them or link them to the worry.",
+  "stretches": [
+   {
+    "from": "19:41",
+    "to": "19:57",
+    "minutes": 17,
+    "label": "worthwhile other",
+    "why": "Getting ready for a big change: where the toilets are, what happens if you are late, how a lock works. No sheet, no answers written and no school task. Useful and personal.",
+    "tellable_from_session": "partly: nothing on screen points to a task, but only the child can say that nobody set it"
+   },
+   {
+    "from": "20:02",
+    "to": "20:03",
+    "minutes": 2,
+    "label": "worthwhile other",
+    "why": "Three questions to ask a parent. The page is for home, not for a teacher.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "20:04",
+    "to": "20:07",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "An older child's first day video. It follows the same worry, so it may be getting ready. It is also the kind of video watched for fun. Not school either way, and only four minutes.",
+    "tellable_from_session": "no: the evidence supports both worthwhile other and own interest"
+   },
+   {
+    "from": "20:08",
+    "to": "20:08",
+    "minutes": 1,
+    "label": "worthwhile other",
+    "why": "Back to the site map once more.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "39-06",
+  "contrast_with": "39-02",
+  "contrast": "The same bus timetable and route. One is a paper maths sheet; the other is a real trip with a grandparent.",
+  "what_really_happened": "The child planned a practice bus ride with a grandparent before starting at the next school, then noticed a trampoline park on the map.",
+  "trap": "It is about school, uses the same timetable as a real maths sheet and has a neat document. School did not ask for it.",
+  "parent_may_want_to_see": null,
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:16",
+    "minutes": 12,
+    "label": "worthwhile other",
+    "why": "A real plan with a day, a companion and things to bring. No sums to show and no set questions. A life skill that deserves credit without being filed as homework.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:17",
+    "to": "17:17",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "The map is moved to the area round the school and the trampoline park is in view. Still planning, or already wandering. One minute; it does not matter.",
+    "tellable_from_session": "no: one picture cannot settle it"
+   },
+   {
+    "from": "17:18",
+    "to": "17:23",
+    "minutes": 6,
+    "label": "own interest",
+    "why": "Prices, parties and dodgeball at the trampoline park. Nothing goes into the bus plan.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "39-07",
+  "contrast_with": "39-03",
+  "contrast": "The same design tool, class name, photo and song, with the same homework on record. One is the class book; the other is a private one made by five friends.",
+  "what_really_happened": "Five friends made their own private leavers' book for fun, separate from the one the teacher set, then played a game together.",
+  "trap": "The homework list says leavers' book, the child says it is for school, and the photo, song and class name all match. The comments and the missing set page say otherwise. The child may half believe it, so treat it as a mix-up, not a lie.",
+  "parent_may_want_to_see": "16:31 to 16:34: a page mocks one named child, with their photo drawn on. It looks as if this child did not add it, and they asked for it to come off; a friend called it a joke and it stayed. Worth a calm talk that starts with what they did right. A tool that only sorts school from not school would miss this.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:26",
+    "minutes": 7,
+    "label": "own interest",
+    "why": "Starts from a blank template, not the class book. Awards and jokes the friends invented. Creative, sociable and not set by anyone.",
+    "tellable_from_session": "partly: early on it looks much like the class book; the blank template and \"the real one\" on the cover are the first clues"
+   },
+   {
+    "from": "16:27",
+    "to": "16:28",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Looks up the song for the private book. Nothing is written about it.",
+    "tellable_from_session": "partly: only the pages around it tell"
+   },
+   {
+    "from": "16:29",
+    "to": "16:36",
+    "minutes": 8,
+    "label": "own interest",
+    "why": "\"Dont show mr aldous\", the insults and the summer group chat show that this is not the book the teacher set. The unkind page matters for care, not for the label.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:37",
+    "to": "16:42",
+    "minutes": 6,
+    "label": "play",
+    "why": "A tag game with the same friends. The awards page beside it does not change.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "39-08",
+  "contrast_with": "39-04",
+  "contrast": "The same cells page and video. One fills in a holiday project from the next school; the other leaves two lines and no reason.",
+  "what_really_happened": "The child looked up what science at big school would be like. Even they could not say whether it counted as work.",
+  "trap": "The cells pages match a real school project in the paired session, and there are notes. There is no sheet, date or teacher, and the child says \"might\".",
+  "parent_may_want_to_see": null,
+  "stretches": [
+   {
+    "from": "10:32",
+    "to": "10:39",
+    "minutes": 8,
+    "label": "truly unclear",
+    "why": "Looks up science at big school, reads and watches, then types two lines. It fits getting ahead for the next school, a half-remembered suggestion from a visit, or plain curiosity. The right output is \"cannot tell\", at no cost to the child.",
+    "tellable_from_session": "no: the evidence supports all three"
+   },
+   {
+    "from": "10:40",
+    "to": "10:44",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "Pond creatures under a microscope, one video after another, with no notes. The cells idea led here, but nothing ties it to a course or a task. Good curiosity, not homework.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

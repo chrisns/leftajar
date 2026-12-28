@@ -1,0 +1,28 @@
+--- a/parent/src/words.ts
++++ b/parent/src/words.ts
+@@ -29,8 +29,8 @@
+   'It leaves out help pages like Childline, bank pages, and pages where you type a password. It does not say which one it was.',
+   'Pictures miss a lot, so please tell a grown-up if something is wrong.',
+   keptDays === null ? 'The pictures are kept for a while and then go.' : `The pictures are kept for ${count(keptDays, 'day')}. Then they go.`,
+-  'It counts the minutes you spend on fun. Homework does not use them up. It does not count or note help pages.',
+-  'When your fun time is gone, or it is late, fun pages shut. You are told before. Help pages never shut.',
++  'If there are limits, it counts the minutes you spend on fun. Homework does not use them up. It does not count or note help pages.',
++  'If there are limits, fun pages shut when your fun time is gone or it is late. You are told before. Help pages never shut.',
+ ];
+ 
+ /** When the page itself breaks. Leaving the last thing up would look like a quiet day. */
+--- a/parent/test/judge.test.ts
++++ b/parent/test/judge.test.ts
+@@ -96,6 +96,12 @@
+   for (const bad of ['volcanoes', 'http://192.168.0.1/', 'javascript:alert(1)', 'chrome://settings', 'a b.com', 'file:///etc']) expect(words(bad), bad).toBe('no');
+   for (const help of ['childline.org.uk', 'https://www.childline.org.uk/get-support']) expect(words(help), help).toBe('help');
+ });
++// The setup page reads this list out before anybody can know of limits, so it must be true with and without them.
++test('the child is told that fun is counted and shut only if there are limits', () => {
++  const lines = notice(7).filter((line) => /\bfun\b/i.test(line));
++  expect(lines).toHaveLength(2);
++  for (const line of lines) expect(line).toMatch(/^If there are limits, /);
++});
+ test('words: no dashes, no locks, and too old is never waiting', () => {
+   const dashes = [0x2013, 0x2014].map((c) => String.fromCharCode(c));
+   const all = [...Object.values(kindWords).flatMap((k) => [k.short, k.long]), ...(['waiting', 'done', 'cannot', 'too-late', 'laptop-too-old'] as const).map(arrivalWords), ...notice(7)];

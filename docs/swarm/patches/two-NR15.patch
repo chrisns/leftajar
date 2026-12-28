@@ -1,0 +1,13 @@
+diff --color -urN -x node_modules -x dist -x build base/contract/test/rules.test.ts NR15/contract/test/rules.test.ts
+--- base/contract/test/rules.test.ts	2026-12-22
++++ NR15/contract/test/rules.test.ts	2026-12-23
+@@ -29,6 +29,9 @@
+   expect(rulesFor([next, juniper], '2026-12-08')?.version).toBe(1);
+   expect(rulesFor([next, juniper], '2026-12-09')?.version).toBe(2);
+   expect(rulesFor([], '2026-12-08')).toBeNull();
++  // Saved last, for today: it still beats the one that was waiting for tomorrow.
++  const last = { ...juniper, version: 3, startsOn: '2026-12-08' };
++  expect(rulesFor([next, last], '2026-12-09')?.version).toBe(3);
+ });
+ 
+ test('the closest site wins, and tricks with the address do not work', () => {

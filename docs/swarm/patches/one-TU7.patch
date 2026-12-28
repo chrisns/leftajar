@@ -1,0 +1,360 @@
+--- a/contract/src/views.ts	2026-12-22
++++ b/contract/src/views.ts	2026-12-22
+@@ -27,5 +27,7 @@
+ export const Overview = z.object({
+   serverTime: Instant, newestVersion: Version.nullable(),
+   children: z.array(z.object({ childId: Id, name: ShortText, laptops: z.array(LaptopView) })),
++  /** Soon there will be no room for pictures. Left out by an older server. */
++  homeNearlyFull: z.boolean().optional(),
+ });
+ export type Overview = z.infer<typeof Overview>;
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-22
+@@ -158,6 +158,7 @@
+   const shown = views[0];
+   return html`<main>
+     ${lost && html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${clock(overview.serverTime, zone)}. <button data-do="again">Try again</button></p>`}
++    ${overview.homeNearlyFull && html`<p class="alarm">The computer at home is nearly full. Pictures may stop. Whoever looks after it should make room.</p>`}
+     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
+     <div class="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+--- a/parent/test/browser.ts	2026-12-22
++++ b/parent/test/browser.ts	2026-12-22
+@@ -268,6 +268,40 @@
+   const fetched = home.calls.filter((c) => c.startsWith('picture')).length - before;
+   assert.ok(fetched <= 2, fetched + ' pictures fetched again');
+ });
++await check('midnight passes with the page open: the evening goes to Yesterday and nothing is lost', { before: (home) => { home.overview.serverTime = '2026-12-22T23:58:00Z'; } }, async (page, home) => {
++  const juniper = page.getByRole('region', { name: 'Juniper now' });
++  await page.clock.install();
++  await page.reload();
++  await page.getByRole('navigation', { name: 'Day' }).waitFor();
++  const [laptop] = home.days.juniper![today]!;
++  laptop!.minutes.push(...minutes('23:57', 1, ['race']));
++  home.days.juniper!['2026-12-23'] = [{ ...laptop!, minutes: [], gaps: [] }];
++  for (let i = 1; i <= 5; i += 1) { // 23:59 to 00:03, with nobody touching the page
++    home.overview.serverTime = new Date(Date.parse('2026-12-22T23:58:00Z') + i * 60_000).toISOString();
++    for (const child of home.overview.children) child.laptops[0]!.lastHeardAt = '2026-12-22T23:58:30Z';
++    if (i < 2) laptop!.minutes.push(...minutes('23:58', 1, ['film']));
++    await page.clock.runFor(60_000);
++    if (i < 2) await juniper.getByText('23:58').waitFor();
++    else await juniper.getByText('No pictures yet today').waitFor();
++    await page.getByRole('heading', { name: 'Today', exact: true }).waitFor();
++  }
++  await juniper.getByText('Last heard from 4 min ago').waitFor();
++  await day(page, 'Juniper').getByText('No pictures yet today.').waitFor();
++  assert.equal(await day(page, 'Juniper').locator('.frame').count(), 0);
++  await button(page, 'Day before').click();
++  await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
++  await day(page, 'Juniper').getByText('16:08').first().waitFor();
++  const evening = await day(page, 'Juniper').locator('.frame time').allInnerTexts();
++  assert.deepEqual(evening.filter((time) => time > '23').sort(), ['23:57', '23:58']);
++  await audit(page);
++});
++await check('home is nearly full: said, and only then', {}, async (page, home) => {
++  assert.equal(await page.getByText(/nearly full/).count(), 0);
++  Object.assign(home.overview, { homeNearlyFull: true });
++  await button(page, 'Day before').click();
++  await page.getByText('The computer at home is nearly full. Pictures may stop. Whoever looks after it should make room.').waitFor();
++  await audit(page);
++});
+ await check('home is out of reach, then back', { expect: /502|HTTP 502/ }, async (page, home) => {
+   home.down = true;
+   await button(page, 'Day before').click();
+--- a/parent/test/clock-change.test.ts	1970-01-01
++++ b/parent/test/clock-change.test.ts	2026-12-22
+@@ -0,0 +1,18 @@
++import { expect, test } from 'vitest';
++import { DayView } from '@leftajar/contract';
++import { dateBar, drawDay } from '../src/day.ts';
++import { minutes, timeZone } from './household.ts';
++
++// Row U20 of docs/swarm/TEST-PLAN.md. The server's half is in server/test/clock-change.test.ts.
++test('the night the clocks go back: one strip on Sunday, 01:59 and then the second 01:00', () => {
++  const sunday = '2027-10-31';
++  const day = DayView.parse({ childName: 'Juniper', localDate: sunday, today: sunday, days: [sunday], timeZone, keptDays: 7,
++    laptops: [{ deviceId: 'one', name: 'One', minutes: minutes('00:58', 4, ['doc'], sunday), gaps: [] }] });
++  const { text } = drawDay(day, { owner: 'x', showAll: true });
++  expect([...text.matchAll(/<time>([\d:]+)/g)].map((m) => m[1])).toEqual(['01:58', '01:59', '01:00', '01:01']);
++  expect(text.match(/class="strip"/g)).toHaveLength(1);
++  expect(text).not.toContain('class="break"');
++  expect(text).toContain('4 pictures');
++  const later = { ...day, today: '2027-11-02' };
++  expect(dateBar([later], later).text).toContain('Sunday 31 October');
++});
+--- a/parent/test/household.ts	2026-12-22
++++ b/parent/test/household.ts	2026-12-22
+@@ -89,8 +89,9 @@
+     const child = home.overview.children.find((c) => c.childId === childId);
+     if (!child) throw new ApiError('not-found', 'No such child');
+     const kept = home.days[childId] ?? {};
+-    const date = wanted ?? localDate(now, timeZone);
+-    return { childName: child.name, localDate: date, today, timeZone: home.timeZone, keptDays: 7, days: Object.keys(kept).sort().reverse(), laptops: kept[date] ?? [] };
++    const itsToday = localDate(home.overview.serverTime, timeZone);
++    const date = wanted ?? itsToday;
++    return { childName: child.name, localDate: date, today: itsToday, timeZone: home.timeZone, keptDays: 7, days: Object.keys(kept).sort().reverse(), laptops: kept[date] ?? [] };
+   };
+   const notHere = async (): Promise<never> => { throw new Error('The pages never make this call'); };
+   const api = createFetchHandler({
+--- a/release/src/check-package.ts	2026-12-22
++++ b/release/src/check-package.ts	2026-12-22
+@@ -31,6 +31,16 @@
+ };
+ 
+ /**
++ * All the manifest may ask for. Add to it by hand, with a reason: Chrome gives an extension installed by policy whatever
++ * it asks for, and shows nobody. Look at "blocked_permissions" in INSTALL.md at the same time.
++ */
++const agreed = {
++  parts: ['manifest_version', 'name', 'description', 'version', 'minimum_chrome_version', 'update_url', 'background', 'action', 'icons', 'permissions', 'host_permissions', 'storage'],
++  permissions: ['alarms', 'idle', 'scripting', 'storage', 'system.display', 'tabs', 'unlimitedStorage', 'webNavigation'],
++  host_permissions: ['<all_urls>'],
++};
++
++/**
+  * What stops this package going out to the public, or an empty list. Pass it the files read back from the signed
+  * package. A name or secret is never repeated in a message, only where it was found.
+  */
+@@ -41,6 +51,10 @@
+   if (manifest.version !== version) problems.push(`manifest.json says ${manifest.version}, not ${version}`);
+   if (manifest['update_url'] !== manifestUpdateUrl) problems.push('update_url in manifest.json is not the agreed one');
+   if ('key' in manifest) problems.push('manifest.json must not hold a key: the signature gives the ID');
++  for (const part of Object.keys(manifest)) if (part !== 'key' && !agreed.parts.includes(part)) problems.push(`manifest.json has ${part}, which nobody agreed`);
++  for (const part of ['permissions', 'host_permissions'] as const) {
++    for (const name of [manifest[part] ?? []].flat().map(String)) if (!agreed[part].includes(name)) problems.push(`manifest.json asks for ${name}, which nobody agreed`);
++  }
+   for (const name of filesNamedBy(manifest)) if (!files.has(name)) problems.push(`manifest.json names ${name}, which is not in the package`);
+ 
+   const host = new URL(hidden.baseAddress).hostname;
+--- a/release/src/records.ts	2026-12-22
++++ b/release/src/records.ts	2026-12-22
+@@ -71,7 +71,7 @@
+       return { baseAddress: null, extensionId: null, releases: [], channels: {} };
+     }
+     const history = readHistory(path);
+-    if (history.baseAddress !== null && history.baseAddress !== settings.baseAddress) throw new Error('baseAddress was fixed at the first release and cannot change: every policy points to it');
++    if (history.baseAddress !== null && history.baseAddress !== settings.baseAddress) throw new Error('baseAddress was fixed at the first release, because every policy points to it. To move it on purpose, change it in history.json as well');
+     if (history.extensionId !== null && history.extensionId !== settings.extensionId) throw new Error('extensionId was fixed at the first release and cannot change');
+     return history;
+   }
+--- a/release/test/release.test.ts	2026-12-22
++++ b/release/test/release.test.ts	2026-12-22
+@@ -356,6 +356,43 @@
+   });
+ });
+ 
++// Row U21 of docs/swarm/TEST-PLAN.md. The locked key has its own tests, in guard.test.ts.
++describe('asked for on purpose, or by accident', () => {
++  test('a release that newly asks for cookies is refused, and changes nothing', async () => {
++    const work = new Fake();
++    work.extra = { permissions: ['tabs', 'scripting'] };
++    await release(home, work, 'patch');
++    const before = everything();
++    work.extra = { permissions: ['tabs', 'scripting', 'cookies'] };
++    await expect((async () => release(home, work, 'patch'))()).rejects.toThrow('manifest.json asks for cookies, which nobody agreed');
++    expect([everything() === before, work.at]).toEqual([true, '0.1.0']);
++    expect([inChannel('trial').version, readdirSync(join(home, 'kept'))]).toEqual(['0.1.0', ['leftajar-0.1.0.crx']]);
++  });
++
++  test('the address can be moved, in both files, and the next release has a higher number', async () => {
++    const work = new Fake();
++    await release(home, work, 'patch');
++    promote(home, 'child-1');
++    const crx = text('staged/trial/leftajar-0.1.0.crx');
++    const baseAddress = 'https://elsewhere.example';
++    setSettings({ baseAddress });
++    const before = everything();
++    expect(() => restage(home)).toThrow('To move it on purpose, change it in history.json as well');
++    expect(everything()).toBe(before);
++
++    writeFileSync(join(home, 'history.json'), JSON.stringify({ ...JSON.parse(text('history.json')), baseAddress }));
++    expect(restage(home).failed).toEqual([]);
++    for (const channel of ['trial', 'child-1']) {
++      expect(text(`staged/${channel}/update.xml`)).toContain(`codebase="${baseAddress}/update/${channel}/leftajar-0.1.0.crx"`);
++      expect(text(`staged/${channel}/leftajar-0.1.0.crx`)).toBe(crx); // the same package, so no laptop is asked to change
++    }
++    work.code = 'console.log("after the move")';
++    expect((await release(home, work, 'patch')).release.version).toBe('0.1.1');
++    expect(text('staged/trial/update.xml')).toContain(`codebase="${baseAddress}/update/trial/leftajar-0.1.1.crx" version="0.1.1"`);
++    expect(inChannel('child-1').version).toBe('0.1.0');
++  });
++});
++
+ test('the check before a release includes the ones in a real browser', () => {
+   const { scripts } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { scripts: Record<string, string> };
+   expect(scripts['browser']).toContain('extension');
+--- a/server/src/db.ts	2026-12-22
++++ b/server/src/db.ts	2026-12-22
+@@ -59,7 +59,8 @@
+     db.exec('COMMIT');
+     return result;
+   } catch (error) {
+-    db.exec('ROLLBACK');
++    // When the disk is full SQLite has already rolled back, and this fails. The first error is the one to report.
++    try { db.exec('ROLLBACK'); } catch { /* Nothing left to undo. */ }
+     throw error;
+   }
+ }
+--- a/server/src/handlers.ts	2026-12-22
++++ b/server/src/handlers.ts	2026-12-22
+@@ -1,3 +1,4 @@
++import { statfs } from 'node:fs/promises';
+ import { ApiError, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
+ import { iso, keptSince, record, type Core } from './core.ts';
+ import { dayView } from './day-view.ts';
+@@ -28,6 +29,7 @@
+     overview: async () => ({
+       serverTime: iso(core.now()), newestVersion: await newestVersion(null),
+       children: core.household.children.map(({ childId, name }) => ({ childId, name, laptops: laptopViews(core, childId) })),
++      homeNearlyFull: await nearlyFull(core),
+     }),
+     makePairingCode: async ({ childId }, { caller }) => makeCode(core, caller.name, childId),
+     async day({ childId, localDate }, { caller }) {
+@@ -39,6 +41,9 @@
+     async signOut(_, { request, replyHeaders }) { signIn.end(request, replyHeaders); return {}; },
+   };
+ }
++
++/** Under a tenth free. At a twentieth Kubernetes stops us, and may delete our image. A disk that will not say must not shut the page. */
++const nearlyFull = (core: Core): Promise<boolean> => statfs(core.pictureDir).then(({ bavail, blocks }) => bavail / blocks < 0.1, () => false);
+ 
+ const whoIs = (caller: Caller): { kind: Caller['kind']; name: string } =>
+   ({ kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId });
+--- a/server/src/serve.ts	2026-12-22
++++ b/server/src/serve.ts	2026-12-22
+@@ -1,11 +1,13 @@
+ import { createHttpServer } from './http.ts';
+ import type { Listen } from './settings.ts';
+ 
+-/** No message text: an error from a parser can quote the page it choked on. */
++/** No message text: an error from a parser can quote the page it choked on. SQLite's number and its fixed words for it are safe. */
+ export function logError(error: unknown): void {
+   const known = error instanceof Error ? error : new Error('unknown');
+   const frames = (known.stack ?? '').split('\n').filter((line) => /^\s+at /.test(line)).slice(0, 8).join('\n');
+-  console.error(`Internal error: ${known.name} ${(known as NodeJS.ErrnoException).code ?? ''}\n${frames}`);
++  const { code, errcode, errstr } = known as NodeJS.ErrnoException & { errcode?: number; errstr?: string };
++  const fault = errcode === undefined ? '' : ` ${errcode} ${errstr}`;
++  console.error(`Internal error: ${known.name} ${code ?? ''}${fault}\n${frames}`);
+ }
+ /** For our own words, which name no page and no person. */
+ export const logProblem = (message: string): void => { console.error('Problem: ' + message); };
+--- a/server/test/clock-change.test.ts	1970-01-01
++++ b/server/test/clock-change.test.ts	2026-12-22
+@@ -0,0 +1,38 @@
++import { expect, test } from 'vitest';
++import { minuteAt, setUp } from './helpers.ts';
++
++// Row U20 of docs/swarm/TEST-PLAN.md.
++const at = (text: string): number => Date.parse(text);
++
++test('the night the clocks go back: 01:59 and the second 01:00 are both on Sunday, in order, with no gap', async () => {
++  const { laptop, parent, clock } = await setUp({ at: at('2027-10-31T00:59:00Z') });
++  const child = await laptop();
++  // The later one arrives first, as it may after a time offline.
++  clock.now = at('2027-10-31T01:01:00Z');
++  await child.call('sendMinute', minuteAt(at('2027-10-31T01:00:00Z')));
++  await child.call('sendMinute', minuteAt(at('2027-10-31T00:59:00Z')));
++  const { call } = await parent();
++  const day = await call('day', { childId: 'juniper', localDate: null });
++  expect([day.localDate, day.today, day.days]).toEqual(['2027-10-31', '2027-10-31', ['2027-10-31']]);
++  expect(day.laptops.map((l) => [l.minutes.map((m) => m.at), l.gaps])).toEqual([[['2027-10-31T00:59:00.000Z', '2027-10-31T01:00:00.000Z'], []]]);
++  expect(await child.call('myDay', { localDate: '2027-10-31' })).toEqual(day);
++});
++
++test('midnight: the evening moves to yesterday whole, and today starts empty', async () => {
++  const { laptop, parent, clock } = await setUp({ at: at('2026-12-08T23:55:00Z') });
++  const child = await laptop();
++  const evening = ['23:55', '23:56', '23:57', '23:58', '23:59'].map((time) => new Date(at(`2026-12-08T${time}:00Z`)).toISOString());
++  const { call } = await parent();
++  const seen = async (localDate: string | null) => {
++    const day = await call('day', { childId: 'juniper', localDate });
++    return [day.localDate, day.today, day.laptops.flatMap((l) => l.minutes.map((m) => m.at))];
++  };
++  for (const time of evening) await child.call('sendMinute', minuteAt(clock.now = at(time)));
++  clock.now = at('2026-12-08T23:59:59.999Z');
++  expect(await seen(null)).toEqual(['2026-12-08', '2026-12-08', evening]);
++  clock.now += 1;
++  expect(await seen(null)).toEqual(['2026-12-09', '2026-12-09', []]);
++  clock.now = at('2026-12-09T00:03:00Z');
++  expect(await seen(null)).toEqual(['2026-12-09', '2026-12-09', []]);
++  expect(await seen('2026-12-08')).toEqual(['2026-12-08', '2026-12-09', evening]);
++});
+--- a/server/test/full-disk.test.ts	1970-01-01
++++ b/server/test/full-disk.test.ts	2026-12-22
+@@ -0,0 +1,51 @@
++import { DatabaseSync } from 'node:sqlite';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { logError } from '../src/serve.ts';
++import { beat, minute, minuteAt, pictureFiles, setUp, start } from './helpers.ts';
++
++const plainly = DatabaseSync.prototype.exec;
++
++// Row U19 of docs/swarm/TEST-PLAN.md. The database really is full here: SQLite is told it may not grow.
++test('a full database: the log says 13, nothing is half kept, and all goes on as soon as there is room', async () => {
++  const databases: DatabaseSync[] = [];
++  const exec = vi.spyOn(DatabaseSync.prototype, 'exec').mockImplementation(function (this: DatabaseSync, sql: string) {
++    if (sql.includes('journal_mode')) databases.push(this);
++    return plainly.call(this, sql);
++  });
++  onTestFinished(() => { exec.mockRestore(); });
++  const { laptop, clock, dataDir, onInternalError } = await setUp();
++  const child = await laptop();
++  await child.call('sendMinute', minuteAt(start));
++  const [database] = databases;
++  const mostPages = (pages: number): void => { database!.prepare('PRAGMA max_page_count = ' + pages).get(); };
++
++  mostPages(1); // SQLite takes this as "no bigger than now". There may still be room inside.
++  let sent = 1;
++  let refused: ReturnType<typeof minuteAt> | null = null;
++  while (!refused && sent < 200) {
++    const next = minuteAt(start + sent * minute);
++    clock.now = start + sent * minute;
++    await child.call('sendMinute', next).then(() => { sent += 1; }, (error: unknown) => {
++      expect(error).toMatchObject({ code: 'internal' }); // so the laptop keeps it and sends it again
++      refused = next;
++    });
++  }
++  expect(refused).not.toBeNull();
++
++  const printed = vi.spyOn(console, 'error').mockImplementation(() => undefined);
++  onTestFinished(() => { printed.mockRestore(); });
++  for (const [error] of onInternalError.mock.calls) logError(error);
++  onInternalError.mockClear();
++  expect(printed.mock.calls.map(([line]) => String(line).split('\n')[0])).toEqual(['Internal error: Error ERR_SQLITE_ERROR 13 database or disk is full']);
++
++  // Still full: the very next request is answered, and no picture is left without its minute.
++  const seen = async () => (await child.call('myDay', { localDate: null })).laptops[0]!.minutes.map((m) => m.id);
++  await child.call('heartbeat', beat());
++  expect(pictureFiles(dataDir)).toHaveLength(sent * 2);
++
++  mostPages(1_000_000);
++  expect(await seen()).toHaveLength(sent);
++  await child.call('sendMinute', refused!);
++  expect((await seen()).at(-1)).toBe(refused!['id']);
++  expect(pictureFiles(dataDir)).toHaveLength(sent * 2 + 2);
++});
+--- a/server/test/nearly-full.test.ts	1970-01-01
++++ b/server/test/nearly-full.test.ts	2026-12-22
+@@ -0,0 +1,22 @@
++import type * as Files from 'node:fs/promises';
++import { statfs } from 'node:fs/promises';
++import { join } from 'node:path';
++import { expect, test, vi } from 'vitest';
++import { setUp } from './helpers.ts';
++
++// Never the real disk of whoever runs this, which may itself be nearly full.
++vi.mock('node:fs/promises', async (original) => ({ ...await original<typeof Files>(), statfs: vi.fn() }));
++
++test('a parent is told when the disk with the pictures has under a tenth free', async () => {
++  const { parent, dataDir } = await setUp();
++  const { call } = await parent();
++  const free = async (bavail: number): Promise<unknown> => {
++    // bfree also counts room that only the system may use, so it must not be what is looked at.
++    vi.mocked(statfs).mockResolvedValue({ blocks: 1000, bavail, bfree: 500 } as never);
++    return (await call('overview', {})).homeNearlyFull;
++  };
++  expect([await free(110), await free(100), await free(90)]).toEqual([false, false, true]);
++  expect(statfs).toHaveBeenLastCalledWith(join(dataDir, 'pictures'));
++  vi.mocked(statfs).mockRejectedValue(new Error('ENOSYS')); // The page must still open.
++  expect((await call('overview', {})).homeNearlyFull).toBe(false);
++});

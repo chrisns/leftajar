@@ -1,0 +1,453 @@
+diff -ruN base/parent/README.md T10_1/parent/README.md
+--- base/parent/README.md	2026-12-23
++++ T10_1/parent/README.md	2026-12-23
+@@ -26,5 +26,5 @@
+ ## Rules
+ 
+ - Both pages take their words for a gap from `src/words.ts`. Every page left out gets the same ones, in a strip, in a break and inside a minute.
+-- Pictures are joined by page address and time, never because they look alike. Every one can be reached.
++- Pictures are joined by page address and title, never because they look alike. Every one can be reached.
+ - Times are the household's, and "now" is the server's. The phone's clock is used only to count how long ago that was.
+diff -ruN base/parent/src/child-page.ts T10_1/parent/src/child-page.ts
+--- base/parent/src/child-page.ts	2026-12-23
++++ T10_1/parent/src/child-page.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import { ApiError, type Call, type DayView } from '@leftajar/contract';
+-import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
++import { dateBar, drawDay, drawKey } from './day.ts';
+ import { html, show } from './html.ts';
+ import { createPictures, type LoadPicture } from './pictures.ts';
+ import { createViewer } from './viewer.ts';
+@@ -74,7 +74,6 @@
+     if (!pressed) return;
+     switch (pressed.dataset.do) {
+       case 'open': if (day) viewer.open(day, pressed.dataset.where!.split('/')[1]!, pressed.dataset.stop!); break;
+-      case 'find': findInStrip(pressed); break;
+       case 'more': showAll = true; draw(); break;
+       case 'date': date = pressed.dataset.date || null; showAll = false; void refresh(); break;
+       case 'again': void refresh(); break;
+diff -ruN base/parent/src/day.ts T10_1/parent/src/day.ts
+--- base/parent/src/day.ts	2026-12-23
++++ T10_1/parent/src/day.ts	2026-12-23
+@@ -31,14 +31,13 @@
+   const others = sites.length - 3;
+   return html`<section class="strip" data-key="${row.key}" aria-label="From ${clock(iso(row.from), timeZone)}">
+     <h4>${clock(iso(row.from), timeZone)} to ${clock(iso(row.to), timeZone)}<small>${count(row.pictures, 'picture')}</small></h4>
+-    <p class="sites">${sites.slice(0, 3).map(({ site, minutes }) => (sites.length === 1 ? html`<span>${site} <small>${minutes} min</small></span>`
+-      : html`<button data-do="find" data-site="${site}" aria-label="Find ${site} in this strip"><span>${site}</span> <small>${minutes} min</small></button>`))}${others > 0 && html`<span>and ${others} more</span>`}</p>
++    <p class="sites">${sites.slice(0, 3).map(({ site, minutes }) => html`<span>${site} <small>${minutes} min</small></span>`)}${others > 0 && html`<span>and ${others} more</span>`}</p>
+     ${sites.length > 0 && row.several > 0 && html`<p class="several">More than one page was on screen for ${row.several} min. The times above count only the one in front.</p>`}
+-    <div class="film" tabindex="-1">${row.groups.map((group) => drawGroup(group, timeZone, where))}</div></section>`;
++    <div class="film">${row.groups.map((group) => drawGroup(group, timeZone, where))}</div></section>`;
+ }
+ 
+ function drawGroup(group: Group, timeZone: string, where: string): Html {
+-  return html`<div class="group${group.page ? '' : ' gap'}" data-key="${group.key}" data-site="${group.page && siteOf(group.page.url)}">
++  return html`<div class="group${group.page ? '' : ' gap'}" data-key="${group.key}">
+     <p class="page">${group.page && html`<b>${group.page.title || siteOf(group.page.url)}</b>`}</p>
+     <div class="frames">${group.stops.map((stop) => drawFrame(stop, timeZone, where))}</div></div>`;
+ }
+@@ -70,18 +69,6 @@
+   const [before, after] = [all[at - 1], all[at + 1]];
+   return html`<nav class="date" data-key="date" aria-label="Day"><button data-do="date" data-date="${before}" ${!before && 'disabled'}>Day before</button><h2 aria-live="polite">${sayDay(localDate, today)}</h2>
+     <button data-do="date" data-date="${after === today ? '' : after}" ${!after && 'disabled'}>Day after</button></nav>`;
+-}
+-
+-/** Moves a strip along to where a site was used. Pressed again, to the next time it was. */
+-export function findInStrip(pressed: HTMLElement): void {
+-  const film = pressed.closest('.strip')!.querySelector<HTMLElement>('.film')!;
+-  const groups = [...film.querySelectorAll<HTMLElement>('.group')];
+-  const places = groups.flatMap((group, i) => (group.dataset.site === pressed.dataset.site && groups[i - 1]?.dataset.site !== group.dataset.site ? [group.offsetLeft - film.offsetLeft - 12] : []));
+-  // At the far end a strip cannot scroll any further, so remember the place asked for, not the place reached.
+-  const last = Number(film.dataset.at ?? -1);
+-  const next = places.find((place) => place > last) ?? places[0] ?? 0;
+-  film.dataset.at = String(next);
+-  film.scrollTo({ left: next, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+ }
+ 
+ /** What the grey words mean, for whoever wonders. Both pages show all of it, whatever happened that day. */
+diff -ruN base/parent/src/html.ts T10_1/parent/src/html.ts
+--- base/parent/src/html.ts	2026-12-23
++++ T10_1/parent/src/html.ts	2026-12-23
+@@ -49,8 +49,8 @@
+ 
+ function patchAttributes(from: Element, to: Element): void {
+   const samePicture = from.hasAttribute('data-picture') && from.getAttribute('data-picture') === to.getAttribute('data-picture');
+-  // A panel that a person has opened stays open, and a strip remembers the place findInStrip reached.
+-  const theirs = from.nodeName === 'DETAILS' ? 'open' : 'data-at';
++  // A panel that a person has opened stays open.
++  const theirs = from.nodeName === 'DETAILS' ? 'open' : '';
+   for (const { name } of [...from.attributes]) if (!to.hasAttribute(name) && !(samePicture && loaded.includes(name)) && name !== theirs) from.removeAttribute(name);
+   for (const { name, value } of [...to.attributes]) if (from.getAttribute(name) !== value) from.setAttribute(name, value);
+   // Once a person has touched a control its attribute no longer moves it, so set the control itself.
+diff -ruN base/parent/src/parent-page.ts T10_1/parent/src/parent-page.ts
+--- base/parent/src/parent-page.ts	2026-12-23
++++ T10_1/parent/src/parent-page.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import { ApiError, isNewer, localDate, type Call, type DayView, type LaptopView, type Overview } from '@leftajar/contract';
+-import { dateBar, drawDay, drawKey, findInStrip } from './day.ts';
++import { dateBar, drawDay, drawKey } from './day.ts';
+ import { html, show, type Html } from './html.ts';
+ import { createPictures, picture, type LoadPicture } from './pictures.ts';
+ import { inFrontOf, latestMinute, siteOf } from './strips.ts';
+@@ -180,7 +180,6 @@
+           if (day) viewer.open(day, laptopId, key);
+           break;
+         }
+-        case 'find': findInStrip(pressed); break;
+         case 'more': state.showAll.add(owner); draw(); break;
+         case 'date': state.date = date || null; state.moving = true; state.showAll.clear(); draw(); void refresh(); break;
+         case 'again': Object.assign(state, { lost: false, checking: true }); draw(); void refresh(); break;
+diff -ruN base/parent/src/strips.ts T10_1/parent/src/strips.ts
+--- base/parent/src/strips.ts	2026-12-23
++++ T10_1/parent/src/strips.ts	2026-12-23
+@@ -6,7 +6,7 @@
+ export type Stop = { key: string; from: number; to: number } & ({ kind: 'minute'; minute: Minute; main: Seen } | { kind: 'gap'; gap: ShownGap });
+ export type MinuteStop = Extract<Stop, { kind: 'minute' }>;
+ export type GapStop = Extract<Stop, { kind: 'gap' }>;
+-/** Neighbours on one page. A gap stands alone, with no page. */
++/** Neighbours with one address and one title. A gap stands alone, with no page. */
+ export type Group = { key: string; page: Seen['page'] | null; stops: Stop[] };
+ export type Row =
+   | { kind: 'strip'; key: string; from: number; to: number; pictures: number; /** Minutes with more than one page on screen. `sites` counts only the one in front. */ several: number; sites: { site: string; minutes: number }[]; groups: Group[] }
+@@ -78,6 +78,10 @@
+   close();
+   return rows;
+ }
++/** "(3) Otters" is "Otters" with three notices waiting. */
++const named = (title: string): string => title.replace(/^\(\d+\+?\) /, '');
++/** YouTube gives every video one address, because "?v=" is never sent. So the title has to match as well. */
++const samePage = (a: Seen['page'], b: Seen['page']): boolean => a.url === b.url && named(a.title) === named(b.title);
+ const breakOf = (stop: GapStop): Row => ({ kind: 'break', key: stop.key, stop });
+ 
+ function strip(stops: Stop[]): Row {
+@@ -89,7 +93,7 @@
+     if (stop.kind === 'minute') { pictures += picturesIn(stop.minute).length; if (stop.minute.windows.length > 1) several += 1; }
+     if (stop.kind === 'minute' && page && !inFrontOf(stop.minute)) sites.set(siteOf(page.url), (sites.get(siteOf(page.url)) ?? 0) + 1);
+     const last = groups.at(-1);
+-    if (page && last?.page?.url === page.url) last.stops.push(stop);
++    if (page && last?.page && samePage(last.page, page)) last.stops.push(stop);
+     else groups.push({ key: 'group-' + stop.key, page, stops: [stop] });
+   }
+   return {
+diff -ruN base/parent/src/style.css T10_1/parent/src/style.css
+--- base/parent/src/style.css	2026-12-23
++++ T10_1/parent/src/style.css	2026-12-23
+@@ -80,25 +80,23 @@
+ .day h3 { font-size: 1rem; margin: 14px 0 6px; }
+ .rows { display: grid; gap: 8px; }
+ .rows + button { margin-top: 8px; }
+-.strip { background: var(--card); border-radius: 14px; padding: 10px 0 0; min-width: 0; }
++.strip { background: var(--card); border-radius: 14px; padding: 10px 0 0; min-width: 0; container-type: inline-size; }
+ .strip h4 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 12px; font-variant-numeric: tabular-nums; }
+-.sites { padding: 0 12px; font-size: .875rem; display: flex; align-items: center; gap: 16px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+-.sites > * { flex: none; }
++.sites { padding: 0 12px; font-size: .875rem; display: flex; flex-wrap: wrap; column-gap: 16px; overflow-wrap: anywhere; }
+ .several { padding: 2px 12px 0; font-size: .8125rem; color: var(--soft); }
+-.sites button { background: none; padding: 0; border-radius: 6px; font-weight: 400; gap: .3em; text-align: left; }
+-.sites button span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--edge); }
+-.film { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; padding: 8px 12px 10px; scrollbar-width: thin; }
+-.group { flex: none; }
+-/* The title is as wide as its frames and stays in view while they pass. */
++/* Every picture is on the page: nothing is off to the side. Short groups share a line. */
++.film { display: flex; flex-wrap: wrap; gap: 8px 4px; padding: 8px 12px 10px; }
++.group { flex: none; max-width: 100%; }
++/* The title is as wide as its frames. */
+ .page { display: grid; height: 1.25rem; font-size: .8125rem; line-height: 1.25rem; }
+ .page b { grid-area: 1 / 1; width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+-.frames { display: flex; gap: 4px; align-items: flex-start; }
+-.frame { display: block; width: 9rem; flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }
+-.frame time { display: flex; justify-content: space-between; gap: 6px; font-size: .8125rem; padding: 2px 2px 0; }
++.frames { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
++/* Three across a phone. 33px is the padding, two gaps and one to spare. An older browser takes the first width. */
++.frame { display: block; width: 7rem; width: min(8rem, (100cqw - 33px) / 3); flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }
++.frame time { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 6px; font-size: .8125rem; padding: 2px 2px 0; }
+ .frame time small { text-align: right; }
+ .front { display: block; padding: 0 2px; font-size: .75rem; }
+-.group.gap .frame { width: 5.5rem; }
+-.empty { display: grid; place-content: center; text-align: center; height: 4.5rem; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }
++.empty { display: grid; place-content: center; text-align: center; aspect-ratio: 2 / 1; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }
+ .break { padding: 4px 12px; font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+ .key { margin-top: 14px; font-size: .875rem; }
+ .key summary { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+diff -ruN base/parent/test/browser.ts T10_1/parent/test/browser.ts
+--- base/parent/test/browser.ts	2026-12-23
++++ T10_1/parent/test/browser.ts	2026-12-23
+@@ -5,7 +5,7 @@
+ import { chromium, type Page } from 'playwright';
+ import { buildPage, buildPages } from '../scripts/build.ts';
+ import { gapWords } from '../src/words.ts';
+-import { gap, minutes, now, pretendHousehold, today, type Pretend } from './household.ts';
++import { busy, gap, minutes, now, pretendHousehold, today, type Pretend } from './household.ts';
+ import { serve } from './serve.ts';
+ 
+ const shots = import.meta.dirname + '/../shots/';
+@@ -54,6 +54,15 @@
+ }
+ const day = (page: Page, child: string) => page.getByRole('region', { name: child, exact: true });
+ const viewer = (page: Page) => page.getByRole('dialog', { name: 'Pictures, one at a time' });
++/** Scrolls down to a picture. Call what comes back to see that it is the same one, at the same height on the screen. */
++async function keepPlace(page: Page, child = 'Juniper'): Promise<() => Promise<void>> {
++  const frame = day(page, child).locator('.frame').first();
++  await frame.evaluate((f) => { scrollTo(0, f.getBoundingClientRect().top + scrollY - 200); });
++  const it = (await frame.elementHandle())!;
++  const top = (): Promise<number> => it.evaluate((f) => (f.isConnected ? Math.round(f.getBoundingClientRect().top) : NaN));
++  const before = await top();
++  return async () => { assert.ok(Math.abs(await top() - before) <= 1, 'the page lost its place'); };
++}
+ const loaded = (page: Page): Promise<unknown> => page.waitForFunction(() => {
+   const scope = document.querySelector('dialog[open]') ?? document;
+   return [...scope.querySelectorAll<HTMLImageElement>('img')].filter((i) => { const r = i.getBoundingClientRect(); const f = i.closest('.film')?.getBoundingClientRect() ?? { left: 0, right: innerWidth }; return r.right > f.left && r.left < f.right && r.bottom > 0 && r.top < innerHeight; }).every((i) => i.dataset.state && i.dataset.state !== 'loading' && (!i.src || i.complete));
+@@ -296,7 +305,8 @@
+     await frame.scrollIntoViewIfNeeded();
+     await frame.getByText(name.split('. ')[1]!, { exact: true }).waitFor();
+   }
+-  const tops = await day(page, 'Juniper').locator('.group:has([aria-label^="16:34"]) .shot').evaluateAll((all) => all.map((i) => i.getBoundingClientRect().top));
++  // The strip wraps, so level is measured inside each frame: the words under one picture must not move it.
++  const tops = await day(page, 'Juniper').locator('.group:has([aria-label^="16:34"]) .shot').evaluateAll((all) => all.map((i) => Math.round(i.getBoundingClientRect().top - i.closest('.frame')!.getBoundingClientRect().top)));
+   assert.equal(tops.length, 9);
+   assert.equal(new Set(tops).size, 1, 'pictures in a strip are not level: ' + tops);
+   await day(page, 'Juniper').getByText(/^More than one page was on screen for \d+ min\. The times above count only the one in front\.$/).first().waitFor();
+@@ -317,9 +327,9 @@
+   assert.equal((await words.textContent())!.replace(/\s+/g, ' ').trim(), '16:412 windows, half seen');
+   const fits = await words.evaluate((el) => {
+     const boxes = [...el.childNodes].map((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; });
+-    return { wide: el.scrollWidth <= el.clientWidth + 1, apart: el.querySelector('small')!.getBoundingClientRect().left - boxes[0]![0]!.right > 4, lines: boxes.map((b) => new Set(b.map((c) => Math.round(c.top))).size) };
++    return { wide: el.scrollWidth <= el.clientWidth + 1, apart: el.querySelector('small')!.getBoundingClientRect().left - boxes[0]![0]!.right > 4 || el.querySelector('small')!.getBoundingClientRect().top >= boxes[0]![0]!.bottom - 1, lines: boxes.map((b) => new Set(b.map((c) => Math.round(c.top))).size) };
+   });
+-  assert.deepEqual(fits, { wide: true, apart: true, lines: [1, 2] }); // the longest there is, on two short lines
++  assert.deepEqual(fits, { wide: true, apart: true, lines: [1, 2] }); // the longest there is, on two short lines, beside the time or under it
+   await audit(page);
+   await shot(page, 'half-seen-strip', true);
+   await button(page, /^16:41, /).last().click();
+@@ -420,18 +430,24 @@
+   await day(page, 'Rowan').getByText('10:00 to').waitFor();
+   assert.ok(await strips.count() > 4);
+ });
+-await check('find a site inside a strip', {}, async (page) => {
+-  const strip = day(page, 'Juniper').locator('.strip').nth(1);
+-  const at = (): Promise<number> => strip.locator('.film').evaluate((f) => f.scrollLeft);
+-  await strip.getByRole('button', { name: 'Find volcanofacts.example in this strip' }).click();
+-  const first = await at();
+-  assert.ok(first > 1000, 'moved to ' + first);
+-  await strip.getByRole('button', { name: 'Find docs.google.com in this strip' }).click();
+-  assert.ok(await at() > first, 'the next time docs were used is further along');
+-  await strip.getByRole('button', { name: 'Find docs.google.com in this strip' }).click(); // the third and last time
+-  await strip.getByRole('button', { name: 'Find docs.google.com in this strip' }).click();
+-  assert.equal(await at(), 0);
++await check('every picture is on the page, three across', {}, async (page) => {
++  const films = await day(page, 'Juniper').locator('.film').evaluateAll((all) => all.map((f) => ({
++    hidden: f.scrollWidth - f.clientWidth, tops: [...f.querySelectorAll('.frame')].slice(0, 4).map((b) => Math.round(b.getBoundingClientRect().top)) })));
++  assert.ok(films.every((f) => f.hidden <= 0), 'something is off to the side');
++  assert.ok(await page.locator('.sites').evaluateAll((all) => all.every((s) => s.scrollWidth <= s.clientWidth)), 'a site name is off to the side');
++  const [a, b, c, d] = films[0]!.tops as [number, number, number, number];
++  assert.ok(a === b && b === c && d > c, 'tops ' + films[0]!.tops);
+ });
++await check('a busy day, both children', { before: (home) => { busy(home, 0); } }, async (page, home) => {
++  const swipes = await page.locator('.film').evaluateAll((all) => all.reduce((n, f) => n + Math.ceil(Math.max(0, f.scrollWidth - f.clientWidth) / 300), 0));
++  const screens = await page.locator('.days').evaluate((d) => d.getBoundingClientRect().height / 700);
++  console.log(`      ${swipes} sideways swipes, ${screens.toFixed(1)} screens of 700`);
++  assert.equal(swipes, 0);
++  assert.ok(screens <= 15);
++  for (let y = 0; y < screens * 700 + 700; y += 500) { await page.evaluate((to) => { scrollTo(0, to); }, y); await loaded(page); }
++  await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('.film img')].every((i) => i.dataset.state === 'shown'));
++  assert.equal(new Set(home.calls.filter((c) => /^picture\/.*\/small$/.test(c))).size, 235);
++});
+ await check('join a laptop', {}, async (page) => {
+   await button(page, 'Join another laptop').first().click();
+   await page.getByText('KTRM-4827').waitFor();
+@@ -499,19 +515,21 @@
+ });
+ await check('a minute later: new pictures, same place', {}, async (page, home) => {
+   await page.clock.install();
++  const before = home.calls.length;
+   await page.reload();
+   await page.getByRole('navigation', { name: 'Day' }).waitFor();
+   await loaded(page);
+-  const film = day(page, 'Juniper').locator('.film').first();
+-  await film.evaluate((f) => { f.scrollLeft = 200; });
+-  const before = home.calls.filter((c) => c.startsWith('picture')).length;
++  const place = await keepPlace(page, 'Rowan'); // further down than the strip that is about to grow by a line
++  const height = (): Promise<number> => day(page, 'Juniper').evaluate((d) => d.getBoundingClientRect().height);
++  const short = await height();
+   home.days.juniper![today]![0]!.minutes.push(...minutes('16:42', 1, ['race']));
+   await page.clock.runFor(61_000);
+   await page.getByRole('region', { name: 'Juniper now' }).getByText('Kart Cup').waitFor();
+-  assert.equal(await film.evaluate((f) => f.scrollLeft), 200);
+   await loaded(page);
+-  const fetched = home.calls.filter((c) => c.startsWith('picture')).length - before;
+-  assert.ok(fetched <= 2, fetched + ' pictures fetched again');
++  assert.ok(await height() > short + 40, 'nothing above grew, so this proves nothing');
++  await place();
++  const fetched = home.calls.slice(before).filter((c) => c.startsWith('picture'));
++  assert.equal(new Set(fetched).size, fetched.length, 'a picture was fetched again');
+ });
+ for (const child of [false, true]) {
+   await check('a minute later: an opened panel stays open: ' + (child ? 'child' : 'parent'), { child }, async (page, home) => {
+@@ -533,23 +551,6 @@
+     assert.equal(await open(), false, 'it opened by itself');
+   });
+ }
+-await check('a minute later: a site button goes on to the next place', {}, async (page, home) => {
+-  await page.clock.install();
+-  await page.reload();
+-  const strip = day(page, 'Juniper').locator('.strip').nth(1);
+-  const at = (): Promise<number> => strip.locator('.film').evaluate((f) => f.scrollLeft);
+-  const docs = strip.getByRole('button', { name: 'Find docs.google.com in this strip' });
+-  await docs.click();
+-  await docs.click(); // the second of three
+-  const second = await at();
+-  assert.ok(second > 0);
+-  home.days.juniper![today]![0]!.minutes.push(...minutes('16:42', 1, ['race']));
+-  await page.clock.runFor(61_000);
+-  await button(page, /^16:42, /).waitFor();
+-  await docs.click();
+-  const third = await at();
+-  assert.ok(third > second, 'went from ' + second + ' to ' + third);
+-});
+ for (const child of [false, true]) {
+   await check('a minute later: an open picture stays as it was: ' + (child ? 'child' : 'parent'), { child }, async (page, home) => {
+     await page.clock.install();
+@@ -586,8 +587,7 @@
+   assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
+ });
+ await check('the phone slept, and now home never answers', { expect: /TimeoutError|timed out/ }, async (page) => {
+-  const film = day(page, 'Juniper').locator('.film').first();
+-  await film.evaluate((f) => { f.scrollLeft = 200; });
++  const place = await keepPlace(page);
+   await page.route('**/api/**', () => undefined); // taken, and never answered
+   // Three hours pass on the phone's clock and none on performance.now(), as on a phone asleep.
+   await page.evaluate(() => { const real = Date.now.bind(Date); Date.now = () => real() + 3 * 3_600_000; document.dispatchEvent(new Event('visibilitychange')); });
+@@ -596,7 +596,7 @@
+   await page.getByText('Checking. This is how things were at 16:42.').waitFor();
+   await audit(page);
+   await page.getByText(/Cannot reach home. This is how things were at 16:42/).waitFor({ timeout: 25_000 });
+-  assert.equal(await film.evaluate((f) => f.scrollLeft), 200, 'the strip lost its place');
++  await place();
+ });
+ /** Every request that matches is taken and never answered. Gives back a way to mend it: those already waiting wait for ever. */
+ function hang(home: Pretend, which = /^/): { waiting: () => number; mend: () => void } {
+@@ -612,8 +612,7 @@
+   await page.reload();
+   await page.getByRole('navigation', { name: 'Day' }).waitFor();
+   await loaded(page);
+-  const film = day(page, 'Juniper').locator('.film').first();
+-  await film.evaluate((f) => { f.scrollLeft = 200; });
++  const place = await keepPlace(page);
+   const { mend } = hang(home);
+   await page.clock.runFor(60_000 + 21_000); // the next refresh, and its limit
+   await page.getByText(/Cannot reach home. This is how things were at 16:42/).waitFor();
+@@ -623,7 +622,7 @@
+   await page.clock.runFor(40_000); // just past the next refresh. Any further and its limit runs out before a real answer can come
+   await page.getByText(/Cannot reach home/).waitFor({ state: 'hidden' });
+   await page.getByRole('region', { name: 'Juniper now' }).getByText('Last heard from just now').waitFor();
+-  assert.equal(await film.evaluate((f) => f.scrollLeft), 200, 'the strip lost its place');
++  await place();
+ });
+ await check('home never answers from the start, nor a sign in', { signIn: false, before: (home) => { hang(home); }, expect: tooLong }, async (page, home) => {
+   await page.clock.install();
+@@ -719,8 +718,7 @@
+   await page.clock.install();
+   await page.reload();
+   await page.getByRole('navigation', { name: 'Day' }).waitFor();
+-  const film = day(page, 'Juniper').locator('.film').first();
+-  await film.evaluate((f) => { f.scrollLeft = 200; });
++  const place = await keepPlace(page);
+   await dayFails(page, 'juniper');
+   home.days.rowan![today]![0]!.minutes.push(...minutes('16:41', 1, ['sums']));
+   await page.clock.runFor(61_000);
+@@ -728,7 +726,7 @@
+   await page.getByRole('region', { name: 'Rowan now' }).getByText('Times tables practice').waitFor();
+   await juniper.getByText('Pictures could not be read. These may be old.').waitFor();
+   await juniper.getByText('Lava castle').waitFor();
+-  assert.equal(await film.evaluate((f) => f.scrollLeft), 200, 'the strip lost its place');
++  await place();
+   await audit(page);
+   await button(page, 'Day before').click();
+   await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
+@@ -805,16 +803,14 @@
+     await page.getByRole('navigation', { name: 'Day' }).waitFor();
+     await loaded(page);
+     const film = page.locator('.film').nth(1);
+-    const place = (): Promise<number> => film.evaluate((f) => f.scrollLeft);
+-    await film.evaluate((f) => { f.scrollLeft = 200; });
++    const place = (): Promise<number> => film.locator('.frame').nth(3).evaluate((f) => Math.round(f.getBoundingClientRect().top));
+     await film.locator('.frame').nth(3).focus();
+     await page.evaluate(() => { scrollTo(0, 300); }); // the alarm is off the top, so nothing moves under the finger when it goes
+-    await film.locator('.frame').nth(3).hover(); // this may move the strip a little
++    await film.locator('.frame').nth(3).hover(); // this may move the page a little
+     const before = await place();
+-    assert.ok(before > 100, 'the strip is at its start anyway');
+     const all = await page.evaluateHandle(() => [...document.querySelectorAll('main :is(nav, section, details, footer, h2, a, button, .film)')]);
+     const same = async (when: string): Promise<void> => {
+-      assert.equal(await place(), before, when + ': the strip lost its place');
++      assert.ok(Math.abs(await place() - before) <= 1, when + ': the picture moved'); // a pixel of rounding
+       assert.deepEqual(await all.evaluate((them) => them.filter((e) => !e.isConnected).map((e) => e.className || e.tagName)), [], when + ': made anew');
+       assert.equal(await film.locator('.frame').nth(3).evaluate((f) => f === document.activeElement), true, when + ': the focus was lost');
+     };
+@@ -981,9 +977,9 @@
+   await loaded(page);
+   assert.notEqual(await page.title(), '1');
+   await audit(page);
+-  await shot(page, 'hostile-phone', true);
+   const asked = home.calls.filter((c) => c.startsWith('picture')).length;
+   assert.ok(asked < 60, asked + ' pictures fetched before anyone scrolled');
++  await shot(page, 'hostile-phone', true);
+   await button(page, /^12:59, /).first().click();
+   await viewer(page).getByText('First').waitFor();
+   await audit(page);
+diff -ruN base/parent/test/household.ts T10_1/parent/test/household.ts
+--- base/parent/test/household.ts	2026-12-23
++++ T10_1/parent/test/household.ts	2026-12-23
+@@ -130,3 +130,32 @@
+   };
+   return home;
+ }
++
++/** For timing a look through a day: two hours each, 235 pictures, six things planted. The other turn moves them. */
++export function busy(home: Pretend, turn: 0 | 1): void {
++  const drawn: Name[][] = [['doc', 'doc-more', 'volcano', 'doc', 'sums', 'game'], ['film', 'film', 'game', 'race', 'race', 'doc'],
++    ['doc-more', 'volcano', 'doc-more', 'race', 'game', 'film'], ['sums', 'doc', 'doc-more', 'doc', 'volcano', 'race']];
++  const [a, b] = ['juniper', 'rowan'].map((child) => {
++    const day: Laptops[number] = { deviceId: child + '-laptop', name: 'Laptop', minutes: drawn.flatMap((names, i) => minutes(['08:00', '10:00', '13:00', '15:00'][i]!, 30, names)), gaps: [] };
++    home.days[child] = { [today]: [day] };
++    return day;
++  });
++  const first = turn ? b! : a!;
++  const second = turn ? a! : b!;
++  const plant = (day: Laptops[number], from: number, length: number, name: Name, page = pages[name]): void => {
++    for (const m of day.minutes.slice(from, from + length)) { const w = seen(name, m.at); if (w.pictured) m.windows = [{ ...w, page }]; }
++  };
++  const lose = (day: Laptops[number], from: number, length: number, reason: ShownGap['reason']): void => {
++    const when = day.minutes[from]!.at;
++    day.minutes.splice(from, length);
++    day.gaps.push({ reason, from: when, to: new Date(Date.parse(when) + length * 60_000).toISOString().replace('.000', '') });
++  };
++  const video = pages.film.url;
++  plant(first, turn ? 97 : 17, 1, 'doc-note'); // unkind, in one picture only
++  plant(first, 30, 5, 'film', { url: video, title: 'Volcanoes explained' });
++  plant(first, 35, 5, 'film', { url: video, title: 'Funny otters, six minutes' }); // play, straight after school, at one address
++  lose(first, turn ? 11 : 101, 3, 'other-app');
++  plant(second, turn ? 56 : 71, 3, 'doc-note'); // unkind, in three
++  plant(second, 22, 2, 'race', { url: 'https://free-coins.example/', title: 'Free coins' }); // two minutes, in the middle of sums
++  lose(second, 107, 2, 'failed');
++}
+diff -ruN base/parent/test/pages.test.ts T10_1/parent/test/pages.test.ts
+--- base/parent/test/pages.test.ts	2026-12-23
++++ T10_1/parent/test/pages.test.ts	2026-12-23
+@@ -47,7 +47,14 @@
+   const [row] = rowsOf(stopsOf(laptop(m)));
+   expect(row?.kind === 'strip' && row.groups.map((g) => [g.page?.title, g.stops.length])).toEqual([['Volcanoes', 2]]);
+ });
+-test('pictures join by address, not by title or likeness', () => {
++test('two videos at one address are two groups, and a count of notices is not a new page', () => {
++  const m = minutes('10:00', 4, ['film']);
++  const titles = ['Volcanoes', '(2) Volcanoes', 'Funny otters', '(3) Funny otters'];
++  for (const [i, one] of m.entries()) for (const w of one.windows) if (w.pictured) w.page = { url: 'https://www.youtube.com/watch', title: titles[i]! };
++  const [row] = rowsOf(stopsOf(laptop(m)));
++  expect(row?.kind === 'strip' && row.groups.map((g) => [g.page?.title, g.stops.length])).toEqual([['Volcanoes', 2], ['Funny otters', 2]]);
++});
++test('pictures join by address and title, never by likeness', () => {
+   const m = minutes('10:00', 3, ['doc']);
+   for (const [i, one] of m.entries()) for (const w of one.windows) if (w.pictured) w.page = { url: i === 1 ? 'https://a.example/other' : w.page.url, title: i === 2 ? 'Renamed' : w.page.title };
+   const [row] = rowsOf(stopsOf(laptop(m)));

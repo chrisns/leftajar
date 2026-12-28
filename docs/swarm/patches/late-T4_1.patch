@@ -1,0 +1,79 @@
+--- a/server/src/clean-up.ts
++++ b/server/src/clean-up.ts
+@@ -7,16 +7,21 @@
+ 
+ /**
+  * Deletes what is past its days: at start, before anyone is answered, and every hour. The file goes first. If we stop
+- * between the two, the row brings us back here.
++ * between the two, the row brings us back here. One that will not go does not keep the rest, and this still fails.
+  */
+ export async function cleanUp(core: Core, strayAgeMs: number): Promise<void> {
+   const { db } = core;
+   const oldest = keptSince(core);
+-  for (const picture of all<{ id: string; full_file: string; small_file: string | null }>(db, 'SELECT id, full_file, small_file FROM pictures WHERE at <= ?', oldest)) {
+-    await removePictures(core, [picture.full_file, ...(picture.small_file ? [picture.small_file] : [])]);
+-    run(db, 'DELETE FROM pictures WHERE id = ?', picture.id);
++  const old = all<{ id: string; full_file: string; small_file: string | null }>(db, 'SELECT id, full_file, small_file FROM pictures WHERE at <= ?', oldest);
++  const gone: string[] = [];
++  let stuck: unknown = null;
++  for (const { id, full_file: full, small_file: small } of old) {
++    // Its row stays, so it is tried again.
++    try { await removePictures(core, small === null ? [full] : [full, small]); gone.push(id); } catch (error) { stuck ??= error; }
+   }
+   transaction(db, () => {
++    // Together, as each commit waits for the disk. By id: a late picture may have been saved meanwhile.
++    for (const id of gone) run(db, 'DELETE FROM pictures WHERE id = ?', id);
+     run(db, 'DELETE FROM minutes WHERE at <= ? AND NOT EXISTS (SELECT 1 FROM pictures WHERE laptop_id = minutes.laptop_id AND minute_id = minutes.id)', oldest);
+     run(db, 'DELETE FROM gaps WHERE to_at <= ?', oldest);
+     run(db, 'DELETE FROM codes WHERE expires_at <= ?', core.now());
+@@ -26,4 +31,5 @@
+   await removeStrays(core, strayAgeMs);
+   // Deleted rows also sit in the write-ahead log until it is emptied.
+   db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
++  if (stuck !== null) throw stuck;
+ }
+--- a/server/test/days.test.ts
++++ b/server/test/days.test.ts
+@@ -1,4 +1,4 @@
+-import { utimesSync, writeFileSync } from 'node:fs';
++import { mkdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+ import { join } from 'node:path';
+ import { picturePath } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+@@ -127,6 +127,36 @@
+   expect(pictureFiles(dataDir)).toHaveLength(2);
+ });
+ 
++test('one picture that will not delete does not stop the rest, and is tried again', async () => {
++  const { laptop, clock, dataDir, family } = await setUp();
++  const child = await laptop();
++  for (const n of [0, 1, 2]) await child.call('sendMinute', minuteAt(start + n * minute));
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const rows = () => all<{ full_file: string; small_file: string }>(db, 'SELECT full_file, small_file FROM pictures ORDER BY rowid');
++  const [stuck, ...rest] = rows();
++  // A folder where the file was: rm without recursive refuses it. The first row, so that the others come after.
++  const path = join(dataDir, 'pictures', stuck!.full_file);
++  rmSync(path);
++  mkdirSync(path);
++  // The end of the last minute's sealed row: gone only if the emptying of the log at the end is still reached.
++  const oldBytes = Buffer.from(all<{ sealed: Uint8Array }>(db, 'SELECT sealed FROM minutes ORDER BY at DESC')[0]!.sealed.slice(-64));
++  expect(everything(dataDir).includes(oldBytes)).toBe(true);
++  clock.now = start + 8 * day;
++  await expect(family.cleanUp()).rejects.toThrow();
++  const left = pictureFiles(dataDir);
++  expect(rest.flatMap((row) => [row.full_file, row.small_file]).filter((name) => left.includes(name))).toEqual([]);
++  expect(left).toContain(stuck!.full_file);
++  expect(rows().map((row) => row.full_file)).toEqual([stuck!.full_file]);
++  expect(all(db, 'SELECT at FROM minutes')).toHaveLength(1);
++  expect(everything(dataDir).includes(oldBytes)).toBe(false);
++  rmSync(path, { recursive: true });
++  await family.cleanUp();
++  expect(pictureFiles(dataDir)).toEqual([]);
++  expect(rows()).toEqual([]);
++  expect(all(db, 'SELECT at FROM minutes')).toEqual([]);
++  db.close();
++});
++
+ test('the record of who looked outlives the picture, and goes at ninety days', async () => {
+   const { laptop, parent, clock, dataDir, family } = await setUp();
+   const old = shown();

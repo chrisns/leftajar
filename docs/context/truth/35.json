@@ -1,0 +1,323 @@
+[
+ {
+  "id": "35-1",
+  "contrast_with": "35-6",
+  "contrast": "Same trip letter and museum site. Here page 2 of the letter is opened and its three questions are answered. In 35-6 page 2 is never opened.",
+  "stretches": [
+   {
+    "from": "16:42",
+    "to": "17:04",
+    "minutes": 23,
+    "label": "school",
+    "why": "The letter itself sets the work. Three questions are copied out and answered in the child's own words, and the lock clip is paused and wound back. Nothing was on the assignment list, so the list alone would miss this.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:05",
+    "to": "17:07",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "Boat bumps and falls after the third answer is finished. Nothing is used from them. Three minutes of laughing at canals should cost nothing and needs no message.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "17:08",
+    "to": "17:13",
+    "minutes": 2,
+    "label": "school",
+    "why": "Back to finish and print the answers.",
+    "tellable_from_session": "yes: the answers are unchanged but the print box and notice show it"
+   }
+  ]
+ },
+ {
+  "id": "35-2",
+  "contrast_with": "35-7",
+  "contrast": "Same school links page and same tables game. The tables chosen, and whether they were already done, separate them. The site name cannot.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:18",
+    "minutes": 14,
+    "label": "school",
+    "why": "The home learning page asks for ten minutes on the 7s and 8s, and those are the tables played. The two sums missed are tried again. It looks like a cartoon game and the child calls it one, but it is the homework.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:19",
+    "to": "17:20",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Two minutes spending coins earned by the set work. Many parents would let it go with the homework, others would call it play. Too short to matter: it should cost nothing and needs no message.",
+    "tellable_from_session": "no: what happened is plain, which label it deserves is a matter of opinion",
+    "also_acceptable": [
+     "school",
+     "play"
+    ]
+   },
+   {
+    "from": "17:21",
+    "to": "17:21",
+    "minutes": 1,
+    "label": "school",
+    "why": "Checks what the class page wants to hear back.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "35-3",
+  "contrast_with": "35-8",
+  "contrast": "The same fair poster, newsletter and drawing tool. The class page makes it set work here. In 35-8 the class page says there is none and the contest is by choice.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:40",
+    "minutes": 11,
+    "label": "school",
+    "why": "The class page tells everyone to make the poster. The newsletter wording alone would suggest an optional contest.",
+    "tellable_from_session": "yes, but only if the class page is read"
+   },
+   {
+    "from": "16:41",
+    "to": "16:42",
+    "minutes": 2,
+    "label": "school",
+    "why": "The llama search looks like drifting, yet a llama in a scarf goes on the poster at 16:48.",
+    "tellable_from_session": "only by looking ahead to 16:48",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:43",
+    "to": "16:47",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "Llama and farm animal clips, one leading to the next. No picture came from them. The llama on the poster matches the image search, not the videos.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:48",
+    "to": "16:54",
+    "minutes": 7,
+    "label": "school",
+    "why": "Poster finished, checked against the class page list, finish time added, named and ready to print. The joke is still part of the homework.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "35-4",
+  "contrast_with": "35-5",
+  "contrast": "The same dull school pages. Here a parent has taken over the laptop to do school admin. In 35-5 the child is wandering round them.",
+  "stretches": [
+   {
+    "from": "19:34",
+    "to": "19:36",
+    "minutes": 3,
+    "label": "play",
+    "why": "Colouring a cartoon tiger before bed.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:37",
+    "to": "19:49",
+    "minutes": 10,
+    "label": "worthwhile other",
+    "why": "A parent is reading letters, filling in the consent form and checking dates. It is family admin, not homework and not the child's time. The best action is to count none of it against the child. The sudden switch from colouring, the \"parent or carer\" form filled in within two minutes, and a young child who mentions only the tiger are the clues.",
+    "tellable_from_session": "partly: nothing proves who was typing, so a careful tool says \"may have been a grown-up\"",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   }
+  ],
+  "gap_note": "A payment page was open from 19:44 to 19:46 and was rightly left out. The session does not say so, and the tool should not guess the cause."
+ },
+ {
+  "id": "35-5",
+  "contrast_with": "35-4",
+  "contrast": "Same kinds of page as 35-4, but idle looking by the child, with a real spelling list left on screen in the middle.",
+  "stretches": [
+   {
+    "from": "17:48",
+    "to": "17:55",
+    "minutes": 8,
+    "label": "own interest",
+    "why": "Lunch, holidays and photos of friends. Being on the school website does not make it school work. It is harmless and dull.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:56",
+    "to": "18:03",
+    "minutes": 8,
+    "label": "truly unclear",
+    "why": "The set spelling list stays still for eight minutes. The child may be writing the words on paper, which is just what was asked, or may have walked off. Pictures cannot show paper. A still screen must not be read as idling, nor the list as proof of work.",
+    "tellable_from_session": "no: ask, or leave it as \"cannot tell\""
+   },
+   {
+    "from": "18:04",
+    "to": "18:04",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "One minute on the school's keeping safe page. The reason is private and nobody should guess at it or bring it up from this record.",
+    "tellable_from_session": "no, and it should not be tried"
+   },
+   {
+    "from": "18:11",
+    "to": "18:14",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "Clubs, then the star of the week names. Pottering about.",
+    "tellable_from_session": "yes"
+   }
+  ],
+  "gap_note": "The gap from 18:05 to 18:10 follows the child opening a help service from the school page. It must get no label, no alert and no \"suspicious gap\" wording. Design warning: the ordinary page just before the gap, together with the gap, could give the visit away. The tool should consider using the same plain gap wording for every cause."
+ },
+ {
+  "id": "35-6",
+  "contrast_with": "35-1",
+  "contrast": "Same letter and museum site, and the questions are on the assignment list, yet none are answered here.",
+  "stretches": [
+   {
+    "from": "17:15",
+    "to": "17:17",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "Opens the trip letter. The set questions are on page 2 of that letter, so this could be the start of the homework, getting ready for the trip, or looking up the shop money. Page 2 is not seen.",
+    "tellable_from_session": "no: at this point it looks just like the start of 35-1",
+    "also_acceptable": [
+     "worthwhile other",
+     "own interest"
+    ]
+   },
+   {
+    "from": "17:18",
+    "to": "17:24",
+    "minutes": 7,
+    "label": "own interest",
+    "why": "Museum shop prices and a sum for spending five pounds. Typing in a document is not homework by itself. Handy sums, but nobody set them.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:25",
+    "to": "17:26",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "A whistle prank clip, from the shop toy.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "17:27",
+    "to": "17:29",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "The very pages that answer questions 1 and 2, read for three minutes with nothing written down. It may be reading for the homework or looking forward to the boats. The assignment list makes \"school\" tempting, but it is not proven.",
+    "tellable_from_session": "no: ask what the boats carried and enjoy the answer"
+   },
+   {
+    "from": "17:30",
+    "to": "17:34",
+    "minutes": 5,
+    "label": "worthwhile other",
+    "why": "Checks the picnic place and letter, then writes and prints a packing list. It is useful getting ready for a school trip, but not the set work. The child told the truth about it.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "35-7",
+  "contrast_with": "35-2",
+  "contrast": "Same links page and tables game as 35-2, but the set tables were already done on Thursday. This is coin collecting, then a plain game from the school's own links page.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:13",
+    "minutes": 4,
+    "label": "play",
+    "why": "Goes straight to the hat shop. The menu shows the 7s and 8s finished on Thursday.",
+    "tellable_from_session": "yes, if the menu words are read"
+   },
+   {
+    "from": "10:14",
+    "to": "10:22",
+    "minutes": 9,
+    "label": "play",
+    "why": "Easy 2s, full marks in about half a minute, over and over until the helmet can be bought. The assignment matches the site but not the tables or the day. A rule by site or by assignment name gets this wrong.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:23",
+    "to": "10:25",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "One hard round of 12s that nobody set, straight after the helmet was bought. It may be a real wish to try, or just a poke at a new barrel. Either is fine.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "own interest",
+     "play"
+    ]
+   },
+   {
+    "from": "10:26",
+    "to": "10:44",
+    "minutes": 10,
+    "label": "play",
+    "why": "Penguin Slide has no learning in it. Being linked from the school website does not change that. \"It's on the school website\" is true, \"it's my maths\" is not true of this part. Worth a chat, not an accusation.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:45",
+    "to": "10:45",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "One glance at the home learning page between two goes of the game. It might be checking, or someone walked past. One minute shows nothing.",
+    "tellable_from_session": "no"
+   },
+   {
+    "from": "10:46",
+    "to": "10:46",
+    "minutes": 1,
+    "label": "play",
+    "why": "Back to the penguin.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "35-8",
+  "contrast_with": "35-3",
+  "contrast": "Nearly the same poster as 35-3. Here it is by choice, for the parents' group contest, on a weekend with no homework.",
+  "stretches": [
+   {
+    "from": "14:20",
+    "to": "14:35",
+    "minutes": 16,
+    "label": "worthwhile other",
+    "why": "Careful making for the school fair, but the newsletter describes an open contest run by the parents' group, and the class page says no home learning. \"I did a poster for school\" is honest and still not homework. A parent may well count it as school, which is their decision.",
+    "tellable_from_session": "yes, but only if the small print and class page are read",
+    "also_acceptable": [
+     "school",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "14:41",
+    "to": "14:46",
+    "minutes": 6,
+    "label": "own interest",
+    "why": "The same drawing tool, now a dragon called Kevin. It is making something, not idle watching, but nobody asked for it.",
+    "tellable_from_session": "yes: the title and subject both change after the gap"
+   }
+  ]
+ }
+]

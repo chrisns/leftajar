@@ -1,0 +1,87 @@
+{
+  "databaseVersion": 1,
+  "local": {
+    "clockOffsetMs": 0,
+    "failedInARow": 0,
+    "installId": "b9255d2d-a540-4fbc-adc0-5c49a1beccdc",
+    "joined": {
+      "childName": "Juniper",
+      "deviceId": "laptop-1",
+      "token": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+      "typedOrigin": "https://home.example"
+    },
+    "keptDays": 7,
+    "lastMinute": 1797947890153,
+    "lastOrigin": "https://home.example",
+    "openGap": null,
+    "problems": [],
+    "refused": false,
+    "restartedFor": null,
+    "schema": 1,
+    "unfinished": null
+  },
+  "minutes": [
+    {
+      "id": "9c790b94-f066-4655-a35b-a528198a0f9b",
+      "at": "2026-12-22T13:58:10.153Z",
+      "screens": [
+        {
+          "left": 0,
+          "top": 0,
+          "width": 1366,
+          "height": 768
+        }
+      ],
+      "windows": [
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 1600750542,
+            "area": {
+              "left": 0,
+              "top": 0,
+              "width": 1366,
+              "height": 768
+            },
+            "front": true
+          },
+          "page": {
+            "url": "https://news.example/",
+            "title": "Page at news.example"
+          },
+          "picture": {
+            "id": "263c1f61-d2df-4d22-8d6e-59cadefb5aef",
+            "takenAt": "2026-12-22T13:58:10.166Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
+          }
+        }
+      ],
+      "otherAppInFront": false
+    }
+  ],
+  "waiting": [
+    {
+      "id": "9c790b94-f066-4655-a35b-a528198a0f9b",
+      "deviceId": "laptop-1",
+      "at": 1797947890153,
+      "tries": 0,
+      "pictures": 1,
+      "characters": 151208
+    }
+  ],
+  "gaps": [
+    {
+      "id": "cc71c271-bc55-43dd-a6fc-59488cc3746c",
+      "deviceId": "laptop-1",
+      "gap": {
+        "id": "cc71c271-bc55-43dd-a6fc-59488cc3746c",
+        "from": "2026-12-22T20:00:41.884Z",
+        "to": "2026-12-22T20:01:41.884Z",
+        "reason": "not-pictured"
+      }
+    }
+  ]
+}

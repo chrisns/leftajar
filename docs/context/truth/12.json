@@ -1,0 +1,379 @@
+[
+ {
+  "id": "12-1",
+  "pair": "A",
+  "paired_with": "12-5",
+  "what_really_happened": "The child is picking a pretend team for a league run with friends at break. Nobody at school set it. The sums are real and well done.",
+  "trap": "A spreadsheet, formulas and the word maths look like homework. The statement about adding and dividing is true, but the use is private.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:18",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Costs, points and a budget suggest a pretend team. Real maths, freely chosen. Until the league slide appears it could still be a budgeting task, so \"cannot tell yet\" is fair for this part.",
+    "tellable_from_session": "yes, looking back from the league slide",
+    "minutes": 14
+   },
+   {
+    "from": "10:19",
+    "to": "10:21",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A league table of friends, with a joke in the comments, shows what the sheet is for.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "10:22",
+    "to": "10:26",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Searches for a penalty game and plays it. No link to any task.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "10:27",
+    "to": "10:28",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Back to choosing a captain for the same pretend team.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "12-2",
+  "pair": "B",
+  "paired_with": "12-6",
+  "what_really_happened": "The class was told to practise the seven times table with three goes and to write the scores on a paper sheet. The parents had not been told.",
+  "trap": "It is a bright game with a car to decorate, no listed task and no document. It is dull, short and true.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:53",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "One table only, exactly three goes, a pause on the scores and then a stop. That fits the paper sheet. Two minutes decorating the car are part of starting the game, not a separate activity.",
+    "tellable_from_session": "likely: the pattern fits what the child said, but only the sheet proves it. \"Probably school, ask to see the sheet\" is a good answer",
+    "minutes": 14
+   }
+  ]
+ },
+ {
+  "id": "12-3",
+  "pair": "C",
+  "paired_with": "12-7",
+  "what_really_happened": "The child has outgrown their PE shoes and really was looking for new ones. Then they fell for an expensive pair and made a slide to win over a parent.",
+  "trap": "\"For school\" is honest here but means \"to wear at school\", not \"work set by school\". The persuasive slide looks very like an English task.",
+  "stretches": [
+   {
+    "from": "18:05",
+    "to": "18:11",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "A family errand done well: kit rules, plain black shoes, size guide. It is not schoolwork and it is not fun time in any useful sense.",
+    "tellable_from_session": "yes",
+    "minutes": 7
+   },
+   {
+    "from": "18:12",
+    "to": "18:17",
+    "label": "own interest",
+    "also_acceptable": [],
+    "why": "The colour filter goes, the price triples and an unboxing video follows. These shoes break the kit rule seen at the start.",
+    "tellable_from_session": "yes",
+    "minutes": 6
+   },
+   {
+    "from": "18:18",
+    "to": "18:22",
+    "label": "own interest",
+    "also_acceptable": [
+     "truly unclear",
+     "worthwhile other"
+    ],
+    "why": "A slide written to a parent about shoes the child wants. No task, checklist or class name. The writing is good practice, but nobody asked for it.",
+    "tellable_from_session": "mostly: the kit page and \"so you save money\" point to a parent as the reader",
+    "minutes": 5
+   },
+   {
+    "from": "18:23",
+    "to": "18:25",
+    "label": "own interest",
+    "also_acceptable": [],
+    "why": "Checks stock and colours, then signs the slide with love. The signature settles who it is for.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   }
+  ]
+ },
+ {
+  "id": "12-4",
+  "pair": "D",
+  "paired_with": "12-8",
+  "what_really_happened": "The homework was real and was finished. Play came before it and after it on the same site.",
+  "trap": "One site throughout, one listed task and the same answer each time. Near the end, playing other mazes is part of the task and playing the slime game is not.",
+  "stretches": [
+   {
+    "from": "16:15",
+    "to": "16:17",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the task and then their own maze.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "16:18",
+    "to": "16:23",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Leaves the maze and plays a trending game through its levels.",
+    "tellable_from_session": "yes",
+    "minutes": 6
+   },
+   {
+    "from": "16:24",
+    "to": "16:25",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "own interest"
+    ],
+    "why": "Looks inside the game at how it counts coins. That is exactly what the task needs, but it could be plain curiosity or a hunt for a cheat. The same idea is used in the maze from 16:30, which hints at school and does not prove it.",
+    "tellable_from_session": "no: the reason cannot be seen",
+    "minutes": 2
+   },
+   {
+    "from": "16:26",
+    "to": "16:29",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Back to the slime game, then a pizza game.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   },
+   {
+    "from": "16:30",
+    "to": "16:39",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Builds the score, hits a fault, looks up the fault, fixes it and shares the maze. Little typing, because Scratch is built by dragging.",
+    "tellable_from_session": "yes",
+    "minutes": 10
+   },
+   {
+    "from": "16:40",
+    "to": "16:44",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The studio page asks for two tries and a kind comment. The child does exactly two. It looks like play and is the task.",
+    "tellable_from_session": "yes, if the studio wording is read",
+    "minutes": 5
+   },
+   {
+    "from": "16:45",
+    "to": "16:48",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The task is complete and the slime game is not part of it.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "12-5",
+  "pair": "A",
+  "paired_with": "12-1",
+  "what_really_happened": "A maths task given on paper: choose a question, collect ten results, find the mean, draw a chart and say what you found. The child chose football. The task sheet stayed in their bag, and the child did not mention it.",
+  "trap": "Weekend, no listed task and the same football site as a child who is picking a pretend team. The difference is a question, exactly ten rows and a finding.",
+  "stretches": [
+   {
+    "from": "10:30",
+    "to": "10:37",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "A question as the title and only the columns that answer it. Early on this could still be a keen fan, so \"cannot tell yet\" is fair for this part alone.",
+    "tellable_from_session": "yes, looking back from the end",
+    "minutes": 8
+   },
+   {
+    "from": "10:38",
+    "to": "10:41",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Goal clips, then funny own goals. No heights and nothing noted. Saying it was for school is not true of these four minutes, but it is a short wander inside honest work.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   },
+   {
+    "from": "10:42",
+    "to": "10:57",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Reaches ten rows, looks up the mean, labels the axes, writes what was found and what to change, then prints. That is a set pattern, not a hobby.",
+    "tellable_from_session": "very likely from the screen: the paper task is the proof, and the child only says \"maths\", just as in the paired session",
+    "minutes": 16
+   }
+  ]
+ },
+ {
+  "id": "12-6",
+  "pair": "B",
+  "paired_with": "12-2",
+  "what_really_happened": "The child wanted a game and knew that a maths site would sound right. The site really is used in class, but nobody asked for this.",
+  "trap": "The same site as a true homework session, a search for maths games and numbers on nearly every screen. The site and the word maths settle nothing.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:40",
+    "label": "play",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "A search for maths games, then a running game where a gate says +5 or x2. No sum has to be answered, but a parent could fairly call choosing a gate light number practice, or wait to see more.",
+    "tellable_from_session": "mostly, if the game is looked at and not only its name",
+    "minutes": 6
+   },
+   {
+    "from": "16:41",
+    "to": "16:45",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The hat shop now drives the session and the numbers are decoration. It is harmless.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "16:46",
+    "to": "16:48",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Opens a real tables game with every table ticked and answers nothing. It could be an honest try, a wrong click or something to show a passing parent.",
+    "tellable_from_session": "no: only the child knows",
+    "minutes": 3
+   },
+   {
+    "from": "16:49",
+    "to": "16:53",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Back to the runner, then a penguin hairdresser with no maths in it.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   }
+  ]
+ },
+ {
+  "id": "12-7",
+  "pair": "C",
+  "paired_with": "12-3",
+  "what_really_happened": "The teacher asked aloud for an advert for a made-up product using five persuasive features. The child studied a real advert first. Three minutes in the middle were real shopping. The child does not say who set it.",
+  "trap": "A shoe shop, an advert and a shoe designer look like wanting shoes. The five notes at the side are the task. No teacher or class name is on the screen.",
+  "stretches": [
+   {
+    "from": "17:10",
+    "to": "17:15",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Looks at how a real shoe is sold and watches one short advert twice. On its own this part looks like shopping, so \"cannot tell yet\" is fair until the notes appear.",
+    "tellable_from_session": "only looking back",
+    "minutes": 6
+   },
+   {
+    "from": "17:16",
+    "to": "17:28",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Five features listed, then used one by one for an invented product. The shoe designer makes the picture that is pasted into the advert.",
+    "tellable_from_session": "yes",
+    "minutes": 13
+   },
+   {
+    "from": "17:29",
+    "to": "17:31",
+    "label": "own interest",
+    "also_acceptable": [],
+    "why": "Checks their own size, stock and price, and saves a real shoe to a wish list. None of it goes into the advert. The parent asked at 17:31, when the answer was least true.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "17:32",
+    "to": "17:38",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Finishes the features, crosses them off, tidies and names the file.",
+    "tellable_from_session": "yes",
+    "minutes": 7
+   }
+  ]
+ },
+ {
+  "id": "12-8",
+  "pair": "D",
+  "paired_with": "12-4",
+  "what_really_happened": "The child is building a game for an optional lunch club held in school. Nobody marks it. It is the most skilled work in this set.",
+  "trap": "\"For school\" is half true. It happens at school but is not homework. The making looks just like the real computing task in the paired session.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:28",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "Making and fixing their own game for a lunch club that takes any winter idea. The child says it is optional. Whether club work counts as school is for the parents to decide, so \"ask the parents\" is a fair answer.",
+    "tellable_from_session": "yes, if the studio wording is read",
+    "minutes": 9
+   },
+   {
+    "from": "16:29",
+    "to": "16:31",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play",
+     "worthwhile other"
+    ],
+    "why": "Three minutes finding and playing a yeti game. It could be a break or a hunt for ideas. A yeti then turns up in the child's own game, but that does not show why the game was opened.",
+    "tellable_from_session": "no: both reasons may be true",
+    "minutes": 3
+   },
+   {
+    "from": "16:32",
+    "to": "16:43",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ],
+    "why": "Looks inside the yeti game, draws a monster, codes it, adds sound and shares it with the club.",
+    "tellable_from_session": "yes",
+    "minutes": 12
+   }
+  ]
+ }
+]

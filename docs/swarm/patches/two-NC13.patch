@@ -1,0 +1,44 @@
+--- a/server/test/control/orders.test.ts
++++ b/server/test/control/orders.test.ts
+@@ -5,7 +5,7 @@
+ import type { ControlCore } from '../../src/control/shared.ts';
+ import { createNews } from '../../src/control/news.ts';
+ import { all } from '../../src/db.ts';
+-import { at, beat, checking, day, drafts, failsAs, give, minute, pause, ready, setUp, start } from './helpers.ts';
++import { at, beat, checking, claim, counts, day, drafts, failsAs, give, minute, pause, ready, setUp, start } from './helpers.ts';
+ 
+ const soon = async <T>(work: Promise<T>, ms = 1500): Promise<T> => Promise.race([work, pause(ms).then(() => { throw new Error('Took too long'); })]);
+ 
+@@ -67,6 +67,32 @@
+   expect((await soon(waiting)).orders).toEqual([]);
+ });
+ 
++test('saving rules wakes a waiting laptop too', async () => {
++  const { alex, blue } = await ready();
++  await blue.call('checkIn', checking());
++  let answered = false;
++  const waiting = blue.call('checkIn', checking({ waitSeconds: 25 })).finally(() => { answered = true; });
++  await pause(200);
++  expect(answered).toBe(false);
++  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, trustMinutes: 5 } });
++  expect((await soon(waiting)).rulesVersion).toBe(2);
++});
++
++test('a correction wakes a waiting laptop too', async () => {
++  const { alex, blue } = await ready();
++  const span = { childId: 'juniper', deviceId: blue.deviceId, from: at('16:00'), to: at('16:20') };
++  await blue.call('sendClaims', { claims: [claim()] });
++  await blue.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun', { claimId: 'claim-1' }) });
++  await alex.call('answer', { ...span, id: 'answer', says: 'school' });
++  await blue.call('checkIn', checking()); // It has heard the answer, so only the correction can wake it.
++  let answered = false;
++  const waiting = blue.call('checkIn', checking({ waitSeconds: 25 })).finally(() => { answered = true; });
++  await pause(200);
++  expect(answered).toBe(false);
++  await alex.call('correct', { ...span, id: 'correction', answerId: 'answer', way: 'give-back', minutes: 10, day: '2026-12-08' });
++  expect((await soon(waiting)).orders).toMatchObject([{ what: { kind: 'correct', minutes: 10, correctionId: 'correction' } }]);
++});
++
+ test('presses that make no sense, or would shut homework or touch a help site, are refused', async () => {
+   const { alex, blue } = await ready();
+   const press = (pressed: Parameters<typeof alex.call<'press'>>[1]['press'], childId = 'juniper') => alex.call('press', { childId, id: 'x', press: pressed });

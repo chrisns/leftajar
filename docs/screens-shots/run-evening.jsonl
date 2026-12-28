@@ -1,0 +1,481 @@
+{"t":"-0:00:44.308","start":"+0:00:00.000","name":"evening"}
+{"t":"+0:00:05.438","did":"16:00:05 open class","script":5,"late":1,"took":437}
+{"t":"+0:00:15.024","minute":"+000","second":15,"worker":"3A1C87"}
+{"t":"+0:00:28.033","minute":"+000","second":28,"worker":"3A1C87"}
+{"t":"+0:00:28.741","minute":"+000","script":"16:00","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://classroom.google.com/c/invented-class","title":"Class page, Willow Lane","vis":"visible","ids":[]}]}
+{"t":"+0:00:33.018","minute":"+000","second":33,"worker":"3A1C87"}
+{"t":"+0:00:55.033","minute":"+000","second":55,"worker":"3A1C87"}
+{"t":"+0:01:10.855","did":"16:01:10 open rivers","script":70,"late":1,"took":854}
+{"t":"+0:01:15.023","minute":"+001","second":15,"worker":"4EB019"}
+{"t":"+0:01:28.031","minute":"+001","second":28,"worker":"4EB019"}
+{"t":"+0:01:28.792","minute":"+001","script":"16:01","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:01:33.020","minute":"+001","second":33,"worker":"4EB019"}
+{"t":"+0:01:55.032","minute":"+001","second":55,"worker":"4EB019"}
+{"t":"+0:02:15.017","minute":"+002","second":15,"worker":"asleep"}
+{"t":"+0:02:28.030","minute":"+002","second":28,"worker":"asleep"}
+{"t":"+0:02:28.716","minute":"+002","script":"16:02","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:02:33.022","minute":"+002","second":33,"worker":"E094C8"}
+{"t":"+0:02:40.116","did":"16:02:40 change rivers","script":160,"late":2,"took":114}
+{"t":"+0:02:55.022","minute":"+002","second":55,"worker":"E094C8"}
+{"t":"+0:03:15.045","minute":"+003","second":15,"worker":"asleep"}
+{"t":"+0:03:15.084","did":"16:03:15 change rivers","script":195,"late":1,"took":83}
+{"t":"+0:03:28.018","minute":"+003","second":28,"worker":"asleep"}
+{"t":"+0:03:28.728","minute":"+003","script":"16:03","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1"]}]}
+{"t":"+0:03:33.065","minute":"+003","second":33,"worker":"357C46"}
+{"t":"+0:03:55.299","minute":"+003","second":55,"worker":"357C46"}
+{"t":"+0:04:15.021","minute":"+004","second":15,"worker":"asleep"}
+{"t":"+0:04:28.096","minute":"+004","second":28,"worker":"asleep"}
+{"t":"+0:04:28.729","minute":"+004","script":"16:04","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1"]}]}
+{"t":"+0:04:33.035","minute":"+004","second":33,"worker":"1FED69"}
+{"t":"+0:04:50.161","did":"16:04:50 change rivers","script":290,"late":3,"took":158}
+{"t":"+0:04:55.026","minute":"+004","second":55,"worker":"1FED69"}
+{"t":"+0:05:15.026","minute":"+005","second":15,"worker":"asleep"}
+{"t":"+0:05:28.030","minute":"+005","second":28,"worker":"asleep"}
+{"t":"+0:05:28.721","minute":"+005","script":"16:05","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+0:05:33.133","minute":"+005","second":33,"worker":"1EEAD4"}
+{"t":"+0:05:55.140","minute":"+005","second":55,"worker":"1EEAD4"}
+{"t":"+0:06:15.059","minute":"+006","second":15,"worker":"asleep"}
+{"t":"+0:06:28.022","minute":"+006","second":28,"worker":"asleep"}
+{"t":"+0:06:28.717","minute":"+006","script":"16:06","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+0:06:33.028","minute":"+006","second":33,"worker":"D8B848"}
+{"t":"+0:06:40.064","did":"16:06:40 change rivers","script":400,"late":2,"took":62}
+{"t":"+0:06:52.046","did":"16:06:52 change rivers","script":412,"late":1,"took":45}
+{"t":"+0:06:55.021","minute":"+006","second":55,"worker":"D8B848"}
+{"t":"+0:07:15.082","minute":"+007","second":15,"worker":"asleep"}
+{"t":"+0:07:28.018","minute":"+007","second":28,"worker":"asleep"}
+{"t":"+0:07:28.728","minute":"+007","script":"16:07","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+0:07:33.022","minute":"+007","second":33,"worker":"C35E44"}
+{"t":"+0:07:55.019","minute":"+007","second":55,"worker":"C35E44"}
+{"t":"+0:08:10.037","did":"16:08:10 change rivers","script":490,"late":2,"took":35}
+{"t":"+0:08:15.100","minute":"+008","second":15,"worker":"asleep"}
+{"t":"+0:08:28.018","minute":"+008","second":28,"worker":"asleep"}
+{"t":"+0:08:28.728","minute":"+008","script":"16:08","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v4"]}]}
+{"t":"+0:08:33.022","minute":"+008","second":33,"worker":"492B10"}
+{"t":"+0:08:45.047","did":"16:08:45 change rivers","script":525,"late":2,"took":45}
+{"t":"+0:08:55.024","minute":"+008","second":55,"worker":"492B10"}
+{"t":"+0:09:15.021","minute":"+009","second":15,"worker":"asleep"}
+{"t":"+0:09:28.026","minute":"+009","second":28,"worker":"asleep"}
+{"t":"+0:09:28.725","minute":"+009","script":"16:09","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+0:09:33.031","minute":"+009","second":33,"worker":"896FD4"}
+{"t":"+0:09:55.025","minute":"+009","second":55,"worker":"896FD4"}
+{"t":"+0:10:05.442","did":"16:10:05 open river-page","script":605,"late":2,"took":440}
+{"t":"+0:10:15.025","minute":"+010","second":15,"worker":"EA36D3"}
+{"t":"+0:10:28.024","minute":"+010","second":28,"worker":"EA36D3"}
+{"t":"+0:10:28.788","minute":"+010","script":"16:10","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:10:33.021","minute":"+010","second":33,"worker":"EA36D3"}
+{"t":"+0:10:55.027","minute":"+010","second":55,"worker":"EA36D3"}
+{"t":"+0:11:15.022","minute":"+011","second":15,"worker":"asleep"}
+{"t":"+0:11:28.025","minute":"+011","second":28,"worker":"asleep"}
+{"t":"+0:11:28.721","minute":"+011","script":"16:11","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:11:33.024","minute":"+011","second":33,"worker":"F1F2D4"}
+{"t":"+0:11:50.094","did":"16:11:50 change river-page","script":710,"late":2,"took":92}
+{"t":"+0:11:55.041","minute":"+011","second":55,"worker":"F1F2D4"}
+{"t":"+0:12:15.027","minute":"+012","second":15,"worker":"asleep"}
+{"t":"+0:12:28.024","minute":"+012","second":28,"worker":"asleep"}
+{"t":"+0:12:28.724","minute":"+012","script":"16:12","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:12:33.046","minute":"+012","second":33,"worker":"39B3EC"}
+{"t":"+0:12:55.073","minute":"+012","second":55,"worker":"39B3EC"}
+{"t":"+0:13:15.027","minute":"+013","second":15,"worker":"asleep"}
+{"t":"+0:13:28.085","minute":"+013","second":28,"worker":"asleep"}
+{"t":"+0:13:28.722","minute":"+013","script":"16:13","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:13:33.026","minute":"+013","second":33,"worker":"681C36"}
+{"t":"+0:13:55.030","minute":"+013","second":55,"worker":"681C36"}
+{"t":"+0:14:06.473","did":"16:14:05 open beside","script":845,"late":3,"took":1470}
+{"t":"+0:14:15.026","minute":"+014","second":15,"worker":"3FA500"}
+{"t":"+0:14:28.029","minute":"+014","second":28,"worker":"3FA500"}
+{"t":"+0:14:28.746","minute":"+014","script":"16:14","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://www.childline.org.uk/invented-page","title":"Invented help page","vis":"visible","ids":[]},{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:14:33.096","minute":"+014","second":33,"worker":"3FA500"}
+{"t":"+0:14:55.115","minute":"+014","second":55,"worker":"3FA500"}
+{"t":"+0:15:15.055","minute":"+015","second":15,"worker":"asleep"}
+{"t":"+0:15:28.029","minute":"+015","second":28,"worker":"asleep"}
+{"t":"+0:15:28.762","minute":"+015","script":"16:15","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://www.childline.org.uk/invented-page","title":"Invented help page","vis":"visible","ids":[]},{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:15:33.037","minute":"+015","second":33,"worker":"932CFD"}
+{"t":"+0:15:50.056","did":"16:15:50 close beside","script":950,"late":1,"took":55}
+{"t":"+0:15:55.030","minute":"+015","second":55,"worker":"932CFD"}
+{"t":"+0:16:06.559","did":"16:16:05 open beside","script":965,"late":2,"took":1557}
+{"t":"+0:16:15.026","minute":"+016","second":15,"worker":"932CFD"}
+{"t":"+0:16:28.027","minute":"+016","second":28,"worker":"932CFD"}
+{"t":"+0:16:28.749","minute":"+016","script":"16:16","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"My river notes - Google Docs","vis":"visible","ids":[]},{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:16:33.029","minute":"+016","second":33,"worker":"932CFD"}
+{"t":"+0:16:55.039","minute":"+016","second":55,"worker":"932CFD"}
+{"t":"+0:17:15.118","minute":"+017","second":15,"worker":"asleep"}
+{"t":"+0:17:28.026","minute":"+017","second":28,"worker":"asleep"}
+{"t":"+0:17:28.751","minute":"+017","script":"16:17","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"My river notes - Google Docs","vis":"visible","ids":[]},{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:17:33.030","minute":"+017","second":33,"worker":"761775"}
+{"t":"+0:17:50.066","did":"16:17:50 close beside","script":1070,"late":1,"took":65}
+{"t":"+0:17:55.044","minute":"+017","second":55,"worker":"761775"}
+{"t":"+0:18:05.228","did":"16:18:05 open private","script":1085,"late":1,"took":227}
+{"t":"+0:18:15.029","minute":"+018","second":15,"worker":"761775"}
+{"t":"+0:18:28.042","minute":"+018","second":28,"worker":"761775"}
+{"t":"+0:18:28.744","minute":"+018","script":"16:18","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://www.childline.org.uk/invented-page","title":"Invented help page","vis":"visible","ids":[]}]}
+{"t":"+0:18:33.060","minute":"+018","second":33,"worker":"761775"}
+{"t":"+0:18:55.047","minute":"+018","second":55,"worker":"761775"}
+{"t":"+0:19:15.039","minute":"+019","second":15,"worker":"asleep"}
+{"t":"+0:19:28.054","minute":"+019","second":28,"worker":"asleep"}
+{"t":"+0:19:28.792","minute":"+019","script":"16:19","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://www.childline.org.uk/invented-page","title":"Invented help page","vis":"visible","ids":[]}]}
+{"t":"+0:19:33.033","minute":"+019","second":33,"worker":"F92E90"}
+{"t":"+0:19:55.062","minute":"+019","second":55,"worker":"F92E90"}
+{"t":"+0:20:15.033","minute":"+020","second":15,"worker":"asleep"}
+{"t":"+0:20:28.059","minute":"+020","second":28,"worker":"asleep"}
+{"t":"+0:20:28.743","minute":"+020","script":"16:20","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://www.childline.org.uk/invented-page","title":"Invented help page","vis":"visible","ids":[]}]}
+{"t":"+0:20:33.033","minute":"+020","second":33,"worker":"5F28FF"}
+{"t":"+0:20:55.060","minute":"+020","second":55,"worker":"5F28FF"}
+{"t":"+0:21:05.079","did":"16:21:05 close private","script":1265,"late":2,"took":77}
+{"t":"+0:21:15.034","minute":"+021","second":15,"worker":"D79203"}
+{"t":"+0:21:28.051","minute":"+021","second":28,"worker":"D79203"}
+{"t":"+0:21:28.734","minute":"+021","script":"16:21","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:21:33.045","minute":"+021","second":33,"worker":"D79203"}
+{"t":"+0:21:55.059","minute":"+021","second":55,"worker":"D79203"}
+{"t":"+0:22:15.036","minute":"+022","second":15,"worker":"asleep"}
+{"t":"+0:22:28.088","minute":"+022","second":28,"worker":"asleep"}
+{"t":"+0:22:28.730","minute":"+022","script":"16:22","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:22:33.029","minute":"+022","second":33,"worker":"47771A"}
+{"t":"+0:22:55.036","minute":"+022","second":55,"worker":"47771A"}
+{"t":"+0:23:15.039","minute":"+023","second":15,"worker":"asleep"}
+{"t":"+0:23:28.095","minute":"+023","second":28,"worker":"asleep"}
+{"t":"+0:23:28.728","minute":"+023","script":"16:23","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:23:33.094","minute":"+023","second":33,"worker":"CF652A"}
+{"t":"+0:23:55.114","minute":"+023","second":55,"worker":"CF652A"}
+{"t":"+0:24:05.434","did":"16:24:05 open club","script":1445,"late":4,"took":430}
+{"t":"+0:24:15.047","minute":"+024","second":15,"worker":"EC5FFC"}
+{"t":"+0:24:28.042","minute":"+024","second":28,"worker":"EC5FFC"}
+{"t":"+0:24:28.742","minute":"+024","script":"16:24","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://clubhut.example/sign-in","title":"Sign in","vis":"visible","ids":[]}]}
+{"t":"+0:24:33.043","minute":"+024","second":33,"worker":"EC5FFC"}
+{"t":"+0:24:55.033","minute":"+024","second":55,"worker":"EC5FFC"}
+{"t":"+0:25:05.094","did":"16:25:05 slide club","script":1505,"late":1,"took":93}
+{"t":"+0:25:15.036","minute":"+025","second":15,"worker":"5546DC"}
+{"t":"+0:25:28.044","minute":"+025","second":28,"worker":"5546DC"}
+{"t":"+0:25:28.733","minute":"+025","script":"16:25","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://clubhut.example/club-chat","title":"Club chat","vis":"visible","ids":["v5"]}]}
+{"t":"+0:25:33.031","minute":"+025","second":33,"worker":"5546DC"}
+{"t":"+0:25:55.043","minute":"+025","second":55,"worker":"5546DC"}
+{"t":"+0:26:15.106","minute":"+026","second":15,"worker":"asleep"}
+{"t":"+0:26:28.031","minute":"+026","second":28,"worker":"asleep"}
+{"t":"+0:26:28.733","minute":"+026","script":"16:26","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://clubhut.example/club-chat","title":"Club chat","vis":"visible","ids":["v5"]}]}
+{"t":"+0:26:33.034","minute":"+026","second":33,"worker":"41AA1B"}
+{"t":"+0:26:55.037","minute":"+026","second":55,"worker":"41AA1B"}
+{"t":"+0:27:05.415","did":"16:27:05 open game","script":1625,"late":3,"took":412}
+{"t":"+0:27:15.034","minute":"+027","second":15,"worker":"CE2620"}
+{"t":"+0:27:28.037","minute":"+027","second":28,"worker":"CE2620"}
+{"t":"+0:27:28.733","minute":"+027","script":"16:27","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":[]}]}
+{"t":"+0:27:33.032","minute":"+027","second":33,"worker":"CE2620"}
+{"t":"+0:27:55.032","minute":"+027","second":55,"worker":"CE2620"}
+{"t":"+0:28:10.042","did":"16:28:10 change game","script":1690,"late":2,"took":40}
+{"t":"+0:28:15.042","minute":"+028","second":15,"worker":"asleep"}
+{"t":"+0:28:28.036","minute":"+028","second":28,"worker":"asleep"}
+{"t":"+0:28:28.786","minute":"+028","script":"16:28","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6"]}]}
+{"t":"+0:28:33.041","minute":"+028","second":33,"worker":"82D8D5"}
+{"t":"+0:28:55.047","minute":"+028","second":55,"worker":"82D8D5"}
+{"t":"+0:29:15.040","minute":"+029","second":15,"worker":"asleep"}
+{"t":"+0:29:28.056","minute":"+029","second":28,"worker":"asleep"}
+{"t":"+0:29:28.773","minute":"+029","script":"16:29","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6"]}]}
+{"t":"+0:29:33.059","minute":"+029","second":33,"worker":"D94757"}
+{"t":"+0:29:55.036","minute":"+029","second":55,"worker":"D94757"}
+{"t":"+0:30:15.033","minute":"+030","second":15,"worker":"asleep"}
+{"t":"+0:30:26.047","did":"16:30:26 change game","script":1826,"late":2,"took":45}
+{"t":"+0:30:28.037","minute":"+030","second":28,"worker":"asleep"}
+{"t":"+0:30:28.835","minute":"+030","script":"16:30","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6","v7"]}]}
+{"t":"+0:30:33.090","minute":"+030","second":33,"worker":"A373AD"}
+{"t":"+0:30:34.140","did":"16:30:34 change game","script":1834,"late":2,"took":138}
+{"t":"+0:30:55.064","minute":"+030","second":55,"worker":"A373AD"}
+{"t":"+0:31:15.039","minute":"+031","second":15,"worker":"asleep"}
+{"t":"+0:31:28.087","minute":"+031","second":28,"worker":"asleep"}
+{"t":"+0:31:28.735","minute":"+031","script":"16:31","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6"]}]}
+{"t":"+0:31:33.036","minute":"+031","second":33,"worker":"BE432F"}
+{"t":"+0:31:55.035","minute":"+031","second":55,"worker":"BE432F"}
+{"t":"+0:32:00.084","did":"16:32:00 change game","script":1920,"late":2,"took":82}
+{"t":"+0:32:15.043","minute":"+032","second":15,"worker":"asleep"}
+{"t":"+0:32:28.033","minute":"+032","second":28,"worker":"asleep"}
+{"t":"+0:32:28.747","minute":"+032","script":"16:32","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6"]}]}
+{"t":"+0:32:33.092","minute":"+032","second":33,"worker":"342CD6"}
+{"t":"+0:32:55.111","minute":"+032","second":55,"worker":"342CD6"}
+{"t":"+0:33:15.041","minute":"+033","second":15,"worker":"asleep"}
+{"t":"+0:33:28.040","minute":"+033","second":28,"worker":"asleep"}
+{"t":"+0:33:28.737","minute":"+033","script":"16:33","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6"]}]}
+{"t":"+0:33:33.037","minute":"+033","second":33,"worker":"D351C2"}
+{"t":"+0:33:55.039","minute":"+033","second":55,"worker":"D351C2"}
+{"t":"+0:34:13.745","did":"16:34:05 outside-chrome on","script":2045,"late":3,"took":8742}
+{"t":"+0:34:15.045","minute":"+034","second":15,"worker":"176076"}
+{"t":"+0:34:28.040","minute":"+034","second":28,"worker":"176076"}
+{"t":"+0:34:28.737","minute":"+034","script":"16:34","locked":false,"outside":true,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:34:33.039","minute":"+034","second":33,"worker":"176076"}
+{"t":"+0:34:55.037","minute":"+034","second":55,"worker":"176076"}
+{"t":"+0:35:15.118","minute":"+035","second":15,"worker":"asleep"}
+{"t":"+0:35:28.035","minute":"+035","second":28,"worker":"asleep"}
+{"t":"+0:35:28.746","minute":"+035","script":"16:35","locked":false,"outside":true,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:35:33.042","minute":"+035","second":33,"worker":"267C35"}
+{"t":"+0:35:55.043","minute":"+035","second":55,"worker":"267C35"}
+{"t":"+0:36:15.037","minute":"+036","second":15,"worker":"asleep"}
+{"t":"+0:36:28.036","minute":"+036","second":28,"worker":"asleep"}
+{"t":"+0:36:28.737","minute":"+036","script":"16:36","locked":false,"outside":true,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:36:33.037","minute":"+036","second":33,"worker":"E9C900"}
+{"t":"+0:36:55.042","minute":"+036","second":55,"worker":"E9C900"}
+{"t":"+0:37:05.254","did":"16:37:05 outside-chrome off","script":2225,"late":3,"took":251}
+{"t":"+0:37:15.043","minute":"+037","second":15,"worker":"297802"}
+{"t":"+0:37:28.041","minute":"+037","second":28,"worker":"297802"}
+{"t":"+0:37:28.796","minute":"+037","script":"16:37","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"visible","ids":["v6"]}]}
+{"t":"+0:37:33.051","minute":"+037","second":33,"worker":"297802"}
+{"t":"+0:37:55.038","minute":"+037","second":55,"worker":"297802"}
+{"t":"+0:38:05.259","did":"16:38:05 lid shut","script":2285,"late":1,"took":258}
+{"t":"+0:38:15.042","minute":"+038","second":15,"worker":"asleep"}
+{"t":"+0:38:28.039","minute":"+038","second":28,"worker":"asleep"}
+{"t":"+0:38:28.741","minute":"+038","script":"16:38","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:38:33.040","minute":"+038","second":33,"worker":"907CA8"}
+{"t":"+0:38:55.045","minute":"+038","second":55,"worker":"907CA8"}
+{"t":"+0:39:15.039","minute":"+039","second":15,"worker":"asleep"}
+{"t":"+0:39:28.039","minute":"+039","second":28,"worker":"asleep"}
+{"t":"+0:39:28.831","minute":"+039","script":"16:39","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:39:33.045","minute":"+039","second":33,"worker":"B946CB"}
+{"t":"+0:39:55.055","minute":"+039","second":55,"worker":"B946CB"}
+{"t":"+0:40:15.053","minute":"+040","second":15,"worker":"asleep"}
+{"t":"+0:40:28.088","minute":"+040","second":28,"worker":"asleep"}
+{"t":"+0:40:28.743","minute":"+040","script":"16:40","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:40:33.041","minute":"+040","second":33,"worker":"D1E125"}
+{"t":"+0:40:55.053","minute":"+040","second":55,"worker":"D1E125"}
+{"t":"+0:41:15.063","minute":"+041","second":15,"worker":"asleep"}
+{"t":"+0:41:28.036","minute":"+041","second":28,"worker":"asleep"}
+{"t":"+0:41:28.738","minute":"+041","script":"16:41","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:41:33.089","minute":"+041","second":33,"worker":"3B42F1"}
+{"t":"+0:41:55.135","minute":"+041","second":55,"worker":"3B42F1"}
+{"t":"+0:42:15.044","minute":"+042","second":15,"worker":"asleep"}
+{"t":"+0:42:28.136","minute":"+042","second":28,"worker":"asleep"}
+{"t":"+0:42:28.738","minute":"+042","script":"16:42","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:42:33.043","minute":"+042","second":33,"worker":"C12495"}
+{"t":"+0:42:55.040","minute":"+042","second":55,"worker":"C12495"}
+{"t":"+0:43:15.039","minute":"+043","second":15,"worker":"asleep"}
+{"t":"+0:43:28.038","minute":"+043","second":28,"worker":"asleep"}
+{"t":"+0:43:28.740","minute":"+043","script":"16:43","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:43:33.038","minute":"+043","second":33,"worker":"319699"}
+{"t":"+0:43:55.045","minute":"+043","second":55,"worker":"319699"}
+{"t":"+0:44:15.092","minute":"+044","second":15,"worker":"asleep"}
+{"t":"+0:44:28.048","minute":"+044","second":28,"worker":"asleep"}
+{"t":"+0:44:28.745","minute":"+044","script":"16:44","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:44:33.042","minute":"+044","second":33,"worker":"61A214"}
+{"t":"+0:44:55.053","minute":"+044","second":55,"worker":"61A214"}
+{"t":"+0:45:15.045","minute":"+045","second":15,"worker":"asleep"}
+{"t":"+0:45:28.041","minute":"+045","second":28,"worker":"asleep"}
+{"t":"+0:45:28.748","minute":"+045","script":"16:45","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:45:33.067","minute":"+045","second":33,"worker":"709557"}
+{"t":"+0:45:55.051","minute":"+045","second":55,"worker":"709557"}
+{"t":"+0:46:15.040","minute":"+046","second":15,"worker":"asleep"}
+{"t":"+0:46:28.041","minute":"+046","second":28,"worker":"asleep"}
+{"t":"+0:46:28.777","minute":"+046","script":"16:46","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:46:33.047","minute":"+046","second":33,"worker":"1458E9"}
+{"t":"+0:46:55.046","minute":"+046","second":55,"worker":"1458E9"}
+{"t":"+0:47:15.045","minute":"+047","second":15,"worker":"asleep"}
+{"t":"+0:47:28.050","minute":"+047","second":28,"worker":"asleep"}
+{"t":"+0:47:28.749","minute":"+047","script":"16:47","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:47:33.046","minute":"+047","second":33,"worker":"807511"}
+{"t":"+0:47:55.049","minute":"+047","second":55,"worker":"807511"}
+{"t":"+0:48:15.061","minute":"+048","second":15,"worker":"asleep"}
+{"t":"+0:48:28.043","minute":"+048","second":28,"worker":"asleep"}
+{"t":"+0:48:28.864","minute":"+048","script":"16:48","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:48:33.059","minute":"+048","second":33,"worker":"7DC5A3"}
+{"t":"+0:48:55.056","minute":"+048","second":55,"worker":"7DC5A3"}
+{"t":"+0:49:15.060","minute":"+049","second":15,"worker":"asleep"}
+{"t":"+0:49:28.079","minute":"+049","second":28,"worker":"asleep"}
+{"t":"+0:49:28.755","minute":"+049","script":"16:49","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://blockgames.example/zombie-garden","title":"Zombie garden","vis":"hidden","ids":["v6"]}]}
+{"t":"+0:49:33.042","minute":"+049","second":33,"worker":"1F3F8E"}
+{"t":"+0:49:55.044","minute":"+049","second":55,"worker":"1F3F8E"}
+{"t":"+0:50:10.040","did":"16:50:05 lid open","script":3005,"late":7,"took":5033}
+{"t":"+0:50:11.814","did":"16:50:10 open video","script":3010,"late":42,"took":1772}
+{"t":"+0:50:15.001","did":"16:50:15 hands off","script":3015,"late":1,"took":0}
+{"t":"+0:50:15.056","minute":"+050","second":15,"worker":"4809B3"}
+{"t":"+0:50:28.102","minute":"+050","second":28,"worker":"4809B3"}
+{"t":"+0:50:28.747","minute":"+050","script":"16:50","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-volcano","title":"Volcanoes explained - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:50:33.113","minute":"+050","second":33,"worker":"4809B3"}
+{"t":"+0:50:55.109","minute":"+050","second":55,"worker":"4809B3"}
+{"t":"+0:51:15.056","minute":"+051","second":15,"worker":"asleep"}
+{"t":"+0:51:28.138","minute":"+051","second":28,"worker":"asleep"}
+{"t":"+0:51:28.748","minute":"+051","script":"16:51","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-volcano","title":"Volcanoes explained - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:51:33.046","minute":"+051","second":33,"worker":"3FF322"}
+{"t":"+0:51:55.057","minute":"+051","second":55,"worker":"3FF322"}
+{"t":"+0:52:15.057","minute":"+052","second":15,"worker":"asleep"}
+{"t":"+0:52:28.054","minute":"+052","second":28,"worker":"asleep"}
+{"t":"+0:52:28.767","minute":"+052","script":"16:52","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-volcano","title":"Volcanoes explained - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:52:33.138","minute":"+052","second":33,"worker":"B4B727"}
+{"t":"+0:52:55.065","minute":"+052","second":55,"worker":"B4B727"}
+{"t":"+0:53:15.100","minute":"+053","second":15,"worker":"asleep"}
+{"t":"+0:53:28.051","minute":"+053","second":28,"worker":"asleep"}
+{"t":"+0:53:28.749","minute":"+053","script":"16:53","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-volcano","title":"Volcanoes explained - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:53:33.048","minute":"+053","second":33,"worker":"B9514A"}
+{"t":"+0:53:55.050","minute":"+053","second":55,"worker":"B9514A"}
+{"t":"+0:54:15.048","minute":"+054","second":15,"worker":"asleep"}
+{"t":"+0:54:28.052","minute":"+054","second":28,"worker":"asleep"}
+{"t":"+0:54:28.747","minute":"+054","script":"16:54","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-volcano","title":"Volcanoes explained - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:54:33.052","minute":"+054","second":33,"worker":"C20EF3"}
+{"t":"+0:54:55.053","minute":"+054","second":55,"worker":"C20EF3"}
+{"t":"+0:55:05.370","did":"16:55:05 slide video","script":3305,"late":4,"took":366}
+{"t":"+0:55:15.156","minute":"+055","second":15,"worker":"274B7D"}
+{"t":"+0:55:28.098","minute":"+055","second":28,"worker":"274B7D"}
+{"t":"+0:55:28.789","minute":"+055","script":"16:55","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-otters","title":"Funny otters, six minutes - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:55:33.091","minute":"+055","second":33,"worker":"274B7D"}
+{"t":"+0:55:55.049","minute":"+055","second":55,"worker":"274B7D"}
+{"t":"+0:56:15.047","minute":"+056","second":15,"worker":"asleep"}
+{"t":"+0:56:28.059","minute":"+056","second":28,"worker":"asleep"}
+{"t":"+0:56:28.744","minute":"+056","script":"16:56","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-otters","title":"Funny otters, six minutes - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:56:33.046","minute":"+056","second":33,"worker":"351B3F"}
+{"t":"+0:56:55.064","minute":"+056","second":55,"worker":"351B3F"}
+{"t":"+0:57:15.047","minute":"+057","second":15,"worker":"asleep"}
+{"t":"+0:57:28.057","minute":"+057","second":28,"worker":"asleep"}
+{"t":"+0:57:28.836","minute":"+057","script":"16:57","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://www.youtube.com/watch?v=invented-otters","title":"Funny otters, six minutes - YouTube","vis":"visible","ids":[]}]}
+{"t":"+0:57:33.048","minute":"+057","second":33,"worker":"B17DF4"}
+{"t":"+0:57:55.099","minute":"+057","second":55,"worker":"B17DF4"}
+{"t":"+0:58:05.003","did":"16:58:05 hands on","script":3485,"late":3,"took":0}
+{"t":"+0:58:10.605","did":"16:58:10 open otters","script":3490,"late":2,"took":603}
+{"t":"+0:58:15.057","minute":"+058","second":15,"worker":"2AA366"}
+{"t":"+0:58:28.078","minute":"+058","second":28,"worker":"2AA366"}
+{"t":"+0:58:28.746","minute":"+058","script":"16:58","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+0:58:33.046","minute":"+058","second":33,"worker":"2AA366"}
+{"t":"+0:58:55.093","minute":"+058","second":55,"worker":"2AA366"}
+{"t":"+0:59:00.002","did":"16:59:00 hands off","script":3540,"late":2,"took":0}
+{"t":"+0:59:15.098","minute":"+059","second":15,"worker":"asleep"}
+{"t":"+0:59:28.072","minute":"+059","second":28,"worker":"asleep"}
+{"t":"+0:59:28.750","minute":"+059","script":"16:59","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+0:59:33.092","minute":"+059","second":33,"worker":"769791"}
+{"t":"+0:59:55.106","minute":"+059","second":55,"worker":"769791"}
+{"t":"+1:00:15.058","minute":"+060","second":15,"worker":"asleep"}
+{"t":"+1:00:28.142","minute":"+060","second":28,"worker":"asleep"}
+{"t":"+1:00:28.756","minute":"+060","script":"16:60","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:00:33.050","minute":"+060","second":33,"worker":"A2A880"}
+{"t":"+1:00:55.055","minute":"+060","second":55,"worker":"A2A880"}
+{"t":"+1:01:15.060","minute":"+061","second":15,"worker":"asleep"}
+{"t":"+1:01:28.047","minute":"+061","second":28,"worker":"asleep"}
+{"t":"+1:01:28.751","minute":"+061","script":"16:61","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:01:33.135","minute":"+061","second":33,"worker":"EBE054"}
+{"t":"+1:01:55.056","minute":"+061","second":55,"worker":"EBE054"}
+{"t":"+1:02:15.086","minute":"+062","second":15,"worker":"asleep"}
+{"t":"+1:02:28.065","minute":"+062","second":28,"worker":"asleep"}
+{"t":"+1:02:28.754","minute":"+062","script":"16:62","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:02:33.058","minute":"+062","second":33,"worker":"4DFD73"}
+{"t":"+1:02:55.052","minute":"+062","second":55,"worker":"4DFD73"}
+{"t":"+1:03:15.055","minute":"+063","second":15,"worker":"asleep"}
+{"t":"+1:03:28.059","minute":"+063","second":28,"worker":"asleep"}
+{"t":"+1:03:28.782","minute":"+063","script":"16:63","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:03:33.074","minute":"+063","second":33,"worker":"66B2F7"}
+{"t":"+1:03:55.057","minute":"+063","second":55,"worker":"66B2F7"}
+{"t":"+1:04:15.158","minute":"+064","second":15,"worker":"asleep"}
+{"t":"+1:04:28.061","minute":"+064","second":28,"worker":"asleep"}
+{"t":"+1:04:28.783","minute":"+064","script":"16:64","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:04:33.059","minute":"+064","second":33,"worker":"BA2D14"}
+{"t":"+1:04:55.071","minute":"+064","second":55,"worker":"BA2D14"}
+{"t":"+1:05:15.058","minute":"+065","second":15,"worker":"asleep"}
+{"t":"+1:05:28.056","minute":"+065","second":28,"worker":"asleep"}
+{"t":"+1:05:28.764","minute":"+065","script":"16:65","locked":false,"outside":false,"hands":false,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:05:33.052","minute":"+065","second":33,"worker":"84E001"}
+{"t":"+1:05:55.066","minute":"+065","second":55,"worker":"84E001"}
+{"t":"+1:06:05.005","did":"17:06:05 hands on","script":3965,"late":5,"took":0}
+{"t":"+1:06:15.060","minute":"+066","second":15,"worker":"asleep"}
+{"t":"+1:06:28.053","minute":"+066","second":28,"worker":"asleep"}
+{"t":"+1:06:28.834","minute":"+066","script":"16:66","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://wildpond.example/otters","title":"Otters","vis":"visible","ids":[]}]}
+{"t":"+1:06:33.053","minute":"+066","second":33,"worker":"466B6B"}
+{"t":"+1:06:55.068","minute":"+066","second":55,"worker":"466B6B"}
+{"t":"+1:07:05.266","did":"17:07:05 open bank","script":4025,"late":3,"took":263}
+{"t":"+1:07:15.074","minute":"+067","second":15,"worker":"1917EA"}
+{"t":"+1:07:28.081","minute":"+067","second":28,"worker":"1917EA"}
+{"t":"+1:07:28.766","minute":"+067","script":"16:67","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://pennybank.example/account","title":"Penny Bank","vis":"visible","ids":[]}]}
+{"t":"+1:07:33.058","minute":"+067","second":33,"worker":"1917EA"}
+{"t":"+1:07:55.054","minute":"+067","second":55,"worker":"1917EA"}
+{"t":"+1:08:15.069","minute":"+068","second":15,"worker":"asleep"}
+{"t":"+1:08:28.059","minute":"+068","second":28,"worker":"asleep"}
+{"t":"+1:08:28.753","minute":"+068","script":"16:68","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://pennybank.example/account","title":"Penny Bank","vis":"visible","ids":[]}]}
+{"t":"+1:08:33.111","minute":"+068","second":33,"worker":"06D3B6"}
+{"t":"+1:08:55.106","minute":"+068","second":55,"worker":"06D3B6"}
+{"t":"+1:09:05.110","did":"17:09:05 close bank","script":4145,"late":2,"took":108}
+{"t":"+1:09:10.040","did":"17:09:10 front rivers","script":4150,"late":1,"took":39}
+{"t":"+1:09:15.062","did":"17:09:15 change rivers","script":4155,"late":2,"took":60}
+{"t":"+1:09:15.069","minute":"+069","second":15,"worker":"94CA39"}
+{"t":"+1:09:28.146","minute":"+069","second":28,"worker":"94CA39"}
+{"t":"+1:09:28.761","minute":"+069","script":"16:69","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+1:09:33.061","minute":"+069","second":33,"worker":"94CA39"}
+{"t":"+1:09:55.057","minute":"+069","second":55,"worker":"94CA39"}
+{"t":"+1:10:10.119","did":"17:10:10 change rivers","script":4210,"late":2,"took":117}
+{"t":"+1:10:15.056","minute":"+070","second":15,"worker":"asleep"}
+{"t":"+1:10:28.059","minute":"+070","second":28,"worker":"asleep"}
+{"t":"+1:10:28.763","minute":"+070","script":"16:70","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v8"]}]}
+{"t":"+1:10:33.144","minute":"+070","second":33,"worker":"1AE095"}
+{"t":"+1:10:40.033","did":"17:10:40 change rivers","script":4240,"late":1,"took":32}
+{"t":"+1:10:55.061","minute":"+070","second":55,"worker":"1AE095"}
+{"t":"+1:11:05.114","did":"17:11:05 change rivers","script":4265,"late":1,"took":113}
+{"t":"+1:11:15.102","minute":"+071","second":15,"worker":"asleep"}
+{"t":"+1:11:28.063","minute":"+071","second":28,"worker":"asleep"}
+{"t":"+1:11:28.758","minute":"+071","script":"16:71","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v8","v9","v10"]}]}
+{"t":"+1:11:33.059","minute":"+071","second":33,"worker":"78B40B"}
+{"t":"+1:11:55.057","minute":"+071","second":55,"worker":"78B40B"}
+{"t":"+1:12:10.127","did":"17:12:10 change rivers","script":4330,"late":3,"took":124}
+{"t":"+1:12:15.059","minute":"+072","second":15,"worker":"asleep"}
+{"t":"+1:12:28.056","minute":"+072","second":28,"worker":"asleep"}
+{"t":"+1:12:28.753","minute":"+072","script":"16:72","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+1:12:33.071","minute":"+072","second":33,"worker":"11BCA9"}
+{"t":"+1:12:40.033","did":"17:12:40 change rivers","script":4360,"late":2,"took":31}
+{"t":"+1:12:55.061","minute":"+072","second":55,"worker":"11BCA9"}
+{"t":"+1:13:15.163","minute":"+073","second":15,"worker":"asleep"}
+{"t":"+1:13:28.062","minute":"+073","second":28,"worker":"asleep"}
+{"t":"+1:13:28.773","minute":"+073","script":"16:73","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2"]}]}
+{"t":"+1:13:33.056","minute":"+073","second":33,"worker":"534363"}
+{"t":"+1:13:50.047","did":"17:13:50 change rivers","script":4430,"late":2,"took":45}
+{"t":"+1:13:55.058","minute":"+073","second":55,"worker":"534363"}
+{"t":"+1:14:05.045","did":"17:14:05 change rivers","script":4445,"late":0,"took":45}
+{"t":"+1:14:15.065","minute":"+074","second":15,"worker":"asleep"}
+{"t":"+1:14:28.056","minute":"+074","second":28,"worker":"asleep"}
+{"t":"+1:14:28.754","minute":"+074","script":"16:74","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v8","v9","v10"]}]}
+{"t":"+1:14:33.058","minute":"+074","second":33,"worker":"732A23"}
+{"t":"+1:14:55.069","minute":"+074","second":55,"worker":"732A23"}
+{"t":"+1:15:15.064","minute":"+075","second":15,"worker":"asleep"}
+{"t":"+1:15:28.058","minute":"+075","second":28,"worker":"asleep"}
+{"t":"+1:15:28.759","minute":"+075","script":"16:75","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v8","v9","v10"]}]}
+{"t":"+1:15:33.063","minute":"+075","second":33,"worker":"1137AE"}
+{"t":"+1:15:55.066","minute":"+075","second":55,"worker":"1137AE"}
+{"t":"+1:16:05.040","did":"17:16:05 change rivers","script":4565,"late":2,"took":38}
+{"t":"+1:16:15.063","minute":"+076","second":15,"worker":"asleep"}
+{"t":"+1:16:28.064","minute":"+076","second":28,"worker":"asleep"}
+{"t":"+1:16:28.762","minute":"+076","script":"16:76","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v8","v9","v10"]}]}
+{"t":"+1:16:33.081","minute":"+076","second":33,"worker":"5C55D6"}
+{"t":"+1:16:55.061","minute":"+076","second":55,"worker":"5C55D6"}
+{"t":"+1:17:15.061","minute":"+077","second":15,"worker":"asleep"}
+{"t":"+1:17:28.059","minute":"+077","second":28,"worker":"asleep"}
+{"t":"+1:17:28.762","minute":"+077","script":"16:77","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":["v1","v2","v8","v9","v10"]}]}
+{"t":"+1:17:33.065","minute":"+077","second":33,"worker":"EBDD56"}
+{"t":"+1:17:55.089","minute":"+077","second":55,"worker":"EBDD56"}
+{"t":"+1:18:05.907","did":"17:18:05 open stream","script":4685,"late":2,"took":905}
+{"t":"+1:18:15.058","minute":"+078","second":15,"worker":"C6CEA9"}
+{"t":"+1:18:28.074","minute":"+078","second":28,"worker":"C6CEA9"}
+{"t":"+1:18:28.777","minute":"+078","script":"16:78","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"visible","ids":[]}]}
+{"t":"+1:18:33.063","minute":"+078","second":33,"worker":"C6CEA9"}
+{"t":"+1:18:55.106","minute":"+078","second":55,"worker":"C6CEA9"}
+{"t":"+1:19:15.064","minute":"+079","second":15,"worker":"asleep"}
+{"t":"+1:19:28.078","minute":"+079","second":28,"worker":"asleep"}
+{"t":"+1:19:28.761","minute":"+079","script":"16:79","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"visible","ids":[]}]}
+{"t":"+1:19:33.060","minute":"+079","second":33,"worker":"0B71D2"}
+{"t":"+1:19:55.063","minute":"+079","second":55,"worker":"0B71D2"}
+{"t":"+1:20:15.067","minute":"+080","second":15,"worker":"asleep"}
+{"t":"+1:20:28.117","minute":"+080","second":28,"worker":"asleep"}
+{"t":"+1:20:28.764","minute":"+080","script":"16:80","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"visible","ids":[]}]}
+{"t":"+1:20:33.091","minute":"+080","second":33,"worker":"42C96F"}
+{"t":"+1:20:55.063","minute":"+080","second":55,"worker":"42C96F"}
+{"t":"+1:21:15.078","minute":"+081","second":15,"worker":"asleep"}
+{"t":"+1:21:28.078","minute":"+081","second":28,"worker":"asleep"}
+{"t":"+1:21:28.758","minute":"+081","script":"16:81","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"visible","ids":[]}]}
+{"t":"+1:21:33.136","minute":"+081","second":33,"worker":"D4DC23"}
+{"t":"+1:21:55.146","minute":"+081","second":55,"worker":"D4DC23"}
+{"t":"+1:22:15.063","minute":"+082","second":15,"worker":"asleep"}
+{"t":"+1:22:28.059","minute":"+082","second":28,"worker":"asleep"}
+{"t":"+1:22:28.761","minute":"+082","script":"16:82","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"visible","ids":[]}]}
+{"t":"+1:22:33.063","minute":"+082","second":33,"worker":"C78923"}
+{"t":"+1:22:55.061","minute":"+082","second":55,"worker":"C78923"}
+{"t":"+1:23:15.065","minute":"+083","second":15,"worker":"asleep"}
+{"t":"+1:23:28.071","minute":"+083","second":28,"worker":"asleep"}
+{"t":"+1:23:28.763","minute":"+083","script":"16:83","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"visible","ids":[]}]}
+{"t":"+1:23:33.070","minute":"+083","second":33,"worker":"437365"}
+{"t":"+1:23:55.063","minute":"+083","second":55,"worker":"437365"}
+{"t":"+1:24:05.274","did":"17:24:05 lid shut","script":5045,"late":6,"took":268}
+{"t":"+1:24:15.128","minute":"+084","second":15,"worker":"asleep"}
+{"t":"+1:24:28.071","minute":"+084","second":28,"worker":"asleep"}
+{"t":"+1:24:28.777","minute":"+084","script":"16:84","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"hidden","ids":[]}]}
+{"t":"+1:24:33.074","minute":"+084","second":33,"worker":"9A4773"}
+{"t":"+1:24:55.067","minute":"+084","second":55,"worker":"9A4773"}
+{"t":"+1:25:15.071","minute":"+085","second":15,"worker":"asleep"}
+{"t":"+1:25:28.071","minute":"+085","second":28,"worker":"asleep"}
+{"t":"+1:25:28.769","minute":"+085","script":"16:85","locked":true,"outside":false,"hands":true,"seen":[{"url":"https://cloudgame.example/play/invented-racer","title":"Invented Racer","vis":"hidden","ids":[]}]}
+{"t":"+1:25:33.063","minute":"+085","second":33,"worker":"F6EFEB"}
+{"t":"+1:25:55.061","minute":"+085","second":55,"worker":"F6EFEB"}
+{"t":"+1:25:55.061","done":true}

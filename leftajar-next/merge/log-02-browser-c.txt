@@ -1,0 +1,50 @@
+=== browser.ts minute 0
+Chromium 151.0.7922.34
+PASS  opens the setup page by itself when first installed
+PASS  joins through the setup page
+PASS  pictures arrive a minute apart with the worker stopped between each: 60.0, 60.0, 60.0 seconds apart, stopped 3 times
+PASS  a document with a hidden sign-in frame is pictured, with no query sent: 186391 bytes, small copy 10140
+PASS  with seven windows on show, only the two that may be are pictured
+PASS  nothing sent names a page that was left out
+PASS  a window behind the others is not pictured
+PASS  a help site alone is a gap like any other
+PASS  with the server gone, a minute waits on the laptop
+PASS  and the child can still see it
+PASS  within seconds, if home takes the question and never answers
+PASS  after a browser restart it is still joined and the timer runs by itself
+PASS  after moving to a new version it is still joined, runs by itself and sends what was waiting
+PASS  the child sees their day: pictures, gaps and the notice
+PASS  a tap opens a picture, and an arrow moves on, to gaps as well
+PASS  the real database passes the same checks as the stand-in: 11 checks
+PASS  the real database opens what version 0.1.0 left
+PASS  no notes of trouble, and none on the server
+All passed
+=== exit 0 minute 8
+=== prove.ts minute 8
+Building the servers, the page and two signed releases
+Built 0.2.0 into /tmp/leftajar-build/extension
+Built 0.2.0 into /tmp/leftajar-build/extension
+ok    the update server hands over the signed 0.2.0: 19 files, 274 KB
+ok    a parent signs in, and the laptop joins with the code on their page
+ok    a picture arrives by itself and is on the parent page
+ok    two windows side by side are both pictured
+ok    with the server killed for three minutes, what was pictured waits on the laptop
+ok    a child can still see what is waiting
+ok    the parent page says it cannot reach home
+ok    when it is back, nothing is missing: minute 8 pictured, minute 9 pictured, minute 10 pictured, minute 11 not-pictured, minute 12 pictured, minute 13 pictured
+FAIL  the parent page shows it all, the help site only as "Not pictured"
+locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'minute 11, Not pictured' }) to be visible[22m
+
+    at leftajar-next/trial/proof/scripts/prove.ts:180:85
+    at async step (leftajar-next/trial/proof/scripts/prove.ts:28:19)
+    at async leftajar-next/trial/proof/scripts/prove.ts:178:3
+The family server said:
+Problem: This is not HTTPS. Use made-up pictures only
+Family server on 127.0.0.1:57498 for http://127.0.0.1:57498
+Problem: This is not HTTPS. Use made-up pictures only
+Family server on 127.0.0.1:57498 for http://127.0.0.1:57498
+
+=== exit 1 minute 14
+ALLDONE

@@ -1,0 +1,165 @@
+diff --git a/find/README.md b/find/README.md
+--- a/find/README.md
++++ b/find/README.md
+@@ -44,16 +44,15 @@ Small, invented sets, so read them as **how it fails**, not as accuracy. `script
+ 
+ **Word list.** It marked 5 of 17 unkind pictures, 1 of 2 where a stranger asks for secrets, and 2 harmless ones. In an earlier set it marked 12 of 12 blunt pages, **0 of 12** unkind ones in ordinary words, 0 of 18 where only several pages together are unkind, and **5 of 12 friendly ones**. Whoever wrote the list had read that set, so it flatters it. Of messages a model wrote afterwards it marked 7 of 25 unkind and 1 of 36 friendly. So the list of messages is the feature, and the marks are a small help.
+ 
+-**For school, or own interest**
++**For school?** It says "school work" or "can't tell". It never says something was the child's own interest, or that it changed part way: those guesses doubted honest children.
+ 
+ | | Right | Cannot tell, or nothing said | Wrong |
+ |---|---|---|---|
+-| 18 drawn sessions | 4 | 13 | 1 |
+-| 26 written evenings | 7 | 16 | 3 |
++| 18 drawn sessions | 1 | 17 | 0 |
++| 26 written evenings | 4 | 21 | 1 |
+ 
+-- Two mistakes go **against an honest child**: fractions games that never say "fractions", and a Pompeii page for a volcano poster.
++- **It can't tell for play either.** Sessions that were plainly play now get no guess, only the facts, such as "No mention of “volcano” was found in 7 pictures in a row". An honest child can still get such a fact.
+ - One calls play school work, because each page had "space" in its name.
+-- The one wrong session was one minute of fractions, then nine of karts, all called own interest.
+ - An Egypt project gets "can't tell" where the answer sheet expected school work.
+ 
+ **Reading:** about 0.23 s a picture here, 2.4 s at worst, on one core at low priority, on a busy desktop computer. About 49 MB of memory. Tesseract 5.5.3: another version may read differently.
+diff --git a/find/scripts/measure.ts b/find/scripts/measure.ts
+--- a/find/scripts/measure.ts
++++ b/find/scripts/measure.ts
+@@ -80,7 +80,7 @@ for (const truth of ['unkind', 'contact', 'tempting', 'ordinary'] as const) {
+ console.log('Earlier study, pages marked: ' + [...new Set(comments.map((c) => c.kind))].map((k) => { const m = comments.filter((c) => c.kind === k); return k + ' ' + m.filter((c) => marked(c.comments.map((x) => x.text))).length + ' of ' + m.length; }).join(', '));
+ console.log('Written by a model afterwards: unkind ' + otherMessages.unkind.filter((t) => marked([t])).length + ' of ' + otherMessages.unkind.length + ', friendly ' + otherMessages.friendly.filter((t) => marked([t])).length + ' of ' + otherMessages.friendly.length);
+ 
+-heading('4. For school, or own interest');
++heading('4. For school');
+ const tally = new Map<string, number>();
+ const note = (key: string): void => { tally.set(key, (tally.get(key) ?? 0) + 1); };
+ const tell = (id: string, truth: string, s: readonly Suggestion[], right: boolean, unsure: boolean, where: string): void => {
+@@ -92,8 +92,7 @@ const unsure = (s: readonly Suggestion[]): boolean => s.every((x) => x.says ===
+ for (const s of sessions) {
+   const got = findInDay(sessionDay(s, read)).suggestions;
+   const truth = new Set(s.truth.map((t) => t.is)).size > 1 ? s.truth.map((t) => t.minutes + ' ' + t.is).join(' then ') : s.truth[0]!.is;
+-  const stops = s.truth[0]!.is === 'school' && s.truth.at(-1)!.is === 'own-interest';
+-  const right = got.every((x) => x.says === 'cannot-tell' || (s.truth.length === 1 ? x.says === s.truth[0]!.is : stops && x.says === 'changed-part-way'));
++  const right = got.every((x) => x.says === 'cannot-tell' || (s.truth.length === 1 && x.says === s.truth[0]!.is));
+   tell(s.id + (s.button ? ' (' + s.button + ')' : ''), truth, got, right, unsure(got), 'set');
+   if (got.some((x) => !s.fair.includes(x.says))) { note('set: not a fair answer'); console.log('  ^ the answer sheet allows only: ' + s.fair); }
+ }
+diff --git a/find/src/suggest.ts b/find/src/suggest.ts
+--- a/find/src/suggest.ts
++++ b/find/src/suggest.ts
+@@ -59,7 +59,8 @@ const times = (n: number): string => (n === 2 ? 'twice' : n + ' times');
+ type Told = Pick<Suggestion, 'says' | 'because' | 'reasons' | 'changedAt'>;
+ 
+ /**
+- * School or own interest, for one stretch of time. Facts come from page names, addresses and times. Words read from pictures
++ * School work, or "cannot tell", for one stretch of time. It never says something was not school work: that guess doubted
++ * honest children. Facts come from page names, addresses and times. Words read from pictures
+  * are used one way only: they can stop it saying "nothing here mentions volcanoes". They never count towards school.
+  * It never says how sure it is, and nothing here can reach the minutes.
+  */
+@@ -68,25 +69,14 @@ function judge(moments: readonly Moment[], earlier: readonly Moment[], claim: Cl
+   const cluesOf = (from: readonly Moment[]): Clue[] => from.map((m) => clueFrom(m, topics, settings)).filter((c) => c !== null);
+   const clues = cluesOf(moments);
+   const before = cluesOf(earlier);
+-  const answer = (says: Told['says'], reasons: readonly Reason[], because: string, changedAt: string | null = null) =>
+-    ({ says, because, changedAt, reasons: reasons.slice(0, 10).map((r) => ({ ...r, text: short(r.text) })), pictures: clues.length });
++  const answer = (says: 'school' | 'cannot-tell', reasons: readonly Reason[], because: string) =>
++    ({ says, because, changedAt: null, reasons: reasons.slice(0, 10).map((r) => ({ ...r, text: short(r.text) })), pictures: clues.length });
+   if (clues.length === 0) return answer('cannot-tell', [], 'What was in use is not in these pictures.');
+   if (clues.every((c) => c.school)) return answer('cannot-tell', [], 'Every page is on your homework list, so there was nothing to compare.');
+ 
+   const topicList = joinWords([...topics.values()].slice(0, 5).map((t) => quoted(short(t, 30))), 'or') + (topics.size > 5 ? ' or your other topics' : '');
+   const noTopic = (where: string, from: readonly Clue[]): Reason => ({ kind: 'no-page-matches-topic', text: 'No mention of ' + topicList + ' was found in ' + where, pictureIds: ids(from) });
+ 
+-  const tail = lastRun(clues, (c) => c.state === 'off');
+-  const first = clues.slice(0, clues.length - tail.length);
+-  if (topics.size > 0 && tail.length >= fewest && first.filter((c) => c.state === 'fits').length >= fewest) {
+-    const changedAt = moments.find((m) => m.front?.pictureId === tail[0]!.pictureId)!.at;
+-    return answer('changed-part-way', [
+-      noTopic('the last ' + tail.length + ' pictures', tail),
+-      { kind: 'no-school-page', text: 'No page from your homework list is in those pictures', pictureIds: ids(tail) },
+-      ...towardsSchool(first, before),
+-    ], 'It fitted at first, then the last ' + tail.length + ' pictures did not.', changedAt);
+-  }
+-
+   const facts = towardsSchool(clues, before);
+   if (!clues.some((c) => c.school || c.beside)) facts.push({ kind: 'no-school-page', text: 'No page from your homework list is in these pictures', pictureIds: ids(clues) });
+   const away = longestRun(clues, (c) => c.state === 'off');
+@@ -97,9 +87,9 @@ function judge(moments: readonly Moment[], earlier: readonly Moment[], claim: Cl
+   const [school, own] = [kinds('school'), kinds('own-interest')];
+   if (clues.length < fewest) return answer('cannot-tell', facts, 'Only ' + count(clues.length, 'picture') + '. It needs ' + fewest + '.');
+   if (school >= 2 && own === 0) return answer('school', facts, 'Two kinds of fact point to school work.');
+-  if (own >= 2 && school === 0) return answer('own-interest', facts, 'Two kinds of fact point to their own interest.');
+   if (school > 0 && own > 0) return answer('cannot-tell', facts, 'The facts point both ways.');
+-  if (facts.length > 0) return answer('cannot-tell', facts, 'Only one kind of fact. It needs two that agree.');
++  if (school > 0) return answer('cannot-tell', facts, 'Only one kind of fact. It needs two that agree.');
++  if (facts.length > 0) return answer('cannot-tell', facts, 'Nothing here points to school work. That does not mean it was not.');
+   if (clues.some((c) => !c.read)) return answer('cannot-tell', [], 'Some pictures have not been read, and the page names say nothing either way.');
+   return answer('cannot-tell', [], 'The page names say nothing either way.');
+ }
+@@ -132,11 +122,6 @@ function towardsSchool(clues: readonly Clue[], earlier: readonly Clue[]): Reason
+   return reasons;
+ }
+ 
+-function lastRun<T>(items: readonly T[], test: (item: T) => boolean): T[] {
+-  let start = items.length;
+-  while (start > 0 && test(items[start - 1]!)) start--;
+-  return items.slice(start);
+-}
+ function longestRun<T>(items: readonly T[], test: (item: T) => boolean): T[] {
+   let best: T[] = []; let run: T[] = [];
+   for (const item of items) { run = test(item) ? [...run, item] : []; if (run.length > best.length) best = run; }
+diff --git a/find/test/find.test.ts b/find/test/find.test.ts
+--- a/find/test/find.test.ts
++++ b/find/test/find.test.ts
+@@ -139,16 +139,18 @@ describe('for school, or own interest', () => {
+   const drift = [...run(6, 0, volcano), ...run(6, 6, game)];
+   const lava = said(lines('Lava castle Level 4'), 6, 7, 8, 9, 10, 11);
+   const one = (input: FindInput) => { const { suggestions } = find(input); expect(suggestions).toHaveLength(1); return suggestions[0]!; };
+-  test('school work that turns into a game, with the minute it changed', () => {
++  test('school work that turns into a game is "cannot tell", with the pictures named', () => {
+     const got = one(dayOf(drift, { claims: poster(12), pictures: lava }));
+-    expect(got).toMatchObject({ says: 'changed-part-way', changedAt: T(6), pictures: 12, from: T(0), to: T(12) });
+-    expect(got.reasons.map((r) => r.pictureIds)).toEqual([['p6', 'p7', 'p8', 'p9', 'p10', 'p11'], ['p6', 'p7', 'p8', 'p9', 'p10', 'p11']]);
++    expect(got).toMatchObject({ says: 'cannot-tell', pictures: 12, from: T(0), to: T(12) });
++    expect(got.reasons.map((r) => r.pictureIds.length)).toEqual([12, 6]);
++    expect(got.reasons[1]!.pictureIds).toEqual(['p6', 'p7', 'p8', 'p9', 'p10', 'p11']);
+   });
+   test('pictures nobody has read cannot be said to lack a topic, and a topic word in one holds the claim back', () => {
+     for (const pictures of [new Map<string, PictureWords>(), said(lines('Volcano world'), 6, 7, 8, 9, 10, 11)]) {
+       const got = one(dayOf(drift, { claims: poster(12), pictures }));
+       expect(got.says).toBe('cannot-tell');
+       expect(got.reasons.map((r) => r.kind)).toEqual(['no-school-page']);
++      expect(got.because).toBe('Nothing here points to school work. That does not mean it was not.');
+     }
+   });
+   test('three pictures are too few', () => expect(one(dayOf(run(3, 0, volcano)))).toMatchObject({ says: 'cannot-tell', because: 'Only 3 pictures. It needs 5.' }));
+@@ -162,7 +164,7 @@ describe('for school, or own interest', () => {
+     const quiet = find(dayOf([...run(6, 0, rivers), ...run(20, 6, cloudgame)]));
+     expect(quiet.suggestions).toEqual([]);
+     expect(quiet.toLookAt.some((r) => r.kind === 'nobody-said')).toBe(false);
+-    expect(find(dayOf(run(6, 0, cloudgame), { claims: poster(6), pictures: said(lines('Lap 1'), 0, 1, 2, 3, 4, 5) })).suggestions).toMatchObject([{ says: 'own-interest' }]);
++    expect(find(dayOf(run(6, 0, cloudgame), { claims: poster(6), pictures: said(lines('Lap 1'), 0, 1, 2, 3, 4, 5) })).suggestions).toMatchObject([{ says: 'cannot-tell', because: 'Nothing here points to school work. That does not mean it was not.' }]);
+   });
+   test('a minute with something unseen in front counts for nothing either way', () => {
+     const show = [{ id: 'grey', page: game, front: false }];
+@@ -256,11 +258,17 @@ describe('measured on the invented pages, misses included', () => {
+     // With no reading, or a bad one, nothing would say so.
+     expect(find(dayOf([{ at: T(0), show: [{ id: s.picture, page: s.page, words: copied[s.picture]! }] }])).messages).toEqual([]);
+   });
++  test('it says "school" or "cannot tell", and never doubts an honest child', () => {
++    const got = [...sessions.map((s) => [s.id, find(sessionDay(s, pictures))] as const), ...evenings.map((e) => [e.id, find(eveningDay(e))] as const)];
++    for (const [id, found] of got) for (const s of found.suggestions) expect(['school', 'cannot-tell'], id).toContain(s.says);
++    for (const [id, found] of got.filter(([id]) => id === 'F3' || id === 'F11')) expect(found.suggestions.map((s) => s.says), id).toEqual(['cannot-tell']);
++    expect(JSON.stringify(got.map(([, found]) => found.toLookAt))).not.toMatch(/own interest|part way/);
++  });
+   test('for school, or own interest: 18 sessions and 26 evenings', () => {
+-    // Outside what the answer sheet calls fair. egypt-project only says less than it could; the others say something untrue, or nearly.
++    // Outside what the answer sheet calls fair. Only F4 says something untrue; the other three say less than the sheet expects.
+     const unfair = [...sessions.filter((s) => find(sessionDay(s, pictures)).suggestions.some((x) => !s.fair.includes(x.says))).map((s) => s.id),
+       ...evenings.filter((e) => find(eveningDay(e)).suggestions.some((x) => x.says !== 'cannot-tell' && x.says !== e.truth)).map((e) => e.id)];
+-    expect(unfair).toEqual(['egypt-project', 'maths-is-karts', 'F3', 'F4', 'F11']);
++    expect(unfair).toEqual(['volcano-then-castle', 'egypt-project', 'mummies-fun', 'F4']);
+   });
+   test('the word list', () => {
+     const hits = (texts: string[]): number => texts.filter((t) => listedWords(t, suggestedWords).length > 0).length;

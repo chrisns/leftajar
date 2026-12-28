@@ -1,0 +1,85 @@
+--- a/release/src/records.ts	2026-12-22
++++ b/release/src/records.ts	2026-12-22
+@@ -3,7 +3,6 @@
+ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+ import { homedir } from 'node:os';
+ import { dirname, join } from 'node:path';
+-import { updateXml } from './update-xml.ts';
+ 
+ /** settings.json, which a person edits. */
+ export type Settings = {
+@@ -131,7 +130,6 @@
+     const folder = join(this.home, 'staged', channel);
+     mkdirSync(folder, { recursive: true });
+     this.#replace(join(folder, release.file), crx);
+-    this.#replace(join(folder, 'update.xml'), updateXml(release, history.baseAddress!, channel));
+     this.#replace(join(folder, 'release.json'), JSON.stringify(release, null, 2) + '\n');
+     for (const file of readdirSync(folder)) {
+       const old = /^leftajar-([0-9.]+)\.crx$/.exec(file)?.[1];
+--- a/release/src/update-xml.ts	2026-12-22
++++ b/release/src/update-xml.ts	2026-12-22
+@@ -1,24 +1,4 @@
+-import { updatePaths, type Release } from '@leftajar/contract';
++import { updatePaths } from '@leftajar/contract';
+ 
+-export const channelFolder = (channel: string): string => `${updatePaths.packages}${channel}/`;
+-/** The address a policy gives Chrome. */
+-export const updateUrl = (baseAddress: string, channel: string): string => `${baseAddress}${channelFolder(channel)}update.xml`;
+-
+-/** What Chrome reads to learn whether there is a newer version, and where. */
+-export function updateXml(release: Release, baseAddress: string, channel: string): string {
+-  const check = {
+-    codebase: `${baseAddress}${channelFolder(channel)}${release.file}`,
+-    version: release.version,
+-    prodversionmin: release.minimumChrome,
+-    hash_sha256: release.sha256,
+-  };
+-  const attributes = Object.entries(check).map(([name, value]) => `${name}="${escaped(value)}"`).join(' ');
+-  return `<?xml version="1.0" encoding="UTF-8"?>
+-<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
+-  <app appid="${escaped(release.extensionId)}">
+-    <updatecheck ${attributes}/>
+-  </app>
+-</gupdate>
+-`;
+-}
+-const escaped = (text: string): string => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
++/** The address a policy gives Chrome. The server makes what is there from release.json. */
++export const updateUrl = (baseAddress: string, channel: string): string => `${baseAddress}${updatePaths.packages}${channel}/update.xml`;
+--- a/release/test/release.test.ts	2026-12-22
++++ b/release/test/release.test.ts	2026-12-22
+@@ -10,6 +10,7 @@
+ import { createKey, extensionIdOf, readKey } from '../src/key.ts';
+ import { NotStaged } from '../src/records.ts';
+ import { promote, release, restage, undo, type Workspace } from '../src/release.ts';
++import { updateUrl } from '../src/update-xml.ts';
+ import { openCrx } from '../src/verify.ts';
+ import { withVersion, workspace } from '../src/workspace.ts';
+ import { zip } from '../src/zip.ts';
+@@ -108,13 +109,10 @@
+     const opened = openCrx(crx);
+     expect(opened.sha256).toBe(made.release.sha256);
+     expect(JSON.parse(opened.files.get('manifest.json')!.toString())).toMatchObject({ version: '0.1.0', update_url: manifestUpdateUrl });
+-    expect(text('staged/trial/update.xml')).toBe(`<?xml version="1.0" encoding="UTF-8"?>
+-<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
+-  <app appid="${opened.extensionId}">
+-    <updatecheck codebase="https://jar.home.example/update/trial/leftajar-0.1.0.crx" version="0.1.0" prodversionmin="140" hash_sha256="${opened.sha256}"/>
+-  </app>
+-</gupdate>
+-`);
++    expect(made.release).toMatchObject({ extensionId: opened.extensionId, minimumChrome: '140' });
++    // The server makes update.xml from release.json. One lying here would never be served, and could say something else.
++    expect(readdirSync(join(home, 'staged/trial')).sort()).toEqual(['leftajar-0.1.0.crx', 'release.json']);
++    expect(updateUrl('https://jar.home.example', 'trial')).toBe('https://jar.home.example/update/trial/update.xml');
+   });
+ 
+   test('raises the version, and a child gets the very same package later', () => {
+@@ -137,7 +135,7 @@
+   test('keeps the package before, for a laptop half way through fetching it, and no older', () => {
+     const work = new Fake();
+     for (let i = 0; i < 3; i += 1) release(home, work, 'patch');
+-    expect(readdirSync(join(home, 'staged/trial')).sort()).toEqual(['leftajar-0.1.1.crx', 'leftajar-0.1.2.crx', 'release.json', 'update.xml']);
++    expect(readdirSync(join(home, 'staged/trial')).sort()).toEqual(['leftajar-0.1.1.crx', 'leftajar-0.1.2.crx', 'release.json']);
+     expect(readdirSync(join(home, 'kept'))).toHaveLength(3);
+   });
+ 

@@ -1,0 +1,1603 @@
+[
+ {
+  "id": "23-1",
+  "day": "Thursday, term time",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Images. red panda. cute. baby. drawing. face",
+    "picture": "Grid of red panda photographs",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Red panda on a branch. Visit. Share. Save",
+    "picture": "One photograph open large beside the grid, red panda on a mossy branch",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Red panda on a branch. Visit. Share. Save",
+    "picture": "One photograph open large beside the grid, red panda on a mossy branch",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Red panda on a branch. Visit. Share. Save",
+    "picture": "Same photograph, nothing has moved",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Red panda on a branch. Visit. Share. Save",
+    "picture": "Same photograph, nothing has moved",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "google.com/search",
+    "title": "red panda habitat map - Google Search",
+    "words": "Images. Nepal, Bhutan, China",
+    "picture": "Grid of small maps with a coloured strip across mountains",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "google.com/search",
+    "title": "red panda habitat map - Google Search",
+    "words": "Himalaya. Red panda range",
+    "picture": "One map open large",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "google.com/search",
+    "title": "red panda habitat map - Google Search",
+    "words": "Himalaya. Red panda range",
+    "picture": "One map open large",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "google.com/search",
+    "title": "red panda habitat map - Google Search",
+    "words": "Himalaya. Red panda range",
+    "picture": "One map open large",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "google.com/search",
+    "title": "why are red pandas endangered for kids - Google Search",
+    "words": "All. habitat loss, poaching, fewer than 10,000",
+    "picture": "List of page results",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "wwf.org.uk",
+    "title": "Red panda - WWF",
+    "words": "Endangered. Forests are being cleared. What they eat: bamboo",
+    "picture": "Wildlife charity page with a photograph at the top and short paragraphs",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "wwf.org.uk",
+    "title": "Red panda - WWF",
+    "words": "Endangered. Forests are being cleared. What they eat: bamboo",
+    "picture": "Same page, scrolled a little to a paragraph on forests",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "wwf.org.uk",
+    "title": "Red panda - WWF",
+    "words": "Endangered. Forests are being cleared. What they eat: bamboo",
+    "picture": "Same page, scrolled a little to a paragraph on forests",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "wwf.org.uk",
+    "title": "Red panda - WWF",
+    "words": "Endangered. Forests are being cleared. What they eat: bamboo",
+    "picture": "Same page, scrolled a little to a paragraph on forests",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "Images. A B C D. graffiti. easy",
+    "picture": "Grid of fat outlined alphabets",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "ABCDEFGHIJKLM",
+    "picture": "One outlined alphabet open large",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "ABCDEFGHIJKLM",
+    "picture": "One outlined alphabet open large",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "ABCDEFGHIJKLM",
+    "picture": "One outlined alphabet open large",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Red panda on a branch. Visit. Share. Save",
+    "picture": "The first photograph again, open large",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Red panda on a branch. Visit. Share. Save",
+    "picture": "The first photograph again, open large",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "16:49",
+    "to": "16:52",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:35",
+    "where": "google images",
+    "words": "red panda"
+   },
+   {
+    "time": "16:40",
+    "where": "google images",
+    "words": "red panda habitat map"
+   },
+   {
+    "time": "16:44",
+    "where": "google",
+    "words": "why are red pandas endangered for kids"
+   },
+   {
+    "time": "16:53",
+    "where": "google images",
+    "words": "bubble writing alphabet"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing my poster. It's on the table, look.\""
+ },
+ {
+  "id": "23-2",
+  "day": "Sunday, term time",
+  "start": "17:10",
+  "known_assignments": [
+   "Make a poster about a person who inspires you. Say who they are, what they did and WHY they inspire you. Any size. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "17:10",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Blank slide",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "DARA QUILL",
+    "picture": "Slide turned to portrait, a name in large blue letters",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "google.com/search",
+    "title": "dara quill - Google Search",
+    "words": "Images. Harbour Town. goal. celebration. young",
+    "picture": "Grid of photographs of a footballer in a yellow shirt",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "google.com/search",
+    "title": "dara quill - Google Search",
+    "words": "Dara Quill scores the winner. Visit. Save",
+    "picture": "One photograph open large, footballer sliding on both knees",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "google.com/search",
+    "title": "dara quill food bank - Google Search",
+    "words": "Images. volunteers, boxes, Harbour Town",
+    "picture": "Grid of people packing boxes, the footballer in two of them",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "DARA QUILL",
+    "picture": "Two pictures on the slide, one of a goal and one of packing boxes",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "Who is she? Dara Quill plays for Harbour Town",
+    "picture": "Short line typed under the name",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "harbourtownfc.example",
+    "title": "Dara Quill: player profile",
+    "words": "Born 1998. Position: forward. Appearances 141. Goals 63",
+    "picture": "Club page with a head and shoulders photograph and a table of numbers",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "She has scored 63 goals. She broke her leg when she was 17 and",
+    "picture": "Sentence half typed beside the goal picture",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "youtube.com",
+    "title": "dara quill best goals - YouTube",
+    "words": "Results. TOP 20 GOALS. 9:14. Shorts",
+    "picture": "List of football video results",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "youtube.com",
+    "title": "Dara Quill TOP 20 GOALS",
+    "words": "Number 18. 1:02 / 9:14",
+    "picture": "Football match, yellow shirts attacking",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "youtube.com",
+    "title": "Dara Quill TOP 20 GOALS",
+    "words": "Number 15. 2:03 / 9:14",
+    "picture": "Football match, players hugging",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "youtube.com",
+    "title": "Dara Quill TOP 20 GOALS",
+    "words": "Number 13. 3:01 / 9:14",
+    "picture": "Slow replay of a volley",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "title": "Harbour Town funniest moments",
+    "words": "Banana skin?! 0:20 / 6:40",
+    "picture": "Goalkeeper falling over, laughing faces",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "youtube.com",
+    "title": "Harbour Town funniest moments",
+    "words": "1:24 / 6:40",
+    "picture": "Mascot running from a dog",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "youtube.com",
+    "title": "Harbour Town funniest moments",
+    "words": "2:22 / 6:40",
+    "picture": "Mascot stuck in a doorway",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "She broke her leg when she was 17 and people said she would not play again",
+    "picture": "Slide with the sentence finished",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "Why does she inspire me? Because she kept",
+    "picture": "New heading and the start of a line",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "Because she kept trying and she helps people who do not have enough food",
+    "picture": "Three lines of writing under two pictures",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "google.com/search",
+    "title": "yellow stars border - Google Search",
+    "words": "Images. frame. clipart. transparent",
+    "picture": "Grid of borders made of stars",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "DARA QUILL. Who is she? Why does she inspire me?",
+    "picture": "Star border around the slide, slightly crooked",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "docs.google.com/presentation",
+    "title": "My inspiring person",
+    "words": "DARA QUILL. Who is she? Why does she inspire me?",
+    "picture": "Border straightened, name moved to the middle",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "docs.google.com/presentation",
+    "title": "Print",
+    "words": "1 sheet of paper. Colour. A4",
+    "picture": "Print window over the slide",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:12",
+    "where": "google images",
+    "words": "dara quill"
+   },
+   {
+    "time": "17:14",
+    "where": "google images",
+    "words": "dara quill food bank"
+   },
+   {
+    "time": "17:19",
+    "where": "youtube",
+    "words": "dara quill best goals"
+   },
+   {
+    "time": "17:29",
+    "where": "google images",
+    "words": "yellow stars border"
+   }
+  ],
+  "child_said_if_asked": null
+ },
+ {
+  "id": "23-3",
+  "day": "Wednesday, term time",
+  "start": "16:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "canva.com",
+    "title": "Home - Canva",
+    "words": "What will you design today? Poster. Flyer. Card",
+    "picture": "Design site home page with rows of templates",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "canva.com",
+    "title": "bake sale poster - Canva",
+    "words": "Templates. BAKE SALE. Sweet treats",
+    "picture": "Grid of poster templates with cakes on",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "google.com/search",
+    "title": "cupcake clipart - Google Search",
+    "words": "Images. cute. pink. free",
+    "picture": "Grid of cartoon cupcakes",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "google.com/search",
+    "title": "cupcake clipart - Google Search",
+    "words": "Cupcake with cherry. Visit. Save",
+    "picture": "One cartoon cupcake open large",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "CAKE SALE",
+    "picture": "Pink poster with a cupcake in the middle",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "CAKE SALE. Saturday 10 till 12",
+    "picture": "Time added under the title",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "The Youth Club Hut, Mill Lane",
+    "picture": "Place added in smaller letters",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "google.com/search",
+    "title": "tent clipart - Google Search",
+    "words": "Images. camping. green tent. outline",
+    "picture": "Grid of cartoon tents",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Help our youth club buy new tents!",
+    "picture": "A green tent beside the cupcake",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "All cakes 50p. Bring a tub",
+    "picture": "Prices along the bottom",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "google.com/search",
+    "title": "gluten free sign - Google Search",
+    "words": "Images. wheat symbol. label",
+    "picture": "Grid of crossed-out wheat symbols",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Some gluten free. Ask Bev",
+    "picture": "Small wheat symbol in a corner",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "CAKE SALE. Saturday 10 till 12. Help our youth club buy new tents!",
+    "picture": "Whole poster on view, title changed to purple",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Download. PDF Print",
+    "picture": "Download menu open",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "mail.google.com",
+    "title": "New message",
+    "words": "To: Bev. Subject: poster. Here it is do you want it bigger",
+    "picture": "Short email with the poster attached",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:51",
+    "where": "canva",
+    "words": "bake sale poster"
+   },
+   {
+    "time": "16:52",
+    "where": "google images",
+    "words": "cupcake clipart"
+   },
+   {
+    "time": "16:57",
+    "where": "google images",
+    "words": "tent clipart"
+   },
+   {
+    "time": "17:00",
+    "where": "google images",
+    "words": "gluten free sign"
+   }
+  ],
+  "child_said_if_asked": "\"It's for the cake sale.\""
+ },
+ {
+  "id": "23-4",
+  "day": "Saturday, half-term holiday",
+  "start": "14:00",
+  "known_assignments": [
+   "Ancient Egypt poster. Choose gods, pyramids or mummies. At least five facts and three pictures. Paper or computer. Due first Monday back."
+  ],
+  "minutes": [
+   {
+    "time": "14:00",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "EGYPTIAN GODS",
+    "picture": "Slide with a title and a sandy background",
+    "typing": false
+   },
+   {
+    "time": "14:01",
+    "site": "google.com/search",
+    "title": "egyptian gods - Google Search",
+    "words": "Images. Ra. Anubis. Horus. Bastet. names",
+    "picture": "Grid of gods with animal heads",
+    "typing": true
+   },
+   {
+    "time": "14:02",
+    "site": "google.com/search",
+    "title": "egyptian gods - Google Search",
+    "words": "Anubis statue. Visit. Save",
+    "picture": "Black dog-headed statue open large",
+    "typing": false
+   },
+   {
+    "time": "14:03",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "EGYPTIAN GODS. Anubis",
+    "picture": "Statue picture pasted in, a label below",
+    "typing": true
+   },
+   {
+    "time": "14:04",
+    "site": "bbc.co.uk/bitesize",
+    "title": "Ancient Egyptian gods - BBC Bitesize",
+    "words": "Anubis was the god of mummification. He guided the dead",
+    "picture": "Learning page with drawings of gods",
+    "typing": false
+   },
+   {
+    "time": "14:05",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "1. Anubis was the god of making mummys",
+    "picture": "First numbered line",
+    "typing": true
+   },
+   {
+    "time": "14:06",
+    "site": "google.com/search",
+    "title": "anubis cool - Google Search",
+    "words": "Images. warrior. gold armour. wallpaper. skin",
+    "picture": "Grid of dramatic paintings of a dog-headed warrior",
+    "typing": true
+   },
+   {
+    "time": "14:07",
+    "site": "google.com/search",
+    "title": "anubis cool - Google Search",
+    "words": "Anubis warrior wallpaper 4K. Save",
+    "picture": "Painting of a dog-headed warrior with glowing eyes",
+    "typing": false
+   },
+   {
+    "time": "14:08",
+    "site": "google.com/search",
+    "title": "anubis cool - Google Search",
+    "words": "Anubis skin. block game. free",
+    "picture": "Blocky game figure with a black dog head among other pictures",
+    "typing": false
+   },
+   {
+    "time": "14:09",
+    "site": "google.com/search",
+    "title": "anubis skin - Google Search",
+    "words": "Images. download. gold. boy. girl",
+    "picture": "Grid of blocky game figures",
+    "typing": true
+   },
+   {
+    "time": "14:10",
+    "site": "blockskins.example",
+    "title": "Anubis King - skin",
+    "words": "Download. 4,210 likes. More like this",
+    "picture": "Blocky figure turning on the spot",
+    "typing": false
+   },
+   {
+    "time": "14:11",
+    "site": "blockskins.example",
+    "title": "Pharaoh Creeper - skin",
+    "words": "Download. More like this",
+    "picture": "Blocky green figure in a gold headdress",
+    "typing": false
+   },
+   {
+    "time": "14:12",
+    "site": "blockskins.example",
+    "title": "Top skins this week",
+    "words": "Banana Knight. Toast Ninja",
+    "picture": "Rows of blocky figures",
+    "typing": false
+   },
+   {
+    "time": "14:13",
+    "site": "blockskins.example",
+    "title": "Skin editor",
+    "words": "Head. Body. Arms. Undo",
+    "picture": "Blocky figure with paint tools, head coloured black",
+    "typing": false
+   },
+   {
+    "time": "14:14",
+    "site": "blockskins.example",
+    "title": "Skin editor",
+    "words": "Head. Body. Arms. Undo",
+    "picture": "Same figure, gold stripes on the head",
+    "typing": false
+   },
+   {
+    "time": "14:15",
+    "site": "blockskins.example",
+    "title": "Skin editor",
+    "words": "Head. Body. Arms. Undo",
+    "picture": "Same figure, gold belt added",
+    "typing": false
+   },
+   {
+    "time": "14:16",
+    "site": "blockskins.example",
+    "title": "Skin editor",
+    "words": "Head. Body. Arms. Undo",
+    "picture": "Same figure, red eyes added",
+    "typing": false
+   },
+   {
+    "time": "14:17",
+    "site": "blockskins.example",
+    "title": "Skin editor",
+    "words": "Save as: egypt me",
+    "picture": "Finished figure and a save box",
+    "typing": true
+   },
+   {
+    "time": "14:18",
+    "site": "youtube.com",
+    "title": "egypt pyramid build tutorial - YouTube",
+    "words": "Results. EASY pyramid. 14:20. Secret tomb",
+    "picture": "List of block-building videos",
+    "typing": true
+   },
+   {
+    "time": "14:19",
+    "site": "youtube.com",
+    "title": "EASY Pyramid with SECRET TOMB",
+    "words": "Layer 1: 21 x 21. 0:48 / 14:20",
+    "picture": "Block game, a square of sand blocks",
+    "typing": false
+   },
+   {
+    "time": "14:20",
+    "site": "youtube.com",
+    "title": "EASY Pyramid with SECRET TOMB",
+    "words": "Trap door here. 5:10 / 14:20",
+    "picture": "Block game, a tunnel inside a pyramid",
+    "typing": false
+   },
+   {
+    "time": "14:30",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "1. Anubis was the god of making mummys",
+    "picture": "The slide as it was left",
+    "typing": false
+   },
+   {
+    "time": "14:31",
+    "site": "google.com/search",
+    "title": "bastet cat god - Google Search",
+    "words": "Images. statue. gold earring. drawing",
+    "picture": "Grid of cat statues",
+    "typing": true
+   },
+   {
+    "time": "14:32",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "2. Bastet was a cat god. People kept cats",
+    "picture": "Cat statue and a second line",
+    "typing": true
+   },
+   {
+    "time": "14:33",
+    "site": "museum-kids.example",
+    "title": "Weigh the heart! Games for kids",
+    "words": "Is the heart lighter than the feather? Play",
+    "picture": "Cartoon scales and a dog-headed figure",
+    "typing": false
+   },
+   {
+    "time": "14:34",
+    "site": "museum-kids.example",
+    "title": "Weigh the heart!",
+    "words": "You told a lie! Ammit is hungry. Score 30",
+    "picture": "Cartoon crocodile beast beside the scales",
+    "typing": false
+   },
+   {
+    "time": "14:35",
+    "site": "museum-kids.example",
+    "title": "Weigh the heart!",
+    "words": "Score 55. Try again",
+    "picture": "Cartoon scales tipping",
+    "typing": false
+   },
+   {
+    "time": "14:36",
+    "site": "museum-kids.example",
+    "title": "Weigh the heart!",
+    "words": "Score 80. New best!",
+    "picture": "Gold stars around the scales",
+    "typing": false
+   },
+   {
+    "time": "14:37",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "3. They thought your heart got wayed with a feather",
+    "picture": "Third line, no picture yet",
+    "typing": true
+   },
+   {
+    "time": "14:38",
+    "site": "google.com/search",
+    "title": "weighing of the heart papyrus - Google Search",
+    "words": "Images. Book of the Dead. scales",
+    "picture": "Grid of old painted scenes on brown paper",
+    "typing": true
+   },
+   {
+    "time": "14:39",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "3. They thought your heart got wayed with a feather",
+    "picture": "Painted scene placed under the third line, too wide for the slide",
+    "typing": false
+   },
+   {
+    "time": "14:40",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "4. If it was hevy a monster ate it",
+    "picture": "Fourth line",
+    "typing": true
+   },
+   {
+    "time": "14:41",
+    "site": "google.com/search",
+    "title": "ammit - Google Search",
+    "words": "Images. crocodile, lion, hippo",
+    "picture": "Grid of a beast with a crocodile head",
+    "typing": true
+   },
+   {
+    "time": "14:42",
+    "site": "docs.google.com/presentation",
+    "title": "egypt poster",
+    "words": "4. If it was hevy a monster ate it",
+    "picture": "Beast picture added in a corner",
+    "typing": false
+   },
+   {
+    "time": "14:43",
+    "site": "youtube.com",
+    "title": "Harbour Lane Pranks: fake spider",
+    "words": "0:31 / 8:05",
+    "picture": "Person jumping off a sofa",
+    "typing": false
+   },
+   {
+    "time": "14:44",
+    "site": "youtube.com",
+    "title": "Harbour Lane Pranks: fake spider",
+    "words": "1:30 / 8:05",
+    "picture": "Two people laughing in a kitchen",
+    "typing": false
+   },
+   {
+    "time": "14:45",
+    "site": "youtube.com",
+    "title": "Harbour Lane Pranks: jelly shoes",
+    "words": "0:12 / 7:44",
+    "picture": "Foot going into a shoe of jelly",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "14:21",
+    "to": "14:29",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "14:01",
+    "where": "google images",
+    "words": "egyptian gods"
+   },
+   {
+    "time": "14:06",
+    "where": "google images",
+    "words": "anubis cool"
+   },
+   {
+    "time": "14:09",
+    "where": "google images",
+    "words": "anubis skin"
+   },
+   {
+    "time": "14:18",
+    "where": "youtube",
+    "words": "egypt pyramid build tutorial"
+   },
+   {
+    "time": "14:31",
+    "where": "google images",
+    "words": "bastet cat god"
+   },
+   {
+    "time": "14:38",
+    "where": "google images",
+    "words": "weighing of the heart papyrus"
+   },
+   {
+    "time": "14:41",
+    "where": "google images",
+    "words": "ammit"
+   }
+  ],
+  "child_said_if_asked": "\"I did loads of my Egypt poster.\""
+ },
+ {
+  "id": "23-5",
+  "day": "Saturday, term time",
+  "start": "10:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Images. red panda. cute. baby. drawing. face",
+    "picture": "Grid of red panda photographs",
+    "typing": true
+   },
+   {
+    "time": "10:11",
+    "site": "google.com/search",
+    "title": "red panda - Google Search",
+    "words": "Baby red panda asleep. Visit. Save",
+    "picture": "One photograph open large, small red panda curled up",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "google.com/search",
+    "title": "red panda standing up - Google Search",
+    "words": "Images. arms up. surprised",
+    "picture": "Grid of red pandas on their back legs",
+    "typing": true
+   },
+   {
+    "time": "10:13",
+    "site": "google.com/search",
+    "title": "red panda standing up - Google Search",
+    "words": "Red panda, arms up. Visit. Save",
+    "picture": "One photograph open large",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "google.com/search",
+    "title": "red panda standing up - Google Search",
+    "words": "Red panda, arms up. Visit. Save",
+    "picture": "One photograph open large",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "google.com/search",
+    "title": "red panda standing up - Google Search",
+    "words": "Red panda, arms up. Visit. Save",
+    "picture": "Same photograph, nothing has moved",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "google.com/search",
+    "title": "red panda standing up - Google Search",
+    "words": "Red panda, arms up. Visit. Save",
+    "picture": "Same photograph, nothing has moved",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "kids.kiddle.co",
+    "title": "Red panda facts for kids",
+    "words": "They sleep in trees. They use their tail as a blanket. Endangered",
+    "picture": "Children's encyclopedia page with a photograph and a table",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "kids.kiddle.co",
+    "title": "Red panda facts for kids",
+    "words": "They sleep in trees. They use their tail as a blanket. Endangered",
+    "picture": "Children's encyclopedia page with a photograph and a table",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "google.com/search",
+    "title": "how to draw a red panda easy - Google Search",
+    "words": "Images. step by step. 6 steps",
+    "picture": "Grid of line drawings in stages",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "google.com/search",
+    "title": "how to draw a red panda easy - Google Search",
+    "words": "1 circle 2 ears 3 face",
+    "picture": "Drawing in six stages, open large",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "google.com/search",
+    "title": "how to draw a red panda easy - Google Search",
+    "words": "1 circle 2 ears 3 face",
+    "picture": "Drawing in six stages, open large",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "google.com/search",
+    "title": "how to draw a red panda easy - Google Search",
+    "words": "1 circle 2 ears 3 face",
+    "picture": "Drawing in six stages, open large",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "google.com/search",
+    "title": "how to draw a red panda easy - Google Search",
+    "words": "1 circle 2 ears 3 face",
+    "picture": "Drawing in six stages, open large",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "google.com/search",
+    "title": "how to draw a red panda easy - Google Search",
+    "words": "1 circle 2 ears 3 face",
+    "picture": "Drawing in six stages, open large",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "google.com/search",
+    "title": "keep out sign - Google Search",
+    "words": "Images. danger. printable. funny",
+    "picture": "Grid of red and yellow signs",
+    "typing": true
+   },
+   {
+    "time": "10:32",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "Images. A B C D. graffiti. easy",
+    "picture": "Grid of fat outlined alphabets",
+    "typing": true
+   },
+   {
+    "time": "10:33",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "ABCDEFGHIJKLM",
+    "picture": "One outlined alphabet open large",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "ABCDEFGHIJKLM",
+    "picture": "One outlined alphabet open large",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "google.com/search",
+    "title": "bubble writing alphabet - Google Search",
+    "words": "ABCDEFGHIJKLM",
+    "picture": "One outlined alphabet open large",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "10:25",
+    "to": "10:30",
+    "note": "screen off"
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:10",
+    "where": "google images",
+    "words": "red panda"
+   },
+   {
+    "time": "10:12",
+    "where": "google images",
+    "words": "red panda standing up"
+   },
+   {
+    "time": "10:19",
+    "where": "google images",
+    "words": "how to draw a red panda easy"
+   },
+   {
+    "time": "10:31",
+    "where": "google images",
+    "words": "keep out sign"
+   },
+   {
+    "time": "10:32",
+    "where": "google images",
+    "words": "bubble writing alphabet"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing a poster.\""
+ },
+ {
+  "id": "23-6",
+  "day": "Sunday, term time",
+  "start": "17:25",
+  "known_assignments": [
+   "Make a poster about a person who inspires you. Say who they are, what they did and WHY they inspire you. Any size. Due Monday."
+  ],
+  "minutes": [
+   {
+    "time": "17:25",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Blank slide",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "My inspiring person. I am inspired by",
+    "picture": "Heading and four words",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "I am inspired by",
+    "picture": "Same slide, cursor after the last word",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "google.com/search",
+    "title": "dara quill - Google Search",
+    "words": "Images. Harbour Town. goal. celebration. young",
+    "picture": "Grid of photographs of a footballer in a yellow shirt",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "google.com/search",
+    "title": "dara quill wallpaper 4k - Google Search",
+    "words": "Images. lightning. yellow. phone. PC",
+    "picture": "Grid of footballer pictures with lightning and smoke",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "google.com/search",
+    "title": "dara quill wallpaper 4k - Google Search",
+    "words": "Quill lightning edit. 3840 x 2160. Save",
+    "picture": "One picture open large, footballer with yellow lightning behind",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "docs.google.com/presentation",
+    "title": "QUILL",
+    "words": "QUILL 9",
+    "picture": "New file, dark slide filled by the lightning picture, name across the bottom",
+    "typing": true
+   },
+   {
+    "time": "17:32",
+    "site": "docs.google.com/presentation",
+    "title": "QUILL",
+    "words": "QUILL 9",
+    "picture": "Name made larger and yellow",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "google.com/search",
+    "title": "harbour town badge png - Google Search",
+    "words": "Images. logo. transparent. anchor",
+    "picture": "Grid of round badges with an anchor",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "docs.google.com/presentation",
+    "title": "QUILL",
+    "words": "QUILL 9",
+    "picture": "Badge in the top corner",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "docs.google.com/presentation",
+    "title": "QUILL",
+    "words": "Page setup. Custom. 61 x 91 cm",
+    "picture": "Page size box over the slide",
+    "typing": true
+   },
+   {
+    "time": "17:36",
+    "site": "google.com/search",
+    "title": "dara quill celebration - Google Search",
+    "words": "Images. knee slide. arms out",
+    "picture": "Grid of celebration photographs",
+    "typing": true
+   },
+   {
+    "time": "17:37",
+    "site": "docs.google.com/presentation",
+    "title": "QUILL",
+    "words": "QUILL 9",
+    "picture": "Second footballer picture placed faintly behind the first",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "docs.google.com/presentation",
+    "title": "QUILL",
+    "words": "QUILL 9",
+    "picture": "Same slide, the faint picture moved left",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "bigprints.example",
+    "title": "Poster printing, 61 x 91 cm",
+    "words": "From £11.99. Delivery 3 to 5 days. Upload your picture. Matt or gloss",
+    "picture": "Print shop page with sample posters in frames",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "bigprints.example",
+    "title": "Poster printing, 61 x 91 cm",
+    "words": "Preview. Low quality warning",
+    "picture": "The footballer slide shown inside a frame",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "My inspiring person. I am inspired by",
+    "picture": "The earlier slide, unchanged",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "goalflick.example",
+    "title": "Goal Flick 3D",
+    "words": "Level 1. Swipe to shoot",
+    "picture": "Cartoon goal and a ball",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "goalflick.example",
+    "title": "Goal Flick 3D",
+    "words": "Level 4. 3 stars",
+    "picture": "Cartoon ball going into the net",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "goalflick.example",
+    "title": "Goal Flick 3D",
+    "words": "Level 6. Missed!",
+    "picture": "Cartoon goalkeeper holding the ball",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:28",
+    "where": "google images",
+    "words": "dara quill"
+   },
+   {
+    "time": "17:29",
+    "where": "google images",
+    "words": "dara quill wallpaper 4k"
+   },
+   {
+    "time": "17:33",
+    "where": "google images",
+    "words": "harbour town badge png"
+   },
+   {
+    "time": "17:36",
+    "where": "google images",
+    "words": "dara quill celebration"
+   }
+  ],
+  "child_said_if_asked": "\"It's the poster for school, the inspire one.\""
+ },
+ {
+  "id": "23-7",
+  "day": "Tuesday, term time",
+  "start": "17:00",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:00",
+    "site": "canva.com",
+    "title": "Home - Canva",
+    "words": "What will you design today? Poster. Flyer. Card",
+    "picture": "Design site home page with rows of templates",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "canva.com",
+    "title": "bake sale poster - Canva",
+    "words": "Templates. BAKE SALE. Sweet treats",
+    "picture": "Grid of poster templates with cakes on",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "google.com/search",
+    "title": "cupcake clipart - Google Search",
+    "words": "Images. cute. pink. free",
+    "picture": "Grid of cartoon cupcakes",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "google.com/search",
+    "title": "giant chocolate cake - Google Search",
+    "words": "Images. dripping. tall. birthday",
+    "picture": "Grid of very tall chocolate cakes",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "CAKE SALE",
+    "picture": "Orange poster with a tall chocolate cake in the middle",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Crumbly, creamy, chocolatey cakes!",
+    "picture": "Line of large letters above the cake",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Are you tired of boring biscuits?",
+    "picture": "Line in a speech bubble",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "google.com/search",
+    "title": "words to describe cake - Google Search",
+    "words": "All. moist, gooey, scrumptious, delectable",
+    "picture": "List of page results and a box of words",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Scrumptious, gooey and only 50p",
+    "picture": "New line below the cake",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Come to the Great Hall on Saturday at 10",
+    "picture": "Place and time in small letters",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "google.com/search",
+    "title": "happy customer cartoon - Google Search",
+    "words": "Images. thumbs up. smiling",
+    "picture": "Grid of cartoon people smiling",
+    "typing": true
+   },
+   {
+    "time": "17:11",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "\"Best cake I ever ate!\" says Mr Crumb, 104",
+    "picture": "Cartoon old man with a speech bubble",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "9 out of 10 dragons agree",
+    "picture": "Small dragon in the corner",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Hurry! Before they are gone!",
+    "picture": "Red banner across the bottom",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "google.com/search",
+    "title": "what does exaggeration mean - Google Search",
+    "words": "All. making something sound bigger or better than it is",
+    "picture": "Dictionary box above a list of page results",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "The best cake in the WHOLE UNIVERSE",
+    "picture": "New line squeezed in above the red banner",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "canva.com",
+    "title": "Cake sale - Poster",
+    "words": "Download. PNG",
+    "picture": "Download menu open",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:01",
+    "where": "canva",
+    "words": "bake sale poster"
+   },
+   {
+    "time": "17:02",
+    "where": "google images",
+    "words": "cupcake clipart"
+   },
+   {
+    "time": "17:03",
+    "where": "google images",
+    "words": "giant chocolate cake"
+   },
+   {
+    "time": "17:07",
+    "where": "google",
+    "words": "words to describe cake"
+   },
+   {
+    "time": "17:10",
+    "where": "google images",
+    "words": "happy customer cartoon"
+   },
+   {
+    "time": "17:14",
+    "where": "google",
+    "words": "what does exaggeration mean"
+   }
+  ],
+  "child_said_if_asked": "\"It's for the cake sale.\""
+ },
+ {
+  "id": "23-8",
+  "day": "Monday, term time",
+  "start": "16:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:05",
+    "site": "google.com/search",
+    "title": "pyramids - Google Search",
+    "words": "Images. Giza. inside. drawing. at night",
+    "picture": "Grid of pyramid photographs",
+    "typing": true
+   },
+   {
+    "time": "16:06",
+    "site": "google.com/search",
+    "title": "pyramids - Google Search",
+    "words": "Pyramids of Giza. Visit. Save",
+    "picture": "One photograph open large, three pyramids and a camel",
+    "typing": false
+   },
+   {
+    "time": "16:07",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Pyramid photograph on a blank slide",
+    "typing": false
+   },
+   {
+    "time": "16:08",
+    "site": "google.com/search",
+    "title": "egyptian gods - Google Search",
+    "words": "Images. Ra. Anubis. Horus. Bastet. names",
+    "picture": "Grid of gods with animal heads",
+    "typing": true
+   },
+   {
+    "time": "16:09",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Pyramids and a dog-headed god side by side",
+    "typing": false
+   },
+   {
+    "time": "16:10",
+    "site": "google.com/search",
+    "title": "mummy - Google Search",
+    "words": "Images. ancient. film. cartoon. scary",
+    "picture": "Mixed grid of museum mummies, film pictures and cartoons",
+    "typing": true
+   },
+   {
+    "time": "16:11",
+    "site": "google.com/search",
+    "title": "mummy - Google Search",
+    "words": "Cartoon mummy. Visit. Save",
+    "picture": "Cartoon mummy with one eye showing, open large",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Three pictures, the mummy much larger than the rest",
+    "typing": false
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Three pictures, pyramids turned slightly",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Three pictures, no words",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:05",
+    "where": "google images",
+    "words": "pyramids"
+   },
+   {
+    "time": "16:08",
+    "where": "google images",
+    "words": "egyptian gods"
+   },
+   {
+    "time": "16:10",
+    "where": "google images",
+    "words": "mummy"
+   }
+  ],
+  "child_said_if_asked": "\"A poster.\" (Asked what for: \"Just a poster.\")"
+ }
+]

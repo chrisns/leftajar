@@ -1,0 +1,15 @@
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -39,6 +39,12 @@
+   expect(shape(rowsOf(stopsOf(laptop([one!, ...minutes('10:01', 2, ['doc'])]))))).toEqual(['2 pictures']);
+   expect(stopsOf(laptop([one!])).map((s) => s.kind === 'gap' && s.gap.reason)).toEqual(['not-pictured']);
+ });
++test('one page whose title gains a count of notices is still one group', () => {
++  const m = minutes('10:00', 2, ['doc']);
++  for (const [i, one] of m.entries()) for (const w of one.windows) if (w.pictured) w.page = { url: 'https://a.example/doc', title: ['Volcanoes', '(2) Volcanoes'][i]! };
++  const [row] = rowsOf(stopsOf(laptop(m)));
++  expect(row?.kind === 'strip' && row.groups.map((g) => [g.page?.title, g.stops.length])).toEqual([['Volcanoes', 2]]);
++});
+ test('pictures join by address, not by title or likeness', () => {
+   const m = minutes('10:00', 3, ['doc']);
+   for (const [i, one] of m.entries()) for (const w of one.windows) if (w.pictured) w.page = { url: i === 1 ? 'https://a.example/other' : w.page.url, title: i === 2 ? 'Renamed' : w.page.title };

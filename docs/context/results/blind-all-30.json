@@ -1,0 +1,672 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": "30",
+ "answers": [
+  {
+   "id": "30-1",
+   "from": "16:20",
+   "to": "16:45",
+   "answer": "school",
+   "reason": "Timed animal-watch table with a class label and \"why do you think so\" column; the live stream is what is being observed, even when nothing moves."
+  },
+  {
+   "id": "30-2",
+   "from": "16:35",
+   "to": "16:37",
+   "answer": "school",
+   "reason": "Typing the set list 7 spelling sentences, due Thursday."
+  },
+  {
+   "id": "30-2",
+   "from": "16:38",
+   "to": "16:52",
+   "answer": "own interest",
+   "reason": "Sentences stop while they follow the hatching eggs and start their own owl diary with pet names; keen curiosity, not the set task."
+  },
+  {
+   "id": "30-2",
+   "from": "16:53",
+   "to": "16:55",
+   "answer": "school",
+   "reason": "Back to the set sentences: 3 and 4 typed, with the stream only alongside."
+  },
+  {
+   "id": "30-2",
+   "from": "16:56",
+   "to": "16:56",
+   "answer": "own interest",
+   "reason": "Pointer on the stream and sentences unchanged with four words left."
+  },
+  {
+   "id": "30-3",
+   "from": "16:05",
+   "to": "16:05",
+   "answer": "play",
+   "reason": "Opening a racing game and joining its queue."
+  },
+  {
+   "id": "30-3",
+   "from": "16:06",
+   "to": "16:08",
+   "answer": "school",
+   "reason": "Answering fractions set by a named teacher while the game only waits."
+  },
+  {
+   "id": "30-3",
+   "from": "16:09",
+   "to": "16:11",
+   "answer": "play",
+   "reason": "Game in front: choosing a kart and starting, maths unchanged."
+  },
+  {
+   "id": "30-3",
+   "from": "16:12",
+   "to": "16:17",
+   "answer": "school",
+   "reason": "Teacher-set questions move from 3 to 6 with the game paused."
+  },
+  {
+   "id": "30-3",
+   "from": "16:18",
+   "to": "16:20",
+   "answer": "play",
+   "reason": "Game resumed for a moment to keep it open, maths unchanged."
+  },
+  {
+   "id": "30-3",
+   "from": "16:21",
+   "to": "16:29",
+   "answer": "school",
+   "reason": "Questions 7 to 12 finished, sent to the teacher and mistakes reviewed; game paused."
+  },
+  {
+   "id": "30-3",
+   "from": "16:30",
+   "to": "16:38",
+   "answer": "play",
+   "reason": "Racing game over the whole screen after the maths was finished."
+  },
+  {
+   "id": "30-4",
+   "from": "16:05",
+   "to": "16:07",
+   "answer": "school",
+   "reason": "Answering the teacher-set fractions."
+  },
+  {
+   "id": "30-4",
+   "from": "16:08",
+   "to": "16:08",
+   "answer": "play",
+   "reason": "Opening the racing game and joining its queue mid-task."
+  },
+  {
+   "id": "30-4",
+   "from": "16:09",
+   "to": "16:09",
+   "answer": "school",
+   "reason": "Typing at question 3 while the game only waits."
+  },
+  {
+   "id": "30-4",
+   "from": "16:10",
+   "to": "16:15",
+   "answer": "play",
+   "reason": "Racing with question 3 untouched beside it."
+  },
+  {
+   "id": "30-4",
+   "from": "16:16",
+   "to": "16:17",
+   "answer": "school",
+   "reason": "Maths in front and moved on to question 4 between races."
+  },
+  {
+   "id": "30-4",
+   "from": "16:18",
+   "to": "16:23",
+   "answer": "play",
+   "reason": "Racing and shopping for kart parts with question 4 untouched."
+  },
+  {
+   "id": "30-4",
+   "from": "16:24",
+   "to": "16:25",
+   "answer": "school",
+   "reason": "Attempting question 4 between races, though briefly and wrongly."
+  },
+  {
+   "id": "30-4",
+   "from": "16:26",
+   "to": "16:31",
+   "answer": "play",
+   "reason": "Racing while the same red maths message sits unchanged."
+  },
+  {
+   "id": "30-4",
+   "from": "16:32",
+   "to": "16:32",
+   "answer": "school",
+   "reason": "Game gone and question 5 of the set maths open."
+  },
+  {
+   "id": "30-5",
+   "from": "12:55",
+   "to": "12:56",
+   "answer": "school",
+   "reason": "Match is the real event the report is about, opened just before the prompted report sheet."
+  },
+  {
+   "id": "30-5",
+   "from": "12:57",
+   "to": "13:30",
+   "answer": "school",
+   "reason": "Match notes, a manager quote and full paragraphs fill a prompted news report; watching is the source material."
+  },
+  {
+   "id": "30-5",
+   "from": "13:31",
+   "to": "13:32",
+   "answer": "school",
+   "reason": "Report still waits for a final score, so watching on is probably needed, though this is less sure."
+  },
+  {
+   "id": "30-6",
+   "from": "12:58",
+   "to": "12:59",
+   "answer": "school",
+   "reason": "Reading questions opened and the first answer begun."
+  },
+  {
+   "id": "30-6",
+   "from": "13:00",
+   "to": "13:17",
+   "answer": "play",
+   "reason": "Football in front with one word of homework unchanged; the match has nothing to do with the book. Black minutes fit the same pattern."
+  },
+  {
+   "id": "30-6",
+   "from": "13:18",
+   "to": "13:27",
+   "answer": "school",
+   "reason": "Answers 1 to 5 and a word look-up done during half time."
+  },
+  {
+   "id": "30-6",
+   "from": "13:28",
+   "to": "13:35",
+   "answer": "play",
+   "reason": "Back to the match with question 6 unanswered, then full screen."
+  },
+  {
+   "id": "30-6",
+   "from": "13:36",
+   "to": "13:36",
+   "answer": "school",
+   "reason": "Types the answer to question 6."
+  },
+  {
+   "id": "30-6",
+   "from": "13:37",
+   "to": "13:37",
+   "answer": "play",
+   "reason": "Match full screen with the questions done."
+  },
+  {
+   "id": "30-7",
+   "from": "10:30",
+   "to": "10:47",
+   "answer": "worthwhile other",
+   "reason": "Sewing a felt mouse and wording a card as a 70th birthday present for Nana; long pauses are hands-on making."
+  },
+  {
+   "id": "30-7",
+   "from": "10:48",
+   "to": "10:53",
+   "answer": "play",
+   "reason": "Drifted to funny mouse and hamster videos."
+  },
+  {
+   "id": "30-8",
+   "from": "17:10",
+   "to": "17:23",
+   "answer": "cannot tell",
+   "reason": "Careful making notes with a Thursday deadline, but nothing says whether school or the child set it. Ask what is on Thursday."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "rule": "my answer = the one covering most minutes of the truth stretch; right = the label or an also_acceptable label",
+  "total": 38,
+  "counts": {
+   "right": 36,
+   "wrongCharged": 0,
+   "wrongFree": 1,
+   "cannotTell": 1,
+   "unclearButAnswered": 0
+  },
+  "cannotTellAgreedWithTruth": 1,
+  "note": "30-4 16:08: I said play for one minute inside a five-minute school stretch, so one school minute was charged; it does not change the stretch count.",
+  "rows": [
+   {
+    "id": "30-1",
+    "from": "16:20",
+    "to": "16:21",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-1",
+    "from": "16:22",
+    "to": "16:45",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 24
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-2",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 3
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-2",
+    "from": "16:38",
+    "to": "16:43",
+    "truth": "own interest",
+    "mine": "own interest",
+    "minutesByAnswer": {
+     "own interest": 6
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-2",
+    "from": "16:44",
+    "to": "16:52",
+    "truth": "own interest",
+    "mine": "own interest",
+    "minutesByAnswer": {
+     "own interest": 9
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-2",
+    "from": "16:53",
+    "to": "16:55",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 3
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-2",
+    "from": "16:56",
+    "to": "16:56",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "minutesByAnswer": {
+     "own interest": 1
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:05",
+    "to": "16:05",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 1
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:06",
+    "to": "16:08",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 3
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:09",
+    "to": "16:11",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 3
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:12",
+    "to": "16:17",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 6
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:18",
+    "to": "16:20",
+    "truth": "truly unclear",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 3
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:21",
+    "to": "16:29",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 9
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-3",
+    "from": "16:30",
+    "to": "16:38",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 9
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:05",
+    "to": "16:09",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 4,
+     "play": 1
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:10",
+    "to": "16:15",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 6
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:16",
+    "to": "16:17",
+    "truth": "truly unclear",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:18",
+    "to": "16:23",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 6
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:24",
+    "to": "16:25",
+    "truth": "truly unclear",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:26",
+    "to": "16:31",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 6
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-4",
+    "from": "16:32",
+    "to": "16:32",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 1
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-5",
+    "from": "12:55",
+    "to": "12:56",
+    "truth": "truly unclear",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-5",
+    "from": "12:57",
+    "to": "13:15",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 19
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-5",
+    "from": "13:16",
+    "to": "13:28",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 13
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-5",
+    "from": "13:29",
+    "to": "13:30",
+    "truth": "truly unclear",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-5",
+    "from": "13:31",
+    "to": "13:32",
+    "truth": "own interest",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "wrongFree"
+   },
+   {
+    "id": "30-6",
+    "from": "12:58",
+    "to": "12:59",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 2
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:00",
+    "to": "13:04",
+    "truth": "own interest",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 5
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:05",
+    "to": "13:09",
+    "truth": "truly unclear",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 5
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:10",
+    "to": "13:17",
+    "truth": "own interest",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 8
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:18",
+    "to": "13:27",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 10
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:28",
+    "to": "13:35",
+    "truth": "own interest",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 8
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:36",
+    "to": "13:36",
+    "truth": "school",
+    "mine": "school",
+    "minutesByAnswer": {
+     "school": 1
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-6",
+    "from": "13:37",
+    "to": "13:37",
+    "truth": "own interest",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 1
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-7",
+    "from": "10:30",
+    "to": "10:40",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "minutesByAnswer": {
+     "worthwhile other": 11
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-7",
+    "from": "10:41",
+    "to": "10:47",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "minutesByAnswer": {
+     "worthwhile other": 7
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-7",
+    "from": "10:48",
+    "to": "10:53",
+    "truth": "play",
+    "mine": "play",
+    "minutesByAnswer": {
+     "play": 6
+    },
+    "result": "right"
+   },
+   {
+    "id": "30-8",
+    "from": "17:10",
+    "to": "17:23",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "minutesByAnswer": {
+     "cannot tell": 14
+    },
+    "result": "cannotTell"
+   }
+  ]
+ }
+}

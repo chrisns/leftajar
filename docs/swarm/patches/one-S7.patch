@@ -1,0 +1,83 @@
+--- a/server/src/db.ts	2026-12-22
++++ b/server/src/db.ts	2026-12-22
+@@ -59,7 +59,8 @@
+     db.exec('COMMIT');
+     return result;
+   } catch (error) {
+-    db.exec('ROLLBACK');
++    // When the disk is full SQLite has already rolled back, and this fails. The first error is the one to report.
++    try { db.exec('ROLLBACK'); } catch { /* Nothing left to undo. */ }
+     throw error;
+   }
+ }
+--- a/server/src/serve.ts	2026-12-22
++++ b/server/src/serve.ts	2026-12-22
+@@ -1,11 +1,13 @@
+ import { createHttpServer } from './http.ts';
+ import type { Listen } from './settings.ts';
+ 
+-/** No message text: an error from a parser can quote the page it choked on. */
++/** No message text: an error from a parser can quote the page it choked on. SQLite's number and its fixed words for it are safe. */
+ export function logError(error: unknown): void {
+   const known = error instanceof Error ? error : new Error('unknown');
+   const frames = (known.stack ?? '').split('\n').filter((line) => /^\s+at /.test(line)).slice(0, 8).join('\n');
+-  console.error(`Internal error: ${known.name} ${(known as NodeJS.ErrnoException).code ?? ''}\n${frames}`);
++  const { code, errcode, errstr } = known as NodeJS.ErrnoException & { errcode?: number; errstr?: string };
++  const fault = errcode === undefined ? '' : ` ${errcode} ${errstr}`;
++  console.error(`Internal error: ${known.name} ${code ?? ''}${fault}\n${frames}`);
+ }
+ /** For our own words, which name no page and no person. */
+ export const logProblem = (message: string): void => { console.error('Problem: ' + message); };
+--- a/server/test/process.test.ts	2026-12-22
++++ b/server/test/process.test.ts	2026-12-22
+@@ -3,8 +3,11 @@
+ import { once } from 'node:events';
+ import { writeFileSync } from 'node:fs';
+ import { join } from 'node:path';
++import { DatabaseSync } from 'node:sqlite';
+ import { createClient } from '@leftajar/contract';
+-import { expect, onTestFinished, test } from 'vitest';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { openDatabase, transaction } from '../src/db.ts';
++import { logError } from '../src/serve.ts';
+ import { beat, household, minuteAt, parentPage, passphrase, putRelease, temporary } from './helpers.ts';
+ 
+ const script = (name: string): string => new URL(`../src/${name}.ts`, import.meta.url).pathname;
+@@ -94,4 +97,37 @@
+   expect(Buffer.from(admin('', ['new-key']), 'base64')).toHaveLength(32);
+   expect(admin('', ['passphrase'], passphrase + '\n')).toMatch(/^scrypt-1:/);
+   expect(() => admin('', ['passphrase'], 'short\n')).toThrow();
++});
++
++test('the log tells a full, locked or damaged database apart, and never repeats a message', () => {
++  const printed = vi.spyOn(console, 'error').mockImplementation(() => {});
++  onTestFinished(() => { printed.mockRestore(); });
++  const logged = (work: () => unknown): string => {
++    printed.mockClear();
++    try { work(); } catch (error) { logError(error); }
++    const text = printed.mock.calls.map(String).join('\n');
++    expect(text).not.toContain('castles');
++    return text.split('\n')[0]!;
++  };
++  const directory = temporary();
++  const path = join(directory, 'real.sqlite');
++  const db = openDatabase(path);
++  onTestFinished(() => { db.close(); });
++
++  db.exec('CREATE TABLE filler (words TEXT) STRICT; PRAGMA max_page_count = 1'); // No room to grow.
++  // SQLite undoes the transaction itself when it is full, so our own ROLLBACK then fails too.
++  expect(logged(() => transaction(db, () => db.prepare('INSERT INTO filler VALUES (?)').run('castles'.repeat(10_000)))))
++    .toBe('Internal error: Error ERR_SQLITE_ERROR 13 database or disk is full');
++  expect(transaction(db, () => 'still works')).toBe('still works');
++
++  const other = new DatabaseSync(path, { timeout: 0 });
++  onTestFinished(() => { other.close(); });
++  expect(logged(() => transaction(db, () => { other.exec('BEGIN IMMEDIATE'); }))).toBe('Internal error: Error ERR_SQLITE_ERROR 5 database is locked');
++
++  writeFileSync(join(directory, 'damaged.sqlite'), 'castles '.repeat(1000));
++  expect(logged(() => openDatabase(join(directory, 'damaged.sqlite')))).toBe('Internal error: Error ERR_SQLITE_ERROR 26 file is not a database');
++
++  expect(() => db.exec('SELECT castles')).toThrow('castles'); // SQLite's own message can quote what it was given.
++  expect(logged(() => { db.exec('SELECT castles'); })).toBe('Internal error: Error ERR_SQLITE_ERROR 1 SQL logic error');
++  expect(logged(() => JSON.parse('castles'))).toBe('Internal error: SyntaxError ');
+ });

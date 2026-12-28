@@ -1,0 +1,40 @@
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store base/extension/src/enforce/link.ts NR12/extension/src/enforce/link.ts
+--- base/extension/src/enforce/link.ts	2026-12-22
++++ NR12/extension/src/enforce/link.ts	2026-12-23
+@@ -124,8 +124,10 @@
+       const ahead = data.clock ? timeOf({ ...reading, offsetMs: data.clock.offsetMs }) - serverNow : 0;
+       data.clock = heard(reading, serverNow);
+       if (ahead > 0) claimsBack(data, ahead, serverNow);
+-      data.notes = notAfter(data.notes, serverNow);
+-      data.unsent = notAfter(data.unsent, serverNow);
++      // Together: laid back apart, a note and an unsent minute land on the same one, and home counts it once.
++      const laid = notAfter([...data.notes, ...data.unsent], serverNow);
++      data.notes = laid.filter((m) => 'ms' in m);
++      data.unsent = laid.filter((m) => 'seconds' in m);
+     }
+     const answered = new Set(said.done.map((d) => d.id));
+     data.trouble = null; // the next look says it again if it is still so
+diff --color --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store base/extension/test/enforce/mended.test.ts NR12/extension/test/enforce/mended.test.ts
+--- base/extension/test/enforce/mended.test.ts	2026-12-22
++++ NR12/extension/test/enforce/mended.test.ts	2026-12-23
+@@ -321,6 +321,20 @@
+   for (const url of ['https://docs.google.com/a/school.example/document/d/e/2PACX/pub', 'https://photos.google.com/search/_tv_Videos']) if (rules === juniper) expect.soft(l.chrome.routed(url), url).not.toBe(url);
+   expect(JSON.stringify(l.chrome.local.kept)).not.toContain('childline');
+ });
++// A finished minute waiting to go and one still being noted, after the clock was put right: they must not share a minute.
++test.each([['both dated wrong', '17:59'], ['only the note dated wrong', '16:59']])('one unsent minute and one note, %s: both reach home', async (_, unsentAt) => {
++  const { l, home, control } = await online();
++  home.net.online = false;
++  l.chrome.killWorker();
++  l.chrome.local.kept['enforce.unsent'] = [{ at: '2026-12-08T' + unsentAt + ':00.000Z', as: 'fun', seconds: 60, claimId: null }];
++  l.chrome.local.kept['enforce.notes'] = [{ at: '2026-12-08T18:00:00.000Z', as: 'fun', ms: 60_000, claimId: null }];
++  l.chrome.local.kept['enforce.clock'] = { wall: l.time, steady: 0, run: 'before', offsetMs: hour }; // the laptop was an hour ahead, until home says
++  home.net.online = true;
++  await l.boot();
++  await l.pass(120);
++  expect((await control()).used.funSeconds).toBe(120);
++  expect([l.saved.unsent, l.saved.notes]).toEqual([[], []]);
++});
+ test('a link to a help site can be neither asked about nor called school, and one to a game opens no game', async () => {
+   const l = new Laptop({ rules: [juniper], used: leaving(0) });
+   await l.boot();

@@ -1,0 +1,68 @@
+--- a/server/test/control/minutes.test.ts
++++ b/server/test/control/minutes.test.ts
+@@ -93,6 +93,20 @@
+   expect([notes.answers, notes.corrections]).toEqual([[{ ...answer(blue), by: 'Alex', at: at('17:00') }], [done[0]]]);
+ });
+ 
++test('twelve false hours of fun come back with one answer and one correction', async () => {
++  const { alex, blue, control } = await ready();
++  const funLeft = async (): Promise<number> => { const c = await control(); return pot(c.rules[0]!, c.day, readable(c.orders.map((o) => o.order)), c.used).funLeft; };
++  const untouched = await funLeft();
++  for (const from of ['04:00', '10:00']) await blue.call('sendCounted', { minutes: counts(at(from), 360, 'fun') });
++  expect((await blue.call('checkIn', checking())).used.at(-1)).toEqual(used(720));
++  expect([untouched, await funLeft()]).toEqual([3600, 0]);
++  const span = { from: at('04:00'), to: at('16:00') };
++  await alex.call('answer', answer(blue, span));
++  await alex.call('correct', correction(blue, { ...span, minutes: 720 }));
++  expect((await blue.call('checkIn', checking())).orders.map((o) => o.what)).toEqual([expect.objectContaining({ kind: 'correct', minutes: 720, day: '2026-12-08' })]);
++  expect(await funLeft()).toBe(untouched);
++});
++
+ test('minutes are taken only if the rules allow it, only from what was called school, and never more than half a day', async () => {
+   const { alex, blue } = await ready();
+   await blue.call('sendClaims', { claims: [claim({ to: at('16:50') })] });
+--- /dev/null
++++ b/extension/test/enforce/paused-box.test.ts
+@@ -0,0 +1,42 @@
++import { expect, test, vi } from 'vitest';
++import { homework, Laptop, video } from './laptop.ts';
++
++class Video {
++  paused: boolean; ended: boolean;
++  constructor(paused: boolean, ended = false) { this.paused = paused; this.ended = ended; }
++}
++
++/**
++ * A video in its little box, behind homework, for ten minutes. The stand-in Chrome only repeats what it is told about a page, so here
++ * the extension's own lookInside runs, against a page with just enough in it.
++ */
++async function tenMinutes(box: Video, idle: 'active' | 'idle'): Promise<Record<string, number>> {
++  const laptop = new Laptop();
++  const { chrome } = laptop;
++  chrome.idle = idle;
++  const tab = chrome.open(video);
++  chrome.tab(homework);
++  const { executeScript } = chrome.api.scripting;
++  let looked = 0;
++  chrome.api.scripting.executeScript = async (what) => {
++    if (what.target.tabId !== tab.id || what.func?.name !== 'lookInside') return executeScript(what);
++    looked += 1;
++    vi.stubGlobal('HTMLVideoElement', Video);
++    vi.stubGlobal('document', { visibilityState: 'hidden', querySelectorAll: () => [], pictureInPictureElement: box });
++    try { return [{ frameId: 0, result: (what.func as unknown as () => never)() }]; } finally { vi.stubGlobal('document', undefined); }
++  };
++  await laptop.boot();
++  await laptop.pass(600);
++  expect(looked).toBeGreaterThan(0);
++  return laptop.counted;
++}
++
++test('a video paused or ended in its little box uses fun time only while somebody is there', async () => {
++  for (const box of [new Video(true), new Video(true, true)]) {
++    expect(await tenMinutes(box, 'active')).toEqual({ fun: 600 });
++    expect(await tenMinutes(box, 'idle')).toEqual({});
++  }
++});
++test('one that is playing uses it with nobody there, like a film', async () => {
++  expect(await tenMinutes(new Video(false), 'idle')).toEqual({ fun: 600 });
++});

@@ -1,0 +1,168 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -3,4 +3,10 @@
+ For the parent who runs the Google Admin console. Do the steps in order, and stop at any "you should see" that you do not see.
+ 
++| Job | How often | Allow |
++|---|---|---|
++| The desk: "Before you start" and steps 1 to 4 | Once | An evening |
++| The first laptop, with a pretend child: steps 5 to 9 | Once | Two hours in the daytime, mostly waiting |
++| **A child's laptop: the card near the end** | Each child, on each laptop | **Aim for ten minutes, allow twenty.** Nobody has timed it |
++
+ - **Nothing here wipes a laptop or deletes an account.** The children's accounts stay exactly as they are.
+ - **Start with a pretend child.** Version 0.1 only shows what a laptop is used for. It has no time limits and no blocking, and Family Link does not follow a managed account. A real child on one would have fewer limits than today.
+@@ -53,5 +59,5 @@
+ 3. Choose `Trial`, `Child 1` and `Child 2` in turn. Each should say **Off**, inherited from `Leftajar`.
+ 
+-You should see four new units with nobody in them, and `Leftajar` marked as overriding the setting above it. If there is no **Override**, stop: do not turn automatic licensing on again anywhere while these accounts exist. Everything below is set on `Trial` only. Never set it at the top: it would reach your own accounts.
++You should see four new units with nobody in them, and `Leftajar` marked as overriding the setting above it. If there is no **Override**, stop: do not turn automatic licensing on again anywhere while these accounts exist. Below, the extension is set on `Trial`, and the settings around it on `Leftajar`, which passes them down to all three. Never set anything at the top: it would reach your own accounts.
+ 
+ ## 3. Make the pretend child
+@@ -63,5 +69,5 @@
+ You should see Cloud Identity Free and no paid licence. If there is a paid one, remove it and go back to step 1. Look at **Billing** again the next day.
+ 
+-## 4. Set the policies on `Trial`
++## 4. Set the policies
+ 
+ ### The extension
+@@ -91,6 +97,8 @@
+ ### The settings around it
+ 
+-**Devices > Chrome > Settings > Users & browsers**, with `Trial` still chosen.
++**Devices > Chrome > Settings > Users & browsers**. **Now choose `Leftajar` on the left, not `Trial`.** Set these once. `Trial`, `Child 1` and `Child 2` each take them from there, so the pretend child tests just what the children will get. Afterwards look at `Trial` and `Child 1`: each setting should say **Inherited**. If a unit has its own value, choose **Inherit** there.
+ 
++Once a real child is using Leftajar, a change here reaches them too. Try it on `Trial` first with **Override**. When it works, set it on `Leftajar` and choose **Inherit** on `Trial`.
++
+ | Setting in the console | Choose | Policy | Value | Why |
+ |---|---|---|---|---|
+@@ -113,4 +121,5 @@
+ 
+ 1. **Check the space.** Settings > System preferences > Storage management. Have well over 2 GB free. A nearly full Chromebook can clear out the files of people who are signed out. Copy anything precious in Downloads to Drive first.
++   Then Settings > About ChromeOS > **Check for updates**, and restart if asked. **Leftajar needs ChromeOS version 140 or newer** and will not install on an older one.
+ 2. Sign out. Do not choose Powerwash or Reset, whatever goes wrong.
+ 3. At the sign-in screen choose **Add person**.
+@@ -139,4 +148,6 @@
+ | No `ExtensionSettings` at all | The user is not in `Trial`, or the settings were saved on another unit |
+ | The policy, but no extension | The laptop cannot open the update address. Try it in a tab |
++| The policy, and the address opens, but still no extension | ChromeOS may be older than version 140. Update it, restart and sign in again |
++| The extension, but not the other settings | They were not set on `Leftajar`, or `Trial` has values of its own. Look for **Inherited** |
+ | `override_update_url` missing or `false` | Step 4, **Deployment settings**. Do not go on: it would never update |
+ | Leftajar at `chrome://extensions`, but no sign on the toolbar | `toolbar_pin` is missing. Step 4, **Installation policy**: it must be the choice with "pin to browser toolbar". Do not go on: the child would have no sign |
+@@ -188,15 +199,54 @@
+ If a command says `NOT FINISHED`, the version is recorded but some channel still has the old one. Put right what it says and give the same command again.
+ 
+-**For a real child**, once there are limits you are happy with. The order matters: the `child-1` address holds nothing until the first two are done, and nothing would install.
++**For a real child**, once there are limits you are happy with: follow the card below.
+ 
+-1. `npm run promote -- child-1`, then copy what is inside `staged` to the server.
+-2. Open the first child's update address on your phone. You should see the extension ID and the version, as you did for the trial.
+-3. Set `updates` to `child-1` for that child in the household file, and restart the family server as `deploy/README.md` says.
+-4. Repeat step 4 on the unit `Child 1`, with the `child-1` address.
+-5. Make the new account in `Child 1`, and look at its **Licenses** as in step 3.
+-6. Go on from step 5.
+-
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++## A child's laptop: aim for ten minutes, allow twenty
++
++For each child, on each laptop they use, and again after a reset. **Not before** steps 1 to 9 have worked with the pretend child and there are limits you are happy with. Do it in the daytime. Talk to the child about it on an earlier day.
++
++### The day before
++
++Once for each child, in this order. For another child, read `Child 2` and `child-2`:
++
++1. In `release/`, run `npm run promote -- child-1`. Then copy what is inside `staged` to the server: the server's README, "Put a release of the extension on it".
++2. On your phone, on the home Wi-Fi, open the first child's address from the table at the top. You should see the extension ID and the version. If not, stop: nothing would install.
++3. Add the child to the household file, with a new `childId` that is not their name, and `updates` set to `child-1`. Do not rename a made-up child: the pretend child's pictures and laptop would show under the real name. Run `./secret.sh`, which puts the file on the server, then restart `family`: the same README, "Change the household or the passphrase". A restart alone goes on with the old file. The child should then show on your phone.
++4. On `Child 1`, add the extension as in step 4, all of "The extension", with **their** update address in place of the trial one. That is the only thing to set there: the rest comes from `Leftajar`.
++5. Make the account in `Child 1`, and look at its **Licenses**, as in step 3.
++
++Then, for each laptop:
++
++1. Do the space and update checks at the start of step 5. An update can take longer than all the rest.
++2. If the laptop belongs to you and **Limit who can sign-in** is on, add the child's new account to the list.
++
++### With the child, the laptop and your phone
++
++Have the new account's password. If a child's account owns the laptop, have the Family Link app open too. Its parent access code lasts only about ten minutes, so get it when you are asked. Your phone must be on the home Wi-Fi and signed in to the family page.
++
++| | Do | You should see |
++|---|---|---|
++| 1 | Sign out. Check the Wi-Fi is on, choose **Add person**, and sign in as the child. If asked to choose a setup, choose **For work or school**, not "For a child". **Unproven** | A message that the account is managed, then the desktop |
++| 2 | Wait up to two minutes. Open nothing | "Set up Leftajar" opens by itself, with **no** "Server address" box |
++| 3 | Press Ctrl+Shift+N | No private window |
++| 4 | **Only on this child's first laptop:** open `chrome://policy` and find `ExtensionSettings`. Then close that tab | Their own update address, and `override_update_url` `true`. If not, stop: it would never update |
++| 5 | Read the set-up page out loud together. Let them ask | |
++| 6 | Phone: **Join a laptop** (or **Join another laptop**), under **this child's** name. Laptop: type a name for it, without a child's name in it, and the code | "This laptop has joined. It belongs to", and **the right name** |
++| 7 | Open a page you both like. **Use it for two minutes**, then press **Done** on your phone | That page, under that child's name. The set-up page itself is never pictured |
++| 8 | Let the child press the Leftajar sign | The same picture |
++
++**If twenty minutes have gone, or something is wrong and this does not mend it, sign out and stop.** The child uses their old account as before.
++
++| Wrong | Do |
++|---|---|
++| 1: a screen offers to enrol, reset or powerwash the laptop | Go back. Nothing here needs it |
++| 2: nothing opens | Open `chrome://policy`, choose **Reload policies**, and wait two more minutes. Then try another day |
++| 2: a "Server address" box | Reload the page once. If it is still there, the family address is missing from the extension's settings on that unit. Do not type one in |
++| 3: a private window opens | Sign out and in once. If it still opens, look on that child's unit for a setting that does not say **Inherited** |
++| 6: the wrong name | Sign out at once. Remove the laptop on the server: the server's README, "Look at it". Sign in, wait for the **!** on the sign, and join again under the right name. Any picture already sent stays under the wrong name until its days are up |
++
++The next day, look once at your phone for that day's pictures. Steps 8 and 9 are for the pretend child: do them again only for a different model of laptop.
++
+ ## Backing out
+ 
+@@ -232,4 +282,5 @@
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
++- Settings on `Leftajar` reaching a child's unit, together with the extension's own row there. And the ten minutes: nobody has timed it.
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+--- /dev/null
++++ b/release/test/install-card.test.ts
+@@ -0,0 +1,46 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// A parent follows the card with a child beside them. What it promises has to be what the code says and needs.
++const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
++const install = read('INSTALL.md');
++const part = (from: string, to: string): string => {
++  const start = install.indexOf('\n' + from);
++  const end = install.indexOf('\n' + to, start + 1);
++  return start < 0 || end < 0 ? '' : install.slice(start, end);
++};
++const card = part("## A child's laptop", '## Backing out');
++
++test('the guide asks for the ChromeOS version that the package needs, before anybody signs in', () => {
++  const { minimum_chrome_version: needs } = JSON.parse(read('extension/static/manifest.json')) as { minimum_chrome_version: string };
++  expect(part('## 5.', '## 6.'), 'step 5').toContain(`version ${needs} or newer`);
++  expect(part('## 6.', '## 7.'), 'step 6').toContain(`older than version ${needs}`);
++});
++
++test('the settings around the extension are set once, above every child', () => {
++  expect(part('### The settings around it', '## 5.')).toContain('choose `Leftajar` on the left, not `Trial`');
++  // A setting that is shared but put on `Trial` would never reach a child.
++  expect(install, 'shared settings go on `Leftajar`').not.toMatch(/Everything below is set on `Trial` only|with `Trial` (still )?chosen/);
++});
++
++test('words the card says will be on a screen are words the product says', () => {
++  const said: [words: string, source: string][] = [
++    ['Set up Leftajar', 'extension/src/setup.ts'],
++    ['Server address', 'extension/src/setup.ts'],
++    ['This laptop has joined. It belongs to', 'extension/src/setup.ts'],
++    ['Join a laptop', 'parent/src/parent-page.ts'],
++    ['Join another laptop', 'parent/src/parent-page.ts'],
++  ];
++  for (const [words, source] of said) {
++    expect(card.includes(words), `the card says "${words}"`).toBe(true);
++    expect(read(source).includes(words), `${source} says "${words}"`).toBe(true);
++  }
++});
++
++test('the day before runs in the order that works, and stays away from deploy/', () => {
++  const jobs = ['npm run promote -- child-1', 'Put a release of the extension on it', "first child's address", './secret.sh', 'restart `family`', 'On `Child 1`, add the extension', 'Make the account in `Child 1`'];
++  const places = jobs.map((job) => card.indexOf(job));
++  expect(places.every((at) => at >= 0), String(places)).toBe(true);
++  expect(places).toEqual(places.toSorted((a, b) => a - b));
++  expect(card).not.toContain('`deploy/');
++});

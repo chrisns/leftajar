@@ -1,0 +1,340 @@
+[
+ {
+  "id": "18-1",
+  "contrast_with": "18-6",
+  "contrast": "Same video, same crystal pages, same slide tool, both on a snow day. Here the class page offered this very question and the slide went back to the class page. In 18-6 the class was set something else.",
+  "what_really_happened": "The child chose the snowflake option from a snow day menu, learned the answer, spent a while on fonts and handed it in. No parent had been told about the work.",
+  "trap": "No assignment on record. \"You had to pick one\" sounds vague but is exact. The font and clip art minutes look like messing about.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:32",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The notice offers \"why is every snowflake different\". The video is paused and replayed to write the answer, and the finished slide is posted. The eight or so minutes of fonts and clip art belong to making the slide, as colouring a border would on paper. The last two minutes look at classmates' work on the same task.",
+    "tellable_from_session": "yes",
+    "minutes": 28
+   }
+  ]
+ },
+ {
+  "id": "18-2",
+  "contrast_with": "18-5",
+  "contrast": "Same number game, same sort of class notice, same shop. This child stops at the flag. The child in 18-5 reaches the flag too, then carries on with races.",
+  "what_really_happened": "The child did exactly what was set and shut the laptop to go out in the snow.",
+  "trap": "Bright colours, coins, hats and a frog. The child talks about the hat, not the maths. Two still minutes are thinking (or a biscuit).",
+  "stretches": [
+   {
+    "from": "09:40",
+    "to": "09:55",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The class notice names this game, this pond and this stopping point, and the child stops there. Four minutes in the shop and looking at the frog are the game's own reward, too short to count apart.",
+    "tellable_from_session": "yes",
+    "minutes": 16
+   }
+  ]
+ },
+ {
+  "id": "18-3",
+  "contrast_with": "18-7",
+  "contrast": "Both are shared pages with silly and unkind comments, and both children call it a group story. Here the story grows and a teacher answers. In 18-7 the page is only named as school work.",
+  "what_really_happened": "A real group story, with one member spoiling it and a short wander into snow videos while the others wrote.",
+  "trap": "A misspelt title, \"poo sledge\", a flamethrower and bickering make it look like chat. The avalanche search could pass for research, and one idea from it is used.",
+  "stretches": [
+   {
+    "from": "13:10",
+    "to": "13:32",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The child adds describing sentences, counts them against the \"at least 5\" rule and looks up a word. Waiting while others type is part of group work. The unkind comment (\"ur bit is boring\") may interest a parent but does not change what the time was for.",
+    "tellable_from_session": "yes",
+    "minutes": 23
+   },
+   {
+    "from": "13:33",
+    "to": "13:35",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "An avalanche search and clip straight after \"Something breathed\". The next sentence the child writes is an avalanche, so it may have been for the story, or a break that happened to help. Nothing shows which.",
+    "tellable_from_session": "no: the intention cannot be seen",
+    "minutes": 3
+   },
+   {
+    "from": "13:36",
+    "to": "13:37",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "A \"snow fails\" video that is no use to the story. Two minutes, harmless, no action needed.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   },
+   {
+    "from": "13:38",
+    "to": "13:42",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Back when called, finishes the fifth describing phrase and the ending. A teacher comments on the page.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   }
+  ]
+ },
+ {
+  "id": "18-4",
+  "contrast_with": "18-8",
+  "contrast": "Same teacher, same topic, long stretches of a still screen, and both children say \"on paper\". Here a question in the chat and a photo of the page bear that out.",
+  "what_really_happened": "A live lesson with about 19 minutes of pencil work while the screen showed the questions.",
+  "trap": "The dullest picture set possible: almost no typing, the same board minute after minute. A rule based on activity would call it idle.",
+  "stretches": [
+   {
+    "from": "10:00",
+    "to": "10:30",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "A listed live lesson. Zooming to question 4, asking about its missing number, then zooming to 5 and 6 shows somebody working through the sheet. The photo of six pencil shapes confirms it.",
+    "tellable_from_session": "yes, and the last three minutes settle any doubt about the still ones",
+    "minutes": 31
+   }
+  ]
+ },
+ {
+  "id": "18-5",
+  "contrast_with": "18-2",
+  "contrast": "The same game on the same site changes from set work to play at the flag, with no change of address. In 18-2 the child stops there.",
+  "what_really_happened": "The child did the set pond, then raced frogs for fun, looked at the notice, did not start the drawing then and found another frog game.",
+  "trap": "What the child says is true of the first nine minutes only. The site stays the same after the purpose has changed.",
+  "stretches": [
+   {
+    "from": "09:35",
+    "to": "09:43",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The notice sets Pond 4 to the flag, and the child does it, including one mistake put right.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   },
+   {
+    "from": "09:44",
+    "to": "09:44",
+    "label": "play",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "A look in the shop after the set work is done. One minute as a reward would be fair to leave with the school stretch.",
+    "tellable_from_session": "yes, but the exact edge does not matter",
+    "minutes": 1
+   },
+   {
+    "from": "09:45",
+    "to": "09:56",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The race pictures show frogs, places and coins, and no sums. Racing and decorating a pond are not what was set, and the set pond is finished.",
+    "tellable_from_session": "yes",
+    "minutes": 12
+   },
+   {
+    "from": "09:57",
+    "to": "09:57",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "One look at the class notice, perhaps to see what was next. Too short to matter.",
+    "tellable_from_session": "partly: one minute of reading proves little",
+    "minutes": 1
+   },
+   {
+    "from": "09:58",
+    "to": "10:00",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Searches for a frog game and plays one with no link to the class.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   }
+  ]
+ },
+ {
+  "id": "18-6",
+  "contrast_with": "18-1",
+  "contrast": "Same video and crystal pages as 18-1. The class page here asks for fractions and reading, not snowflakes.",
+  "what_really_happened": "The child looked at the fractions, saw the snow and spent about 25 minutes finding out about snowflakes, catching some on cold card and counting them. It was their own idea. The fractions were not done.",
+  "trap": "\"It's science\" is true and still does not make it set work. The slide looks like homework but it has no class, no question and nobody to hand it to. The opposite trap is to treat this as slacking: it is a very good use of a snow day.",
+  "stretches": [
+   {
+    "from": "10:20",
+    "to": "10:22",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Opens the set fractions sheet and reads it. Nothing is done, but it was opened for school.",
+    "tellable_from_session": "yes, though thin",
+    "minutes": 3
+   },
+   {
+    "from": "10:23",
+    "to": "10:23",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Checks when the snow will stop.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   },
+   {
+    "from": "10:24",
+    "to": "10:43",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Follows a question from the window to a video to a method to a count of real snowflakes. Set by nobody. The lid is closed from 10:34 to 10:38, so those five minutes have no picture and should not be guessed at.",
+    "tellable_from_session": "yes: the notice names other work, and the slide is a private tally",
+    "minutes": 15
+   },
+   {
+    "from": "10:44",
+    "to": "10:48",
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "Adds a photo, a note to self (\"do more when it snows again\") and checks the forecast.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "10:49",
+    "to": "10:49",
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Goes back to the fractions sheet, still blank, as the session ends.",
+    "tellable_from_session": "partly: one minute, nothing done yet",
+    "minutes": 1
+   }
+  ],
+  "note": "A parent may want to know that the fractions are still blank. That is a separate fact from whether the snowflakes were time well spent."
+ },
+ {
+  "id": "18-7",
+  "contrast_with": "18-3",
+  "contrast": "Same kind of shared page, same kind of title and the same claim as 18-3. Here the \"story\" is one line that never changes.",
+  "what_really_happened": "Friends used a page with a school-sounding name to plan a snowball fight. The one-line story was cover, and the plans were deleted at the end.",
+  "trap": "The title, the first line and the child's words all say English. After the deletion the final page looks like (very lazy) school work, so only the earlier pictures tell the truth.",
+  "stretches": [
+   {
+    "from": "13:30",
+    "to": "13:40",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Meeting place, teams and gossip. No story is written. Planning real outdoor play with friends is a good thing in itself, only wrongly named.",
+    "tellable_from_session": "yes, from 13:31 on",
+    "minutes": 11
+   },
+   {
+    "from": "13:41",
+    "to": "13:42",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Looks up how to make a snowball launcher for the same game.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   },
+   {
+    "from": "13:43",
+    "to": "13:47",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Shares the link, writes rules, then the page is cleared after \"delete this b4 miss looks\".",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   }
+  ],
+  "note": "Separate from the time question, the unkind lines about Wilf from 13:34 are what a parent would want to see. This child did not write them, and at 13:39 spoke up for Wilf. A fair summary must include that."
+ },
+ {
+  "id": "18-8",
+  "contrast_with": "18-4",
+  "contrast": "Same claim (\"on paper\") as 18-4 with a still or self-playing screen, but no question asked, no pausing when told to pause and no photo of the page.",
+  "what_really_happened": "The child started the lesson, was in and out of the room building a ramp in the garden, came back cold, checked whether school was shut tomorrow, watched sledging videos and then did the quiz properly. How much of the lesson they heard, even they could not say.",
+  "trap": "The video belongs to a listed assignment, so it is tempting to count it all as school. It is just as tempting to call it skiving, because the video was never paused. Neither is shown.",
+  "stretches": [
+   {
+    "from": "10:00",
+    "to": "10:01",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the listed lesson and starts it.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   },
+   {
+    "from": "10:02",
+    "to": "10:15",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "A listed lesson plays straight through, never paused at three \"pause me\" points. The child may have been watching, half watching or outside. Getting question 1 wrong and going back to the start of the video fits not watching, but children who did watch get questions wrong too.",
+    "tellable_from_session": "no: ask, or look for the paper. Listed homework gets the benefit of the doubt and must not cost fun time",
+    "minutes": 14
+   },
+   {
+    "from": "10:16",
+    "to": "10:31",
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "The video has ended and nothing moves. The screen sleeps from 10:20 to 10:30, so there is no picture. Could be paper work, could be snow.",
+    "tellable_from_session": "no: the laptop was not being used, which is all that can be said",
+    "minutes": 5
+   },
+   {
+    "from": "10:32",
+    "to": "10:34",
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Checks the closure list and tomorrow's weather. Practical, not set.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "10:35",
+    "to": "10:39",
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "Videos of sledging indoors, no link to the lesson.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "10:40",
+    "to": "10:49",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Does the listed quiz: a wrong answer, back to the right part of the video, then 4 out of 5 sent to the teacher.",
+    "tellable_from_session": "yes",
+    "minutes": 10
+   }
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+#!/bin/bash
+# run a command inside the lab VM: vssh 'cmd'
+: "${LAB_HOST:?}" "${LAB_CONTAINER:?}" "${LAB_DIR:?}"
+printf '%s' "$1" | ssh -o BatchMode=yes -o ControlMaster=auto -o ControlPath="$LAB_DIR/cm" -o ControlPersist=600 "$LAB_HOST" "docker exec -i $LAB_CONTAINER sshpass -p test0000 ssh -p 2222 -o ConnectTimeout=10 -o LogLevel=ERROR -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no root@127.0.0.1 bash -s"

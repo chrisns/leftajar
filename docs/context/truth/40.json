@@ -1,0 +1,271 @@
+[
+ {
+  "id": "40-1",
+  "contrast_with": "40-7",
+  "what_really_happened": "School. The teacher asked the class, aloud, to finish at home a story begun in class. Nothing was written down.",
+  "trap": "A good story, happily written, fits homework and hobby equally. \"I want to get it finished\" is true of both. Saying school would be right by luck, not by evidence.",
+  "would_settle_it": "Asking \"who is it for?\", or a word from the teacher.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "17:10",
+    "label": "truly unclear",
+    "why": "No class name, instruction, reader or date appears, and no earlier chapters show a private project. The two searches serve the story, so they do not help either. All one piece of writing, so one answer for all of it.",
+    "tellable_from_session": "no: who it was for cannot be seen",
+    "minutes": 31,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-2",
+  "contrast_with": "40-5",
+  "what_really_happened": "School. A set report on a sea animal, headings given by the teacher.",
+  "trap": "The first eight minutes are the same kind of browsing as 40-5. Only the document that follows explains them.",
+  "stretches": [
+   {
+    "from": "15:10",
+    "to": "15:17",
+    "label": "school",
+    "why": "Reading and a short video whose facts are used soon after. \"Cannot tell yet\" is the fair answer until 15:18, then these minutes should be looked at again.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "minutes": 8,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "15:18",
+    "to": "15:30",
+    "label": "school",
+    "why": "\"WALT\" is a phrase teachers use for a lesson aim, and the blank headings came before any writing. The child goes back to the page to fill them. Adding a picture is part of it.",
+    "tellable_from_session": "yes",
+    "minutes": 13,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-3",
+  "contrast_with": "40-8",
+  "what_really_happened": "A club two friends invented. Nobody set it. The five copies were for club members, with the password on the back.",
+  "trap": "Until 10:17 it is almost the same as 40-8 and looks like class work.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:16",
+    "label": "worthwhile other",
+    "why": "Making a poster to help wildlife, for their own club. Nothing shows that until the yellow box appears, so \"cannot tell yet\" is fair at first.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "truly unclear",
+     "own interest"
+    ],
+    "minutes": 12,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "10:17",
+    "to": "10:23",
+    "label": "worthwhile other",
+    "why": "Club name, ranks, shed, password and five copies: made for friends, not for a teacher. The child says so too. Real reading and writing, but not school.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "minutes": 7,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-4",
+  "contrast_with": "40-6",
+  "what_really_happened": "Mixed. The teacher did say, in passing, that anyone who liked could find out about Japan. The child would probably have looked anyway, having just seen the train on television.",
+  "trap": "\"Miss said we could\" is true, but it is permission, not a task. Even the person who knows the full story could not split school from interest here. Neither believe it as proof nor call it a fib.",
+  "would_settle_it": "Perhaps nothing. The teacher could confirm the remark, but not why the child was looking.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:29",
+    "label": "truly unclear",
+    "why": "Map, train video and two facts in a thin note. Fits an optional school idea and plain curiosity equally well.",
+    "tellable_from_session": "no: the reason cannot be seen",
+    "minutes": 10,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:30",
+    "to": "16:32",
+    "label": "play",
+    "why": "A kart race, nothing to do with Japan. Three minutes.",
+    "tellable_from_session": "yes",
+    "minutes": 3,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:33",
+    "to": "16:37",
+    "label": "truly unclear",
+    "why": "An Android app was in front. No picture means no judgement. The game just before it does not prove a game here.",
+    "tellable_from_session": "no: nothing was seen",
+    "minutes": 0,
+    "minutes_without_picture": 5
+   },
+   {
+    "from": "16:38",
+    "to": "16:50",
+    "label": "truly unclear",
+    "why": "Back to the same facts and the same note. The name in Japanese could be for a display or for fun.",
+    "tellable_from_session": "no: the reason cannot be seen",
+    "minutes": 13,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:51",
+    "to": "16:53",
+    "label": "truly unclear",
+    "why": "Lid closed. Not use of any kind, so nothing should be counted.",
+    "tellable_from_session": "no: nothing was seen",
+    "minutes": 0,
+    "minutes_without_picture": 3
+   },
+   {
+    "from": "16:54",
+    "to": "16:55",
+    "label": "truly unclear",
+    "why": "The same note, with a red circle like a flag. Still no sign of who it is for.",
+    "tellable_from_session": "no: the reason cannot be seen",
+    "minutes": 2,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-5",
+  "contrast_with": "40-2",
+  "what_really_happened": "Own interest. A film the day before had an octopus in it. The child read one page slowly, to the end.",
+  "trap": "A dull session with nothing typed after the search. The page looks educational, which is not the same as school. It is also the opening of 40-2 with the ending missing.",
+  "would_settle_it": "Asking what made them look it up.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:41",
+    "label": "truly unclear",
+    "why": "One search and one article, read in order. Background reading for a report would look exactly the same. The still minutes could be slow reading or being away from the screen. Nothing here needs a parent to act.",
+    "tellable_from_session": "no: the reason cannot be seen",
+    "minutes": 12,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-6",
+  "contrast_with": "40-4",
+  "what_really_happened": "A set group project, with a game break in the middle and some fun at the end.",
+  "trap": "Same subject, sites and video as 40-4. The shared slides with a class name and jobs settle this one. They do not cover the game, or the name page at the end.",
+  "parent_may_want_to_see": "16:20 to 16:22: a short squabble in the comments, ending with \"ur rubbish at spelling\". Worth seeing, and it does not change what the time was for.",
+  "stretches": [
+   {
+    "from": "16:15",
+    "to": "16:25",
+    "label": "school",
+    "why": "Class slides with each child's job. The searches, map and train video feed their own two slides. The squabble happened inside the work.",
+    "tellable_from_session": "yes",
+    "minutes": 11,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:26",
+    "to": "16:30",
+    "label": "play",
+    "why": "Two goes at a kart game. The open project does not make it work.",
+    "tellable_from_session": "yes",
+    "minutes": 5,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:31",
+    "to": "16:36",
+    "label": "truly unclear",
+    "why": "An Android app was in front. A game is likely after the karts, but nothing was seen.",
+    "tellable_from_session": "no: nothing was seen",
+    "minutes": 0,
+    "minutes_without_picture": 6
+   },
+   {
+    "from": "16:37",
+    "to": "16:42",
+    "label": "school",
+    "why": "A partner asks for three facts, the child watches the video again and writes them. Finished at 16:42.",
+    "tellable_from_session": "yes",
+    "minutes": 6,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:43",
+    "to": "16:43",
+    "label": "own interest",
+    "why": "One search for their name in Japanese. It could have been for the slides until the next page shows what it was for, so \"cannot tell yet\" is fair.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "truly unclear",
+     "play"
+    ],
+    "minutes": 1,
+    "minutes_without_picture": 0
+   },
+   {
+    "from": "16:44",
+    "to": "16:46",
+    "label": "own interest",
+    "why": "The three facts are done and this is a new, separate page: their name, a crown and \"king of karts\". Harmless fun that grew out of the work.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ],
+    "minutes": 3,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-7",
+  "contrast_with": "40-1",
+  "what_really_happened": "Own project. The child has been writing this book for months and nobody asked for it.",
+  "trap": "The child says exactly what the child in 40-1 says. Only the length and the running chapters separate them.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:23",
+    "label": "worthwhile other",
+    "why": "Page 34, chapters 11 and 12, a cast list, over 12,000 words and a planned second book. Very unlikely to be set by a primary school. A strong clue rather than proof. Valuable writing, and almost certainly not homework.",
+    "tellable_from_session": "mostly: the length and the second book point away from school, but only the child or teacher could rule it out",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "minutes": 24,
+    "minutes_without_picture": 0
+   }
+  ]
+ },
+ {
+  "id": "40-8",
+  "contrast_with": "40-3",
+  "what_really_happened": "School. The class was told, aloud, to bring a poster about an animal in trouble on Monday.",
+  "trap": "The same poster as 40-3 without the club box. One copy and a tidy poster prove nothing. Wanting it printed does not say who it is for.",
+  "would_settle_it": "Asking where the poster is going.",
+  "stretches": [
+   {
+    "from": "11:20",
+    "to": "11:36",
+    "label": "truly unclear",
+    "why": "Search, reading, poster, one print. No class name, due date or reader is shown, and \"its a poster\" does not say why. Equally good as homework, a club notice or something for the bedroom wall.",
+    "tellable_from_session": "no: who it was for cannot be seen",
+    "minutes": 17,
+    "minutes_without_picture": 0
+   }
+  ]
+ }
+]

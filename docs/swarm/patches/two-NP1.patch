@@ -1,0 +1,46 @@
+--- a/parent/src/saving.ts
++++ b/parent/src/saving.ts
+@@ -1,4 +1,4 @@
+-import { RulesDraft, rulesFor, type Call, type ChildControl, type SiteKind } from '@leftajar/contract';
++import { addDays, RulesDraft, rulesFor, type Call, type ChildControl, type SiteKind } from '@leftajar/contract';
+ import { newestRules, waitingRules } from './host.ts';
+ import type { Step } from './sender.ts';
+ 
+@@ -35,8 +35,9 @@
+   const plan = (funMinutes: number, funOpens: string) => ({ funMinutes, funOpens, laptopOpens: null });
+   return {
+     timeZone, sites: [], unlisted: 'either',
+-    // No term dates: past knownUntil, Monday to Friday are school days, and holidays are still taken off.
+-    calendar: { terms: [], daysOff: [], knownUntil: day, chosen: [] },
++    // No term dates: past knownUntil, Monday to Friday are school days, and holidays are still taken off. So it
++    // is yesterday, or limits that start today would call a school day a holiday.
++    calendar: { terms: [], daysOff: [], knownUntil: addDays(day, -1), chosen: [] },
+     days: { school: plan(60, '15:30'), weekend: plan(120, '08:00'), holiday: plan(120, '08:00') },
+     nights: { beforeSchool: { funCloses: '19:00', laptopCloses: null }, other: { funCloses: '20:00', laptopCloses: null } },
+     trustMinutes: 30, schoolPastTrust: 'stays-free', mayTakeMinutes: false, warnAt: [10, 3],
+--- a/parent/test/judge.test.ts
++++ b/parent/test/judge.test.ts
+@@ -8,6 +8,7 @@
+ import { readSite } from '../src/typed-site.ts';
+ import { notice } from '../src/words.ts';
+ import { now, pretendHousehold, today, type Pretend } from './control-household.ts';
++import { addDays, planFor } from '@leftajar/contract';
+ 
+ const span = (from: string, to: string) => ({ deviceId: 'juniper-laptop', from: `${today}T${from}:00Z`, to: `${today}T${to}:00Z` });
+ const game = span('16:33', '16:42');
+@@ -86,6 +87,15 @@
+   expect(twice.sites).toEqual([{ domain: 'a.example', path: null, kind: 'just-play' }]);
+   expect(first.sites).toEqual([]);
+ });
++test('first limits that start today take a weekday for a school day, today as well', () => {
++  const monday = '2027-01-11';
++  const first = firstRules('Europe/London', monday);
++  const week = [0, 1, 2, 3, 4, 5, 6].map((n) => planFor(first, addDays(monday, n)).type);
++  expect(week).toEqual(['school', 'school', 'school', 'school', 'school', 'weekend', 'weekend']);
++  expect(planFor(first, monday)).toMatchObject({ funMinutes: 60, funOpens: '15:30', funCloses: '19:00' });
++  const snowed = edited(first, [(d) => { d.calendar.daysOff.push({ name: 'Snow day', dates: { from: monday, to: monday } }); }]);
++  expect(planFor(snowed, monday).type, 'a day off typed in for today still wins').toBe('holiday');
++});
+ test('typed addresses', () => {
+   const words = (typed: string) => { const r = readSite(typed); return 'problem' in r ? (r.help ? 'help' : 'no') : r.choices.map((c) => c.domain + (c.path ?? '')); };
+   expect(words('https://www.bbc.co.uk/bitesize/topics/x?a=1#b')).toEqual(['bbc.co.uk', 'bbc.co.uk/bitesize', 'bbc.co.uk/bitesize/topics/x']);

@@ -1,0 +1,143 @@
+{"t":"-0:00:20.936","start":"+0:00:00.000","name":"homework"}
+{"t":"+0:00:05.328","did":"16:00:05 open class","script":5,"late":1,"took":327}
+{"t":"+0:00:15.027","minute":"+000","second":15,"worker":"40DCBD"}
+{"t":"+0:00:28.023","minute":"+000","second":28,"worker":"40DCBD"}
+{"t":"+0:00:28.718","minute":"+000","script":"16:00","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://classroom.google.com/c/invented-class","title":"Class page, Willow Lane","vis":"visible","ids":[]}]}
+{"t":"+0:00:33.032","minute":"+000","second":33,"worker":"40DCBD"}
+{"t":"+0:00:55.045","minute":"+000","second":55,"worker":"40DCBD"}
+{"t":"+0:01:15.149","minute":"+001","second":15,"worker":"asleep"}
+{"t":"+0:01:28.023","minute":"+001","second":28,"worker":"asleep"}
+{"t":"+0:01:28.808","minute":"+001","script":"16:01","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://classroom.google.com/c/invented-class","title":"Class page, Willow Lane","vis":"visible","ids":[]}]}
+{"t":"+0:01:33.025","minute":"+001","second":33,"worker":"A237E8"}
+{"t":"+0:01:40.369","did":"16:01:40 open rivers","script":100,"late":2,"took":367}
+{"t":"+0:01:55.053","minute":"+001","second":55,"worker":"A237E8"}
+{"t":"+0:02:15.021","minute":"+002","second":15,"worker":"asleep"}
+{"t":"+0:02:28.058","minute":"+002","second":28,"worker":"asleep"}
+{"t":"+0:02:28.718","minute":"+002","script":"16:02","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:02:33.058","minute":"+002","second":33,"worker":"A84D28"}
+{"t":"+0:02:55.038","minute":"+002","second":55,"worker":"A84D28"}
+{"t":"+0:03:15.030","minute":"+003","second":15,"worker":"asleep"}
+{"t":"+0:03:20.065","did":"16:03:20 change rivers","script":200,"late":1,"took":64}
+{"t":"+0:03:28.022","minute":"+003","second":28,"worker":"asleep"}
+{"t":"+0:03:28.747","minute":"+003","script":"16:03","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:03:33.044","minute":"+003","second":33,"worker":"00BFAE"}
+{"t":"+0:03:55.070","minute":"+003","second":55,"worker":"00BFAE"}
+{"t":"+0:04:15.039","minute":"+004","second":15,"worker":"asleep"}
+{"t":"+0:04:28.128","minute":"+004","second":28,"worker":"asleep"}
+{"t":"+0:04:28.157","did":"16:04:28 change rivers","script":268,"late":1,"took":156}
+{"t":"+0:04:28.741","minute":"+004","script":"16:04","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:04:33.026","minute":"+004","second":33,"worker":"F21FC1"}
+{"t":"+0:04:55.057","minute":"+004","second":55,"worker":"F21FC1"}
+{"t":"+0:05:15.042","minute":"+005","second":15,"worker":"asleep"}
+{"t":"+0:05:28.046","minute":"+005","second":28,"worker":"asleep"}
+{"t":"+0:05:28.717","minute":"+005","script":"16:05","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:05:33.126","minute":"+005","second":33,"worker":"7B587E"}
+{"t":"+0:05:55.146","minute":"+005","second":55,"worker":"7B587E"}
+{"t":"+0:06:12.609","did":"16:06:12 open page","script":372,"late":1,"took":608}
+{"t":"+0:06:15.063","minute":"+006","second":15,"worker":"0A8520"}
+{"t":"+0:06:28.143","minute":"+006","second":28,"worker":"0A8520"}
+{"t":"+0:06:28.740","minute":"+006","script":"16:06","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:06:33.059","minute":"+006","second":33,"worker":"0A8520"}
+{"t":"+0:06:55.043","minute":"+006","second":55,"worker":"0A8520"}
+{"t":"+0:07:15.028","minute":"+007","second":15,"worker":"asleep"}
+{"t":"+0:07:28.023","minute":"+007","second":28,"worker":"asleep"}
+{"t":"+0:07:28.719","minute":"+007","script":"16:07","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:07:33.039","minute":"+007","second":33,"worker":"A07950"}
+{"t":"+0:07:45.055","did":"16:07:45 change page","script":465,"late":3,"took":52}
+{"t":"+0:07:55.042","minute":"+007","second":55,"worker":"A07950"}
+{"t":"+0:08:15.105","minute":"+008","second":15,"worker":"asleep"}
+{"t":"+0:08:28.058","minute":"+008","second":28,"worker":"asleep"}
+{"t":"+0:08:28.761","minute":"+008","script":"16:08","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://hillsandwater.example/rivers","title":"The journey of a river","vis":"visible","ids":[]}]}
+{"t":"+0:08:29.363","did":"16:08:29 open pyr","script":509,"late":3,"took":360}
+{"t":"+0:08:33.078","minute":"+008","second":33,"worker":"AB68CD"}
+{"t":"+0:08:55.066","minute":"+008","second":55,"worker":"AB68CD"}
+{"t":"+0:09:15.021","minute":"+009","second":15,"worker":"asleep"}
+{"t":"+0:09:28.051","minute":"+009","second":28,"worker":"asleep"}
+{"t":"+0:09:28.747","minute":"+009","script":"16:09","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://nilebook.example/pyramids","title":"Building the pyramids","vis":"visible","ids":[]}]}
+{"t":"+0:09:33.025","minute":"+009","second":33,"worker":"AB45A0"}
+{"t":"+0:09:55.050","minute":"+009","second":55,"worker":"AB45A0"}
+{"t":"+0:10:05.043","did":"16:10:05 front rivers","script":605,"late":1,"took":42}
+{"t":"+0:10:15.041","minute":"+010","second":15,"worker":"B8DCD3"}
+{"t":"+0:10:28.032","minute":"+010","second":28,"worker":"B8DCD3"}
+{"t":"+0:10:28.810","minute":"+010","script":"16:10","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:10:33.037","minute":"+010","second":33,"worker":"B8DCD3"}
+{"t":"+0:10:55.051","minute":"+010","second":55,"worker":"B8DCD3"}
+{"t":"+0:11:10.042","did":"16:11:10 change rivers","script":670,"late":1,"took":41}
+{"t":"+0:11:15.109","minute":"+011","second":15,"worker":"asleep"}
+{"t":"+0:11:28.070","minute":"+011","second":28,"worker":"asleep"}
+{"t":"+0:11:28.759","minute":"+011","script":"16:11","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:11:33.030","minute":"+011","second":33,"worker":"A9D7CE"}
+{"t":"+0:11:55.020","minute":"+011","second":55,"worker":"A9D7CE"}
+{"t":"+0:12:15.031","minute":"+012","second":15,"worker":"asleep"}
+{"t":"+0:12:28.054","minute":"+012","second":28,"worker":"asleep"}
+{"t":"+0:12:28.744","minute":"+012","script":"16:12","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-rivers/edit?tab=t.0","title":"Rivers project - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:12:33.058","minute":"+012","second":33,"worker":"E4DEBD"}
+{"t":"+0:12:50.385","did":"16:12:50 open search","script":770,"late":2,"took":383}
+{"t":"+0:12:55.075","minute":"+012","second":55,"worker":"E4DEBD"}
+{"t":"+0:13:15.028","minute":"+013","second":15,"worker":"E4DEBD"}
+{"t":"+0:13:28.109","minute":"+013","second":28,"worker":"asleep"}
+{"t":"+0:13:28.741","minute":"+013","script":"16:13","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://www.google.com/search?q=viking%20longships","title":"viking longships - Google Search","vis":"visible","ids":[]}]}
+{"t":"+0:13:33.025","minute":"+013","second":33,"worker":"5AF6A1"}
+{"t":"+0:13:55.053","minute":"+013","second":55,"worker":"5AF6A1"}
+{"t":"+0:14:02.498","did":"16:14:02 open vik","script":842,"late":1,"took":497}
+{"t":"+0:14:15.033","minute":"+014","second":15,"worker":"EDE925"}
+{"t":"+0:14:28.263","minute":"+014","second":28,"worker":"EDE925"}
+{"t":"+0:14:28.765","minute":"+014","script":"16:14","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"Vikings report - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:14:33.186","minute":"+014","second":33,"worker":"EDE925"}
+{"t":"+0:14:40.423","did":"16:14:40 change vik","script":880,"late":2,"took":421}
+{"t":"+0:14:55.117","minute":"+014","second":55,"worker":"EDE925"}
+{"t":"+0:15:15.047","minute":"+015","second":15,"worker":"asleep"}
+{"t":"+0:15:28.031","minute":"+015","second":28,"worker":"asleep"}
+{"t":"+0:15:28.732","minute":"+015","script":"16:15","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"Vikings report - Google Docs","vis":"visible","ids":["h1"]}]}
+{"t":"+0:15:33.056","minute":"+015","second":33,"worker":"E94F8A"}
+{"t":"+0:15:55.036","minute":"+015","second":55,"worker":"E94F8A"}
+{"t":"+0:16:15.038","minute":"+016","second":15,"worker":"asleep"}
+{"t":"+0:16:28.048","minute":"+016","second":28,"worker":"asleep"}
+{"t":"+0:16:28.729","minute":"+016","script":"16:16","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"Vikings report - Google Docs","vis":"visible","ids":["h1"]}]}
+{"t":"+0:16:33.029","minute":"+016","second":33,"worker":"28F8F6"}
+{"t":"+0:16:55.065","minute":"+016","second":55,"worker":"28F8F6"}
+{"t":"+0:17:15.117","minute":"+017","second":15,"worker":"asleep"}
+{"t":"+0:17:28.054","minute":"+017","second":28,"worker":"asleep"}
+{"t":"+0:17:28.728","minute":"+017","script":"16:17","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"Vikings report - Google Docs","vis":"visible","ids":["h1"]}]}
+{"t":"+0:17:31.398","did":"16:17:31 open sums","script":1051,"late":7,"took":391}
+{"t":"+0:17:33.025","minute":"+017","second":33,"worker":"100C09"}
+{"t":"+0:17:55.028","minute":"+017","second":55,"worker":"100C09"}
+{"t":"+0:18:15.043","minute":"+018","second":15,"worker":"asleep"}
+{"t":"+0:18:28.042","minute":"+018","second":28,"worker":"asleep"}
+{"t":"+0:18:28.774","minute":"+018","script":"16:18","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://practicepond.example/fractions","title":"Fractions practice","vis":"visible","ids":[]}]}
+{"t":"+0:18:33.037","minute":"+018","second":33,"worker":"CCC598"}
+{"t":"+0:18:55.042","minute":"+018","second":55,"worker":"CCC598"}
+{"t":"+0:19:15.033","minute":"+019","second":15,"worker":"asleep"}
+{"t":"+0:19:28.049","minute":"+019","second":28,"worker":"asleep"}
+{"t":"+0:19:28.797","minute":"+019","script":"16:19","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://practicepond.example/fractions","title":"Fractions practice","vis":"visible","ids":[]}]}
+{"t":"+0:19:33.030","minute":"+019","second":33,"worker":"0F98DE"}
+{"t":"+0:19:55.040","minute":"+019","second":55,"worker":"0F98DE"}
+{"t":"+0:20:05.374","did":"16:20:05 open ships","script":1205,"late":2,"took":372}
+{"t":"+0:20:15.039","minute":"+020","second":15,"worker":"D3E944"}
+{"t":"+0:20:28.053","minute":"+020","second":28,"worker":"D3E944"}
+{"t":"+0:20:28.742","minute":"+020","script":"16:20","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://northfolk.example/vikings/longships","title":"Viking longships","vis":"visible","ids":[]}]}
+{"t":"+0:20:33.036","minute":"+020","second":33,"worker":"D3E944"}
+{"t":"+0:20:55.049","minute":"+020","second":55,"worker":"D3E944"}
+{"t":"+0:21:15.032","minute":"+021","second":15,"worker":"asleep"}
+{"t":"+0:21:28.031","minute":"+021","second":28,"worker":"asleep"}
+{"t":"+0:21:28.741","minute":"+021","script":"16:21","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://northfolk.example/vikings/longships","title":"Viking longships","vis":"visible","ids":[]}]}
+{"t":"+0:21:30.038","did":"16:21:30 front vik","script":1290,"late":2,"took":36}
+{"t":"+0:21:33.042","minute":"+021","second":33,"worker":"F172FE"}
+{"t":"+0:21:55.065","minute":"+021","second":55,"worker":"F172FE"}
+{"t":"+0:22:15.034","minute":"+022","second":15,"worker":"asleep"}
+{"t":"+0:22:28.096","minute":"+022","second":28,"worker":"asleep"}
+{"t":"+0:22:28.730","minute":"+022","script":"16:22","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-vikings/edit?tab=t.0","title":"Vikings report - Google Docs","vis":"visible","ids":["h1"]}]}
+{"t":"+0:22:33.059","minute":"+022","second":33,"worker":"FD8D8F"}
+{"t":"+0:22:40.462","did":"16:22:40 open circ","script":1360,"late":2,"took":460}
+{"t":"+0:22:55.032","minute":"+022","second":55,"worker":"FD8D8F"}
+{"t":"+0:23:15.032","minute":"+023","second":15,"worker":"asleep"}
+{"t":"+0:23:28.032","minute":"+023","second":28,"worker":"asleep"}
+{"t":"+0:23:28.735","minute":"+023","script":"16:23","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-circuits/edit?tab=t.0","title":"Circuits sheet - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:23:33.120","minute":"+023","second":33,"worker":"4AD6FD"}
+{"t":"+0:23:55.128","minute":"+023","second":55,"worker":"4AD6FD"}
+{"t":"+0:24:15.038","minute":"+024","second":15,"worker":"asleep"}
+{"t":"+0:24:28.040","minute":"+024","second":28,"worker":"asleep"}
+{"t":"+0:24:28.733","minute":"+024","script":"16:24","locked":false,"outside":false,"hands":true,"seen":[{"url":"https://docs.google.com/document/d/invented-circuits/edit?tab=t.0","title":"Circuits sheet - Google Docs","vis":"visible","ids":[]}]}
+{"t":"+0:24:33.034","minute":"+024","second":33,"worker":"0048E0"}
+{"t":"+0:24:55.039","minute":"+024","second":55,"worker":"0048E0"}
+{"t":"+0:24:55.039","done":true}

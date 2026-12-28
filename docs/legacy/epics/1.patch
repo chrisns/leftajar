@@ -1,0 +1,304 @@
+diff --color -ruN a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts	2026-12-23
++++ b/parent/src/parent-page.ts	2026-12-23
+@@ -34,13 +34,16 @@
+   root.replaceChildren(page, joining);
+   const bannerLine = banner && html`<p class="banner">${banner}</p>`;
+   let stop: () => void = () => undefined;
++  /** The other tabs on this phone or computer. Sign out in one, and none keeps the pictures up. */
++  const otherTabs = new BroadcastChannel('leftajar-sign-out');
++  otherTabs.onmessage = () => signIn();
+   void begin();
+ 
+-  async function begin(): Promise<void> {
++  async function begin(justSignedIn = false): Promise<void> {
+     show(page, html`${bannerLine}<p class="loading">One moment</p>`);
+     try { signedIn(await call('overview', {})); }
+     catch (error) {
+-      if (error instanceof ApiError && error.code === 'unauthorised') signIn();
++      if (error instanceof ApiError && error.code === 'unauthorised') signIn(justSignedIn ? 'You signed in, but this browser did not keep it. Allow cookies for this page, or use another browser.' : '');
+       else {
+         console.error(error);
+         show(page, html`${bannerLine}<main class="sign-in"><h1>Cannot reach home</h1><p>The server at home did not answer. It may be off, or this phone may be offline.</p><button class="main wide" data-do="again">Try again</button></main>`);
+@@ -53,6 +56,7 @@
+   async function signOut(): Promise<void> {
+     stop();
+     page.replaceChildren();
++    otherTabs.postMessage('out');
+     show(page, html`${bannerLine}<p class="loading">One moment</p>`);
+     try { await call('signOut', {}, AbortSignal.timeout(20_000)); }
+     catch (error) {
+@@ -82,10 +86,13 @@
+     say(problem);
+     form.addEventListener('submit', (event) => {
+       event.preventDefault();
++      if (button.ariaDisabled) return;
+       const typed = new FormData(form);
+-      button.disabled = true;
+-      call('signIn', { name: String(typed.get('name')), passphrase: String(typed.get('passphrase')) }).then(begin).catch((error: unknown) => {
+-        button.disabled = false;
++      // Not `disabled`, which drops the keyboard's place. Emptied first, so that the same words are said again.
++      button.ariaDisabled = 'true';
++      say('');
++      call('signIn', { name: String(typed.get('name')), passphrase: String(typed.get('passphrase')) }).then(() => begin(true)).catch((error: unknown) => {
++        button.ariaDisabled = null;
+         const code = error instanceof ApiError ? error.code : null;
+         say(code === 'unauthorised' || code === 'bad-request' ? 'That name or passphrase is not right.'
+           : code === 'too-many' ? 'Too many tries. Wait a few minutes.' : 'The server at home did not answer. Try again.');
+@@ -303,7 +310,7 @@
+   // After an undo, or one that came from somewhere else.
+   const strange = newestVersion !== null && isNewer(version, newestVersion);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+-    ${laptop.picturesFailing && html`<p class="alarm">Pictures are having trouble. Before you restart the laptop, open Settings, System preferences, Storage management on it. If it is nearly full, make room first: a full Chromebook can delete a child's account from itself when it starts. Then restart it. If it goes on, see "A laptop has gone quiet" in INSTALL.md.</p>`}
++    ${laptop.picturesFailing && html`<p class="alarm">Pictures are having trouble. Before you restart the laptop, open Settings, System preferences, Storage management on it. If it is nearly full, make room first: a full Chromebook can delete a child's account from itself when it starts. Then restart it. If it goes on, see "A bad version" in INSTALL.md.</p>`}
+     <dl>${laptop.joinedAt && html`<dt>First joined</dt><dd>${sayWhen(laptop.joinedAt, now, zone)}</dd>`}<dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, not the newest (${newestVersion}). Once this laptop is offered it, Chrome can take about 5 hours to fetch it. Signing out and in can be quicker.` : strange ? ', which is not the one we give out' : ', the newest')}</dd>
+diff --color -ruN a/parent/src/style.css b/parent/src/style.css
+--- a/parent/src/style.css	2026-12-23
++++ b/parent/src/style.css	2026-12-23
+@@ -32,7 +32,7 @@
+ button.main { background: var(--main); color: var(--on-main); }
+ button.quiet, .button { background: none; box-shadow: inset 0 0 0 1px var(--edge); }
+ button.wide { width: 100%; min-height: 48px; }
+-button:disabled { opacity: .4; cursor: default; }
++button:disabled, button[aria-disabled=true] { opacity: .4; cursor: default; }
+ :focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+ 
+ main { max-width: 1180px; margin: 0 auto; padding: 12px 12px 32px; }
+diff --color -ruN a/parent/test/epic1.browser.ts b/parent/test/epic1.browser.ts
+--- a/parent/test/epic1.browser.ts	1970-01-01
++++ b/parent/test/epic1.browser.ts	2026-12-23
+@@ -0,0 +1,125 @@
++// Does every job on the built pages in a real browser, over a real port, with a pretend household. Shots go to parent/shots.
++// node parent/test/browser.ts
++import assert from 'node:assert/strict';
++import { mkdirSync } from 'node:fs';
++import { chromium, type Page } from 'playwright';
++import { buildPage, buildPages } from '../scripts/build.ts';
++import { gapWords } from '../src/words.ts';
++import { gap, minutes, now, pretendHousehold, today, type Pretend } from './household.ts';
++import { serve } from './serve.ts';
++
++const shots = import.meta.dirname + '/../shots/';
++mkdirSync(shots, { recursive: true });
++// The extension shows the child's page itself. practice-child.ts stands in for it here.
++const pages = [...await buildPages(), await buildPage(import.meta.dirname + '/practice-child.ts', '/my-day', 'my-day.html', 'My pictures')];
++const phone = { width: 390, height: 844 };
++const desktop = { width: 1280, height: 900 };
++const small = { width: 320, height: 640 };
++type SetUp = { size?: typeof phone; dark?: boolean; bigText?: boolean; child?: boolean; signIn?: boolean; before?: (home: Pretend) => void; /** Console errors this job is meant to cause. */ expect?: RegExp };
++
++const browser = await chromium.launch();
++let failures = 0;
++async function check(name: string, setUp: SetUp, work: (page: Page, home: Pretend) => Promise<void>): Promise<void> {
++  const home = pretendHousehold();
++  setUp.before?.(home);
++  const { origin, close } = await serve(pages, (request) => home.fetch(request));
++  const context = await browser.newContext({ viewport: setUp.size ?? phone, colorScheme: setUp.dark ? 'dark' : 'light', deviceScaleFactor: 2, hasTouch: true, reducedMotion: 'reduce', locale: 'en-GB' });
++  const page = await context.newPage();
++  page.setDefaultTimeout(6000);
++  const faults: string[] = [];
++  page.on('pageerror', (e) => { faults.push(e.message); });
++  page.on('console', (m) => { if (m.type() === 'error' && !setUp.expect?.test(m.text()) && !/status of 401/.test(m.text())) faults.push(m.text()); });
++  page.on('request', (r) => { if (!r.url().startsWith(origin) && !/^(blob|data):/.test(r.url())) faults.push('asked elsewhere: ' + r.url()); });
++  try {
++    await page.goto(origin + (setUp.child ? '/my-day' : '/'));
++    if (setUp.bigText) await page.addStyleTag({ content: 'html { font-size: 32px !important }' });
++    if (!setUp.child && setUp.signIn !== false) await signIn(page);
++    await work(page, home);
++    assert.deepEqual(faults, []);
++    console.log('ok    ' + name);
++  } catch (error) {
++    failures += 1;
++    console.log('FAIL  ' + name + '\n      ' + (error as Error).message.split('\n').slice(0, 10).join('\n      '));
++    await page.screenshot({ path: shots + 'failed.png' });
++  }
++  await context.close();
++  close();
++}
++const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
++async function signIn(page: Page): Promise<void> {
++  await page.getByLabel('Your name').fill('Alex');
++  await page.getByLabel('Passphrase').fill('any words');
++  await button(page, 'Sign in').click();
++  await page.getByRole('navigation', { name: 'Day' }).waitFor();
++}
++const day = (page: Page, child: string) => page.getByRole('region', { name: child, exact: true });
++const viewer = (page: Page) => page.getByRole('dialog', { name: 'Pictures, one at a time' });
++const loaded = (page: Page): Promise<unknown> => page.waitForFunction(() => {
++  const scope = document.querySelector('dialog[open]') ?? document;
++  return [...scope.querySelectorAll<HTMLImageElement>('img')].filter((i) => { const r = i.getBoundingClientRect(); const f = i.closest('.film')?.getBoundingClientRect() ?? { left: 0, right: innerWidth }; return r.right > f.left && r.left < f.right && r.bottom > 0 && r.top < innerHeight; }).every((i) => i.dataset.state && i.dataset.state !== 'loading' && (!i.src || i.complete));
++});
++async function shot(page: Page, name: string, fullPage = false): Promise<void> {
++  await loaded(page);
++  if (fullPage) { // so that lazy pictures further down are there too
++    const height = await page.evaluate(() => document.documentElement.scrollHeight);
++    const size = page.viewportSize()!;
++    await page.setViewportSize({ width: size.width, height });
++    await loaded(page);
++    await page.screenshot({ path: shots + name + '.png' });
++    await page.setViewportSize(size);
++  } else await page.screenshot({ path: shots + name + '.png' });
++}
++
++/** Contrast, target size, words cut off and sideways scrolling, on whatever is showing. */
++async function audit(page: Page): Promise<void> {
++  assert.deepEqual(await page.evaluate(() => {
++    const out: string[] = [];
++    const paint = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
++    const rgba = (css: string): number[] => { paint.clearRect(0, 0, 1, 1); paint.fillStyle = css; paint.fillRect(0, 0, 1, 1); return [...paint.getImageData(0, 0, 1, 1).data]; };
++    const light = (c: number[]): number => c.slice(0, 3).map((v) => v / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i]!, 0);
++    const behind = (el: Element | null): number[] => { for (let e = el; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3]! > 250) return c; } return [255, 255, 255, 255]; };
++    const scope = document.querySelector('dialog[open]') ?? document.body;
++    for (const el of scope.querySelectorAll<HTMLElement>('*')) {
++      const box = el.getBoundingClientRect();
++      const words = el.textContent!.trim().slice(0, 40);
++      if (!box.width || !box.height || el.closest('noscript, script')) continue;
++      const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue!.trim());
++      if (own && !el.closest(':disabled')) {
++        const [a, b] = [light(rgba(getComputedStyle(el).color)), light(behind(el))].sort((x, y) => y - x) as [number, number];
++        if ((a + .05) / (b + .05) < 4.5) out.push('contrast ' + ((a + .05) / (b + .05)).toFixed(2) + ': ' + words);
++      }
++      // A window in the drawing of the screen is as big as it was; the buttons under it do the same.
++      if (el.matches('button, input, a, summary') && !el.matches('.window') && (box.height < 43.5 || box.width < 43.5)) out.push(`small target ${Math.round(box.width)}x${Math.round(box.height)}: ${el.getAttribute('aria-label') ?? words}`);
++      if (own && !el.closest('.page, .address, .windows, .latest, .sites, .about h2') && el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline') out.push('cut off: ' + words);
++    }
++    if (document.documentElement.scrollWidth > innerWidth) out.push('scrolls sideways: ' + document.documentElement.scrollWidth);
++    return out;
++  }), []);
++}
++
++await check('a browser that did not keep the sign-in says so', { signIn: false }, async (page) => {
++  await page.route('**/api/overview', (route) => route.fulfill({ status: 401, json: { error: { code: 'unauthorised', message: 'Unknown or missing sign-in' } } }));
++  await page.getByLabel('Your name').fill('Alex');
++  await page.getByLabel('Passphrase').fill('any words');
++  await button(page, 'Sign in').click();
++  await page.getByText('You signed in, but this browser did not keep it. Allow cookies for this page, or use another browser.').waitFor({ timeout: 3000 });
++});
++await check('a wrong passphrase leaves the keyboard on the button', { signIn: false }, async (page) => {
++  await page.getByLabel('Your name').fill('Alex');
++  await page.getByLabel('Passphrase').fill('wrong');
++  await button(page, 'Sign in').focus();
++  await page.keyboard.press('Space');
++  await page.getByText('That name or passphrase is not right.').waitFor();
++  assert.equal(await page.evaluate(() => document.activeElement!.textContent!.slice(0, 40)), 'Sign in', 'the keyboard lost its place');
++});
++await check('signing out in one tab empties the others at once', {}, async (page) => {
++  const other = await page.context().newPage();
++  await other.goto(page.url());
++  await other.getByRole('navigation', { name: 'Day' }).waitFor();
++  await button(page, 'Sign out').click();
++  await other.getByLabel('Passphrase').waitFor({ timeout: 3000 });
++  assert.equal(await other.locator('img').count(), 0);
++});
++await browser.close();
++console.log(failures ? failures + ' FAILED' : 'All passed');
++process.exit(failures ? 1 : 0);
+diff --color -ruN a/server/src/family.ts b/server/src/family.ts
+--- a/server/src/family.ts	2026-12-23
++++ b/server/src/family.ts	2026-12-23
+@@ -10,7 +10,7 @@
+ import { loadParentPage } from './parent-page.ts';
+ import { watchChannel } from './release.ts';
+ import { checkKey, createSeal } from './seal.ts';
+-import { identifyParent } from './sign-in.ts';
++import { forgetEnded, identifyParent } from './sign-in.ts';
+ 
+ const strayAgeMs = 3_600_000;
+ 
+@@ -44,6 +44,7 @@
+   try {
+     chmodSync(join(dataDir, databaseFile), 0o600);
+     checkKey(db, core.seal);
++    forgetEnded(core);
+     await cleanUp(core, 0);
+   } catch (error) {
+     db.close();
+diff --color -ruN a/server/src/sign-in.ts b/server/src/sign-in.ts
+--- a/server/src/sign-in.ts	2026-12-23
++++ b/server/src/sign-in.ts	2026-12-23
+@@ -1,6 +1,6 @@
+ import { ApiError, type Parent } from '@leftajar/contract';
+ import { dayMs, record, type Core } from './core.ts';
+-import { get, run, transaction } from './db.ts';
++import { all, get, run, transaction } from './db.ts';
+ import { GuessLimit, hash, hashPassphrase, isPassphrase, newToken } from './secrets.ts';
+ 
+ /** The __Host- prefix makes the browser insist on HTTPS, this exact address and the whole site. */
+@@ -32,7 +32,6 @@
+   let line: Promise<unknown> = Promise.resolve();
+   let waiting = 0;
+   async function inLine(check: () => Promise<boolean>): Promise<boolean> {
+-    if (waiting >= 50) throw new ApiError('too-many', 'Too many people are signing in. Try again in a minute');
+     waiting += 1;
+     const mine = line.then(check);
+     line = mine.catch(() => undefined);
+@@ -44,6 +43,8 @@
+       const known = parent !== undefined && isKnown(request, parent);
+       // Every other name has its own limit, whether or not it is a parent's, so that the limit does not show which are.
+       const counted = known ? 'known ' + hash(readCookie(request, knownName)!) : 'name ' + hash(typedName.toLowerCase());
++      // Looked at before counting: a try nobody looks at is not one of the ten.
++      if (!known && waiting >= 50) throw new ApiError('too-many', 'Too many people are signing in. Try again in a minute');
+       limit.guess(counted);
+       const check = async (): Promise<boolean> => isPassphrase(passphrase, parent?.passphraseHash ?? await nobody);
+       const right = await (known ? check() : inLine(check));
+@@ -67,8 +68,19 @@
+   };
+ }
+ 
++/** Ended means ended: otherwise the old passphrase, put back, would bring old sign-ins back to life. */
++export function forgetEnded(core: Core): void {
++  for (const { token_hash, parent, proof } of all<{ token_hash: string; parent: string; proof: string }>(core.db, 'SELECT token_hash, parent, proof FROM sessions')) {
++    const listed = core.household.parents.find((p) => p.name === parent);
++    if (!listed || proof !== hash(listed.passphraseHash)) run(core.db, 'DELETE FROM sessions WHERE token_hash = ?', token_hash);
++  }
++}
++
+ /** Someone taken out of the household file, or given a new passphrase, is signed out everywhere at the next start. */
+ export function identifyParent(core: Core, request: Request): Parent | null {
++  // Every name under one home domain is the "same site" to a browser, so SameSite=Strict does not keep another of them out.
++  const from = request.headers.get('sec-fetch-site');
++  if (from !== null && from !== 'same-origin' && from !== 'none') return null;
+   const token = readCookie(request);
+   if (!token) return null;
+   const session = get<{ parent: string; proof: string }>(core.db,
+diff --color -ruN a/server/test/epic1.test.ts b/server/test/epic1.test.ts
+--- a/server/test/epic1.test.ts	1970-01-01
++++ b/server/test/epic1.test.ts	2026-12-23
+@@ -0,0 +1,35 @@
++import { expect, test } from 'vitest';
++import { day, household, passphrase, setUp } from './helpers.ts';
++
++const status = async (s: Awaited<ReturnType<typeof setUp>>, cookie: string, headers: Record<string, string> = {}) =>
++  (await s.post('overview', {}, { cookie, ...headers })).status;
++
++test('being told home is busy does not use up a parent\'s ten tries', async () => {
++  const s = await setUp();
++  const crowd = Array.from({ length: 50 }, (_, i) => s.post('signIn', { name: 'crowd' + i, passphrase }));
++  await new Promise((done) => setTimeout(done, 300)); // let all 50 join the queue
++  const refused = await Promise.all(Array.from({ length: 10 }, () => s.post('signIn', { name: 'Sam', passphrase }).then((r) => r.status)));
++  expect(refused).toEqual(Array(10).fill(429));
++  await Promise.all(crowd);
++  expect((await s.post('signIn', { name: 'Sam', passphrase })).status).toBe(200);
++}, 60_000);
++
++test('another site under the same home domain cannot use a parent\'s sign-in', async () => {
++  const s = await setUp();
++  const { cookie } = await s.parent();
++  for (const site of ['same-site', 'cross-site']) expect(await status(s, cookie, { 'sec-fetch-site': site })).toBe(401);
++  for (const site of ['same-origin', 'none']) expect(await status(s, cookie, { 'sec-fetch-site': site })).toBe(200);
++  expect(await status(s, cookie)).toBe(200); // a browser that sends no such header
++});
++
++test('a sign-in that ended stays ended when the old passphrase is put back', async () => {
++  const s = await setUp();
++  const { cookie } = await s.parent();
++  await s.close();
++  const [alex, sam] = household.parents;
++  const other = await setUp({ dataDir: s.dataDir, key: s.key, household: { ...household, parents: [sam!] } });
++  expect(await status(other, cookie)).toBe(401);
++  await other.close();
++  const back = await setUp({ dataDir: s.dataDir, key: s.key, household: { ...household, parents: [alex!, sam!] } });
++  expect(await status(back, cookie)).toBe(401);
++});

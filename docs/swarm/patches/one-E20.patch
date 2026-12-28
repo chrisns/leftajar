@@ -1,0 +1,31 @@
+diff --git a/extension/test/worker.test.ts b/extension/test/worker.test.ts
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -148,6 +148,7 @@ it('keeps picturing a film nobody touches, and stops when nothing is happening',
+ 
+ it('pictures every window on show, front first, inside the limit of two a second', async () => {
+   const l = await new Laptop().joined();
++  const asked = vi.spyOn(l.chrome.api.tabs, 'captureVisibleTab');
+   l.chrome.open('https://covered.example/');
+   l.chrome.open('https://left.example/', {}, { width: 683 });
+   l.chrome.open('https://right.example/', {}, { left: 683, width: 683 });
+@@ -165,6 +166,19 @@ it('pictures every window on show, front first, inside the limit of two a second
+   expect(busy.windows.filter((w) => w.pictured)).toHaveLength(8);
+   expect(busy.windows.length).toBeGreaterThanOrEqual(12);
+   expect(l.saved.problems).toEqual([]);
++  expect(asked).toHaveBeenCalledTimes(l.chrome.captures.length); // Chrome refused none, so none was asked for twice
++});
++
++it('waits and tries again when Chrome says pictures are coming too fast', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  const used = { windowId: 0, at: l.chrome.alarm!.scheduledTime };
++  l.chrome.captures.push(used, used); // both of that second's pictures
++  const asked = vi.spyOn(l.chrome.api.tabs, 'captureVisibleTab');
++  await l.pass(1);
++  expect(asked).toHaveBeenCalledTimes(2);
++  expect(l.server.minutes.map((m) => m.windows.map((w) => w.pictured))).toEqual([[true]]);
++  expect(l.saved.problems).toEqual([]);
+ });
+ 
+ it('lists the unseen half of a split window, whatever it holds', async () => {

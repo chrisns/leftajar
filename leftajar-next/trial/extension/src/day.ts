@@ -1,0 +1,54 @@
+import { createClient, fetchPicture, localDate, type Call, type DayView, type Minute } from '@leftajar/contract';
+import { startChildPage } from '@leftajar/parent';
+import { connection } from './address.ts';
+import { DatabaseShelf } from './shelf-database.ts';
+import { myControls } from './my-controls.ts';
+import { ourFetch } from './small.ts';
+import { readSaved } from './state.ts';
+
+/** My pictures. parent/ draws it, so the child and the parent see one day in the same words. */
+async function start(): Promise<void> {
+  const saved = await readSaved();
+  const to = await connection(saved);
+  if (!to || !saved.joined) { location.href = 'setup.html'; return; }
+  const { deviceId, childName } = saved.joined;
+  const link = { ...to, fetch: ourFetch };
+  const client = createClient(link);
+  const call: Call = (name, input) => client(name, input, AbortSignal.timeout(20_000));
+  /** Pictures still on this laptop, by id. */
+  const here = new Map<string, { full: string; small: string | null }>();
+
+  async function whenAway(wanted: string | null): Promise<DayView | null> {
+    const { keptDays } = saved;
+    const shelf = new DatabaseShelf();
+    const [waiting, unsent] = [(await shelf.newest(deviceId, 30)).reverse(), await shelf.gaps(deviceId, 500)];
+    const oldest = waiting[0];
+    if (keptDays === null || !oldest) return null;
+    // The server knows the household's time zone. Without it, this laptop's will do.
+    const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
+    const today = localDate(new Date(Date.now() + saved.clockOffsetMs).toISOString(), timeZone);
+    const days = [...new Set(waiting.map((m) => localDate(m.at, timeZone)))].reverse();
+    const shown = wanted ?? today;
+    const minutes = waiting.filter((m) => localDate(m.at, timeZone) === shown).map((m): Minute => ({ ...m, windows: m.windows.map((w) => {
+      if (!w.pictured) return w;
+      const { id, takenAt, full, small } = w.picture;
+      here.set(id, { full, small });
+      return { ...w, picture: { id, takenAt, hasSmall: small !== null } };
+    }) }));
+    // Missed minutes count here too, or this would look like one unbroken run.
+    const gaps = unsent.filter((g) => Date.parse(g.to) > Date.parse(oldest.at) && localDate(g.from, timeZone) === shown).map(({ from, to, reason }) => ({ from, to, reason }));
+    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }] };
+  }
+
+  startChildPage({
+    root: document.getElementById('app')!, call, whenAway, controls: myControls(deviceId),
+    loadPicture: async (id, size) => {
+      const kept = here.get(id)?.[size];
+      return kept ? new Blob([Uint8Array.from(atob(kept), (c) => c.charCodeAt(0))], { type: 'image/jpeg' }) : fetchPicture(link, id, size, AbortSignal.timeout(20_000));
+    },
+  });
+}
+
+start().catch((error: unknown) => {
+  document.body.textContent = 'This page did not work. Please tell a grown-up. It is not your fault. You can call Childline on 0800 1111. (' + String(error) + ')';
+});

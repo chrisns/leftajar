@@ -1,0 +1,169 @@
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -321,8 +321,8 @@
+ /** What a parent at the laptop reads when joining fails. */
+ function plain(error: unknown): string {
+   if (error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError')) return 'The server did not answer. Check the address and that the laptop is online.';
+-  if (error instanceof ApiError && error.code === 'internal') return 'Something answered, but it does not look like our server.';
+-  if (error instanceof ApiError && error.code === 'too-many') return 'Too many wrong codes. Wait a few minutes.';
++  // A SyntaxError is a web page where our server's answer should be. Nothing here answers 'too-many' to joining: see pair() in the server.
++  if (error instanceof SyntaxError || (error instanceof ApiError && error.code === 'internal')) return 'Something answered, but it does not look like our server.';
+   if (error instanceof ApiError) return 'That code did not work. If somebody has made a newer one, use that. If not, make a new one on the parent page.';
+   return words(error);
+ }
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -877,6 +877,15 @@
+   expect(await said({ code: 'WXYZ6789' })).toContain('already joined');
+ });
+ 
++// A mistyped address can answer 200 with a web page. A parent must not be shown the parser's own words.
++it('says so plainly when a web page answers in place of our server', async () => {
++  const l = new Laptop();
++  l.boot();
++  Object.assign(l.server, { fetch: async () => new Response('<h1>Somebody else</h1>') });
++  const reply = await l.chrome.join();
++  expect(reply).toEqual({ ok: false, message: 'Something answered, but it does not look like our server.' });
++});
++
+ it('opens the right page when the sign is clicked, and goes back to one already open', async () => {
+   const l = new Laptop();
+   l.boot();
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -43,7 +43,7 @@
+       if (error instanceof ApiError && error.code === 'unauthorised') signIn();
+       else {
+         console.error(error);
+-        show(page, html`${bannerLine}<main class="sign-in"><h1>Cannot reach home</h1><p>The server at home did not answer. It may be off, or this phone may be offline.</p><button class="main wide" data-do="again">Try again</button></main>`);
++        show(page, html`${bannerLine}<main class="sign-in"><h1>Cannot reach home</h1><p>This page works only on the home Wi-Fi. If this phone is on it, the server is off or has a fault.</p><button class="main wide" data-do="again">Try again</button></main>`);
+         page.querySelector('button')!.addEventListener('click', () => void begin(), { once: true });
+       }
+     }
+@@ -88,7 +88,7 @@
+         button.disabled = false;
+         const code = error instanceof ApiError ? error.code : null;
+         say(code === 'unauthorised' || code === 'bad-request' ? 'That name or passphrase is not right.'
+-          : code === 'too-many' ? 'Too many tries. Wait a few minutes.' : 'The server at home did not answer. Try again.');
++          : code === 'too-many' ? 'Too many tries. Wait ten minutes, then try again.' : 'The server at home did not answer. Try again.');
+       });
+     });
+   }
+@@ -255,7 +255,7 @@
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+       const day = days.get(childId);
+       return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}</section>`;
+-    })}</div>${drawKey()}`}
++    })}</div>${drawKey()}${worried(shown.keptDays)}`}
+     <section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
+       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
+         ${child.laptops.map((laptop) => laptopLine(laptop, offered(child, overview), now, zone))}
+@@ -292,6 +292,14 @@
+           ${picture(last.main.picture.id, 'full')}<span><time>Taken ${taken}</time><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small>${other && html`<small>In front: ${gapWords(other).short}</small>`}</span></button>`
+       : html`<p class="none">${day && day.localDate === day.today ? 'No pictures yet today' : notLoaded}</p>`}</section>`;
+ }
++
++/** The one place that says what to do next. Always the same words, so it never points at a picture or a child. */
++const worried = (keptDays: number): Html => html`<details class="key" data-key="worried"><summary>If something worries you</summary><dl>
++  <dt>If a child is in danger now</dt><dd>Ring 999.</dd>
++  <dt>If it may show anyone under 18 undressed</dt><dd>Close it. Do not save it, copy it or send it to anybody, not even the other parent. Ring the police on 101 the same day.</dd>
++  <dt>For anything else, talk to your child first</dt><dd>A picture shows what was on the page. It does not show who wrote it, or why.</dd>
++  <dt>If you may need it later</dt><dd>It is deleted here ${count(keptDays, 'day')} after it was taken. Take a screenshot before then, note the date and time, and tell your child you have kept it. Your phone may copy it to a photo backup. Do not reply on the page or delete anything there.</dd>
++  <dt>If you want help</dt><dd>If a pupil is involved, tell the school. The NSPCC helpline for adults is 0808 800 5000. Ring it too if the worry is about someone at home.</dd></dl></details>`;
+ 
+ /** Each child has their own folder of releases, so one can be tried before the rest. null means nothing is offered, so do not use ?? here. */
+ const offered = (child: Child, { newestVersion }: Overview): string | null => (child.newestVersion === undefined ? newestVersion : child.newestVersion);
+--- a/parent/src/viewer.ts
++++ b/parent/src/viewer.ts
+@@ -154,7 +154,7 @@
+     ? html`<div class="stage${close ? ' close' : ''}" data-key="one"><button class="one" data-zoom aria-label="${close ? 'Fit the screen' : 'Make it bigger'}">${picture(alone.picture.id, 'full', alone.page.title)}</button></div>`
+     : html`<div class="stage" data-key="screen">${desktop(minute)}</div>`}
+     <div class="about" data-key="about">
+-      ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">Whole screen</button>${seen.map((w) =>
++      ${several && html`<div class="windows" role="group" aria-label="What to show"><button data-window="" aria-pressed="${String(!alone)}">All together</button>${seen.map((w) =>
+         html`<button data-window="${w.picture.id}" aria-pressed="${String(w === alone)}">${w.page.title || siteOf(w.page.url)}</button>`)}</div>`}
+       ${alone && html`<h2>${alone.page.title || siteOf(alone.page.url)}</h2><p class="address">${address(alone.page.url)}</p>`}      ${unseen > 0 && html`<p>${count(unseen, 'other window')}: ${gapWords('not-pictured').short.toLowerCase()}.</p>`}
+       ${half && html`<p>A window was split in two. Only the half last clicked was pictured.</p>`}
+--- a/parent/src/words.ts
++++ b/parent/src/words.ts
+@@ -9,11 +9,11 @@
+ export function gapWords(reason: ShownGap['reason']): Words {
+   switch (reason) {
+     case 'not-in-use': return { short: 'Not in use', long: 'The laptop was shut, locked or left alone.' };
+-    case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks, video calls and help sites. Nobody is told which it was.' };
++    case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks, video calls and help sites. A page still opening is missed too. Nobody is told which it was.' };
+     case 'other-app': return { short: 'Outside Chrome', long: 'No Chrome window was in use. It may have been the launcher, the view of all open windows, an empty desk or an Android app. We cannot picture those.' };
+     case 'failed': return { short: 'Did not work', long: 'The picture did not work. That is a fault of ours.' };
+     case 'no-room': return { short: 'Picture lost', long: 'This picture waited too long to be sent, or the laptop had no room left to keep it.' };
+-    case 'no-word': return { short: 'No word', long: 'The laptop was off, away from the internet, or not running Leftajar. Pictures may still arrive.' };
++    case 'no-word': return { short: 'No word', long: 'Nothing has come from the laptop. It may be shut, off, signed out, not on the home Wi-Fi or not running Leftajar, or our server at home was off. Pictures may still arrive.' };
+     default: throw new Error('No words for this gap: ' + String(reason satisfies never));
+   }
+ }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -97,6 +97,14 @@
+   }), []);
+ }
+ 
++await check('too many tries says how long to wait', { signIn: false, expect: /429/ }, async (page) => {
++  await page.route('**/api/signIn', (route) => route.fulfill({ status: 429, json: { error: { code: 'too-many', message: 'Too many wrong tries' } } }));
++  await page.getByLabel('Your name').fill('Alex');
++  await page.getByLabel('Passphrase').fill('wrong');
++  await button(page, 'Sign in').click();
++  // Home counts over ten minutes (server/src/secrets.ts), so "a few" sends them back too soon.
++  await page.getByText('Too many tries. Wait ten minutes, then try again.').waitFor({ timeout: 1000 });
++});
+ await check('sign in, with a wrong passphrase first', { signIn: false }, async (page) => {
+   await audit(page);
+   await shot(page, 'sign-in-phone');
+@@ -272,6 +280,8 @@
+   const [a, b] = await viewer(page).locator('.window').evaluateAll((all) => all.map((w) => w.getBoundingClientRect().left));
+   assert.ok(Math.abs(b! - a! - 195) < 3, `windows at ${a} and ${b}`);
+   await audit(page);
++  // Chrome windows only, so never "Whole screen".
++  assert.equal(await viewer(page).getByRole('button', { name: 'All together', exact: true }).count(), 1);
+   await shot(page, 'two-windows-phone');
+   await viewer(page).getByRole('button', { name: 'Volcano poster - Google Docs' }).last().click();
+   await viewer(page).getByText('docs.google.com/document/d/invented-poster/edit').waitFor();
+@@ -847,8 +857,27 @@
+     assert.equal(await it!.evaluate((e) => e === document.activeElement), true, 'made anew, and the focus was lost');
+   });
+ }
++for (const [name, setUp] of [['phone', {}], ['small phone and very big text', { size: small, bigText: true }]] as const) {
++  await check('what to do if something worries them, and it stays open: ' + name, setUp, async (page, home) => {
++    await page.clock.install();
++    await page.reload();
++    const panel = page.locator('details', { hasText: 'If something worries you' });
++    assert.equal(await page.getByText('Ring 999.').isVisible(), false, 'it was open unasked');
++    await panel.locator('summary').click();
++    for (const words of [/Ring 999/, /under 18 undressed/, /police on 101/, /talk to your child first/, /deleted here 7 days after it was taken/, /0808 800 5000/]) await panel.getByText(words).first().waitFor();
++    // Wait for something new to be drawn, or this looks before the refresh and proves nothing.
++    home.days.juniper![today]![0]!.minutes.push(...minutes('16:42', 1, ['race']));
++    await page.clock.runFor(61_000);
++    await button(page, /^16:42, /).waitFor();
++    assert.ok(await panel.getByText('Ring 999.').isVisible(), 'it shut by itself');
++    await audit(page);
++    await shot(page, 'worried-' + (setUp.size ? 'small-big' : 'phone'), true);
++  });
++}
+ await check('home is out of reach from the start', { signIn: false, before: (home) => { home.down = true; }, expect: /502/ }, async (page, home) => {
+   await page.getByRole('heading', { name: 'Cannot reach home' }).waitFor();
++  // The page opens only at home, so that is the first thing to look at.
++  await page.getByText(/works only on the home Wi-Fi/).waitFor({ timeout: 1000 });
+   await audit(page);
+   home.down = false;
+   await button(page, 'Try again').click();
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -93,6 +93,10 @@
+ test('gaps have plain words, and an unknown one fails loudly', () => {
+   for (const reason of reasons) expect(gapWords(reason).short.length).toBeLessThan(16);
+   expect(() => gapWords('help-site' as never)).toThrow();
++});
++test('a gap does not name fewer causes than there are', () => {
++  for (const cause of [/shut/, /signed out/, /not on the home Wi-Fi/, /server at home was off/]) expect(gapWords('no-word').long).toMatch(cause);
++  expect(gapWords('not-pictured').long).toMatch(/still opening/);
+ });
+ test('the words are true of what a Chromebook really does', () => {
+   // The launcher, the view of all open windows and an empty desk are ChromeOS's own. None of them is an app the child chose to hide in.

@@ -1,0 +1,298 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -5,8 +5,9 @@
+ - **Nothing here wipes a laptop or deletes an account.** The children's accounts stay exactly as they are.
+ - **Start with a pretend child.** Family Link does not follow a managed account. Leftajar's own limits do nothing until a parent saves some on the parent page.
+ - **Unproven** marks what nobody has yet seen on a real Chromebook. The full list is at the end.
++- **Allow two sittings.** One evening: "Before you start" and steps 1 to 4. The next day, in the daytime and with two hours free: steps 5 to 9. Google says a new account or a changed policy can take up to 24 hours, so the night does the waiting. After step 4 is the best place to stop.
+ 
+-Menu names were checked on 22 December 2026 where Google's pages could be opened. The ones for adding an extension from a custom address, above all **Deployment settings > Update URL**, come from a search summary and other companies' guides, not from Google's own page. The names in `code` are Google's fixed policy names: if a menu has moved, search the settings page and trust `chrome://policy` on the laptop.
++Menu names were checked against Google's own help pages on 22 December 2026, and nobody has yet followed them in the real console. The names in `code` are Google's fixed policy names: if a menu has moved, search the settings page and trust `chrome://policy` on the laptop.
+ 
+ | | |
+ |---|---|
+@@ -14,21 +15,21 @@
+ | Trial update address | `https://leftajar.example.com/update/trial/update.xml` |
+ | First child's | `https://leftajar.example.com/update/child-1/update.xml` |
+ | Second child's | `https://leftajar.example.com/update/child-2/update.xml` |
+-| Family address | The private address of the family server, `FAMILY_HOST` in `deploy/addresses.env`. Written below as `https://FAMILY_HOST` |
++| Family address | `https://leftajar.example.com`, the same name. It opens only at home. Written below as `https://FAMILY_HOST` |
+ 
+ ## Before you start
+ 
+-1. **Agree the update address.** `baseAddress` in `release/settings.json` is `https://leftajar.example.com`, and `UPDATE_HOST` in `deploy/addresses.env` must be the same name. The first release fixes it for good.
+-2. **Back up the signing key now.** Put `~/.config/leftajar/signing.pem` in a password manager as a file. Whoever has it can put code on the laptops. If it is lost, Leftajar must start again as a different extension: every laptop joins again, and pictures not yet sent are lost.
+-3. **List the names that must never be published.** Make `~/.config/leftajar/never-ship.txt`, one on each line: the children, the parents, any nicknames, and **the family address** without `https://`. A release refuses to run without the file. It knows the update address already, but only this list can tell it about the family one.
++1. **Know what the address does.** One name is used for everything, `https://leftajar.example.com`, and it opens only at home. Away from home a laptop keeps its pictures and waits for updates. `baseAddress` in `release/settings.json` must be that name. After the first release the release tool refuses a different one, unless you change it in `release/history.json` as well. Never delete that file. Google's policy and `deploy/addresses.env` must change too, and the server's files be applied again: `deploy/README.md`, "Once".
++2. **Back up the signing key now.** Put `~/.config/leftajar/signing.pem` in a password manager as a file. Whoever has it can put code on the laptops. If it is lost, Leftajar must start again as a different extension: every laptop joins again, and pictures not yet sent are lost. Put the other files in that folder there too: without `picture.key`, no kept picture can be opened.
++3. **List the names that must never be published.** Make `~/.config/leftajar/never-ship.txt`, one on each line: the children, the parents and any nicknames. A release refuses to run without the file. It knows our address already. If the family page ever gets an address of its own, add that too, without `https://`.
+ 4. **Make the first release.** In `leftajar/`:
+    ```sh
+    cd release
+-   npm run release
++   npm run release -- 0.3.0
+    ```
+-   You should see `Version 0.1.0 is ready for: trial`. If you see `REFUSED`, it says why and has changed nothing.
+-5. **Put both servers up.** Follow `deploy/README.md`. Set them up with a made-up child in the household file whose `updates` is `trial`. Copy what is inside `release/staged` to the releases folder that both servers read.
+-6. **Check from a phone on mobile data.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`. A sign-in page or an error means Chrome will fail too.
++   Say the number. If an older Leftajar has been released before, `npm run release` alone only adds one to the old number. You should see `Version 0.3.0 is ready for: trial`. If you see `REFUSED`, it says why and has changed nothing.
++5. **Put the release on the server.** At home, open `https://FAMILY_HOST/health`. If it says `ok`, both servers are already running: **do not put them up again, and never make a new picture key**: go on to the release. If it does not answer, put them up first: `deploy/README.md`, "Once". For the trial, put a made-up child in the household file, whose `updates` is `trial`. The server must be built from the same code as this release. An older one has no limits to set. Unless you have just done it, follow "Each release of the server" there first. Then copy the release over, with the commands under "Each release of the extension" in that README.
++6. **Check from your phone, on the home Wi-Fi.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.3.0'`, or a file that holds them. A sign-in page or an error means Chrome will fail too. Then open `https://FAMILY_HOST` and sign in: the name, and where the passphrase is, are under "Sign in" in that README. On mobile data neither should open. That is on purpose, so put the phone back on the home Wi-Fi.
+ 
+ ## 1. Turn automatic licensing off
+ 
+@@ -54,7 +55,7 @@
+ ## 3. Make the pretend child
+ 
+ 1. **Directory > Users > Add new user**. Invent a name. Put it in the `Trial` unit.
+-2. Choose the password yourself, and do not give it to a child.
++2. Choose the password yourself, and do not give it to a child. If there is a box asking for a new password at the next sign-in, clear it.
+ 3. Open the new user and look at **Licenses**.
+ 
+ You should see Cloud Identity Free and no paid licence. If there is a paid one, remove it and go back to step 1. Look at **Billing** again the next day.
+@@ -70,7 +71,7 @@
+ 3. Choose the new row. In the panel on the right:
+    - **Installation policy**: Force install.
+    - **Pin to browser toolbar**: on. This is the sign the child sees.
+-   - **Deployment settings > Update URL**: always use the installation URL. **Without this it installs once and never updates.**
++   - **Deployment settings > Update URL**: **Installation URL (see above)**. **With the other choice it installs once and never updates.**
+    - **Policy for extensions**: paste this, with your family address in it.
+      ```json
+      { "serverUrl": { "Value": "https://FAMILY_HOST" } }
+@@ -109,7 +110,7 @@
+ 
+ ## 5. Add the pretend child to a laptop
+ 
+-Do this with the laptop's usual child out of the room, and their work saved.
++Do this in the daytime. First ask the laptop's usual child to save their work and sign out. Once their Family Link time is up, you may not be able to save it for them. Tell them why a new name will be on the sign-in screen: "We are trying something out. It is not your account, and you can ask about it."
+ 
+ 1. **Check the space.** Settings > System preferences > Storage management. Have well over 2 GB free. A nearly full Chromebook can clear out the files of people who are signed out. Copy anything precious in Downloads to Drive first.
+ 2. Sign out. Do not choose Powerwash or Reset, whatever goes wrong.
+@@ -119,6 +120,8 @@
+ 
+ You should see a message that the account is managed, then an ordinary desktop. The other people should still be on the sign-in screen. **Unproven.**
+ 
++**From here on, sign the pretend child out whenever you walk away, and always overnight.** This account has no limits until step 8b. Whoever opens the lid could use it, and once the laptop has joined they would be pictured under the wrong name, without having been told.
++
+ ## 6. Check the policies arrived
+ 
+ Open each address in Chrome on the laptop.
+@@ -126,7 +129,8 @@
+ | Address | You should see |
+ |---|---|
+ | `chrome://policy` | `ExtensionSettings` with the values above, `override_update_url` `true`, and **OK**. The other policies with their values. A Leftajar section holding `serverUrl` |
+-| `chrome://extensions` | Leftajar 0.1.0, with a switch you cannot turn off and no Remove button |
++| `chrome://extensions` | Leftajar 0.3.0, with a switch you cannot turn off and no Remove button |
++| A tab | "Set up Leftajar" opens by itself. Leave it for step 7 |
+ | The toolbar | The Leftajar sign with a **!**. Pointing at it says "Leftajar is not set up yet" |
+ 
+ If something is missing, choose **Reload policies** on `chrome://policy` and wait two minutes. Google says a change can take up to 24 hours. The incognito setting needs a sign-out.
+@@ -139,7 +143,7 @@
+ 
+ ## 7. Join the laptop
+ 
+-The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
++The laptop **and your phone** must be on the home Wi-Fi, unless you have made the family address reachable from outside.
+ 
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+@@ -151,22 +155,44 @@
+ 
+ | Try | You should see |
+ |---|---|
+-| Two windows side by side for five minutes | Both, on your phone, a minute or so later |
++| Two windows side by side for five minutes. **Touch the laptop at least once a minute** | Both, on your phone, a minute or so later. Left alone for two minutes, with nothing playing, it says "Not in use" |
+ | Choose the sign on the laptop | The same pictures |
+ | Any sign-in page, or childline.org.uk | The sign says "No pictures of this page". Your phone shows only "Not pictured", with no address |
+-| Wi-Fi off for ten minutes, then on | The missing minutes arrive |
+-| Shut the lid for ten minutes | "Not in use" |
++| Wi-Fi off for ten minutes, then on. Keep using the laptop | "No word" at first. Then the missing minutes arrive |
++| Shut the lid for ten minutes, then open it | "No word" while it is shut. "Not in use" a minute or two after it is opened |
+ | Restart, and sign in again | Pictures go on, with nothing to set up |
+ 
++After midnight your phone moves to the new day and says "No pictures yet today". Nothing is lost: the evening's are under **Yesterday**.
++
++## 8b. See a limit work
++
++About 25 minutes, all of it at the laptop. Not after 22:30: fun cannot be set to shut later than 23:59.
++
++1. On your phone, choose **Set limits** under the pretend child. Limits start tomorrow unless you say otherwise, so under **Start** choose **Today**. If today is a day off school, add it under **Days with no school**.
++2. Read the sentence above **Save, from today**. It says what kind of day today is. Under **Which days?** choose that kind, set fun to 15 min, and make it open before now. Leave the two times under **Fun shuts at**, unless one is less than an hour away.
++3. Read the sentence again. It should say "15 min of fun", with a time before now and one at least an hour from now. Save.
++4. Under **Homework and other sites**, choose **See and change the list**. Add one game site as **Fun**, then `bbc.co.uk/bitesize` as **Homework**. Each time leave **Start** on **Today**, and save.
++
++| Try | You should see |
++|---|---|
++| Open the game and Bitesize on the laptop. Play the game for 15 minutes | The minutes going down. A warning at 10 minutes and at 3. Then "Today's fun time is used up" |
++| Go to Bitesize | Still open |
++| On your phone, turn Wi-Fi **off** and the hotspot on. Join the laptop to it. Open the game in a new tab, then Bitesize | The same words from Leftajar, not the game. Bitesize opens |
++| Put the laptop and your phone back on the home Wi-Fi. On your phone choose **…** beside **Give 15 min**, then **5 min**, then **Give 5 min** | "gave you 5 more minutes of fun" on the laptop, within a minute or so. The game opens |
++
++The hotspot matters: the web works there and home does not, so it shows that the laptop keeps the limit by itself. With the phone's Wi-Fi left on, some phones pass on the home Wi-Fi, and then it shows nothing.
++
++**Do not go on to a real child until you have seen every one of these.** If the sentence called today the wrong kind of day, say so to whoever writes the code, and start a real child's limits **Tomorrow**.
++
+ ## 9. Prove it updates
+ 
+ Do this before any real child depends on it.
+ 
+-1. In `release/`, run `npm run release`. It makes 0.1.1.
+-2. Copy what is inside `release/staged` to the server again.
+-3. Leave the laptop on and online. The server tells it, Chrome fetches the new version, and it restarts when nobody has touched the laptop for a minute, or within the hour.
++1. In `release/`, run `npm run release`. It makes 0.3.1. It may also say "STILL TO DO": that is for whoever writes the code, and does not stop this.
++2. Copy it to the server again, as before.
++3. Close any game and any half-written page. Leave the laptop on, open and at home, and stay near it. The server tells it, Chrome fetches the new version, and it restarts when nobody has touched the laptop for a minute, or within the hour.
+ 
+-You should see 0.1.1 on your phone and at `chrome://extensions`, and the laptop still joined. If Chrome looked for updates recently it can refuse to look again for about five hours. Leave it overnight before calling it broken.
++You should see 0.3.1 on your phone and at `chrome://extensions`, and the laptop still joined. If Chrome looked for updates recently it can refuse to look again for about five hours. If nothing has happened after ten minutes, sign the pretend child out and in again, which should make Chrome look at once, and wait five more. **Unproven** with Leftajar. If that fails, sign out and try another day. Do not leave it on all night: a sleeping laptop updates nothing, and by itself one sleeps after 10 minutes on battery or 30 plugged in.
+ 
+ ## Afterwards
+ 
+@@ -174,7 +200,7 @@
+ |---|---|
+ | Send a new version to the trial | `npm run release` |
+ | Give it to a child when the trial is happy | `npm run promote -- child-1` |
+-| Take a bad one back | `npm run undo -- 0.1.0` |
++| Take a bad one back | `npm run undo -- 0.3.0` |
+ | See who has what | `npm run status` |
+ 
+ Then copy what is inside `staged` to the server. An undo sends the older code out under a new, higher number, because Chrome never goes back.
+@@ -183,11 +209,13 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**Never move a real child in the evening, or update the server then once a real child uses it.** Do both on a morning when nobody is waiting for the laptop. A new server may change the database, and then the old one will not start on it, so there may be no quick way back.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+ 
+-1. **Stop the pictures.** Admin console, `Trial`, the Leftajar row, **Remove** (or set it to Block). Within a few hours, or at once with **Reload policies**, Chrome takes it off. Pictures still waiting on that laptop go with it.
++1. **Stop the pictures.** To stop them at once, **sign the pretend child out**. Then in the Admin console, `Trial`, the Leftajar row, choose **Remove**. Google says it goes the next time they sign in, so sign in once more and look at `chrome://extensions`. If it is still there, choose **Block, uninstall from Chrome** instead. Not plain **Block**, which only turns it off. Pictures still waiting on that laptop go with it.
+ 2. **Take the pretend child off the laptop.** At the sign-in screen, open the menu beside **the pretend child's name**, check the name again, and remove it from this laptop. This clears that person's files on this laptop only. Do not do it to anybody else.
+ 3. **Lock the pretend account.** Directory > Users > Suspend. It can be undone.
+ 4. **Turn automatic licensing back on** if you relied on it.
+@@ -217,6 +245,8 @@
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update arriving by itself after a night asleep, and while a child is busy.
++- Signing out and in to get an update that Chrome has put off.
++- Step 8b. Tests on a desktop computer do the same with a made-up Chrome.
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+--- a/extension/test/enforce/install-step.test.ts
++++ b/extension/test/enforce/install-step.test.ts
+@@ -0,0 +1,49 @@
++import { readFileSync } from 'node:fs';
++import { expect, onTestFinished, test } from 'vitest';
++import { edited, firstRules, setSite } from '../../../parent/src/saving.ts';
++import { openHome } from './home.ts';
++import { Laptop, cloudgame, said, told } from './laptop.ts';
++
++const bitesize = 'https://www.bbc.co.uk/bitesize/topics/castles';
++const step = /\n## 8b\..*?(?=\n## 9\.)/s.exec(readFileSync(new URL('../../../INSTALL.md', import.meta.url), 'utf8'))?.[0] ?? '';
++
++test('INSTALL.md step 8b: a parent who does what it says sees what it says', async () => {
++  const laptop = new Laptop({});
++  const home = await openHome(() => laptop.time);
++  onTestFinished(async () => { await home.close(); expect(home.problems).toEqual([]); });
++  const place = await home.join();
++  laptop.line = async () => place;
++  const alex = await home.parent();
++  // The first limits as the sheet offers them. 15 minutes whatever kind of day it takes today for, as the guide allows.
++  const draft = edited(firstRules('Europe/London', '2026-12-08'), [(d) => { for (const day of Object.values(d.days)) day.funMinutes = 15; }]);
++  const { version } = await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft });
++  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: edited(draft, [
++    setSite({ domain: 'cloudgame.example', path: null }, 'just-play'), setSite({ domain: 'bbc.co.uk', path: '/bitesize' }, 'school'),
++  ]) });
++
++  const game = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  await laptop.pass(30);
++  expect(told(game)?.strip?.time).toBe('15 min of fun left');
++  await laptop.pass(14 * 60);
++  expect(said(game)).toEqual(['About 10 min of fun left today.', 'About 3 min of fun left today.']);
++  await laptop.pass(60);
++  const shut = told(game)?.cover?.title ?? '';
++  expect(step).toContain(`"${shut}"`);
++  expect(shut).not.toBe('');
++  expect(laptop.chrome.routed(bitesize)).toBe(bitesize);
++
++  // A hotspot: the web works and home does not.
++  home.net.online = false;
++  await laptop.pass(60);
++  expect(laptop.chrome.routed(cloudgame)).toBe('chrome-extension://fake/not-open.html#' + cloudgame);
++  expect(laptop.chrome.routed(bitesize)).toBe(bitesize);
++
++  home.net.online = true;
++  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 5 } });
++  await laptop.pass(60);
++  expect(said(game).at(-1)).toBe('Alex gave you 5 more minutes of fun.');
++  expect(step).toContain('gave you 5 more minutes of fun');
++  expect(told(game)?.cover).toBeNull();
++  expect(laptop.chrome.routed(cloudgame)).toBe(cloudgame);
++});
+--- a/release/test/install-evening.test.ts
++++ b/release/test/install-evening.test.ts
+@@ -0,0 +1,60 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++import { nextVersion } from '../src/release.ts';
++
++// INSTALL.md is followed by a tired parent. What it says will be on the screen has to be what the code says.
++const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
++const install = read('INSTALL.md');
++const part = (from: string, to: string): string => install.slice(install.indexOf('\n## ' + from), install.indexOf('\n## ' + to));
++
++test('words the parent is told to expect are words the product says', () => {
++  const said: [where: string, words: string, source: string][] = [
++    [part('6.', '7.'), 'Set up Leftajar', 'extension/src/setup.ts'],
++    [part('8.', '8b.'), 'Not in use', 'parent/src/words.ts'],
++    [part('8.', '8b.'), 'No word', 'parent/src/words.ts'],
++    [part('8.', '8b.'), 'No pictures yet today', 'parent/src/parent-page.ts'],
++    [part('9.', 'Afterwards'), 'STILL TO DO', 'release/src/cli.ts'],
++  ];
++  for (const [where, words, source] of said) {
++    expect(where.includes(`"${words}"`), `INSTALL.md says "${words}"`).toBe(true);
++    expect(read(source).includes(words), `${source} says "${words}"`).toBe(true);
++  }
++});
++
++test('step 8b names buttons and headings that are on the parent page', () => {
++  const sheets = 'parent/src/sheets/';
++  const named: [words: string, source: string, asWritten?: string][] = [
++    ['Set limits', 'parent/src/cards.ts'], ['Give 15 min', 'parent/src/cards.ts'], ['…', 'parent/src/cards.ts'],
++    ['Homework and other sites', 'parent/src/control.ts'], ['See and change the list', 'parent/src/control.ts'], ['Fun', 'parent/src/say.ts'], ['Homework', 'parent/src/say.ts'],
++    ['Give 5 min', sheets + 'give.ts', 'Give ${minutesOf(chosen)}'],
++    ['Which days?', sheets + 'limits.ts'], ['Fun shuts at', sheets + 'limits.ts'], ['Days with no school', sheets + 'limits.ts'], ['Start', sheets + 'limits.ts'],
++  ];
++  for (const [words, source, asWritten = words] of named) {
++    expect(part('8b.', '9.').includes(`**${words}**`), `step 8b says ${words}`).toBe(true);
++    expect(read(source).includes(asWritten), `${source} says ${words}`).toBe(true);
++  }
++});
++
++// Not compared with package.json: a release changes that before it runs these tests, and would refuse itself.
++test('the version to look for is the one the guide releases, and the next one follows it', () => {
++  const first = /npm run release -- (\S+)/.exec(part('Before you start', '1.'))?.[1];
++  expect(first, 'the first release says its number').toBeDefined();
++  expect(part('Before you start', '1.').includes(`Version ${first} is ready for: trial`)).toBe(true);
++  expect(part('Before you start', '1.').includes(`version='${first}'`)).toBe(true);
++  expect(part('6.', '7.').includes(`Leftajar ${first}, with a switch`)).toBe(true);
++  expect(part('9.', 'Afterwards').includes(`It makes ${nextVersion('patch', first!, first!)}.`)).toBe(true);
++  // Where an older Leftajar has been released, the number must be said, or 0.3's code would go out as another 0.1.
++  expect([nextVersion('patch', first!, '0.1.7'), nextVersion(first!, first!, '0.1.7')]).toEqual(['0.1.8', first]);
++});
++
++test('one address for everything, and it is the one that releases are made for', () => {
++  const { baseAddress } = JSON.parse(read('release/settings.json')) as { baseAddress: string };
++  for (const row of ['Trial update address', 'Family address']) expect(install.includes(`| ${row} | \`${baseAddress}`), row).toBe(true);
++});
++
++test('nobody is sent to replace a running server, or to leave a laptop open all night', () => {
++  expect(part('Before you start', '1.').includes('**do not put them up again, and never make a new picture key**'), 'leaves a running server alone').toBe(true);
++  expect(/Follow `deploy\/README|leave it overnight/i.exec(install)).toBeNull();
++  expect(part('5.', '6.').includes('**From here on, sign the pretend child out whenever you walk away, and always overnight.**'), 'says when to sign out').toBe(true);
++  expect(install.includes('**Never move a real child in the evening, or update the server then once a real child uses it.**'), 'not in the evening').toBe(true);
++});

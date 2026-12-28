@@ -1,0 +1,118 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -168,6 +168,17 @@
+ 
+ You should see 0.1.1 on your phone and at `chrome://extensions`, and the laptop still joined. If Chrome looked for updates recently it can refuse to look again for about five hours. Leave it overnight before calling it broken.
+ 
++## Before a real child has an account
++
++Google can shut an account by itself, and Leftajar cannot stop it. These make that a nuisance and not a loss.
++
++1. **Two people can run the console.** Make both parents super administrators, with 2-step verification and backup codes kept on paper. Use a recovery email that is not on this domain, and give Google a contact address that is not on it either. Set the domain to renew by itself.
++2. **Turn the extra Google services off.** If a child gives one of them a true date of birth, Google can suspend the account and delete it 30 days later. Open **Apps > Additional Google services**, choose a service, then `Child 1`, then **Off**, and the same for `Child 2`. The ones with no switch of their own go off together, with **Change** at the top right. **YouTube is one of them**, and Google says to turn it on only for people old enough. We have not checked whether it still plays when it is off here.
++3. **Tell the child:** "If Google asks for your birthday, do not fill it in. Leave the page there and get one of us. You have not done anything wrong."
++4. **Keep a copy of homework somewhere else.** Make one School folder for each child, shared with a parent. Each half term the parent downloads it and keeps it outside this Google organisation. Sharing alone is not a copy: if the child's account is deleted, expect a shared file to go too.
++5. **Moving a child to another unit?** Set up the new unit first, with the Leftajar row and its address. Then move the account, and check `chrome://policy` on the laptop the same day. In a unit without the row, Chrome removes Leftajar and any pictures not yet sent.
++6. **Keep the child's old account and its Family Link settings ready for good.** They are the way back, the same evening.
++
+ ## Afterwards
+ 
+ | To | Run, in `release/` |
+@@ -194,6 +205,25 @@
+ 
+ The child then signs in as before, with Family Link as before. No wipe is needed for any of this.
+ 
++## If Google shuts an account, or Leftajar vanishes from a laptop
++
++Nothing here is the child's fault. Say so first.
++
++1. **Tonight:** sign the child in to their **old account**, and put Family Link's limits back to normal. Do not wipe the laptop, and **do not remove the managed person from it**: files in Downloads are still inside, and perhaps pictures not yet sent.
++2. **Find out which it is.** In the Admin console open **Directory > Users**, choose the child, and read the reason at the top of the page.
++
++   | You see | Do |
++   |---|---|
++   | Suspended, "underage" | **You have 30 days, and then it is deleted.** Do step 3 today. Do not enter a false birthday. If you pay for Google Workspace, ask Google through that: Cloud Identity Free has no support |
++   | Suspended, "didn't follow Google Terms of Service" | Google says it cannot be restored. Try step 3 today, then use the last homework copy |
++   | Suspended, anything else | Change the password, then choose **Reactivate** if it is offered |
++   | The user is fine | Look at **Devices > Chrome > Apps & extensions** for that child's unit. If the Leftajar row has gone, put it back as in step 4 of this guide. Look too that the child is still in the right unit. Then choose **Reload policies** on the laptop, and join it again if it asks |
++   | You cannot get into the console | Ask the other administrator. If they cannot either, Google may have shut everything here, your own email too. The pictures at home are safe. Use the last homework copy |
++
++3. **If the account is suspended, save the homework today.** In the Admin console open **Apps > Google Workspace > Drive and Docs > Transfer ownership**, and move the child's files to a parent's account in this organisation. It works only until the account is deleted, and can take a day and a half. It leaves out files in the bin. Then sign in as that parent and download a copy. If it is refused, use the last homework copy.
++4. **Tell both parents** that this laptop has no Leftajar, and so no limits, until it is mended.
++5. **Not mended in a week?** Stay on Family Link. That is a good answer, not a failure.
++
+ ## Proven, and not
+ 
+ **Seen working in a ChromeOS test machine** (Chrome 160, a made-up managed user, a plain test extension signed by this release tool, 22 December 2026):
+@@ -214,6 +244,7 @@
+ **Unproven on a real Chromebook:**
+ 
+ - Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
++- Everything in "If Google shuts an account": what the laptop and the console show, and whether files can be moved out of an account that Google itself suspended.
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update arriving by itself after a night asleep, and while a child is busy.
+--- a/extension/src/address.ts
++++ b/extension/src/address.ts
+@@ -31,7 +31,8 @@
+     if (!saved.lastOrigin) throw error;
+     return saved.lastOrigin; // where it was a minute ago beats waiting for ever
+   });
+-  const address = managed ?? saved.joined.typedOrigin;
++  // Google may send settings without ours in them, or with a blank one. The last place we used beats falling silent.
++  const address = managed || saved.joined.typedOrigin || saved.lastOrigin;
+   if (!address) throw new Error('No server address. Check the managed settings.');
+   return { origin: tidyOrigin(address), token: saved.joined.token };
+ }
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -22,6 +22,19 @@
+   expect(l.saved.problems).toEqual([]);
+ });
+ 
++it.each([['is missing', {}], ['is blank', { serverUrl: '' }]])('goes on sending when the managed address %s', async (_, settings) => {
++  const l = new Laptop();
++  l.chrome.managed.kept = { serverUrl: 'https://home.example' };
++  await l.joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  const before = l.server.minutes.length;
++  l.chrome.managed.kept = settings;
++  await l.pass(2, { kill: true });
++  expect(l.saved.problems).toEqual([]);
++  expect(l.server.minutes).toHaveLength(before + 2);
++});
++
+ it('writes no note when home does not answer, and loses nothing', async () => {
+   const l = await new Laptop().joined();
+   l.chrome.open(homework);
+--- a/release/test/install-google.test.ts
++++ b/release/test/install-google.test.ts
+@@ -0,0 +1,27 @@
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// If Google shuts an account nothing of ours can help, so these words are all a parent has. See redteam/22.md.
++const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
++/** From a heading to the next one of the same size. */
++const section = (heading: string) => install.split(/^## /m).find((part) => part.startsWith(heading)) ?? '';
++
++test('the account is made safe before a real child has one', () => {
++  const first = section('Before a real child has an account');
++  expect(first).toMatch(/both parents super administrators/i);
++  expect(first).toContain('Additional Google services');
++  expect(first).toContain('do not fill it in');
++  expect(first).toContain('outside this Google organisation');
++  expect(first).toMatch(/new unit first/);
++  expect(install.indexOf('## Before a real child has an account'), 'before the steps for a real child').toBeLessThan(install.indexOf('**For a real child**'));
++});
++
++test('if Google shuts an account the homework is moved the same day, and nothing makes it worse', () => {
++  const rescue = section('If Google shuts an account');
++  expect(rescue).toContain('old account');
++  expect(rescue).toContain('do not remove the managed person');
++  expect(rescue).toContain('30 days');
++  expect(rescue).toContain('Do not enter a false birthday');
++  expect(rescue).toContain('Transfer ownership');
++  expect(rescue, '0.2 fails open when the row goes, so a parent must hear it').toContain('no limits');
++});

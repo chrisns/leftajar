@@ -1,0 +1,104 @@
+# Leftajar
+
+Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, on its own server at home. Version 0.1 only shows: time limits and blocking come later, as updates.
+
+## The parts
+
+| Directory | What it is |
+|---|---|
+| `contract/` | What the others say to each other, checked when it runs, and which pages are never pictured. |
+| `extension/` | The Chrome extension, installed by policy. Takes pictures, queues them, shows the child their day |
+| `server/` | Two Node programs. The private one joins laptops, keeps pictures and serves the parent page. The public one serves updates and nothing else |
+| `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
+| `release/` | Builds and signs a new version of the extension |
+| `proof/` | Runs all of it together |
+| `deploy/` | The server on Kubernetes |
+
+To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../docs/FIRST-CHROMEBOOK.md`.
+
+## How it flows
+
+```
+ parent page --makePairingCode--> server     a code that works once, for minutes
+ laptop ------pair--------------> server     gets its own token, for one child
+
+ each minute, on the laptop:
+   in use?  no ---------------------------------> gap
+   each window on show: may it be pictured? no -> place only, never why
+   take, check again, queue
+ laptop --sendMinute, sendGaps--> server     removed from the queue only on success
+ laptop --heartbeat-------------> server     version, queue length, which Chrome
+        <-- newest version, server's time, days kept
+
+ parent page --overview, day----> server     children, laptops, one day
+ parent page --keepPicture------> server     held past its days, and the child sees it
+ parent page --lockPictures-----> server     nobody can open it again
+ laptop ------myDay-------------> server     the same day, own child only
+ both --------GET picture-------> server     full or small
+```
+
+**A minute** holds every window on show, each with its position and a picture or not. At most eight are pictured: the one in use, and then the others take turns. It arrives whole or not at all. With nothing pictured it is a **gap**.
+
+**Gaps** carry one of five reasons. Every page we leave out gets the same one, `not-pictured`: help site, bank, password, new tab or still loading. Show the same words for all. A finer reason would tell a parent that a child had asked for help. The server adds a sixth, `no-word`, for time a laptop has said nothing about.
+
+**Days** belong to the server, which knows the time zone. Laptops send moments.
+
+## How an update reaches a laptop
+
+1. `release/` writes the signed `leftajar-<version>.crx`, then `release.json` beside it (`Release` in the contract), in a folder for each group of laptops: `trial`, `child-1`, `child-2`.
+2. The public server builds `update.xml` from `release.json`. The private one gives the same version in each heartbeat reply, from the folder named for that child in the household file. That must be the folder in the laptop's policy.
+3. The extension sees a newer version and asks Chrome to check. Chrome fetches it and puts it in as soon as our worker stops. While the laptop is in use we keep the worker awake, so the extension restarts itself when nobody has touched the laptop for a minute. **A busy child can hold an update back for up to an hour.** Then it goes in anyway.
+
+The version is written once, in `extension/package.json`. The build copies it into the manifest.
+
+**The package is public, so it never holds our server's address.** The manifest's `update_url` is an address that can never exist. Policy overrides it with `override_update_url`.
+
+### Old laptops talk to new servers
+
+- Update the server first.
+- Both sides ignore fields they do not know.
+- A new field from a laptop is optional or has a default. A reply can gain fields, not new reasons or kinds.
+- Never remove, rename or tighten what is there, above all in `HeartbeatReply`: that is how an old version learns there is an update.
+- `contract/test/wire/` holds what each version sends and must be able to read. Two files: `<version>.json` and `<version>.schemas.ts`. Never edit them after their release. If a call has changed since the newest pair, a test fails and says what to do. Otherwise a release needs no new files.
+
+## Rules the contract cannot enforce
+
+- The extension looks for password boxes as well as calling `mayPicture()`, before and after each picture.
+- The extension sends no reason for a page left out, in any message or log.
+- The server calls `describePage()` again. A page that fails is stored as not pictured, and the laptop is told all is well.
+- The server keeps only a hash of each token, and slows down wrong passphrases.
+- The laptop keeps a minute the server refuses, whatever the reason, and tries it again behind the others until it is 7 days old: a bad server must not cost a picture. After `bad-request` it drops a gap, but not a minute. A minute from the future is a `conflict`: one of the clocks is wrong, and it is taken when its time comes.
+- Neither side pictures our own server's pages, which may show another child.
+- **An undo puts an older version in front of newer data.** A later version may add stored keys, stores and indexes. It must not rename or reshape one.
+
+## Work on it
+
+Node 22.18 or later runs the TypeScript directly: no enums, and imports end in `.ts`.
+
+```sh
+npm ci                            # install what the lock file says
+npm run check                     # types, then tests
+npm run typecheck -- extension    # one package
+npx vitest run server             # one package
+npm run browser                   # the parts that only exist in a real browser, about ten minutes
+npm run prove                     # all of it, on a computer left alone and unlocked: allow twenty minutes
+node proof/scripts/prove.ts       # only the parts together, about ten minutes
+```
+
+`npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. To release, run `npm run prove && npm run release` in `release/`: `npm run release` by itself repeats all of it but `prove.ts` and `fresh-install.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
+
+GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `node proof/scripts/all.ts --list` names the parts, and a part that no job runs fails the first job. `prove.ts` refuses to start after 23:40 London time, so a run that late fails and is run again after midnight.
+
+In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
+
+- Each package owns its directory, starts at `src/index.ts` and imports others by name. `tsconfig.json` covers what it ships, `tsconfig.tools.json` its tests and scripts.
+- **Install with `npm ci`.** Only a person runs `npm install` or `npm update`, never on the day of a release, and then looks at the dates of what changed in `package-lock.json`. `.npmrc` keeps packages from running code as they install, and refuses a version under 7 days old, but only when the lock file is being changed: `npm ci` takes whatever the lock file has. To let one urgent mend past, name it: `--min-release-age-exclude=<package>`.
+- A new permission in the manifest is refused by `release/src/check-package.ts` until a person adds it to the list there. Take it out of `blocked_permissions` in `INSTALL.md` and in Google's console first, or the laptops will refuse the update.
+- Write `import * as z from 'zod'`. The other form swells the extension.
+- Anything unfinished must throw, and be listed. No real names, keys, family address or pictures of children in this directory. `https://leftajar.example.com`, in `release/settings.json` and `INSTALL.md`, stands for the real address. That goes in `release/settings.local.json`, which git ignores: copy `settings.local.example.json`. Nothing can be released without it.
+
+## Not settled
+
+- Parents and children live in the household file, which has no page.
+- The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
+- The lists in `contract/src/private.ts` need a parent to open and check each site.

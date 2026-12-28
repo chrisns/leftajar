@@ -1,0 +1,120 @@
+--- a/parent/src/saving.ts
++++ b/parent/src/saving.ts
+@@ -30,11 +30,20 @@
+   if (kind) draft.sites.push({ domain: site.domain, path: site.path, kind });
+ };
+ 
++/**
++ * Fun from the first save, so that "For school" does not open the games we know of all evening. The limits sheet names them
++ * before they are saved. "play": one YouTube video at a time may still be claimed for school. It covers youtube-nocookie.com
++ * too, which must not get a line of its own: that line would keep it open when a parent shuts YouTube.
++ */
++const firstSites: RulesDraft['sites'] = [
++  { domain: 'cloudgame.example', path: null, kind: 'just-play' }, { domain: 'play.cloudgame.example', path: null, kind: 'just-play' },
++  { domain: 'youtube.com', path: null, kind: 'play' },
++];
+ /** Where a family starts. Placeholders, shown to a parent and never saved without them. */
+ export const firstRules = (timeZone: string, day: string): RulesDraft => {
+   const plan = (funMinutes: number, funOpens: string) => ({ funMinutes, funOpens, laptopOpens: null });
+   return {
+-    timeZone, sites: [], unlisted: 'either',
++    timeZone, sites: structuredClone(firstSites), unlisted: 'either',
+     // No term dates: past knownUntil, Monday to Friday are school days, and holidays are still taken off.
+     calendar: { terms: [], daysOff: [], knownUntil: day, chosen: [] },
+     days: { school: plan(60, '15:30'), weekend: plan(120, '08:00'), holiday: plan(120, '08:00') },
+--- a/parent/src/sheets/limits.ts
++++ b/parent/src/sheets/limits.ts
+@@ -3,7 +3,7 @@
+ import { newestRules, senderFor, waitingRules, type Host } from '../host.ts';
+ import { problemWith } from '../judge.ts';
+ import { edited, firstRules, type Edit } from '../saving.ts';
+-import { dayWords, minutesOf, tomorrowOf, trustWords, unlistedWords } from '../say.ts';
++import { dayWords, minutesOf, siteWords, tomorrowOf, trustWords, unlistedWords } from '../say.ts';
+ import { longDate } from '../times.ts';
+ import { chips, field, stepper, well, type Sheet } from '../sheet.ts';
+ 
+@@ -61,7 +61,8 @@
+       const plan = rules.days[showing];
+       const { beforeSchool, other } = rules.nights;
+       const waiting = waitingRules(control());
+-      return html`${first && html`<p class="heads-up">${name} has no limits yet: nothing is counted or shut. These numbers are only a place to start.</p>`}
++      return html`${first && html`<p class="heads-up">${name} has no limits yet: nothing is counted or shut. These numbers are only a place to start.</p>
++          <p class="soft">These sites start as fun: ${rules.sites.map(siteWords).join(', ')}. After saving, add other games and the sites school sets.</p>`}
+         ${waiting && html`<p class="heads-up">${waiting.savedBy} has changed these, starting tomorrow. You are looking at tomorrow's.</p>`}
+         ${chips('showing', 'Which days?', (Object.keys(dayNames) as DayType[]).map((d) => ({ value: d, words: dayNames[d] })), showing)}
+         ${stepper('fun', `${at(showing)}, fun for`, minutesOf(plan.funMinutes), plan.funMinutes > 0, plan.funMinutes < mostFunMinutes)}
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -388,10 +388,13 @@
+   await audit(page);
+   await button(page, 'Set limits').click();
+   await sheet(page).getByText(/These numbers are only a place to start/).waitFor();
++  await sheet(page).getByText(/These sites start as fun: cloudgame\.example,.* youtube\.com\./).waitFor();
+   await shot(page, 'first-limits');
++  await audit(page);
+   await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
+   await gone(page);
+   assert.equal(home.kids['juniper']!.rules[0]!.version, 1);
++  assert.ok(home.kids['juniper']!.rules[0]!.sites.some((s) => s.domain === 'cloudgame.example'));
+   await card(page, 'Juniper').getByText('Alex set some. They start tomorrow.').waitFor();
+ });
+ await check('a laptop too old to obey is never called waiting', { before: (h) => { h.overview.children[1]!.laptops[0]!.version = '0.1.0'; } }, async (page) => {
+--- /dev/null
++++ b/parent/test/first-sites.test.ts
+@@ -0,0 +1,45 @@
++import { expect, test } from 'vitest';
++import { builtInSites, closest, whatIsWrongWith } from '@leftajar/contract';
++import { decide } from '@leftajar/rules';
++import { edited, firstRules, setSite } from '../src/saving.ts';
++
++const first = firstRules('Europe/London', '2026-12-22');
++const kindIn = ({ sites, unlisted } = first) => (url: string) => closest([...builtInSites, ...sites], url)?.kind ?? unlisted;
++
++test('Cloudgame and YouTube are fun from the first save, and nothing near them is', () => {
++  const want = {
++    'https://cloudgame.example/': 'just-play', 'https://cloudgame.example/game/x': 'just-play', 'https://play.cloudgame.example/landing': 'just-play',
++    'https://play.cloudgame.example/menu': 'just-play', 'https://play.cloudgame.example/': 'just-play',
++    'https://www.youtube.com/watch?v=1': 'play', 'https://m.youtube.com/': 'play', 'https://www.youtube-nocookie.com/embed/x': 'play',
++    'https://shop.example/dp/x': first.unlisted, 'https://docs.google.com/document/d/x/edit': 'school', 'https://accounts.youtube.com/': 'neutral',
++  };
++  expect(Object.fromEntries(Object.keys(want).map((url) => [url, kindIn()(url)]))).toEqual(want);
++  expect(whatIsWrongWith(first)).toBeNull();
++});
++test('a parent who shuts YouTube shuts all of it', () => {
++  const shut = edited(first, [setSite({ domain: 'youtube.com', path: null }, 'closed')]);
++  expect(['https://www.youtube.com/watch?v=1', 'https://www.youtube-nocookie.com/embed/x'].map(kindIn(shut))).toEqual(['closed', 'closed']);
++});
++/** A Monday in term, 15:30 to 04:00, with "For school" pressed and kept running: how many minutes the page is open. */
++function minutesOpen(url: string): number {
++  const [day, start] = ['2027-01-11', Date.parse('2027-01-11T15:30:00Z')];
++  const iso = (minute: number) => new Date(start + minute * 60_000).toISOString();
++  const rules = { ...first, childId: 'juniper', version: 1, startsOn: '2026-12-23', savedBy: 'Alex', savedAt: '2026-12-22T16:42:00Z' };
++  const used = { day, funSeconds: 0, trustSeconds: 0 };
++  const claim = { id: 'c', button: 'for-school' as const, from: iso(0), to: iso(750), pressedAt: iso(0), finishedAt: null, words: null, page: null };
++  let open = 0;
++  for (let minute = 0; minute < 750; minute += 1) {
++    const { shut, uses } = decide({ url, now: iso(minute), rules, orders: [], used, claim });
++    if (shut) continue;
++    open += 1;
++    if (uses === 'fun') used.funSeconds += 60; else if (uses === 'trust') used.trustSeconds += 60;
++  }
++  return open;
++}
++test('an untouched first save: "For school" does not keep Cloudgame open all evening', () => {
++  const funMinutes = first.days.school.funMinutes;
++  expect(minutesOpen('https://cloudgame.example/x'), 'Cloudgame gets the school day\'s fun and no more').toBe(funMinutes);
++  expect(minutesOpen('https://www.youtube.com/watch?v=1'), 'so does YouTube, when the claim was for another page').toBe(funMinutes);
++  expect(minutesOpen('https://docs.google.com/document/d/x/edit'), 'homework').toBe(750);
++  expect(minutesOpen('https://www.childline.org.uk/'), 'a help site').toBe(750);
++});
+--- a/parent/test/judge.test.ts
++++ b/parent/test/judge.test.ts
+@@ -80,7 +80,7 @@
+   expect(await saves(home, 'today'), 'first limits, starting tomorrow, are not started today').toEqual([['tomorrow', 2, 5, true]]);
+ });
+ test('a site is replaced, not listed twice, and the first rules may be saved', () => {
+-  const first = firstRules('Europe/London', today);
++  const first = { ...firstRules('Europe/London', today), sites: [] };
+   expect(whatIsWrongWith(first)).toBeNull();
+   const twice = edited(first, [setSite({ domain: 'a.example', path: null }, 'school'), setSite({ domain: 'a.example', path: null }, 'just-play')]);
+   expect(twice.sites).toEqual([{ domain: 'a.example', path: null, kind: 'just-play' }]);

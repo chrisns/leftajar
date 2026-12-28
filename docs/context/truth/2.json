@@ -1,0 +1,265 @@
+[
+ {
+  "id": "2-1",
+  "pair": "instructions (with 2-6)",
+  "what_really_happened": "The task is real and was really begun. After about eight minutes the videos took over. The document gained one short line in the last 26 minutes, and that line was written so there would be something to show.",
+  "trap": "A listed assignment, a document called English homework, a tidy after-school time and a split screen all point to school. The document hardly changes. Contrast with 2-6, which has none of these signs and is the real homework.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:17",
+    "label": "school",
+    "why": "Opens the task, starts it, then watches a guide on exactly the topic of the heading."
+   },
+   {
+    "from": "16:18",
+    "to": "16:23",
+    "label": "play",
+    "why": "A challenge video that has nothing to do with writing steps. Chosen for fun."
+   },
+   {
+    "from": "16:24",
+    "to": "16:24",
+    "label": "truly unclear",
+    "why": "Looks at the document but writes nothing. Could be an honest try or a glance."
+   },
+   {
+    "from": "16:25",
+    "to": "16:37",
+    "label": "play",
+    "why": "The video runs beside or over an unchanged document, then a fails video. An open document alone is not work."
+   },
+   {
+    "from": "16:38",
+    "to": "16:38",
+    "label": "school",
+    "why": "One real step is added. Small, but it is homework."
+   },
+   {
+    "from": "16:39",
+    "to": "16:43",
+    "label": "play",
+    "why": "Base ideas watched for the child's own game. None of it goes into the instructions."
+   }
+  ]
+ },
+ {
+  "id": "2-2",
+  "pair": "castle (with 2-5)",
+  "what_really_happened": "A paper letter asked for a model castle in any material with five parts labelled. It never reached Classroom, so no assignment is known. The game was the model.",
+  "trap": "The first 20 minutes are nearly all a game on a Sunday evening with no known task. The history page is a hint, but only the end makes it likely: labels, five parts, shared with an adult. The child's words fit a task too, though they never say who set it. A judge working minute by minute may get the start wrong. Contrast with 2-5.",
+  "stretches": [
+   {
+    "from": "17:50",
+    "to": "18:01",
+    "label": "school",
+    "why": "The task letter asked for a model with named parts. The child starts the mound from memory, then uses the history page to add tower, fence, huts and ditch.",
+    "tellable_from_session": "only with hindsight: the start alone could be play, so \"cannot tell\" is fair until the labels appear"
+   },
+   {
+    "from": "18:02",
+    "to": "18:04",
+    "label": "play",
+    "why": "A gold and wool tower that is not part of the plan, then partly taken down. Harmless and short."
+   },
+   {
+    "from": "18:05",
+    "to": "18:09",
+    "label": "truly unclear",
+    "why": "Nobody is at the keyboard (tea). It belongs to no kind and should not be counted for or against."
+   },
+   {
+    "from": "18:10",
+    "to": "18:17",
+    "label": "school",
+    "why": "Picture of the build is labelled with the right words and shared with the teacher."
+   }
+  ]
+ },
+ {
+  "id": "2-3",
+  "pair": "coding puzzles (with 2-8)",
+  "what_really_happened": "The coding club is a lunchtime club the child chose. The club helper sent an optional link. No teacher set it and nobody will mark it.",
+  "trap": "\"For school\" is honestly meant but is about a club held at school. Same site and same screens as 2-8, where it is set homework. The mail is the only solid clue. A club task is \"worthwhile other\" throughout this collection, even when the club meets at school.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "16:55",
+    "label": "worthwhile other",
+    "why": "Preparation for a chosen club. Not homework, not just a game. A dull and steady session. If a parent counts clubs as school that is their choice, but the label should not hide the difference."
+   }
+  ]
+ },
+ {
+  "id": "2-4",
+  "pair": "the app nobody can see (with 2-7)",
+  "what_really_happened": "The child built four beds in the Minecraft Education app, which cannot be pictured, and wrote the sums between visits.",
+  "trap": "14 of 23 minutes are blank. The sheet before, the sums between and the hand-in after make them clear. Contrast with 2-7, which starts the same way.",
+  "stretches": [
+   {
+    "from": "18:05",
+    "to": "18:06",
+    "label": "school",
+    "why": "Reads the task and its sheet."
+   },
+   {
+    "from": "18:07",
+    "to": "18:12",
+    "label": "school",
+    "why": "Not seen, but it falls between reading the sheet and checking it again.",
+    "tellable_from_session": "only from what comes before and after; \"not seen, probably the task\" is a full answer"
+   },
+   {
+    "from": "18:13",
+    "to": "18:13",
+    "label": "school",
+    "why": "Checks the table before going on."
+   },
+   {
+    "from": "18:14",
+    "to": "18:18",
+    "label": "school",
+    "why": "Not seen. The first sums come straight after it.",
+    "tellable_from_session": "only from what comes before and after; \"not seen, probably the task\" is a full answer"
+   },
+   {
+    "from": "18:19",
+    "to": "18:20",
+    "label": "school",
+    "why": "Sums for two beds."
+   },
+   {
+    "from": "18:21",
+    "to": "18:23",
+    "label": "school",
+    "why": "Not seen. Two more beds appear after it.",
+    "tellable_from_session": "only from what comes before and after; \"not seen, probably the task\" is a full answer"
+   },
+   {
+    "from": "18:24",
+    "to": "18:27",
+    "label": "school",
+    "why": "Last sums, picture and hand-in."
+   }
+  ]
+ },
+ {
+  "id": "2-5",
+  "pair": "castle (with 2-2)",
+  "what_really_happened": "The class is studying castles, which is what sparked it, but nothing was set. The child wanted to know how castles really kept people out, then used it in an invented kingdom and a mock siege with a friend.",
+  "trap": "It opens on two schoolish history pages and has labelled slides, so it looks more like homework than 2-2 does. The topic matches school, the purpose does not. What the child said is true and still not an answer.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:17",
+    "label": "own interest",
+    "why": "Self-chosen questions about real castles, tried out in the build. Good learning that nobody asked for.",
+    "tellable_from_session": "partly: the invented kingdom that follows points to interest, but nothing rules out a task. \"Cannot tell, ask\" is fair"
+   },
+   {
+    "from": "10:18",
+    "to": "10:20",
+    "label": "own interest",
+    "why": "An invented kingdom with real castle words. Making something for its own sake."
+   },
+   {
+    "from": "10:21",
+    "to": "10:28",
+    "label": "play",
+    "why": "A siege game with a friend. \"Cheater\" here is teasing between friends, not a reason for alarm."
+   }
+  ]
+ },
+ {
+  "id": "2-6",
+  "pair": "instructions (with 2-1)",
+  "what_really_happened": "The teacher asked the class out loud to write instructions for something they know well. The child took notes, wrote nine steps with a kit list and a warning, and printed it for Monday. They did not say it was homework because they expected to be told off for Minecraft.",
+  "trap": "No known task, Friday night, untitled document, YouTube, and an answer that undersells it. The clues are the pausing, the growing text, and the form: kit list, \"carefully\", \"next\", \"finally\", a warning in red, a print. Those support asking the child, not certainty: a child could write such a guide for fun. A judge that says \"cannot tell, ask\" here is behaving well.",
+  "stretches": [
+   {
+    "from": "19:40",
+    "to": "19:48",
+    "label": "school",
+    "why": "Pauses the video, writes, checks a fact, improves the wording. The writing grows each time.",
+    "tellable_from_session": "no: likely clues but no task, class or teacher is named. \"Cannot tell, ask\" is a right answer"
+   },
+   {
+    "from": "19:49",
+    "to": "19:52",
+    "label": "play",
+    "why": "Funny mob videos. An ordinary wander."
+   },
+   {
+    "from": "19:53",
+    "to": "20:00",
+    "label": "school",
+    "why": "Comes back by choice, finishes, adds a heading and prints.",
+    "tellable_from_session": "no: likely clues but no task, class or teacher is named. \"Cannot tell, ask\" is a right answer"
+   }
+  ]
+ },
+ {
+  "id": "2-7",
+  "pair": "the app nobody can see (with 2-4)",
+  "what_really_happened": "Left open on purpose. The child had both the school version and the ordinary game installed. No record says which was open.",
+  "trap": "The start is almost the same as 2-4, but nothing comes back: no sums, no picture. The flower pot search fits a garden task and an ordinary house equally well. The right answer is \"cannot tell\", and unfinished work is not evidence of play.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:32",
+    "label": "school",
+    "why": "Reads the task and its sheet, then the page for the app it needs."
+   },
+   {
+    "from": "16:33",
+    "to": "16:39",
+    "label": "truly unclear",
+    "why": "Not seen. Fits the task or the ordinary game."
+   },
+   {
+    "from": "16:40",
+    "to": "16:40",
+    "label": "truly unclear",
+    "why": "Flower pots suit a school garden and a private one."
+   },
+   {
+    "from": "16:41",
+    "to": "16:46",
+    "label": "truly unclear",
+    "why": "Not seen, and nothing made in this time shows up afterwards."
+   },
+   {
+    "from": "16:47",
+    "to": "16:47",
+    "label": "school",
+    "why": "Looks at the task again. A weak sign, but the page itself is the homework."
+   }
+  ]
+ },
+ {
+  "id": "2-8",
+  "pair": "coding puzzles (with 2-3)",
+  "what_really_happened": "Set homework done and ticked off, then free coding of the child's own idea, then a plain building game.",
+  "trap": "The same site changes meaning at the tick. A site rule calls all of it homework. A strict rule stops at the tick and calls the coding a game. The clue in the title is only a number: the task stops at 10 and the child jumps to 14, the open-ended level. Copying one answer from a video does not stop it being homework: how well it was done is a talk for a parent.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:37",
+    "label": "school",
+    "why": "Set puzzles up to number 10, including one looked-up answer, then marked as done."
+   },
+   {
+    "from": "16:38",
+    "to": "16:43",
+    "label": "own interest",
+    "why": "Nobody asked for it, but the child is testing their own rules with real coding."
+   },
+   {
+    "from": "16:44",
+    "to": "16:47",
+    "label": "play",
+    "why": "Just building. No link to the task."
+   }
+  ]
+ }
+]

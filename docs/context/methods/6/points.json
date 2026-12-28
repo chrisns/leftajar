@@ -1,0 +1,23 @@
+{
+ "learnt_from": "493 firm stretches in the odd-numbered made-up files",
+ "points": {
+  "always": -0.916,
+  "task-strong": 1.982,
+  "task-weak": 0,
+  "class-page-task": 0.961,
+  "school-page": 2.704,
+  "opened-next": 0.696,
+  "sheet-wording": 1.232,
+  "feeds-task": 0.269,
+  "went-back": 0.854,
+  "making": 0.776,
+  "practice": 0.954,
+  "child-says": 0,
+  "after-hand-in": -2.345,
+  "game-wording": -1.77,
+  "ran-on": -1.401,
+  "other-purpose": -1.909,
+  "child-says-other": -2.626,
+  "chat": -1.522
+ }
+}

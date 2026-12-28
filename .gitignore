@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+.claude/
+*.tgz
+*.crx
+*.log
+
+# Private: these never belong in the repository
+*.pem
+*.key
+*.p12
+*.sqlite*
+.env
+*.env
+household.json
+*passphrase*.txt
+never-ship.txt
+*.local.json
+
+# Added by ggshield
+.cache_ggshield

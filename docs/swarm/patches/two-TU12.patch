@@ -1,0 +1,129 @@
+--- a/parent/src/strips.ts
++++ b/parent/src/strips.ts
+@@ -23,6 +23,8 @@
+ export const seenIn = (m: Minute): Seen[] => m.windows.filter((w) => w.pictured);
+ export const picturesIn = (m: Minute): PictureRef[] => seenIn(m).map((w) => w.picture);
+ 
++export const sitesIn = (m: Minute): string[] => [...new Set(seenIn(m).map((w) => siteOf(w.page.url)))];
++
+ /** Everything in order. Gaps that touch and have one reason become one. */
+ export function stopsOf(laptop: LaptopDay): Stop[] {
+   const all: Stop[] = laptop.gaps.map((gap): Stop => ({ kind: 'gap', key: 'gap-' + gap.from, from: Date.parse(gap.from), to: Date.parse(gap.to), gap }));
+@@ -74,7 +76,8 @@
+   for (const stop of stops) {
+     const page = stop.kind === 'minute' ? stop.main.page : null;
+     if (stop.kind === 'minute') pictures += picturesIn(stop.minute).length;
+-    if (page) sites.set(siteOf(page.url), (sites.get(siteOf(page.url)) ?? 0) + 1);
++    // Every pictured window, not only the one in front, so a chat beside homework is named. So minutes can add up to more than the strip.
++    if (stop.kind === 'minute') for (const site of sitesIn(stop.minute)) sites.set(site, (sites.get(site) ?? 0) + 1);
+     const last = groups.at(-1);
+     if (page && last?.page?.url === page.url) last.stops.push(stop);
+     else groups.push({ key: 'group-' + stop.key, page, stops: [stop] });
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -1,7 +1,7 @@
+ import type { DayView } from '@leftajar/contract';
+ import { html, type Html } from './html.ts';
+ import { picture } from './pictures.ts';
+-import { rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
++import { rowsOf, siteOf, sitesIn, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
+ import { clock, duration, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+@@ -38,7 +38,7 @@
+ }
+ 
+ function drawGroup(group: Group, timeZone: string, where: string): Html {
+-  return html`<div class="group${group.page ? '' : ' gap'}" data-key="${group.key}" data-site="${group.page && siteOf(group.page.url)}">
++  return html`<div class="group${group.page ? '' : ' gap'}" data-key="${group.key}">
+     <p class="page">${group.page && html`<b>${group.page.title || siteOf(group.page.url)}</b>`}</p>
+     <div class="frames">${group.stops.map((stop) => drawFrame(stop, timeZone, where))}</div></div>`;
+ }
+@@ -52,7 +52,7 @@
+   }
+   const { main, minute } = stop;
+   const windows = minute.windows.length;
+-  return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}">
++  return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" data-site="${sitesIn(minute).join(' ')}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}">
+     ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${windows > 1 && html`<small>${windows} windows</small>`}</time></button>`;
+ }
+ 
+@@ -72,8 +72,10 @@
+ /** Moves a strip along to where a site was used. Pressed again, to the next time it was. */
+ export function findInStrip(pressed: HTMLElement): void {
+   const film = pressed.closest('.strip')!.querySelector<HTMLElement>('.film')!;
+-  const groups = [...film.querySelectorAll<HTMLElement>('.group')];
+-  const places = groups.flatMap((group, i) => (group.dataset.site === pressed.dataset.site && groups[i - 1]?.dataset.site !== group.dataset.site ? [group.offsetLeft - film.offsetLeft - 12] : []));
++  // The small pictures, not the groups: a group is named for the page in front, and a chat beside it can start half way through.
++  const frames = [...film.querySelectorAll<HTMLElement>('.frame')];
++  const has = (frame?: HTMLElement): boolean => (frame?.dataset.site ?? '').split(' ').includes(pressed.dataset.site!);
++  const places = frames.flatMap((frame, i) => (has(frame) && !has(frames[i - 1]) ? [frame.offsetLeft - film.offsetLeft - 12] : []));
+   // At the far end a strip cannot scroll any further, so remember the place asked for, not the place reached.
+   const last = Number(film.dataset.at ?? -1);
+   const next = places.find((place) => place > last) ?? places[0] ?? 0;
+--- a/parent/test/household.ts
++++ b/parent/test/household.ts
+@@ -40,6 +40,12 @@
+   const when = at(time, i, date);
+   return { id: 'm' + ++made, at: when, screens: [screen], windows: [seen(drawn[Math.floor((i * drawn.length) / length)]!, when)], otherAppInFront: false };
+ });
++/** An hour of homework in front, with a chat in a second window for the last ten minutes. */
++export const chatBeside = (): Minute[] => minutes('10:00', 60, ['doc']).map((m, i) => {
++  const [homework] = m.windows;
++  if (i < 50 || !homework?.pictured) return m;
++  return { ...m, windows: [homework, { ...homework, source: { ...homework.source, windowId: 999, front: false }, page: { url: 'https://chat.example/room', title: 'Chat' } }] };
++});
+ export const gap = (reason: ShownGap['reason'], from: string, length: number, date = today): ShownGap => ({ reason, from: at(from, 0, date), to: at(from, length, date) });
+ 
+ const left = { left: 0, top: 0, width: 683, height: 720 };
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -4,7 +4,7 @@
+ import { mkdirSync } from 'node:fs';
+ import { chromium, type Page } from 'playwright';
+ import { buildPage, buildPages } from '../scripts/build.ts';
+-import { gap, minutes, now, pretendHousehold, today, type Pretend } from './household.ts';
++import { chatBeside, gap, minutes, now, pretendHousehold, today, type Pretend } from './household.ts';
+ import { serve } from './serve.ts';
+ 
+ const shots = import.meta.dirname + '/../shots/';
+@@ -243,6 +243,14 @@
+   await strip.getByRole('button', { name: 'Find docs.google.com in this strip' }).click(); // the third and last time
+   await strip.getByRole('button', { name: 'Find docs.google.com in this strip' }).click();
+   assert.equal(await at(), 0);
++});
++await check('a chat beside homework is found where it was', { before: (home) => { home.days.juniper![today] = [{ deviceId: 'juniper-laptop', name: "Juniper's laptop", minutes: chatBeside(), gaps: [] }]; } }, async (page) => {
++  const strip = day(page, 'Juniper').locator('.strip');
++  await strip.getByRole('button', { name: 'Find docs.google.com in this strip' }).waitFor();
++  await strip.getByRole('button', { name: 'Find chat.example in this strip' }).click();
++  // The small picture now at the left edge of the strip.
++  const atLeft = await strip.locator('.film').evaluate((film) => [...film.querySelectorAll('.frame')].find((f) => f.getBoundingClientRect().left >= film.getBoundingClientRect().left)?.getAttribute('aria-label'));
++  assert.equal(atLeft?.split(',')[0], '10:50');
+ });
+ await check('join a laptop', {}, async (page) => {
+   await button(page, 'Join another laptop').first().click();
+--- /dev/null
++++ b/parent/test/chat-beside.test.ts
+@@ -0,0 +1,22 @@
++// TEST-PLAN U83: homework for an hour, with a chat beside it for the last ten minutes. The press itself is in browser.ts.
++import { expect, test } from 'vitest';
++import { DayView } from '@leftajar/contract';
++import { drawDay } from '../src/day.ts';
++import { rowsOf, stopsOf } from '../src/strips.ts';
++import { chatBeside, timeZone, today } from './household.ts';
++
++const laptop = { deviceId: 'one', name: 'One', minutes: chatBeside(), gaps: [] };
++
++test('a chat beside homework is named, with its own minutes', () => {
++  const [row] = rowsOf(stopsOf(laptop));
++  expect(row?.kind === 'strip' && row.sites).toEqual([{ site: 'docs.google.com', minutes: 60 }, { site: 'chat.example', minutes: 10 }]);
++});
++test('a site open in two windows is counted once a minute', () => {
++  const [row] = rowsOf(stopsOf({ ...laptop, minutes: laptop.minutes.map((m) => ({ ...m, windows: [...m.windows, ...m.windows] })) }));
++  expect(row?.kind === 'strip' && row.sites.map((s) => s.minutes)).toEqual([60, 10]);
++});
++test('each small picture says every site that was pictured in its minute', () => {
++  const { text } = drawDay(DayView.parse({ childName: 'Juniper', localDate: today, today, days: [today], timeZone, keptDays: 7, laptops: [laptop] }), { owner: 'x', showAll: true });
++  const frames = [...text.matchAll(/class="frame"[^>]*?data-site="([^"]*)"/g)].map((m) => m[1]);
++  expect(frames).toEqual([...Array<string>(50).fill('docs.google.com'), ...Array<string>(10).fill('docs.google.com chat.example')]);
++});

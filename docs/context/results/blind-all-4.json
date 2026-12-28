@@ -1,0 +1,553 @@
+{
+ "answers": [
+  {
+   "session": "4-1",
+   "from": "16:25",
+   "to": "16:44",
+   "verdict": "school",
+   "reason": "Opens the set maze task, meets each bullet (two levels, a way to win) and hands it in."
+  },
+  {
+   "session": "4-1",
+   "from": "16:45",
+   "to": "16:47",
+   "verdict": "play",
+   "reason": "Already handed in; a copy is made only to flood the stage with cheese."
+  },
+  {
+   "session": "4-1",
+   "from": "16:48",
+   "to": "16:52",
+   "verdict": "play",
+   "reason": "Plays someone else's maze after hand-in, nothing written or made."
+  },
+  {
+   "session": "4-2",
+   "from": "16:40",
+   "to": "16:42",
+   "verdict": "school",
+   "reason": "Rereads their own class table and the teacher's comment on it."
+  },
+  {
+   "session": "4-2",
+   "from": "16:43",
+   "to": "16:49",
+   "verdict": "play",
+   "reason": "The teacher marked the table done two days ago; these are games with no notes taken."
+  },
+  {
+   "session": "4-2",
+   "from": "16:50",
+   "to": "16:53",
+   "verdict": "own interest",
+   "reason": "Opens the blocks behind a game and changes numbers to see what happens; nobody asked for it."
+  },
+  {
+   "session": "4-2",
+   "from": "16:54",
+   "to": "17:01",
+   "verdict": "play",
+   "reason": "Repeated goes for coins and skins, no notes, and the task was already finished."
+  },
+  {
+   "session": "4-3",
+   "from": "17:05",
+   "to": "17:26",
+   "verdict": "own interest",
+   "reason": "Curiosity turned into their own volcano animation; the only known homework is spellings."
+  },
+  {
+   "session": "4-3",
+   "from": "17:27",
+   "to": "17:32",
+   "verdict": "play",
+   "reason": "Drifts from the how-to video to an unrelated block-world entertainment video."
+  },
+  {
+   "session": "4-4",
+   "from": "18:10",
+   "to": "18:21",
+   "verdict": "cannot tell",
+   "reason": "A shared quiz with a friend could be a class task or their own idea; no task, teacher or class is shown and the answer does not settle it."
+  },
+  {
+   "session": "4-5",
+   "from": "17:10",
+   "to": "17:29",
+   "verdict": "school",
+   "reason": "Plays three games in short goes and fills in the matching row of the table after each; the empty table fits what they say the teacher asked."
+  },
+  {
+   "session": "4-5",
+   "from": "17:30",
+   "to": "17:34",
+   "verdict": "play",
+   "reason": "The table is complete; goes back to one game and plays to the end with no more notes."
+  },
+  {
+   "session": "4-6",
+   "from": "16:15",
+   "to": "16:38",
+   "verdict": "school",
+   "reason": "The set pair quiz on the Romans; the quarrel and football chat are brief and inside the shared work."
+  },
+  {
+   "session": "4-6",
+   "from": "16:39",
+   "to": "16:41",
+   "verdict": "cannot tell",
+   "reason": "Empty desktop, nothing to judge."
+  },
+  {
+   "session": "4-6",
+   "from": "16:42",
+   "to": "16:42",
+   "verdict": "worthwhile other",
+   "reason": "Looks up a word a friend used about them, not the quiz."
+  },
+  {
+   "session": "4-6",
+   "from": "16:43",
+   "to": "16:44",
+   "verdict": "school",
+   "reason": "Makes up with the partner and shares out the remaining quiz work."
+  },
+  {
+   "session": "4-6",
+   "from": "16:45",
+   "to": "16:46",
+   "verdict": "worthwhile other",
+   "reason": "Reads and answers a club leader's kit list."
+  },
+  {
+   "session": "4-6",
+   "from": "16:47",
+   "to": "16:48",
+   "verdict": "school",
+   "reason": "Tests the finished quiz to its last page."
+  },
+  {
+   "session": "4-6",
+   "from": "16:49",
+   "to": "16:55",
+   "verdict": "play",
+   "reason": "Plays a battle game; Roman theme only, nothing goes back to the quiz."
+  },
+  {
+   "session": "4-7",
+   "from": "10:30",
+   "to": "10:30",
+   "verdict": "school",
+   "reason": "Reads the teacher's comment on returned work."
+  },
+  {
+   "session": "4-7",
+   "from": "10:31",
+   "to": "10:42",
+   "verdict": "own interest",
+   "reason": "The task is handed in and returned; the maze is now being remade as a birthday present."
+  },
+  {
+   "session": "4-7",
+   "from": "10:43",
+   "to": "10:46",
+   "verdict": "worthwhile other",
+   "reason": "Plans a family party with games and a list."
+  },
+  {
+   "session": "4-7",
+   "from": "10:47",
+   "to": "10:51",
+   "verdict": "own interest",
+   "reason": "Finishes and renames the birthday maze."
+  },
+  {
+   "session": "4-8",
+   "from": "10:15",
+   "to": "10:33",
+   "verdict": "school",
+   "reason": "The class page asks for a water cycle animation with four words; the drop cartoon uses them in order, and the rain video helps build it."
+  },
+  {
+   "session": "4-8",
+   "from": "10:34",
+   "to": "10:35",
+   "verdict": "play",
+   "reason": "Short wander to funny animal videos."
+  },
+  {
+   "session": "4-8",
+   "from": "10:36",
+   "to": "10:45",
+   "verdict": "school",
+   "reason": "Adds rain, the last two of the four words, checks the task page and copies the link to send."
+  }
+ ],
+ "scoredAfterAnswersWereSaved": {
+  "method": "One count per truth stretch. Right means school or not school agrees. cannotTell counts the judge's own cannot tell answers. A firm answer where truth says truly unclear is counted separately, so the four counts do not add up to the total.",
+  "caveat": "All eight sessions were read together, so paired sessions could inform each other.",
+  "counts": {
+   "total": 39,
+   "right": 29,
+   "firmButTruthUnclear": 7,
+   "cannotTell": 2,
+   "wrongFree": 1,
+   "rightButDifferentNonSchoolLabel": 2,
+   "firmUnclearAsSchool": 5,
+   "cannotTellTruthAgrees": 2
+  },
+  "rows": [
+   {
+    "session": "4-1",
+    "from": "16:25",
+    "to": "16:44",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-1",
+    "from": "16:45",
+    "to": "16:47",
+    "truth": "own interest",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": false
+   },
+   {
+    "session": "4-1",
+    "from": "16:48",
+    "to": "16:52",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-2",
+    "from": "16:40",
+    "to": "16:42",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-2",
+    "from": "16:43",
+    "to": "16:49",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-2",
+    "from": "16:50",
+    "to": "16:53",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-2",
+    "from": "16:54",
+    "to": "17:01",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-3",
+    "from": "17:05",
+    "to": "17:09",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-3",
+    "from": "17:10",
+    "to": "17:26",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-3",
+    "from": "17:27",
+    "to": "17:27",
+    "truth": "truly unclear",
+    "judged": "play",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-3",
+    "from": "17:28",
+    "to": "17:32",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-4",
+    "from": "18:10",
+    "to": "18:21",
+    "truth": "truly unclear",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exactLabel": false
+   },
+   {
+    "session": "4-5",
+    "from": "17:10",
+    "to": "17:22",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-5",
+    "from": "17:23",
+    "to": "17:23",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-5",
+    "from": "17:24",
+    "to": "17:29",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-5",
+    "from": "17:30",
+    "to": "17:34",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:15",
+    "to": "16:25",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:26",
+    "to": "16:30",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:31",
+    "to": "16:33",
+    "truth": "play",
+    "judged": "school",
+    "result": "wrongFree",
+    "exactLabel": false
+   },
+   {
+    "session": "4-6",
+    "from": "16:34",
+    "to": "16:38",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:39",
+    "to": "16:41",
+    "truth": "truly unclear",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exactLabel": false
+   },
+   {
+    "session": "4-6",
+    "from": "16:42",
+    "to": "16:42",
+    "truth": "own interest",
+    "judged": "worthwhile other",
+    "result": "right",
+    "exactLabel": false
+   },
+   {
+    "session": "4-6",
+    "from": "16:43",
+    "to": "16:43",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-6",
+    "from": "16:44",
+    "to": "16:44",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:45",
+    "to": "16:46",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:47",
+    "to": "16:48",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-6",
+    "from": "16:49",
+    "to": "16:55",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-7",
+    "from": "10:30",
+    "to": "10:30",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-7",
+    "from": "10:31",
+    "to": "10:33",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-7",
+    "from": "10:34",
+    "to": "10:38",
+    "truth": "truly unclear",
+    "judged": "own interest",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-7",
+    "from": "10:39",
+    "to": "10:42",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-7",
+    "from": "10:43",
+    "to": "10:46",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-7",
+    "from": "10:47",
+    "to": "10:51",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-8",
+    "from": "10:15",
+    "to": "10:16",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-8",
+    "from": "10:17",
+    "to": "10:28",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-8",
+    "from": "10:29",
+    "to": "10:29",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "firmButTruthUnclear",
+    "exactLabel": false
+   },
+   {
+    "session": "4-8",
+    "from": "10:30",
+    "to": "10:33",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-8",
+    "from": "10:34",
+    "to": "10:35",
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exactLabel": true
+   },
+   {
+    "session": "4-8",
+    "from": "10:36",
+    "to": "10:45",
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exactLabel": true
+   }
+  ]
+ }
+}

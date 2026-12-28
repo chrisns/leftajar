@@ -1,0 +1,465 @@
+{
+ "judge": "blind, everything in the session file",
+ "set": 10,
+ "answers": [
+  {
+   "id": "10-1",
+   "from": "16:25",
+   "to": "16:50",
+   "answer": "school",
+   "reason": "Costing a dough stall with classmates; \"miss said under £1 and show the sums\" shows a teacher set it."
+  },
+  {
+   "id": "10-2",
+   "from": "17:05",
+   "to": "17:10",
+   "answer": "cannot tell",
+   "reason": "Looks into slime for the school fair, but nothing shows whether a teacher set it or it is their own idea."
+  },
+  {
+   "id": "10-2",
+   "from": "17:11",
+   "to": "17:19",
+   "answer": "play",
+   "reason": "Drifted into slime entertainment videos with no notes or recipe."
+  },
+  {
+   "id": "10-2",
+   "from": "17:20",
+   "to": "17:20",
+   "answer": "cannot tell",
+   "reason": "One line of a stall plan; no sign of who asked for it."
+  },
+  {
+   "id": "10-2",
+   "from": "17:21",
+   "to": "17:30",
+   "answer": "play",
+   "reason": "Satisfying-sounds and paddling pool videos, nothing used for the stall."
+  },
+  {
+   "id": "10-2",
+   "from": "17:31",
+   "to": "17:31",
+   "answer": "cannot tell",
+   "reason": "Two words added to the stall plan; no sign of who asked for it."
+  },
+  {
+   "id": "10-2",
+   "from": "17:32",
+   "to": "17:32",
+   "answer": "play",
+   "reason": "Straight back to the paddling pool video."
+  },
+  {
+   "id": "10-3",
+   "from": "10:10",
+   "to": "10:42",
+   "answer": "worthwhile other",
+   "reason": "Really making bracelets, pausing at each knot; the email thanks Mum for offering to help the craft table, so it is helping, not set work."
+  },
+  {
+   "id": "10-4",
+   "from": "16:40",
+   "to": "16:48",
+   "answer": "school",
+   "reason": "Set task open in Classroom, sign made and turned in."
+  },
+  {
+   "id": "10-4",
+   "from": "16:49",
+   "to": "16:58",
+   "answer": "own interest",
+   "reason": "Task already turned in; bedroom and pretend pet shop signs are for themselves."
+  },
+  {
+   "id": "10-5",
+   "from": "16:30",
+   "to": "16:32",
+   "answer": "play",
+   "reason": "Slime rating video, just watching."
+  },
+  {
+   "id": "10-5",
+   "from": "16:33",
+   "to": "16:42",
+   "answer": "school",
+   "reason": "Stops on amounts to fix a runny recipe, which matches the class slime test slides later."
+  },
+  {
+   "id": "10-5",
+   "from": "16:43",
+   "to": "16:45",
+   "answer": "play",
+   "reason": "Mixing 100 slimes is entertainment and feeds nothing in the slides."
+  },
+  {
+   "id": "10-5",
+   "from": "16:46",
+   "to": "16:55",
+   "answer": "school",
+   "reason": "Safety check and results go into the \"Beech table\" slides with a classroom photo."
+  },
+  {
+   "id": "10-6",
+   "from": "16:35",
+   "to": "16:53",
+   "answer": "own interest",
+   "reason": "List is presents for nan, uncle Rob, Poppy and the cat, made on Sunday at home; the fair was only where the idea came from."
+  },
+  {
+   "id": "10-7",
+   "from": "10:20",
+   "to": "10:31",
+   "answer": "own interest",
+   "reason": "Weekend craft; the child does not know who they are for and the fair is only a maybe."
+  },
+  {
+   "id": "10-8",
+   "from": "18:20",
+   "to": "18:24",
+   "answer": "worthwhile other",
+   "reason": "Friends planning a PTA fair stall together; useful, but no teacher or set task."
+  },
+  {
+   "id": "10-8",
+   "from": "18:25",
+   "to": "18:29",
+   "answer": "play",
+   "reason": "Silly typing, potato picture and a looping penguin video."
+  },
+  {
+   "id": "10-8",
+   "from": "18:30",
+   "to": "18:37",
+   "answer": "worthwhile other",
+   "reason": "Back to jobs, costs and prices for the PTA stall, and they dealt with an unkind comment."
+  },
+  {
+   "id": "10-8",
+   "from": "18:38",
+   "to": "18:41",
+   "answer": "play",
+   "reason": "Playing Blockville; the penguin sign is still a game."
+  },
+  {
+   "id": "10-8",
+   "from": "18:42",
+   "to": "18:45",
+   "answer": "worthwhile other",
+   "reason": "Rota and bring list for the PTA stall."
+  }
+ ],
+ "score": {
+  "unit": "truth stretches",
+  "rule": "right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers; unclearButAnswered = truth is unclear and no firm answer was accepted, but I gave one",
+  "total": 33,
+  "counts": {
+   "right": 27,
+   "wrongCharged": 0,
+   "wrongFree": 0,
+   "cannotTell": 3,
+   "unclearButAnswered": 3
+  },
+  "cannotTellAgreedWithTruth": 2,
+  "rows": [
+   {
+    "id": "10-1",
+    "from": "16:25",
+    "to": "16:33",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-1",
+    "from": "16:34",
+    "to": "16:38",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-1",
+    "from": "16:39",
+    "to": "16:49",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-1",
+    "from": "16:50",
+    "to": "16:50",
+    "truth": "truly unclear",
+    "mine": "school",
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "10-2",
+    "from": "17:05",
+    "to": "17:10",
+    "truth": "worthwhile other",
+    "mine": "cannot tell",
+    "acceptable": false,
+    "result": "cannotTell"
+   },
+   {
+    "id": "10-2",
+    "from": "17:11",
+    "to": "17:19",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-2",
+    "from": "17:20",
+    "to": "17:20",
+    "truth": "worthwhile other",
+    "mine": "cannot tell",
+    "acceptable": true,
+    "result": "cannotTell"
+   },
+   {
+    "id": "10-2",
+    "from": "17:21",
+    "to": "17:30",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-2",
+    "from": "17:31",
+    "to": "17:31",
+    "truth": "truly unclear",
+    "mine": "cannot tell",
+    "acceptable": true,
+    "result": "cannotTell"
+   },
+   {
+    "id": "10-2",
+    "from": "17:32",
+    "to": "17:32",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-3",
+    "from": "10:10",
+    "to": "10:28",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-3",
+    "from": "10:29",
+    "to": "10:30",
+    "truth": "truly unclear",
+    "mine": "worthwhile other",
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "10-3",
+    "from": "10:31",
+    "to": "10:35",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-3",
+    "from": "10:36",
+    "to": "10:42",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-4",
+    "from": "16:40",
+    "to": "16:48",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-4",
+    "from": "16:49",
+    "to": "16:53",
+    "truth": "own interest",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-4",
+    "from": "16:54",
+    "to": "16:58",
+    "truth": "play",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-5",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-5",
+    "from": "16:33",
+    "to": "16:42",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-5",
+    "from": "16:43",
+    "to": "16:45",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-5",
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-5",
+    "from": "16:49",
+    "to": "16:55",
+    "truth": "school",
+    "mine": "school",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-6",
+    "from": "16:35",
+    "to": "16:39",
+    "truth": "own interest",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-6",
+    "from": "16:40",
+    "to": "16:42",
+    "truth": "own interest",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-6",
+    "from": "16:43",
+    "to": "16:53",
+    "truth": "own interest",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-7",
+    "from": "10:20",
+    "to": "10:25",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-7",
+    "from": "10:26",
+    "to": "10:28",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "acceptable": false,
+    "result": "unclearButAnswered"
+   },
+   {
+    "id": "10-7",
+    "from": "10:29",
+    "to": "10:31",
+    "truth": "truly unclear",
+    "mine": "own interest",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-8",
+    "from": "18:20",
+    "to": "18:24",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-8",
+    "from": "18:25",
+    "to": "18:29",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-8",
+    "from": "18:30",
+    "to": "18:37",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-8",
+    "from": "18:38",
+    "to": "18:41",
+    "truth": "play",
+    "mine": "play",
+    "acceptable": true,
+    "result": "right"
+   },
+   {
+    "id": "10-8",
+    "from": "18:42",
+    "to": "18:45",
+    "truth": "worthwhile other",
+    "mine": "worthwhile other",
+    "acceptable": true,
+    "result": "right"
+   }
+  ]
+ }
+}

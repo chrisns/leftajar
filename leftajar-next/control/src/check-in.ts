@@ -1,0 +1,45 @@
+import { addDays, ApiError, type ChildControl, type Input, type Laptop, type Output } from '@leftajar-next/contract';
+import { recentAnswers } from './asks.ts';
+import type { News } from './news.ts';
+import { allConfirmed, heardBack, ordersNow } from './orders.ts';
+import { newestVersion } from './rules.ts';
+import { close, dayNow, open, type ControlCore } from './shared.ts';
+import { usedOn } from './used.ts';
+import { get, iso, run, transaction } from './v01.ts';
+
+/**
+ * While a laptop has not confirmed something, it is not kept waiting long: our last reply may have been lost. Not zero, or
+ * one that never confirms would ask again without a pause.
+ */
+const shortWaitMs = 2000;
+const about = (laptopId: string): string => `rules-refused:${laptopId}`;
+
+/** What it says is saved first, so "done" stands even if the reply never arrives. No fault in the stored rules can stop an order: they are not opened here. */
+export async function checkIn(core: ControlCore, news: News, laptop: Laptop, said: Input<'checkIn'>, gone: AbortSignal): Promise<Output<'checkIn'>> {
+  const token = tokenOf(core, laptop);
+  transaction(core.db, () => {
+    heardBack(core, laptop, said.done);
+    run(core.db, `INSERT INTO check_ins (laptop_id, at, rules_version, refused) VALUES (?, ?, ?, ?)
+      ON CONFLICT DO UPDATE SET at = excluded.at, rules_version = excluded.rules_version, refused = excluded.refused`,
+    laptop.deviceId, core.now(), said.rulesVersion, said.rulesRefused === null ? null : close(core, said.rulesRefused, about(laptop.deviceId)));
+  });
+  const settled = allConfirmed(core, laptop) && (said.rulesRefused !== null || newestVersion(core, laptop.childId) <= said.rulesVersion);
+  await news.wait(laptop, settled ? said.waitSeconds * 1000 : Math.min(said.waitSeconds * 1000, shortWaitMs), gone);
+  // Removed, or handed to another child, while it waited.
+  if (tokenOf(core, laptop) !== token) throw new ApiError('unauthorised', 'Unknown or missing sign-in');
+  const today = dayNow(core);
+  const reply = {
+    serverTime: iso(core.now()), rulesVersion: newestVersion(core, laptop.childId), orders: ordersNow(core, laptop.childId),
+    used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId),
+  };
+  news.told(laptop, gone);
+  return reply;
+}
+
+const tokenOf = (core: ControlCore, { deviceId }: Laptop): string | null =>
+  get<{ token_hash: string | null }>(core.db, 'SELECT token_hash FROM laptops WHERE id = ?', deviceId)?.token_hash ?? null;
+
+export function lastCheckIn(core: ControlCore, laptopId: string): Pick<ChildControl['laptops'][number], 'rulesVersion' | 'rulesRefused' | 'lastCheckIn'> {
+  const row = get<{ at: number; rules_version: number; refused: Uint8Array | null }>(core.db, 'SELECT * FROM check_ins WHERE laptop_id = ?', laptopId);
+  return { rulesVersion: row?.rules_version ?? 0, rulesRefused: row?.refused ? open<string>(core, row.refused, about(laptopId)) : null, lastCheckIn: row ? iso(row.at) : null };
+}

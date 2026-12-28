@@ -1,0 +1,154 @@
+--- a/extension/README.md	2026-12-22
++++ b/extension/README.md	2026-12-22
+@@ -17,7 +17,8 @@
+ 
+ - **In use** means unlocked, and touched in the last two minutes, or making sound, or playing a video.
+ - **A page left out leaves no trace**: nothing in a message, a note, the console or what is saved. If we cannot look inside a page, it is left out.
+-- **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
++- **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost or the clock was changed, we say nothing and the server shows `no-word`.
++- **The time is home's.** After a jump of more than a minute and a half since the last minute, or any step back, home is asked the time before the next picture, for five seconds at most. Offline there is nobody to ask, so times can be wrong.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+--- a/extension/src/worker.ts	2026-12-22
++++ b/extension/src/worker.ts	2026-12-22
+@@ -21,6 +21,8 @@
+ const timer = 'minute';
+ /** Chrome fires a late alarm late, never early, so half a period tells a repeat from the next one. */
+ const tooSoonMs = 30_000;
++/** Longer than this since the last minute and the clock may have been changed, so home is asked the time first. */
++const jumpMs = 90_000;
+ /** A minute that Chrome has left hanging for this long is given up, and the next one starts. */
+ const stuckMs = 90_000;
+ const sendingMs = 5 * minuteMs;
+@@ -82,6 +84,7 @@
+     const { state } = worker;
+     await Promise.all([keepTime(state), ordering]);
+     if (!state.data.joined) return restartIfQuiet(worker);
++    await checkClock(worker);
+     await dropOld(worker);
+     if (picturing && Math.abs(deps.now() - picturing.at) < stuckMs) {
+       // The alarm can also follow close on the minute taken at joining, and then nothing was missed.
+@@ -112,6 +115,19 @@
+     }
+     await showState(state);
+     await restartIfQuiet(worker);
++  }
++
++  /** Without this, the first minute after the clock is changed would be filed at the wrong time. Sleep looks the same, and asking then does no harm. */
++  async function checkClock(worker: Worker): Promise<void> {
++    const { data } = worker.state;
++    const last = (await recall('minute'))?.at ?? data.lastMinute;
++    const since = last === null ? 0 : deps.now() - last;
++    if (since >= 0 && since <= jumpMs) return;
++    const before = data.clockOffsetMs;
++    // The picture matters more than its time, so a slow home is not waited for. The heartbeat after the picture asks again.
++    await within(heartbeat(worker), 5000).catch(() => undefined);
++    // It was the clock, so how long ago the last minute was cannot be told. Say nothing, as after a restart.
++    if (Math.abs(data.clockOffsetMs - before) > tooSoonMs) await remember({ minute: null });
+   }
+ 
+   /** Whatever the laptop is doing, so that nothing here outlives the days the child was told. */
+--- a/extension/test/fake-chrome.ts	2026-12-22
++++ b/extension/test/fake-chrome.ts	2026-12-22
+@@ -111,7 +111,8 @@
+       },
+       update: async () => undefined,
+       captureVisibleTab: async (windowId: number) => {
+-        if (this.captures.filter((c) => this.now() - c.at < 1000).length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
++        // Chrome counts these by a steady clock, so ones from before the clock was put back are long past.
++        if (this.captures.filter((c) => Math.abs(this.now() - c.at) < 1000).length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
+         this.captures.push({ windowId, at: this.now() });
+         return 'data:image/jpeg;base64,' + await this.capture(this.tabs.find((t) => t.windowId === windowId && t.active)!);
+       },
+--- a/extension/test/server.ts	2026-12-22
++++ b/extension/test/server.ts	2026-12-22
+@@ -54,6 +54,8 @@
+       sendMinute: async (input, { caller }) => {
+         const refused = this.refuse(input);
+         if (refused) throw refused;
++        // The real server's rule.
++        if (Date.parse(input.at) > this.now() + 10 * 60_000) throw new ApiError('conflict', 'That minute has not happened yet');
+         for (const w of input.windows) if (w.pictured && !mayPicture(w.page.url, [])) this.problems.push('A page that must never be pictured arrived');
+         if (!this.minutes.some((m) => m.id === input.id)) this.minutes.push({ ...input, deviceId: caller.deviceId, arrived: Date.now() });
+         return {};
+--- a/extension/test/worker.test.ts	2026-12-22
++++ b/extension/test/worker.test.ts	2026-12-22
+@@ -377,13 +377,74 @@
+   expect(l.gaps).toContain('failed 1');
+ });
+ 
+-it('corrects a wrong clock', async () => {
++const hour = 3_600_000;
++/** How late each minute was stamped, in seconds, as it was first sent. Below nothing is a time that had not come. */
++function lateness(l: Laptop): number[] {
++  const late: number[] = [];
++  l.server.refuse = (m) => { late.push(Math.round((l.time - Date.parse(m.at)) / 1000)); return null; };
++  return late;
++}
++
++it.each([-7, 5])('corrects a clock that is %s hours out when joining, from the first minute', async (hours) => {
+   const l = new Laptop();
+-  l.wrongBy = -7 * 3_600_000;
++  const late = lateness(l);
++  l.wrongBy = hours * hour;
+   l.chrome.open(homework);
+   await l.joined();
+   await l.pass(3);
+-  expect(Math.abs(at(l).at(-1)! - l.time)).toBeLessThan(65_000);
++  expect(late).toEqual([0, 0, 0, 0]);
++});
++
++it.each([
++  ['3 hours on', 3, 'awake'], ['3 hours on', 3, 'stopped'], ['8 days on', 8 * 24, 'awake'], ['3 hours back', -3, 'restarted'],
++] as const)('files every minute at its true time when the clock goes %s (%i), with the worker %s', async (_words, hours, worker) => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(3);
++  l.server.gaps.clear(); // from joining, before any page was open
++  const late = lateness(l);
++  l.wrongBy = hours * hour;
++  if (worker === 'awake') l.chrome.alarm!.scheduledTime = l.now(); // overdue, so Chrome rings it once and starts afresh
++  if (worker === 'stopped') { l.chrome.killWorker(); l.boot(); l.chrome.alarm!.scheduledTime = l.now(); }
++  if (worker === 'restarted') { l.chrome.restartBrowser(); l.chrome.alarm = null; l.boot(); l.chrome.events.onStartup.emit(); await l.worker.settled(); }
++  l.time += 30_000; // or the next minute comes too soon after the last
++  await l.pass(3);
++  expect(late.length).toBeGreaterThanOrEqual(3);
++  expect(late).toEqual(late.map(() => 0));
++  expect(l.shelf.minutes.size).toBe(0);
++  // The jump was the clock and not sleep. Nothing says "not in use", or waits to.
++  expect(l.gaps).toEqual([]);
++  expect(l.shelf.kept.size).toBe(0);
++  expect(l.saved.problems).toEqual([]);
++});
++
++it('keeps what was waiting when home is back in reach and the clock has gone 8 days on', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.online = false;
++  await l.pass(3);
++  const waiting = [...l.shelf.minutes.keys()];
++  expect(waiting).toHaveLength(3);
++  l.online = true;
++  l.wrongBy = 8 * 24 * hour;
++  l.chrome.alarm!.scheduledTime = l.now();
++  await l.pass(1);
++  expect(l.server.minutes.map((m) => m.id)).toEqual(expect.arrayContaining(waiting));
++  expect(l.saved.problems).toEqual([]);
++});
++
++it('waits five seconds and no more for home to say the time', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  await l.pass(1);
++  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
++  onTestFinished(() => { vi.useRealTimers(); });
++  Object.assign(l.server, { fetch: () => new Promise(() => undefined) });
++  void l.sleep(45);
++  await vi.advanceTimersByTimeAsync(4900);
++  expect(l.shelf.minutes.size).toBe(0);
++  await vi.advanceTimersByTimeAsync(200);
++  expect(l.shelf.minutes.size).toBe(1);
+ });
+ 
+ it('keeps pictures when the server forgets it, and sends them after joining again', async () => {

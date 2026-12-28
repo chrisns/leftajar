@@ -1,0 +1,69 @@
+# Puts the documentation site on GitHub Pages. Only the site: no server, extension or release is touched.
+# It needs Pages switched on once by a person: Settings, Pages, Source: GitHub Actions.
+name: Documentation site
+
+on:
+  push:
+    branches: [main]
+    # The site, and every file its build reads (`sources` and `read` in docs-site/build.mjs).
+    paths:
+      - docs-site/**
+      - leftajar/INSTALL.md
+      - leftajar/README.md
+      - leftajar/server/README.md
+      - leftajar/deploy/README.md
+      - leftajar/extension/README.md
+      - leftajar/parent/src/words.ts
+      - leftajar/contract/src/private.ts
+      - docs/FIRST-CHROMEBOOK.md
+      - docs/TESTED-ON-CHROMEOS.md
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, and one that has begun is left to finish, so the site is never half changed.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docs-site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      # Every link is relative, so the same files work at any address and no base path is set.
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs-site/dist
+
+  deploy:
+    name: Put it on Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

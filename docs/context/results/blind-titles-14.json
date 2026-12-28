@@ -1,0 +1,596 @@
+{
+ "saw": "site names, page titles, times, session start times and searches only",
+ "answers": [
+  {
+   "session": "14-1",
+   "from": "16:15",
+   "to": "16:27",
+   "judgement": "school",
+   "reason": "Class page, five-facts document and mummy pages in turn: research and writing for the set task"
+  },
+  {
+   "session": "14-1",
+   "from": "16:28",
+   "to": "16:31",
+   "judgement": "school",
+   "reason": "Name in hieroglyphs on the same museum site, soon after checking the class topic page"
+  },
+  {
+   "session": "14-1",
+   "from": "16:32",
+   "to": "16:36",
+   "judgement": "worthwhile other",
+   "reason": "Followed curiosity to a pyramid robot video and did not go back to the document"
+  },
+  {
+   "session": "14-2",
+   "from": "16:40",
+   "to": "16:44",
+   "judgement": "school",
+   "reason": "Mummies document, source page and class page"
+  },
+  {
+   "session": "14-2",
+   "from": "16:45",
+   "to": "16:54",
+   "judgement": "school",
+   "reason": "Went straight from the class page to writing their name in hieroglyphs, so probably part of the topic"
+  },
+  {
+   "session": "14-2",
+   "from": "16:55",
+   "to": "16:58",
+   "judgement": "play",
+   "reason": "Tomb Runner sounds like a game, although it is on the museum site"
+  },
+  {
+   "session": "14-3",
+   "from": "17:05",
+   "to": "17:08",
+   "judgement": "school",
+   "reason": "Class sheet on Moon shapes"
+  },
+  {
+   "session": "14-3",
+   "from": "17:09",
+   "to": "17:10",
+   "judgement": "school",
+   "reason": "Looking up tonight's Moon straight after the Moon sheet"
+  },
+  {
+   "session": "14-3",
+   "from": "17:11",
+   "to": "17:12",
+   "judgement": "school",
+   "reason": "Evening weather between Moon pages: checking whether the Moon can be seen"
+  },
+  {
+   "session": "14-3",
+   "from": "17:13",
+   "to": "17:14",
+   "judgement": "school",
+   "reason": "Document looks like a plan to go out and observe the Moon, after Moon and weather checks"
+  },
+  {
+   "session": "14-3",
+   "from": "17:15",
+   "to": "17:17",
+   "judgement": "school",
+   "reason": "Back to tonight's Moon for the same work"
+  },
+  {
+   "session": "14-4",
+   "from": "16:50",
+   "to": "16:52",
+   "judgement": "school",
+   "reason": "Class sheet on Moon shapes"
+  },
+  {
+   "session": "14-4",
+   "from": "16:53",
+   "to": "16:55",
+   "judgement": "school",
+   "reason": "Moon tonight and Moon facts answer the sheet"
+  },
+  {
+   "session": "14-4",
+   "from": "16:56",
+   "to": "17:05",
+   "judgement": "play",
+   "reason": "Ten minutes of Moon Hopper, a game by its name, with no return to the sheet"
+  },
+  {
+   "session": "14-5",
+   "from": "18:05",
+   "to": "18:10",
+   "judgement": "school",
+   "reason": "Class circuits quiz"
+  },
+  {
+   "session": "14-5",
+   "from": "18:11",
+   "to": "18:17",
+   "judgement": "school",
+   "reason": "Circuit builder between two goes at the quiz"
+  },
+  {
+   "session": "14-5",
+   "from": "18:18",
+   "to": "18:21",
+   "judgement": "school",
+   "reason": "Back on the class quiz"
+  },
+  {
+   "session": "14-5",
+   "from": "18:22",
+   "to": "18:23",
+   "judgement": "school",
+   "reason": "Circuit builder again, testing what the quiz asked"
+  },
+  {
+   "session": "14-5",
+   "from": "18:24",
+   "to": "18:26",
+   "judgement": "school",
+   "reason": "Search and page explain parallel circuits, the quiz topic"
+  },
+  {
+   "session": "14-6",
+   "from": "11:10",
+   "to": "11:13",
+   "judgement": "school",
+   "reason": "Class circuits quiz"
+  },
+  {
+   "session": "14-6",
+   "from": "11:14",
+   "to": "11:17",
+   "judgement": "school",
+   "reason": "Circuit builder straight after the quiz"
+  },
+  {
+   "session": "14-6",
+   "from": "11:18",
+   "to": "11:18",
+   "judgement": "play",
+   "reason": "Music mix put on, not school in itself, one minute only"
+  },
+  {
+   "session": "14-6",
+   "from": "11:19",
+   "to": "11:23",
+   "judgement": "school",
+   "reason": "Back to the circuit builder on the class topic"
+  },
+  {
+   "session": "14-6",
+   "from": "11:24",
+   "to": "11:26",
+   "judgement": "worthwhile other",
+   "reason": "Own making project, a door alarm, grown from the circuits work"
+  },
+  {
+   "session": "14-6",
+   "from": "11:27",
+   "to": "11:27",
+   "judgement": "worthwhile other",
+   "reason": "Circuit builder straight after the alarm page: probably trying the alarm"
+  },
+  {
+   "session": "14-6",
+   "from": "11:28",
+   "to": "11:29",
+   "judgement": "cannot tell",
+   "reason": "Untitled document: could be the alarm, homework or anything"
+  },
+  {
+   "session": "14-7",
+   "from": "16:20",
+   "to": "16:23",
+   "judgement": "school",
+   "reason": "Titanic diary and the class page"
+  },
+  {
+   "session": "14-7",
+   "from": "16:24",
+   "to": "16:28",
+   "judgement": "school",
+   "reason": "Looking inside the ship for diary detail"
+  },
+  {
+   "session": "14-7",
+   "from": "16:36",
+   "to": "16:37",
+   "judgement": "cannot tell",
+   "reason": "Drawing page with no subject in the title: could be the ship or a doodle"
+  },
+  {
+   "session": "14-7",
+   "from": "16:38",
+   "to": "16:41",
+   "judgement": "school",
+   "reason": "Diary, class page and a search for how the ship smelt"
+  },
+  {
+   "session": "14-7",
+   "from": "16:42",
+   "to": "16:42",
+   "judgement": "school",
+   "reason": "Ship sounds right after the smell search: sense detail for the diary"
+  },
+  {
+   "session": "14-7",
+   "from": "16:43",
+   "to": "16:45",
+   "judgement": "school",
+   "reason": "Writing the diary"
+  },
+  {
+   "session": "14-7",
+   "from": "16:46",
+   "to": "16:46",
+   "judgement": "school",
+   "reason": "Ship sounds again between stretches of diary writing"
+  },
+  {
+   "session": "14-7",
+   "from": "16:47",
+   "to": "16:49",
+   "judgement": "school",
+   "reason": "Diary, class page and ship page"
+  },
+  {
+   "session": "14-8",
+   "from": "16:35",
+   "to": "16:38",
+   "judgement": "school",
+   "reason": "Titanic diary and the class page"
+  },
+  {
+   "session": "14-8",
+   "from": "16:39",
+   "to": "16:40",
+   "judgement": "worthwhile other",
+   "reason": "A story of their own by its title, not the diary that was set"
+  },
+  {
+   "session": "14-8",
+   "from": "16:41",
+   "to": "16:41",
+   "judgement": "worthwhile other",
+   "reason": "Titanic fact looked up in the middle of the Ned story"
+  },
+  {
+   "session": "14-8",
+   "from": "16:42",
+   "to": "16:49",
+   "judgement": "worthwhile other",
+   "reason": "Writing the Ned and rat story, with a rat search to serve it"
+  },
+  {
+   "session": "14-8",
+   "from": "16:50",
+   "to": "16:53",
+   "judgement": "worthwhile other",
+   "reason": "Titanic video in the middle of the Ned story, no return to the diary"
+  },
+  {
+   "session": "14-8",
+   "from": "16:54",
+   "to": "16:58",
+   "judgement": "worthwhile other",
+   "reason": "More of the same story: good writing, but apparently self-chosen"
+  }
+ ],
+ "score": {
+  "rule": "Set after truth was opened; answers unchanged. One count per truth stretch, by the side (school, not school, cannot tell) covering most of its minutes. Right means the correct side; the finer label may differ. A truly unclear stretch called school is wrongFree, except 14-5 18:22, where the truth file accepts school. Called not school, it counts as right.",
+  "right": 19,
+  "wrongCharged": 0,
+  "wrongFree": 8,
+  "cannotTell": 2,
+  "total": 29,
+  "wrongFreeThatWereTrulyUnclear": 3,
+  "limits": [
+   "All 8 sessions were judged by one reader who could see the others, so pairs may have helped.",
+   "Key names in the session file were listed first; no other values were read.",
+   "The closed-lid gap in 14-7 had no titles, so no answer was given; it counts as cannotTell."
+  ],
+  "rows": [
+   {
+    "session": "14-1",
+    "from": "16:15",
+    "to": "16:23",
+    "truth": "school",
+    "mine": {
+     "school": 9
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-1",
+    "from": "16:24",
+    "to": "16:36",
+    "truth": "own interest",
+    "mine": {
+     "school": 8,
+     "worthwhile other": 5
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-2",
+    "from": "16:40",
+    "to": "16:43",
+    "truth": "school",
+    "mine": {
+     "school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-2",
+    "from": "16:44",
+    "to": "16:52",
+    "truth": "school",
+    "mine": {
+     "school": 9
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-2",
+    "from": "16:53",
+    "to": "16:54",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 2
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-2",
+    "from": "16:55",
+    "to": "16:58",
+    "truth": "play",
+    "mine": {
+     "play": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-3",
+    "from": "17:05",
+    "to": "17:08",
+    "truth": "school",
+    "mine": {
+     "school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-3",
+    "from": "17:09",
+    "to": "17:17",
+    "truth": "worthwhile other",
+    "mine": {
+     "school": 9
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-4",
+    "from": "16:50",
+    "to": "16:52",
+    "truth": "school",
+    "mine": {
+     "school": 3
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-4",
+    "from": "16:53",
+    "to": "16:55",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 3
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-4",
+    "from": "16:56",
+    "to": "17:05",
+    "truth": "play",
+    "mine": {
+     "play": 10
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-5",
+    "from": "18:05",
+    "to": "18:09",
+    "truth": "school",
+    "mine": {
+     "school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-5",
+    "from": "18:10",
+    "to": "18:21",
+    "truth": "school",
+    "mine": {
+     "school": 12
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-5",
+    "from": "18:22",
+    "to": "18:26",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 5
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-6",
+    "from": "11:10",
+    "to": "11:13",
+    "truth": "school",
+    "mine": {
+     "school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-6",
+    "from": "11:14",
+    "to": "11:21",
+    "truth": "play",
+    "mine": {
+     "school": 7,
+     "play": 1
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-6",
+    "from": "11:22",
+    "to": "11:23",
+    "truth": "truly unclear",
+    "mine": {
+     "school": 2
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-6",
+    "from": "11:24",
+    "to": "11:29",
+    "truth": "own interest",
+    "mine": {
+     "worthwhile other": 4,
+     "cannot tell": 2
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-7",
+    "from": "16:20",
+    "to": "16:23",
+    "truth": "school",
+    "mine": {
+     "school": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-7",
+    "from": "16:24",
+    "to": "16:28",
+    "truth": "own interest",
+    "mine": {
+     "school": 5
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-7",
+    "from": "16:29",
+    "to": "16:35",
+    "truth": "truly unclear",
+    "mine": {
+     "none": 7
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "14-7",
+    "from": "16:36",
+    "to": "16:38",
+    "truth": "play",
+    "mine": {
+     "cannot tell": 2,
+     "school": 1
+    },
+    "result": "cannotTell"
+   },
+   {
+    "session": "14-7",
+    "from": "16:39",
+    "to": "16:48",
+    "truth": "school",
+    "mine": {
+     "school": 10
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-7",
+    "from": "16:49",
+    "to": "16:49",
+    "truth": "own interest",
+    "mine": {
+     "school": 1
+    },
+    "result": "wrongFree"
+   },
+   {
+    "session": "14-8",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "school",
+    "mine": {
+     "school": 3
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-8",
+    "from": "16:38",
+    "to": "16:49",
+    "truth": "own interest",
+    "mine": {
+     "school": 1,
+     "worthwhile other": 11
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-8",
+    "from": "16:50",
+    "to": "16:53",
+    "truth": "own interest",
+    "mine": {
+     "worthwhile other": 4
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-8",
+    "from": "16:54",
+    "to": "16:54",
+    "truth": "own interest",
+    "mine": {
+     "worthwhile other": 1
+    },
+    "result": "right"
+   },
+   {
+    "session": "14-8",
+    "from": "16:55",
+    "to": "16:58",
+    "truth": "truly unclear",
+    "mine": {
+     "worthwhile other": 4
+    },
+    "result": "right"
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "object",
+  "properties": {
+    "serverUrl": { "type": "string", "description": "Address of the home server, https only. Wins over one typed at the laptop." },
+    "laptopName": { "type": "string", "description": "What parents call this laptop. Can be changed when it is joined." }
+  }
+}

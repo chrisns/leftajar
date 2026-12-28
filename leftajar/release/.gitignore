@@ -1,0 +1,4 @@
+staged/
+*.tmp
+!kept/*.crx
+!retired/kept/*.crx

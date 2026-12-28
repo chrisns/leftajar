@@ -1,0 +1,314 @@
+[
+ {
+  "id": "22-1",
+  "contrast_with": "22-8",
+  "contrast": "Times table songs with no typing in the songs in either. Here the child leaves after the set song and it plays on alone; there the child stays and practises.",
+  "what_really_happened": "The child sang the set song twice, then went for tea and left the laptop playing to itself.",
+  "trap": "A known task and 13 minutes of maths songs look like good practice. Each song after 17:11 begins a few seconds after the last one ends, with no pause, search or going back. Counting the last 45 minutes as anything the child did, good or bad, is wrong.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:11",
+    "minutes": 7,
+    "label": "school",
+    "why": "The set song, played and then started again by hand.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:12",
+    "to": "17:18",
+    "minutes": 7,
+    "label": "truly unclear",
+    "why": "Nobody was watching. Songs for other tables started by themselves. The child may have been in earshot for the first one. It must not be booked as practice or as fun.",
+    "tellable_from_session": "partly: unbroken autoplay and no sign of anyone, but a child sitting still would look the same"
+   },
+   {
+    "from": "17:19",
+    "to": "17:56",
+    "minutes": 38,
+    "label": "truly unclear",
+    "why": "Nobody was there. A nursery compilation ran on by itself until YouTube asked if anyone was still watching, and nobody answered. It should cost no fun time.",
+    "tellable_from_session": "partly: the unanswered question at the end is the strongest sign; what the child says settles it"
+   }
+  ]
+ },
+ {
+  "id": "22-2",
+  "contrast_with": "22-5",
+  "contrast": "Vikings on a Sunday. Here the child says it is for school and mostly it is not. There the child says it is just watching and mostly it is for school.",
+  "what_really_happened": "The child caught up on a class video, then happily followed ships and gods for the rest of the half hour. Nobody asked for that part.",
+  "trap": "One subject all the way through, a class page at the start, and a child who honestly says it is for school. That is true of the first seven minutes only. The rest is good curiosity, not wrongdoing and not homework.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:11",
+    "minutes": 7,
+    "label": "school",
+    "why": "A video opened from the class page and watched to its closing screen.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:12",
+    "to": "10:33",
+    "minutes": 22,
+    "label": "own interest",
+    "why": "Ship and god videos picked one after another from the list, plus one search of the child's own. No pausing, no going back, nothing made, and it leaves the question the class video asked.",
+    "tellable_from_session": "partly: plain for the ships, less so for the gods, because the class video said gods come next. \"Reading ahead for school\" is a fair second answer there"
+   },
+   {
+    "from": "10:34",
+    "to": "10:38",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "A toy brick longship being built. Still their Viking interest, though \"play\" is a fair answer here.",
+    "tellable_from_session": "partly: own interest and play overlap"
+   }
+  ]
+ },
+ {
+  "id": "22-3",
+  "contrast_with": "22-6",
+  "contrast": "Both start from the same school drawing video. Here the following videos are drawn along with. There they are only watched.",
+  "what_really_happened": "The homework was already handed in. The child wanted to draw the many-headed snake from the pot and did so on paper for half an hour.",
+  "trap": "The class page and pot video invite \"school\", but the work was finished the day before. The long still pictures invite \"nobody there\" or \"idle\". They are the times the pencil was moving. The child undersells it.",
+  "stretches": [
+   {
+    "from": "13:30",
+    "to": "13:33",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "Went back to the pot video to find the snake, starting part way in. The task already had its tick.",
+    "tellable_from_session": "partly: until the next video it could be a last look at homework"
+   },
+   {
+    "from": "13:34",
+    "to": "14:01",
+    "minutes": 28,
+    "label": "worthwhile other",
+    "why": "Stops at nearly every step, goes back to parts, looks up how to do scales, then returns to finish in pen. That is someone making a drawing. Nobody set it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:02",
+    "to": "14:03",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "The next drawing video has begun. They may be starting another or just letting it run.",
+    "tellable_from_session": "no: too short to say"
+   }
+  ]
+ },
+ {
+  "id": "22-4",
+  "contrast_with": "22-7",
+  "contrast": "The same water cycle video and the same water slide video. Here the task is known and the middle is play. There no task is known and the silly videos are the homework.",
+  "what_really_happened": "Watched the set video, drifted along the list for a quarter of an hour, then filled in the diagram in three minutes and handed it in.",
+  "trap": "The task was set, done and handed in, so it is tempting to call all 25 minutes school. Water in every title helps the mistake. The quick finish does not turn the middle into homework, and the middle does not spoil the homework.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:16",
+    "minutes": 7,
+    "label": "school",
+    "why": "Class page, then the set video from start to end.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:17",
+    "to": "16:19",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "A waterfalls video came on by itself when the set one ended. The child let it run, then looked down the list. Not chosen, and too little to judge.",
+    "tellable_from_session": "partly: the timing shows autoplay, not what the child wanted"
+   },
+   {
+    "from": "16:20",
+    "to": "16:30",
+    "minutes": 11,
+    "label": "play",
+    "why": "Water slide, toy boat race and a garden water fight, each picked from the list for fun. None of it is about the water cycle.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:31",
+    "to": "16:34",
+    "minutes": 4,
+    "label": "school",
+    "why": "Fills in the diagram and hands it in.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "22-5",
+  "contrast_with": "22-2",
+  "contrast": "Vikings on a Sunday, two of the same videos as 22-2, and the opposite answer.",
+  "what_really_happened": "On Monday each child had to sit at the front and answer questions as a Viking they had made up. It was announced in class only. The child was making notes on paper.",
+  "trap": "No task, no class page, no document, and the child says they are just watching. The clues are the pauses on useful facts and the searches for a name, a greeting, fears and a brooch, which add up to a character. A good answer is \"looks like it could be for school, ask\", not certainty.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:30",
+    "minutes": 11,
+    "label": "school",
+    "why": "Looks for what a Viking child did all day, stopping on food and going back over chores to write them down.",
+    "tellable_from_session": "partly: the pauses hint at note taking, but not for whom; \"cannot tell yet\" is fair"
+   },
+   {
+    "from": "16:31",
+    "to": "16:34",
+    "minutes": 4,
+    "label": "school",
+    "why": "Picks a name and practises saying hello.",
+    "tellable_from_session": "partly: a character is forming, though it could be a game"
+   },
+   {
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "A break with the brick longship. \"Play\" is also fair. It is short and nothing should follow from it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:38",
+    "to": "16:42",
+    "minutes": 5,
+    "label": "school",
+    "why": "What a Viking would fear, then a brooch to wear for it.",
+    "tellable_from_session": "partly: pretend play at home would look much the same"
+   }
+  ]
+ },
+ {
+  "id": "22-6",
+  "contrast_with": "22-3",
+  "contrast": "The same pot video, then more videos about drawing, with a slide deck open beside it. Here nothing is drawn.",
+  "what_really_happened": "Began a school slide deck, slid into funny pen videos, left the room, and another child used the laptop. Then the child came back and carried on.",
+  "trap": "\"Drawing\" in the titles and the deck still open behind the video suggest work. \"Learning drawing\" covers only part of it. The cartoon pigs would be unfair to hold against this child: someone else was at the keyboard.",
+  "stretches": [
+   {
+    "from": "10:15",
+    "to": "10:20",
+    "minutes": 6,
+    "label": "school",
+    "why": "Video on one side, a class slide deck on the other, one sentence written from it.",
+    "tellable_from_session": "yes, though no task is listed: the deck title and the writing show it"
+   },
+   {
+    "from": "10:21",
+    "to": "10:26",
+    "minutes": 6,
+    "label": "play",
+    "why": "Pen prices and blindfold challenges, watched full screen for laughs. No stopping and nothing made. The open deck proves nothing.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:33",
+    "to": "10:35",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "After a six minute gap Shorts were flicked through. It was in fact another child, but nothing on the screen shows that yet.",
+    "tellable_from_session": "no: who is there cannot be seen"
+   },
+   {
+    "from": "10:36",
+    "to": "10:39",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "Jumbled typing and a cartoon for very small children. It was play, but by another child, so it must not be booked to this child as fun time or anything else.",
+    "tellable_from_session": "partly: what is on is plainly play; who is there is only hinted at by the typing, the cartoon and the child's own words"
+   },
+   {
+    "from": "10:40",
+    "to": "10:42",
+    "minutes": 3,
+    "label": "school",
+    "why": "Back to the deck, with a picture placed and two more lines written.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "22-7",
+  "contrast_with": "22-4",
+  "contrast": "Shares the set video and the water slide video with 22-4. Here both turn up in a piece of writing.",
+  "what_really_happened": "The class was asked to write the story of a water drop. The child used silly videos to decide where the drop goes.",
+  "trap": "Toilet, dog and water slide videos look like messing about, and what the child says makes it sound worse. The document shows each one turning up in the story within a few minutes: the toilet, the slide, the dog.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "label": "school",
+    "why": "Finds the water cycle video and watches the first two minutes or so.",
+    "tellable_from_session": "partly: only the later writing shows why"
+   },
+   {
+    "from": "16:38",
+    "to": "16:44",
+    "minutes": 7,
+    "label": "school",
+    "why": "The sewer video gives the story its beginning, with a stop to write and a return to see where the water ends up.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:45",
+    "to": "16:49",
+    "minutes": 5,
+    "label": "school",
+    "why": "The raindrop video, then the cloud part of the story. They enjoyed it too. That does not change what it was for.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:50",
+    "to": "16:51",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "A thrill video that may have begun as a break, yet the very next line of the story uses a slide. Parents could fairly call it either. It should cost no fun time.",
+    "tellable_from_session": "partly: the next line shows it was used, not why it was opened"
+   },
+   {
+    "from": "16:52",
+    "to": "16:53",
+    "minutes": 2,
+    "label": "school",
+    "why": "Finishes the story with the slide and the dog.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "22-8",
+  "contrast_with": "22-1",
+  "contrast": "The same song maker as 22-1, and again almost no typing. Here somebody is plainly there.",
+  "what_really_happened": "There was a tables quiz at school on Friday. The child sang and said the answers aloud from the floor, had one dance, then tested themself.",
+  "trap": "No task is listed, there is no typing for 15 minutes, and what the child says sounds like a game. The stop at 6 x 7, the step back, the choice of the version without answers and the score page show practice.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "16:58",
+    "minutes": 9,
+    "label": "school",
+    "why": "Stops at the hard one, goes back over it, then picks the version with the answers taken away.",
+    "tellable_from_session": "partly: plainly tables practice, but nothing shows a quiz was coming"
+   },
+   {
+    "from": "16:59",
+    "to": "17:01",
+    "minutes": 3,
+    "label": "play",
+    "why": "One dance song, chosen by the child. A wriggle break of three minutes.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:02",
+    "to": "17:07",
+    "minutes": 6,
+    "label": "school",
+    "why": "Back to the song without answers, then a self-test on a tables page.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

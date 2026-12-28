@@ -1,0 +1,169 @@
+{
+  "version": "151.0.7922.34",
+  "fullPageAlone": {
+    "tookMs": 2533,
+    "displays": 1,
+    "notes": [],
+    "windows": [
+      "normal | on show | pictured | homework.example"
+    ],
+    "pictures": [
+      "1366x768 7132 bytes"
+    ]
+  },
+  "sixWindows": {
+    "tookMs": 3049,
+    "displays": 1,
+    "notes": [],
+    "windows": [
+      "normal | on show | Not pictured",
+      "normal | on show | Settings (cannot be pictured) | Settings",
+      "popup | on show | pictured | popup.example",
+      "normal | on show | pictured | chat.example",
+      "normal | on show | pictured | homework.example",
+      "normal | minimised | away.example"
+    ],
+    "pictures": [
+      "1366x768 14736 bytes"
+    ]
+  },
+  "leaks": {
+    "address": false,
+    "helpSite": false
+  },
+  "coveredByBig": {
+    "tookMs": 946,
+    "displays": 1,
+    "notes": [],
+    "windows": [
+      "normal | on show | pictured | homework.example",
+      "normal | on show | Not pictured",
+      "normal | covered | Settings",
+      "popup | covered | popup.example",
+      "normal | covered | chat.example",
+      "normal | minimised | away.example"
+    ],
+    "pictures": [
+      "1366x768 7502 bytes"
+    ]
+  },
+  "frameWithHelpSite": {
+    "type": "normal",
+    "seen": "on show",
+    "showing": 1,
+    "left": 0,
+    "top": 0,
+    "width": 1366,
+    "height": 700,
+    "title": null,
+    "pictured": false,
+    "label": "Not pictured"
+  },
+  "quota": [
+    "picture",
+    "picture",
+    "This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota."
+  ],
+  "systemPageAlone": "The 'activeTab' permission is not in effect because this extension has not been in invoked.",
+  "split": {
+    "api": "undefined",
+    "splitViewId": -1
+  },
+  "app": {
+    "listedByDefault": [
+      "app",
+      "normal"
+    ],
+    "tookMs": 922,
+    "displays": 1,
+    "notes": [],
+    "windows": [
+      "app | on show | pictured | sums.example",
+      "normal | on show | pictured | homework.example"
+    ],
+    "pictures": [
+      "1366x768 9970 bytes"
+    ]
+  },
+  "twoScreens": {
+    "displays": 2,
+    "tookMs": 2177,
+    "notes": [],
+    "windows": [
+      "normal | on show | pictured | video.example",
+      "normal | on show | pictured | homework.example"
+    ],
+    "pictures": [
+      "1366x768 7132 bytes",
+      "1024x768 5234 bytes"
+    ]
+  },
+  "share": {
+    "funBefore": "shut",
+    "askedWithNoClick": {
+      "ok": true,
+      "clicked": false
+    },
+    "said": "Fun time is open.",
+    "clickReachedHiddenPage": "true",
+    "funWhileSharing": "open",
+    "picture": {
+      "tookMs": 45,
+      "notes": [],
+      "pictures": [
+        "1366x768 4982 bytes"
+      ]
+    },
+    "withHelpSiteOpen": {
+      "tookMs": 2,
+      "notes": [
+        "Not pictured"
+      ],
+      "pictures": []
+    },
+    "liveAfterStartPageClosed": {
+      "live": true,
+      "surface": "monitor"
+    },
+    "workerReallyRestarted": true,
+    "shareAfterWorkerDeath": {
+      "live": true,
+      "surface": "monitor"
+    },
+    "funAfterWorkerDeath": "open",
+    "funAfterStop": "shut",
+    "funAfterSecondStart": "open",
+    "funAfterHiddenPageDies": "shut",
+    "homework": "https://homework.example/"
+  },
+  "pickedAWindow": {
+    "surface": "window",
+    "answer": {
+      "ok": false,
+      "why": "not the whole screen"
+    },
+    "track": "ended"
+  },
+  "endedEvent": {
+    "before": {
+      "live": true,
+      "surface": "monitor"
+    },
+    "heard": [
+      "stopped"
+    ],
+    "after": {
+      "live": false,
+      "surface": null
+    }
+  },
+  "refused": {
+    "said": "OK. Fun time stays shut. Homework still works.",
+    "fun": "shut",
+    "help": 200
+  },
+  "restart": {
+    "funBefore": "open",
+    "funAfterBrowserRestart": "shut"
+  }
+}

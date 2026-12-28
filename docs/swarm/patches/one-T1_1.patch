@@ -1,0 +1,45 @@
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -20,7 +20,7 @@
+ - **Missed time** in one run of the browser was sleep, so `not-in-use`, only if Chrome gave no sign of life for a minute and a half. If it did, the fault was ours, so `failed`. After a restart, or if the timer was lost, we say nothing and the server shows `no-word`.
+ - **Trouble shows.** After ten minutes of failing on the page in use, or at once if nothing can be saved, the sign has a **!** and the heartbeat says so. A minute that Chrome never finishes is given up after 90 seconds.
+ - **A tab that came and went** while a picture was taken spoils it. So does an address that changed. It tries once more in the same minute.
+-- **The shelf** holds 3,000 pictures, 300 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
++- **The shelf** holds 3,000 pictures, 600 MB or 7 days, or fewer days if the household keeps fewer. What is dropped becomes a `no-room` gap.
+ - **Joining as another child** throws away what the last one had waiting. Joining again for the same child keeps it.
+ - **An update** goes in as soon as our worker stops, which is Chrome's doing, usually within a minute and in the middle of use. If something keeps the worker awake, we restart it ourselves when nobody has touched the laptop for a minute, or after an hour.
+ - **After an undo** this version may meet what a newer one saved. It leaves what it cannot read as it was, and opens a bigger database as it is.
+--- a/extension/src/shelf.ts
++++ b/extension/src/shelf.ts
+@@ -28,8 +28,8 @@
+ /** Kept beside each minute, so counting never loads a picture. */
+ export type Waiting = { id: string; deviceId: string; at: number; pictures: number; characters: number; tries: number };
+ export const minuteMs = 60_000;
+-/** Whichever comes first. About three weeks of use, so age normally ends it. */
+-export const room = { pictures: 3000, characters: 300_000_000, days: 7 };
++/** Whichever comes first. Room for a week at two hours a day, two windows and the biggest pictures seen, so age normally ends it. */
++export const room = { pictures: 3000, characters: 600_000_000, days: 7 };
+ 
+ export function describe(minute: MinuteUpload, deviceId: string): Waiting {
+   const pictures = minute.windows.flatMap((w) => (w.pictured ? [w.picture] : []));
+--- a/extension/test/parts.test.ts
++++ b/extension/test/parts.test.ts
+@@ -40,6 +40,18 @@
+   expect(drop(7 * day + 3, { pictures: 9, characters: 999, days: 7 })).toEqual(['w1', 'w2']);
+ });
+ 
++it('has room for a week away, and for five heavy days', () => {
++  const away = (days: number, minutesADay: number, characters: number): number => {
++    const all = Array.from({ length: days * minutesADay }, (_, n) =>
++      ({ id: 'w' + n, deviceId: 'd', at: Math.floor(n / minutesADay) * 86_400_000 + (n % minutesADay) * 60_000, pictures: 2, characters, tries: 0 }));
++    return overflow(all, all.at(-1)!.at).length;
++  };
++  // Two windows a minute. A picture is sent as text, a third longer than its bytes.
++  // The week: two hours a day at 190 KB, the largest seen on a 1920 wide screen, and 3.5 KB for the small copy.
++  // The heavy days: five hours each at 140 KB.
++  expect({ week: away(7, 120, 516_000), heavy: away(5, 300, 373_334) }).toEqual({ week: 0, heavy: 0 });
++});
++
+ it('reads a typed address and takes addresses out of notes', () => {
+   expect(tidyOrigin(' home.example/setup ')).toBe('https://home.example');
+   expect(tidyOrigin('http://127.0.0.1:81')).toBe('http://127.0.0.1:81');

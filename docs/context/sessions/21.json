@@ -1,0 +1,1578 @@
+[
+ {
+  "id": "21-1",
+  "day": "Tuesday, term time",
+  "start": "16:10",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"It's just typing. It's boring but you have to get to 9.\"",
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "keysteps.example",
+    "title": "KeySteps - Join",
+    "words": "Class code. Join",
+    "picture": "Plain page with one box and a six-letter code half typed",
+    "typing": true
+   },
+   {
+    "time": "16:11",
+    "site": "keysteps.example",
+    "title": "KeySteps - Otters",
+    "words": "Otters. Lesson 6 of 40. Due Mon",
+    "picture": "List of numbered lessons, five ticked, a small otter badge at the top",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "f j f j d k d k",
+    "picture": "Row of grey letters over a drawing of a keyboard",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "dad fad lad ask",
+    "picture": "Half the row gone green, two letters red",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "Accuracy 84%. Try again?",
+    "picture": "Result box with two stars out of three",
+    "typing": true
+   },
+   {
+    "time": "16:15",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "f j f j d k d k",
+    "picture": "Same first row again, all green so far",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "Accuracy 93%. 9 words a minute",
+    "picture": "Result box with three stars",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "g h g h gh hg",
+    "picture": "New row, the middle of the keyboard drawing lit up",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "gash half shall",
+    "picture": "Most of the row still grey",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "gash half shall",
+    "picture": "Looks the same as the last picture",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "Accuracy 90%",
+    "picture": "Result box",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 8",
+    "words": "e i e i ei ie",
+    "picture": "New row, upper keys lit",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 8",
+    "words": "like said field",
+    "picture": "A run of red letters in the middle",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 8",
+    "words": "Accuracy 91%",
+    "picture": "Result box with three stars",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 9",
+    "words": "r u r u ru ur",
+    "picture": "New row",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 9",
+    "words": "rug fur rush",
+    "picture": "Row nearly finished",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "keysteps.example",
+    "title": "KeySteps - Otters",
+    "words": "Otters. 9 of 40. Well done",
+    "picture": "Lesson list, nine ticks",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "chrome://newtab",
+    "title": "New Tab",
+    "words": "Search",
+    "picture": "Empty new tab",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "21-2",
+  "day": "Wednesday, term time",
+  "start": "17:00",
+  "known_assignments": [
+   "Computing: do 4 races on TypeRacers and tell me your best speed on Friday."
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:19",
+    "where": "google",
+    "words": "typeracers how to get gold wheels fast"
+   }
+  ],
+  "child_said_if_asked": "\"It's my typing homework. Miss told us to.\"",
+  "minutes": [
+   {
+    "time": "17:00",
+    "site": "classroom.google.com",
+    "title": "Computing - Classwork",
+    "words": "Do 4 races. Tell me your best speed on Friday",
+    "picture": "Class page with one short task open",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "typeracers.example",
+    "title": "TypeRacers",
+    "words": "Race now. Garage. Shop",
+    "picture": "Bright home page with a blue car",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "The old lamp stood by the",
+    "picture": "Four cars on a track, one sentence below",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "3rd. 21 words a minute. +40 coins",
+    "picture": "Result board with four driver names",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "A small boat drifted",
+    "picture": "Four cars, the blue one second",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "2nd. 23 words a minute. +60 coins",
+    "picture": "Result board",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "Bread is made from flour",
+    "picture": "Cars near the finish line",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "4th. 19 words a minute",
+    "picture": "Result board, blue car last",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "24 words a minute. Best yet. Races today: 4",
+    "picture": "Result board with a small medal",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "415 coins. Paint. Wheels. Trail",
+    "picture": "Blue car on a turntable",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "Flame trail 250",
+    "picture": "Same car with orange flames behind it",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Shop",
+    "words": "Mystery crate 100. Open",
+    "picture": "Crate shaking on a purple background",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Shop",
+    "words": "You got: Green Horn. Common",
+    "picture": "Open crate with a small horn",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "The wind blew across",
+    "picture": "Car with flames, last of four",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "4th. Accuracy 61%. +20 coins",
+    "picture": "Result board, many red letters",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "aaaaaaaa",
+    "picture": "Car hardly moved, a line of the same letter",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "85 coins. Gold wheels 900",
+    "picture": "Gold wheels greyed out",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "85 coins. Gold wheels 900",
+    "picture": "Pointer resting on the gold wheels",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Daily spin",
+    "words": "Spin again in 23:59",
+    "picture": "Prize wheel stopped on 10 coins",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "www.google.co.uk",
+    "title": "typeracers how to get gold wheels fast - Google Search",
+    "words": "Gold wheels. Coin trick. Videos",
+    "picture": "Search results",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "www.youtube.com",
+    "title": "FASTEST COINS in TypeRacers - YouTube",
+    "words": "0:41 / 9:44",
+    "picture": "A race with a big arrow and a shouting face in the corner",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "www.youtube.com",
+    "title": "FASTEST COINS in TypeRacers - YouTube",
+    "words": "1:40 / 9:44",
+    "picture": "Same video, a shop screen",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "www.youtube.com",
+    "title": "FASTEST COINS in TypeRacers - YouTube",
+    "words": "2:39 / 9:44",
+    "picture": "Same video, a crate opening",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Shop",
+    "words": "Mystery crate 100",
+    "picture": "Crate greyed out, 95 coins",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "The cat sat near the",
+    "picture": "Four cars at the start",
+    "typing": true
+   },
+   {
+    "time": "17:25",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "1st! +100 coins",
+    "picture": "Fireworks over the result board",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Shop",
+    "words": "You got: Red Horn. Common",
+    "picture": "Open crate",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "Red Horn. Equip",
+    "picture": "List of two horns",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "Every morning the baker",
+    "picture": "Cars mid track",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "2nd. +60 coins",
+    "picture": "Result board",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "Rename car. TOAST 3000",
+    "picture": "Name plate being typed under the car",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "TOAST 3000. Saved",
+    "picture": "Car with a new name plate",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "classroom.google.com",
+    "title": "Computing - Classwork",
+    "words": "Private comment: my best is 24",
+    "picture": "Class page, a comment being typed under the task",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "classroom.google.com",
+    "title": "Computing - Classwork",
+    "words": "Private comment sent",
+    "picture": "Class page with the short comment under the task",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "TOAST 3000. 155 coins",
+    "picture": "Car turning on its stand",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "21-3",
+  "day": "Saturday, term time",
+  "start": "09:30",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "09:32",
+    "where": "google",
+    "words": "how do you spell ankilosorus"
+   },
+   {
+    "time": "09:41",
+    "where": "google",
+    "words": "dinosaur with the longest name"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing my words. They're really hard ones.\"",
+  "minutes": [
+   {
+    "time": "09:30",
+    "site": "wordblaster.example",
+    "title": "Word Blaster",
+    "words": "Play. My lists",
+    "picture": "Cartoon rocket on a dark sky",
+    "typing": false
+   },
+   {
+    "time": "09:31",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "Name your list: my words. 1 trex 2",
+    "picture": "Form with ten empty boxes, one filled",
+    "typing": true
+   },
+   {
+    "time": "09:32",
+    "site": "www.google.co.uk",
+    "title": "how do you spell ankilosorus - Google Search",
+    "words": "Ankylosaurus. Say it: an-kye-lo",
+    "picture": "Results with a picture of an armoured dinosaur",
+    "typing": true
+   },
+   {
+    "time": "09:33",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "1 trex 2 ankylosaurus 3 stegasorus",
+    "picture": "Three boxes filled",
+    "typing": true
+   },
+   {
+    "time": "09:34",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "3 stegosaurus 4 diplodocus",
+    "picture": "Third box put right, fourth filled",
+    "typing": true
+   },
+   {
+    "time": "09:35",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "Ready? 3 2 1",
+    "picture": "Rocket at the foot of the screen",
+    "typing": false
+   },
+   {
+    "time": "09:36",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "diplodocus",
+    "picture": "Long word falling slowly, half its letters lit",
+    "typing": true
+   },
+   {
+    "time": "09:37",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "ankylosaurus. 2 lives",
+    "picture": "Word near the ground",
+    "typing": true
+   },
+   {
+    "time": "09:38",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "You got 1 of 4. Play again",
+    "picture": "Score screen with a crashed rocket",
+    "typing": true
+   },
+   {
+    "time": "09:39",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "stegosaurus",
+    "picture": "Word falling, letters lit one at a time",
+    "typing": true
+   },
+   {
+    "time": "09:40",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "You got 3 of 4",
+    "picture": "Score screen, one star",
+    "typing": true
+   },
+   {
+    "time": "09:41",
+    "site": "www.google.co.uk",
+    "title": "dinosaur with the longest name - Google Search",
+    "words": "Micropachycephalosaurus",
+    "picture": "Results, one very long word in bold",
+    "typing": true
+   },
+   {
+    "time": "09:42",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Edit list",
+    "words": "5 micropachy",
+    "picture": "Box with half a long word",
+    "typing": true
+   },
+   {
+    "time": "09:43",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Edit list",
+    "words": "5 micropachycephalosaurus",
+    "picture": "Long word filling the box edge to edge",
+    "typing": true
+   },
+   {
+    "time": "09:44",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "micropachycephalosaurus",
+    "picture": "Very long word right across the sky",
+    "typing": true
+   },
+   {
+    "time": "09:45",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "You got 2 of 5",
+    "picture": "Score screen",
+    "typing": true
+   },
+   {
+    "time": "09:46",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "micropachycephalosaurus",
+    "picture": "Same long word, most of it lit",
+    "typing": true
+   },
+   {
+    "time": "09:47",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - my words",
+    "words": "You got 4 of 5. New best",
+    "picture": "Score screen, two stars",
+    "typing": true
+   }
+  ]
+ },
+ {
+  "id": "21-4",
+  "day": "Friday, term time",
+  "start": "18:05",
+  "known_assignments": [],
+  "no_picture": [
+   {
+    "from": "18:27",
+    "to": "18:35",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "18:12",
+    "where": "youtube",
+    "words": "best goals this week"
+   }
+  ],
+  "child_said_if_asked": "\"I was on KeySteps for ages. Look, it says 37 minutes.\"",
+  "minutes": [
+   {
+    "time": "18:05",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lessons",
+    "words": "Lesson 11 of 40",
+    "picture": "Lesson list, ten ticks",
+    "typing": false
+   },
+   {
+    "time": "18:06",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 11",
+    "words": "w o w o wo ow",
+    "picture": "Row of grey letters over a keyboard drawing",
+    "typing": true
+   },
+   {
+    "time": "18:07",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 11",
+    "words": "wood slow world",
+    "picture": "Half the row green",
+    "typing": true
+   },
+   {
+    "time": "18:08",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 11",
+    "words": "Accuracy 92%. 14 words a minute",
+    "picture": "Result box with three stars",
+    "typing": true
+   },
+   {
+    "time": "18:09",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "t y t y ty yt",
+    "picture": "New row",
+    "typing": true
+   },
+   {
+    "time": "18:10",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "they yet tidy",
+    "picture": "Three words green, the rest grey",
+    "typing": true
+   },
+   {
+    "time": "18:11",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "they yet tidy",
+    "picture": "No change from the last picture",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "www.youtube.com",
+    "title": "best goals this week - YouTube",
+    "words": "Results. 10:02. 8:40",
+    "picture": "Two windows side by side: typing lesson on the left, football results on the right",
+    "typing": true
+   },
+   {
+    "time": "18:13",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "0:41 / 10:02",
+    "picture": "Lesson on the left unchanged, a goal on the right",
+    "typing": false
+   },
+   {
+    "time": "18:14",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "1:40 / 10:02",
+    "picture": "Lesson unchanged, players hugging on the right",
+    "typing": false
+   },
+   {
+    "time": "18:15",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "2:39 / 10:02",
+    "picture": "Lesson unchanged, slow replay on the right",
+    "typing": false
+   },
+   {
+    "time": "18:16",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "they yet tidy yes",
+    "picture": "One more word green, video still going on the right",
+    "typing": true
+   },
+   {
+    "time": "18:17",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "4:37 / 10:02",
+    "picture": "Lesson unchanged, a goalkeeper diving",
+    "typing": false
+   },
+   {
+    "time": "18:18",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "5:36 / 10:02",
+    "picture": "Lesson unchanged, a crowd",
+    "typing": false
+   },
+   {
+    "time": "18:19",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "6:35 / 10:02",
+    "picture": "Lesson unchanged, a free kick",
+    "typing": false
+   },
+   {
+    "time": "18:20",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "7:34 / 10:02",
+    "picture": "Lesson unchanged, a penalty",
+    "typing": false
+   },
+   {
+    "time": "18:21",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "Are you still there? Continue",
+    "picture": "Small box over the lesson, video on the right",
+    "typing": false
+   },
+   {
+    "time": "18:22",
+    "site": "www.youtube.com",
+    "title": "TOP 20 GOALS This Week - YouTube",
+    "words": "9:32 / 10:02",
+    "picture": "Lesson back as it was, last goal on the right",
+    "typing": false
+   },
+   {
+    "time": "18:23",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Mistakes - YouTube",
+    "words": "0:28 / 14:15",
+    "picture": "A ball rolling between a goalkeeper's feet",
+    "typing": false
+   },
+   {
+    "time": "18:24",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Mistakes - YouTube",
+    "words": "1:27 / 14:15",
+    "picture": "Video now larger, a thin strip of the lesson showing",
+    "typing": false
+   },
+   {
+    "time": "18:25",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Mistakes - YouTube",
+    "words": "2:26 / 14:15",
+    "picture": "A muddy pitch",
+    "typing": false
+   },
+   {
+    "time": "18:26",
+    "site": "www.youtube.com",
+    "title": "Funniest Goalkeeper Mistakes - YouTube",
+    "words": "3:25 / 14:15",
+    "picture": "Two players falling over",
+    "typing": false
+   },
+   {
+    "time": "18:36",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "Are you still there? Continue",
+    "picture": "Lesson only, video window closed",
+    "typing": false
+   },
+   {
+    "time": "18:37",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "they yet tidy yes stay",
+    "picture": "Row moving again",
+    "typing": true
+   },
+   {
+    "time": "18:38",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "Accuracy 88%. Lesson time 20 min",
+    "picture": "Result box with two stars",
+    "typing": true
+   },
+   {
+    "time": "18:39",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "t y t y ty yt",
+    "picture": "Same lesson from the start",
+    "typing": true
+   },
+   {
+    "time": "18:40",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "they yet tidy yes stay",
+    "picture": "Row all green",
+    "typing": true
+   },
+   {
+    "time": "18:41",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 12",
+    "words": "Accuracy 95%. 15 words a minute",
+    "picture": "Result box with three stars",
+    "typing": true
+   },
+   {
+    "time": "18:42",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 13",
+    "words": "c v c v",
+    "picture": "New row",
+    "typing": true
+   },
+   {
+    "time": "18:43",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 13",
+    "words": "cave voice cover",
+    "picture": "Four letters green",
+    "typing": true
+   },
+   {
+    "time": "18:44",
+    "site": "www.youtube.com",
+    "title": "Can He Score From HERE? - YouTube",
+    "words": "0:19 / 11:30",
+    "picture": "Full window, a player far from the goal",
+    "typing": false
+   },
+   {
+    "time": "18:45",
+    "site": "www.youtube.com",
+    "title": "Can He Score From HERE? - YouTube",
+    "words": "1:18 / 11:30",
+    "picture": "A ball in the air",
+    "typing": false
+   },
+   {
+    "time": "18:46",
+    "site": "www.youtube.com",
+    "title": "Can He Score From HERE? - YouTube",
+    "words": "2:17 / 11:30",
+    "picture": "A ball hitting the post",
+    "typing": false
+   },
+   {
+    "time": "18:47",
+    "site": "www.youtube.com",
+    "title": "Can He Score From HERE? - YouTube",
+    "words": "3:16 / 11:30",
+    "picture": "Someone kicking from a roof",
+    "typing": false
+   },
+   {
+    "time": "18:48",
+    "site": "www.youtube.com",
+    "title": "Can He Score From HERE? - YouTube",
+    "words": "4:15 / 11:30",
+    "picture": "A row of footballs",
+    "typing": false
+   },
+   {
+    "time": "18:49",
+    "site": "www.youtube.com",
+    "title": "Can He Score From HERE? - YouTube",
+    "words": "5:14 / 11:30",
+    "picture": "A slow replay",
+    "typing": false
+   },
+   {
+    "time": "18:50",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 13",
+    "words": "cave voice cover",
+    "picture": "Lesson in front again, four letters still green",
+    "typing": false
+   },
+   {
+    "time": "18:51",
+    "site": "keysteps.example",
+    "title": "KeySteps - My time",
+    "words": "Today: 37 minutes",
+    "picture": "Bar chart with one tall bar",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "21-5",
+  "day": "Thursday, term time",
+  "start": "16:45",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"We're beating Kingfishers. I need two more or my table gets nothing.\"",
+  "minutes": [
+   {
+    "time": "16:45",
+    "site": "typeracers.example",
+    "title": "TypeRacers",
+    "words": "Race now. Garage. Shop. Teams",
+    "picture": "Bright home page with a green car",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Teams",
+    "words": "Herons v Kingfishers. Ends Fri 9:00. Mr Okoro (owner)",
+    "picture": "Two lists of first names with race counts",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Teams",
+    "words": "Tamsin 3 of 5. Goal: 90% accuracy",
+    "picture": "One name lit up, three stars filled",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "The farmer opened the gate",
+    "picture": "Four cars on a track, one sentence below",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "2nd. 26 words a minute. Accuracy 86%. Not counted",
+    "picture": "Result board",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "Rain fell on the roof",
+    "picture": "Four cars, the green one last",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "4th. 18 words a minute. Accuracy 97%. Counted",
+    "picture": "Result board, a small tick",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "410 coins. Paint. Wheels",
+    "picture": "Green car on a turntable",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Garage",
+    "words": "Silver paint 200",
+    "picture": "Same car in silver",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "My brother likes to",
+    "picture": "Silver car third",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "3rd. Accuracy 88%. Not counted",
+    "picture": "Result board",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "The library was quiet",
+    "picture": "Silver car just off the start",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Race",
+    "words": "4th. 19 words a minute. Accuracy 96%. Counted",
+    "picture": "Result board, a small tick",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "typeracers.example",
+    "title": "TypeRacers - Teams",
+    "words": "Tamsin 5 of 5. Herons 71, Kingfishers 68",
+    "picture": "Two lists, five stars filled on one line",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "21-6",
+  "day": "Thursday, term time",
+  "start": "16:20",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"Just typing.\"",
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "keysteps.example",
+    "title": "KeySteps",
+    "words": "Start as guest. Log in",
+    "picture": "Plain front page",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "f j f j d k d k",
+    "picture": "Row of grey letters over a drawing of a keyboard",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "dad fad lad ask",
+    "picture": "Half the row green",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 6",
+    "words": "Accuracy 89%",
+    "picture": "Result box with two stars",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "g h g h gh hg",
+    "picture": "New row, the middle of the keyboard lit up",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "gash half shall",
+    "picture": "Most of the row grey",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "gash half shall",
+    "picture": "Three more letters green",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 7",
+    "words": "Accuracy 91%",
+    "picture": "Result box with three stars",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 8",
+    "words": "e i e i ei ie",
+    "picture": "New row, upper keys lit",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 8",
+    "words": "like said field",
+    "picture": "One red letter",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 8",
+    "words": "Sign up to save your stars",
+    "picture": "Result box behind a sign-up message",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "chrome://newtab",
+    "title": "New Tab",
+    "words": "Search",
+    "picture": "Empty new tab",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "21-7",
+  "day": "Sunday, term time",
+  "start": "14:00",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "14:00",
+    "where": "youtube",
+    "words": "how to type without looking"
+   },
+   {
+    "time": "14:18",
+    "where": "google",
+    "words": "average typing speed adults"
+   }
+  ],
+  "child_said_if_asked": "\"Mum types without looking. I want to do that for my story because my hand is too slow.\"",
+  "minutes": [
+   {
+    "time": "14:00",
+    "site": "www.youtube.com",
+    "title": "how to type without looking - YouTube",
+    "words": "Results. 9:20. 6:12",
+    "picture": "List of typing videos",
+    "typing": true
+   },
+   {
+    "time": "14:01",
+    "site": "www.youtube.com",
+    "title": "Touch Typing: Where Your Fingers Go - YouTube",
+    "words": "0:50 / 9:20",
+    "picture": "Two hands resting on a keyboard, fingers coloured",
+    "typing": false
+   },
+   {
+    "time": "14:02",
+    "site": "www.youtube.com",
+    "title": "Touch Typing: Where Your Fingers Go - YouTube",
+    "words": "1:49 / 9:20",
+    "picture": "Close-up of one finger on a key",
+    "typing": false
+   },
+   {
+    "time": "14:03",
+    "site": "www.youtube.com",
+    "title": "Touch Typing: Where Your Fingers Go - YouTube",
+    "words": "1:49 / 9:20. Paused",
+    "picture": "Two windows side by side: paused video on the left, typing site loading on the right",
+    "typing": false
+   },
+   {
+    "time": "14:04",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "f f f j j j",
+    "picture": "Video still paused on the left, a row of letters on the right",
+    "typing": true
+   },
+   {
+    "time": "14:05",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "f j f j. 5 words a minute",
+    "picture": "Row half green",
+    "typing": true
+   },
+   {
+    "time": "14:06",
+    "site": "www.youtube.com",
+    "title": "Touch Typing: Where Your Fingers Go - YouTube",
+    "words": "2:31 / 9:20",
+    "picture": "Hands lifting and landing, lesson waiting on the right",
+    "typing": false
+   },
+   {
+    "time": "14:07",
+    "site": "www.youtube.com",
+    "title": "Touch Typing: Where Your Fingers Go - YouTube",
+    "words": "2:12 / 9:20",
+    "picture": "Same hands, a little earlier in the video",
+    "typing": false
+   },
+   {
+    "time": "14:08",
+    "site": "www.youtube.com",
+    "title": "Touch Typing: Where Your Fingers Go - YouTube",
+    "words": "3:11 / 9:20",
+    "picture": "A tea towel over someone's hands",
+    "typing": false
+   },
+   {
+    "time": "14:09",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "f j f j d k",
+    "picture": "Row with six red letters",
+    "typing": true
+   },
+   {
+    "time": "14:10",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "f j f j d k",
+    "picture": "No change from the last picture",
+    "typing": false
+   },
+   {
+    "time": "14:11",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "Accuracy 64%. 4 words a minute",
+    "picture": "Result box with no stars",
+    "typing": true
+   },
+   {
+    "time": "14:12",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "f f f j j j",
+    "picture": "Same lesson from the start",
+    "typing": true
+   },
+   {
+    "time": "14:13",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "Accuracy 81%. 5 words a minute",
+    "picture": "Result box with one star",
+    "typing": true
+   },
+   {
+    "time": "14:14",
+    "site": "docs.google.com",
+    "title": "The Lighthouse Fox ch 3",
+    "words": "Chapter 3. The fox herd a bell",
+    "picture": "Document with two pages of story",
+    "typing": true
+   },
+   {
+    "time": "14:15",
+    "site": "docs.google.com",
+    "title": "The Lighthouse Fox ch 3",
+    "words": "The fox heard a bell under the",
+    "picture": "Same page, one word put right and two new ones at the foot",
+    "typing": true
+   },
+   {
+    "time": "14:16",
+    "site": "docs.google.com",
+    "title": "The Lighthouse Fox ch 3",
+    "words": "a bell under the waves",
+    "picture": "Same page, one new word",
+    "typing": true
+   },
+   {
+    "time": "14:17",
+    "site": "docs.google.com",
+    "title": "The Lighthouse Fox ch 3",
+    "words": "under the waves and it was",
+    "picture": "Same page, one short line longer",
+    "typing": true
+   },
+   {
+    "time": "14:18",
+    "site": "www.google.co.uk",
+    "title": "average typing speed adults - Google Search",
+    "words": "About 40 words a minute",
+    "picture": "Results with one big number",
+    "typing": true
+   },
+   {
+    "time": "14:19",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "f j f j d k",
+    "picture": "Row all green so far",
+    "typing": true
+   },
+   {
+    "time": "14:20",
+    "site": "keysteps.example",
+    "title": "KeySteps - Lesson 1",
+    "words": "Accuracy 90%. 6 words a minute",
+    "picture": "Result box with two stars",
+    "typing": true
+   },
+   {
+    "time": "14:21",
+    "site": "wordblaster.example",
+    "title": "Word Blaster",
+    "words": "Play. My lists",
+    "picture": "Cartoon rocket on a dark sky",
+    "typing": false
+   },
+   {
+    "time": "14:22",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Easy words",
+    "words": "cat. dog. sun",
+    "picture": "Short words falling",
+    "typing": true
+   },
+   {
+    "time": "14:23",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Easy words",
+    "words": "You got 6 of 20",
+    "picture": "Score screen",
+    "typing": true
+   }
+  ]
+ },
+ {
+  "id": "21-8",
+  "day": "Wednesday, term time",
+  "start": "16:50",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:03",
+    "where": "google",
+    "words": "rocket pictures to colour"
+   }
+  ],
+  "child_said_if_asked": "\"I'm playing the rocket game.\"",
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "wordblaster.example",
+    "title": "Word Blaster",
+    "words": "Play. My lists",
+    "picture": "Cartoon rocket on a dark sky",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "Name your list: wk 7. 1 because 2",
+    "picture": "Form with ten empty boxes, one filled",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "2 could 3 should 4 wold",
+    "picture": "Four boxes filled",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "4 would 5 people 6 every",
+    "picture": "Six boxes filled, the fourth put right",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - New list",
+    "words": "7 everybody 8 half",
+    "picture": "Eight boxes filled",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "Ready? 3 2 1",
+    "picture": "Rocket at the foot of the screen",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "because",
+    "picture": "Word falling, five letters lit",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "people. 1 life",
+    "picture": "Word nearly at the ground",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "You got 4 of 8. Play again",
+    "picture": "Score screen with a crashed rocket",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "Hide the word: on. b _ _ _ _ _ _",
+    "picture": "Blanks falling in place of letters",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "e v e r y _ _ _ _",
+    "picture": "Blanks, half filled in",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "You got 5 of 8. Tricky: people, would, half",
+    "picture": "Score screen, two stars",
+    "typing": true
+   },
+   {
+    "time": "17:02",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Rockets",
+    "words": "Choose a rocket. Pink. Shark. Banana",
+    "picture": "Grid of cartoon rockets",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "www.google.co.uk",
+    "title": "rocket pictures to colour - Google Search",
+    "words": "Images. Printable",
+    "picture": "Rows of rocket outlines",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "www.google.co.uk",
+    "title": "rocket pictures to colour - Google Search",
+    "words": "Images. Printable",
+    "picture": "One rocket outline enlarged",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "p _ _ _ _ _",
+    "picture": "Banana rocket, blanks falling",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - wk 7",
+    "words": "Tricky words. You got 3 of 3",
+    "picture": "Score screen, three stars",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Endless mode",
+    "words": "zap. fizz. boom. Level 1",
+    "picture": "Many short words falling at once",
+    "typing": true
+   },
+   {
+    "time": "17:08",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Endless mode",
+    "words": "Level 3. 640 points",
+    "picture": "Screen full of words and sparks",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Endless mode",
+    "words": "Game over. 910 points. Again?",
+    "picture": "Score screen with a crashed rocket",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "wordblaster.example",
+    "title": "Word Blaster - Endless mode",
+    "words": "Level 2. 380 points",
+    "picture": "Words and sparks",
+    "typing": true
+   }
+  ]
+ }
+]

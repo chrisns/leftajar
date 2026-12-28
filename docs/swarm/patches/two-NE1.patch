@@ -1,0 +1,30 @@
+diff --color -ruN -x node_modules -x dist -x .vite base/extension/test/enforce/mended.test.ts NE1/extension/test/enforce/mended.test.ts
+--- a/extension/test/enforce/mended.test.ts	2026-12-22
++++ b/extension/test/enforce/mended.test.ts	2026-12-22
+@@ -145,6 +145,26 @@
+   await l.pass(3 * 60);
+   expect((await control()).used.funSeconds).toBeGreaterThan(30 * 60);
+ });
++test.each([['an hour', hour], ['a day', 24 * hour]])('started away from home with the clock put on by %s: an hour of fun counts today, at home and here', { timeout: 60_000 }, async (_, by) => {
++  const { l, home, control } = await online();
++  l.chrome.open(cloudgame);
++  await l.look();
++  home.net.online = false;
++  l.chrome.killWorker();
++  l.wrongBy = by;
++  for (const a of l.chrome.alarms.values()) a.scheduledTime = l.now();
++  await l.boot();
++  await l.pass(60 * 60);
++  home.net.online = true;
++  await l.pass(60);
++  const { day, funSeconds } = (await control()).used;
++  expect(day).toBe('2026-12-08');
++  expect(funSeconds).toBeGreaterThanOrEqual(59 * 60);
++  // An hour and a minute were played, and one minute is charged for the jump. More than that would be counting twice.
++  expect(funSeconds).toBeLessThanOrEqual(62 * 60);
++  expect(l.saved.unsent).toEqual([]);
++  expect(l.saved.used.map((u) => [u.day, u.funSeconds]).filter(([, s]) => s !== 0)).toEqual([[day, funSeconds]]);
++});
+ test('what was said about homework with the clock an hour fast reaches home', async () => {
+   const { l, home, alex } = await online();
+   const tab = l.chrome.open(hamsters);

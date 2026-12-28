@@ -1,0 +1,327 @@
+{
+  "databaseVersion": 1,
+  "local": {
+    "clockOffsetMs": 0,
+    "enforce.answered": [
+      "open-1",
+      "more-1"
+    ],
+    "enforce.asks": [
+      {
+        "ask": {
+          "id": "8076a845-8a9c-42f7-80b5-0c43441276f1",
+          "at": "2026-12-08T17:06:25.000Z",
+          "words": "one more race",
+          "kind": "time",
+          "minutes": 15
+        },
+        "unsent": true,
+        "answer": null
+      }
+    ],
+    "enforce.claims": [
+      {
+        "claim": {
+          "id": "b584f553-038a-4583-8300-b78470f795d9",
+          "button": "for-school",
+          "from": "2026-12-08T17:06:30.000Z",
+          "to": "2026-12-08T17:07:30.000Z",
+          "pressedAt": "2026-12-08T17:07:30.000Z",
+          "finishedAt": null,
+          "words": "the vikings",
+          "page": {
+            "url": "https://www.youtube.com/watch",
+            "title": "A page"
+          }
+        },
+        "page": {
+          "key": "youtube.com/watch?v=abc",
+          "url": "https://www.youtube.com/watch?v=abc"
+        },
+        "lastUsed": 1796749650000,
+        "funMs": 65000,
+        "unsent": true
+      },
+      {
+        "claim": {
+          "id": "33e9b809-f2e6-47ce-bf7c-ef12e328738f",
+          "button": "finding-out",
+          "from": "2026-12-08T17:08:00.000Z",
+          "to": "2026-12-08T17:09:45.000Z",
+          "pressedAt": "2026-12-08T17:08:35.000Z",
+          "finishedAt": null,
+          "words": null,
+          "page": null
+        },
+        "page": null,
+        "lastUsed": 1796749785000,
+        "funMs": 0,
+        "unsent": true
+      }
+    ],
+    "enforce.clock": {
+      "wall": 1796749785000,
+      "steady": 585000,
+      "run": "5c56e93f-004b-4942-95cb-47d575536137",
+      "offsetMs": 0
+    },
+    "enforce.deviceId": "laptop-1",
+    "enforce.inUse": {
+      "as": "trust",
+      "claimId": "33e9b809-f2e6-47ce-bf7c-ef12e328738f"
+    },
+    "enforce.muted": [],
+    "enforce.news": [
+      {
+        "id": "order-open-1",
+        "at": 1796749290000,
+        "text": "Alex opened atlas.example until 18:30.",
+        "said": true
+      },
+      {
+        "id": "order-more-1",
+        "at": 1796749290000,
+        "text": "Alex gave you 15 more minutes of fun.",
+        "said": true
+      }
+    ],
+    "enforce.notes": [
+      {
+        "at": "2026-12-08T17:09:00.000Z",
+        "as": "trust",
+        "ms": 45000,
+        "claimId": "33e9b809-f2e6-47ce-bf7c-ef12e328738f"
+      }
+    ],
+    "enforce.orders": [
+      {
+        "id": "open-1",
+        "by": "Alex",
+        "at": "2026-12-08T17:01:05.000Z",
+        "what": {
+          "kind": "open-site",
+          "site": {
+            "domain": "atlas.example",
+            "path": null
+          },
+          "as": "school",
+          "from": "2026-12-08T17:01:05.000Z",
+          "to": "2026-12-08T18:30:00.000Z"
+        }
+      },
+      {
+        "id": "more-1",
+        "by": "Alex",
+        "at": "2026-12-08T17:01:05.000Z",
+        "what": {
+          "kind": "give",
+          "day": "2026-12-08",
+          "minutes": 15
+        }
+      }
+    ],
+    "enforce.refusedVersion": 0,
+    "enforce.rules": [
+      {
+        "timeZone": "Europe/London",
+        "sites": [
+          {
+            "domain": "bbc.co.uk",
+            "path": "/bitesize",
+            "kind": "school"
+          },
+          {
+            "domain": "sums.example",
+            "path": null,
+            "kind": "school"
+          },
+          {
+            "domain": "library.example",
+            "path": null,
+            "kind": "neutral"
+          },
+          {
+            "domain": "youtube.com",
+            "path": null,
+            "kind": "play"
+          },
+          {
+            "domain": "youtube.com",
+            "path": "/shorts",
+            "kind": "closed"
+          },
+          {
+            "domain": "cloudgame.example",
+            "path": null,
+            "kind": "just-play"
+          },
+          {
+            "domain": "games.example",
+            "path": null,
+            "kind": "just-play"
+          }
+        ],
+        "unlisted": "either",
+        "calendar": {
+          "terms": [
+            {
+              "from": "2026-09-02",
+              "to": "2026-12-18"
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-03-25"
+            },
+            {
+              "from": "2027-04-12",
+              "to": "2027-07-21"
+            }
+          ],
+          "daysOff": [
+            {
+              "name": "Half term",
+              "dates": {
+                "from": "2027-02-15",
+                "to": "2027-02-19"
+              }
+            },
+            {
+              "name": "Training day",
+              "dates": {
+                "from": "2027-01-22",
+                "to": "2027-01-22"
+              }
+            }
+          ],
+          "knownUntil": "2027-08-31",
+          "chosen": []
+        },
+        "days": {
+          "school": {
+            "funMinutes": 60,
+            "funOpens": "15:30",
+            "laptopOpens": null
+          },
+          "weekend": {
+            "funMinutes": 120,
+            "funOpens": "08:00",
+            "laptopOpens": null
+          },
+          "holiday": {
+            "funMinutes": 120,
+            "funOpens": "08:00",
+            "laptopOpens": null
+          }
+        },
+        "nights": {
+          "beforeSchool": {
+            "funCloses": "19:00",
+            "laptopCloses": null
+          },
+          "other": {
+            "funCloses": "20:00",
+            "laptopCloses": null
+          }
+        },
+        "trustMinutes": 30,
+        "schoolPastTrust": "stays-free",
+        "mayTakeMinutes": false,
+        "warnAt": [
+          10,
+          3
+        ],
+        "childId": "child-1",
+        "version": 1,
+        "startsOn": "2026-12-08",
+        "savedBy": "Alex",
+        "savedAt": "2026-12-08T17:00:00.000Z"
+      }
+    ],
+    "enforce.rulesRefused": null,
+    "enforce.toAnswer": [],
+    "enforce.told": {
+      "day": "2026-12-08",
+      "points": {
+        "no-time-left": [],
+        "trust-ends": []
+      }
+    },
+    "enforce.trouble": null,
+    "enforce.unsent": [
+      {
+        "at": "2026-12-08T17:04:00.000Z",
+        "as": "fun",
+        "seconds": 60,
+        "claimId": null
+      },
+      {
+        "at": "2026-12-08T17:05:00.000Z",
+        "as": "fun",
+        "seconds": 60,
+        "claimId": null
+      },
+      {
+        "at": "2026-12-08T17:06:00.000Z",
+        "as": "fun",
+        "seconds": 60,
+        "claimId": null
+      },
+      {
+        "at": "2026-12-08T17:07:00.000Z",
+        "as": "fun",
+        "seconds": 30,
+        "claimId": null
+      },
+      {
+        "at": "2026-12-08T17:07:00.000Z",
+        "as": "trust",
+        "seconds": 30,
+        "claimId": "b584f553-038a-4583-8300-b78470f795d9"
+      },
+      {
+        "at": "2026-12-08T17:08:00.000Z",
+        "as": "fun",
+        "seconds": 35,
+        "claimId": null
+      },
+      {
+        "at": "2026-12-08T17:08:00.000Z",
+        "as": "trust",
+        "seconds": 25,
+        "claimId": "33e9b809-f2e6-47ce-bf7c-ef12e328738f"
+      }
+    ],
+    "enforce.used": [
+      {
+        "day": "2026-12-07",
+        "funSeconds": 0,
+        "trustSeconds": 0
+      },
+      {
+        "day": "2026-12-08",
+        "funSeconds": 90,
+        "trustSeconds": 0
+      }
+    ],
+    "failedInARow": 0,
+    "installId": "b493fdb9-8872-455c-88ba-f96b9136c192",
+    "joined": {
+      "childName": "Juniper",
+      "deviceId": "laptop-1",
+      "token": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+      "typedOrigin": "https://home.example"
+    },
+    "keptDays": 7,
+    "lastMinute": 1797963168969,
+    "lastOrigin": "https://home.example",
+    "openGap": null,
+    "problems": [],
+    "refused": false,
+    "restartedFor": null,
+    "schema": 1,
+    "unfinished": null
+  },
+  "minutes": [],
+  "waiting": [],
+  "gaps": []
+}

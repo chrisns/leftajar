@@ -1,0 +1,311 @@
+{"t":"2026-12-28 -0:01:16.466","overview":["0.1.0",[]]}
+{"t":"2026-12-28 -0:01:12.142","via":"family","m":"GET","path":"/","status":200,"bytes":0}
+{"t":"2026-12-28 -0:01:12.087","via":"updates","m":"GET","path":"/update/trial/update.xml","status":200,"bytes":0}
+{"t":"2026-12-28 -0:00:47.468","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dggccighipalchnopeolndgbchnegbiga%26v%3D0.0.0.0%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"2026-12-28 -0:00:47.138","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.0.crx","status":200,"bytes":0}
+{"t":"2026-12-28 +0:00:00.488","via":"family","m":"POST","path":"/api/pair","status":200,"bytes":114}
+{"t":"2026-12-28 +0:00:00.670","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:00:00.692","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":146}
+{"t":"2026-12-28 +0:00:01.363","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:00:00.669",null,0,false]]]}
+{"t":"2026-12-28 +0:00:16.058","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:00:17.369","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:00:16.056",null,0,false]]]}
+{"t":"2026-12-28 +0:01:16.822","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:01:16.910","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55665}
+{"t":"2026-12-28 +0:01:17.392","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:01:16.821","2026-12-28 +0:01:15.085",1,false]]]}
+{"t":"2026-12-28 +0:02:16.843","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:02:16.911","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55125}
+{"t":"2026-12-28 +0:02:17.423","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:02:16.842","2026-12-28 +0:02:15.082",1,false]]]}
+{"t":"2026-12-28 +0:03:16.766","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:03:16.832","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55437}
+{"t":"2026-12-28 +0:03:17.462","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:03:16.765","2026-12-28 +0:03:15.084",1,false]]]}
+{"t":"2026-12-28 +0:04:16.694","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:04:16.773","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55585}
+{"t":"2026-12-28 +0:04:17.492","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:04:16.691","2026-12-28 +0:04:15.081",1,false]]]}
+{"t":"2026-12-28 +0:05:16.681","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:05:16.761","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54873}
+{"t":"2026-12-28 +0:05:17.534","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:05:16.679","2026-12-28 +0:05:15.082",1,false]]]}
+{"t":"2026-12-28 +0:06:16.691","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:06:16.767","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55657}
+{"t":"2026-12-28 +0:06:17.569","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:06:16.690","2026-12-28 +0:06:15.082",1,false]]]}
+{"t":"2026-12-28 +0:07:16.685","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:07:16.759","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55621}
+{"t":"2026-12-28 +0:07:17.605","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:07:16.684","2026-12-28 +0:07:15.082",1,false]]]}
+{"t":"2026-12-28 +0:08:16.739","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:08:16.804","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55501}
+{"t":"2026-12-28 +0:08:17.626","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:08:16.738","2026-12-28 +0:08:15.081",1,false]]]}
+{"t":"2026-12-28 +0:09:16.750","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:09:16.808","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54913}
+{"t":"2026-12-28 +0:09:17.657","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:09:16.749","2026-12-28 +0:09:15.082",1,false]]]}
+{"t":"2026-12-28 +0:10:16.693","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:10:16.777","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55565}
+{"t":"2026-12-28 +0:10:17.694","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:10:16.692","2026-12-28 +0:10:15.083",1,false]]]}
+{"t":"2026-12-28 +0:11:16.780","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:11:16.906","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55797}
+{"t":"2026-12-28 +0:11:17.739","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:11:16.779","2026-12-28 +0:11:15.083",1,false]]]}
+{"t":"2026-12-28 +0:12:16.814","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:12:16.882","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55245}
+{"t":"2026-12-28 +0:12:17.776","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:12:16.813","2026-12-28 +0:12:15.082",1,false]]]}
+{"t":"2026-12-28 +0:13:16.679","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:13:16.746","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55557}
+{"t":"2026-12-28 +0:13:17.859","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:13:16.678","2026-12-28 +0:13:15.083",1,false]]]}
+{"t":"2026-12-28 +0:14:16.720","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:14:16.814","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55693}
+{"t":"2026-12-28 +0:14:17.909","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:14:16.718","2026-12-28 +0:14:15.082",1,false]]]}
+{"t":"2026-12-28 +0:15:16.684","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:15:16.757","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55001}
+{"t":"2026-12-28 +0:15:17.980","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:15:16.683","2026-12-28 +0:15:15.081",1,false]]]}
+{"t":"2026-12-28 +0:16:16.721","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:16:16.790","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55773}
+{"t":"2026-12-28 +0:16:18.031","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:16:16.720","2026-12-28 +0:16:15.083",1,false]]]}
+{"t":"2026-12-28 +0:17:16.802","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:17:16.872","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55761}
+{"t":"2026-12-28 +0:17:18.085","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:17:16.802","2026-12-28 +0:17:15.097",1,false]]]}
+{"t":"2026-12-28 +0:18:16.756","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:18:16.817","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54885}
+{"t":"2026-12-28 +0:18:18.114","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:18:16.756","2026-12-28 +0:18:15.083",1,false]]]}
+{"t":"2026-12-28 +0:19:16.696","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:19:16.766","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54301}
+{"t":"2026-12-28 +0:19:18.158","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:19:16.694","2026-12-28 +0:19:15.080",1,false]]]}
+{"t":"2026-12-28 +0:20:16.684","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:20:16.745","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54985}
+{"t":"2026-12-28 +0:20:18.190","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:20:16.682","2026-12-28 +0:20:15.084",1,false]]]}
+{"t":"2026-12-28 +0:21:16.689","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:21:16.760","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55209}
+{"t":"2026-12-28 +0:21:18.234","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:21:16.688","2026-12-28 +0:21:15.080",1,false]]]}
+{"t":"2026-12-28 +0:22:16.840","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:22:16.908","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54653}
+{"t":"2026-12-28 +0:22:18.266","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:22:16.838","2026-12-28 +0:22:15.080",1,false]]]}
+{"t":"2026-12-28 +0:23:16.717","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:23:16.789","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54985}
+{"t":"2026-12-28 +0:23:18.296","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:23:16.716","2026-12-28 +0:23:15.081",1,false]]]}
+{"t":"2026-12-28 +0:24:16.408","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:24:16.471","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29944}
+{"t":"2026-12-28 +0:24:18.325","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:24:16.406","2026-12-28 +0:24:15.081",1,false]]]}
+{"t":"2026-12-28 +0:25:16.168","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:25:16.214","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29604}
+{"t":"2026-12-28 +0:25:16.360","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:25:16.166","2026-12-28 +0:25:15.083",1,false]]]}
+{"t":"2026-12-28 +0:26:16.216","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:26:16.294","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30008}
+{"t":"2026-12-28 +0:26:16.387","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:26:16.214","2026-12-28 +0:26:15.085",1,false]]]}
+{"t":"2026-12-28 +0:27:16.173","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:27:16.226","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29964}
+{"t":"2026-12-28 +0:27:16.415","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:27:16.171","2026-12-28 +0:27:15.082",1,false]]]}
+{"t":"2026-12-28 +0:28:16.164","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:28:16.211","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30004}
+{"t":"2026-12-28 +0:28:16.439","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:28:16.163","2026-12-28 +0:28:15.080",1,false]]]}
+{"t":"2026-12-28 +0:29:16.178","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:29:16.240","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29716}
+{"t":"2026-12-28 +0:29:16.475","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:29:16.176","2026-12-28 +0:29:15.080",1,false]]]}
+{"t":"2026-12-28 +0:30:16.165","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:30:16.203","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":30044}
+{"t":"2026-12-28 +0:30:16.498","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:30:16.164","2026-12-28 +0:30:15.081",1,false]]]}
+{"t":"2026-12-28 +0:31:16.690","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:31:16.751","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":66678}
+{"t":"2026-12-28 +0:31:18.536","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:31:16.688","2026-12-28 +0:31:15.080",1,false]]]}
+{"t":"2026-12-28 +0:32:16.758","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:32:16.822","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":66979}
+{"t":"2026-12-28 +0:32:18.573","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:32:16.757","2026-12-28 +0:32:15.080",1,false]]]}
+{"t":"2026-12-28 +0:33:16.667","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:33:16.730","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":60385}
+{"t":"2026-12-28 +0:33:18.596","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:33:16.665","2026-12-28 +0:33:15.090",1,false]]]}
+{"t":"2026-12-28 +0:34:16.650","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:34:16.708","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55417}
+{"t":"2026-12-28 +0:34:18.621","overview":["0.1.0",[["Lab laptop","0.1.0","2026-12-28 +0:34:16.649","2026-12-28 +0:34:15.080",1,false]]]}
+{"t":"2026-12-28 +0:35:12.649","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:34:16.649","2026-12-28 +0:34:15.080",1,false]]]}
+{"t":"2026-12-28 +0:35:16.659","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:35:16.706","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dggccighipalchnopeolndgbchnegbiga%26v%3D0.1.0%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"2026-12-28 +0:35:16.740","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.1.crx","status":200,"bytes":0}
+{"t":"2026-12-28 +0:35:16.789","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54737}
+{"t":"2026-12-28 +0:35:18.650","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:35:16.658","2026-12-28 +0:35:15.080",1,false]]]}
+{"t":"2026-12-28 +0:36:16.679","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:36:16.772","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55525}
+{"t":"2026-12-28 +0:36:18.681","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:36:16.678","2026-12-28 +0:36:15.082",1,false]]]}
+{"t":"2026-12-28 +0:37:16.700","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:37:16.701","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:37:16.699","2026-12-28 +0:36:15.082",1,false]]]}
+{"t":"2026-12-28 +0:37:16.782","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":55493}
+{"t":"2026-12-28 +0:37:18.705","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:37:16.699","2026-12-28 +0:37:15.080",1,false]]]}
+{"t":"2026-12-28 +0:38:16.674","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:38:16.730","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:38:16.673","2026-12-28 +0:37:15.080",1,false]]]}
+{"t":"2026-12-28 +0:38:16.768","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54657}
+{"t":"2026-12-28 +0:38:18.730","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:38:16.673","2026-12-28 +0:38:15.080",1,false]]]}
+{"t":"2026-12-28 +0:39:16.661","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:39:16.748","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54049}
+{"t":"2026-12-28 +0:39:16.759","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:39:16.660","2026-12-28 +0:39:15.085",1,false]]]}
+{"t":"2026-12-28 +0:40:16.872","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:40:16.939","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54717}
+{"t":"2026-12-28 +0:40:18.785","overview":["0.1.1",[["Lab laptop","0.1.0","2026-12-28 +0:40:16.871","2026-12-28 +0:40:15.082",1,false]]]}
+{"t":"2026-12-28 +0:41:16.734","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:41:16.811","overview":["0.1.1",[["Lab laptop","0.1.1","2026-12-28 +0:41:16.734","2026-12-28 +0:40:15.082",1,false]]]}
+{"t":"2026-12-28 +0:41:16.818","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54977}
+{"t":"2026-12-28 +0:41:18.812","overview":["0.1.1",[["Lab laptop","0.1.1","2026-12-28 +0:41:16.734","2026-12-28 +0:41:15.087",1,false]]]}
+{"t":"2026-12-28 +0:42:16.750","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:42:16.829","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54429}
+{"t":"2026-12-28 +0:42:16.840","overview":["0.1.1",[["Lab laptop","0.1.1","2026-12-28 +0:42:16.749","2026-12-28 +0:42:15.084",1,false]]]}
+{"t":"2026-12-28 +0:42:46.856","overviewError":"TypeError: fetch failed"}
+{"t":"2026-12-28 +0:43:16.750","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:44:16.126","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:45:16.645","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:46:16.657","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:47:16.653","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:48:16.689","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:48:51.055","overview":["0.1.2",[["Lab laptop","0.1.1","2026-12-28 +0:42:16.749","2026-12-28 +0:42:15.084",1,false]]]}
+{"t":"2026-12-28 +0:49:16.684","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:49:16.714","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dggccighipalchnopeolndgbchnegbiga%26v%3D0.1.1%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"2026-12-28 +0:49:16.751","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.2.crx","status":200,"bytes":0}
+{"t":"2026-12-28 +0:49:16.804","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54725}
+{"t":"2026-12-28 +0:49:16.910","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":29816}
+{"t":"2026-12-28 +0:49:16.975","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54189}
+{"t":"2026-12-28 +0:49:17.038","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54953}
+{"t":"2026-12-28 +0:49:17.058","overview":["0.1.2",[["Lab laptop","0.1.1","2026-12-28 +0:49:16.682","2026-12-28 +0:46:15.085",7,false]]]}
+{"t":"2026-12-28 +0:49:17.094","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54921}
+{"t":"2026-12-28 +0:49:17.148","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54197}
+{"t":"2026-12-28 +0:49:17.198","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":53593}
+{"t":"2026-12-28 +0:49:19.060","overview":["0.1.2",[["Lab laptop","0.1.1","2026-12-28 +0:49:16.682","2026-12-28 +0:49:15.085",7,false]]]}
+{"t":"2026-12-28 +0:50:16.690","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:50:16.763","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54245}
+{"t":"2026-12-28 +0:50:17.089","overview":["0.1.2",[["Lab laptop","0.1.1","2026-12-28 +0:50:16.689","2026-12-28 +0:50:15.087",1,false]]]}
+{"t":"2026-12-28 +0:51:16.652","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:51:16.720","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54517}
+{"t":"2026-12-28 +0:51:17.118","overview":["0.1.2",[["Lab laptop","0.1.1","2026-12-28 +0:51:16.650","2026-12-28 +0:51:15.084",1,false]]]}
+{"t":"2026-12-28 +0:52:16.701","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:52:16.776","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":53941}
+{"t":"2026-12-28 +0:52:17.148","overview":["0.1.2",[["Lab laptop","0.1.2","2026-12-28 +0:52:16.699","2026-12-28 +0:52:15.089",1,false]]]}
+{"t":"2026-12-28 +0:52:37.163","overview":["0.1.3",[["Lab laptop","0.1.2","2026-12-28 +0:52:16.699","2026-12-28 +0:52:15.089",1,false]]]}
+{"t":"2026-12-28 +0:53:16.699","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:53:16.718","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:53:17.192","overview":["0.1.3",[["Lab laptop","0.1.2","2026-12-28 +0:53:16.697","2026-12-28 +0:52:15.089",1,false]]]}
+{"t":"2026-12-28 +0:53:18.664","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:53:22.524","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:53:26.767","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54309}
+{"t":"2026-12-28 +0:53:27.198","overview":["0.1.3",[["Lab laptop","0.1.2","2026-12-28 +0:53:16.697","2026-12-28 +0:53:15.088",1,false]]]}
+{"t":"2026-12-28 +0:53:30.092","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:53:45.305","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:54:14.690","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:54:16.640","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:54:16.789","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54405}
+{"t":"2026-12-28 +0:54:17.223","overview":["0.1.3",[["Lab laptop","0.1.2","2026-12-28 +0:54:16.638","2026-12-28 +0:54:15.088",1,false]]]}
+{"t":"2026-12-28 +0:55:16.692","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +0:55:16.762","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":53717}
+{"t":"2026-12-28 +0:55:17.250","overview":["0.1.3",[["Lab laptop","0.1.2","2026-12-28 +0:55:16.690","2026-12-28 +0:55:15.087",1,false]]]}
+{"t":"2026-12-28 +0:55:17.566","via":"updates","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&p","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:55:47.252","overviewError":"TypeError: fetch failed"}
+{"t":"2026-12-28 +0:56:16.645","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:56:59.088","via":"updates","m":"GET","path":"/update/trial/update.xml?os=cros&arch=x64&prod=chromiumcrx&prodchannel=&prodversion=160.0.8195.16&lang=en-US&acceptformat=crx3,puff&x=id%3Dggccighipalchnopeolndgbchnegbiga%26v%3D0.1.2%26installsource%3Dnotfromwebstore%26installedby%3Dpolicy%26uc","status":200,"bytes":0}
+{"t":"2026-12-28 +0:56:59.285","via":"updates","m":"GET","path":"/update/trial/leftajar-0.1.3.crx","status":200,"bytes":0}
+{"t":"2026-12-28 +0:57:16.774","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:58:16.175","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:59:16.127","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +0:59:17.384","overview":["0.1.3",[["Lab laptop","0.1.2","2026-12-28 +0:55:16.690","2026-12-28 +0:55:15.087",1,false]]]}
+{"t":"2026-12-28 +1:00:16.155","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:00:16.222","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":54461}
+{"t":"2026-12-28 +1:00:16.285","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":53632}
+{"t":"2026-12-28 +1:00:16.419","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25007}
+{"t":"2026-12-28 +1:00:16.458","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":24795}
+{"t":"2026-12-28 +1:00:16.496","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25039}
+{"t":"2026-12-28 +1:00:17.392","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:00:16.154","2026-12-28 +1:00:15.092",5,false]]]}
+{"t":"2026-12-28 +1:01:16.178","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:01:16.232","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25167}
+{"t":"2026-12-28 +1:01:17.421","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:01:16.177","2026-12-28 +1:01:15.092",1,false]]]}
+{"t":"2026-12-28 +1:02:16.150","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:02:16.199","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":38386}
+{"t":"2026-12-28 +1:02:17.447","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:02:16.148","2026-12-28 +1:02:15.094",1,false]]]}
+{"t":"2026-12-28 +1:03:16.228","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:03:16.281","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":38542}
+{"t":"2026-12-28 +1:03:17.477","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:03:16.227","2026-12-28 +1:03:15.092",1,false]]]}
+{"t":"2026-12-28 +1:04:16.190","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:04:16.230","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25107}
+{"t":"2026-12-28 +1:04:17.496","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:04:16.189","2026-12-28 +1:04:15.094",1,false]]]}
+{"t":"2026-12-28 +1:04:47.266","via":"family","m":"POST","path":"/api/myDay","status":200,"bytes":18}
+{"t":"2026-12-28 +1:04:47.508","via":"family","m":"GET","path":"/api/picture/60859757-1d1c-4eee-8141-d15b3c9a4349/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.515","via":"family","m":"GET","path":"/api/picture/b711e8c4-e935-4c7b-8288-91c085d03d91/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.516","via":"family","m":"GET","path":"/api/picture/4c4e3913-9ccb-44ec-9439-f7af1a117793/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.524","via":"family","m":"GET","path":"/api/picture/84aeb75e-691a-4a58-8863-016dbdb9fa16/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.531","via":"family","m":"GET","path":"/api/picture/a8087a19-c4da-4572-a24a-ad47fcc35326/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.532","via":"family","m":"GET","path":"/api/picture/573b1a6b-0a0a-4985-826f-5722ecd9333b/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.533","via":"family","m":"GET","path":"/api/picture/7c38e00e-e2c6-4c36-928c-231f1a1340d4/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.533","via":"family","m":"GET","path":"/api/picture/ee69f68c-0c0b-420c-bac1-a630ba607699/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.533","via":"family","m":"GET","path":"/api/picture/9ea38f87-22c1-4aab-b83a-ca4044051e43/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.534","via":"family","m":"GET","path":"/api/picture/63227bd7-704b-48ae-9762-80077a9bb6dc/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.550","via":"family","m":"GET","path":"/api/picture/31afd012-2751-4ec2-9061-d68d0729f187/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.579","via":"family","m":"GET","path":"/api/picture/0f972c29-01fe-4a51-b99a-3588989b2d97/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.579","via":"family","m":"GET","path":"/api/picture/0e0961d0-3a2e-4300-801c-a2278eb20aed/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.580","via":"family","m":"GET","path":"/api/picture/b7c6613d-21ec-4ee7-9ac2-6610c05ee1b2/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.580","via":"family","m":"GET","path":"/api/picture/0951da99-2611-460b-a247-604a40f2c3a9/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.580","via":"family","m":"GET","path":"/api/picture/608919a7-e902-4163-b7e3-c6c1606d428a/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.581","via":"family","m":"GET","path":"/api/picture/0163837c-cd88-4258-ad04-c88bf4c8ee23/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.587","via":"family","m":"GET","path":"/api/picture/7cae5b27-a1b5-425a-9809-ddb4218f1cf4/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.624","via":"family","m":"GET","path":"/api/picture/c29e6eee-68d5-4cae-aa75-ac78741dd38f/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.624","via":"family","m":"GET","path":"/api/picture/5011dccd-c19f-4149-9442-c8599e91dd5a/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.625","via":"family","m":"GET","path":"/api/picture/3bb31cce-967f-4b19-8f1a-b94a79bdf5db/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.625","via":"family","m":"GET","path":"/api/picture/ca42cbbb-9153-40f9-9657-2c90df1c22ea/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:47.625","via":"family","m":"GET","path":"/api/picture/81b9af44-53eb-4de1-91b7-6081b5674ffa/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:54.988","via":"family","m":"GET","path":"/api/picture/51135218-a6cf-4f20-92fd-1df43fa08188/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:54.988","via":"family","m":"GET","path":"/api/picture/e2c77212-b695-446f-b415-f67bab03ca84/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:54.989","via":"family","m":"GET","path":"/api/picture/0c8f3cfd-5a35-4038-a5fd-da5bf3ccdf12/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:54.990","via":"family","m":"GET","path":"/api/picture/fe589b91-c248-4926-adee-af50228d1f4b/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:54.990","via":"family","m":"GET","path":"/api/picture/97b156a8-76ba-4b72-a7d7-b9845f048388/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:54.990","via":"family","m":"GET","path":"/api/picture/7ba2916b-2af0-45cb-8cb8-b151fe0ad974/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.024","via":"family","m":"GET","path":"/api/picture/7159a45a-54b1-48b8-9d78-b54e2c7d4ff0/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.063","via":"family","m":"GET","path":"/api/picture/8ee1495d-861d-4c43-92a3-a0d07c96ff64/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.066","via":"family","m":"GET","path":"/api/picture/6e8a7599-c4c9-4f8b-b169-8ba1ee4911e9/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.066","via":"family","m":"GET","path":"/api/picture/f4b6f617-873d-424c-b31c-e44de3e48449/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.078","via":"family","m":"GET","path":"/api/picture/d5d548fd-ddc7-4d3c-840e-05ff3b8b3e9c/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.081","via":"family","m":"GET","path":"/api/picture/2606ced8-3c98-4b09-bf24-85255e2f1408/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.082","via":"family","m":"GET","path":"/api/picture/0d5446c2-11da-465e-9617-ca4843f464e6/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.082","via":"family","m":"GET","path":"/api/picture/0d0879d3-4d62-4220-967b-7e905214744f/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.082","via":"family","m":"GET","path":"/api/picture/747fd498-be8b-4670-aa2c-7d4a8c9a2e2b/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.082","via":"family","m":"GET","path":"/api/picture/dbbbd89e-4880-42b1-b356-e38e4950f526/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.109","via":"family","m":"GET","path":"/api/picture/5a4d5e33-9d13-440a-b223-4cb5dd1411d3/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.110","via":"family","m":"GET","path":"/api/picture/10e6db39-fe89-4530-849d-6a3f0ff60ba0/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.111","via":"family","m":"GET","path":"/api/picture/9f94c25d-06aa-4f9c-a2e1-d07be0275fe9/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:04:55.111","via":"family","m":"GET","path":"/api/picture/d36e48d6-98c7-4404-b028-bab2abe3fb19/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:05:16.137","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:05:16.187","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":24819}
+{"t":"2026-12-28 +1:05:17.544","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:05:16.135","2026-12-28 +1:05:15.091",1,false]]]}
+{"t":"2026-12-28 +1:06:16.147","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:06:16.187","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":38614}
+{"t":"2026-12-28 +1:06:17.565","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:06:16.146","2026-12-28 +1:05:15.091",1,false]]]}
+{"t":"2026-12-28 +1:07:16.221","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:07:16.380","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25135}
+{"t":"2026-12-28 +1:07:17.589","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:07:16.219","2026-12-28 +1:07:15.093",1,false]]]}
+{"t":"2026-12-28 +1:07:27.591","overviewError":"TypeError: fetch failed"}
+{"t":"2026-12-28 +1:08:16.117","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +1:09:16.167","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +1:10:16.167","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +1:10:33.696","overview":["0.1.3",[["Lab laptop","0.1.3","2026-12-28 +1:07:16.219","2026-12-28 +1:07:15.093",1,false]]]}
+{"t":"2026-12-28 +1:11:15.981","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:11:16.150","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:11:16.207","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25067}
+{"t":"2026-12-28 +1:11:16.247","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":24843}
+{"t":"2026-12-28 +1:11:16.282","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25083}
+{"t":"2026-12-28 +1:11:16.317","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25195}
+{"t":"2026-12-28 +1:11:17.703","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-03 +1:11:16.148","2027-01-03 +1:11:15.122",4,false]]]}
+{"t":"2026-12-28 +1:12:16.229","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:12:16.284","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":24939}
+{"t":"2026-12-28 +1:12:17.726","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-03 +1:12:16.228","2027-01-03 +1:12:15.092",1,false]]]}
+{"t":"2026-12-28 +1:12:55.739","overviewError":"TypeError: fetch failed"}
+{"t":"2026-12-28 +1:13:16.105","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +1:14:16.110","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +1:15:16.111","via":"family","path":"/api/heartbeat","dead":"ECONNREFUSED"}
+{"t":"2026-12-28 +1:16:01.920","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-03 +1:12:16.228","2027-01-03 +1:12:15.092",1,false]]]}
+{"t":"2026-12-28 +1:16:15.987","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:16:16.166","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:16:16.183","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":418}
+{"t":"2026-12-28 +1:16:16.231","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25179}
+{"t":"2026-12-28 +1:16:17.923","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-11 +1:16:16.163","2027-01-11 +1:16:15.144",1,false]]]}
+{"t":"2026-12-28 +1:17:16.178","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:17:16.272","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":25183}
+{"t":"2026-12-28 +1:17:17.977","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-11 +1:17:16.177","2027-01-11 +1:17:15.094",1,false]]]}
+{"t":"2026-12-28 +1:18:16.151","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:18:16.207","via":"family","m":"POST","path":"/api/sendMinute","status":200,"bytes":24803}
+{"t":"2026-12-28 +1:18:18.042","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-11 +1:18:16.150","2027-01-11 +1:18:15.100",1,false]]]}
+{"t":"2026-12-28 +1:19:02.360","via":"family","m":"POST","path":"/api/myDay","status":200,"bytes":18}
+{"t":"2026-12-28 +1:19:02.419","via":"family","m":"GET","path":"/api/picture/78ebe5f2-b4c8-4cd8-82b0-b99bf0b9bf20/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:19:02.421","via":"family","m":"GET","path":"/api/picture/e843c80c-ec48-4910-bcd7-ca6c4330062d/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:19:02.422","via":"family","m":"GET","path":"/api/picture/f34d7b03-7593-43c1-bf87-d26ec1b5ad70/small","status":200,"bytes":0}
+{"t":"2026-12-28 +1:19:16.053","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:19:16.070","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":146}
+{"t":"2026-12-28 +1:19:16.087","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-11 +1:19:16.052","2027-01-11 +1:18:15.100",0,false]]]}
+{"t":"2026-12-28 +1:20:16.021","via":"family","m":"POST","path":"/api/heartbeat","status":200,"bytes":106}
+{"t":"2026-12-28 +1:20:16.039","via":"family","m":"POST","path":"/api/sendGaps","status":200,"bytes":146}
+{"t":"2026-12-28 +1:20:16.150","overview":["0.1.3",[["Lab laptop","0.1.3","2027-01-11 +1:20:16.020","2027-01-11 +1:18:15.100",0,false]]]}

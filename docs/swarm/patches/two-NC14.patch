@@ -1,0 +1,29 @@
+--- a/server/test/control/notes.test.ts
++++ b/server/test/control/notes.test.ts
+@@ -130,7 +130,6 @@
+   // A name that the sender puts in is not believed.
+   await post('press', { ...press, by: 'Sam' }, { cookie: alex.cookie });
+   expect((await alex.call('control', {})).children[0]!.orders[0]!.order.by).toBe('Alex');
+-  expect((await post('sendCounted', { padding: 'A'.repeat(200_001) }, bearer)).status).toBe(400);
+   await blue.call('myNotes', { localDate: null });
+   await alex.call('notes', { childId: 'juniper', localDate: null });
+   const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+@@ -138,3 +137,18 @@
+     ['laptop', 'parent'].map((who_kind) => ({ who_kind, child_id: 'juniper', detail: '2026-12-08' })));
+   db.close();
+ });
++
++test.for(['said', 'not said'])('a laptop\'s counts are refused for their size alone, with the size %s', async (size) => {
++  const { blue, origin } = await ready();
++  const json = JSON.stringify({ minutes: counts(at('16:00'), 1, 'fun') });
++  const headers = { authorization: 'Bearer ' + blue.token, 'content-type': 'application/json' };
++  // Good JSON, padded with spaces, so that only its size can be wrong with it.
++  const send = async (bytes: number) => {
++    const whole = new Blob([json, ' '.repeat(bytes - Buffer.byteLength(json))]);
++    const reply = await fetch(origin + '/api/sendCounted', { method: 'POST', body: size === 'said' ? whole : whole.stream(), duplex: 'half', headers } as RequestInit);
++    return [reply.status, ((await reply.json()) as { error?: unknown }).error];
++  };
++  expect(await send(200_000)).toEqual([200, undefined]);
++  // Without a size it is cut off part way, so all the server can say is that it is not JSON.
++  expect(await send(200_001)).toEqual([400, { code: 'bad-request', message: size === 'said' ? 'Too big' : 'Body is not JSON' }]);
++});

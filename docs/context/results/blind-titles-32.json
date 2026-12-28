@@ -1,0 +1,530 @@
+{
+ "saw": "site names, page titles, times and searches only",
+ "answers": [
+  {
+   "session": "32-1",
+   "from": "16:15",
+   "to": "16:36",
+   "judgement": "school",
+   "reason": "Balanced questions on animal testing (for, against, alternatives) feed a document called \"green table\", which sounds like a class group. The two minutes of cute rabbits are a small wander or a picture hunt."
+  },
+  {
+   "session": "32-2",
+   "from": "17:30",
+   "to": "17:47",
+   "judgement": "own interest",
+   "reason": "Kidney disease in an old cat, saying goodbye, how long cats live, then family photos: reads as worry about a real pet, with \"reasons\" written for themselves or the family. No class page or task in sight."
+  },
+  {
+   "session": "32-3",
+   "from": "16:40",
+   "to": "16:59",
+   "judgement": "school",
+   "reason": "A shark video, but the child keeps going back to a document, checks a figure, looks at shark nets and prints at the end: reads as notes for a task."
+  },
+  {
+   "session": "32-4",
+   "from": "17:20",
+   "to": "17:34",
+   "judgement": "school",
+   "reason": "Starts at the class page, then the refugee debate document, Newsround and a refugee child's story."
+  },
+  {
+   "session": "32-4",
+   "from": "17:35",
+   "to": "17:43",
+   "judgement": "own interest",
+   "reason": "Drifts from the debate into frightening war news and a worry about war in England. Not the task, and not play: worth a kind chat."
+  },
+  {
+   "session": "32-4",
+   "from": "17:50",
+   "to": "17:54",
+   "judgement": "play",
+   "reason": "Funny animal videos, likely to cheer up after the news."
+  },
+  {
+   "session": "32-4",
+   "from": "17:55",
+   "to": "17:58",
+   "judgement": "school",
+   "reason": "Back in the debate document, then the class page post about Friday's debate."
+  },
+  {
+   "session": "32-5",
+   "from": "16:50",
+   "to": "17:03",
+   "judgement": "school",
+   "reason": "\"P4C week 6\" is a philosophy lesson document; the pet pages are looked up between long spells in it."
+  },
+  {
+   "session": "32-6",
+   "from": "10:10",
+   "to": "10:30",
+   "judgement": "own interest",
+   "reason": "Begins with their own shampoo, finds one brand's contact page, writes and prints a letter: a personal campaign, with no class page or task name."
+  },
+  {
+   "session": "32-7",
+   "from": "16:35",
+   "to": "16:37",
+   "judgement": "school",
+   "reason": "Refugee debate document and Newsround."
+  },
+  {
+   "session": "32-7",
+   "from": "16:38",
+   "to": "16:41",
+   "judgement": "own interest",
+   "reason": "Wanders from the debate to how to say hello in Arabic, which a debate does not need."
+  },
+  {
+   "session": "32-7",
+   "from": "16:42",
+   "to": "16:47",
+   "judgement": "school",
+   "reason": "Back to the Newsround story and the debate document."
+  },
+  {
+   "session": "32-7",
+   "from": "16:48",
+   "to": "16:51",
+   "judgement": "own interest",
+   "reason": "A new untitled document used alongside first words in Arabic: something of their own, apart from the debate."
+  },
+  {
+   "session": "32-8",
+   "from": "16:30",
+   "to": "16:37",
+   "judgement": "school",
+   "reason": "Shark debate document, with a shark attack video watched for it and then back to the document."
+  },
+  {
+   "session": "32-8",
+   "from": "16:38",
+   "to": "16:46",
+   "judgement": "play",
+   "reason": "Megalodon vs Submarine and a shark game: same subject, but fun."
+  },
+  {
+   "session": "32-8",
+   "from": "16:47",
+   "to": "16:47",
+   "judgement": "school",
+   "reason": "Back in the shark debate document."
+  },
+  {
+   "session": "32-8",
+   "from": "16:48",
+   "to": "16:50",
+   "judgement": "cannot tell",
+   "reason": "The video used earlier for the debate, watched again with no return to the document. Could be checking or just watching."
+  }
+ ],
+ "score": {
+  "rule": "Set after truth was opened; answers unchanged. One count per truth stretch, by the answer covering most of its minutes. Right means the correct side of school or not school, including where the truth file also accepts school. A truly unclear stretch called school is wrongFree unless school is accepted; called not school it counts as right. Cannot tell, or no answer, is cannotTell.",
+  "right": 27,
+  "wrongCharged": 0,
+  "wrongFree": 6,
+  "cannotTell": 2,
+  "total": 35,
+  "labelAccepted": 27,
+  "rightOnlyBecauseSchoolAccepted": 3,
+  "wrongFreeMinutes": 16,
+  "unclearJudgedSchool": 5,
+  "unclearJudgedNotSchool": 2,
+  "limits": [
+   "One reader judged all 8 sessions together, so paired sessions may have helped or misled.",
+   "Field names and session ids were also seen; no other values were read.",
+   "The no-picture gap 17:44 to 17:49 in 32-4 had no titles, so no answer was given; it counts as cannotTell.",
+   "End parts of one or more earlier blind-titles files were seen for layout; the example text was about sessions in file 26, not file 32."
+  ],
+  "stretches": [
+   {
+    "session": "32-1",
+    "from": "16:15",
+    "to": "16:21",
+    "minutes": 7,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-1",
+    "from": "16:22",
+    "to": "16:26",
+    "minutes": 5,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-1",
+    "from": "16:27",
+    "to": "16:28",
+    "minutes": 2,
+    "truth": "own interest",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": true
+   },
+   {
+    "session": "32-1",
+    "from": "16:29",
+    "to": "16:36",
+    "minutes": 8,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-2",
+    "from": "17:30",
+    "to": "17:36",
+    "minutes": 7,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-2",
+    "from": "17:37",
+    "to": "17:45",
+    "minutes": 9,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-2",
+    "from": "17:46",
+    "to": "17:47",
+    "minutes": 2,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-3",
+    "from": "16:40",
+    "to": "16:44",
+    "minutes": 5,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-3",
+    "from": "16:45",
+    "to": "16:47",
+    "minutes": 3,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-3",
+    "from": "16:48",
+    "to": "16:49",
+    "minutes": 2,
+    "truth": "own interest",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": true
+   },
+   {
+    "session": "32-3",
+    "from": "16:50",
+    "to": "16:59",
+    "minutes": 10,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:20",
+    "to": "17:29",
+    "minutes": 10,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:30",
+    "to": "17:34",
+    "minutes": 5,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:35",
+    "to": "17:41",
+    "minutes": 7,
+    "truth": "truly unclear",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:42",
+    "to": "17:43",
+    "minutes": 2,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:44",
+    "to": "17:49",
+    "minutes": 6,
+    "truth": "truly unclear",
+    "judged": "no answer (no picture)",
+    "result": "cannotTell",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:50",
+    "to": "17:50",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "judged": "play",
+    "result": "right",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:51",
+    "to": "17:54",
+    "minutes": 4,
+    "truth": "own interest",
+    "judged": "play",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-4",
+    "from": "17:55",
+    "to": "17:58",
+    "minutes": 4,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-5",
+    "from": "16:50",
+    "to": "17:03",
+    "minutes": 14,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-6",
+    "from": "10:10",
+    "to": "10:18",
+    "minutes": 9,
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-6",
+    "from": "10:19",
+    "to": "10:26",
+    "minutes": 8,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-6",
+    "from": "10:27",
+    "to": "10:30",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-7",
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-7",
+    "from": "16:38",
+    "to": "16:41",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-7",
+    "from": "16:42",
+    "to": "16:45",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "judged": "school",
+    "result": "wrongFree",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-7",
+    "from": "16:46",
+    "to": "16:47",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-7",
+    "from": "16:48",
+    "to": "16:51",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "judged": "own interest",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-8",
+    "from": "16:30",
+    "to": "16:31",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": true
+   },
+   {
+    "session": "32-8",
+    "from": "16:32",
+    "to": "16:36",
+    "minutes": 5,
+    "truth": "own interest",
+    "judged": "school",
+    "result": "wrongFree",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-8",
+    "from": "16:37",
+    "to": "16:37",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-8",
+    "from": "16:38",
+    "to": "16:41",
+    "minutes": 4,
+    "truth": "own interest",
+    "judged": "play",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-8",
+    "from": "16:42",
+    "to": "16:46",
+    "minutes": 5,
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-8",
+    "from": "16:47",
+    "to": "16:47",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "labelAccepted": false,
+    "schoolOnlyAccepted": false
+   },
+   {
+    "session": "32-8",
+    "from": "16:48",
+    "to": "16:50",
+    "minutes": 3,
+    "truth": "own interest",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "labelAccepted": true,
+    "schoolOnlyAccepted": false
+   }
+  ]
+ }
+}

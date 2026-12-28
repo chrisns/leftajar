@@ -1,0 +1,178 @@
+--- a/README.md
++++ b/README.md
+@@ -83,7 +83,7 @@
+ node proof/scripts/prove.ts       # only the parts together, about ten minutes
+ ```
+ 
+-`npm run prove` runs the checks, everything in `npm run browser`, and `proof/scripts/prove.ts`. It carries on after a failure and ends with `Everything passed` or `NOT READY`. Run it before a release: `npm run release` repeats all of it but `prove.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
++`npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. Run it before a release: `npm run release` repeats all of it but `prove.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
+ 
+ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
+ 
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -316,6 +316,24 @@
+     equal([server.places, server.heartbeats.at(-1)!.version], [place, '0.1.1']);
+     if (![...server.gaps.values()].some((g) => g.reason === 'not-pictured')) throw new Error('the gap that waited never came');
+     equal(await waiting(), 0);
++  });
++  await check('after an undo past a newer database, what waited is sent, and so are new ones', async () => {
++    await receiver.stop();
++    await minuteNow(context);
++    await until('one waiting', 20, async () => await waiting() === 1);
++    // What a newer version would have done to the laptop's own database.
++    await (await worker(context)).evaluate(() => new Promise<void>((done, no) => {
++      const open = indexedDB.open('leftajar', 99);
++      open.onupgradeneeded = () => { open.result.createObjectStore('rules', { keyPath: 'id' }); };
++      open.onerror = () => { no(open.error); };
++      open.onsuccess = () => { open.result.close(); done(); };
++    }));
++    await (await worker(context)).evaluate(() => { chrome.runtime.reload(); }).catch(() => undefined);
++    await pause(3000);
++    const before = server.minutes.length;
++    await receiver.start();
++    await minuteNow(context);
++    await until('both sent', 80, async () => server.minutes.length >= before + 2 && await waiting() === 0);
+   });
+ 
+   // ---- The child's page ----
+--- a/proof/scripts/all.ts
++++ b/proof/scripts/all.ts
+@@ -4,7 +4,7 @@
+ 
+ const root = new URL('../../', import.meta.url).pathname;
+ /** One at a time: some of them write server/dist, parent/dist or parent/shots. prove.ts goes first because it must end before midnight. */
+-const scripts = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts'];
++const scripts = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts', 'proof/scripts/fresh-install.ts'];
+ 
+ const results = scripts.map((script) => {
+   console.log('\n=== ' + script);
+--- /dev/null
++++ b/proof/scripts/fresh-install.ts
+@@ -0,0 +1,36 @@
++// US10: a fresh copy installs, checks and builds, with npm ci and then with npm install, under the two lines in .npmrc.
++// npm run prove runs it. It works in a copy of its own, and takes what npm has already fetched before asking the registry.
++import { spawnSync } from 'node:child_process';
++import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++
++const root = new URL('../../', import.meta.url).pathname;
++const copy = mkdtempSync(join(tmpdir(), 'leftajar-fresh-'));
++
++function run(command: string, ...words: string[]): void {
++  console.log('--- ' + [command, ...words].join(' '));
++  if (spawnSync(command, words, { cwd: copy, stdio: 'inherit' }).status !== 0) throw new Error([command, ...words].join(' ') + ' failed');
++}
++
++try {
++  // An older npm ignores min-release-age without a word.
++  const version = spawnSync('npm', ['--version'], { encoding: 'utf8' }).stdout.trim();
++  const [major = 0, minor = 0] = version.split('.').map(Number);
++  if (major < 11 || (major === 11 && minor < 10)) throw new Error('npm ' + version + ' is too old. 11.10 or later.');
++  // What git holds or would take: nothing installed or built, and never a key or the household's own settings.
++  const files = spawnSync('git', ['ls-files', '-coz', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).stdout.split('\0').filter((file) => file && existsSync(root + file));
++  if (files.length === 0) throw new Error('git lists no files here');
++  for (const install of ['ci', 'install']) {
++    rmSync(copy, { recursive: true, force: true });
++    for (const file of files) cpSync(root + file, join(copy, file));
++    run('npm', install, '--prefer-offline');
++    run('npm', 'run', 'check');
++    run('npm', 'run', 'build', '--workspace', '@leftajar/server', '--workspace', '@leftajar/extension');
++    // The parent page has no build of its own: the server's image makes it.
++    run(process.execPath, 'parent/scripts/build.ts');
++  }
++  console.log('A fresh copy installs, checks and builds');
++} finally {
++  rmSync(copy, { recursive: true, force: true });
++}
+--- /dev/null
++++ b/server/test/real-disk-full.test.ts
+@@ -0,0 +1,87 @@
++// US7: the server's disk fills, completely, and is emptied again. Made-up children and pictures.
++import { execFileSync } from 'node:child_process';
++import { closeSync, fsyncSync, mkdirSync, openSync, rmSync, statfsSync, writeSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { expect, onTestFinished, test } from 'vitest';
++import { beat, failsAs, minute, minuteAt, pictureFiles, setUp, shown, start, temporary } from './helpers.ts';
++
++/** A real disk of 40 MB, held in a file and thrown away afterwards. Nobody's own disk is filled. */
++function smallDisk(): string {
++  const directory = temporary();
++  const mount = join(directory, 'disk');
++  const image = join(directory, 'small.dmg');
++  mkdirSync(mount);
++  execFileSync('hdiutil', ['create', '-quiet', '-size', '40m', '-fs', 'HFS+', '-volname', 'leftajar-test', image]);
++  execFileSync('hdiutil', ['attach', '-quiet', '-nobrowse', '-mountpoint', mount, image]);
++  // Runs before the folder is removed: the last asked for goes first.
++  onTestFinished(() => { execFileSync('hdiutil', ['detach', '-quiet', '-force', mount]); }, 60_000);
++  return mount;
++}
++/** Writes to the file until the disk has no more than this free. */
++function fill(file: string, leave: number): void {
++  const out = openSync(file, 'a');
++  try {
++    for (let size = 1 << 20; size >= 512; size >>= 1) {
++      const block = Buffer.alloc(size, 1);
++      for (;;) {
++        const { bavail, bsize } = statfsSync(dirname(file));
++        if (bavail * bsize - size < leave) break;
++        try { writeSync(out, block); fsyncSync(out); } catch { break; }
++      }
++    }
++  } finally { closeSync(out); }
++}
++
++// hdiutil is how a Mac makes a disk out of a file.
++test.runIf(process.platform === 'darwin')('a full disk takes pictures first and then everything, and it all comes back when there is room', async () => {
++  const disk = smallDisk();
++  const dataDir = join(disk, 'data');
++  const filler = join(disk, 'filler');
++  const first = await setUp({ dataDir });
++  const laptop = await first.laptop();
++  const parent = await first.parent();
++  /** About 80 kB on the disk. */
++  const picture = (at: number) => minuteAt(at, [shown(undefined, undefined, 'w'.repeat(2000))]);
++  const openDay = () => parent.call('day', { childId: 'juniper', localDate: null });
++  await laptop.call('sendMinute', picture(start));
++
++  // Nearly full: a picture does not fit, and small things are still saved.
++  fill(filler, 60_000);
++  const waiting = picture(start + minute);
++  await expect(laptop.call('sendMinute', waiting)).rejects.toEqual(failsAs('internal'));
++  expect(pictureFiles(dataDir)).toHaveLength(2); // No part of the one that failed.
++  await laptop.call('heartbeat', beat({ waiting: 1 }));
++  expect((await openDay()).laptops[0]!.minutes).toHaveLength(1);
++  expect(first.onInternalError.mock.calls).toEqual([[expect.objectContaining({ code: 'ENOSPC' })]]);
++  first.onInternalError.mockClear();
++
++  // Full. The hourly clean-up empties SQLite's log, which until then has room of its own.
++  await first.family.cleanUp();
++  fill(filler, 0);
++  first.clock.now += 61 * minute; // So that opening the day has to be written down again.
++  await expect(laptop.call('heartbeat', beat({ waiting: 2 }))).rejects.toEqual(failsAs('internal'));
++  await expect(openDay()).rejects.toEqual(failsAs('internal')); // A look that cannot be noted is not given.
++  await expect(parent.call('removeLaptop', { deviceId: laptop.deviceId })).rejects.toEqual(failsAs('internal'));
++  await parent.call('overview', {}); // Only reads, so the page still opens.
++  expect(first.onInternalError.mock.calls).toEqual(Array.from({ length: 3 }, () => [expect.objectContaining({ errcode: 13 })]));
++  first.onInternalError.mockClear();
++
++  // Room again: the same server goes on by itself.
++  rmSync(filler);
++  await laptop.call('heartbeat', beat({ waiting: 1 })); // Still joined: the removal that failed did not half happen.
++  await laptop.call('sendMinute', waiting);
++  expect((await openDay()).laptops[0]!.minutes).toHaveLength(2);
++
++  // A restart with no room. It may refuse to start, and then it is tried again later. It must not lose anything.
++  await first.close();
++  fill(filler, 0);
++  const restart = () => setUp({ dataDir, key: first.key, releaseDir: first.releaseDir, at: first.clock.now });
++  await restart().then((server) => server.close(), () => undefined);
++
++  rmSync(filler);
++  const again = await restart();
++  const call = again.as(laptop.token);
++  await call('sendMinute', picture(start + 2 * minute));
++  expect((await call('myDay', { localDate: null })).laptops[0]!.minutes).toHaveLength(3);
++  expect(pictureFiles(dataDir)).toHaveLength(6);
++}, 60_000);

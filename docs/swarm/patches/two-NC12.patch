@@ -1,0 +1,24 @@
+diff --color -ruN -x node_modules -x dist -x build base/server/test/control/orders.test.ts NC12/server/test/control/orders.test.ts
+--- base/server/test/control/orders.test.ts	2026-12-22
++++ NC12/server/test/control/orders.test.ts	2026-12-22
+@@ -42,6 +42,20 @@
+   ]);
+ });
+ 
++test('a timed stop never runs past 04:00, by the day that it starts in', async () => {
++  const stopped = async (pressedAt: string, inMinutes: number, forMinutes: number | null) => {
++    const { alex, blue } = await ready({ at: Date.parse(pressedAt) });
++    await alex.call('press', { childId: 'juniper', id: 'stop', press: { kind: 'stop-fun', inMinutes, forMinutes } });
++    return readable((await blue.call('checkIn', checking())).orders).map((o) => o.what);
++  };
++  const stop = (from: string, to: string) => [{ kind: 'stop-fun', from, to }];
++  expect(await stopped(at('17:00'), 0, 1440)).toEqual(stop(at('17:00'), at('04:00', '2026-12-09')));
++  expect(await stopped(at('03:30', '2026-12-09'), 0, 60)).toEqual(stop(at('03:30', '2026-12-09'), at('04:00', '2026-12-09')));
++  // Pressed before 04:00 and starting after it: the new day's 04:00 is the one that counts.
++  expect(await stopped(at('03:30', '2026-12-09'), 60, 60)).toEqual(stop(at('04:30', '2026-12-09'), at('05:30', '2026-12-09')));
++  expect(await stopped(at('03:30', '2026-12-09'), 60, 1440)).toEqual(stop(at('04:30', '2026-12-09'), at('04:00', '2026-12-10')));
++});
++
+ test('a double tap is one order, a used id is refused, and one taken back never returns', async () => {
+   const { alex, sam, blue } = await ready();
+   const tap = { childId: 'juniper', id: 'order-1', press: give(15) };

@@ -1,0 +1,22 @@
+--- a/extension/src/sign.ts
++++ b/extension/src/sign.ts
+@@ -7,7 +7,7 @@
+ export const signs = {
+   on: 'Pictures are on. Click to see them.',
+   off: 'No pictures of this page.',
+-  bad: 'Pictures are not working. It is not your fault.',
++  bad: 'Pictures are not working. It is not your fault. You can tell a grown-up.',
+   new: 'Leftajar is not set up yet. A grown-up can click here.',
+ } as const;
+ 
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -289,6 +289,8 @@
+   expect(l.gaps).toEqual(['failed 10']);
+   expect(l.chrome.badge).toBe('!');
+   expect(l.chrome.title).toBe(signs.bad);
++  // The child may be the only one who sees it. An offer, not a duty: the fault is ours.
++  expect(l.chrome.title).toMatch(/not your fault\. You can tell a grown-up\.$/);
+   await l.pass(1);
+   expect(l.server.heartbeats.at(-1)!.picturesFailing).toBe(true);
+   expect(JSON.stringify(l.saved.problems)).not.toContain('docs.google');

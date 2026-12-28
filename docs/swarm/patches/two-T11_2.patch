@@ -1,0 +1,282 @@
+--- a/contract/src/seams.ts
++++ b/contract/src/seams.ts
+@@ -63,7 +63,7 @@
+   /** The rules hold the school list. */
+   rules: Rules | null; words: FamilyWords;
+   /** From earlier days. null if not known, and then nothing is called new. */
+-  before: { names: ReadonlySet<string>; sites: ReadonlySet<string> } | null;
++  before: { names: ReadonlySet<string>; sites: ReadonlySet<string>; /** From mostAtOnce() in find/. */ messages?: ReadonlyMap<string, number> } | null;
+ };
+ export type Found = Pick<DayNotes, 'messages' | 'marks' | 'suggestions' | 'toLookAt' | 'notShown' | 'reading'>;
+ export type FindInDay = (input: FindInput) => Found;
+--- a/contract/src/words.ts
++++ b/contract/src/words.ts
+@@ -41,6 +41,8 @@
+     copies: z.number().int().min(1),
+     /** A later reading did not show it. Never say "deleted": it may only have scrolled away. */
+     noLongerOnPage: z.boolean(),
++    /** Already on this page on an earlier day still held. Not there from a server before this. */
++    seenBefore: z.boolean().optional(),
+   }),
+   /** Read out of the picture because the page's words failed. We cannot tell who wrote it. */
+   z.object({ ...seen, from: z.literal('picture'), line: ShortText }),
+--- a/find/src/index.ts
++++ b/find/src/index.ts
+@@ -9,7 +9,7 @@
+ /** Everything worked out from one child's day. Nothing is stored, and the same input always gives the same answer. */
+ export const findInDay: FindInDay = (input) => {
+   const moments = momentsOf(input.day, input.pages);
+-  const messages = gatherMessages(moments, input.pictures);
++  const messages = gatherMessages(moments, input.pictures, input.before?.messages);
+   const marks = findMarks(moments, input.words.marked, input.before);
+   const suggested = suggestDay(moments, input);
+   const read = moments.flatMap((m) => m.sights.map((s) => input.pictures.get(s.pictureId)?.state ?? 'not-yet'));
+@@ -21,5 +21,6 @@
+ };
+ 
+ export { seenBefore } from './marks.ts';
++export { mostAtOnce } from './messages.ts';
+ export { searchWords, mostFound, type FoundLine, type SearchDay } from './search.ts';
+ export { suggestedWords } from './word-list.ts';
+--- a/find/src/look.ts
++++ b/find/src/look.ts
+@@ -96,8 +96,9 @@
+   const words = [...new Set(marks.flatMap(({ because }) => (because.kind === 'listed-word' && copied.some((m) => m.message.text === because.message.text && m.message.author === because.message.author) ? [quoted(short(because.word, 30))] : [])))];
+   const gone = copied.filter((m) => m.noLongerOnPage).length;
+   const lines = mine.length - copied.length;
++  const fresh = copied.filter((m) => !m.seenBefore).length;
+   return [
+-    copied.length > 0 ? count(copied.length, 'message') + ' on ' + title : 'Messages on ' + title + ' could not be copied',
++    copied.length > 0 ? count(copied.length, 'message') + ' on ' + title + (fresh === copied.length ? '' : fresh === 0 ? ', none of them new' : ', ' + fresh + ' of them new') : 'Messages on ' + title + ' could not be copied',
+     on(notRead) > 0 ? 'Not read in ' + count(on(notRead), 'picture') + ', so look at them' : '',
+     lines > 0 ? count(lines, 'line') + ' read from a picture, so with no name' : '',
+     on(inPart) > 0 ? 'Some were folded away in ' + count(on(inPart), 'picture') : '',
+--- a/find/src/marks.ts
++++ b/find/src/marks.ts
+@@ -1,6 +1,6 @@
+ import { isHelpSite, readAddress, type DayView, type FindInput, type Mark, type PageWords } from '@leftajar/contract';
+ import { momentsOf, pageKey, type Moment } from './day.ts';
+-import { copied } from './messages.ts';
++import { copied, mostAtOnce } from './messages.ts';
+ import { listedWords } from './text.ts';
+ 
+ const hostOf = (url: string): string | null => {
+@@ -41,5 +41,6 @@
+   return {
+     names: new Set(sights.flatMap(copied).flatMap((m) => (m.author?.trim() ? [m.author.trim()] : []))),
+     sites: new Set(sights.flatMap((s) => hostOf(s.page.url) ?? [])),
++    messages: mostAtOnce(sights),
+   };
+ }
+--- a/find/src/messages.ts
++++ b/find/src/messages.ts
+@@ -9,11 +9,18 @@
+ /** What the ranked list needs to know besides what is shown. */
+ export type Gathered = { found: PageMessages; /** Failed, or never sent. */ notRead: Sight[]; /** Read, but with replies folded away or too many to copy. */ inPart: Sight[] };
+ 
+-const panels = ({ words }: Sight): Panel[] => (words ? [words.comments, words.chat] : []);
++const panels = ({ words }: Pick<Sight, 'words'>): Panel[] => (words ? [words.comments, words.chat] : []);
+ /** The time is left out because the page rewrites it: "Today" becomes "Yesterday". */
+ const messageKey = (m: Posted): string => JSON.stringify([m.kind, m.author, m.text]);
+ /** Every message copied from this page at that moment. */
+-export const copied = (sight: Sight): Posted[] => panels(sight).flatMap((p) => (p.state === 'read' ? p.messages : []));
++export const copied = (sight: Pick<Sight, 'words'>): Posted[] => panels(sight).flatMap((p) => (p.state === 'read' ? p.messages : []));
++const messageOn = (page: Sight['page'], m: Posted): string => pageKey(page) + ' ' + messageKey(m);
++/** How many of each message were on show at once, at most. A second one the same is a new message, not an old one. */
++export function mostAtOnce(sights: readonly Pick<Sight, 'page' | 'words'>[]): Map<string, number> {
++  const most = new Map<string, number>();
++  for (const sight of sights) for (const [key, same] of Map.groupBy(copied(sight), (m) => messageOn(sight.page, m))) most.set(key, Math.max(most.get(key) ?? 0, same.length));
++  return most;
++}
+ 
+ /**
+  * The picture is read for messages unless the page said for certain what was showing. "Shut" is not certain: if Google renames
+@@ -31,11 +38,11 @@
+ }
+ 
+ /** Every message seen, by page, in the order it was first seen. A person reads them: nothing is left out for looking harmless. */
+-export function gatherMessages(moments: readonly Moment[], pictures: Pictures): Gathered[] {
++export function gatherMessages(moments: readonly Moment[], pictures: Pictures, before: ReadonlyMap<string, number> = new Map()): Gathered[] {
+   const pages = Map.groupBy(moments.flatMap((m) => m.sights), (s) => pageKey(s.page));
+   return [...pages.values()].flatMap((sights): Gathered[] => {
+     const notRead = sights.filter((s) => failed(s, pictures));
+-    const messages = [...Map.groupBy(sights, (s) => s.deviceId).values()].flatMap((mine) => messagesOn(mine, pictures))
++    const messages = [...Map.groupBy(sights, (s) => s.deviceId).values()].flatMap((mine) => messagesOn(mine, pictures, before))
+       .sort((a, b) => Date.parse(a.first) - Date.parse(b.first));
+     if (messages.length === 0 && notRead.length === 0) return [];
+     const inPart = sights.filter((s) => panels(s).some((p) => p.state === 'read' && p.cutShort));
+@@ -44,7 +51,7 @@
+ }
+ 
+ /** One page on one laptop. */
+-function messagesOn(sights: readonly Sight[], pictures: Pictures): FoundMessage[] {
++function messagesOn(sights: readonly Sight[], pictures: Pictures, before: ReadonlyMap<string, number>): FoundMessage[] {
+   const page = new Map<string, FromPage>();
+   const picture = new Map<string, FromPicture>();
+   const start = ({ deviceId, pictureId, at }: Sight) => ({ deviceId, pictureIds: [pictureId], first: at, last: at });
+@@ -77,6 +84,7 @@
+       picture.set(key, row);
+     }
+   }
++  for (const row of page.values()) if (row.copies <= (before.get(messageOn(sights[0]!.page, row.message)) ?? 0)) row.seenBefore = true;
+   const known = new Set([...page.values()].map((row) => plainWords(row.message.text).join(' ')));
+   return [...page.values(), ...[...picture].filter(([key]) => !known.has(key)).map(([, row]) => row)];
+ }
+--- a/find/test/find.test.ts
++++ b/find/test/find.test.ts
+@@ -90,7 +90,43 @@
+     const line = (text: string, y: number, x = 972) => ({ text, x, y, width: 100, height: 10 });
+     expect(linesUnderATime([line('Hideout, 6.00', 10), line('For chewing', 30), line('4.15pm', 90), line('see you', 110)])).toEqual(['see you']);
+     expect(linesUnderATime([line('Milo', 136), line('16:40 Today', 155), line('we made a new', 172), line('group today', 190), line('Ada', 236), line('16:41 Today', 255), line('ok', 272)])).toEqual(['we made a new group today', 'ok']);
++  });
++});
++
++describe('new messages and old ones', () => {
++  const school = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'];
++  const old = Array.from({ length: 8 }, (_, n) => say('old comment ' + n));
++  const away = say('go away');
++  // One new comment each school day, and "go away" on Tuesday and again on Friday.
++  const added = [[say('new 1')], [say('new 2'), away], [say('new 3')], [say('new 4')], [say('new 5'), away], [say('new 6')]];
++  const day = (date: string, page: Page, messages: Posted[], more: Partial<FindInput> = {}) =>
++    dayOf([{ at: date + 'T16:00:00Z', show: [{ id: 'p-' + date, page, words: { comments: read(messages), chat: shut } }] }], more);
++  const counts = (found: ReturnType<typeof find>) => {
++    const all = found.messages.flatMap((p) => p.messages);
++    return [all.length, all.filter((m) => !(m.from === 'page' && m.seenBefore)).length];
++  };
++  test('a week on one document: every message is listed, and only the new ones count as new', () => {
++    const earlier: FindInput[] = [];
++    const seen = school.map((date, n) => {
++      const messages = [...old, ...added.slice(0, n + 1).flat()];
++      const found = find(day(date, rivers, messages, { before: seenBefore(earlier) }));
++      earlier.push(day(date, rivers, messages));
++      return counts(found);
++    });
++    expect(seen).toEqual([[9, 9], [11, 2], [12, 1], [13, 1], [14, 2], [15, 1]]);
+   });
++  test('the same words on another document are new, and with nothing to compare nothing is called old', () => {
++    const before = seenBefore([day(school[0]!, rivers, [unkind])]);
++    expect(counts(find(day(school[1]!, google('b', 'Second'), [unkind], { before })))).toEqual([1, 1]);
++    expect(counts(find(day(school[1]!, rivers, [unkind], { before })))).toEqual([1, 0]);
++    expect(counts(find(day(school[1]!, rivers, [unkind, unkind], { before })))).toEqual([1, 1]);
++    expect(counts(find(day(school[1]!, rivers, [unkind])))).toEqual([1, 1]);
++  });
++  test('the row says how many are new', () => {
++    const before = seenBefore([day(school[0]!, rivers, [unkind])]);
++    const why = (messages: Posted[]) => find(day(school[1]!, rivers, messages, { before })).toLookAt[0]!.why.split('. ')[0];
++    expect([why([unkind]), why([unkind, reply]), why([reply])]).toEqual(['1 message on “Rivers project”, none of them new', '2 messages on “Rivers project”, 1 of them new', '1 message on “Rivers project”']);
++  });
+ });
+ 
+ describe('marks only point', () => {
+--- a/parent/src/look.ts
++++ b/parent/src/look.ts
+@@ -14,14 +14,15 @@
+ 
+ export function drawLook(day: DayView, notes: DayNotes, { owner, showRest }: Options): Html | false {
+   if (notes.toLookAt.length === 0 && notes.messages.length === 0 && !notes.searches?.length) return false;
+-  const [first, rest] = [notes.toLookAt.filter((r) => r.kind !== 'the-rest'), notes.toLookAt.filter((r) => r.kind === 'the-rest')];
++  const [people, first, rest] = [notes.toLookAt.filter((r) => r.kind === 'flag' || r.kind === 'messages'), notes.toLookAt.filter((r) => !['flag', 'messages', 'the-rest'].includes(r.kind)), notes.toLookAt.filter((r) => r.kind === 'the-rest')];
+   const zone = day.timeZone;
+   return html`<section class="look" aria-label="To look at"><h3>To look at</h3>
+     <p class="soft">${readingWords(notes.reading)}</p>
++    ${people.length > 0 && html`<ul>${people.map((row, i) => drawRow(row, day, owner, i))}</ul>`}
++    ${notes.messages.length > 0 && html`<h3>Every message</h3>${notes.messages.map((page) => drawPage(page, notes, day, owner))}`}
+     ${first.length > 0 && html`<ul>${first.map((row, i) => drawRow(row, day, owner, i))}</ul>`}
+     ${notes.notShown.map(({ kind, rows }) => html`<p class="soft">${kindTitles[kind]}: ${rows} more, not shown here. They are in the pictures below.</p>`)}
+     ${rest.length > 0 && (showRest ? html`<ul>${rest.map((row, i) => drawRow(row, day, owner, i))}</ul>` : html`<button class="quiet wide" data-do="look-rest" data-owner="${owner}">Show ${count(rest.length, 'more page')}</button>`)}
+-    ${notes.messages.length > 0 && html`<h3>Every message</h3>${notes.messages.map((page) => drawPage(page, notes, day, owner))}`}
+     ${(notes.searches ?? []).map((s) => html`<p class="searched">${s.by} searched for “${s.words}” at ${clockAt(s.at, zone)}.</p>`)}</section>`;
+ }
+ 
+@@ -51,9 +52,12 @@
+ }
+ 
+ function drawPage({ page, messages, notRead }: DayNotes['messages'][number], notes: DayNotes, day: DayView, owner: string): Html {
++  const isOld = (m: Found): boolean => m.from === 'page' && m.seenBefore === true;
++  const [fresh, old] = [messages.filter((m) => !isOld(m)), messages.filter(isOld)];
+   return html`<div class="messages" data-key="${page.url + page.title}"><h4>${page.title || siteOf(page.url)}</h4>
+     ${notRead > 0 && html`<p class="not-read">Not read in ${count(notRead, 'picture')}, so there may be more. Look at them.</p>`}
+-    ${messages.length > 0 && html`<ol>${messages.map((m) => drawMessage(m, notes, day, owner))}</ol>`}</div>`;
++    ${fresh.length > 0 && html`<ol>${fresh.map((m) => drawMessage(m, notes, day, owner))}</ol>`}
++    ${old.length > 0 && html`<p class="soft">Also there on an earlier day</p><ol>${old.map((m) => drawMessage(m, notes, day, owner))}</ol>`}</div>`;
+ }
+ 
+ const messageKinds = { comment: 'Comment', reply: 'Reply', suggestion: 'Suggested change', chat: 'Chat' };
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -523,6 +523,23 @@
+   await page.locator('dialog.viewer[open], dialog[open]').getByText('Rivers project - Google Docs').first().waitFor();
+   assert.deepEqual(home.said.filter((s) => s.name === 'saveWords' || s.name === 'search'), []);
+ });
++/** The same day, with one of the two comments already on the document the day before. */
++function withOldMessage(home: Pretend): void {
++  withMessages(home);
++  const old = home.kids['juniper']!.found!.messages!.flatMap((p) => p.messages).find((m) => m.from === 'page' && m.message.author === 'Linden Example');
++  assert.ok(old && old.from === 'page');
++  old.seenBefore = true;
++}
++for (const childs of [false, true]) await check((childs ? 'the child is shown' : 'a parent is shown') + ' the words near the top, new ones first and old ones labelled', { child: childs, before: (h) => { withOldMessage(h); } }, async (page) => {
++  const look = page.getByRole('region', { name: 'To look at' });
++  await look.getByText('your part is rubbish, go away', { exact: true }).waitFor();
++  const said = await look.innerText();
++  const where = (words: string): number => { const at = said.indexOf(words); assert.ok(at >= 0, 'not on the page: ' + words); return at; };
++  const other = Math.min(...['Marked for school', 'Not marked', 'Picked by chance'].map((words) => said.indexOf(words)).filter((at) => at >= 0));
++  assert.ok(where('<b>that is not kind</b>') < where('Also there on an earlier day'), 'the new message is after the old label');
++  assert.ok(where('Also there on an earlier day') < where('your part is rubbish, go away'), 'the old message is not under its label');
++  assert.ok(Number.isFinite(other) && where('your part is rubbish, go away') < other, 'the words are under the other rows');
++});
+ await check('search is not offered until it is turned on', {}, async (page) => { assert.equal(await page.getByRole('button', { name: /^Search/ }).count(), 0); });
+ await check('a parent searches, is told the child will see it, and it is there', { before: (h) => { h.maySearch = true; } }, async (page, home) => {
+   await button(page, "Search Juniper's days").click();
+--- a/server/src/control/notes.ts
++++ b/server/src/control/notes.ts
+@@ -1,4 +1,5 @@
+ import type { Caller, DayNotes, DayView, FindInput, Found, Minute, Page, PageWords } from '@leftajar/contract';
++import { mostAtOnce } from '@leftajar/find';
+ import { answersBetween, correctionsBetween } from './answers.ts';
+ import { claimsBetween } from './claims.ts';
+ import { countedBetween } from './counted.ts';
+@@ -54,5 +55,7 @@
+   const minutes = rows.map((r) => JSON.parse(core.seal.open(r.sealed, aboutMinute(r.laptop_id, r.id)).toString()) as Omit<Minute, 'id'>);
+   const names = words.flatMap((w) => [w.comments, w.chat]).flatMap((p) => (p.state === 'read' ? p.messages : [])).flatMap((m) => (m.author === null ? [] : [m.author]));
+   const sites = minutes.flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [new URL(w.page.url).hostname.replace(/^www\./, '')] : []));
+-  return { names: new Set(names), sites: new Set(sites) };
++  const wordsOf = new Map(words.map((w) => [w.pictureId, w]));
++  const sights = minutes.flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [{ page: w.page, words: wordsOf.get(w.picture.id) ?? null }] : []));
++  return { names: new Set(names), sites: new Set(sites), messages: mostAtOnce(sights) };
+ }
+--- a/server/test/control/notes.test.ts
++++ b/server/test/control/notes.test.ts
+@@ -1,5 +1,6 @@
+ import { join } from 'node:path';
+ import type { FindInput, PageWords } from '@leftajar/contract';
++import { findInDay } from '@leftajar/find';
+ import { expect, test } from 'vitest';
+ import { notLookedAt } from '../../src/control/notes.ts';
+ import { openDatabase } from '../../src/db.ts';
+@@ -45,11 +46,24 @@
+   await blue.call('sendPageWords', { pages: [words('p2')] });
+   const notes = await alex.call('notes', { childId: 'juniper', localDate: null });
+   expect(notes.reading).toEqual(nothingFound.reading);
+-  expect(given.map((g) => g.before)).toEqual([null, { names: new Set(['Before']), sites: new Set(['atlas.example']) }]);
++  expect(given.map((g) => g.before)).toEqual([null, { names: new Set(['Before']), sites: new Set(['atlas.example']), messages: new Map([['https://www.atlas.example/ ["comment","Before","You can colour the lava"]', 1]]) }]);
+   expect(given[1]).toMatchObject({ reading: true, pages: [words('p2')], rules: { version: 1 }, day: { localDate: '2026-12-09' } });
+   expect(asked).toEqual([['p1'], ['p2']]);
+ });
+ 
++test('a message that was on the page on an earlier day is called old, and only that one', async () => {
++  const { alex, blue, clock } = await ready({ findInDay });
++  const doc = 'https://docs.google.com/document/d/castles/edit';
++  const both: PageWords = { pictureId: 'p2', chat: { state: 'shut' }, comments: { state: 'read', cutShort: false, messages: ['You can colour the lava', 'go away'].map((text) => ({ kind: 'comment', author: 'Linden Example', timeShown: '4:12 PM Today', text })) } };
++  await blue.call('sendMinute', pictured(start - minute, doc, 'Castles', 'p1'));
++  await blue.call('sendPageWords', { pages: [words('p1')] });
++  clock.now = start + day;
++  await blue.call('sendMinute', pictured(clock.now - minute, doc, 'Castles', 'p2'));
++  await blue.call('sendPageWords', { pages: [both] });
++  const notes = await alex.call('notes', { childId: 'juniper', localDate: null });
++  expect(notes.messages[0]!.messages.map((m) => m.from === 'page' && [m.message.text, m.seenBefore ?? false])).toEqual([['You can colour the lava', true], ['go away', false]]);
++});
++
+ test('words for a picture we do not hold are dropped without complaint, and a second copy changes nothing', async () => {
+   const given: FindInput[] = [];
+   const { blue, laptop, dataDir } = await ready({ findInDay: (input) => { given.push(input); return nothingFound; } });

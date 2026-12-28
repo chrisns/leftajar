@@ -1,0 +1,105 @@
+--- a/extension/src/update.ts
++++ b/extension/src/update.ts
+@@ -24,6 +24,7 @@
+   const status = await within(chrome.runtime.requestUpdateCheck(), answerMs).then((r) => r.status, (error: unknown) => { problem('Asking Chrome for an update: ' + words(error)); return null; });
+   await remember({ updateAsked: { version: newest, at: now, answer: status } });
+   if (status === 'no_update') problem('The server has version ' + newest + ' but Chrome found no update.');
++  if (status === 'throttled') problem('The server has version ' + newest + ' but Chrome looked not long ago and will not look again yet. That can take about 5 hours.');
+ }
+ 
+ export async function updateArrived(version: string, now: number): Promise<void> {
+--- a/extension/test/update.test.ts
++++ b/extension/test/update.test.ts
+@@ -27,6 +27,19 @@
+   expect(l.chrome.updateChecks).toHaveLength(7);
+ });
+ 
++it('leaves one note for each version while Chrome will not look yet', async () => {
++  const l = await new Laptop().joined();
++  const notes = (version: string) => l.saved.problems.filter((p) => p.what.includes(version)).map((p) => p.what);
++  l.server.newestVersion = '0.1.1';
++  l.chrome.updateAnswer = 'throttled';
++  await l.pass(2 * hour + 5, { kill: true });
++  expect(l.chrome.updateChecks).toHaveLength(3);
++  expect(notes('0.1.1')).toEqual(['The server has version 0.1.1 but Chrome looked not long ago and will not look again yet. That can take about 5 hours.']);
++  l.server.newestVersion = '0.1.2';
++  await l.pass(2);
++  expect([notes('0.1.1').length, notes('0.1.2').length]).toEqual([1, 1]);
++});
++
+ it('goes on sending pictures when Chrome never answers about an update', async () => {
+   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+   onTestFinished(() => { vi.useRealTimers(); });
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -150,7 +150,8 @@
+ /** Every day comes with the household's. Before the first arrives, the phone's own will do. */
+ const zoneOf = ({ days }: State): string => [...days.values()][0]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+ 
+-function home(state: State): Html {
++/** The whole page once signed in. Exported for its test. */
++export function home(state: State): Html {
+   const { overview, days, lost, moving } = state;
+   const now = Date.parse(overview.serverTime) + performance.now() - state.fetched;
+   const zone = zoneOf(state);
+@@ -194,6 +195,6 @@
+     ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+-      <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
++      <dt>Version</dt><dd>${version}${newestVersion && (old ? `, not the newest (${newestVersion}). Once this laptop is offered it, Chrome can take about 5 hours to fetch it. Signing out and in can be quicker.` : ', the newest')}</dd>
+       ${/* The minute just taken is always still queued when a laptop reports, so one means it is up to date. */ waiting > 1 && html`<dt>Still to arrive</dt><dd>${count(waiting, 'minute')} of pictures</dd>`}</dl></div>`;
+ }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -112,7 +112,7 @@
+   }
+   await page.getByRole('region', { name: 'Juniper now' }).getByText('Last heard from just now').waitFor();
+   await page.getByRole('region', { name: 'Rowan now' }).getByText('Last heard from 36 min ago').waitFor();
+-  await page.getByText('0.0.9, 0.1.0 is on its way').waitFor();
++  await page.getByText('0.0.9, not the newest (0.1.0)').waitFor();
+   await page.getByText('3 minutes of pictures').waitFor();
+   await audit(page);
+   await shot(page, 'home-phone');
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -1,6 +1,7 @@
+ import { expect, test } from 'vitest';
+ import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
++import { home as drawHome } from '../src/parent-page.ts';
+ import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
+ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
+ import { desktop } from '../src/viewer.ts';
+@@ -72,6 +73,20 @@
+   const text = [drawKey().text, drawDay(day(...home.days.rowan![today]!), { owner: 'x', showAll: true }).text, ...reasons.flatMap((r) => Object.values(gapWords(r)))].join(' ').replace(/<[^>]*>/g, ' ');
+   expect(text).not.toMatch(/screenshot|heartbeat|device|queue|upload|capture|monitor|session|extension/i);
+   expect([...text].filter((c) => [0x2013, 0x2014].includes(c.codePointAt(0)!))).toEqual([]);
++});
++test('a laptop that is behind says how long Chrome can take, and one that is not says nothing of it', () => {
++  const { overview } = pretendHousehold();
++  const version = (running: string, newestVersion: string | null): string | undefined => {
++    const [child] = overview.children;
++    const children = [{ ...child!, laptops: [{ ...child!.laptops[0]!, version: running }] }];
++    const { text } = drawHome({ overview: { ...overview, newestVersion, children }, fetched: performance.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, moving: false });
++    return /<dt>Version<\/dt><dd>(.*?)<\/dd>/.exec(text)?.[1];
++  };
++  // True before a parent has promoted the version to this child as well: the page is told only the newest that anyone has.
++  expect(version('0.1.0', '0.1.1')).toBe('0.1.0, not the newest (0.1.1). Once this laptop is offered it, Chrome can take about 5 hours to fetch it. Signing out and in can be quicker.');
++  expect(version('0.1.1', '0.1.1')).toBe('0.1.1, the newest');
++  expect(version('0.1.2', '0.1.1')).toBe('0.1.2, the newest');
++  expect(version('0.1.0', null)).toBe('0.1.0');
+ });
+ test('a title is only ever words', () => {
+   const [one] = minutes('10:00', 1, ['doc']);
+--- a/proof/scripts/prove.ts
++++ b/proof/scripts/prove.ts
+@@ -232,7 +232,7 @@
+   cpSync(releases.of('0.1.1'), live, { recursive: true });
+   await step('a new release needs no restart: the laptop is told, and asks Chrome', async () => {
+     await phone.reload();
+-    await phone.getByText('0.1.0, 0.1.1 is on its way').waitFor();
++    await phone.getByText('0.1.0, not the newest (0.1.1)').waitFor();
+     await nextMinute();
+     const asked = await until('Chrome answers', 30, () => onLaptop(async () => {
+       const { updateAsked } = await chrome.storage.session.get('updateAsked') as { updateAsked?: { version: string; answer?: string | null } };

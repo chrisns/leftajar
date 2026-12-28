@@ -1,0 +1,214 @@
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/messages.ts T17_3/extension/src/enforce/messages.ts
+--- base/extension/src/enforce/messages.ts	2026-12-22
++++ T17_3/extension/src/enforce/messages.ts	2026-12-23
+@@ -4,7 +4,7 @@
+ export type Cover = { title: string; body: string; ask: 'time' | 'site' | null; buttons: Button[]; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
+ /** The small strip in the corner of a page that could be either, or that uses fun time. */
+ export type Strip = { time: string; buttons: Button[]; claim: { button: Button; words: string | null } | null };
+-export type Say = { id: string; text: string };
++export type Say = { id: string; text: string; /** Nobody seems to be there: stays until somebody moves. */ wait?: boolean };
+ 
+ /** From the worker to our script in a web page. The whole of it each time, so a lost one mends itself. */
+ export type ForPage = {
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/page/corner.ts T17_3/extension/src/enforce/page/corner.ts
+--- base/extension/src/enforce/page/corner.ts	2026-12-22
++++ T17_3/extension/src/enforce/page/corner.ts	2026-12-23
+@@ -2,6 +2,17 @@
+ import { box, button, buttonWords, el, statusLine } from './box.ts';
+ 
+ const noteMs = 12_000;
++const signsOfLife = ['pointermove', 'pointerdown', 'keydown', 'wheel'];
++/** Notes nobody was there to read. */
++const waiting = new Set<() => void>();
++/** Called before the curtain is made: on a covered page it keeps keys and taps from every listener that comes after its own. */
++export function watchForSomebody(signal: AbortSignal): void {
++  for (const type of signsOfLife) addEventListener(type, (event) => {
++    if (!event.isTrusted) return;
++    for (const moved of waiting) moved();
++    waiting.clear();
++  }, { capture: true, passive: true, signal });
++}
+ /** The small strip with the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
+ export class Corner {
+   #strip: { host: HTMLElement; key: string } | null = null;
+@@ -19,7 +30,7 @@
+   }
+ 
+   /** Each once. Takes no keys, taps or focus, so a game carries on under it. */
+-  say({ id, text }: Say): void {
++  say({ id, text, wait }: Say): void {
+     if (this.#said.has(id) || !text) return;
+     this.#said.add(id);
+     const { host, root } = box('leftajar-note', `inset:${1 + this.#notes.size * 5}rem auto auto 50%;transform:translateX(-50%);max-width:34rem;padding:.8rem 1.4rem;border-radius:.8rem;background:#1f2933;color:#fff;font-size:22px;pointer-events:none;box-shadow:0 2px 12px #0008`);
+@@ -29,7 +40,8 @@
+     document.documentElement.append(host);
+     host.showPopover();
+     this.#notes.set(id, host);
+-    setTimeout(() => { host.remove(); this.#notes.delete(id); }, noteMs);
++    const go = (): void => { setTimeout(() => { host.remove(); this.#notes.delete(id); }, noteMs); };
++    if (wait) waiting.add(go); else go();
+   }
+   /** More time brings a warning back: these are still to come. */
+   forget(ids: readonly string[]): void { for (const id of ids) this.#said.delete(id); }
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/page/main.ts T17_3/extension/src/enforce/page/main.ts
+--- base/extension/src/enforce/page/main.ts	2026-12-22
++++ T17_3/extension/src/enforce/page/main.ts	2026-12-23
+@@ -4,7 +4,7 @@
+ import { isOddPath } from '../odd.ts';
+ import { keepToOurselves } from './box.ts';
+ import { Curtain } from './curtain.ts';
+-import { Corner } from './corner.ts';
++import { Corner, watchForSomebody } from './corner.ts';
+ import { Typed } from './typed.ts';
+ 
+ // Runs in every web page, before the page does. It reads nothing but whether a box somebody typed in still holds words, and
+@@ -33,6 +33,7 @@
+   ]);
+   const act = (what: Exclude<FromPage['do'], { what: 'hello' | 'here' }>): Promise<string> => ask(what).then(String);
+   keepToOurselves(signal); // first of all, and before we listen for typing ourselves: words to us are not work on the page
++  watchForSomebody(signal); // before the curtain, which would keep a key or a tap from us
+   const curtain = new Curtain(typed, act, signal);
+   const corner = new Corner(act, signal);
+ 
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/src/enforce/worker.ts T17_3/extension/src/enforce/worker.ts
+--- base/extension/src/enforce/worker.ts	2026-12-22
++++ T17_3/extension/src/enforce/worker.ts	2026-12-23
+@@ -119,7 +119,8 @@
+     await s.save(); // before anything that waits for a page
+ 
+     await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => { data.trouble = 'Chrome would not take the list of sites: ' + plain(error); });
+-    const say = judge.rules ? warnings(s, judge, seen, judged, now) : new Map<number, Say[]>();
++    const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
++    const say = judge.rules ? warnings(s, judge, seen, judged, now, nobody) : new Map<number, Say[]>();
+     const orders = new Map(seen.tabs.map((tab) => {
+       const j = judged.get(tab.id)!;
+       const until = noticeFor(data, tab, j, now, passed);
+@@ -158,7 +159,15 @@
+     if (key !== front.key) front = { key, since: now };
+   }
+ 
+-  function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number): Map<number, Say[]> {
++  /** Fifteen seconds is the least Chrome will measure. It calls a film or a controller idle, and we do not. */
++  async function somebodyThere(seen: Seen): Promise<boolean> {
++    const hands = await chrome.idle.queryState(15);
++    return hands === 'active' || (hands === 'idle' && seen.tabs.some((t) => t.showing && t.busy));
++  }
++  /** Is the child waiting for this one? News of anything else may go unread. */
++  const waitedFor = (id: string, orders: State['data']['orders']): boolean =>
++    id.startsWith('ask-') || orders.some((o) => 'order-' + o.id === id && (o.what.kind === 'give' || o.what.kind === 'open-site'));
++  function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number, nobody: boolean): Map<number, Say[]> {
+     const showing = seen.tabs.filter((t) => (t.showing || t.busy) && !judged.get(t.id)!.shut);
+     const say = new Map<number, Say[]>();
+     // The one that stops soonest speaks for all: what is left is shared.
+@@ -172,7 +181,7 @@
+       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
+       if (due) for (const t of showing) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
+     }
+-    const fresh = data.news.filter((n) => !n.said).map(({ id, text }) => ({ id, text }));
++    const fresh = data.news.filter((n) => !n.said).map(({ id, text }) => ({ id, text, wait: nobody && waitedFor(id, data.orders) }));
+     // On a covered page as well: "15 more minutes" is good news there.
+     for (const t of seen.tabs.filter((one) => one.showing)) if (fresh.length > 0) say.set(t.id, [...(say.get(t.id) ?? []), ...fresh]);
+     return say;
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/test/enforce/corner.test.ts T17_3/extension/test/enforce/corner.test.ts
+--- base/extension/test/enforce/corner.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ T17_3/extension/test/enforce/corner.test.ts	2026-12-23
+@@ -0,0 +1,48 @@
++import { afterEach, beforeEach, expect, test, vi } from 'vitest';
++import { Corner, watchForSomebody } from '../../src/enforce/page/corner.ts';
++
++// Only how long a note stays. What it looks like, and what the curtain swallows, needs a real browser.
++const { up } = vi.hoisted(() => ({ up: new Set<string>() }));
++vi.mock('../../src/enforce/page/box.ts', () => ({
++  ourNotes: new WeakSet(), // T17.2 marks its notes so that they may lie on the cover
++  box: () => {
++    let text = '';
++    const host = { remove: () => { up.delete(text); }, showPopover: () => undefined, hidePopover: () => undefined };
++    return { host, root: { append: (line: { textContent: string }) => { text = line.textContent; up.add(text); } } };
++  },
++  el: (_tag: string, textContent: string) => ({ textContent, setAttribute: () => undefined }),
++}));
++let heard: [string, (event: { isTrusted: boolean }) => void][] = [];
++const does = (type: string, isTrusted = true): void => { for (const [t, listener] of heard) if (t === type) listener({ isTrusted }); };
++const corner = (): Corner => {
++  const { signal } = new AbortController();
++  watchForSomebody(signal);
++  return new Corner(async () => '', signal);
++};
++beforeEach(() => {
++  vi.useFakeTimers();
++  up.clear();
++  heard = [];
++  vi.stubGlobal('addEventListener', (type: string, listener: (event: { isTrusted: boolean }) => void) => { heard.push([type, listener]); });
++  vi.stubGlobal('document', { addEventListener: () => undefined, documentElement: { append: () => undefined } });
++});
++afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
++
++test('a note goes after 12 seconds', () => {
++  corner().say({ id: 'a', text: 'Alex said no.' });
++  vi.advanceTimersByTime(12_000);
++  expect([...up]).toEqual([]);
++});
++test('a note that waits stays until somebody moves, and then has its 12 seconds', () => {
++  corner().say({ id: 'a', text: 'Alex said no.', wait: true });
++  vi.advanceTimersByTime(60 * 60_000);
++  does('pointermove', false); // the page's own make-believe is not somebody
++  vi.advanceTimersByTime(12_000);
++  expect([...up]).toEqual(['Alex said no.']);
++  does('keydown');
++  vi.advanceTimersByTime(11_000);
++  does('keydown'); // moving again does not start the 12 seconds again
++  expect([...up]).toEqual(['Alex said no.']);
++  vi.advanceTimersByTime(1000);
++  expect([...up]).toEqual([]);
++});
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/test/enforce/fake-chrome.ts T17_3/extension/test/enforce/fake-chrome.ts
+--- base/extension/test/enforce/fake-chrome.ts	2026-12-22
++++ T17_3/extension/test/enforce/fake-chrome.ts	2026-12-23
+@@ -11,7 +11,7 @@
+   /** Can hold our script, and has it. */
+   canHold: boolean; script: boolean; typed: boolean;
+   /** Everything our worker told it. */
+-  heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
++  heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string; wait?: boolean }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
+ };
+ export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
+ type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
+diff --color -ruN -x node_modules -x dist -x build -x out -x *.orig -x *.rej base/extension/test/enforce/home.test.ts T17_3/extension/test/enforce/home.test.ts
+--- base/extension/test/enforce/home.test.ts	2026-12-22
++++ T17_3/extension/test/enforce/home.test.ts	2026-12-23
+@@ -83,6 +83,35 @@
+   laptop.chrome.go(tab, hamsters);
+   expect(tab.url).toBe(hamsters);
+ });
++test('an answer waits on the page for a child who has gone to look for somebody, but not over a film', async () => {
++  const { laptop, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  const waits: unknown[] = [];
++  for (const [idle, playing] of [['active', false], ['idle', false], ['idle', true], ['locked', true]] as const) {
++    laptop.chrome.idle = idle;
++    tab.page.playing = playing;
++    await laptop.act({ what: 'ask', for: 'time', words: null }, tab);
++    const { ask } = (await control()).asks.find((a) => a.answer === null)!;
++    await alex('answerAsk', { askId: ask.id, says: 'no', note: 'Tea is ready', minutes: null, open: null });
++    await laptop.pass(60);
++    waits.push(tab.page.heard.flatMap((h) => h.say ?? []).find((s) => s.id === 'ask-' + ask.id)?.wait);
++  }
++  expect(waits).toEqual([false, true, false, true]);
++});
++test('minutes given and a site opened are waited for too, and news of what was taken is not', async () => {
++  const { laptop, alex } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  laptop.chrome.idle = 'idle';
++  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 15 } });
++  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 30, forMinutes: 30 } });
++  await laptop.pass(60);
++  const heard = tab.page.heard.flatMap((h) => h.say ?? []);
++  expect(['order-give', 'order-stop'].map((id) => heard.find((s) => s.id === id)?.wait)).toEqual([true, false]);
++});
+ test('what was said about homework reaches home, and grows there', async () => {
+   const { laptop, alex, place } = await joined();
+   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });

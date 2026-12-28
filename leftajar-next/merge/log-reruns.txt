@@ -1,0 +1,7 @@
+=== npm run evening, minute 0
+=== exit 1, minute 0
+=== 0.2 prove.ts, minute 0
+=== exit 0, minute 8
+=== 0.3 prove.ts, minute 8
+=== exit 0, minute 16
+ALLDONE

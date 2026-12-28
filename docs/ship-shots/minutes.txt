@@ -1,0 +1,156 @@
+Times are h:mm:ss from the start of the run.
+Purple laptop, from the server. * is the front window.
++0:03:14  NOT PICTURED | Rivers homework
++0:04:03  Rocket game* | Rivers homework
++0:05:03  Rocket game* | Rivers homework
++0:06:03  Rocket game* | Rivers homework
++0:07:03  Rocket game* | Rivers homework
++0:08:03  Rocket game* | Rivers homework
++0:09:03  Rocket game* | Rivers homework
++0:10:03  Rocket game* | Rivers homework
++0:11:03  Rocket game* | Rivers homework
++0:12:03  Rocket game* | Rivers homework
++0:13:03  Rocket game* | Rivers homework
++0:14:03  Rocket game* | Rivers homework
++0:15:03  Rocket game* | Rivers homework
++0:16:03  Rocket game* | Rivers homework
++0:17:03  Rocket game* | Rivers homework
++0:18:03  Rocket game* | Rivers homework
++0:19:03  Rocket game* | Rivers homework
++0:20:03  Rocket game* | Rivers homework
++0:21:03  Rocket game* | Rivers homework
++0:22:03  Rocket game* | Rivers homework
++0:23:03  Rocket game* | Rivers homework
++0:24:03  Rocket game* | Rivers homework
++0:25:03  Rocket game* | Rivers homework
++0:26:03  Rocket game* | Rivers homework
++0:27:03  Rocket game* | Rivers homework
++0:28:03  NOT PICTURED | Rivers homework
++0:29:03  NOT PICTURED | Rivers homework
++0:30:03  Rocket game* | Rivers homework
++0:31:03  NOT PICTURED | Rivers homework
++0:32:03  NOT PICTURED | Rivers homework
++0:33:03  NOT PICTURED | Rivers homework
++0:34:03  Volcano film* | Rivers homework
++0:35:03  Volcano film* | Rivers homework
++0:36:03  Volcano film* | Rivers homework
++0:37:03  Volcano film* | Rivers homework
++0:38:03  Volcano film* | Rivers homework
++0:39:03  Volcano film* | Rivers homework
++0:40:03  Volcano film* | Rivers homework
++0:41:03  Volcano film* | Rivers homework
++0:42:03  Volcano film* | Rivers homework
++0:43:03  Volcano film* | Rivers homework
++0:44:03  Volcano film* | Rivers homework
++0:45:03  Volcano film* | Rivers homework
++0:46:03  Volcano film* | Rivers homework
++0:47:03  Volcano film* | Rivers homework
++0:48:03  Volcano film* | Rivers homework
++0:49:03  Volcano film* | Rivers homework
++0:50:03  Rivers homework* | Volcano film
++0:51:03  Rivers homework* | Volcano film
++0:52:03  Rivers homework* | Volcano film
++0:53:03  Rivers homework* | Volcano film
++0:54:03  Rivers homework* | Volcano film
++0:55:03  Rivers homework* | Volcano film
++0:56:03  Rivers homework* | Volcano film
++0:57:03  Rivers homework* | Volcano film
++0:58:03  Rivers homework* | Volcano film
++0:59:03  Rivers homework* | Volcano film
++1:00:03  Rivers homework* | Volcano film
++1:01:03  Rivers homework* | Volcano film
++1:02:03  Rivers homework* | Volcano film
++1:03:03  Rivers homework* | Volcano film
++1:04:03  Rivers homework* | Volcano film
++1:05:03  Rivers homework* | Volcano film
++1:06:03  Rivers homework* | Volcano film
++1:07:03  Rivers homework* | Volcano film
++1:08:03  Rivers homework* | Volcano film
++1:09:03  Rivers homework* | Volcano film
++1:10:03  Rivers homework* | Volcano film
++1:11:03  Rivers homework* | Volcano film
++1:12:03  Rivers homework* | Volcano film
++1:13:03  Rivers homework* | Volcano film
++1:14:03  Rivers homework* | Volcano film
++1:15:03  Rivers homework* | Volcano film
++1:16:03  Rivers homework* | Volcano film
++1:17:03  Rivers homework* | Volcano film
++1:18:03  Rivers homework* | Volcano film
++1:19:03  Rivers homework* | Volcano film
++1:20:03  Rivers homework* | Volcano film
++1:21:03  Rivers homework* | Volcano film
++1:22:03  Rivers homework* | Volcano film
++1:23:03  Rivers homework* | Volcano film
++1:24:03  Rivers homework* | Volcano film
++1:25:03  Rivers homework* | Volcano film
++1:26:03  Rivers homework* | Volcano film
++1:27:03  Rivers homework* | Volcano film
++1:28:03  Rivers homework* | Volcano film
++1:29:03  Rivers homework* | Volcano film
++1:30:03  Rivers homework* | Volcano film
++1:31:03  Rivers homework* | Volcano film
++1:32:03  Rivers homework* | Volcano film
++1:33:03  Rivers homework* | Volcano film
++1:34:03  Rivers homework* | Volcano film
++1:35:03  Rivers homework* | Volcano film
++1:36:03  Rivers homework* | Volcano film
++1:37:03  Rivers homework* | Volcano film
++1:38:03  Rivers homework* | Volcano film
++1:39:03  Rivers homework* | Volcano film
++1:40:03  Rivers homework* | Volcano film
++1:41:03  Rivers homework* | Volcano film
++1:42:03  Rivers homework* | Volcano film
++1:43:03  GAP not-in-use to +1:46:03
++1:46:03  Rivers homework* | Volcano film
++1:47:03  Rivers homework* | Volcano film
++1:48:44  GAP not-in-use to +1:50:44
++1:50:44  Rivers homework [other app front]
++1:51:44  Rivers homework [other app front]
++1:52:44  Rivers homework [other app front]
++1:53:44  Rivers homework [other app front]
++1:54:44  Rivers homework [other app front]
++1:55:44  Rivers homework [other app front]
++1:56:44  Rivers homework [other app front]
++1:57:44  Rivers homework [other app front]
++1:58:44  Rivers homework [other app front]
++1:59:44  Rivers homework [other app front]
++2:00:44  Rivers homework*
++2:01:44  GAP not-in-use to +2:05:08
++2:05:08  Rivers homework*
++2:05:44  GAP failed to +2:09:44
++2:09:44  GAP no-word to +2:16:36
++2:16:36  GAP not-in-use to +2:17:36
++2:17:44  GAP other-app to +2:18:44
++2:18:44  GAP not-pictured to +2:20:44
++2:20:44  Rivers homework*
+
+Blue laptop (joined with a typed address)
++0:00:00  GAP not-pictured to +0:01:00
++0:00:41  Rivers homework*
++0:01:41  Rivers homework*
++0:02:41  GAP no-word to +2:21:34
+
+My actions
++0:26:10 family server killed
++0:27:15 http://www.childline.org.uk/help
++0:28:19 http://login.example/start
++0:29:25 http://game.example/levels
++0:32:13 family server started
++0:33:20 http://film.example/volcano
++0:33:32 last input: play clicked
++0:38:28 published 0.1.1 to rel-updates,rel-family (FAILED: the file was not moved)
++0:44:28 published 0.1.1 to rel-updates,rel-family  "version": "0.1.1", "version": "0.1.1",
++0:48:43 published 0.1.2 to rel-updates,rel-family  "version": "0.1.2", "version": "0.1.2",
++1:38:13 published 0.1.3 to rel-updates,rel-family  "version": "0.1.3", "version": "0.1.3",
++1:42:08 lock
++1:45:34 unlock
++1:47:07 published 0.1.4 to rel-updates  "version": "0.1.4",
++1:47:22 sign out
++1:48:34 signing in
++1:48:41 in
++1:50:31 published 0.1.5 to rel-updates  "version": "0.1.5",
++1:57:57 published 0.1.5 to rel-family  "version": "0.1.5",
++2:01:06 suspend asked
++2:07:07 tunnel back
++2:18:26 tunnel, pages and policy server back
++2:20:19 http://homework.example/after-reboot

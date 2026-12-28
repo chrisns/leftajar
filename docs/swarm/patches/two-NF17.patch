@@ -1,0 +1,52 @@
+diff --color -ru -x node_modules -x dist base/find/scripts/browser.ts NF17/find/scripts/browser.ts
+--- a/find/scripts/browser.ts	2026-12-22
++++ b/find/scripts/browser.ts	2026-12-23
+@@ -105,10 +105,12 @@
+   console.log('\nComments in ' + documents.length + ' drawn documents: ' + right + ' exactly right, and ' + empty + ' open but empty, which we call shut. Wrong: ' + JSON.stringify(wrong));
+   console.log('Chat: ' + (documents.length - chats.length) + ' right. Not: ' + JSON.stringify(chats));
+   check('no draft was copied from any of them', leaked === 0, leaked);
+-  // measure.ts and find.test.ts use what the copier really said, not the answer sheet.
+-  writeFileSync(fixture('copied.json'), '{\n' + Object.entries(all).map(([name, words]) => JSON.stringify(name) + ':' + JSON.stringify(words)).join(',\n') + '\n}\n');
+   // Known: a panel under names nobody expects looks shut. The picture is then asked, which find.test.ts covers.
+   check('no panel was said to be read with messages missing', !wrong.concat(chats).some((w) => w.includes('said read')), wrong);
++  check('as many right as before: 23, and 17 open but empty', right === 23 && empty === 17, { right, empty });
++  // measure.ts and find.test.ts use what the copier really said, not the answer sheet. A run that failed must not replace it.
++  if (failed) console.log('copied.json was NOT saved.');
++  else writeFileSync(fixture('copied.json'), '{\n' + Object.entries(all).map(([name, words]) => JSON.stringify(name) + ':' + JSON.stringify(words)).join(',\n') + '\n}\n');
+   console.log('Chromium ' + (context.browser()?.version() ?? '') + ', ' + failed + ' failed');
+ } finally {
+   await context.close();
+diff --color -ru -x node_modules -x dist base/find/test/find.test.ts NF17/find/test/find.test.ts
+--- a/find/test/find.test.ts	2026-12-22
++++ b/find/test/find.test.ts	2026-12-23
+@@ -4,7 +4,7 @@
+ import { DayNotes, lookOrder, type Answer, type FindInput, type Flag, type Page, type Panel, type PictureWords, type Posted } from '@leftajar/contract';
+ import { findInDay, searchWords, seenBefore, suggestedWords } from '../src/index.ts';
+ import { linesUnderATime } from '../src/messages.ts';
+-import { listedWords } from '../src/text.ts';
++import { listedWords, plainWords } from '../src/text.ts';
+ import { at, claim, comments, copied, dayOf, evenings, eveningDay, fixture, lines, otherMessages, scenes, sessions, sessionDay, type Taken } from './made-up.ts';
+ 
+ const start = '2026-12-08T16:00:00Z';
+@@ -255,6 +255,21 @@
+     expect(found.messages[0]).toMatchObject({ notRead: 1, messages: s.visible.map((v) => ({ from: 'picture', line: v.text })) });
+     // With no reading, or a bad one, nothing would say so.
+     expect(find(dayOf([{ at: T(0), show: [{ id: s.picture, page: s.page, words: copied[s.picture]! }] }])).messages).toEqual([]);
++  });
++  test('messages listed exactly, out of those on show: copied from the page, and with copying failed', () => {
++    const same = (text: string): string => plainWords(text).join(' ');
++    const totals = (failed: boolean) => {
++      const count = { listed: 0, warned: 0, silent: 0 };
++      for (const s of scenes) {
++        const words = !failed ? copied[s.picture] ?? null : s.words ? { comments: unreadable, chat: unreadable } : null;
++        const pages = find(dayOf([{ at: T(0), show: [{ id: s.picture, page: s.page, words }] }], { pictures, words: list })).messages;
++        const got = pages.flatMap((p) => p.messages.map((m) => same(m.from === 'page' ? m.message.text : m.line)));
++        const warned = pages.some((p) => p.notRead > 0);
++        for (const v of s.visible) count[got.includes(same(v.text)) ? 'listed' : warned ? 'warned' : 'silent'] += 1;
++      }
++      return count;
++    };
++    expect([totals(false), totals(true)]).toEqual([{ listed: 76, warned: 5, silent: 17 }, { listed: 66, warned: 15, silent: 17 }]);
+   });
+   test('for school, or own interest: 18 sessions and 26 evenings', () => {
+     // Outside what the answer sheet calls fair. egypt-project only says less than it could; the others say something untrue, or nearly.

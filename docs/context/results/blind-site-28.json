@@ -1,0 +1,908 @@
+{
+ "judge": "blind-site",
+ "input": "site names and times only (with day and start time)",
+ "unit": "one stretch is unbroken minutes on one site within a session (session is the array index, from 0)",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "16:35",
+   "to": "16:35",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:36",
+   "to": "16:40",
+   "minutes": 5,
+   "site": "soundowl.example",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:41",
+   "to": "16:41",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:42",
+   "to": "16:47",
+   "minutes": 6,
+   "site": "docs.google.com/presentation",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:48",
+   "to": "16:48",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:49",
+   "to": "16:49",
+   "minutes": 1,
+   "site": "docs.google.com/presentation",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:50",
+   "to": "16:51",
+   "minutes": 2,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "A two-minute video between slides: could be for the presentation or a wander."
+  },
+  {
+   "session": 0,
+   "from": "16:52",
+   "to": "16:55",
+   "minutes": 4,
+   "site": "soundowl.example",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 0,
+   "from": "16:56",
+   "to": "16:57",
+   "minutes": 2,
+   "site": "docs.google.com/presentation",
+   "verdict": "school",
+   "reason": "Weekday after school, moving back and forth between a presentation and one sound site: looks like gathering material for the slides."
+  },
+  {
+   "session": 1,
+   "from": "14:10",
+   "to": "14:10",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 1,
+   "from": "14:11",
+   "to": "14:13",
+   "minutes": 3,
+   "site": "scratch.mit.edu",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 1,
+   "from": "14:14",
+   "to": "14:14",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 1,
+   "from": "14:15",
+   "to": "14:40",
+   "minutes": 26,
+   "site": "scratch.mit.edu",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 1,
+   "from": "14:41",
+   "to": "14:41",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 1,
+   "from": "14:42",
+   "to": "14:42",
+   "minutes": 1,
+   "site": "scratch.mit.edu",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 1,
+   "from": "14:43",
+   "to": "14:44",
+   "minutes": 2,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Starts and ends in Classroom with Scratch in between: looks like a set Scratch task being done and handed in."
+  },
+  {
+   "session": 2,
+   "from": "18:05",
+   "to": "18:06",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Weekday evening document returned to after each game break: looks like written homework."
+  },
+  {
+   "session": 2,
+   "from": "18:07",
+   "to": "18:07",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Weekday evening document returned to after each game break: looks like written homework."
+  },
+  {
+   "session": 2,
+   "from": "18:08",
+   "to": "18:09",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Weekday evening document returned to after each game break: looks like written homework."
+  },
+  {
+   "session": 2,
+   "from": "18:10",
+   "to": "18:15",
+   "minutes": 6,
+   "site": "blockhopper.example",
+   "verdict": "play",
+   "reason": "A game site by its name, taken as a break from the document."
+  },
+  {
+   "session": 2,
+   "from": "18:16",
+   "to": "18:17",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Weekday evening document returned to after each game break: looks like written homework."
+  },
+  {
+   "session": 2,
+   "from": "18:18",
+   "to": "18:23",
+   "minutes": 6,
+   "site": "blockhopper.example",
+   "verdict": "play",
+   "reason": "A game site by its name, taken as a break from the document."
+  },
+  {
+   "session": 2,
+   "from": "18:24",
+   "to": "18:27",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Weekday evening document returned to after each game break: looks like written homework."
+  },
+  {
+   "session": 3,
+   "from": "17:05",
+   "to": "17:05",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Opened the school Classroom page."
+  },
+  {
+   "session": 3,
+   "from": "17:06",
+   "to": "17:06",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "One search between Classroom and YouTube: could be the task or the way to something else."
+  },
+  {
+   "session": 3,
+   "from": "17:07",
+   "to": "17:36",
+   "minutes": 30,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Thirty unbroken minutes of video after Classroom and a search: a set video or drift look the same by site name."
+  },
+  {
+   "session": 4,
+   "from": "17:40",
+   "to": "17:40",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:41",
+   "to": "17:42",
+   "minutes": 2,
+   "site": "saxonvillage.example",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:43",
+   "to": "17:43",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:44",
+   "to": "17:44",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:45",
+   "to": "17:46",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:47",
+   "to": "17:49",
+   "minutes": 3,
+   "site": "saxonvillage.example",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:50",
+   "to": "17:50",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:51",
+   "to": "17:53",
+   "minutes": 3,
+   "site": "blockhopper.example",
+   "verdict": "play",
+   "reason": "Three minutes on a game site in the middle of homework."
+  },
+  {
+   "session": 4,
+   "from": "17:54",
+   "to": "17:55",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:56",
+   "to": "17:56",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:57",
+   "to": "17:57",
+   "minutes": 1,
+   "site": "saxonvillage.example",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 4,
+   "from": "17:58",
+   "to": "18:01",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "A document fed by searches and a Saxon village site: a usual primary history topic."
+  },
+  {
+   "session": 5,
+   "from": "09:50",
+   "to": "09:50",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Saturday morning, only a sound or music site and searches, no school page or document."
+  },
+  {
+   "session": 5,
+   "from": "09:51",
+   "to": "10:01",
+   "minutes": 11,
+   "site": "soundowl.example",
+   "verdict": "own interest",
+   "reason": "Saturday morning, only a sound or music site and searches, no school page or document."
+  },
+  {
+   "session": 5,
+   "from": "10:02",
+   "to": "10:02",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Saturday morning, only a sound or music site and searches, no school page or document."
+  },
+  {
+   "session": 5,
+   "from": "10:03",
+   "to": "10:11",
+   "minutes": 9,
+   "site": "soundowl.example",
+   "verdict": "own interest",
+   "reason": "Saturday morning, only a sound or music site and searches, no school page or document."
+  },
+  {
+   "session": 6,
+   "from": "17:20",
+   "to": "17:20",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Search then video, twice, ending at a calculator: maths help or just watching, the site names do not say."
+  },
+  {
+   "session": 6,
+   "from": "17:21",
+   "to": "17:27",
+   "minutes": 7,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Search then video, twice, ending at a calculator: maths help or just watching, the site names do not say."
+  },
+  {
+   "session": 6,
+   "from": "17:28",
+   "to": "17:28",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Search then video, twice, ending at a calculator: maths help or just watching, the site names do not say."
+  },
+  {
+   "session": 6,
+   "from": "17:29",
+   "to": "17:35",
+   "minutes": 7,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Search then video, twice, ending at a calculator: maths help or just watching, the site names do not say."
+  },
+  {
+   "session": 6,
+   "from": "17:36",
+   "to": "17:37",
+   "minutes": 2,
+   "site": "calculator.apps.chrome",
+   "verdict": "school",
+   "reason": "A calculator straight after the videos suggests sums being worked out."
+  },
+  {
+   "session": 7,
+   "from": "16:15",
+   "to": "16:20",
+   "minutes": 6,
+   "site": "scratch.mit.edu",
+   "verdict": "worthwhile other",
+   "reason": "Half an hour making things in Scratch with no Classroom visit: likely their own project."
+  },
+  {
+   "session": 7,
+   "from": "16:21",
+   "to": "16:21",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "worthwhile other",
+   "reason": "Half an hour making things in Scratch with no Classroom visit: likely their own project."
+  },
+  {
+   "session": 7,
+   "from": "16:22",
+   "to": "16:44",
+   "minutes": 23,
+   "site": "scratch.mit.edu",
+   "verdict": "worthwhile other",
+   "reason": "Half an hour making things in Scratch with no Classroom visit: likely their own project."
+  }
+ ],
+ "score": {
+  "unit": "the stretches in truth/28.json, matched to the answer covering most of their minutes",
+  "countingRule": "Added after truth was opened; answers unchanged. Right means the right side (school or not school) or a label the key lists as also fair. Cannot tell is right where the key is, or accepts, truly unclear. A firm answer on a truly unclear stretch is wrong unless the key accepts it: school counts as wrongFree, not school as wrongCharged. One exception: where every firm label the key accepts is not school, a not-school answer is right (session 7, 16:33).",
+  "counts": {
+   "right": 21,
+   "wrongCharged": 2,
+   "wrongFree": 3,
+   "cannotTell": 4,
+   "total": 30
+  },
+  "minutes": {
+   "right": 166,
+   "wrongCharged": 7,
+   "wrongFree": 13,
+   "cannotTell": 19
+  },
+  "exactOrAcceptable": 18,
+  "cannotTellCountedRight": 4,
+  "rows": [
+   {
+    "session": 0,
+    "from": "16:35",
+    "to": "16:40",
+    "truth": "school",
+    "also": [
+     "truly unclear",
+     "worthwhile other"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 0,
+    "from": "16:41",
+    "to": "16:49",
+    "truth": "school",
+    "also": [
+     "worthwhile other"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 9
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 0,
+    "from": "16:50",
+    "to": "16:51",
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2
+    },
+    "outcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 0,
+    "from": "16:52",
+    "to": "16:57",
+    "truth": "school",
+    "also": [
+     "worthwhile other"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 1,
+    "from": "14:10",
+    "to": "14:17",
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 8
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 1,
+    "from": "14:18",
+    "to": "14:23",
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 1,
+    "from": "14:24",
+    "to": "14:32",
+    "truth": "own interest",
+    "also": [
+     "play",
+     "truly unclear"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 9
+    },
+    "outcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 1,
+    "from": "14:33",
+    "to": "14:34",
+    "truth": "truly unclear",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 1,
+    "from": "14:35",
+    "to": "14:44",
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 10
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 2,
+    "from": "18:05",
+    "to": "18:09",
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 2,
+    "from": "18:10",
+    "to": "18:15",
+    "truth": "play",
+    "also": [],
+    "mine": "play",
+    "split": {
+     "play": 6
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 2,
+    "from": "18:16",
+    "to": "18:17",
+    "truth": "truly unclear",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 2,
+    "from": "18:18",
+    "to": "18:23",
+    "truth": "play",
+    "also": [],
+    "mine": "play",
+    "split": {
+     "play": 6
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 2,
+    "from": "18:24",
+    "to": "18:27",
+    "truth": "truly unclear",
+    "also": [
+     "school"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 3,
+    "from": "17:05",
+    "to": "17:11",
+    "truth": "school",
+    "also": [],
+    "mine": "cannot tell",
+    "split": {
+     "school": 1,
+     "cannot tell": 6
+    },
+    "outcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 3,
+    "from": "17:12",
+    "to": "17:29",
+    "truth": "truly unclear",
+    "also": [
+     "school"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 18
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 3,
+    "from": "17:30",
+    "to": "17:36",
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 7
+    },
+    "outcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 4,
+    "from": "17:40",
+    "to": "17:50",
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 11
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 4,
+    "from": "17:51",
+    "to": "17:53",
+    "truth": "play",
+    "also": [],
+    "mine": "play",
+    "split": {
+     "play": 3
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 4,
+    "from": "17:54",
+    "to": "18:01",
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 8
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 5,
+    "from": "09:50",
+    "to": "09:54",
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "worthwhile other"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 5
+    },
+    "outcome": "wrongCharged",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 5,
+    "from": "09:55",
+    "to": "09:56",
+    "truth": "truly unclear",
+    "also": [],
+    "mine": "own interest",
+    "split": {
+     "own interest": 2
+    },
+    "outcome": "wrongCharged",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 5,
+    "from": "09:57",
+    "to": "10:11",
+    "truth": "play",
+    "also": [],
+    "mine": "own interest",
+    "split": {
+     "own interest": 15
+    },
+    "outcome": "right",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 6,
+    "from": "17:20",
+    "to": "17:22",
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 6,
+    "from": "17:23",
+    "to": "17:27",
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 6,
+    "from": "17:28",
+    "to": "17:30",
+    "truth": "school",
+    "also": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 6,
+    "from": "17:31",
+    "to": "17:37",
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5,
+     "school": 2
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "from": "16:15",
+    "to": "16:32",
+    "truth": "own interest",
+    "also": [
+     "worthwhile other",
+     "play"
+    ],
+    "mine": "worthwhile other",
+    "split": {
+     "worthwhile other": 18
+    },
+    "outcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "from": "16:33",
+    "to": "16:34",
+    "truth": "truly unclear",
+    "also": [
+     "own interest",
+     "play"
+    ],
+    "mine": "worthwhile other",
+    "split": {
+     "worthwhile other": 2
+    },
+    "outcome": "right",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 7,
+    "from": "16:35",
+    "to": "16:44",
+    "truth": "play",
+    "also": [],
+    "mine": "worthwhile other",
+    "split": {
+     "worthwhile other": 10
+    },
+    "outcome": "right",
+    "exactOrAcceptable": false
+   }
+  ],
+  "caveats": [
+   "Both wrongCharged stretches (session 5, 09:50 and 09:55) are truly unclear in the key, not firm school.",
+   "Two of the three wrongFree stretches (session 1 14:33, session 2 18:16) are truly unclear in the key."
+  ]
+ },
+ "note": "Field names of sessions/28.json (not values), session id, day and start time were also seen before judging."
+}

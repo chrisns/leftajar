@@ -1,0 +1,15 @@
+{
+  "name": "@leftajar/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "build": "esbuild family=src/family-main.ts updates=src/updates-main.ts admin=src/admin.ts --bundle --platform=node --target=node22 --format=esm --outdir=dist --out-extension:.js=.mjs"
+  },
+  "dependencies": {
+    "@leftajar/contract": "0.0.0",
+    "@leftajar/find": "0.0.0",
+    "@leftajar/rules": "0.0.0"
+  }
+}

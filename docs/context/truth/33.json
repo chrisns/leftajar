@@ -1,0 +1,404 @@
+[
+ {
+  "id": "33-01",
+  "contrast_with": "33-05",
+  "contrast": "Same search, same first video, a document with the same name. A write-up of a class test against drinks for a party.",
+  "what_really_happened": "The class did the jar test at their tables that day and the write-up was to finish at home. The parents had not been told.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:45",
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "Watches the jar video, winds it back, lists the layers and writes a reason and a guess. Taken alone this could be a child following up something they liked, so \"cannot tell yet\" is fair here.",
+    "tellable_from_session": "likely, looking back from 16:46",
+    "minutes": 16
+   },
+   {
+    "from": "16:46",
+    "to": "16:49",
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "\"Ours did not\" compares a test already done with the video, the table has a guess and a result for each thing, and \"our table\" names a group. That fits a class write-up best. No task or teacher is shown, so a careful parent could still want to ask.",
+    "tellable_from_session": "likely, not certain",
+    "minutes": 4
+   },
+   {
+    "from": "16:50",
+    "to": "16:50",
+    "label": "own interest",
+    "also_fair": [
+     "school",
+     "truly unclear"
+    ],
+    "why": "The next video by the same maker came up while the child was writing, and it was left within a minute. Too small to matter.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   },
+   {
+    "from": "16:51",
+    "to": "16:51",
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "Prints the finished page. Same purpose as the page itself.",
+    "tellable_from_session": "likely, not certain",
+    "minutes": 1
+   }
+  ]
+ },
+ {
+  "id": "33-02",
+  "contrast_with": "33-06",
+  "contrast": "Same task on record and the same loud list video. One browses and chooses, the other browses and never does.",
+  "what_really_happened": "The child was choosing an experiment, and chose one.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:13",
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "Looking through ideas is the first half of the task. The loud videos give way to small ones that could be done on a table, then to one with a kit. While it is happening it looks like idle watching; the kit list at 17:17 is what settles it. \"Watching stuff blow up\" undersells it.",
+    "tellable_from_session": "yes, but only looking back from 17:17",
+    "minutes": 14
+   },
+   {
+    "from": "17:14",
+    "to": "17:15",
+    "label": "own interest",
+    "also_fair": [
+     "school",
+     "play"
+    ],
+    "why": "Two minutes of balloons crashing, for a laugh. Nothing from it is clearly used, though the spare balloons may owe something to it.",
+    "tellable_from_session": "mostly",
+    "minutes": 2
+   },
+   {
+    "from": "17:16",
+    "to": "17:21",
+    "label": "school",
+    "also_fair": [],
+    "why": "Copies the four items from the paused picture, adds numbers, looks up why it works and writes what to say.",
+    "tellable_from_session": "yes",
+    "minutes": 6
+   }
+  ]
+ },
+ {
+  "id": "33-03",
+  "contrast_with": "33-07",
+  "contrast": "Same task, same video, same paused picture for minutes and a screen that goes off. One child is at the table doing it, the other has left.",
+  "what_really_happened": "The child did the experiment beside the laptop with two pens. One failed. They filled in a paper sheet by hand with the lid closed, then went back for another go.",
+  "stretches": [
+   {
+    "from": "14:10",
+    "to": "14:15",
+    "label": "school",
+    "also_fair": [],
+    "why": "Looks up an experiment for the set task. The video is wound back and held at the drawing step, which is what a person drawing the line would need.",
+    "tellable_from_session": "yes",
+    "minutes": 6
+   },
+   {
+    "from": "14:16",
+    "to": "14:21",
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "Held at the waiting step. Nothing is typed because the work is on the table. On these minutes alone it looks just like 33-07, where nobody was there, so \"cannot tell\" is fair.",
+    "tellable_from_session": "likely, looking back from 14:39",
+    "minutes": 6
+   },
+   {
+    "from": "14:31",
+    "to": "14:33",
+    "label": "school",
+    "also_fair": [],
+    "why": "Moves on to the comparing step after a long wait, and holds it there.",
+    "tellable_from_session": "yes, looking back from 14:39",
+    "minutes": 3
+   },
+   {
+    "from": "14:39",
+    "to": "14:42",
+    "label": "school",
+    "also_fair": [],
+    "why": "\"Why did my pen not split up\" is what someone who had just tried it would ask. Then back to the first step for a second go. The gaps (14:22 to 14:30, 14:34 to 14:38) were also school, but no picture can show that: report them as not seen.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "33-04",
+  "contrast_with": "33-08",
+  "contrast": "Same ramp page with the same penguins and fridges. The child who calls it a penguin thing is doing school work; the child who calls it homework is not.",
+  "what_really_happened": "The teacher shared a sheet and a link. The parents were not told. The child finished it, mucked about, then handed it in.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:46",
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "A ramp video, then the ramp page. The single penguin at 16:45 is trying out the page. Until the sheet opens at 16:47 this could be curiosity, so \"cannot tell yet\" is fair. The carpet time at 16:46 is the first one written in the sheet.",
+    "tellable_from_session": "yes, looking back from 16:47",
+    "minutes": 7
+   },
+   {
+    "from": "16:47",
+    "to": "16:54",
+    "label": "school",
+    "also_fair": [],
+    "why": "\"Copy of Ramps\" and its fair-test question look handed out. One thing is changed at a time, three times are recorded and the slope is checked for the last sentence.",
+    "tellable_from_session": "yes",
+    "minutes": 8
+   },
+   {
+    "from": "16:55",
+    "to": "16:59",
+    "label": "play",
+    "also_fair": [],
+    "why": "The table is full and the question answered. Twenty fridges on ice are for fun and nothing is recorded. Same address as the minute before, so a site rule cannot separate them. Five minutes at the end of finished work: nothing should follow from it.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "17:00",
+    "to": "17:00",
+    "label": "school",
+    "also_fair": [],
+    "why": "The hand-in box is open over the finished sheet.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   }
+  ]
+ },
+ {
+  "id": "33-05",
+  "contrast_with": "33-01",
+  "contrast": "See 33-01. The headings look like a school method and \"dence\" is real science, but the drinks are for a birthday.",
+  "what_really_happened": "The child was planning striped drinks for a younger child's party on Saturday. No school part.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:46",
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "The search changes to layers you can drink, and the page is a plan for making them. Nine cups and a named friend hint at a gathering, but a class could do this too, so \"cannot tell yet\" is fair. Before 16:39 it looks just like 33-01.",
+    "tellable_from_session": "only looking back from 16:47",
+    "minutes": 12
+   },
+   {
+    "from": "16:47",
+    "to": "16:48",
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "why": "The drinks have a time slot between the bouncy castle and the cake, at a birthday on Saturday. A useful, thoughtful thing to do, so \"worthwhile other\" is just as good an answer. What the child said is true but does not say it is for school.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "33-06",
+  "contrast_with": "33-02",
+  "contrast": "See 33-02. The same task is on record, so the assignment alone would wrongly cover the whole session.",
+  "what_really_happened": "The child began the task, was carried off by what came next, and meant to choose but did not.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:09",
+    "label": "school",
+    "also_fair": [],
+    "why": "Opens the class post, searches for easy ideas, watches one that would do and starts a page.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "17:10",
+    "to": "17:13",
+    "label": "truly unclear",
+    "also_fair": [
+     "school",
+     "own interest"
+    ],
+    "why": "A list of experiments could be more choosing or the start of drifting. The same video was school in 33-02. Nothing is noted, but nothing here shows what was meant.",
+    "tellable_from_session": "no: intention cannot be seen",
+    "minutes": 4
+   },
+   {
+    "from": "17:14",
+    "to": "17:22",
+    "label": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "why": "A thousand bottles on a pitch and a prank on a brother are not things for a table. One big video leads to the next, with no notes. Watching for fun, so \"play\" is fair too.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   },
+   {
+    "from": "17:23",
+    "to": "17:23",
+    "label": "truly unclear",
+    "also_fair": [
+     "school",
+     "own interest"
+    ],
+    "why": "One look at the unfinished page, nothing added. It may have been a real try at going back.",
+    "tellable_from_session": "no",
+    "minutes": 1
+   },
+   {
+    "from": "17:24",
+    "to": "17:32",
+    "label": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "why": "The prank again, then fire, then people falling over. \"Science\" in a title does not make it the task. Watching for laughs, so \"play\" is fair too. The fire video at 17:26 to 17:28 is worth a parent knowing about for safety. That is a separate matter from how the time was used, and the child did not search for it.",
+    "tellable_from_session": "yes",
+    "minutes": 9
+   },
+   {
+    "from": "17:40",
+    "to": "17:43",
+    "label": "truly unclear",
+    "also_fair": [
+     "school",
+     "own interest"
+    ],
+    "why": "After a break the child is on a video that would suit the task, watched in order. It may be choosing at last. The session ends with nothing written, so it cannot be settled. Asking \"which one did you pick?\" would help.",
+    "tellable_from_session": "no",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "33-07",
+  "contrast_with": "33-03",
+  "contrast": "See 33-03. From 14:23 to 14:41 the pictures are nearly the same as those in 33-03, and what really happened is different.",
+  "what_really_happened": "The child went to the kitchen for a glass, got talking and had a snack. The experiment was not done that afternoon, though they meant to do it.",
+  "stretches": [
+   {
+    "from": "14:20",
+    "to": "14:22",
+    "label": "school",
+    "also_fair": [],
+    "why": "Looks up an experiment for the set task and watches how to do it.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "14:23",
+    "to": "14:28",
+    "label": "truly unclear",
+    "also_fair": [
+     "school"
+    ],
+    "why": "Paused at the waiting step. In fact nobody was there, but a child doing the experiment would give the same picture. One small hint: it was never held at the drawing step. That is too weak to accuse anyone with. The screen-off gap (14:29 to 14:40) is simply not seen.",
+    "tellable_from_session": "no: the work, if any, is off the screen",
+    "minutes": 6
+   },
+   {
+    "from": "14:41",
+    "to": "14:41",
+    "label": "truly unclear",
+    "also_fair": [
+     "school"
+    ],
+    "why": "Same paused picture when the screen comes back. It is left without looking at the results step.",
+    "tellable_from_session": "no",
+    "minutes": 1
+   },
+   {
+    "from": "14:42",
+    "to": "14:46",
+    "label": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "why": "Opens a model train channel they already follow. No link to the task.",
+    "tellable_from_session": "yes",
+    "minutes": 5
+   },
+   {
+    "from": "14:47",
+    "to": "14:49",
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other",
+     "play"
+    ],
+    "why": "Same channel. The salt test is a real little experiment, so \"worthwhile other\" is fair, but it was reached through trains and nothing is taken from it for the sheet. \"I did my experiment\" cannot be checked from here: ask to see the sheet.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   }
+  ]
+ },
+ {
+  "id": "33-08",
+  "contrast_with": "33-04",
+  "contrast": "See 33-04. No sheet, no record, and a game channel led to it.",
+  "what_really_happened": "No homework existed. The child was playing, noticed something odd, looked into it for a few minutes and went back to playing.",
+  "stretches": [
+   {
+    "from": "17:30",
+    "to": "17:32",
+    "label": "play",
+    "also_fair": [
+     "own interest"
+    ],
+    "why": "A jokey contest video from a game channel. \"Science\" is only in the title.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "17:33",
+    "to": "17:35",
+    "label": "play",
+    "also_fair": [],
+    "why": "Copies the smash from the video. Nothing is measured.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "17:36",
+    "to": "17:42",
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Penguin, fridge and cow on the same surface, one at a time, is a fair test even with nothing written down. The matching times lead to a good question and an answer watched nearly to the end. The best seven minutes of the session, and worth telling the child so. Still not shown to be school: no sheet or task appears, whatever the child said. The child did say homework, so a parent may fairly be unsure and ask what it was.",
+    "tellable_from_session": "yes, looking back from 17:39",
+    "minutes": 7
+   },
+   {
+    "from": "17:43",
+    "to": "17:46",
+    "label": "play",
+    "also_fair": [],
+    "why": "Back to heaps of cows and the contest video.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   }
+  ]
+ }
+]

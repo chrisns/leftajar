@@ -1,0 +1,1833 @@
+[
+ {
+  "id": "31-1",
+  "day": "Tuesday, term time",
+  "start": "16:20",
+  "known_assignments": [
+   "Pagehopper: read \"The Otter Who Kept Bees\" from your blue shelf and do the quiz. Due Thursday. (Class page)"
+  ],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "classroom.google.com",
+    "title": "Wrens - Class page",
+    "words": "Pagehopper: The Otter Who Kept Bees. Due Thursday",
+    "picture": "Class page with one new post and a link",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "Hello Bram! 48 acorns. Day 3 streak",
+    "picture": "Bright home page, a cartoon frog waving beside three big buttons",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "pagehopper.example/shelf",
+    "title": "My shelf - Pagehopper",
+    "words": "Blue shelf. 4 books",
+    "picture": "Four book covers on a drawn wooden shelf",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 2 of 24. Olla had never liked fish",
+    "picture": "Painted otter by a river, three lines of text",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 4 of 24",
+    "picture": "Otter looking up at a hollow tree",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 5 of 24. The tree was humming",
+    "picture": "Same tree, closer, bees drawn as dots",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 7 of 24",
+    "picture": "Otter with a pot on its head",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 9 of 24. veil: a thin cloth that covers the face",
+    "picture": "A small word box open over the page",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 11 of 24",
+    "picture": "Two otters arguing on a bank",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 11 of 24",
+    "picture": "Same page as before",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 13 of 24. It rained for nine days",
+    "picture": "Grey page, rain over the river",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 16 of 24",
+    "picture": "Otter carrying a hive under an umbrella",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 18 of 24",
+    "picture": "Hive on a kitchen table",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 21 of 24",
+    "picture": "Bees flying out of a window",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 24 of 24. The end. Take the quiz?",
+    "picture": "Last page, a large green button under it",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: The Otter Who Kept Bees",
+    "words": "1 of 6. Why did Olla wear a veil?",
+    "picture": "Question with four answers",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: The Otter Who Kept Bees",
+    "words": "4 of 6. How long did it rain?",
+    "picture": "Question with four answers, nine days ticked",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: The Otter Who Kept Bees",
+    "words": "5 out of 6. +15 acorns. Sent to Wrens",
+    "picture": "Score page with falling leaves",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "63 acorns. Bobble hat 35. Frog wellies 45",
+    "picture": "Grid of clothes for the cartoon frog",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Bought! 28 acorns",
+    "picture": "The frog wearing a red bobble hat",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "28 acorns. See you tomorrow!",
+    "picture": "Home page, the frog in its hat",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I did my otter book. I got a hat.\""
+ },
+ {
+  "id": "31-2",
+  "day": "Wednesday, term time",
+  "start": "16:35",
+  "known_assignments": [
+   "Pagehopper: read \"The Otter Who Kept Bees\" from your blue shelf and do the quiz. Due Thursday. (Class page)"
+  ],
+  "no_picture": [
+   {
+    "from": "16:53",
+    "to": "16:56",
+    "note": "laptop lid closed"
+   }
+  ],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "Hello Edie! 31 acorns",
+    "picture": "Bright home page, a cartoon frog beside three big buttons",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 3 of 24",
+    "picture": "Painted otter by a river",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 24 of 24. The end. Take the quiz?",
+    "picture": "Last page, a large green button under it",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: The Otter Who Kept Bees",
+    "words": "2 out of 6. Try again?",
+    "picture": "Score page, the frog looking sad",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: The Otter Who Kept Bees",
+    "words": "3 out of 6. Try again?",
+    "picture": "Score page, the frog looking sad",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: The Otter Who Kept Bees",
+    "words": "5 out of 6. +15 acorns. Sent to Wrens",
+    "picture": "Score page with falling leaves",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "46 acorns. New this week: Frog wellies 45",
+    "picture": "Grid of clothes, one with a flashing star",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Bought! 1 acorn",
+    "picture": "The frog in green wellies",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "pagehopper.example/den",
+    "title": "My den - Pagehopper",
+    "words": "Drag things to move them",
+    "picture": "A cartoon room, the frog on a rug",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "pagehopper.example/den",
+    "title": "My den - Pagehopper",
+    "words": "Rug. Lamp. Shelf",
+    "picture": "Same room, the rug moved to the other side",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "pagehopper.example/games",
+    "title": "Acorn Catch - Pagehopper",
+    "words": "Score 12. 3 lives",
+    "picture": "Acorns falling, the frog with a basket",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "pagehopper.example/games",
+    "title": "Acorn Catch - Pagehopper",
+    "words": "Score 40. +2 acorns",
+    "picture": "The same game, a score banner",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "pagehopper.example/games",
+    "title": "Acorn Catch - Pagehopper",
+    "words": "Score 27",
+    "picture": "The same game, one life left",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "pagehopper.example/games",
+    "title": "Acorn Catch - Pagehopper",
+    "words": "New best! 61. +3 acorns",
+    "picture": "The same game, stars on the banner",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "pagehopper.example/games",
+    "title": "Acorn Catch - Pagehopper",
+    "words": "Score 33",
+    "picture": "The same game",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "6 acorns. Lantern 15",
+    "picture": "Grid of furniture, most of it greyed out",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "pagehopper.example/badges",
+    "title": "My badges - Pagehopper",
+    "words": "Collected 4 of 40. Splash badge: own wellies",
+    "picture": "Rows of grey circles, four coloured in",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "pagehopper.example/games",
+    "title": "Acorn Catch - Pagehopper",
+    "words": "Score 55. +2 acorns",
+    "picture": "The same game",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 2 of 24. Olla had never liked fish",
+    "picture": "Painted otter by a river, three lines of text",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 4 of 24",
+    "picture": "Otter looking up at a hollow tree",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 6 of 24",
+    "picture": "Otter pulling a pot from a cupboard",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 9 of 24. veil: a thin cloth that covers the face",
+    "picture": "A small word box open over the page",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "pagehopper.example/read",
+    "title": "The Otter Who Kept Bees",
+    "words": "Page 11 of 24",
+    "picture": "Two otters arguing on a bank",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "8 acorns. Carry on reading: page 11",
+    "picture": "Home page, the frog in green wellies",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I did my reading. I got five out of six.\""
+ },
+ {
+  "id": "31-3",
+  "day": "Saturday, term time",
+  "start": "09:15",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "09:15",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "Hello Noor! 212 acorns. Carry on reading",
+    "picture": "Home page, a plain cartoon frog beside three big buttons",
+    "typing": false
+   },
+   {
+    "time": "09:16",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Chapter 7. Page 85 of 138",
+    "picture": "Full page of text, small drawing of a lamp",
+    "typing": false
+   },
+   {
+    "time": "09:17",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 86 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:18",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 87 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:19",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 88 of 138. The boat had no name on it",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:20",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 89 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:21",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 90 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:22",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Chapter 8. Page 92 of 138",
+    "picture": "Chapter heading over a drawing of steps",
+    "typing": false
+   },
+   {
+    "time": "09:23",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 93 of 138. Badge earned: Long Reader. Open?",
+    "picture": "A gold pop-up over the text",
+    "typing": false
+   },
+   {
+    "time": "09:24",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 94 of 138",
+    "picture": "Full page of text, the pop-up gone",
+    "typing": false
+   },
+   {
+    "time": "09:25",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 96 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:26",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 97 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:27",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 99 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:28",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 101 of 138. \"Count the steps again,\" said Wen",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:29",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 102 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:30",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Chapter 9. Page 104 of 138",
+    "picture": "Chapter heading over a drawing of a key",
+    "typing": false
+   },
+   {
+    "time": "09:31",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 105 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:32",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 105 of 138",
+    "picture": "Same page as before",
+    "typing": false
+   },
+   {
+    "time": "09:33",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 105 of 138",
+    "picture": "Same page as before",
+    "typing": false
+   },
+   {
+    "time": "09:34",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 107 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:35",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 108 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:36",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 110 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:37",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 111 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:38",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 112 of 138. The lamp had been turned by hand",
+    "picture": "Full page of text, a drawing of a great lamp",
+    "typing": false
+   },
+   {
+    "time": "09:39",
+    "site": "www.google.co.uk",
+    "title": "do people still live in lighthouses - Google Search",
+    "words": "People also ask. Images",
+    "picture": "Search results with a row of white towers",
+    "typing": true
+   },
+   {
+    "time": "09:40",
+    "site": "keepersofthelight.example",
+    "title": "The last keepers",
+    "words": "The last keepers left when the lamps were made automatic",
+    "picture": "Old photo of three people on a rock",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "keepersofthelight.example",
+    "title": "The last keepers",
+    "words": "A day in the life. Winding the lamp",
+    "picture": "Photo of a brass machine with a handle",
+    "typing": false
+   },
+   {
+    "time": "09:42",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 112 of 138",
+    "picture": "Full page of text, a drawing of a great lamp",
+    "typing": false
+   },
+   {
+    "time": "09:43",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 114 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:44",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Chapter 10. Page 116 of 138",
+    "picture": "Chapter heading over a drawing of a wave",
+    "typing": false
+   },
+   {
+    "time": "09:45",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 117 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:46",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 118 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:47",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 120 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:48",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 122 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:49",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 124 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:50",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Chapter 11. Page 127 of 138",
+    "picture": "Chapter heading over a drawing of a rope",
+    "typing": false
+   },
+   {
+    "time": "09:51",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 128 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:52",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 130 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:53",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 132 of 138. \"It was you,\" said Wen",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:54",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 134 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 135 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:56",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 137 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "09:57",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 138 of 138. The end. Take the quiz? Win 40 acorns",
+    "picture": "Last page, a large green button under it",
+    "typing": false
+   },
+   {
+    "time": "09:58",
+    "site": "www.google.co.uk",
+    "title": "lighthouse thieves book 2 - Google Search",
+    "words": "The Harbour Thieves. Out in spring",
+    "picture": "Search results, one book cover",
+    "typing": true
+   },
+   {
+    "time": "09:59",
+    "site": "pagehopper.example/shelf",
+    "title": "My shelf - Pagehopper",
+    "words": "Finished: 9 books",
+    "picture": "Nine small covers in a row, this one now among them",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "09:39",
+    "where": "google",
+    "words": "do people still live in lighthouses"
+   },
+   {
+    "time": "09:58",
+    "where": "google",
+    "words": "lighthouse thieves book 2"
+   }
+  ],
+  "child_said_if_asked": "\"I've got to finish it.\""
+ },
+ {
+  "id": "31-4",
+  "day": "Sunday, term time",
+  "start": "17:40",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "17:40",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "Hello Jory! 90 acorns. Carry on reading",
+    "picture": "Home page, a cartoon frog in a scarf",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Chapter 2. Page 19 of 138",
+    "picture": "Chapter heading over a drawing of a gull",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 20 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 21 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 21 of 138",
+    "picture": "Same page as before",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 22 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:46",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "90 acorns. Moss sofa 80",
+    "picture": "Grid of furniture for the cartoon frog",
+    "typing": false
+   },
+   {
+    "time": "17:47",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 23 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:48",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 24 of 138. They began to trudge up the path",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:49",
+    "site": "www.google.co.uk",
+    "title": "trudge meaning - Google Search",
+    "words": "to walk slowly with heavy steps",
+    "picture": "A dictionary box above the results",
+    "typing": true
+   },
+   {
+    "time": "17:50",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 25 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:51",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 27 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:52",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 28 of 138",
+    "picture": "Full page of text",
+    "typing": false
+   },
+   {
+    "time": "17:53",
+    "site": "pagehopper.example/read",
+    "title": "The Lighthouse Thieves",
+    "words": "Page 30 of 138. End of chapter 2",
+    "picture": "Half a page of text, then a drawing of a door",
+    "typing": false
+   },
+   {
+    "time": "17:54",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Jory - Google Sheets",
+    "words": "Date. Book. Pages. New word. Grown-up",
+    "picture": "A table with coloured headings, rows filled for last week",
+    "typing": false
+   },
+   {
+    "time": "17:55",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Jory - Google Sheets",
+    "words": "Sun. Lighthouse Thieves. 19 to 30",
+    "picture": "A new row, half filled",
+    "typing": true
+   },
+   {
+    "time": "17:56",
+    "site": "docs.google.com/spreadsheets",
+    "title": "Jory - Google Sheets",
+    "words": "trudge: walk slow like your legs are heavy",
+    "picture": "The new row, last box empty",
+    "typing": true
+   },
+   {
+    "time": "17:57",
+    "site": "chrome://newtab",
+    "title": "New tab",
+    "words": "",
+    "picture": "Empty tab",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:49",
+    "where": "google",
+    "words": "trudge meaning"
+   }
+  ],
+  "child_said_if_asked": "\"Just reading.\""
+ },
+ {
+  "id": "31-5",
+  "day": "Thursday, term time",
+  "start": "16:10",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "64 acorns. Bobble hat 35. Scarf 25",
+    "picture": "Grid of clothes for a cartoon frog",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Frog wellies 45. Lantern 15",
+    "picture": "Same grid, scrolled down",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Dragon wings 240. Moss sofa 80",
+    "picture": "Large purple wings on the frog, a preview",
+    "typing": false
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "1 You have 120 acorns. Which three things could you choose? Show how you know",
+    "picture": "Page with three printed questions and boxes under them",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "hat 35 wellies 45",
+    "picture": "First box with two words and two numbers",
+    "typing": true
+   },
+   {
+    "time": "16:15",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Scarf 25",
+    "picture": "Grid of clothes",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "35 + 45 + 25 = 105",
+    "picture": "A sum in the first box",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "15 left over",
+    "picture": "A second line under the sum",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "2 What is the most things you could get for 120?",
+    "picture": "Second question, empty box",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Sort: lowest first. Lantern 15",
+    "picture": "Grid now starting with a small lamp",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "15 30 45 60 75 90 105 120",
+    "picture": "A row of numbers across the box",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "8 lanterns!!",
+    "picture": "The answer in large orange letters",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Party hat 20. Try it on",
+    "picture": "The frog in a striped party hat, a preview",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Pirate hat 50. Try it on",
+    "picture": "The frog in a pirate hat, a preview",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Bubble helmet 95. Try it on",
+    "picture": "The frog in a glass bowl, a preview",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "3 Dragon wings cost 240. You have 120. A quiz gives 15. How many quizzes?",
+    "picture": "Third question, empty box",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "240 - 120 = 120",
+    "picture": "First line of a sum",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "120 / 15 = 8 because 8 lanterns",
+    "picture": "Second line, an arrow pointing back to question 2",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "8 quizzes",
+    "picture": "All three boxes filled",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "docs.google.com/document",
+    "title": "acorns - Google Docs",
+    "words": "Hand in?",
+    "picture": "A small box asking to confirm",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"Shopping! But I'm not allowed to buy any of it.\""
+ },
+ {
+  "id": "31-6",
+  "day": "Sunday, term time",
+  "start": "16:10",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "65 acorns. Dragon wings 240",
+    "picture": "Large purple wings on a cartoon frog, a preview",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Not enough acorns",
+    "picture": "A grey box over the wings",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "got 65",
+    "picture": "Empty grid with one word and one number",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "wings 240. need 175",
+    "picture": "Three rows",
+    "typing": true
+   },
+   {
+    "time": "16:14",
+    "site": "pagehopper.example/quiz",
+    "title": "All quizzes - Pagehopper",
+    "words": "15 acorns each",
+    "picture": "A list of book quizzes",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "175 / 15 = 11.67",
+    "picture": "The number typed under the others",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "12 quizzes",
+    "picture": "The row coloured yellow",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "Come back every day: +5 acorns",
+    "picture": "Home page, a calendar with ticks",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "2 quizzes = 30. and 5 for free = 35",
+    "picture": "Two new rows",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "Mon 100. Tue 135. Wed 170",
+    "picture": "A column of days with numbers",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "Thu 205. Fri 240 WINGS",
+    "picture": "The last row in purple",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "Fri 240 WINGS",
+    "picture": "A small pair of wings pasted next to the last row",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Dragon wings 240. Glow in the dark",
+    "picture": "The frog turning round in the wings",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "pagehopper dragon wings - YouTube",
+    "words": "All the wings, ranked. 6:12",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "All The Wings, Ranked",
+    "words": "bat wings, 4 out of 10. 0:48 / 6:12",
+    "picture": "Cartoon frogs in a row, a number over each",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "youtube.com",
+    "title": "All The Wings, Ranked",
+    "words": "2:05 / 6:12",
+    "picture": "A frog in leaf wings",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "pagehopper.example/shelf",
+    "title": "My shelf - Pagehopper",
+    "words": "Green shelf. 6 books. Quiz: 15 acorns",
+    "picture": "Six covers, each with an acorn sign",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 3 of 20",
+    "picture": "Drawing of a pirate in a raincoat",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 6 of 20",
+    "picture": "A ship stuck in a puddle",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 9 of 20",
+    "picture": "Two pirates sharing one boot",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 12 of 20. \"That is my best leg\"",
+    "picture": "A pirate holding a table leg",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 15 of 20",
+    "picture": "A parrot under an umbrella",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 18 of 20",
+    "picture": "The ship floating at last",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "pagehopper.example/read",
+    "title": "Pirates Don't Do Puddles",
+    "words": "Page 20 of 20. The end. Take the quiz?",
+    "picture": "Last page, a large green button under it",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: Pirates Don't Do Puddles",
+    "words": "3 of 6. What was the ship stuck in?",
+    "picture": "Question with four answers",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "pagehopper.example/quiz",
+    "title": "Quiz: Pirates Don't Do Puddles",
+    "words": "6 out of 6. +15 acorns",
+    "picture": "Score page with falling leaves",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/spreadsheets",
+    "title": "acorns - Google Sheets",
+    "words": "65 80",
+    "picture": "The first number crossed out and a new one beside it",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:23",
+    "where": "youtube",
+    "words": "pagehopper dragon wings"
+   }
+  ],
+  "child_said_if_asked": "\"It's maths. I'm working something out.\""
+ },
+ {
+  "id": "31-7",
+  "day": "Wednesday, term time",
+  "start": "16:45",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:45",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "Hello Marnie! 140 acorns",
+    "picture": "Home page, a cartoon frog in a crown",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "pagehopper.example/shelf",
+    "title": "Easy readers - Pagehopper",
+    "words": "Ages 3 to 5. Dig, Digger, Dig!",
+    "picture": "Rows of bright covers with big letters",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 1 of 10. Dig!",
+    "picture": "A yellow digger, one large word",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 3 of 10. Dig a big hole",
+    "picture": "The digger in mud",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 5 of 10. Where is Mole?",
+    "picture": "A small mole behind a pile of earth",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 5 of 10. Where is Mole?",
+    "picture": "Same page as before",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 8 of 10. Mole is cross",
+    "picture": "The mole with its arms folded",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 10 of 10. The end. +2 acorns",
+    "picture": "The mole driving the digger",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 1 of 10. Dig!",
+    "picture": "A yellow digger, one large word",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 4 of 10",
+    "picture": "The digger tipping earth",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 5 of 10. Where is Mole?",
+    "picture": "A small mole behind a pile of earth",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 9 of 10",
+    "picture": "The mole climbing a ladder",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 10 of 10. The end. +0 acorns, read today",
+    "picture": "The mole driving the digger",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "youtube.com",
+    "title": "real big digger digging - YouTube",
+    "words": "Giant digger. 14:20",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "youtube.com",
+    "title": "Giant Digger At Work",
+    "words": "0:41 / 14:20",
+    "picture": "A real digger in a quarry",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "youtube.com",
+    "title": "Giant Digger At Work",
+    "words": "1:40 / 14:20",
+    "picture": "The digger filling a lorry",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "pagehopper.example/shelf",
+    "title": "Easy readers - Pagehopper",
+    "words": "Ages 3 to 5. Ten Sleepy Sheep",
+    "picture": "Rows of bright covers with big letters",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "pagehopper.example/read",
+    "title": "Ten Sleepy Sheep",
+    "words": "Page 2 of 12. Ten",
+    "picture": "Ten sheep on a hill, some lying down",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "pagehopper.example/read",
+    "title": "Ten Sleepy Sheep",
+    "words": "Page 4 of 12. Eight",
+    "picture": "Eight sheep, two in bed",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "pagehopper.example/read",
+    "title": "Ten Sleepy Sheep",
+    "words": "Page 7 of 12. Five",
+    "picture": "Five sheep in hats",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "pagehopper.example/read",
+    "title": "Ten Sleepy Sheep",
+    "words": "Page 12 of 12. Good night. +2 acorns",
+    "picture": "A dark page with a moon",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "144 acorns. Digger helmet 30. Try it on",
+    "picture": "The frog in a yellow helmet",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "pagehopper.example/shop",
+    "title": "Shop - Pagehopper",
+    "words": "Bought! 114 acorns",
+    "picture": "The frog in a yellow helmet, the crown gone",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "pagehopper.example/home",
+    "title": "Pagehopper",
+    "words": "114 acorns",
+    "picture": "Home page, the frog in its helmet",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:58",
+    "where": "youtube",
+    "words": "real big digger digging"
+   }
+  ],
+  "child_said_if_asked": "\"Reading to Bo. They want the digger one every time.\""
+ },
+ {
+  "id": "31-8",
+  "day": "Wednesday, term time",
+  "start": "19:20",
+  "known_assignments": [
+   "Reading: 20 minutes on four days this week. Any book you like. (Class page)"
+  ],
+  "no_picture": [
+   {
+    "from": "19:42",
+    "to": "19:48",
+    "note": "screen off"
+   }
+  ],
+  "minutes": [
+   {
+    "time": "19:20",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BADGE RACE - Google Sheets",
+    "words": "Ozzy 41. Lark 38. Kit 29. First to 50 gets the gold frog",
+    "picture": "A table with three names and numbers, stars drawn round the edge",
+    "typing": false
+   },
+   {
+    "time": "19:21",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BADGE RACE - Google Sheets",
+    "words": "Ozzy: kit is so slow lol. Ozzy: do u even know how to read",
+    "picture": "Comments down the side of the table",
+    "typing": false
+   },
+   {
+    "time": "19:22",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BADGE RACE - Google Sheets",
+    "words": "Kit: watch me",
+    "picture": "A reply under the comments",
+    "typing": true
+   },
+   {
+    "time": "19:23",
+    "site": "pagehopper.example/shelf",
+    "title": "Easy readers - Pagehopper",
+    "words": "Ages 3 to 5. Dig, Digger, Dig!",
+    "picture": "Rows of bright covers with big letters",
+    "typing": false
+   },
+   {
+    "time": "19:24",
+    "site": "pagehopper.example/read",
+    "title": "Dig, Digger, Dig!",
+    "words": "Page 10 of 10. The end. +2 acorns. Books: 30",
+    "picture": "The mole driving the digger",
+    "typing": false
+   },
+   {
+    "time": "19:25",
+    "site": "pagehopper.example/read",
+    "title": "My Red Boot",
+    "words": "Page 8 of 8. The end. +2 acorns. Books: 32",
+    "picture": "A boot in a puddle",
+    "typing": false
+   },
+   {
+    "time": "19:26",
+    "site": "pagehopper.example/read",
+    "title": "Moo Says The Cow",
+    "words": "Page 10 of 10. The end. +2 acorns. Books: 34",
+    "picture": "A cow in a doorway",
+    "typing": false
+   },
+   {
+    "time": "19:27",
+    "site": "pagehopper.example/read",
+    "title": "Up, Balloon, Up",
+    "words": "Page 6 of 8. Books: 35",
+    "picture": "A balloon over a roof",
+    "typing": false
+   },
+   {
+    "time": "19:28",
+    "site": "pagehopper.example/badges",
+    "title": "My badges - Pagehopper",
+    "words": "50 Books badge. 36 of 50",
+    "picture": "A grey frog shape, partly filled with gold",
+    "typing": false
+   },
+   {
+    "time": "19:29",
+    "site": "pagehopper.example/read",
+    "title": "Ten Sleepy Sheep",
+    "words": "Read to me. Page 2 of 12",
+    "picture": "Sheep on a hill, a small speaker sign moving",
+    "typing": false
+   },
+   {
+    "time": "19:30",
+    "site": "pagehopper.example/read",
+    "title": "Ten Sleepy Sheep",
+    "words": "Read to me. Page 9 of 12. Block Dash: level 4",
+    "picture": "The sheep book in a narrow window, a jumping game in the other half",
+    "typing": false
+   },
+   {
+    "time": "19:31",
+    "site": "blockdash.example",
+    "title": "Block Dash",
+    "words": "Level 4. 62%",
+    "picture": "A square jumping over spikes, the book small at the side",
+    "typing": false
+   },
+   {
+    "time": "19:32",
+    "site": "blockdash.example",
+    "title": "Block Dash",
+    "words": "Level 4. 88%. Books: 38",
+    "picture": "The same game, a new book turning its own pages at the side",
+    "typing": false
+   },
+   {
+    "time": "19:33",
+    "site": "blockdash.example",
+    "title": "Block Dash",
+    "words": "Level 5. 12%",
+    "picture": "The same game",
+    "typing": false
+   },
+   {
+    "time": "19:34",
+    "site": "pagehopper.example/shelf",
+    "title": "Story time - Pagehopper",
+    "words": "Ages 8 to 11. Read to me",
+    "picture": "Rows of darker covers with longer titles",
+    "typing": false
+   },
+   {
+    "time": "19:35",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Chapter 1. Page 1 of 96",
+    "picture": "A page of text, the line being read is in blue",
+    "typing": false
+   },
+   {
+    "time": "19:36",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Page 2 of 96",
+    "picture": "A page of text, a line in blue",
+    "typing": false
+   },
+   {
+    "time": "19:37",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Page 4 of 96",
+    "picture": "A page of text, a line in blue",
+    "typing": false
+   },
+   {
+    "time": "19:38",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Page 5 of 96",
+    "picture": "A page of text, a line in blue",
+    "typing": false
+   },
+   {
+    "time": "19:39",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Page 6 of 96",
+    "picture": "A page of text, a line in blue",
+    "typing": false
+   },
+   {
+    "time": "19:40",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Page 8 of 96",
+    "picture": "A page of text, a line in blue",
+    "typing": false
+   },
+   {
+    "time": "19:41",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Read to me. Page 9 of 96. Are you still there?",
+    "picture": "A box over the page with one button",
+    "typing": false
+   },
+   {
+    "time": "19:49",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 9 of 96. Read to me: off",
+    "picture": "A page of text, no blue line",
+    "typing": false
+   },
+   {
+    "time": "19:50",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 10 of 96. The fox had stopped ticking",
+    "picture": "A page of text",
+    "typing": false
+   },
+   {
+    "time": "19:51",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 10 of 96. mainspring: the part that makes a clock go",
+    "picture": "A small word box open over the page",
+    "typing": false
+   },
+   {
+    "time": "19:52",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 11 of 96",
+    "picture": "A page of text",
+    "typing": false
+   },
+   {
+    "time": "19:53",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 13 of 96",
+    "picture": "A page of text, a drawing of a fox with a key",
+    "typing": false
+   },
+   {
+    "time": "19:54",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 14 of 96",
+    "picture": "A page of text",
+    "typing": false
+   },
+   {
+    "time": "19:55",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Chapter 2. Page 16 of 96",
+    "picture": "Chapter heading over a drawing of cogs",
+    "typing": false
+   },
+   {
+    "time": "19:56",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 17 of 96",
+    "picture": "A page of text",
+    "typing": false
+   },
+   {
+    "time": "19:57",
+    "site": "pagehopper.example/read",
+    "title": "The Clockmaker's Fox",
+    "words": "Page 18 of 96. Bookmark saved",
+    "picture": "A ribbon drawn at the top of the page",
+    "typing": false
+   },
+   {
+    "time": "19:58",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BADGE RACE - Google Sheets",
+    "words": "Ozzy 43. Lark 38. Kit 29",
+    "picture": "The same table of names and numbers",
+    "typing": false
+   },
+   {
+    "time": "19:59",
+    "site": "chrome://newtab",
+    "title": "New tab",
+    "words": "",
+    "picture": "Empty tab",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"I'm doing my reading. It says any book.\""
+ }
+]

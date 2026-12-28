@@ -1,0 +1,226 @@
+[
+ {
+  "id": "13-1",
+  "contrast_with": "13-6",
+  "contrast": "Same maths game site, same time of a Sunday, same answer from the child. Here the rounds sit under \"From your teacher\" and end in \"Sent\". In 13-6 the set work is on the parent list but the child is in the arcade.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:34",
+    "minutes": 15,
+    "label": "school",
+    "why": "Goes straight to the tasks under \"From your teacher\", does all three and stops at \"Sent\". The child calls it a game because it looks like one. The parent list was empty, so the list alone would miss it.",
+    "tellable_from_session": "yes, from the task list and the \"Sent\" page"
+   }
+  ]
+ },
+ {
+  "id": "13-2",
+  "contrast_with": "13-5",
+  "contrast": "Same videos, same science explainer, same kind of plain document with numbers in it, and word for word the same answer. What the numbers are for separates them: a ranking for fun here, results from a test in 13-5.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:46",
+    "minutes": 12,
+    "label": "own interest",
+    "why": "Coaster videos chosen for thrill, then a private ranking. The science video and the table of speeds look schoolish, but nothing is asked, tested or handed in. The child says it is not homework and this time that is right. The reading assignment has nothing to do with it.",
+    "tellable_from_session": "mostly: the scores and jokes in the document point to a private list"
+   },
+   {
+    "from": "16:47",
+    "to": "16:54",
+    "minutes": 8,
+    "label": "play",
+    "why": "A park building game. It has slopes and speeds in it, but nothing is made for anybody and it carries on to the end of the session.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "13-3",
+  "contrast_with": "13-7",
+  "contrast": "Same recipe site, same costed list in a document, same brush-off. The shared document with group names, shared jobs and handed-down rules makes this a class design task. In 13-7 the list is for a family surprise.",
+  "stretches": [
+   {
+    "from": "19:05",
+    "to": "19:14",
+    "minutes": 10,
+    "label": "school",
+    "why": "A group lunch design with rules nobody would set themselves (under £1.50, one from each food group), three names and jobs shared out. The child shrugs it off, and the parent list is empty. The unkind comments are something a parent may want to see, but they do not change what the time was for.",
+    "tellable_from_session": "mostly: the shared jobs and rules point strongly to school, but nothing names a class"
+   },
+   {
+    "from": "19:15",
+    "to": "19:18",
+    "minutes": 4,
+    "label": "play",
+    "why": "Leaves after the row in the comments and plays a football game. The shared document may still be open elsewhere, which would not make this school work.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:19",
+    "to": "19:21",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "A silly smoothie video, straight after a game and just before a search about sugar in smoothies. It may have been looked up for the drink or simply been funny.",
+    "tellable_from_session": "no: it could be either"
+   },
+   {
+    "from": "19:22",
+    "to": "19:24",
+    "minutes": 3,
+    "label": "school",
+    "why": "Back to the group table to help with the drink and finish the total. The fact goes straight into the table, which shows what the search was for.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:25",
+    "to": "19:29",
+    "minutes": 5,
+    "label": "truly unclear",
+    "why": "The table is finished and the document sits still. The child may be drawing the lunch on paper for tomorrow, or may have wandered off. Nothing later settles it, so do not call it either way.",
+    "tellable_from_session": "no: any paper is off screen, and the last comment is only a hint"
+   }
+  ]
+ },
+ {
+  "id": "13-4",
+  "contrast_with": "13-8",
+  "contrast": "Same live feeder camera, same bird pages, same answer, almost nothing typed. For most of both sessions no honest reader could separate them. Only the last few minutes of 13-8 do.",
+  "stretches": [
+   {
+    "from": "09:30",
+    "to": "09:47",
+    "minutes": 14,
+    "label": "own interest",
+    "why": "Likes the camera and has it on over breakfast. No count and no task. A name looked up out of curiosity is still the child's own interest, and a good use of a Saturday morning.",
+    "tellable_from_session": "no: nothing here rules out a count on paper, so \"cannot tell\" is a fair answer"
+   },
+   {
+    "from": "09:48",
+    "to": "09:50",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "A funny clip for its own sake. Still harmless, still not school.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "13-5",
+  "contrast_with": "13-2",
+  "contrast": "Same videos, same explainer and the same denial. The document here holds a prediction, a fair test and repeated results. To this child, homework means a worksheet, so rolling marbles does not count and they say no.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:43",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "One ride video for fun before starting. The later work does not reach back and turn this into school work, though nobody should mind it.",
+    "tellable_from_session": "partly: it only looks separate once the later minutes are seen"
+   },
+   {
+    "from": "16:44",
+    "to": "17:03",
+    "minutes": 11,
+    "label": "school",
+    "why": "A slope test set in science, written up in the child's own document. A prediction, a fairness heading and three goes at each height are the clues. The explainer is paused and used for one sentence. The child denies it is homework, and is wrong without lying. The gap is the marbles being rolled.",
+    "tellable_from_session": "mostly: the document points strongly to school, against what the child says, but nothing names a class"
+   },
+   {
+    "from": "17:04",
+    "to": "17:06",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "Work done, back to another ride video. A related topic is not a reason to call it school, and finishing is a fine time to stop.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "13-6",
+  "contrast_with": "13-1",
+  "contrast": "The parent list says this site has homework on it, and the site is the same as in 13-1. But the three stars are still grey at the end. Here \"playing a game\" is simply accurate.",
+  "stretches": [
+   {
+    "from": "17:25",
+    "to": "17:31",
+    "minutes": 7,
+    "label": "play",
+    "why": "Dressing the frog and playing the arcade. The assignment is real but untouched. Matching the site to the list would wrongly call this homework.",
+    "tellable_from_session": "yes, from the shop and arcade pages"
+   },
+   {
+    "from": "17:32",
+    "to": "17:35",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "Real sums, but in free practice and only because coins are needed for the arcade. The child is doing times tables and also working for the next go. It is not the set work, though it may help with it. Say so and leave it to a parent.",
+    "tellable_from_session": "no: both readings are true"
+   },
+   {
+    "from": "17:36",
+    "to": "17:39",
+    "minutes": 4,
+    "label": "play",
+    "why": "Coins earned, straight back to the arcade, then stops with the set hops not started.",
+    "tellable_from_session": "yes, from the unchanged \"3 to do\""
+   }
+  ]
+ },
+ {
+  "id": "13-7",
+  "contrast_with": "13-3",
+  "contrast": "A costed ingredient list with an allergy rule reads just like the lunch project in 13-3. The names, the time and \"dont tell nan\" say it is a family surprise. The brush-off here guards that surprise.",
+  "stretches": [
+   {
+    "from": "19:10",
+    "to": "19:23",
+    "minutes": 14,
+    "label": "worthwhile other",
+    "why": "Planning and costing a surprise cake for a family visit. Good reading, sums and kindness, but nobody at school asked for it. The label matters less than not treating the secrecy as a warning sign.",
+    "tellable_from_session": "yes, from the document"
+   },
+   {
+    "from": "19:24",
+    "to": "19:27",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "On to giant sweets from the same baking channel. The list is finished and nothing more goes into it.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "13-8",
+  "contrast_with": "13-4",
+  "contrast": "Minute by minute this looks like 13-4 until a paper tally is handed in at the end. A judgement made at 09:50 should be \"cannot tell\", and must be able to change at 09:58.",
+  "stretches": [
+   {
+    "from": "09:35",
+    "to": "09:51",
+    "minutes": 13,
+    "label": "school",
+    "why": "Counting birds on a paper tally for class. The screen shows only a camera, so this looks like idle watching. The hand-in at the end is what settles it.",
+    "tellable_from_session": "only looking back: \"cannot tell\" is right until the tally is uploaded"
+   },
+   {
+    "from": "09:52",
+    "to": "09:53",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Two minutes of a squirrel clip in the middle of the count. It could be a break or an accidental click. Too short to matter, so do not split hairs over it.",
+    "tellable_from_session": "no"
+   },
+   {
+    "from": "09:54",
+    "to": "09:59",
+    "minutes": 6,
+    "label": "school",
+    "why": "Goes back to the camera, then takes a photo of the paper tally and uploads it to the class page. That is direct proof, and it explains the earlier quiet minutes too.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

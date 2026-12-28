@@ -1,0 +1,356 @@
+--- a/contract/src/version.ts
++++ b/contract/src/version.ts
+@@ -30,5 +30,5 @@
+ });
+ export type Release = z.infer<typeof Release>;
+ 
+-/** Public, because Chrome fetches these itself and cannot sign in. A folder of releases goes between: /update/child-1/update.xml. */
+-export const updatePaths = { manifest: '/update/update.xml', packages: '/update/' } as const;
++/** Public, because Chrome fetches these itself and cannot sign in. A folder of releases comes next: /update/child-1/update.xml. */
++export const updatePaths = { packages: '/update/' } as const;
+--- a/deploy/cloudflared-config.yaml
++++ b/deploy/cloudflared-config.yaml
+@@ -5,6 +5,6 @@
+ # The only two things a stranger can ask for. The family server must never be named here: Cloudflare can read what
+ # passes through it, and pictures must not.
+ ingress:
+-  - path: ^/update/([a-z0-9-]{1,20}/)?(update\.xml|leftajar-[0-9.]+\.crx)$
++  - path: ^/update/[a-z0-9-]{1,20}/(update\.xml|leftajar-[0-9.]+\.crx)$
+     service: http://updates:80
+   - service: http_status:404
+--- a/parent/test/with-server.ts
++++ b/parent/test/with-server.ts
+@@ -24,7 +24,7 @@
+ const errors: unknown[] = [];
+ const family = await openFamily({
+   dataDir: join(work, 'data'), releaseDir: join(work, 'release'), parentDir: built, pictureKey: randomBytes(32),
+-  household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash: await hashPassphrase(passphrase) }], children: [{ childId: 'juniper', name: 'Juniper', updates: null }] },
++  household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash: await hashPassphrase(passphrase) }], children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }] },
+   now: () => start + 12 * 60_000, onInternalError: (e) => { errors.push(e); }, onProblem: (m) => { console.log('server says: ' + m); },
+ });
+ const http = createHttpServer({ fetch: family.fetch, origin: 'http://127.0.0.1', onInternalError: (e) => { errors.push(e); } });
+--- a/server/README.md
++++ b/server/README.md
+@@ -5,7 +5,7 @@
+ | | Family server, `family.mjs` | Update server, `updates.mjs` |
+ |---|---|---|
+ | Who should reach it | The household only | Anyone |
+-| Serves | The parent page (`/`), `/api`, pictures, `/health` | `/update/[folder/]update.xml`, the signed `.crx`, `/health` |
++| Serves | The parent page (`/`), `/api`, pictures, `/health` | `/update/<folder>/update.xml`, the signed `.crx`, `/health` |
+ | Holds | Database, pictures, picture key, household file | A read-only copy of what `release/` staged |
+ | Usual port | 8080 | 8081 |
+ 
+--- a/server/src/family.ts
++++ b/server/src/family.ts
+@@ -54,7 +54,7 @@
+   const watches = new Map([...channels].map((channel) => [channel, watchChannel(options.releaseDir, channel, options.onProblem)]));
+   /** What this child's laptops should have, or the newest that any of them should. */
+   async function newestVersion(childId: string | null): Promise<string | null> {
+-    const wanted = childId === null ? [...watches.values()] : [watches.get(core.household.children.find((c) => c.childId === childId)?.updates ?? null)];
++    const wanted = childId === null ? [...watches.values()] : [watches.get(core.household.children.find((c) => c.childId === childId)?.updates ?? '')];
+     // A laptop must be able to report, even when the releases cannot be read.
+     const ready = await Promise.all(wanted.map((watch) => watch?.().catch((error: unknown) => { onInternalError(error); return null; })));
+     return ready.reduce<string | null>((top, r) => (r && (top === null || isNewer(r.release.version, top)) ? r.release.version : top), null);
+--- a/server/src/household.ts
++++ b/server/src/household.ts
+@@ -11,8 +11,8 @@
+   /** Never change a childId: the pictures are filed under it. */
+   children: {
+     childId: string; name: string;
+-    /** The folder of releases this child's laptops follow, the same one as in their policy. null if there are no folders. */
+-    updates: string | null;
++    /** The folder of releases this child's laptops follow, the same one as in their policy. */
++    updates: string;
+   }[];
+ };
+ 
+@@ -32,7 +32,7 @@
+   });
+   const children = list(file['children'], 'children').map((item) => {
+     const { childId, name, updates } = object(item, 'Household: a child', ['childId', 'name', 'updates']);
+-    if (updates !== null && (typeof updates !== 'string' || !isChannel(updates))) throw new Error('Household: updates must be a folder such as child-1, or null');
++    if (typeof updates !== 'string' || !isChannel(updates)) throw new Error('Household: updates must be a folder such as child-1');
+     return { childId: checked(Id, childId, 'a childId'), name: checked(ShortText, name, "a child's name"), updates };
+   });
+   unique(parents.map((p) => p.name.toLowerCase()), 'Two parents share a name');
+--- a/server/src/release.ts
++++ b/server/src/release.ts
+@@ -6,14 +6,10 @@
+ export type Ready = { release: Release; crx: Uint8Array<ArrayBuffer>; /** The one it replaced: a laptop may be about to fetch it. */ before: Ready | null };
+ export type Watch = () => Promise<Ready | null>;
+ 
+-/**
+- * release/ gives each group of laptops a folder, such as trial/ and child-1/, so that one can be tried before the rest.
+- * null is a release.json with no folder round it.
+- */
+-export type Channel = string | null;
++/** release/ gives each group of laptops a folder, such as trial/ and child-1/, so that one can be tried before the rest. */
+ export const isChannel = (name: string): boolean => /^[a-z0-9-]{1,20}$/.test(name);
+-export function watchChannel(root: string, channel: Channel, onProblem: (message: string) => void): Watch {
+-  return watchReleases(channel === null ? root : join(root, channel), (message) => { onProblem(`Releases for ${channel ?? 'every laptop'}: ${message}`); });
++export function watchChannel(root: string, channel: string, onProblem: (message: string) => void): Watch {
++  return watchReleases(join(root, channel), (message) => { onProblem(`Releases for ${channel}: ${message}`); });
+ }
+ 
+ /**
+--- a/server/src/updates.ts
++++ b/server/src/updates.ts
+@@ -1,24 +1,25 @@
+ import { stat } from 'node:fs/promises';
+ import { join } from 'node:path';
+ import { updatePaths } from '@leftajar/contract';
+-import { isChannel, watchChannel, type Channel, type Ready, type Watch } from './release.ts';
++import { isChannel, watchChannel, type Ready, type Watch } from './release.ts';
+ 
+ /**
+  * The public server. It knows a directory of releases and its own address, and nothing about children, keys or the
+  * database: this file and what it imports must stay that way, and a test checks it. A request can name a folder of plain
+  * letters and nothing else, and what it gets was read and checked beforehand.
+  *
+- * /update/update.xml and /update/<file>, or the same with a channel: /update/child-1/update.xml.
++ * /update/child-1/update.xml and /update/child-1/<file>, where child-1 is a channel. There is nothing outside one.
+  */
+ export function createUpdates(options: { origin: string; releaseDir: string; onProblem: (message: string) => void }): (request: Request) => Promise<Response> {
+-  const watches = new Map<Channel, Watch>([[null, watchChannel(options.releaseDir, null, options.onProblem)]]);
+-  async function newest(channel: Channel): Promise<Ready | null> {
++  const watches = new Map<string, Watch>();
++  async function newest(channel: string): Promise<Ready | null> {
+     let watch = watches.get(channel);
+     if (!watch) {
+       // Only folders that are there, or a stranger could fill the memory and the log with made-up names.
+-      const info = channel !== null && isChannel(channel) ? await stat(join(options.releaseDir, channel)).catch(() => null) : null;
++      const info = isChannel(channel) ? await stat(join(options.releaseDir, channel)).catch(() => null) : null;
+       if (!info?.isDirectory()) return null;
+-      watch = watchChannel(options.releaseDir, channel, options.onProblem);
++      // Another request may have made it meanwhile. Two would each log the same fault.
++      watch = watches.get(channel) ?? watchChannel(options.releaseDir, channel, options.onProblem);
+       watches.set(channel, watch);
+     }
+     return watch();
+@@ -29,10 +30,9 @@
+     const { pathname } = new URL(request.url);
+     if (pathname === '/health') return new Response('ok');
+     const parts = pathname.startsWith(updatePaths.packages) ? pathname.slice(updatePaths.packages.length).split('/') : [];
+-    const file = parts.pop();
+-    if (!file || parts.length > 1) return new Response('Not found', { status: 404 });
++    const [channel, file] = parts;
++    if (!channel || !file || parts.length > 2) return new Response('Not found', { status: 404 });
+     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Use GET', { status: 405, headers: { allow: 'GET, HEAD' } });
+-    const channel = parts[0] ?? null;
+     const ready = await newest(channel);
+     // No nosniff on purpose: Chrome's page on hosting a .crx warns against it.
+     const headers = (type: string) => ({ 'content-type': type, 'cache-control': 'no-store' });
+@@ -43,10 +43,10 @@
+ }
+ 
+ /** Every value is a URL origin, a channel or was checked by Release, so none can hold a quote or a bracket. */
+-const manifest = (origin: string, channel: Channel, { release, crx }: Ready): string => `<?xml version='1.0' encoding='UTF-8'?>
++const manifest = (origin: string, channel: string, { release, crx }: Ready): string => `<?xml version='1.0' encoding='UTF-8'?>
+ <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
+   <app appid='${release.extensionId}'>
+-    <updatecheck codebase='${origin}${updatePaths.packages}${channel === null ? '' : channel + '/'}${release.file}' version='${release.version}' prodversionmin='${release.minimumChrome}' hash_sha256='${release.sha256}' size='${crx.byteLength}' />
++    <updatecheck codebase='${origin}${updatePaths.packages}${channel}/${release.file}' version='${release.version}' prodversionmin='${release.minimumChrome}' hash_sha256='${release.sha256}' size='${crx.byteLength}' />
+   </app>
+ </gupdate>
+ `;
+--- a/server/test/helpers.ts
++++ b/server/test/helpers.ts
+@@ -1,5 +1,5 @@
+ import { createHash, randomBytes, randomUUID } from 'node:crypto';
+-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import type { AddressInfo } from 'node:net';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+@@ -16,7 +16,7 @@
+ export const household: Household = {
+   timeZone: 'Europe/London', keptDays: 7,
+   parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
+-  children: [{ childId: 'juniper', name: 'Juniper', updates: null }, { childId: 'rowan', name: 'Rowan', updates: null }],
++  children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }, { childId: 'rowan', name: 'Rowan', updates: 'trial' }],
+ };
+ 
+ export function temporary(): string {
+@@ -36,6 +36,7 @@
+ 
+ export function putRelease(directory: string, version: string, change: object = {}, crx = Buffer.concat([Buffer.from('Cr24'), Buffer.from([3, 0, 0, 0]), randomBytes(50)])): Buffer {
+   const file = `leftajar-${version}.crx`;
++  mkdirSync(directory, { recursive: true });
+   writeFileSync(join(directory, file), crx);
+   writeFileSync(join(directory, 'release.json'), JSON.stringify({
+     extensionId: 'abcdefghijklmnopabcdefghijklmnop', version, file, sha256: createHash('sha256').update(crx).digest('hex'), minimumChrome: '120', ...change,
+@@ -77,7 +78,9 @@
+     const paired = await as(null)('pair', { code, installId, laptopName: 'Blue laptop', version: '0.1.0' });
+     return { ...paired, call: as(paired.token), get: (path: string) => fetch(origin + path, { headers: { authorization: 'Bearer ' + paired.token } }) };
+   }
+-  return { dataDir, releaseDir, key, clock, problems, onInternalError, family, origin, publicOrigin, as, post, parent, laptop, close };
++  /** The folder that both children in the household above follow. */
++  const trial = join(releaseDir, 'trial');
++  return { dataDir, releaseDir, trial, key, clock, problems, onInternalError, family, origin, publicOrigin, as, post, parent, laptop, close };
+ }
+ 
+ const area = { left: 0, top: 0, width: 1366, height: 768 };
+--- a/server/test/process.test.ts
++++ b/server/test/process.test.ts
+@@ -67,9 +67,9 @@
+ 
+ test('the update program serves a release and stops cleanly', async () => {
+   const releaseDir = temporary();
+-  putRelease(releaseDir, '0.1.0');
++  putRelease(join(releaseDir, 'trial'), '0.1.0');
+   const { origin, stop } = await run('updates-main', { LEFTAJAR_UPDATE_ORIGIN: 'http://localhost:8081', LEFTAJAR_RELEASE_DIR: releaseDir });
+-  expect(await (await fetch(origin + '/update/update.xml')).text()).toContain("version='0.1.0'");
++  expect(await (await fetch(origin + '/update/trial/update.xml')).text()).toContain("version='0.1.0'");
+   expect(await stop()).toBe(0);
+ });
+ 
+--- a/server/test/updates.test.ts
++++ b/server/test/updates.test.ts
+@@ -4,6 +4,7 @@
+ import { picturePath, routes } from '@leftajar/contract';
+ import { build } from 'esbuild';
+ import { expect, test } from 'vitest';
++import { parseHousehold } from '../src/index.ts';
+ import { beat, household, minuteAt, putRelease, setUp, shown, start } from './helpers.ts';
+ 
+ /** fetch() tidies "..", so ask with the raw path. */
+@@ -12,38 +13,38 @@
+ });
+ 
+ test('update.xml names the signed file at the public address, and the file comes back unchanged', async () => {
+-  const { publicOrigin, releaseDir } = await setUp();
+-  expect((await fetch(publicOrigin + '/update/update.xml')).status).toBe(404);
+-  const crx = putRelease(releaseDir, '0.1.0');
+-  const reply = await fetch(publicOrigin + '/update/update.xml?x=id%3Dabc%26v%3D0.0.9', { headers: { host: 'evil.example' } });
++  const { publicOrigin, trial } = await setUp();
++  expect((await fetch(publicOrigin + '/update/trial/update.xml')).status).toBe(404);
++  const crx = putRelease(trial, '0.1.0');
++  const reply = await fetch(publicOrigin + '/update/trial/update.xml?x=id%3Dabc%26v%3D0.0.9', { headers: { host: 'evil.example' } });
+   expect(reply.headers.get('content-type')).toBe('text/xml; charset=utf-8');
+   const xml = await reply.text();
+-  expect(xml).toContain("codebase='https://updates.example.org/update/leftajar-0.1.0.crx'");
++  expect(xml).toContain("codebase='https://updates.example.org/update/trial/leftajar-0.1.0.crx'");
+   expect(xml).toContain("version='0.1.0'");
+   expect(xml).toContain("appid='abcdefghijklmnopabcdefghijklmnop'");
+   expect(xml).toContain("xmlns='http://www.google.com/update2/response' protocol='2.0'");
+-  const file = await fetch(publicOrigin + '/update/leftajar-0.1.0.crx');
++  const file = await fetch(publicOrigin + '/update/trial/leftajar-0.1.0.crx');
+   expect([file.headers.get('content-type'), file.headers.get('x-content-type-options')]).toEqual(['application/x-chrome-extension', null]);
+   expect(Buffer.from(await file.arrayBuffer()).equals(crx)).toBe(true);
+-  expect((await fetch(publicOrigin + '/update/update.xml', { method: 'HEAD' })).status).toBe(200);
+-  expect((await fetch(publicOrigin + '/update/update.xml', { method: 'POST' })).status).toBe(405);
++  expect((await fetch(publicOrigin + '/update/trial/update.xml', { method: 'HEAD' })).status).toBe(200);
++  expect((await fetch(publicOrigin + '/update/trial/update.xml', { method: 'POST' })).status).toBe(405);
+ });
+ 
+ test('a new version is noticed with no restart, and the heartbeat and update.xml agree', async () => {
+-  const { publicOrigin, releaseDir, laptop, parent } = await setUp();
++  const { publicOrigin, trial, laptop, parent } = await setUp();
+   const { call } = await laptop();
+   expect((await call('heartbeat', beat())).newestVersion).toBeNull();
+   for (const version of ['0.1.0', '0.2.0']) {
+-    putRelease(releaseDir, version);
++    putRelease(trial, version);
+     expect((await call('heartbeat', beat())).newestVersion).toBe(version);
+-    expect(await (await fetch(publicOrigin + '/update/update.xml')).text()).toContain(`version='${version}'`);
++    expect(await (await fetch(publicOrigin + '/update/trial/update.xml')).text()).toContain(`version='${version}'`);
+   }
+   expect((await (await parent()).call('overview', {})).newestVersion).toBe('0.2.0');
+   // The one before stays for a laptop that has just been told about it. The one before that does not.
+-  expect((await fetch(publicOrigin + '/update/leftajar-0.1.0.crx')).status).toBe(200);
+-  putRelease(releaseDir, '0.3.0');
+-  await fetch(publicOrigin + '/update/update.xml');
+-  expect((await fetch(publicOrigin + '/update/leftajar-0.1.0.crx')).status).toBe(404);
++  expect((await fetch(publicOrigin + '/update/trial/leftajar-0.1.0.crx')).status).toBe(200);
++  putRelease(trial, '0.3.0');
++  await fetch(publicOrigin + '/update/trial/update.xml');
++  expect((await fetch(publicOrigin + '/update/trial/leftajar-0.1.0.crx')).status).toBe(404);
+ });
+ 
+ test('each child follows their own folder of releases', async () => {
+@@ -63,25 +64,50 @@
+   }
+ });
+ 
++test('a release belongs to a folder: with none named there is nothing to fetch, nothing in the log and no such child', async () => {
++  const { publicOrigin, releaseDir, problems } = await setUp();
++  const asked = async (file: string) => (await fetch(publicOrigin + '/update/' + file)).status;
++  expect([await asked('update.xml'), problems]).toEqual([404, []]);
++  putRelease(releaseDir, '0.1.0');
++  expect([await asked('update.xml'), await asked('leftajar-0.1.0.crx'), await asked('/update.xml'), problems]).toEqual([404, 404, 404, []]);
++  const following = (updates: unknown) => () => parseHousehold({ ...household, children: [{ childId: 'juniper', name: 'Juniper', updates }] });
++  expect(following('child-1')().children[0]!.updates).toBe('child-1');
++  for (const none of [null, '', '../child-1']) expect(following(none), String(none)).toThrow('updates must be a folder');
++});
++
++test('two requests at once for a folder not asked for before make one line in the log', async () => {
++  const { publicOrigin, trial, problems } = await setUp();
++  mkdirSync(trial);
++  await Promise.all(['update.xml', 'leftajar-0.1.0.crx'].map((file) => fetch(publicOrigin + '/update/trial/' + file)));
++  expect(problems).toEqual(['Releases for trial: there is no release.json, so laptops are offered no version']);
++});
++
++test('the tunnel lets through a folder of releases and nothing else', () => {
++  const rules = readFileSync(new URL('../../deploy/cloudflared-config.yaml', import.meta.url), 'utf8');
++  const path = new RegExp(/- path: (.+)/.exec(rules)![1]!);
++  for (const open of ['/update/trial/update.xml', '/update/child-1/leftajar-0.1.0.crx']) expect(open).toMatch(path);
++  for (const shut of ['/update/update.xml', '/update/leftajar-0.1.0.crx', '/update/trial/release.json', '/update/a/b/update.xml', '/health']) expect(shut).not.toMatch(path);
++});
++
+ test('a damaged, missing or half-copied release is refused by both, loudly, and the last good one stays', async () => {
+-  const { publicOrigin, releaseDir, laptop, problems } = await setUp();
++  const { publicOrigin, trial, laptop, problems } = await setUp();
+   const { call } = await laptop();
+-  putRelease(releaseDir, '0.1.0');
++  putRelease(trial, '0.1.0');
+   await call('heartbeat', beat());
+-  await fetch(publicOrigin + '/update/update.xml');
++  await fetch(publicOrigin + '/update/trial/update.xml');
+   problems.length = 0;
+   const bad: [() => void, RegExp][] = [
+-    [() => putRelease(releaseDir, '0.2.0', { sha256: '0'.repeat(64) }), /does not match its sha256/],
+-    [() => { putRelease(releaseDir, '0.2.0'); rmSync(join(releaseDir, 'leftajar-0.2.0.crx')); }, /cannot be read/],
+-    [() => putRelease(releaseDir, '0.2.0', { file: '../secret.crx' }), /agreed form/],
+-    [() => putRelease(releaseDir, '0.2.0', {}, Buffer.from('not a package')), /not a CRX3/],
+-    [() => writeFileSync(join(releaseDir, 'release.json'), '{"exten'), /not JSON/],
++    [() => putRelease(trial, '0.2.0', { sha256: '0'.repeat(64) }), /does not match its sha256/],
++    [() => { putRelease(trial, '0.2.0'); rmSync(join(trial, 'leftajar-0.2.0.crx')); }, /cannot be read/],
++    [() => putRelease(trial, '0.2.0', { file: '../secret.crx' }), /agreed form/],
++    [() => putRelease(trial, '0.2.0', {}, Buffer.from('not a package')), /not a CRX3/],
++    [() => writeFileSync(join(trial, 'release.json'), '{"exten'), /not JSON/],
+   ];
+   for (const [spoil, why] of bad) {
+     spoil();
+     for (let i = 0; i < 2; i++) {
+       expect((await call('heartbeat', beat())).newestVersion).toBe('0.1.0');
+-      expect(await (await fetch(publicOrigin + '/update/update.xml')).text()).toContain("version='0.1.0'");
++      expect(await (await fetch(publicOrigin + '/update/trial/update.xml')).text()).toContain("version='0.1.0'");
+     }
+     expect(problems, String(why)).toHaveLength(2); // Once from each server.
+     for (const problem of problems) expect(problem).toMatch(why);
+@@ -90,10 +116,10 @@
+ });
+ 
+ test('the public server answers nothing else', async () => {
+-  const { publicOrigin, releaseDir, laptop, parent } = await setUp();
+-  putRelease(releaseDir, '0.1.0');
+-  writeFileSync(join(releaseDir, 'signing.pem'), 'made up');
+-  mkdirSync(join(releaseDir, 'deeper'));
++  const { publicOrigin, trial, laptop, parent } = await setUp();
++  putRelease(trial, '0.1.0');
++  writeFileSync(join(trial, 'signing.pem'), 'made up');
++  mkdirSync(join(trial, 'deeper'));
+   const child = await laptop();
+   const seen = shown();
+   await child.call('sendMinute', minuteAt(start, [seen]));
+@@ -104,8 +130,8 @@
+   }
+   expect((await fetch(publicOrigin + picturePath(seen.picture.id, 'full'), { headers })).status).toBe(404);
+   for (const path of [
+-    '/', '/index.html', '/update', '/update/', '/update/release.json', '/update/signing.pem', '/update/deeper', '/update/../release.json',
+-    '/update/%2e%2e/release.json', '/update/..%2frelease.json', '//update/update.xml', '/update/leftajar-0.2.0.crx', '/update/deeper/update.xml', '/update/%2e%2e/update.xml', '/update/child%201/update.xml',
++    '/', '/index.html', '/update', '/update/', '/update/trial', '/update/trial/', '/update/trial/release.json', '/update/trial/signing.pem', '/update/trial/deeper', '/update/trial/../trial/release.json',
++    '/update/%2e%2e/trial/release.json', '/update/trial%2frelease.json', '/update/trial/..%2ftrial%2frelease.json', '//update/trial/update.xml', '/update/trial/leftajar-0.2.0.crx', '/update/trial/deeper/update.xml', '/update/%2e%2e/update.xml', '/update/child%201/update.xml',
+   ]) expect(await rawStatus(publicOrigin, path), path).toBe(404);
+ });
+ 

@@ -1,0 +1,594 @@
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-23
+@@ -103,7 +103,7 @@
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+ 
+-If you also use Google's own blocking (`URLBlocklist`), put the homework and help sites in `URLAllowlist`. Leftajar cannot open what Google shuts. The lists are `builtInSites` in `contract/src/sites.ts` and `helpSites` in `contract/src/private.ts`.
++If you also use Google's own blocking (`URLBlocklist`), put the homework and help sites in `URLAllowlist`. Leftajar cannot open what Google shuts. The lists are `builtInSites` in `contract/src/sites.ts` and `helpSites` in `contract/src/private.ts`. After **every** change to these policies, on each laptop choose **Reload policies** on `chrome://policy`, then open childline.org.uk. It should open. If it does not, undo the change.
+ 
+ Before a real child uses an account like this, also decide on `ForceGoogleSafeSearch` (`true`) and `ForceYouTubeRestrict` (`1` moderate, `2` strict). Google leaves both off outside schools.
+ 
+@@ -170,6 +170,8 @@
+ 
+ ## Afterwards
+ 
++**Does the new version watch anything more?** Look for a new line in the list the child is read, `notice` in `parent/src/words.ts`. If there is one, stop. Read the new lines aloud to each child before you update the server, because a server can start on pictures it already holds before any laptop changes.
++
+ | To | Run, in `release/` |
+ |---|---|
+ | Send a new version to the trial | `npm run release` |
+@@ -181,13 +183,15 @@
+ 
+ Keep `release/history.json` and `release/kept/` with the project and in its backups. They are how a release knows which numbers are used and how an undo finds the old code.
+ 
+-**For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++**For a real child**, once there are limits you are happy with. Before any of it, **make both parents a super administrator**, each with their own account: Directory > Users > the parent's name > **Admin roles and privileges** > **Super Admin**. Then each of you, alone, takes Leftajar off the pretend child ("Backing out", 1) and puts it back with steps 4 and 7. Otherwise only one of you can stop the pictures.
+ 
++Then run `npm run promote -- child-1`, as above, put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+ 
+-1. **Stop the pictures.** Admin console, `Trial`, the Leftajar row, **Remove** (or set it to Block). Within a few hours, or at once with **Reload policies**, Chrome takes it off. Pictures still waiting on that laptop go with it.
++1. **Stop the pictures.** Admin console, `Trial`, the Leftajar row, **Remove** (or set it to Block). Within a few hours, or at once with **Reload policies**, Chrome takes it off. Pictures still waiting on that laptop go with it. For a real child, do the same on that child's own unit. Turning the server off does not stop them: laptops go on taking pictures, and send up to seven days of them when it is back. **The limits go too.** Before you do it, agree what the child has in the meantime.
+ 2. **Take the pretend child off the laptop.** At the sign-in screen, open the menu beside **the pretend child's name**, check the name again, and remove it from this laptop. This clears that person's files on this laptop only. Do not do it to anybody else.
+ 3. **Lock the pretend account.** Directory > Users > Suspend. It can be undone.
+ 4. **Turn automatic licensing back on** if you relied on it.
+--- a/contract/src/control-views.ts	2026-12-22
++++ b/contract/src/control-views.ts	2026-12-23
+@@ -29,6 +29,8 @@
+   words: FamilyWords,
+   /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
+   searches: z.array(Searched).optional(),
++  /** The parents who have opened this day, by name. Never when or how often: a count turns into a quarrel. Not there from an older server. */
++  lookedBy: z.array(ShortText).optional(),
+ });
+ export type DayNotes = z.infer<typeof DayNotes>;
+ 
+--- a/contract/src/rules.ts	2026-12-22
++++ b/contract/src/rules.ts	2026-12-23
+@@ -94,6 +94,8 @@
+   return { type, ...rules.days[type], ...night };
+ }
+ 
++/** Homework is unlimited. Hours are for sleep, never for punishment, and a slip must not shut an afternoon. */
++export const earliestHomeworkCloses = '19:00';
+ /** The most fun a laptop will take from any server in a day. A bigger number is more likely a fault. */
+ export const mostFunMinutes = 240;
+ /**
+@@ -111,5 +113,6 @@
+     if (kinds.some((now) => now !== 'school' && now !== 'neutral')) return `This would shut or charge for homework: ${domain}${path ?? ''}`;
+   }
+   if (DayType.options.some((type) => rules.days[type].funMinutes > mostFunMinutes)) return `More than ${mostFunMinutes / 60} hours of fun in a day`;
++  if (Object.values(rules.nights).some((night) => night.laptopCloses !== null && night.laptopCloses < earliestHomeworkCloses)) return `Homework cannot shut before ${earliestHomeworkCloses}`;
+   return null;
+ }
+--- a/contract/test/rules.test.ts	2026-12-22
++++ b/contract/test/rules.test.ts	2026-12-23
+@@ -56,6 +56,11 @@
+   expect(adding({ domain: 'docs.google.com', path: '/document/d', kind: 'closed' })).toContain('homework');
+   expect(whatIsWrongWith({ ...juniper, days: { ...juniper.days, weekend: { ...juniper.days.weekend, funMinutes: 900 } } })).toContain('hours of fun');
+ });
++test('homework hours are for sleep: they cannot shut an afternoon', () => {
++  const shuts = (laptopCloses: string | null) => (['beforeSchool', 'other'] as const).map((night) => whatIsWrongWith({ ...juniper, nights: { ...juniper.nights, [night]: { ...juniper.nights[night], laptopCloses } } }));
++  for (const slip of ['04:00', '08:00', '16:00', '18:59']) for (const said of shuts(slip)) expect(said, slip).toBe('Homework cannot shut before 19:00');
++  for (const fine of ['19:00', '20:30', null]) expect(shuts(fine), String(fine)).toEqual([null, null]);
++});
+ test('rules that make no sense are not saved', () => {
+   const ok = (more: object) => RulesDraft.safeParse({ ...juniper, ...more }).success;
+   expect(ok({})).toBe(true);
+--- a/extension/scripts/enforce-browser.ts	2026-12-22
++++ b/extension/scripts/enforce-browser.ts	2026-12-23
+@@ -195,6 +195,10 @@
+     await takeBack(id);
+     return said;
+   });
++  await check('and so does a change of limits, with who made it', async () => {
++    await rules(61);
++    return until('the news', 75, async () => { const all = await reads(page, 'leftajar-note'); return all.includes('Alex changed your limits, from ') && all; });
++  });
+ 
+   // ---- Stopping ----
+   const typing = await context.newPage();
+--- a/extension/src/enforce/cover-words.ts	2026-12-22
++++ b/extension/src/enforce/cover-words.ts	2026-12-23
+@@ -5,7 +5,7 @@
+ 
+ export type Why = WhyShut | 'fault';
+ const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
+-  'no-time-left': ["Today's fun time is used up", 'Homework still works, and never uses fun time.', 'time'],
++  'no-time-left': ['No fun time left today', 'Homework still works, and never uses fun time.', 'time'],
+   'fun-closed': ['Fun is closed now', 'Homework still works.', 'time'],
+   stopped: ['A grown-up has stopped fun for now', 'Homework still works. If you are not sure why, go and ask.', null],
+   ask: ['This site needs a yes first', 'Nobody has said no. It is not on the list yet.', 'site'],
+--- a/extension/src/enforce/link.ts	2026-12-22
++++ b/extension/src/enforce/link.ts	2026-12-23
+@@ -1,4 +1,4 @@
+-import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output } from '@leftajar/contract';
++import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output, type Rules } from '@leftajar/contract';
+ import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
+ import { plain } from './small.ts';
+ import type { Data, State } from './state.ts';
+@@ -174,6 +174,20 @@
+   data.news = data.news.filter((n) => !n.id.startsWith('order-') || now.has(n.id.slice(6)));
+ }
+ 
++/** What a child would call their limits. Not sites or days off, or adding a homework site would read as a change of limits. */
++const limitsOf = ({ days, nights, unlisted, trustMinutes, schoolPastTrust, mayTakeMinutes }: Rules): string =>
++  JSON.stringify([days, nights, unlisted, trustMinutes, schoolPastTrust, mayTakeMinutes]);
++const newestOf = (rules: readonly Rules[]): Rules | undefined => [...rules].sort((a, b) => a.version - b.version).at(-1);
++/** A person did this, and not the child. The first limits say nothing: they are set sitting beside the child. */
++function sayLimitsChanged(data: Data, before: Rules | undefined, after: Rules | undefined): void {
++  if (!before || !after || limitsOf(before) === limitsOf(after)) return;
++  // With a version missed in between, the last to save may not be the one who changed them.
++  const who = after.version === before.version + 1 ? after.savedBy : 'A grown-up';
++  // By its date: this can stay on the page for days.
++  const day = new Date(after.startsOn).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(',', '');
++  addNews(data, 'rules-' + after.version, Date.parse(after.savedAt), `${who} changed your limits, from ${day}. You can see them on your Leftajar page.`);
++}
++
+ async function fetchRules(tools: Tools, line: Line, version: number): Promise<void> {
+   let wrong: string | null = null;
+   const reply = await line.call('myRules', {}, AbortSignal.timeout(20_000)).catch((error: unknown) => {
+@@ -187,6 +201,9 @@
+     if (!still(s, line)) return;
+     s.data.rulesRefused = wrong?.slice(0, 300) ?? null;
+     s.data.refusedVersion = wrong === null ? 0 : version;
+-    if (wrong === null && reply) s.believe(reply.rules);
++    if (wrong !== null || !reply) return;
++    const before = newestOf(s.data.rules);
++    s.believe(reply.rules);
++    sayLimitsChanged(s.data, before, newestOf(reply.rules));
+   });
+ }
+--- a/extension/test/enforce/home.test.ts	2026-12-22
++++ b/extension/test/enforce/home.test.ts	2026-12-23
+@@ -41,7 +41,7 @@
+   await laptop.boot();
+   home.net.online = false;
+   await laptop.pass(61 * 60);
+-  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
++  expect(told(tab)?.cover?.title).toBe('No fun time left today');
+   home.net.online = true;
+   await laptop.pass(90);
+   expect((await control()).used.funSeconds).toBeGreaterThan(3590);
+--- a/extension/test/enforce/my-time.test.ts	2026-12-22
++++ b/extension/test/enforce/my-time.test.ts	2026-12-23
+@@ -63,3 +63,35 @@
+   expect((await control()).used.funSeconds).toBe(before);
+   expect((await send({ what: 'keep-claim', claim: { ...claim, id: 'open', finishedAt: null } })).ok).toBe(false);
+ });
++
++test('a change of limits is told with a name and a day, and a change of sites is not', async () => {
++  const { laptop, home, alex } = await joined();
++  const sam = await home.parent('Sam');
++  const told = (): string[] => (laptop.saved.news ?? []).filter((n) => n.id.startsWith('rules-')).map((n) => n.text);
++  const draft = (funMinutes: number, ...sites: string[]) => {
++    const { days, sites: listed, ...rest } = draftOf(exampleRules.juniper);
++    const all = { school: { ...days.school, funMinutes }, weekend: days.weekend, holiday: days.holiday };
++    return { ...rest, days: all, sites: [...listed, ...sites.map((domain) => ({ domain, path: null, kind: 'school' as const }))] };
++  };
++  expect(told(), 'the first limits are set sitting beside the child').toEqual([]);
++  await alex('saveRules', { childId: 'child-1', basedOn: 1, from: 'today', draft: draft(0) });
++  await laptop.pass(60);
++  const first = 'Alex changed your limits, from Tuesday 8 December. You can see them on your Leftajar page.';
++  expect(told()).toEqual([first]);
++  await sam('saveRules', { childId: 'child-1', basedOn: 2, from: 'today', draft: draft(0, 'one.example') });
++  await laptop.pass(60);
++  expect(laptop.saved.rules.at(-1)?.version, 'the site did arrive').toBe(3);
++  expect(told()).toEqual([first]);
++  await alex('saveRules', { childId: 'child-1', basedOn: 3, from: 'tomorrow', draft: draft(30, 'one.example') });
++  await laptop.pass(60);
++  const second = 'Alex changed your limits, from Wednesday 9 December. You can see them on your Leftajar page.';
++  expect(told()).toEqual([first, second]);
++  // Out of reach for two saves: Sam saved last, and only added a site. Nobody is named who may not have done it.
++  home.net.online = false;
++  await alex('saveRules', { childId: 'child-1', basedOn: 4, from: 'tomorrow', draft: draft(45, 'one.example') });
++  await sam('saveRules', { childId: 'child-1', basedOn: 5, from: 'tomorrow', draft: draft(45, 'one.example', 'two.example') });
++  await laptop.pass(60);
++  home.net.online = true;
++  await laptop.pass(120);
++  expect(told()).toEqual([first, second, second.replace('Alex', 'A grown-up')]);
++});
+--- a/extension/test/enforce/shutting.test.ts	2026-12-22
++++ b/extension/test/enforce/shutting.test.ts	2026-12-23
+@@ -16,7 +16,7 @@
+   await laptop.pass(11.5 * 60);
+   expect(said(tab)).toEqual(['About 10 min of fun left today.', 'About 3 min of fun left today.']);
+   await laptop.pass(31);
+-  expect(told(tab)).toMatchObject({ cover: { title: "Today's fun time is used up", ask: 'time' }, game: true });
++  expect(told(tab)).toMatchObject({ cover: { title: 'No fun time left today', ask: 'time' }, game: true });
+   expect(tab.mutedInfo.muted).toBe(true);
+   expect(doc.page.heard.some((h) => h.cover ?? h.stop)).toBe(false);
+   for (const url of [homework, drive, 'https://www.bbc.co.uk/bitesize/x', 'https://www.google.com/search?q=a', ...helpSites.map((d) => `https://${d}/`)]) expect(laptop.chrome.routed(url), url).toBe(url);
+@@ -145,7 +145,7 @@
+   expect(said(tab).at(-1)).toBe('About 2 min until fun closes.');
+   expect(laptop.chrome.routed('https://games.example/')).toBe(notOpen('https://games.example/')); // nothing new opens
+   await laptop.pass(130);
+-  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
++  expect(told(tab)?.cover?.title).toBe('No fun time left today');
+ });
+ test('no restart under a running game or half-typed work', async () => {
+   const laptop = new Laptop();
+--- a/parent/src/cards.ts	2026-12-22
++++ b/parent/src/cards.ts	2026-12-23
+@@ -1,10 +1,10 @@
+-import { clockAt, playDay, readable, rulesFor, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
++import { clockAt, localDate, playDay, readable, rulesFor, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
+ import { funNow, heldBy, ofKind, type Fun, type Held } from './fun.ts';
+ import { html, type Html } from './html.ts';
+-import { waitingRules, type ShownChild } from './host.ts';
++import { newestRules, waitingRules, type ShownChild } from './host.ts';
+ import { arrivalWords, askWhat, dayWords, homeworkWords, minutes, minutesOf, orderWords, siteWords, tomorrowOf, trustWords, unlistedWords } from './say.ts';
+ import type { Sender } from './sender.ts';
+-import { sayWhen } from './times.ts';
++import { longDate, sayWhen } from './times.ts';
+ 
+ /** The big number, and the one line under it that says what it means now. The same for a parent and a child. */
+ export function funWords(fun: Fun, timeZone: string): { big: string; small: string; lines: string[] } {
+@@ -40,7 +40,7 @@
+   // The number already has the press in it, so say here, beside it, that the laptop does not.
+   const unheard = rulesUnheard(control) || (control.takenBack ?? []).length > 0 || control.orders.some(({ order, laptops }) => order.what !== null && !('to' in order.what && Date.parse(order.what.to) <= Date.parse(at)) && laptops.some((l) => l.arrival === 'waiting'));
+   return html`<div class="time"><p class="big">${big}</p><p class="small">${small}</p>
+-    ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
++    ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>${changedToday(control, timeZone)}
+     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
+     ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
+     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
+@@ -65,6 +65,15 @@
+ const tooOld = (child: ShownChild): Html[] => child.control.laptops.filter((l) => !l.canObey)
+   .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is too old to count or stop anything. It takes pictures, and must update first.</p>`);
+ const rulesComing = (control: ChildControl): Html | false => { const waiting = waitingRules(control); return waiting !== null && html`<p>${waiting.savedBy} set some. They start tomorrow.</p>`; };
++/** So that the other parent finds out without opening anything. Home knows only who saved last, so it cannot say what they changed. */
++const changedToday = (control: ChildControl, timeZone: string): Html | false => {
++  const [newest, today] = [newestRules(control), rulesFor(control.rules, control.day)];
++  if (newest === null || playDay(newest.savedAt, timeZone) !== control.day) return false;
++  // A site from today, with limits that wait, is saved as two. What was saved for today at another time was another change.
++  const both = today !== null && Date.parse(newest.savedAt) - Date.parse(today.savedAt) < 10_000;
++  const starts = waitingRules(control) === null ? '' : both ? ' Some of it starts tomorrow.' : ' They start tomorrow.';
++  return html`<p>${newest.savedBy} changed limits or sites at ${clockAt(newest.savedAt, timeZone)}.${starts}</p>`;
++};
+ export const nameOf = (child: ShownChild, deviceId: string): string => child.laptops.find((l) => l.deviceId === deviceId)?.name ?? 'A laptop';
+ 
+ /** What has been pressed, and whether each laptop has heard. Nothing is called done before the laptop says so. */
+@@ -112,7 +121,8 @@
+   return html`${rules ? html`<p>${dayWords(rules, control.day).slice(1).join(' ')}</p>` : html`<p>No limits today. Nothing is counted or shut.</p>`}
+     ${next && html`<p>${tomorrowWords(rules, rulesFor(control.rules, tomorrow) ?? next, control.day, tomorrow)}</p>`}
+     ${rules && html`<p>${trustWords(rules)}</p><p>${unlistedWords[rules.unlisted]}</p>`}
+-    ${next && next !== rules && [trustWords, (r: Rules) => unlistedWords[r.unlisted]].filter((say) => !rules || say(rules) !== say(next)).map((say) => html`<p>From tomorrow: ${say(next)}</p>`)}`;
++    ${next && next !== rules && [trustWords, (r: Rules) => unlistedWords[r.unlisted]].filter((say) => !rules || say(rules) !== say(next)).map((say) => html`<p>From tomorrow: ${say(next)}</p>`)}
++    ${next && html`<p>Last changed by ${next.savedBy}, ${longDate(localDate(next.savedAt, next.timeZone))} at ${clockAt(next.savedAt, next.timeZone)}. That may have been a site.</p>`}`;
+ }
+ /** Short when nothing changes overnight, which is most days. */
+ function tomorrowWords(rules: Rules | null, next: Rules, day: string, tomorrow: string): string {
+--- a/parent/src/child-now.ts	2026-12-22
++++ b/parent/src/child-now.ts	2026-12-23
+@@ -9,7 +9,7 @@
+ import { createPicker } from './sheets/pick-site.ts';
+ import { partsOf } from './sheets/session.ts';
+ import { stopsOf, type MinuteStop } from './strips.ts';
+-import { drawLook } from './look.ts';
++import { drawListed, drawLook, drawLooked } from './look.ts';
+ import { drawTold } from './told.ts';
+ import { readSite } from './typed-site.ts';
+ 
+@@ -55,6 +55,7 @@
+   let notes: DayNotes | null = null;
+   let turn = 0;
+   let showRest = false;
++  let showListed = false;
+   // Said whose at once, or the next child here would be given it.
+   if (localStorage.getItem(store) !== null) keepHalf(readHalf(controls.deviceId));
+   const at = (): string => iso(Date.parse(now!.at) + performance.now() - got);
+@@ -160,6 +161,8 @@
+     },
+     /** The same as a grown-up's, so that nothing is known about a child that the child cannot see. */
+     look: (): Html | false => { const shown = day(); return shown !== null && notes !== null && notes.localDate === shown.localDate && drawLook(shown, notes, { owner: 'me', showRest }); },
++    looked: (): Html | false => notes !== null && notes.localDate === day()?.localDate && drawLooked(notes),
++    listed: (): Html | false => notes !== null && drawListed(notes.words, showListed),
+     rules: (): Html | false => now !== null && now.rules.length > 0 && html`<section class="told my-rules"><h2>Your limits</h2>${drawRules(now)}</section>`,
+     press(pressed: HTMLElement): boolean {
+       const { laptop = '', from = '', to = '' } = pressed.dataset;
+@@ -167,6 +170,7 @@
+         case 'ask-time': sheets.open(askTime()); return true;
+         case 'ask-site': sheets.open(askSite()); return true;
+         case 'what': sheets.open(sayWhat(laptop, Date.parse(from), Date.parse(to))); return true;
++        case 'listed': showListed = !showListed; changed(); return true;
+         case 'look-rest': showRest = true; changed(); return true;
+         default: return false;
+       }
+--- a/parent/src/child-page.ts	2026-12-22
++++ b/parent/src/child-page.ts	2026-12-23
+@@ -40,8 +40,9 @@
+       ${time?.draw()}
+       ${problem && html`<p class="alarm" role="alert">${problem} <button data-do="again">Try again</button></p>`}
+       ${!day && !problem && html`<p class="loading">One moment</p>`}
+-      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${time?.look()}${drawDay(day, { owner: 'me', showAll, ...(time ? { under: time.under } : {}) })}</section>${drawKey()}`}
++      ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${time?.look()}${drawDay(day, { owner: 'me', showAll, ...(time ? { under: time.under } : {}) })}${time?.looked()}</section>${drawKey()}`}
+       ${time?.rules()}
++      ${time?.listed()}
+       <section class="told"><h2>What this laptop does</h2><ul>
+         ${[...notice(day?.keptDays ?? null), 'A gap does not mean you did anything wrong.'].map((line) => html`<li>${line}</li>`)}</ul>
+         <p>Want to talk to someone else? Call Childline on <b>0800 1111</b>. It is free.</p>
+--- a/parent/src/control.ts	2026-12-22
++++ b/parent/src/control.ts	2026-12-23
+@@ -13,7 +13,7 @@
+ import { sessionSheet } from './sheets/session.ts';
+ import { sitesSheet } from './sheets/sites.ts';
+ import { stopSheet } from './sheets/stop.ts';
+-import { drawLook } from './look.ts';
++import { drawLook, drawLooked } from './look.ts';
+ import { searchSheet } from './sheets/search.ts';
+ import { wordsSheet } from './sheets/words.ts';
+ import { drawTold } from './told.ts';
+@@ -153,6 +153,11 @@
+       if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate) return false;
+       return html`${drawLook(day, known, { owner: childId, showRest: restOf.has(childId) })}
+         ${maySearch && html`<button class="quiet" data-do="search" data-owner="${childId}">Search ${child.name}'s days</button>`}`;
++    },
++    /** Under the day, where the child has the same line. */
++    looked(childId: string): Html | false {
++      const known = notes.get(childId);
++      return state !== 'old' && known !== undefined && known.localDate === options.day(childId)?.localDate && drawLooked(known);
+     },
+     rules: (): Html | false => children.length > 0 && html`<section class="rules" aria-label="Limits and sites"><h2>Limits and sites</h2>
+       ${children.map(({ childId, name, control }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
+--- a/parent/src/look.ts	2026-12-22
++++ b/parent/src/look.ts	2026-12-23
+@@ -25,6 +25,17 @@
+     ${(notes.searches ?? []).map((s) => html`<p class="searched">${s.by} searched for “${s.words}” at ${clockAt(s.at, zone)}.</p>`)}</section>`;
+ }
+ 
++/** Under the day's strips, in the same words for everybody. Honest, not proof: whoever runs the server can go round it. */
++export const drawLooked = ({ lookedBy }: Pick<DayNotes, 'lookedBy'>): Html | false =>
++  // An older server does not say, and then neither do we.
++  lookedBy !== undefined && html`<p class="soft">${lookedBy.length === 0 ? 'No grown-up has looked at this day yet.' : lookedBy.map((who) => who + ' looked at this day.').join(' ')}</p>`;
++
++/** For the child, who was promised both lists. Shut at first: the words are unkind, and nobody should meet them by accident. */
++export const drawListed = ({ marked, topics }: DayNotes['words'], open: boolean): Html | false => marked.length + topics.length > 0
++  && html`<section class="told"><h2>Words your grown-ups chose</h2><p>These get pointed out, or help to guess what was homework. You are not in trouble if one is there.</p>
++    <button class="quiet" data-do="listed" aria-expanded="${String(open)}">${open ? 'Hide the words' : 'See the words'}</button>
++    ${open && html`${marked.length > 0 && html`<p><b>Unkind words, pointed out in messages:</b> ${marked.join(', ')}</p>`}${topics.length > 0 && html`<p><b>School topics:</b> ${topics.join(', ')}</p>`}`}</section>`;
++
+ /** Never lets a picture nobody has read pass for an empty one. */
+ function readingWords({ on, notReadYet, couldNotRead }: DayNotes['reading']): string {
+   if (!on) return 'No computer reads the words in the pictures here. Only the messages copied from Google documents are listed. Look at the pictures for the rest.';
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-23
+@@ -178,7 +178,7 @@
+     ${control?.orders()}
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+       const day = days.get(childId);
+-      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${control?.look(childId)}${day && drawDay(day, { owner: childId, showAll: state.showAll.has(childId), ...(control ? { under: control.under(childId) } : {}) })}</section>`;
++      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${control?.look(childId)}${day && drawDay(day, { owner: childId, showAll: state.showAll.has(childId), ...(control ? { under: control.under(childId) } : {}) })}${control?.looked(childId)}</section>`;
+     })}</div>${drawKey()}`}
+     ${control?.rules()}
+     ${settled && html`<section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
+--- a/parent/src/sheets/limits.ts	2026-12-22
++++ b/parent/src/sheets/limits.ts	2026-12-23
+@@ -73,7 +73,6 @@
+         <div class="ask-row"><h3>The child's two buttons</h3><p class="soft">${trustWords(rules)}</p></div>
+         ${stepper('trust', 'Free minutes a day', minutesOf(rules.trustMinutes), rules.trustMinutes > 0, rules.trustMinutes < 120)}
+         ${chips('past', 'When they are gone, "For school"', [{ value: 'stays-free', words: 'Stays free' }, { value: 'uses-fun', words: 'Uses fun time' }], rules.schoolPastTrust)}
+-        ${chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: 'Up to half a day' }], rules.mayTakeMinutes ? 'yes' : 'no')}
+         ${chips('unlisted', 'A site on no list', [{ value: 'either', words: 'The child says' }, { value: 'just-play', words: 'Is fun' }, { value: 'ask', words: 'Ask first' }], rules.unlisted)}
+         <p class="soft">${unlistedWords[rules.unlisted]}</p>
+         ${holidays(rules)}
+@@ -103,7 +102,6 @@
+         case 'fun': { const [type, most] = [showing, step(rules.days[showing].funMinutes, value, mostFunMinutes)]; kept.set('fun-' + type, (d) => { d.days[type].funMinutes = most; }); break; }
+         case 'trust': { const most = step(rules.trustMinutes, value, 120, 5); kept.set('trust', (d) => { d.trustMinutes = most; }); break; }
+         case 'past': kept.set('past', (d) => { d.schoolPastTrust = value as RulesDraft['schoolPastTrust']; }); break;
+-        case 'take': kept.set('take', (d) => { d.mayTakeMinutes = value === 'yes'; }); break;
+         case 'unlisted': kept.set('unlisted', (d) => { d.unlisted = value as RulesDraft['unlisted']; }); break;
+         case 'homework': for (const night of ['beforeSchool', 'other'] as const) {
+           wrongTimes.delete('homework-' + night);
+--- a/parent/src/sheets/words.ts	2026-12-22
++++ b/parent/src/sheets/words.ts	2026-12-23
+@@ -28,7 +28,7 @@
+     // Not "none": a list saved now would take the place of the one that was not read.
+     body: () => (held() === null ? well('The list could not be read just now, so it cannot be changed. Close this and try again in a minute.') : html`${chips('which', 'Add to', [{ value: 'marked', words: 'Unkind words' }, { value: 'topics', words: 'School topics' }], which)}
+       ${field('word', which === 'marked' ? 'A word, or a few' : 'What school is teaching now', typed, { hint: which === 'marked' ? 'go away' : 'volcanoes' })}
+-      ${list('marked', 'Unkind words', 'Pointed out in messages. Most unkindness uses ordinary words, so read the messages too. The children can see this list.')}
++      ${list('marked', 'Unkind words', 'Pointed out in messages. Most unkindness uses ordinary words, so read the messages too. The children can see this list, so put no names of people in it.')}
+       ${now().marked.length === 0 && html`<button type="button" class="quiet wide" data-tap="start">Start with our list of ${suggestedWords.length}</button>`}
+       ${list('topics', 'School topics', 'From the note school sends home. They help to guess what was homework.')}`),
+     main: () => (held() === null ? null : { words: 'Add', off: typed.trim() === '' || now()[which].includes(typed.trim()) }),
+--- a/parent/test/control-browser.ts	2026-12-22
++++ b/parent/test/control-browser.ts	2026-12-23
+@@ -552,6 +552,33 @@
+   const last = said(home, 'saveWords').at(-1) as { marked: string[] };
+   assert.ok(last.marked.includes('smelly socks') && !last.marked.includes('stupid') && last.marked.length === suggestedWords.length);
+ });
++await check('limits the other parent changed: said on the front page, with a name', { before: (h) => { const r = h.kids['juniper']!.rules; r.push({ ...r[0]!, version: 2, startsOn: '2026-12-23', savedBy: 'Sam', savedAt: '2026-12-22T15:10:00Z', trustMinutes: 5 }); } }, async (page) => {
++  await card(page, 'Juniper').getByText('Sam changed limits or sites at 15:10. They start tomorrow.').waitFor();
++  assert.equal(await card(page, 'Rowan').getByText(/changed limits/).count(), 0);
++  await shot(page, 'who-changed-limits');
++  await audit(page);
++});
++for (const childs of [false, true]) await check('who looked at the day, ' + (childs ? 'for the child' : 'for a parent, in the same words'), { child: childs }, async (page) => {
++  const [today, other] = childs ? [page.getByRole('region', { name: 'My day' }), null] : [page.getByRole('region', { name: 'Juniper', exact: true }), page.getByRole('region', { name: 'Rowan', exact: true })];
++  await today.getByText('Alex looked at this day.', { exact: true }).waitFor();
++  if (other) await other.getByText('Alex looked at this day.', { exact: true }).waitFor();
++  await audit(page);
++});
++await check('the child can open the family\'s words, and a refresh leaves them open', { child: true }, async (page, home) => {
++  await page.getByText('Alex looked at this day.').waitFor();
++  assert.equal(await page.getByText('Words your grown-ups chose').count(), 0, 'no list, nothing said');
++  home.kids['juniper']!.found = { words: { marked: ['smelly socks'], topics: ['volcanoes'] } };
++  await aMinuteLater(page);
++  assert.equal(await page.getByText('smelly socks').count(), 0);
++  await button(page, 'See the words').click();
++  await page.getByText('smelly socks').waitFor();
++  await aMinuteLater(page);
++  await page.getByText('volcanoes', { exact: true }).or(page.getByText('School topics: volcanoes')).first().waitFor();
++  await shot(page, 'child-listed-words', true);
++  await audit(page);
++  await button(page, 'Hide the words').click();
++  assert.equal(await page.getByText('smelly socks').count(), 0);
++});
+ await browser.close();
+ console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');
+ process.exit(failures === 0 ? 0 : 1);
+--- a/parent/test/control-household.ts	2026-12-22
++++ b/parent/test/control-household.ts	2026-12-23
+@@ -75,7 +75,7 @@
+     const localDate = wanted ?? today;
+     const on = <T extends { from: string }>(all: T[]): T[] => all.filter((x) => x.from.startsWith(localDate));
+     return { localDate, claims: on(claims), answers: on(answers), corrections: on(corrections), suggestions: on(suggestions), counted: counted(childId).filter((m) => m.at.startsWith(localDate)),
+-      messages: [], marks: [], flags: [], toLookAt: [], notShown: [], reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words, searches: [], ...(localDate === today ? find(childId).found : {}) };
++      messages: [], marks: [], flags: [], toLookAt: [], notShown: [], reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words, searches: [], lookedBy: localDate === today ? ['Alex'] : [], ...(localDate === today ? find(childId).found : {}) };
+   };
+   let words: DayNotes['words'] = { marked: [], topics: [] };
+   const push = (child: Child, order: Order): void => { if (!child.orders.some((o) => o.id === order.id)) child.orders.push(order); };
+--- a/parent/test/in-the-open.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/parent/test/in-the-open.test.ts	2026-12-23
+@@ -0,0 +1,72 @@
++import { ApiError, type ChildControl, type RulesDraft } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { drawRules, drawTime } from '../src/cards.ts';
++import type { Host } from '../src/host.ts';
++import { drawListed, drawLooked } from '../src/look.ts';
++import type { Edit } from '../src/saving.ts';
++import { limitsSheet } from '../src/sheets/limits.ts';
++import { now, pretendHousehold, timeZone } from './control-household.ts';
++
++// Control by one parent is made visible: to the child, and to the other parent.
++const words = (text: string): string => text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
++const saved = { savedBy: 'Alex', savedAt: '2026-12-22T15:10:00Z' };
++function front(change: (control: ChildControl) => void): string {
++  const control = pretendHousehold().control('juniper');
++  change(control);
++  return words(drawTime({ childId: 'juniper', name: 'Juniper', laptops: [], control }, now, timeZone, undefined).text);
++}
++
++test('the front page says who changed limits today, and when they start', () => {
++  expect(front(() => undefined), 'saved long ago').not.toContain('changed limits');
++  expect(front((c) => { Object.assign(c.rules[0]!, saved); })).toContain('Alex changed limits or sites at 15:10. ');
++  expect(front((c) => { Object.assign(c.rules[0]!, saved); })).not.toContain('tomorrow');
++  const next = (c: ChildControl) => ({ ...c.rules[0]!, ...saved, version: 2, startsOn: '2026-12-23' });
++  expect(front((c) => { c.rules.push(next(c)); })).toContain('Alex changed limits or sites at 15:10. They start tomorrow.');
++  // A site from today, on top of limits that wait: "They start tomorrow" would be false of the site.
++  expect(front((c) => { const later = next(c); Object.assign(c.rules[0]!, saved, { version: 2 }); c.rules.push({ ...later, version: 3 }); })).toContain('at 15:10. Some of it starts tomorrow.');
++  // Alex changed today's this morning. All of what Sam then changed waits.
++  expect(front((c) => { const later = next(c); Object.assign(c.rules[0]!, { ...saved, savedAt: '2026-12-22T09:00:00Z' }); c.rules.push({ ...later, savedBy: 'Sam' }); })).toContain('Sam changed limits or sites at 15:10. They start tomorrow.');
++});
++test('the limits say who saved last, and do not say it was a limit', () => {
++  const { rules, day } = pretendHousehold().control('juniper');
++  expect(words(drawRules({ day, rules: [{ ...rules[0]!, ...saved }] }).text)).toContain('Last changed by Alex, Tuesday 22 December at 15:10. That may have been a site.');
++  expect(words(drawRules({ day, rules: [] }).text)).not.toContain('Last changed');
++});
++
++function sheet(edit?: Edit) {
++  const home = pretendHousehold();
++  const child = { childId: 'juniper', name: 'Juniper', laptops: [], control: home.control('juniper') };
++  const host: Host = {
++    call: async () => { throw new ApiError('not-found', 'Not here'); }, sheets: { draw: () => undefined } as unknown as Host['sheets'], now: () => now, timeZone: () => timeZone,
++    me: () => 'Alex', children: () => [child], child: () => child, refresh: async () => undefined, signedOut: () => undefined,
++  };
++  return limitsSheet(host, 'juniper', new Map(edit ? [['test', edit]] : []));
++}
++test('taking minutes is not on offer', () => {
++  const text = words(sheet().body().text);
++  expect(text).toContain('When they are gone');
++  expect(text).not.toMatch(/take minutes/i);
++});
++test('homework shut in the afternoon is refused before it is sent, and says why', () => {
++  // Fun shuts then too, so nothing else is wrong with it.
++  const at = (time: string) => sheet((d: RulesDraft) => { d.nights.other = { funCloses: '18:00', laptopCloses: time }; });
++  expect(words(at('18:00').foot!().text)).toContain('Homework cannot shut before 19:00');
++  expect(at('18:00').main()?.off).toBe(true);
++  expect(at('20:30').main()?.off).toBe(false);
++});
++
++test('who looked is said the same way to everybody, and nothing is said when it is not known', () => {
++  expect(words((drawLooked({ lookedBy: ['Alex', 'Sam'] }) as { text: string }).text)).toContain('Alex looked at this day. Sam looked at this day.');
++  expect(words((drawLooked({ lookedBy: [] }) as { text: string }).text)).toContain('No grown-up has looked at this day yet.');
++  expect(drawLooked({}), 'an older server').toBe(false);
++});
++test('the family\'s lists are there for the child, closed until they are asked for', () => {
++  const lists = { marked: ['smelly socks'], topics: ['volcanoes'] };
++  expect(drawListed({ marked: [], topics: [] }, true)).toBe(false);
++  const shut = words((drawListed(lists, false) as { text: string }).text);
++  expect(shut).toContain('See the words');
++  expect(shut).not.toContain('smelly socks');
++  const open = words((drawListed(lists, true) as { text: string }).text);
++  expect(open).toContain('smelly socks');
++  expect(open).toContain('volcanoes');
++});
+--- a/release/test/install-parents.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/release/test/install-parents.test.ts	2026-12-23
+@@ -0,0 +1,36 @@
++import { helpSites, isHelpSite } from '@leftajar/contract';
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// Google's console and two parents are not code, so INSTALL.md is all that holds them to what the children are promised.
++const read = (path: string) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
++const install = read('INSTALL.md');
++/** From a heading to the next one of the same size. */
++const section = (heading: string) => install.split(/^## /m).find((part) => part.startsWith(heading)) ?? '';
++
++test("a help site stays open whatever Google's own blocking says, and somebody looks", () => {
++  const policies = section('4. Set the policies');
++  expect(policies).toMatch(/help site[^\n]*`URLAllowlist`/);
++  const [, list] = /`helpSites` in `([^`]+)`/.exec(policies) ?? [];
++  expect(list && read(list)).toContain('export const helpSites');
++  // The site we send them to look at must be one that the sign keeps quiet about.
++  const [, look] = /After \*\*every\*\* change to these policies[^\n]* open ([a-z.]+)/.exec(policies) ?? [];
++  expect(look && isHelpSite('https://' + look), `open one of ${helpSites.join(', ')}`).toBe(true);
++});
++
++test('either parent can stop the pictures alone', () => {
++  const first = section('Afterwards').split('**For a real child**')[1] ?? '';
++  expect(first.indexOf('super administrator'), 'before anything is given to a child').toBeGreaterThan(-1);
++  expect(first.indexOf('super administrator')).toBeLessThan(first.indexOf('npm run promote'));
++  expect(section('Backing out')).toContain('Turning the server off does not stop them');
++  expect(section('Backing out')).toContain('**The limits go too.**');
++});
++
++test('a child is told before a version that watches more', () => {
++  const afterwards = section('Afterwards');
++  const told = afterwards.indexOf('before you update the server');
++  expect(told).toBeGreaterThan(-1);
++  expect(told, 'before the commands that send it').toBeLessThan(afterwards.indexOf('npm run release'));
++  const [, words] = /`notice` in `([^`]+)`/.exec(afterwards) ?? [];
++  expect(words && read(words)).toContain('export const notice');
++});
+--- a/server/src/control/notes.ts	2026-12-22
++++ b/server/src/control/notes.ts	2026-12-23
+@@ -23,7 +23,9 @@
+   const found = core.findInDay?.({
+     ...said, day, pages, pictures, reading: core.readPictures !== null, rules: rulesOn(core, childId, day.localDate), before: seenBefore(core, childId, from),
+   }) ?? notLookedAt(day);
+-  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between) };
++  const lookedBy = all<{ who: string }>(core.db,
++    "SELECT DISTINCT who FROM record WHERE who_kind = 'parent' AND did = 'opened-day' AND child_id = ? AND detail = ? ORDER BY who", childId, day.localDate).map((r) => r.who);
++  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), lookedBy };
+   record(core, { kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId }, 'opened-notes', childId, day.localDate);
+   return notes;
+ }
+--- a/server/test/control/notes.test.ts	2026-12-22
++++ b/server/test/control/notes.test.ts	2026-12-23
+@@ -27,6 +27,20 @@
+   await expect(alex.call('notes', { childId: 'nobody', localDate: null })).rejects.toEqual(failsAs('not-found'));
+ });
+ 
++test('which grown-ups looked at a day is told by name, once each, and never how often', async () => {
++  const { alex, sam, blue, clock } = await ready();
++  const looked = async (localDate: string | null = null) => (await blue.call('myNotes', { localDate })).lookedBy;
++  expect(await looked(), 'nobody yet').toEqual([]);
++  await sam.call('day', { childId: 'juniper', localDate: '2026-12-07' });
++  await sam.call('day', { childId: 'rowan', localDate: null });
++  for (let i = 0; i < 3; i += 1) { clock.now += minute; await alex.call('day', { childId: 'juniper', localDate: null }); }
++  await blue.call('myDay', { localDate: null });
++  expect(await looked()).toEqual(['Alex']);
++  expect(await looked('2026-12-07')).toEqual(['Sam']);
++  await sam.call('day', { childId: 'juniper', localDate: null });
++  expect((await alex.call('notes', { childId: 'juniper', localDate: null })).lookedBy).toEqual(['Alex', 'Sam']);
++});
++
+ test('find/ is handed one day of one child, with what was seen before', async () => {
+   const given: FindInput[] = [];
+   const asked: (readonly string[])[] = [];

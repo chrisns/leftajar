@@ -1,0 +1,178 @@
+diff -ruN -x node_modules -x dist -x shots base/extension/src/enforce/address.ts NP13/extension/src/enforce/address.ts
+--- a/extension/src/enforce/address.ts	2026-12-22
++++ b/extension/src/enforce/address.ts	2026-12-23
+@@ -24,6 +24,9 @@
+   return origin + '/' + parts.join('/') + search;
+ }
+ 
++/** A youtu.be link only forwards, and is stopped before it can. No yes can name youtu.be, so it is judged, asked for and opened as the video itself. */
++export const asYouTube = (url: string): string => url.replace(/^https?:\/\/(?:www\.)?youtu\.be\/([\w-]+)\/?(?:\?|(?=#|$))/, 'https://www.youtube.com/watch?v=$1&');
++
+ /** Tells one page from another where the address without its "?" cannot: two videos, two levels. It never leaves the laptop. */
+ export function onePage(url: string): string {
+   const { hostname, pathname, search, searchParams, hash } = new URL(url.replace(/^blob:/, ''));
+diff -ruN -x node_modules -x dist -x shots base/extension/src/enforce/judge.ts NP13/extension/src/enforce/judge.ts
+--- a/extension/src/enforce/judge.ts	2026-12-22
++++ b/extension/src/enforce/judge.ts	2026-12-23
+@@ -1,6 +1,6 @@
+ import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
+ import { usedNow } from '@leftajar/rules';
+-import { isAlone, isAtHome, onePage, straightened } from './address.ts';
++import { asYouTube, isAlone, isAtHome, onePage, straightened } from './address.ts';
+ import type { Claimed, State } from './state.ts';
+ import type { Why } from './cover-words.ts';
+ 
+@@ -47,7 +47,7 @@
+     rules, broken: state.broken, sites,
+     heldWork: (url) => data.work.some((site) => covers(site, url)),
+     of(address) {
+-      const url = destination(address);
++      const url = asYouTube(destination(address));
+       // First, whatever the rules say and whether or not they work.
+       if (readAddress(url).kind === 'system') return without('ours', null);
+       if (isHelpSite(url)) return without('help', null);
+diff -ruN -x node_modules -x dist -x shots base/extension/src/enforce/our-page.ts NP13/extension/src/enforce/our-page.ts
+--- a/extension/src/enforce/our-page.ts	2026-12-22
++++ b/extension/src/enforce/our-page.ts	2026-12-23
+@@ -6,6 +6,7 @@
+ import { judgeAt } from './judge.ts';
+ import { within } from './small.ts';
+ import { State } from './state.ts';
++import { asYouTube } from './address.ts';
+ import { viewOf } from './view.ts';
+ import { button, buttonWords, statusLine } from './page/box.ts';
+ 
+@@ -14,7 +15,7 @@
+  * It works with our worker dead: then it judges for itself, from what is saved.
+  */
+ const main = document.querySelector('main')!;
+-const wanted = /^#(https?:\/\/.+)$/s.exec(location.hash)?.[1] ?? null;
++const wanted = asYouTube(/^#(https?:\/\/.+)$/s.exec(location.hash)?.[1] ?? '') || null;
+ let drawn = '';
+ let gone = false;
+ 
+diff -ruN -x node_modules -x dist -x shots base/extension/src/enforce/worker.ts NP13/extension/src/enforce/worker.ts
+--- a/extension/src/enforce/worker.ts	2026-12-22
++++ b/extension/src/enforce/worker.ts	2026-12-23
+@@ -1,7 +1,7 @@
+ import { Ask, Claim, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
+ import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
+ import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
+-import { isAtHome } from './address.ts';
++import { asYouTube, isAtHome } from './address.ts';
+ import { deliver, forPage, type Told } from './deliver.ts';
+ import { judgeAt, type Judge, type Judged } from './judge.ts';
+ import { askTheTime, sendAsks, sendClaims, talk, type Line } from './link.ts';
+@@ -248,7 +248,7 @@
+ 
+   // ---------- What the child does ----------
+   async function act(s: State, address: string, title: string, what: Act): Promise<string> {
+-    const url = destination(address);
++    const url = asYouTube(destination(address));
+     const { data } = s;
+     const { now } = await settle(s);
+     const judge = judgeAt(s, now, deps.decide);
+diff -ruN -x node_modules -x dist -x shots base/extension/test/enforce/address.test.ts NP13/extension/test/enforce/address.test.ts
+--- a/extension/test/enforce/address.test.ts	2026-12-22
++++ b/extension/test/enforce/address.test.ts	2026-12-23
+@@ -1,7 +1,7 @@
+ import { builtInSites } from '@leftajar/contract';
+ import { decide } from '@leftajar/rules';
+ import { expect, test, vi } from 'vitest';
+-import { onePage, straightened } from '../../src/enforce/address.ts';
++import { asYouTube, onePage, straightened } from '../../src/enforce/address.ts';
+ import { judgeAt } from '../../src/enforce/judge.ts';
+ import { State } from '../../src/enforce/state.ts';
+ import { FakeChrome } from './fake-chrome.ts';
+@@ -40,6 +40,10 @@
+ test('straightening', () => {
+   expect(straightened('https://a.example/x/..%2Fy;j=1//z%20w?q=1')).toBe('https://a.example/y/z%20w?q=1');
+   expect(straightened('https://a.example/%zz%2f..%2f..%2fb')).toBe('https://a.example/b');
++});
++test('a youtu.be link is the video it stands for, and nothing else is', () => {
++  for (const [url, video] of [['https://youtu.be/a-_B?t=4#x', 'a-_B&t=4#x'], ['http://www.youtu.be/abc/', 'abc&'], ['https://youtu.be/abc#x', 'abc&#x']] as const) expect(asYouTube(url)).toBe('https://www.youtube.com/watch?v=' + video);
++  for (const url of ['', 'https://youtu.be/', 'https://youtu.be/a/b', 'https://youtu.be.evil.example/abc', 'https://notyoutu.be/abc', 'https://a.example/?x=https://youtu.be/abc']) expect(asYouTube(url)).toBe(url);
+ });
+ test('two videos are two pages, and one video is one however it is reached', () => {
+   const keys = ['https://www.youtube.com/watch?v=abc', 'https://m.youtube.com/watch?t=9&v=abc&list=PL', 'https://youtu.be/abc?t=4'].map(onePage);
+diff -ruN -x node_modules -x dist -x shots base/extension/test/enforce/short-link.test.ts NP13/extension/test/enforce/short-link.test.ts
+--- a/extension/test/enforce/short-link.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/extension/test/enforce/short-link.test.ts	2026-12-23
+@@ -0,0 +1,65 @@
++import { exampleRules } from '@leftajar/contract/example';
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { draftOf, openHome } from './home.ts';
++import { Laptop, told } from './laptop.ts';
++
++const short = 'https://youtu.be/abc?t=4';
++/** YouTube is on no list, and a site on no list must be asked for. */
++async function online() {
++  const l = new Laptop({});
++  const home = await openHome(() => l.time);
++  onTestFinished(() => home.close());
++  const alex = await home.parent();
++  const draft = draftOf(exampleRules.rowan);
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draft, sites: draft.sites.filter((s) => s.domain !== 'youtube.com') } });
++  const place = await home.join();
++  l.line = async () => place;
++  await l.boot();
++  const asks = async () => (await alex('control', {})).children[0]!.asks;
++  const yes = async () => alex('answerAsk', { askId: (await asks())[0]!.ask.id, says: 'yes', note: null, minutes: null, open: { site: { domain: 'youtube.com', path: null }, as: 'play', until: null } });
++  const ask = async (url: string) => { await l.chrome.send({ kind: 'leftajar-ours', url, do: { what: 'ask', for: 'site', words: null } }); await l.enforcer.settled(); };
++  return { l, asks, yes, ask };
++}
++
++test('a youtu.be link held on its way through Google is asked for as YouTube, and let go after the yes', async () => {
++  const { l, asks, yes } = await online();
++  const tab = l.chrome.open('https://www.google.com/url?q=' + encodeURIComponent(short));
++  await l.look();
++  expect(told(tab)?.cover).toMatchObject({ ask: 'site' });
++  expect(await l.act({ what: 'ask', for: 'site', words: null }, tab)).toMatch(/^Asked/);
++  await l.pass(60);
++  expect((await asks())[0]!.ask).toMatchObject({ kind: 'site', url: 'https://www.youtube.com/watch' }); // the video's name stays on the laptop
++  await yes();
++  await l.pass(60);
++  expect(told(tab)?.cover).toBeNull();
++});
++
++test('our page in place of a youtu.be link goes on to the video after the yes', async () => {
++  const { l, yes, ask } = await online();
++  expect(l.chrome.routed(short)).not.toBe(short);
++  let sent: string | null = null;
++  let again = (): void => undefined;
++  const replace = vi.fn();
++  Object.assign(l.chrome.api.runtime, { sendMessage: (message: { url: string }) => { sent = message.url; return l.chrome.send(message); } });
++  Object.assign(l.chrome.api.storage, { onChanged: { addListener: () => undefined } });
++  vi.stubGlobal('document', { querySelector: () => ({ replaceChildren: () => undefined }), createElement: () => ({ style: {}, append: () => undefined, setAttribute: () => undefined, addEventListener: () => undefined }), activeElement: null });
++  vi.stubGlobal('HTMLElement', class {});
++  vi.stubGlobal('location', { hash: '#' + short, replace });
++  vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => undefined });
++  vi.stubGlobal('top', globalThis);
++  vi.stubGlobal('self', globalThis);
++  vi.stubGlobal('setInterval', (run: () => void) => { again = run; });
++  onTestFinished(() => { vi.unstubAllGlobals(); });
++  await import('../../src/enforce/our-page.ts');
++  await vi.waitFor(() => expect(sent).not.toBeNull());
++  expect(replace).not.toHaveBeenCalled();
++  await ask(sent!);
++  await l.pass(60);
++  await yes();
++  await l.pass(60);
++  again();
++  await vi.waitFor(() => expect(replace).toHaveBeenCalled());
++  const [to] = replace.mock.calls[0]!;
++  expect(to).toBe('https://www.youtube.com/watch?v=abc&t=4');
++  expect(l.chrome.routed(to)).toBe(to);
++});
+diff -ruN -x node_modules -x dist -x shots base/extension/test/parts.test.ts NP13/extension/test/parts.test.ts
+--- a/extension/test/parts.test.ts	2026-12-22
++++ b/extension/test/parts.test.ts	2026-12-23
+@@ -54,7 +54,7 @@
+   expect(manifest).toMatchObject({ version: built.version, update_url: 'https://updates.invalid/update.xml', manifest_version: 3 });
+   expect(manifest).not.toHaveProperty('key');
+   const places = [...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]);
+-  expect(new Set(places)).toEqual(new Set(['json-schema.org', 'unlisted.invalid' /* any page on no list */, 'play.invalid' /* any game */, 'www.childline.org.uk', 'updates.invalid']));
++  expect(new Set(places)).toEqual(new Set(['json-schema.org', 'unlisted.invalid' /* any page on no list */, 'play.invalid' /* any game */, 'www.childline.org.uk', 'updates.invalid', 'www.youtube.com' /* where a youtu.be link goes */]));
+   expect(text).not.toMatch(/chrome\.management|juniper|rowan|\b192\.168|\/Users\//i);
+   await expect(buildExtension({ out: tmpdir(), updateUrl: null })).rejects.toThrow('Not touching it');
+ });

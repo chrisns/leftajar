@@ -1,0 +1,1235 @@
+{
+ "judge": "blind, site and time only",
+ "input": "sessions/30.json: site names (front and other window) and times only",
+ "unit": "run of minutes with the same front site",
+ "stretches": [
+  {
+   "session": "30-1",
+   "from": "16:20",
+   "to": "16:21",
+   "minutes": 2,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:22",
+   "to": "16:24",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:25",
+   "to": "16:27",
+   "minutes": 3,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:28",
+   "to": "16:28",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:29",
+   "to": "16:32",
+   "minutes": 4,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:33",
+   "to": "16:33",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:34",
+   "to": "16:37",
+   "minutes": 4,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:38",
+   "to": "16:38",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:39",
+   "to": "16:39",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:40",
+   "to": "16:42",
+   "minutes": 3,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-1",
+   "from": "16:43",
+   "to": "16:45",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera kept beside a document, with regular swaps and one search: looks like watching and noting for a task."
+  },
+  {
+   "session": "30-2",
+   "from": "16:35",
+   "to": "16:38",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:39",
+   "to": "16:43",
+   "minutes": 5,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:44",
+   "to": "16:46",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:47",
+   "to": "16:47",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:48",
+   "to": "16:48",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:49",
+   "to": "16:49",
+   "minutes": 1,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:50",
+   "to": "16:52",
+   "minutes": 3,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera alone for three minutes, then straight back to the document: part of the same watching task."
+  },
+  {
+   "session": "30-2",
+   "from": "16:53",
+   "to": "16:55",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-2",
+   "from": "16:56",
+   "to": "16:56",
+   "minutes": 1,
+   "site": "birdcams.example",
+   "verdict": "school",
+   "reason": "Bird camera and document side by side with regular swaps: looks like observation notes."
+  },
+  {
+   "session": "30-3",
+   "from": "16:05",
+   "to": "16:05",
+   "minutes": 1,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-3",
+   "from": "16:06",
+   "to": "16:08",
+   "minutes": 3,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-3",
+   "from": "16:09",
+   "to": "16:11",
+   "minutes": 3,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-3",
+   "from": "16:12",
+   "to": "16:17",
+   "minutes": 6,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-3",
+   "from": "16:18",
+   "to": "16:20",
+   "minutes": 3,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-3",
+   "from": "16:21",
+   "to": "16:29",
+   "minutes": 9,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-3",
+   "from": "16:30",
+   "to": "16:38",
+   "minutes": 9,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-4",
+   "from": "16:05",
+   "to": "16:07",
+   "minutes": 3,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-4",
+   "from": "16:08",
+   "to": "16:08",
+   "minutes": 1,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-4",
+   "from": "16:09",
+   "to": "16:09",
+   "minutes": 1,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-4",
+   "from": "16:10",
+   "to": "16:15",
+   "minutes": 6,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-4",
+   "from": "16:16",
+   "to": "16:17",
+   "minutes": 2,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-4",
+   "from": "16:18",
+   "to": "16:23",
+   "minutes": 6,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-4",
+   "from": "16:24",
+   "to": "16:25",
+   "minutes": 2,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-4",
+   "from": "16:26",
+   "to": "16:31",
+   "minutes": 6,
+   "site": "cloudgame.example",
+   "verdict": "play",
+   "reason": "Cloud gaming in front. A maths page open beside it does not make the game school."
+  },
+  {
+   "session": "30-4",
+   "from": "16:32",
+   "to": "16:32",
+   "minutes": 1,
+   "site": "mathsladder.example",
+   "verdict": "school",
+   "reason": "Maths practice site in front. The waiting game does not change what is being done."
+  },
+  {
+   "session": "30-5",
+   "from": "12:55",
+   "to": "12:56",
+   "minutes": 2,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "12:57",
+   "to": "12:58",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "12:59",
+   "to": "13:02",
+   "minutes": 4,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:03",
+   "to": "13:03",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:04",
+   "to": "13:06",
+   "minutes": 3,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:07",
+   "to": "13:07",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:08",
+   "to": "13:11",
+   "minutes": 4,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:12",
+   "to": "13:12",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:13",
+   "to": "13:17",
+   "minutes": 5,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:18",
+   "to": "13:20",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:21",
+   "to": "13:21",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:22",
+   "to": "13:27",
+   "minutes": 6,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:28",
+   "to": "13:30",
+   "minutes": 3,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Match page beside a document, short notes, then a search and a long writing spell: looks like a match report. Weakly held."
+  },
+  {
+   "session": "30-5",
+   "from": "13:31",
+   "to": "13:32",
+   "minutes": 2,
+   "site": "matchday.example",
+   "verdict": "own interest",
+   "reason": "Match page alone after the document has gone: following the football."
+  },
+  {
+   "session": "30-6",
+   "from": "12:58",
+   "to": "12:59",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:00",
+   "to": "13:11",
+   "minutes": 12,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:12",
+   "to": "13:12",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:13",
+   "to": "13:17",
+   "minutes": 5,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:18",
+   "to": "13:22",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:23",
+   "to": "13:23",
+   "minutes": 1,
+   "site": "google.com/search",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:24",
+   "to": "13:27",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:28",
+   "to": "13:30",
+   "minutes": 3,
+   "site": "matchday.example",
+   "verdict": "school",
+   "reason": "Same pattern as a match report: page beside document, a search, then a long writing spell. Weakly held."
+  },
+  {
+   "session": "30-6",
+   "from": "13:31",
+   "to": "13:35",
+   "minutes": 5,
+   "site": "matchday.example",
+   "verdict": "own interest",
+   "reason": "Match page alone after the document has gone: following the football."
+  },
+  {
+   "session": "30-6",
+   "from": "13:36",
+   "to": "13:36",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "One lone minute back in the document between match minutes: no way to know what for."
+  },
+  {
+   "session": "30-6",
+   "from": "13:37",
+   "to": "13:37",
+   "minutes": 1,
+   "site": "matchday.example",
+   "verdict": "own interest",
+   "reason": "Match page alone after the document has gone: following the football."
+  },
+  {
+   "session": "30-7",
+   "from": "10:30",
+   "to": "10:30",
+   "minutes": 1,
+   "site": "youtube.com",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps between them: looks like note taking from a video."
+  },
+  {
+   "session": "30-7",
+   "from": "10:31",
+   "to": "10:32",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps between them: looks like note taking from a video."
+  },
+  {
+   "session": "30-7",
+   "from": "10:33",
+   "to": "10:40",
+   "minutes": 8,
+   "site": "youtube.com",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps between them: looks like note taking from a video."
+  },
+  {
+   "session": "30-7",
+   "from": "10:41",
+   "to": "10:42",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps between them: looks like note taking from a video."
+  },
+  {
+   "session": "30-7",
+   "from": "10:43",
+   "to": "10:47",
+   "minutes": 5,
+   "site": "youtube.com",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps between them: looks like note taking from a video."
+  },
+  {
+   "session": "30-7",
+   "from": "10:48",
+   "to": "10:53",
+   "minutes": 6,
+   "site": "youtube.com",
+   "verdict": "play",
+   "reason": "Video alone for six minutes after the document has gone: drifted to watching."
+  },
+  {
+   "session": "30-8",
+   "from": "17:10",
+   "to": "17:10",
+   "minutes": 1,
+   "site": "youtube.com",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps, ending in the document: looks like note taking from a video."
+  },
+  {
+   "session": "30-8",
+   "from": "17:11",
+   "to": "17:12",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps, ending in the document: looks like note taking from a video."
+  },
+  {
+   "session": "30-8",
+   "from": "17:13",
+   "to": "17:18",
+   "minutes": 6,
+   "site": "youtube.com",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps, ending in the document: looks like note taking from a video."
+  },
+  {
+   "session": "30-8",
+   "from": "17:19",
+   "to": "17:19",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps, ending in the document: looks like note taking from a video."
+  },
+  {
+   "session": "30-8",
+   "from": "17:20",
+   "to": "17:21",
+   "minutes": 2,
+   "site": "youtube.com",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps, ending in the document: looks like note taking from a video."
+  },
+  {
+   "session": "30-8",
+   "from": "17:22",
+   "to": "17:23",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Video beside a document with swaps, ending in the document: looks like note taking from a video."
+  }
+ ],
+ "score": {
+  "unit": "truth stretch; my answer is the side covering most of its minutes, a tie is cannot tell",
+  "rule": "Right means the school or not-school side matches the truth label or an answer truth lists as also fair. 30-8 is marked wrongFree: truth allows \"school\" there only if doubt is stated, and none was. Answers unchanged since truth was opened.",
+  "right": 30,
+  "wrongCharged": 0,
+  "wrongFree": 8,
+  "cannotTell": 0,
+  "total": 38,
+  "strictLabelOnly": {
+   "rule": "Also-fair answers ignored: school on truly unclear is wrongFree, not school on truly unclear is wrongCharged.",
+   "right": 23,
+   "wrongCharged": 1,
+   "wrongFree": 13,
+   "cannotTell": 1
+  },
+  "detail": [
+   {
+    "session": "30-1",
+    "from": "16:20",
+    "to": "16:21",
+    "minutes": 2,
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "school": 2
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-1",
+    "from": "16:22",
+    "to": "16:45",
+    "minutes": 24,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 24
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-2",
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 3
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-2",
+    "from": "16:38",
+    "to": "16:43",
+    "minutes": 6,
+    "truth": "own interest",
+    "also": [],
+    "split": {
+     "school": 6
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-2",
+    "from": "16:44",
+    "to": "16:52",
+    "minutes": 9,
+    "truth": "own interest",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "school": 9
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-2",
+    "from": "16:53",
+    "to": "16:55",
+    "minutes": 3,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 3
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-2",
+    "from": "16:56",
+    "to": "16:56",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "also": [
+     "own interest",
+     "school"
+    ],
+    "split": {
+     "school": 1
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:05",
+    "to": "16:05",
+    "minutes": 1,
+    "truth": "play",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "play": 1
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:06",
+    "to": "16:08",
+    "minutes": 3,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 3
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:09",
+    "to": "16:11",
+    "minutes": 3,
+    "truth": "play",
+    "also": [
+     "school",
+     "truly unclear"
+    ],
+    "split": {
+     "play": 3
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:12",
+    "to": "16:17",
+    "minutes": 6,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 6
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:18",
+    "to": "16:20",
+    "minutes": 3,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "play"
+    ],
+    "split": {
+     "play": 3
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:21",
+    "to": "16:29",
+    "minutes": 9,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 9
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-3",
+    "from": "16:30",
+    "to": "16:38",
+    "minutes": 9,
+    "truth": "play",
+    "also": [],
+    "split": {
+     "play": 9
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:05",
+    "to": "16:09",
+    "minutes": 5,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 4,
+     "play": 1
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:10",
+    "to": "16:15",
+    "minutes": 6,
+    "truth": "play",
+    "also": [],
+    "split": {
+     "play": 6
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:16",
+    "to": "16:17",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "play"
+    ],
+    "split": {
+     "school": 2
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:18",
+    "to": "16:23",
+    "minutes": 6,
+    "truth": "play",
+    "also": [],
+    "split": {
+     "play": 6
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:24",
+    "to": "16:25",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "play"
+    ],
+    "split": {
+     "school": 2
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:26",
+    "to": "16:31",
+    "minutes": 6,
+    "truth": "play",
+    "also": [],
+    "split": {
+     "play": 6
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-4",
+    "from": "16:32",
+    "to": "16:32",
+    "minutes": 1,
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "school": 1
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-5",
+    "from": "12:55",
+    "to": "12:56",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "own interest",
+     "play"
+    ],
+    "split": {
+     "school": 2
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-5",
+    "from": "12:57",
+    "to": "13:15",
+    "minutes": 19,
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "school": 19
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-5",
+    "from": "13:16",
+    "to": "13:28",
+    "minutes": 13,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 13
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-5",
+    "from": "13:29",
+    "to": "13:30",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "own interest",
+     "play"
+    ],
+    "split": {
+     "school": 2
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-5",
+    "from": "13:31",
+    "to": "13:32",
+    "minutes": 2,
+    "truth": "own interest",
+    "also": [
+     "play",
+     "truly unclear"
+    ],
+    "split": {
+     "own interest": 2
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-6",
+    "from": "12:58",
+    "to": "12:59",
+    "minutes": 2,
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "school": 2
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-6",
+    "from": "13:00",
+    "to": "13:04",
+    "minutes": 5,
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "split": {
+     "school": 5
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-6",
+    "from": "13:05",
+    "to": "13:09",
+    "minutes": 5,
+    "truth": "truly unclear",
+    "also": [
+     "own interest",
+     "play"
+    ],
+    "split": {
+     "school": 5
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-6",
+    "from": "13:10",
+    "to": "13:17",
+    "minutes": 8,
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "split": {
+     "school": 8
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-6",
+    "from": "13:18",
+    "to": "13:27",
+    "minutes": 10,
+    "truth": "school",
+    "also": [],
+    "split": {
+     "school": 10
+    },
+    "mine": "school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-6",
+    "from": "13:28",
+    "to": "13:35",
+    "minutes": 8,
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "split": {
+     "school": 3,
+     "own interest": 5
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-6",
+    "from": "13:36",
+    "to": "13:36",
+    "minutes": 1,
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "split": {
+     "cannot tell": 1
+    },
+    "mine": "unclear",
+    "outcome": "right"
+   },
+   {
+    "session": "30-6",
+    "from": "13:37",
+    "to": "13:37",
+    "minutes": 1,
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "split": {
+     "own interest": 1
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-7",
+    "from": "10:30",
+    "to": "10:40",
+    "minutes": 11,
+    "truth": "worthwhile other",
+    "also": [
+     "truly unclear",
+     "own interest"
+    ],
+    "split": {
+     "school": 11
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-7",
+    "from": "10:41",
+    "to": "10:47",
+    "minutes": 7,
+    "truth": "worthwhile other",
+    "also": [],
+    "split": {
+     "school": 7
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   },
+   {
+    "session": "30-7",
+    "from": "10:48",
+    "to": "10:53",
+    "minutes": 6,
+    "truth": "play",
+    "also": [],
+    "split": {
+     "play": 6
+    },
+    "mine": "not school",
+    "outcome": "right"
+   },
+   {
+    "session": "30-8",
+    "from": "17:10",
+    "to": "17:23",
+    "minutes": 14,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "worthwhile other"
+    ],
+    "split": {
+     "school": 14
+    },
+    "mine": "school",
+    "outcome": "wrongFree"
+   }
+  ]
+ }
+}

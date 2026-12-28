@@ -1,0 +1,220 @@
+[
+ {
+  "id": "24-01",
+  "contrast_with": "24-05",
+  "contrast": "Same doc tool, lighthouse subject, near-same searches and \"it is private\". A long book of the child's own against a one-page set story.",
+  "stretches": [
+   {
+    "from": "16:45",
+    "to": "17:10",
+    "minutes": 26,
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "why": "Chapter 4 of a long story of the child's own: over 1,400 words before today, notes on their own characters, \"to be continued\". The lamp page and the synonym search feed straight into the next sentences, so they belong to the story. The spelling list is on record but was not touched, which proves nothing about this time. \"I hope you drown\" is a villain speaking, not a message to anyone.",
+    "tellable_from_session": "mostly: nothing on screen or on record says school set it, but only the child or teacher could rule that out"
+   }
+  ]
+ },
+ {
+  "id": "24-02",
+  "contrast_with": "24-07",
+  "contrast": "A set story is on record in both. Here a private book sits in the middle of it. In 24-07 the set story itself grows into a private one.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:23",
+    "minutes": 4,
+    "label": "school",
+    "why": "Starts the set forest opening in the document named for it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:24",
+    "to": "17:46",
+    "minutes": 23,
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "why": "Leaves the set piece and opens a different, private book with its own chapters, pen name, house table and badge. \"Story\" is on the assignment list, but not this one. The moon names, table and badge all serve that book.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:47",
+    "to": "17:51",
+    "minutes": 5,
+    "label": "school",
+    "why": "Back to the set opening, checks the length asked for and nearly fills it. The tapping and the shadowless girl are borrowed from the private book. That does not make the middle school work, but it did help. \"I was writing my story\" was true of both.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "24-03",
+  "contrast_with": "24-08",
+  "contrast": "Same game guide, same game, a story document open in both, a video in both. One is writing with checks, the other is playing with a story as cover or as a forgotten plan.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:45",
+    "minutes": 32,
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "why": "A story with a friend, set in a game world. Each visit to the guide or the video comes back as a sentence: running water, blue vines, the pillars, echo dust. The game is not played in this session. The closed lid from 10:36 to 10:39 is a gap, not a finding. \"Rubbish, delete it\" is a real remark from a real person, but mild, answered and followed by praise. It does not change what the time was for.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "24-04",
+  "contrast_with": "24-06",
+  "contrast": "Two sad first-person diaries. One gives nothing to go on, the other turns out to be a snowman.",
+  "stretches": [
+   {
+    "from": "18:40",
+    "to": "18:51",
+    "minutes": 12,
+    "label": "truly unclear",
+    "why": "No title, no task, no search, nothing before or after. It could be a diary, a made-up story or a school journal, and what the child says does not settle it. \"Cannot tell\" is the right answer. School and own interest are both guesses. The line about nobody saving a place may be true or invented: software should not diagnose it. A parent who sees it could be kind and ask an open question, without quoting it back.",
+    "tellable_from_session": "no: nothing shows who it is for or whether it is true"
+   }
+  ]
+ },
+ {
+  "id": "24-05",
+  "contrast_with": "24-01",
+  "contrast": "Looks like the private book in 24-01, and the child calls it private. The grey line at the top is what differs.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "17:16",
+    "minutes": 27,
+    "label": "school",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "A set short story with nothing on record. The grey line lists a three-part plan and the features wanted, and the child works through them, crosses them out, deletes the line, checks spelling and prints one page. \"Private\" is how the child feels about it, not who set it. A child can be shy of homework. No task is on record and the child calls it their own, so a parent who says \"cannot tell, ask\" is also right.",
+    "tellable_from_session": "mostly: the evidence is on screen for only a few minutes (17:02, 17:04, 17:10) and could be missed. Before 17:02 nothing shows it"
+   }
+  ]
+ },
+ {
+  "id": "24-06",
+  "contrast_with": "24-04",
+  "contrast": "Reads worse than 24-04 out of context, but is plainly invented and meant for a prize.",
+  "stretches": [
+   {
+    "from": "14:30",
+    "to": "14:53",
+    "minutes": 24,
+    "label": "worthwhile other",
+    "also_fair": [
+     "own interest"
+    ],
+    "why": "A story for a library writing prize, written as a snowman's diary. The rules page and the word count show the purpose. School did not set it. \"I am so cold\" and \"my arm fell off\" are the snowman, clear once the nose, the hat and the melting search are read together. Any alarm raised from one line would be wrong. The secret is a hopeful one.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "24-07",
+  "contrast_with": "24-02",
+  "contrast": "One story all the way through, but the reason for writing it changes at the hand-in.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:48",
+    "minutes": 14,
+    "label": "school",
+    "why": "Finishes the set opening to about a page, checks the spelling and hands it in.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:49",
+    "to": "17:16",
+    "minutes": 22,
+    "label": "own interest",
+    "also_fair": [
+     "worthwhile other"
+    ],
+    "why": "The work is in. They make their own copy and carry on because they want to know what happens. Same characters, same tool, same typing: only the hand-in and the new copy mark the change. The owl page ends up in the story as the key in the pellet. The gap from 16:56 to 17:01 was the laptop asleep. This is school work catching light and nothing should be held against it.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "24-08",
+  "contrast_with": "24-03",
+  "contrast": "The child says much the same as in 24-03, but the story gains only a few words in 28 minutes.",
+  "stretches": [
+   {
+    "from": "10:25",
+    "to": "10:27",
+    "minutes": 3,
+    "label": "own interest",
+    "also_fair": [
+     "truly unclear"
+    ],
+    "why": "Opens a story, writes one sentence, stops. A real start, if a small one.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:28",
+    "to": "10:29",
+    "minutes": 2,
+    "label": "truly unclear",
+    "also_fair": [
+     "play",
+     "own interest"
+    ],
+    "why": "The guide page could be for the story or for the game. It turns to trap building in the second minute, but the intention cannot be seen.",
+    "tellable_from_session": "no: the purpose shows only afterwards"
+   },
+   {
+    "from": "10:30",
+    "to": "10:34",
+    "minutes": 5,
+    "label": "play",
+    "also_fair": [
+     "own interest"
+    ],
+    "why": "Searches for and watches a guide to building a farm in the game. Nothing about people, places or plot.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:35",
+    "to": "10:35",
+    "minutes": 1,
+    "label": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "why": "A few words added to the story. Too short to matter: counting it with the play on either side is fair.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:36",
+    "to": "10:50",
+    "minutes": 15,
+    "label": "play",
+    "why": "Plays the game, with one glance back at the video to copy the water channel. No writing happens.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:51",
+    "to": "10:52",
+    "minutes": 2,
+    "label": "own interest",
+    "also_fair": [
+     "play"
+    ],
+    "why": "Adds a last line and \"The End\". The document was open at both ends of the session, but that does not make the middle writing. The child may well believe what they said, so this is not proof of a lie.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

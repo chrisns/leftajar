@@ -1,0 +1,286 @@
+--- /dev/null
++++ b/deploy/outside-check.sh
+@@ -0,0 +1,8 @@
++#!/bin/sh
++# Asks whether home is well, and tells a watcher outside the house only if it is. The watcher emails when it hears nothing.
++# It needs HOST (the family server's name) and PING (the watcher's secret address: never put it in the repository).
++# Run it every few minutes on an always-on machine at home that is not in the cluster. Nothing about the family is sent.
++# Quiet if the server does not answer "ok", or its certificate is refused or has under 14 days left.
++curl -fsS --max-time 20 "https://$HOST:${PORT:-443}/health" | grep -qx ok \
++  && echo | openssl s_client -connect "$HOST:${PORT:-443}" -servername "$HOST" 2>/dev/null | openssl x509 -noout -checkend 1209600 >/dev/null \
++  && curl -fsS --max-time 20 "$PING" >/dev/null
+--- /dev/null
++++ b/server/test/certificates.ts
+@@ -0,0 +1,37 @@
++import { execFileSync } from 'node:child_process';
++import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++
++const day = 86_400_000;
++/** YYYYMMDDHHMMSSZ, as "openssl ca" wants it. */
++const stamp = (ms: number): string => new Date(ms).toISOString().replace(/[-:T]|\.\d+/g, '');
++
++export type Certificate = { key: string; cert: string };
++/**
++ * A made-up certificate authority and certificates for localhost under it, made on the spot, so none is ever in the
++ * repository and none goes stale. "daysLeft" below nought has run out. Nothing outside the test trusts them.
++ */
++export function makeCertificates<T extends Record<string, number>>(daysLeft: T): { ca: string; caFile: string; named: Record<keyof T, Certificate>; remove: () => void } {
++  const directory = mkdtempSync(join(tmpdir(), 'leftajar-certificates-'));
++  const at = (name: string): string => join(directory, name);
++  const openssl = (...args: string[]): void => { execFileSync('openssl', args, { cwd: directory, stdio: 'ignore' }); };
++  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'ca.key', '-out', 'ca.pem', '-days', '30', '-subj', '/CN=Made-up authority',
++    '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign');
++  writeFileSync(at('ca.cnf'), [
++    '[ca]', 'default_ca = test', '[test]', 'database = index.txt', 'new_certs_dir = .', 'serial = serial', 'default_md = sha256',
++    'policy = any', 'x509_extensions = leaf', 'unique_subject = no', '[any]', 'commonName = supplied',
++    '[leaf]', 'subjectAltName = DNS:localhost', 'basicConstraints = CA:FALSE', 'extendedKeyUsage = serverAuth', '',
++  ].join('\n'));
++  writeFileSync(at('index.txt'), '');
++  writeFileSync(at('serial'), '01\n');
++  const named = Object.fromEntries(Object.entries(daysLeft).map(([name, left]) => {
++    openssl('req', '-newkey', 'rsa:2048', '-nodes', '-keyout', name + '.key', '-out', name + '.csr', '-subj', '/CN=localhost');
++    // A certificate lasts 90 days, so its start is that long before its end.
++    const end = Date.now() + left * day;
++    openssl('ca', '-batch', '-notext', '-config', 'ca.cnf', '-cert', 'ca.pem', '-keyfile', 'ca.key', '-in', name + '.csr', '-out', name + '.pem',
++      '-startdate', stamp(end - 90 * day), '-enddate', stamp(end));
++    return [name, { key: readFileSync(at(name + '.key'), 'utf8'), cert: readFileSync(at(name + '.pem'), 'utf8') }];
++  })) as Record<keyof T, Certificate>;
++  return { ca: readFileSync(at('ca.pem'), 'utf8'), caFile: at('ca.pem'), named, remove: () => { rmSync(directory, { recursive: true, force: true }); } };
++}
+--- /dev/null
++++ b/server/test/outside-check.test.ts
+@@ -0,0 +1,48 @@
++import { spawn } from 'node:child_process';
++import { once } from 'node:events';
++import { createServer } from 'node:http';
++import { createServer as createSecureServer } from 'node:https';
++import type { AddressInfo, Server } from 'node:net';
++import { afterAll, expect, onTestFinished, test } from 'vitest';
++import { makeCertificates } from './certificates.ts';
++
++// TEST-PLAN.md US5: the check in deploy/outside-check.sh, which emails a parent by going quiet.
++const made = makeCertificates({ fresh: 80, thirteenDays: 13, runOut: -1 });
++afterAll(made.remove);
++
++async function port(server: Server): Promise<number> {
++  server.listen(0, '127.0.0.1');
++  await once(server, 'listening');
++  onTestFinished(() => { server.close(); });
++  return (server.address() as AddressInfo).port;
++}
++
++async function check(certificate: keyof typeof made.named, health = 200, said = 'ok'): Promise<{ pings: number; status: number | null }> {
++  let pings = 0;
++  const watcher = await port(createServer((_request, response) => { pings += 1; response.end(); }));
++  const home = await port(createSecureServer(made.named[certificate], (request, response) => {
++    response.writeHead(request.url === '/health' ? health : 404).end(said);
++  }));
++  const script = new URL('../../deploy/outside-check.sh', import.meta.url).pathname;
++  const child = spawn('sh', [script], { stdio: 'ignore', env: {
++    PATH: process.env.PATH, HOST: 'localhost', PORT: String(home), PING: `http://127.0.0.1:${watcher}/ping`, CURL_CA_BUNDLE: made.caFile,
++  } });
++  onTestFinished(() => { child.kill(); });
++  const [status] = await once(child, 'exit') as [number | null];
++  return { pings, status };
++}
++
++test('the outside check pings once while home answers with a certificate that has weeks left', async () => {
++  expect(await check('fresh')).toEqual({ pings: 1, status: 0 });
++});
++
++test.each(['runOut', 'thirteenDays'] as const)('US5: the outside check stays quiet, so a parent is told: %s', async (certificate) => {
++  const { pings, status } = await check(certificate);
++  expect(pings).toBe(0);
++  expect(status).not.toBe(0);
++});
++
++test('the outside check stays quiet when home says something is wrong', async () => {
++  expect((await check('fresh', 503)).pings).toBe(0);
++  expect((await check('fresh', 200, 'Some other page')).pings).toBe(0);
++});
+--- /dev/null
++++ b/server/test/heavy.test.ts
+@@ -0,0 +1,98 @@
++import { spawn } from 'node:child_process';
++import { randomBytes, randomUUID } from 'node:crypto';
++import { once } from 'node:events';
++import { writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { createClient, limits, type MinuteUpload } from '@leftajar/contract';
++import { expect, onTestFinished, test } from 'vitest';
++import { databaseFile, openDatabase, run, transaction } from '../src/db.ts';
++import { day, household, minute, minuteAt, parentPage, pictureFiles, setUp, shown, temporary } from './helpers.ts';
++
++// TEST-PLAN.md US4 and US6: the real program, with as much as it may ever be given.
++
++/** Its data, with one laptop joined. */
++async function joined(): Promise<{ dataDir: string; key: Buffer; token: string; deviceId: string }> {
++  const dataDir = temporary();
++  const key = randomBytes(32);
++  const before = await setUp({ dataDir, key, at: Date.now() });
++  const { token, deviceId } = await before.laptop();
++  await before.close();
++  return { dataDir, key, token, deviceId };
++}
++
++/** The program in a process of its own, once it listens. "stop" gives everything it said. */
++async function start(dataDir: string, key: Buffer, withinMs: number, flags: string[] = []): Promise<{ origin: string; stop: () => Promise<string> }> {
++  const home = join(temporary(), 'household.json');
++  writeFileSync(home, JSON.stringify(household));
++  const child = spawn(process.execPath, [...flags, new URL('../src/family-main.ts', import.meta.url).pathname], { env: {
++    PATH: process.env.PATH, LEFTAJAR_PORT: '0', LEFTAJAR_ORIGIN: 'http://localhost:8080', LEFTAJAR_DATA_DIR: dataDir,
++    LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_PARENT_DIR: parentPage(), LEFTAJAR_HOUSEHOLD: home, LEFTAJAR_PICTURE_KEY: key.toString('base64'),
++  } });
++  onTestFinished(() => { child.kill('SIGKILL'); });
++  const ended = once(child, 'close'); // Not 'exit', which can come before its last words.
++  let output = '';
++  child.stdout.on('data', (chunk: Buffer) => { output += chunk.toString(); });
++  child.stderr.on('data', (chunk: Buffer) => { output += chunk.toString(); });
++  await expect.poll(() => output, { timeout: withinMs, interval: 50 }).toMatch(/ on 127\.0\.0\.1:\d+ /);
++  return {
++    origin: 'http://127.0.0.1:' + /127\.0\.0\.1:(\d+)/.exec(output)![1],
++    stop: async () => { child.kill('SIGTERM'); await ended; return output; },
++  };
++}
++
++/** As big as the contract lets a laptop make one: four windows, sixteen million characters. */
++function fullSize(at: number): MinuteUpload {
++  const jpeg = (characters: number): string => '/9j/' + 'A'.repeat(characters - 4);
++  const full = jpeg(limits.minute / 4 - limits.small);
++  const small = jpeg(limits.small);
++  return minuteAt(at, [1, 2, 3, 4].map((windowId) => {
++    const window = shown(undefined, undefined, undefined, windowId);
++    return { ...window, picture: { ...window.picture, id: randomUUID(), full, small } };
++  }));
++}
++
++test('US4: nine full-size sends at once stay inside the container limit of 1 GiB', { timeout: 120_000 }, async () => {
++  const { dataDir, key, token } = await joined();
++  const report = join(temporary(), 'peak.mjs');
++  writeFileSync(report, "process.on('exit', () => { console.log('peak-kib ' + process.resourceUsage().maxRSS); });");
++  // In a small container Node also gives itself a small heap, and stops when that is full. A desktop computer would hide that.
++  const { origin, stop } = await start(dataDir, key, 30_000, ['--import=' + report, '--max-old-space-size=512']);
++
++  const minutes = Array.from({ length: 9 }, (_, n) => fullSize(Date.now() - (n + 1) * minute));
++  const laptop = createClient({ origin, token, fetch });
++  await Promise.all(minutes.map((m) => laptop('sendMinute', m)));
++  expect((await fetch(origin + '/health')).status).toBe(200);
++  expect(pictureFiles(dataDir)).toHaveLength(9 * 4 * 2);
++
++  const peak = Number(/peak-kib (\d+)/.exec(await stop())![1]) * 1024;
++  console.log(`US4: the server held at most ${Math.round(peak / 1024 ** 2)} MiB`);
++  expect(peak).toBeLessThan(1024 ** 3); // The limit in deploy/family.yaml.
++});
++
++test('US6: after a long time off, 3,000 pictures past their days are gone and /health answers within three minutes', { timeout: 240_000 }, async () => {
++  // The startup probe in deploy/family.yaml gives five minutes. Three leaves room for a slower disk, not for much slower code.
++  const mostMs = 180_000;
++  const { dataDir, key, deviceId } = await joined();
++  // Straight into the database and the folder: the server would not take pictures this old. Deleting never opens them.
++  const db = openDatabase(join(dataDir, databaseFile));
++  transaction(db, () => {
++    for (let n = 0; n < 3000; n += 1) {
++      const id = 'old-' + n;
++      const at = Date.now() - 8 * day;
++      for (const size of ['full', 'small']) writeFileSync(join(dataDir, 'pictures', `${id}-${size}`), 'made up');
++      run(db, 'INSERT INTO minutes (laptop_id, id, child_id, at, received_at, sealed) VALUES (?, ?, ?, ?, ?, ?)', deviceId, id, 'juniper', at, at, Buffer.from('made up'));
++      run(db, 'INSERT INTO pictures (id, laptop_id, minute_id, child_id, at, full_file, small_file) VALUES (?, ?, ?, ?, ?, ?, ?)', id, deviceId, id, 'juniper', at, id + '-full', id + '-small');
++    }
++  });
++  db.close();
++  expect(pictureFiles(dataDir)).toHaveLength(6000);
++
++  const began = Date.now();
++  const { origin } = await start(dataDir, key, mostMs);
++  expect((await fetch(origin + '/health')).status).toBe(200);
++  const took = Date.now() - began;
++  // It answered only after deleting.
++  expect(pictureFiles(dataDir).length).toBe(0);
++  console.log(`US6: /health answered after ${(took / 1000).toFixed(1)} s`);
++  expect(took).toBeLessThan(mostMs);
++});
+--- /dev/null
++++ b/extension/test/certificate.test.ts
+@@ -0,0 +1,80 @@
++import { once } from 'node:events';
++import type { IncomingMessage } from 'node:http';
++import { createServer } from 'node:https';
++import type { AddressInfo } from 'node:net';
++import { getCACertificates, setDefaultCACertificates } from 'node:tls';
++import { afterAll, beforeAll, expect, it, onTestFinished } from 'vitest';
++import { makeCertificates, type Certificate } from '../../server/test/certificates.ts';
++import { homework, Laptop } from './laptop.ts';
++
++// TEST-PLAN.md US5: a real TLS handshake between the laptop's code and home. Node refuses a bad certificate where Chrome
++// would, and both give the code under test the same thing, a TypeError. It does not test Chrome's own judgement.
++const made = makeCertificates({ thirteenDays: 13, runOut: -1 });
++const trusted = getCACertificates('default');
++beforeAll(() => { setDefaultCACertificates([...trusted, made.ca]); });
++afterAll(() => { setDefaultCACertificates(trusted); made.remove(); });
++
++async function home(arrive: (request: Request) => Promise<Response>, certificate: Certificate): Promise<(request: Request) => Promise<Response>> {
++  const server = createServer(certificate, (incoming: IncomingMessage, outgoing) => {
++    void (async () => {
++      const chunks: Buffer[] = [];
++      for await (const chunk of incoming) chunks.push(chunk as Buffer);
++      const headers = Object.entries(incoming.headers).filter((entry): entry is [string, string] => typeof entry[1] === 'string');
++      const reply = await arrive(new Request('https://home.test' + incoming.url, {
++        method: incoming.method!, headers, ...(chunks.length ? { body: Buffer.concat(chunks) } : {}),
++      }));
++      outgoing.writeHead(reply.status, Object.fromEntries(reply.headers)).end(Buffer.from(await reply.arrayBuffer()));
++    })();
++  });
++  server.listen(0, '127.0.0.1');
++  await once(server, 'listening');
++  onTestFinished(() => { server.closeAllConnections(); server.close(); });
++  const origin = 'https://localhost:' + (server.address() as AddressInfo).port;
++  return async (request) => fetch(origin + new URL(request.url).pathname, {
++    method: request.method, headers: request.headers, ...(request.method === 'POST' ? { body: await request.text() } : {}),
++  });
++}
++
++it('US5: keeps every picture while the certificate has run out, and sends them once it is renewed', async () => {
++  const l = await new Laptop().joined();
++  // The road from the laptop to home, which this test puts a real connection in.
++  const road = l.server as { fetch: (request: Request) => Promise<Response> };
++  const arrive = l.server.fetch;
++  const runOut = await home(arrive, made.named.runOut);
++  // Renewed with only 13 days on it: short, but good, so the laptop must use it.
++  const renewed = await home(arrive, made.named.thirteenDays);
++
++  l.chrome.open(homework);
++  await l.pass(1);
++  const before = l.server.minutes.length;
++  const beats = l.server.heartbeats.length;
++  const refusals: unknown[] = [];
++  road.fetch = async (request) => runOut(request).catch((error: unknown) => { refusals.push(error); throw error; });
++  const from = l.time;
++  await l.pass(30, { kill: true });
++  expect(refusals.length).toBeGreaterThan(0);
++  for (const error of refusals) expect(error).toMatchObject({ name: 'TypeError', cause: { code: 'CERT_HAS_EXPIRED' } });
++  expect(l.server.minutes).toHaveLength(before);
++  expect(l.server.heartbeats).toHaveLength(beats);
++
++  // It can also run out between hearing from home and sending: then it is the pictures themselves that are refused.
++  const before2 = refusals.length;
++  let tried = 0;
++  road.fetch = async (request) => {
++    if (!request.url.endsWith('/api/sendMinute')) return renewed(request);
++    tried += 1;
++    return runOut(request).catch((error: unknown) => { refusals.push(error); throw error; });
++  };
++  await l.pass(5);
++  expect(tried).toBeGreaterThan(0);
++  expect(refusals.length).toBe(before2 + tried);
++  expect(l.server.minutes).toHaveLength(before);
++
++  road.fetch = renewed;
++  await l.pass(3);
++  const arrived = new Set(l.server.minutes.map((m) => Math.floor((Date.parse(m.at) - from) / 60_000)));
++  for (let minute = 0; minute < 35; minute += 1) expect(arrived, 'minute ' + minute).toContain(minute);
++  // Nothing given up on the way: a lost picture would be told to home as one of these.
++  expect([...l.server.gaps.values()].filter((gap) => gap.reason === 'no-room' || gap.reason === 'failed')).toEqual([]);
++  expect(await l.shelf.count(l.saved.joined!.deviceId)).toBeLessThanOrEqual(1);
++}, 60_000);

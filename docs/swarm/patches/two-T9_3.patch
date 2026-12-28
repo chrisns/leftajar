@@ -1,0 +1,380 @@
+--- a/contract/src/control-views.ts
++++ b/contract/src/control-views.ts
+@@ -44,6 +44,7 @@
+   takenBack: z.array(z.object({ order: Order, by: ShortText, waiting: z.array(Id).min(1) })).optional(),
+   /** Unanswered, then today's answered ones. */
+   asks: z.array(z.object({ ask: Ask, deviceId: Id, answer: AskAnswer.nullable() })),
++  /** Those the parent asking has not opened. `seen` on one says that somebody else has. */
+   unseenFlags: z.array(Flag),
+   laptops: z.array(z.object({
+     deviceId: Id,
+--- a/parent/src/control.ts
++++ b/parent/src/control.ts
+@@ -17,6 +17,7 @@
+ import { searchSheet } from './sheets/search.ts';
+ import { wordsSheet } from './sheets/words.ts';
+ import { drawTold } from './told.ts';
++import { sayWhen } from './times.ts';
+ 
+ const minute = 60_000;
+ const whole = (ms: number): number => Math.floor(ms / minute) * minute;
+@@ -133,6 +134,24 @@
+     /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
+     async refresh(): Promise<void> { try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); } sheets.draw(); },
+     asks: (): Html | false => state !== 'old' && html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
++    /**
++     * A child who told us: above everything, however old. What they chose is not said here, as a phone may be lying on a
++     * table. It is under "To look at", on the day of the picture.
++     */
++    flags(): Html | false {
++      const waiting = children.flatMap(({ childId, name, control }) => control.unseenFlags.flatMap((flag) => (flag.raised.who === 'child' ? [{ childId, name, flag }] : [])));
++      return state !== 'old' && waiting.length > 0 && html`<section class="asks" data-key="told" aria-label="Told you">${waiting.map(({ childId, name, flag }) => {
++        const sender = senders.get(flag.id);
++        const when = sayWhen(flag.at, options.now(), options.timeZone());
++        return html`<div class="asking" data-key="${flag.id}">
++          <p>${flag.seen ? html`<b>${name}</b> told us something <small>${when}</small>. ${flag.seen.by} has seen it.` : html`<b>${name}</b> has something to tell you <small>${when}</small>`}</p>
++          <p>Go and find them. Listen first.</p>
++          <div class="buttons">${sender?.state === 'lost'
++            ? html`<button class="main" data-do="press-again" data-owner="${flag.id}">Try again</button>`
++            : html`<button class="main" data-do="saw-flag" data-owner="${childId}" data-flag="${flag.id}" ${sender?.state === 'busy' && 'disabled'}>${sender?.state === 'busy' ? 'Sending' : `I am going to talk to ${name}`}</button>`}</div>
++          ${sender?.why && html`<p class="alarm" role="alert">${sender.why}</p>`}</div>`;
++      })}</section>`;
++    },
+     time(childId: string): Html | false {
+       if (state === 'old' || state === 'asking') return false;
+       const child = children.find((c) => c.childId === childId);
+@@ -161,11 +180,12 @@
+       <div data-key="words"><h3>Words to point out</h3><p>In messages on Google documents. Nothing is sent to anybody.</p><button class="quiet" data-do="words">See and change the words</button></div></section>`,
+     /** true if the tap was one of ours. */
+     press(pressed: HTMLElement): boolean {
+-      const { owner = '', ask: askId = '', order = '', laptop = '', from = '', to = '' } = pressed.dataset;
++      const { owner = '', ask: askId = '', order = '', flag = '', laptop = '', from = '', to = '' } = pressed.dataset;
+       const asked = askOf(children, askId);
+       if (notice !== null) { notice = null; options.changed(); }
+       switch (pressed.dataset.do) {
+         case 'seen': return true;
++        case 'saw-flag': quick(flag, () => host.call('sawFlag', { childId: owner, flagId: flag })); return true;
+         case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
+         case 'give': sheets.open(giveSheet(host, owner)); return true;
+         case 'stop': sheets.open(stopSheet(host, owner)); return true;
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -173,6 +173,7 @@
+   return html`<main>
+     ${lost && html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${clock(overview.serverTime, zone)}. <button data-do="again">Try again</button></p>`}
+     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
++    ${control?.flags()}
+     ${control?.asks()}
+     <div class="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${control?.orders()}
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -552,6 +552,41 @@
+   const last = said(home, 'saveWords').at(-1) as { marked: string[] };
+   assert.ok(last.marked.includes('smelly socks') && !last.marked.includes('stupid') && last.marked.length === suggestedWords.length);
+ });
++const told = (page: Page) => page.getByRole('region', { name: 'Told you' });
++const horrible = (seen: { by: string; at: string } | null = null) => (h: Pretend): void => {
++  h.kids['juniper']!.flags.push({ id: 'flag-1', deviceId: 'juniper-laptop', at: '2026-12-07T16:20:00.000Z', pictureId: null, raised: { who: 'child', what: 'someone-was-horrible' }, seen });
++};
++await check('told: at the top, however old, above what was asked, until a parent taps', { before: horrible() }, async (page, home) => {
++  await told(page).getByText('Juniper has something to tell you').waitFor();
++  const words = await told(page).innerText();
++  assert.match(words, /Go and find them\. Listen first\./);
++  assert.match(words, /16:20/);
++  assert.doesNotMatch(words, /horrible/i, 'a phone may be lying on a table');
++  const [mine, asked, juniper] = await Promise.all([told(page), page.getByRole('region', { name: 'Asked for' }), card(page, 'Juniper')].map((l) => l.boundingBox()));
++  assert.ok(mine!.y + mine!.height <= asked!.y && asked!.y < juniper!.y, 'above the asks and the pictures');
++  assert.ok(mine!.y + mine!.height <= phone.height, 'on the first screen');
++  await shot(page, 'told');
++  await audit(page);
++  await button(page, 'I am going to talk to Juniper').click();
++  await told(page).waitFor({ state: 'detached' });
++  assert.deepEqual(said(home, 'sawFlag'), [{ childId: 'juniper', flagId: 'flag-1' }]);
++});
++await check('told: a tap that did not get through leaves it there, to try again', { before: horrible(), expect: /ERR_FAILED/ }, async (page, home) => {
++  await page.route('**/api/sawFlag', (route) => route.abort(), { times: 1 });
++  await button(page, 'I am going to talk to Juniper').click();
++  await told(page).getByText('This may not have got through.').waitFor();
++  await aMinuteLater(page);
++  await told(page).getByText('Juniper has something to tell you').waitFor();
++  await audit(page);
++  await told(page).getByRole('button', { name: 'Try again' }).click();
++  await told(page).waitFor({ state: 'detached' });
++  assert.deepEqual(said(home, 'sawFlag'), [{ childId: 'juniper', flagId: 'flag-1' }]);
++});
++await check('told: the second parent is told the first has seen it', { before: horrible({ by: 'Sam', at: '2026-12-07T16:30:00.000Z' }) }, async (page) => {
++  await told(page).getByText('Juniper told us something').waitFor();
++  await told(page).getByText('Sam has seen it.').waitFor();
++  await audit(page);
++});
+ await browser.close();
+ console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');
+ process.exit(failures === 0 ? 0 : 1);
+--- a/parent/test/control-household.ts
++++ b/parent/test/control-household.ts
+@@ -3,7 +3,7 @@
+   added, addDays, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, firstToObey, playDay, pot, RulesDraft, Rules, standing,
+   whatIsWrongWith, whatIsWrongWithCorrection,
+   type AddedHandlers, type Answer, type Ask, type AskAnswer, type Caller, type ChildControl, type Claim, type Correction, type Counted, type DayNotes, type DayView,
+-  type Handlers, type Order, type Used,
++  type Flag, type Handlers, type Order, type Used,
+ } from '@leftajar/contract';
+ import { exampleRules } from '@leftajar/contract/example';
+ import { gap, laptopToken, minutes, now, pretendHousehold as older, today, type Pretend as Older } from './household.ts';
+@@ -16,6 +16,7 @@
+   rules: Rules[]; orders: Order[]; asks: { ask: Ask; deviceId: string; answer: AskAnswer | null }[];
+   claims: DayNotes['claims']; answers: Answer[]; corrections: Correction[]; suggestions: DayNotes['suggestions'];
+   /** What find/ would say. */ found: Partial<DayNotes>;
++  /** Raised and not opened by the parent using the page. */ flags: Flag[];
+ };
+ export type Pretend = Older & {
+   kids: Record<string, Child>;
+@@ -28,7 +29,7 @@
+ 
+ export function pretendHousehold(): Pretend {
+   const base = older();
+-  const kid = (rules: Rules, childId: string): Child => ({ rules: [{ ...structuredClone(rules), childId }], orders: [], asks: [], claims: [], answers: [], corrections: [], suggestions: [], found: {} });
++  const kid = (rules: Rules, childId: string): Child => ({ rules: [{ ...structuredClone(rules), childId }], orders: [], asks: [], claims: [], answers: [], corrections: [], suggestions: [], found: {}, flags: [] });
+   for (const child of base.overview.children) for (const laptop of child.laptops) laptop.version = '0.2.0';
+   base.overview.newestVersion = '0.2.0';
+   const at = (time: string): string => `${today}T${time}:00Z`;
+@@ -65,7 +66,7 @@
+     const child = find(childId);
+     const laptops = base.overview.children.find((c) => c.childId === childId)!.laptops;
+     return {
+-      childId, day, rules: child.rules, used: usedBy(childId), asks: child.asks, unseenFlags: [],
++      childId, day, rules: child.rules, used: usedBy(childId), asks: child.asks, unseenFlags: child.flags,
+       orders: child.orders.map((order) => ({ order, laptops: laptops.map((l) => ({ deviceId: l.deviceId, arrival: arrival(l.version, canObey(l.version) && (home.done.has(order.id) || (home.hears && home.done.add(order.id))) ? { id: order.id, at: now, result: 'done' as const } : null, order.what.kind !== 'give' && order.what.kind !== 'correct' && Date.parse(order.what.to) <= Date.parse(now)) })) })),
+       laptops: laptops.map((l) => ({ deviceId: l.deviceId, canObey: canObey(l.version), rulesVersion: canObey(l.version) ? child.rules.at(-1)?.version ?? 0 : 0, rulesRefused: null, lastCheckIn: canObey(l.version) ? l.lastHeardAt : null })),
+     };
+@@ -85,7 +86,8 @@
+   const handlers: AddedHandlers = {
+     checkIn: notMade, myRules: notMade, sendCounted: notMade, sendPageWords: notMade, raiseFlag: notMade, saveWords: async (next) => { words = next; return {}; },
+     search: async ({ childId, words: asked }, { caller }) => { const { found } = find(childId); found.searches = [...found.searches ?? [], { by: caller.name, at: now, words: asked }]; return { found: [{ pictureId: 'p1', localDate: today, foundIn: 'message', line: 'Linden Example: ' + asked }], more: false, notRead: 3 }; },
+-    flagPicture: notMade, sawFlag: notMade,
++    flagPicture: notMade,
++    sawFlag: async ({ childId, flagId }) => { const child = find(childId); child.flags = child.flags.filter((f) => f.id !== flagId); return {}; },
+     control: async () => ({ serverTime: now, children: Object.keys(kids).map(control), maySearch: home.maySearch }),
+     notes: async ({ childId, localDate }) => notes(childId, localDate),
+     myNotes: async ({ localDate }, { caller }) => notes(caller.childId, localDate),
+--- a/server/src/control/clean-up.ts
++++ b/server/src/control/clean-up.ts
+@@ -22,8 +22,9 @@
+     run(db, 'DELETE FROM asks WHERE at <= ?', oldest);
+     run(db, 'DELETE FROM ask_answers WHERE at <= ?', now - answerDays * dayMs);
+     run(db, 'DELETE FROM searches WHERE at <= ?', oldest);
+-    // Never one that no parent has opened.
+-    run(db, 'DELETE FROM flags WHERE about_at <= ? AND seen_at IS NOT NULL', oldest);
++    // Never one that no parent has opened. Once one has, the others have the kept days to see it too.
++    run(db, 'DELETE FROM flags WHERE about_at <= ? AND (seen_at <= ? OR (SELECT COUNT(*) FROM flag_sees WHERE flag_id = flags.id) >= ?)',
++      oldest, oldest, core.household.parents.length);
+     cleanRules(core, now - recordDays * dayMs);
+   });
+ }
+--- a/server/src/control/control.ts
++++ b/server/src/control/control.ts
+@@ -29,7 +29,7 @@
+     async raiseFlag(flag, { caller }) { raiseFlag(core, caller, flag); return {}; },
+     myNotes: async ({ localDate }, { caller }) => dayNotes(core, caller, caller.childId, localDate),
+ 
+-    control: async () => ({ serverTime: iso(core.now()), children: core.household.children.map(({ childId }) => childControl(core, childId)), maySearch: core.maySearch }),
++    control: async (_, { caller }) => ({ serverTime: iso(core.now()), children: core.household.children.map(({ childId }) => childControl(core, childId, caller.name)), maySearch: core.maySearch }),
+     async press(input, { caller }) { press(core, caller.name, input); news.tell(input.childId); return {}; },
+     async takeBack(input, { caller }) { takeBack(core, caller.name, input); news.tell(input.childId); return {}; },
+     async answerAsk(input, { caller }) { const { childId, answer } = answerAsk(core, caller.name, input); news.tell(childId); return answer; },
+@@ -45,13 +45,13 @@
+   return { handlers, cleanUp: () => { cleanUpControl(core); } };
+ };
+ 
+-function childControl(core: ControlCore, childId: string): ChildControl {
++function childControl(core: ControlCore, childId: string, parentName: string): ChildControl {
+   const day = dayNow(core);
+   const laptops = laptopsOf(core, childId).filter((l) => l.removed_at === null);
+   const takenBack = takenBackUnheard(core, childId, laptops);
+   return {
+     childId, day, rules: rulesToHold(core, childId), used: usedOn(core, childId, day),
+-    orders: ordersWithArrivals(core, childId, laptops), ...(takenBack.length > 0 ? { takenBack } : {}), asks: asksToShow(core, childId), unseenFlags: unseenFlags(core, childId),
++    orders: ordersWithArrivals(core, childId, laptops), ...(takenBack.length > 0 ? { takenBack } : {}), asks: asksToShow(core, childId), unseenFlags: unseenFlags(core, childId, parentName),
+     laptops: laptops.map((l) => ({ deviceId: l.id, canObey: canObey(l.version), ...lastCheckIn(core, l.id) })),
+   };
+ }
+--- a/server/src/control/flags.ts
++++ b/server/src/control/flags.ts
+@@ -41,7 +41,7 @@
+     add(core, { id, deviceId: laptop.deviceId, childId: laptop.childId, at: moment, aboutAt: picture?.at ?? moment, pictureId, raised: { who: 'child', what } });
+   });
+ }
+-/** The parent who raises it has seen it, so it does not wait in either parent's list. It stands beside the picture for everybody, the child too. */
++/** A parent's flag is no call for help, so it does not wait in either parent's list. It stands beside the picture for everybody, the child too. */
+ export function flagPicture(core: ControlCore, by: string, { id, childId, pictureId, words }: Input<'flagPicture'>): void {
+   childNamed(core, childId);
+   transaction(core.db, () => {
+@@ -54,7 +54,8 @@
+     const picture = get<{ laptop_id: string; at: number }>(core.db, 'SELECT laptop_id, at FROM pictures WHERE id = ? AND child_id = ? AND at > ?', pictureId, childId, keptSince(core));
+     if (!picture) throw new ApiError('not-found', 'No such picture');
+     add(core, { id, deviceId: picture.laptop_id, childId, at: core.now(), aboutAt: picture.at, pictureId, raised: { who: 'parent', by, words } });
+-    see(core, by, id);
++    see(core, by, id); // first, so that it is their name that stands beside the picture
++    for (const { name } of core.household.parents) see(core, name, id);
+     record(core, parent(by), 'flagged', childId, pictureId);
+   });
+ }
+@@ -64,7 +65,11 @@
+     if (see(core, by, flagId)) record(core, parent(by), 'saw-flag', childId, flagId);
+   });
+ }
+-const see = (core: ControlCore, by: string, id: string): boolean => run(core.db, 'UPDATE flags SET seen_by = ?, seen_at = ? WHERE id = ? AND seen_at IS NULL', by, core.now(), id) > 0;
++/** True the first time this parent looks. flags.seen_by is whoever looked first of all. */
++function see(core: ControlCore, by: string, id: string): boolean {
++  run(core.db, 'UPDATE flags SET seen_by = ?, seen_at = ? WHERE id = ? AND seen_at IS NULL', by, core.now(), id);
++  return run(core.db, 'INSERT OR IGNORE INTO flag_sees (flag_id, parent, at) VALUES (?, ?, ?)', id, by, core.now()) > 0;
++}
+ function add(core: ControlCore, f: { id: string; deviceId: string; childId: string; at: number; aboutAt: number; pictureId: string | null; raised: Flag['raised'] }): void {
+   run(core.db, 'INSERT INTO flags (id, laptop_id, child_id, at, about_at, picture_id, sealed) VALUES (?, ?, ?, ?, ?, ?, ?)',
+     f.id, f.deviceId, f.childId, f.at, f.aboutAt, f.pictureId, close(core, f.raised, aboutFlag(f.id)));
+@@ -72,9 +77,13 @@
+ /** On the day of the picture it is about. */
+ export const flagsBetween = (core: ControlCore, childId: string, from: number, to: number): Flag[] =>
+   all<Row>(core.db, 'SELECT * FROM flags WHERE child_id = ? AND about_at >= ? AND about_at < ? AND about_at > ? ORDER BY at, id', childId, from, to, keptSince(core)).map((r) => asFlag(core, r));
+-/** However old: a child who asked for help is never cleaned away unseen. */
+-export const unseenFlags = (core: ControlCore, childId: string): Flag[] =>
+-  all<Row>(core.db, 'SELECT * FROM flags WHERE child_id = ? AND seen_at IS NULL ORDER BY at, id', childId).map((r) => asFlag(core, r));
++/**
++ * What this parent has not seen. However old: a child who asked for help is never cleaned away before one parent has seen it.
++ * One a parent raised is no call for help, and waits for neither.
++ */
++export const unseenFlags = (core: ControlCore, childId: string, parentName: string): Flag[] =>
++  all<Row>(core.db, 'SELECT * FROM flags WHERE child_id = ? AND NOT EXISTS (SELECT 1 FROM flag_sees WHERE flag_id = flags.id AND parent = ?) ORDER BY at, id', childId, parentName)
++    .map((r) => asFlag(core, r)).filter((f) => f.raised.who === 'child');
+ 
+ // ---------- The family's own words ----------
+ 
+--- a/server/src/control/tables.ts
++++ b/server/src/control/tables.ts
+@@ -53,7 +53,16 @@
+   CREATE INDEX flags_by_time ON flags (child_id, about_at);
+   CREATE TABLE family_words (one INTEGER PRIMARY KEY CHECK (one = 1), sealed BLOB NOT NULL) STRICT;
+ `;
++/**
++ * Which parents have seen which flag. A child's flag waits for each parent, not for whoever opens it first (redteam/24, Fix 5).
++ * flags.seen_by stays as the first to look. What was opened before this table counts for that parent only.
++ */
++export const flagSeesStep = `
++  CREATE TABLE flag_sees (flag_id TEXT NOT NULL REFERENCES flags(id) ON DELETE CASCADE, parent TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (flag_id, parent)) STRICT;
++  INSERT INTO flag_sees (flag_id, parent, at) SELECT id, seen_by, seen_at FROM flags WHERE seen_by IS NOT NULL AND seen_at IS NOT NULL;
++`;
+ 
++
+ /** The third: what 0.3 keeps. Words read out of a picture go with its row. A search is kept as long as a picture, for the child to see. */
+ export const thirdStep = `
+   CREATE TABLE picture_words (picture_id TEXT PRIMARY KEY REFERENCES pictures(id) ON DELETE CASCADE, sealed BLOB NOT NULL) STRICT;
+--- a/server/src/db.ts
++++ b/server/src/db.ts
+@@ -1,5 +1,5 @@
+ import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+-import { secondStep, thirdStep } from './control/tables.ts';
++import { flagSeesStep, secondStep, thirdStep } from './control/tables.ts';
+ 
+ export type Db = DatabaseSync;
+ export const databaseFile = 'leftajar.sqlite';
+@@ -37,7 +37,7 @@
+     seq INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, who_kind TEXT NOT NULL, who TEXT NOT NULL, did TEXT NOT NULL,
+     child_id TEXT, detail TEXT
+   ) STRICT;
+-`, secondStep, thirdStep];
++`, secondStep, thirdStep, flagSeesStep];
+ 
+ export function openDatabase(path: string): Db {
+   const db = new DatabaseSync(path, { timeout: 5000 });
+--- a/server/test/control/migration.test.ts
++++ b/server/test/control/migration.test.ts
+@@ -50,7 +50,7 @@
+ 
+   const now = await setUp({ dataDir: old.dataDir, key: old.key, at: old.at });
+   const db = openDatabase(join(old.dataDir, 'leftajar.sqlite'));
+-  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 3 });
++  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 4 });
+   expect([get(db, 'PRAGMA integrity_check'), all(db, 'PRAGMA foreign_key_check')]).toEqual([{ integrity_check: 'ok' }, []]);
+   // Both ways of opening it must promise the same.
+   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
+@@ -133,9 +133,9 @@
+   const directory = temporary();
+   const path = join(directory, 'leftajar.sqlite');
+   openDatabase(path).close(); // A new one, from nothing.
+-  expect(() => openOldDatabase(path)).toThrow('version 3');
++  expect(() => openOldDatabase(path)).toThrow('version 4');
+   const db = new DatabaseSync(path);
+-  db.exec('PRAGMA user_version = 4');
++  db.exec('PRAGMA user_version = 5');
+   db.close();
+-  expect(() => openDatabase(path)).toThrow('version 4');
++  expect(() => openDatabase(path)).toThrow('version 5');
+ });
+--- a/server/test/control/notes.test.ts
++++ b/server/test/control/notes.test.ts
+@@ -63,7 +63,7 @@
+   for (const text of ['Linden Example', 'colour the lava']) expect(everything(dataDir).includes(text), text).toBe(false);
+ });
+ 
+-test('a child\'s flag reaches both parents until one opens it, even after its picture has gone', async () => {
++test('a child\'s flag reaches both parents until each has opened it, even after its picture has gone', async () => {
+   const { alex, sam, blue, control, clock, family } = await ready();
+   const flag = { id: 'flag-1', at: at('16:30'), pictureId: 'still-on-its-way', what: 'someone-was-horrible' as const };
+   await blue.call('raiseFlag', flag);
+@@ -79,6 +79,40 @@
+   expect((await control()).unseenFlags).toEqual([]);
+ });
+ 
++test('a child\'s flag waits for each parent: one opening it does not take it off the other\'s page', async () => {
++  const { alex, sam, blue, control, clock, family, dataDir } = await ready();
++  await blue.call('raiseFlag', { id: 'flag-1', at: at('16:30'), pictureId: null, what: 'someone-was-horrible' });
++  const forSam = async () => (await sam.call('control', {})).children[0]!.unseenFlags;
++  await alex.call('sawFlag', { childId: 'juniper', flagId: 'flag-1' });
++  await alex.call('sawFlag', { childId: 'juniper', flagId: 'flag-1' });
++  expect((await control()).unseenFlags).toEqual([]);
++  expect(await forSam()).toMatchObject([{ id: 'flag-1', seen: { by: 'Alex' } }]);
++  clock.now = start + 6 * day;
++  await family.cleanUp();
++  expect(await forSam()).toHaveLength(1);
++  await sam.call('sawFlag', { childId: 'juniper', flagId: 'flag-1' });
++  await sam.call('sawFlag', { childId: 'juniper', flagId: 'flag-1' });
++  expect(await forSam()).toEqual([]);
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  expect(all(db, "SELECT who FROM record WHERE did = 'saw-flag' ORDER BY seq")).toEqual([{ who: 'Alex' }, { who: 'Sam' }]);
++  db.close();
++});
++
++test('a child\'s old flag opened by one parent is kept the kept days more for the other, then goes', async () => {
++  const { alex, sam, blue, clock, family, dataDir } = await ready();
++  await blue.call('raiseFlag', { id: 'flag-1', at: at('16:30'), pictureId: null, what: 'someone-was-horrible' });
++  clock.now = start + 20 * day;
++  await family.cleanUp();
++  await sam.call('sawFlag', { childId: 'juniper', flagId: 'flag-1' });
++  await family.cleanUp();
++  expect((await alex.call('control', {})).children[0]!.unseenFlags).toHaveLength(1);
++  clock.now = start + 28 * day;
++  await family.cleanUp();
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  expect([all(db, 'SELECT * FROM flags'), all(db, 'SELECT * FROM flag_sees')]).toEqual([[], []]);
++  db.close();
++});
++
+ test('a parent\'s flag stands on the day of its picture, and the child sees it', async () => {
+   const { alex, blue, control, clock, sam } = await ready();
+   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
+@@ -93,6 +127,14 @@
+   expect((await control()).unseenFlags).toEqual([]);
+ });
+ 
++test('the parent who raises a flag is the one named as having seen it, whoever is first in the household', async () => {
++  const { alex, sam, blue } = await ready();
++  await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
++  await sam.call('flagPicture', { id: 'flag-1', childId: 'juniper', pictureId: 'p1', words: 'Lovely castle' });
++  expect((await blue.call('myNotes', { localDate: '2026-12-08' })).flags).toMatchObject([{ seen: { by: 'Sam' } }]);
++  for (const who of [alex, sam]) expect((await who.call('control', {})).children[0]!.unseenFlags).toEqual([]);
++});
++
+ test('after seven days all that was said and counted is hidden at once, then off the disk', async () => {
+   const { alex, blue, clock, dataDir, family } = await ready();
+   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));

@@ -1,0 +1,72 @@
+diff -ruN -x node_modules -x dist -x .vite base/extension/test/enforce/counting.test.ts NE21/extension/test/enforce/counting.test.ts
+--- base/extension/test/enforce/counting.test.ts	2026-12-22
++++ NE21/extension/test/enforce/counting.test.ts	2026-12-23
+@@ -77,14 +77,20 @@
+   await laptop.pass(1200, { kill: true });
+   expect(laptop.counted).toEqual({ fun: 1200 });
+ });
+-test('the clock put back an hour gains nothing', async () => {
++test('the clock put back an hour gains nothing, with only the page in use left to wake us', async () => {
+   const laptop = new Laptop();
+-  laptop.chrome.open(cloudgame);
++  const tab = laptop.chrome.open(cloudgame);
+   await laptop.boot();
+   await laptop.pass(600);
+   laptop.wrongBy = -3_600_000;
+-  await laptop.look();
+-  for (let i = 0; i < 20; i += 1) { laptop.time += 30_000; await laptop.look(); } // alarms may have stopped for good
++  const alarmIn = () => laptop.chrome.alarms.get('enforce')!.scheduledTime - laptop.now();
++  expect(alarmIn()).toBeGreaterThan(59 * 60_000);
++  // No alarm fires from here on, and nothing else happens: on a real Chromebook even a new alarm may never come.
++  const here = async () => { laptop.time += 20_000; await laptop.act({ what: 'here' }, tab); };
++  await here();
++  expect.soft(alarmIn()).toBeGreaterThan(0);
++  expect.soft(alarmIn()).toBeLessThanOrEqual(60_000);
++  for (let i = 1; i < 30; i += 1) await here();
+   expect(laptop.counted).toEqual({ fun: 1200 });
+   expect(new Date(laptop.saved.clock!.wall + laptop.saved.clock!.offsetMs).toISOString()).toBe('2026-12-08T17:20:00.000Z');
+ });
+diff -ruN -x node_modules -x dist -x .vite base/extension/test/enforce/page-here.test.ts NE21/extension/test/enforce/page-here.test.ts
+--- base/extension/test/enforce/page-here.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ NE21/extension/test/enforce/page-here.test.ts	2026-12-23
+@@ -0,0 +1,40 @@
++import { afterEach, expect, test, vi } from 'vitest';
++import type { ForPage, FromPage } from '../../src/enforce/messages.ts';
++
++afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.resetModules(); });
++
++/** page/main.ts in a page with nothing in it, told this by our worker. Gives everything it says to the worker. */
++async function pageTold(stop: ForPage['stop']): Promise<string[]> {
++  vi.useFakeTimers();
++  vi.stubGlobal('leftajarPage', undefined); // not a page left from before an update, nor from the test before
++  const sent: string[] = [];
++  const order: ForPage = { kind: 'leftajar-page', cover: null, game: false, stop, strip: null, say: [] };
++  const addEventListener = (): void => undefined;
++  vi.stubGlobal('addEventListener', addEventListener);
++  vi.stubGlobal('location', { hostname: 'cloudgame.example', pathname: '/', href: 'https://cloudgame.example/' });
++  vi.stubGlobal('document', { readyState: 'loading', fullscreenElement: null, addEventListener, querySelectorAll: () => [] });
++  vi.stubGlobal('chrome', { runtime: {
++    getURL: (path: string) => 'chrome-extension://fake/' + path, onMessage: { addListener: addEventListener },
++    sendMessage: async (message: FromPage) => { sent.push(message.do.what); return { ok: true, value: order }; },
++  } });
++  await import('../../src/enforce/page/main.ts');
++  await vi.advanceTimersByTimeAsync(0);
++  return sent;
++}
++
++// Chrome's alarms may stop for good when the clock is put back. Then this is all that keeps the count going.
++test('a page that uses time speaks up every 20 seconds, the clock put back or not', async () => {
++  const cover = { title: '', body: '', ask: null, buttons: [], fault: false };
++  const sent = await pageTold({ inMs: 3_600_000, at: Date.now() + 3_600_000, warnings: [], cover });
++  expect(sent).toEqual(['hello']);
++  await vi.advanceTimersByTimeAsync(60_000);
++  expect(sent).toEqual(['hello', 'here', 'here', 'here']);
++  vi.setSystemTime(Date.now() - 3 * 3_600_000);
++  await vi.advanceTimersByTimeAsync(60_000);
++  expect(sent.slice(4)).toEqual(['here', 'here', 'here']);
++});
++test('a page that uses no time has nothing to say', async () => {
++  const sent = await pageTold(null);
++  await vi.advanceTimersByTimeAsync(120_000);
++  expect(sent).toEqual(['hello']);
++});

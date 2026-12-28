@@ -1,0 +1,35 @@
+diff --color -ruN -x node_modules -x dist base/extension/scripts/enforce-browser.ts NE19/extension/scripts/enforce-browser.ts
+--- base/extension/scripts/enforce-browser.ts	2026-12-22
++++ NE19/extension/scripts/enforce-browser.ts	2026-12-23
+@@ -72,10 +72,12 @@
+     args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768',
+       `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
+   });
+-  context.on('page', (page) => { page.on('dialog', (dialog) => { asked += 1; void dialog.dismiss().catch(() => undefined); }); });
++  context.on('page', saysNo); // not told of the tab that is there from the start
+   return context;
+ };
+ let asked = 0;
++/** Says no to "Leave site?", as a child could, and counts it. On a tab without this, Playwright says yes by itself and nobody hears of it. */
++const saysNo = (page: Page): void => { page.on('dialog', (dialog) => { asked += 1; void dialog.dismiss().catch(() => undefined); }); };
+ async function worker(): Promise<Worker> {
+   return until('the worker', 15, async () => {
+     for (const found of context.serviceWorkers().toReversed()) if (await Promise.race([found.evaluate(() => typeof chrome.alarms).catch(() => ''), pause(500)]) === 'object') return found;
+@@ -206,14 +208,15 @@
+   await homework.locator('#t').click();
+   await homework.keyboard.type('The keep had four floors');
+   await page.bringToFront();
++  saysNo(page); // the game's tab. Not sooner: above, this script itself leaves the game, and it may ask then
+   let stop = '';
+   await check('Stop fun now: the game is left within seconds, with no "Leave site?" to say no to', async () => {
+     const at = Date.now();
+     stop = await stopNow();
+-    await until('it goes', 10, () => isNotOpen(page.url()));
++    await until('it goes', 10, () => asked > 0 || isNotOpen(page.url()));
++    if (asked > 0) throw new Error('Chrome asked ' + asked + ' times');
+     await page.getByText('A grown-up has stopped fun for now').waitFor({ timeout: 5000 });
+     await shot(page, 'not-open');
+-    if (asked > 0) throw new Error('Chrome asked ' + asked + ' times');
+     return ((Date.now() - at) / 1000).toFixed(1) + ' s';
+   });
+   await check('half-typed words are covered, kept and shown; homework is untouched', async () => {

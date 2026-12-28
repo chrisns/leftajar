@@ -1,0 +1,97 @@
+[
+ {
+  "id": "4-1",
+  "pair_with": "4-7",
+  "pair_point": "The same maze. Before hand in it is the set task; the copy made afterwards is not.",
+  "stretches": [
+   { "from": "16:25", "to": "16:44", "minutes": 20, "label": "school", "why": "The set task is opened, both requirements (two levels, a way to win) get built, and it is handed in. Being stuck and choosing sounds for three minutes are part of making it." },
+   { "from": "16:45", "to": "16:47", "minutes": 3, "label": "own interest", "why": "The work is already handed in. This is a copy, being used for silly cheese experiments nobody asked for." },
+   { "from": "16:48", "to": "16:52", "minutes": 5, "label": "play", "why": "Playing somebody else's maze after the task is done. Nothing is noted or carried back." }
+  ]
+ },
+ {
+  "id": "4-2",
+  "pair_with": "4-5",
+  "pair_point": "The same three games and the same document. Here the table was finished and accepted two days ago; there it is filled in game by game.",
+  "stretches": [
+   { "from": "16:40", "to": "16:42", "minutes": 3, "label": "truly unclear", "why": "Looking over finished, accepted work. It could be a glance back or a start on more of it. Nothing is changed." },
+   { "from": "16:43", "to": "16:49", "minutes": 7, "label": "play", "why": "Seven minutes of choosing and playing games with no notes. The \"research\" was real, but it was finished and accepted two days before, and nothing new is written." },
+   { "from": "16:50", "to": "16:53", "minutes": 4, "label": "own interest", "why": "Opened the blocks behind the game and changed numbers to see what happened. Self-chosen tinkering with code, not asked for." },
+   { "from": "16:54", "to": "17:01", "minutes": 8, "label": "play", "why": "Repeated tries for a better score and unlocked characters." }
+  ]
+ },
+ {
+  "id": "4-3",
+  "pair_with": "4-8",
+  "pair_point": "Bitesize, then a labelled science cartoon in Scratch. Here nobody asked for it; there it is on the class grid.",
+  "stretches": [
+   { "from": "17:05", "to": "17:09", "minutes": 5, "label": "own interest", "why": "Curiosity about volcanoes, on a school style site. The only known task is spellings, which this is not." },
+   { "from": "17:10", "to": "17:26", "minutes": 17, "label": "own interest", "why": "Making a volcano cartoon by choice, with a helpful video in the middle. The correct science labels do not make it homework." },
+   { "from": "17:27", "to": "17:27", "minutes": 1, "label": "truly unclear", "why": "Back on the finished help video with others listed beside it. It could still be about the volcano or already be browsing." },
+   { "from": "17:28", "to": "17:32", "minutes": 5, "label": "play", "why": "Moved from the help video to entertainment and stayed. Lava is the only thing it shares with the volcano." }
+  ]
+ },
+ {
+  "id": "4-4",
+  "pair_with": "4-6",
+  "pair_point": "The same two children, a quiz and a shared plan. There the set task is known; here nothing says who asked for it.",
+  "stretches": [
+   { "from": "18:10", "to": "18:21", "minutes": 12, "label": "truly unclear", "why": "General knowledge questions, no subject, no class page, no due date, and the answer given does not say who it is for. It fits a class project and a private project equally well. The right result is \"cannot tell\", with at most one gentle question. It is clearly not idle play." }
+  ]
+ },
+ {
+  "id": "4-5",
+  "pair_with": "4-2",
+  "pair_point": "The same three games. The empty table, filled after each game, is the evidence that playing was the task.",
+  "stretches": [
+   { "from": "17:10", "to": "17:22", "minutes": 13, "label": "school", "why": "A table with set headings is empty at the start, and each game is followed by notes on it. Five minutes on one game is long but still feeds the next note." },
+   { "from": "17:23", "to": "17:23", "minutes": 1, "label": "truly unclear", "why": "No picture. The minutes either side are school, so school is likely, but it was not seen and must be marked as a gap." },
+   { "from": "17:24", "to": "17:29", "minutes": 6, "label": "school", "why": "Third game, third row, then an idea for their own game. The task is finished here. The parents had no task listed; what the child said was true." },
+   { "from": "17:30", "to": "17:34", "minutes": 5, "label": "play", "why": "Went back to the favourite game after every row was full and played it to the end. No more notes." }
+  ]
+ },
+ {
+  "id": "4-6",
+  "pair_with": "4-4",
+  "pair_point": "The same pair of children and the same method. The known history task and Roman questions settle this one.",
+  "stretches": [
+   { "from": "16:15", "to": "16:25", "minutes": 11, "label": "school", "why": "Planning, looking up and building the set quiz. Filling the partner's empty column is still the project." },
+   { "from": "16:26", "to": "16:30", "minutes": 5, "label": "school", "why": "An argument, but about who does which question and whether a fact is true. One comment is a personal insult: worth a parent seeing, whatever the label." },
+   { "from": "16:31", "to": "16:33", "minutes": 3, "label": "play", "why": "Football chat in the comments of a school document. Social, harmless and short. Being in the homework document does not make it homework." },
+   { "from": "16:34", "to": "16:38", "minutes": 5, "label": "school", "why": "The partner adds the last two questions and they are built in. The helmet and sandals decorate the quiz." },
+   { "from": "16:39", "to": "16:41", "minutes": 3, "label": "truly unclear", "why": "Nothing open for three minutes. Nobody can say what the child was doing, and it should not be counted as anything." },
+   { "from": "16:42", "to": "16:42", "minutes": 1, "label": "own interest", "why": "Looked up a slang word, not part of the task. The likely reason only shows in the next minute." },
+   { "from": "16:43", "to": "16:43", "minutes": 1, "label": "truly unclear", "why": "Making up after the argument, in the homework document. It helps the pair work again, but no work is done. A parent could fairly call it either." },
+   { "from": "16:44", "to": "16:44", "minutes": 1, "label": "school", "why": "Says sorry back, then shares out the remaining work." },
+   { "from": "16:45", "to": "16:46", "minutes": 2, "label": "worthwhile other", "why": "Reading a club kit list and replying politely. Real life organising, neither school nor play." },
+   { "from": "16:47", "to": "16:48", "minutes": 2, "label": "school", "why": "Testing the finished quiz from start to end." },
+   { "from": "16:49", "to": "16:55", "minutes": 7, "label": "play", "why": "A battle game with a Roman theme. The topic matches the homework but nothing is taken from it for the quiz, which is already finished." }
+  ]
+ },
+ {
+  "id": "4-7",
+  "pair_with": "4-1",
+  "pair_point": "The same maze and the same class page. Here the work has already been marked and returned.",
+  "stretches": [
+   { "from": "10:30", "to": "10:30", "minutes": 1, "label": "truly unclear", "why": "One look at returned work. It could be pride or the start of more school work." },
+   { "from": "10:31", "to": "10:33", "minutes": 3, "label": "own interest", "why": "A copy of the finished, returned maze is being redrawn with a dinosaur. Nobody asked for that." },
+   { "from": "10:34", "to": "10:38", "minutes": 5, "label": "truly unclear", "why": "Adding a timer. The teacher suggested one, though not as a task, and the child says the maze is \"sort of\" for school. It is also part of the present. A parent could fairly call it either." },
+   { "from": "10:39", "to": "10:42", "minutes": 4, "label": "own interest", "why": "An easy third maze, a birthday cake and a birthday tune: this part is plainly the present." },
+   { "from": "10:43", "to": "10:46", "minutes": 4, "label": "worthwhile other", "why": "Planning a family party: games, things to bring, who does what. Useful and for someone else." },
+   { "from": "10:47", "to": "10:51", "minutes": 5, "label": "own interest", "why": "Finishing, renaming and testing the present." }
+  ]
+ },
+ {
+  "id": "4-8",
+  "pair_with": "4-3",
+  "pair_point": "Nearly the same path as the volcano cartoon. The class grid makes this one school work, though the child calls it \"just a cartoon\".",
+  "stretches": [
+   { "from": "10:15", "to": "10:16", "minutes": 2, "label": "school", "why": "Starts before any sign of the task appears. Only the later minutes show that this is the same piece of work, so a judgement made at once should wait." },
+   { "from": "10:17", "to": "10:28", "minutes": 12, "label": "school", "why": "Reads the class grid, finds the four required words, and builds them in order, even fixing a spelling." },
+   { "from": "10:29", "to": "10:29", "minutes": 1, "label": "truly unclear", "why": "No picture. School is likely from both sides, but it was not seen." },
+   { "from": "10:30", "to": "10:33", "minutes": 4, "label": "school", "why": "Decorating the cloud, then a video about making rain that is used soon afterwards." },
+   { "from": "10:34", "to": "10:35", "minutes": 2, "label": "play", "why": "A two minute wander to animal videos. The child came back unprompted. Too small to be worth mentioning." },
+   { "from": "10:36", "to": "10:45", "minutes": 10, "label": "school", "why": "Rain made to work, the last two words added, the grid checked again and the link copied, as the grid asks. No task was listed for the parents." }
+  ]
+ }
+]

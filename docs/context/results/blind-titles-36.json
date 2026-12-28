@@ -1,0 +1,491 @@
+{
+ "saw": "site names, page titles, times (with day and start) and searches only",
+ "answers": [
+  {
+   "session": "36-1",
+   "from": "16:15",
+   "to": "16:33",
+   "judgement": "school",
+   "reason": "Starts at the class Classwork page; named essay, and every search and article feeds it"
+  },
+  {
+   "session": "36-1",
+   "from": "16:34",
+   "to": "16:39",
+   "judgement": "own interest",
+   "reason": "One particular signal box and frame makers is far narrower than the essay needs"
+  },
+  {
+   "session": "36-1",
+   "from": "16:40",
+   "to": "16:43",
+   "judgement": "play",
+   "reason": "A signal box simulator"
+  },
+  {
+   "session": "36-1",
+   "from": "16:44",
+   "to": "16:50",
+   "judgement": "school",
+   "reason": "Back to the named essay, ending on the class page"
+  },
+  {
+   "session": "36-2",
+   "from": "10:00",
+   "to": "10:37",
+   "judgement": "own interest",
+   "reason": "Self-titled LIFTS sheet fed from lift videos and a hobby wiki on a Sunday; no class page or task name"
+  },
+  {
+   "session": "36-2",
+   "from": "10:38",
+   "to": "10:44",
+   "judgement": "play",
+   "reason": "A lift game"
+  },
+  {
+   "session": "36-2",
+   "from": "10:49",
+   "to": "10:51",
+   "judgement": "own interest",
+   "reason": "Same LIFTS sheet and lift videos"
+  },
+  {
+   "session": "36-3",
+   "from": "18:10",
+   "to": "18:21",
+   "judgement": "cannot tell",
+   "reason": "Looking up and writing notes on moths could be homework or curiosity; nothing in the titles settles it"
+  },
+  {
+   "session": "36-4",
+   "from": "16:30",
+   "to": "16:43",
+   "judgement": "worthwhile other",
+   "reason": "Writing what looks like a real letter about the Sunday 47 bus, with evidence; no class page or task name"
+  },
+  {
+   "session": "36-4",
+   "from": "16:44",
+   "to": "16:48",
+   "judgement": "own interest",
+   "reason": "1987 timetable and a front seat ride video go beyond the letter"
+  },
+  {
+   "session": "36-4",
+   "from": "16:49",
+   "to": "16:54",
+   "judgement": "worthwhile other",
+   "reason": "Finishing the letter"
+  },
+  {
+   "session": "36-4",
+   "from": "16:55",
+   "to": "16:59",
+   "judgement": "own interest",
+   "reason": "Watching live buses after the letter is done"
+  },
+  {
+   "session": "36-5",
+   "from": "09:30",
+   "to": "09:47",
+   "judgement": "own interest",
+   "reason": "Slides on local signal boxes, Saturday, no class page and no pupil name in the title"
+  },
+  {
+   "session": "36-5",
+   "from": "09:48",
+   "to": "09:52",
+   "judgement": "school",
+   "reason": "A maths practice set done from start to finish"
+  },
+  {
+   "session": "36-5",
+   "from": "09:53",
+   "to": "09:53",
+   "judgement": "own interest",
+   "reason": "Back to the signal box slides"
+  },
+  {
+   "session": "36-5",
+   "from": "09:54",
+   "to": "09:55",
+   "judgement": "play",
+   "reason": "A signal box simulator"
+  },
+  {
+   "session": "36-5",
+   "from": "09:56",
+   "to": "09:57",
+   "judgement": "own interest",
+   "reason": "Signal box slides again"
+  },
+  {
+   "session": "36-6",
+   "from": "08:40",
+   "to": "09:09",
+   "judgement": "worthwhile other",
+   "reason": "Counting and identifying moths, then sending records to a local group"
+  },
+  {
+   "session": "36-6",
+   "from": "09:10",
+   "to": "09:16",
+   "judgement": "own interest",
+   "reason": "Curiosity about hawk-moths after the records went in"
+  },
+  {
+   "session": "36-7",
+   "from": "17:00",
+   "to": "17:07",
+   "judgement": "own interest",
+   "reason": "Lift videos before any homework was opened"
+  },
+  {
+   "session": "36-7",
+   "from": "17:08",
+   "to": "17:18",
+   "judgement": "school",
+   "reason": "Class page then named Handling data document; short returns to lift videos between writing look like collecting its data"
+  },
+  {
+   "session": "36-7",
+   "from": "17:19",
+   "to": "17:21",
+   "judgement": "own interest",
+   "reason": "A talking lifts video with no return to the document"
+  },
+  {
+   "session": "36-8",
+   "from": "16:30",
+   "to": "16:32",
+   "judgement": "school",
+   "reason": "Named Persuasive letter document"
+  },
+  {
+   "session": "36-8",
+   "from": "16:33",
+   "to": "16:43",
+   "judgement": "own interest",
+   "reason": "Live buses, a spotting sheet and fleet numbers"
+  },
+  {
+   "session": "36-8",
+   "from": "16:44",
+   "to": "16:46",
+   "judgement": "school",
+   "reason": "Letter open again, then the 2024 timetable as likely evidence for it"
+  },
+  {
+   "session": "36-8",
+   "from": "16:50",
+   "to": "16:52",
+   "judgement": "own interest",
+   "reason": "1987 bus history, away from the letter"
+  },
+  {
+   "session": "36-8",
+   "from": "16:53",
+   "to": "17:02",
+   "judgement": "play",
+   "reason": "A bus game on Cloudgame"
+  },
+  {
+   "session": "36-8",
+   "from": "17:03",
+   "to": "17:06",
+   "judgement": "school",
+   "reason": "Back to writing the letter"
+  },
+  {
+   "session": "36-8",
+   "from": "17:07",
+   "to": "17:09",
+   "judgement": "own interest",
+   "reason": "Live buses and the spotting sheet"
+  }
+ ],
+ "score": {
+  "right": 24,
+  "wrongCharged": 5,
+  "wrongFree": 2,
+  "cannotTell": 1,
+  "total": 32,
+  "minutes": {
+   "right": 190,
+   "wrongCharged": 31,
+   "wrongFree": 3,
+   "cannotTell": 12
+  },
+  "rows": [
+   {
+    "session": "36-1",
+    "from": "16:15",
+    "to": "16:33",
+    "truth": "school",
+    "judged": "school",
+    "result": "right"
+   },
+   {
+    "session": "36-1",
+    "from": "16:34",
+    "to": "16:39",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-1",
+    "from": "16:40",
+    "to": "16:43",
+    "truth": "own interest",
+    "judged": "play",
+    "result": "right"
+   },
+   {
+    "session": "36-1",
+    "from": "16:44",
+    "to": "16:50",
+    "truth": "school",
+    "judged": "school",
+    "result": "right"
+   },
+   {
+    "session": "36-2",
+    "from": "10:00",
+    "to": "10:19",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-2",
+    "from": "10:26",
+    "to": "10:37",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-2",
+    "from": "10:38",
+    "to": "10:44",
+    "truth": "play",
+    "judged": "play",
+    "result": "right"
+   },
+   {
+    "session": "36-2",
+    "from": "10:49",
+    "to": "10:51",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-3",
+    "from": "18:10",
+    "to": "18:21",
+    "truth": "truly unclear",
+    "judged": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": "36-4",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "school",
+    "judged": "worthwhile other",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "36-4",
+    "from": "16:33",
+    "to": "16:43",
+    "truth": "school",
+    "judged": "worthwhile other",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "36-4",
+    "from": "16:44",
+    "to": "16:45",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-4",
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "school",
+    "judged": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "36-4",
+    "from": "16:49",
+    "to": "16:54",
+    "truth": "school",
+    "judged": "worthwhile other",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "36-4",
+    "from": "16:55",
+    "to": "16:59",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-5",
+    "from": "09:30",
+    "to": "09:47",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-5",
+    "from": "09:48",
+    "to": "09:52",
+    "truth": "school",
+    "judged": "school",
+    "result": "right"
+   },
+   {
+    "session": "36-5",
+    "from": "09:53",
+    "to": "09:57",
+    "truth": "own interest",
+    "judged": "own interest / play",
+    "result": "right"
+   },
+   {
+    "session": "36-6",
+    "from": "08:40",
+    "to": "08:52",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "result": "right"
+   },
+   {
+    "session": "36-6",
+    "from": "09:01",
+    "to": "09:09",
+    "truth": "worthwhile other",
+    "judged": "worthwhile other",
+    "result": "right"
+   },
+   {
+    "session": "36-6",
+    "from": "09:10",
+    "to": "09:16",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-7",
+    "from": "17:00",
+    "to": "17:07",
+    "truth": "school",
+    "judged": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": "36-7",
+    "from": "17:08",
+    "to": "17:18",
+    "truth": "school",
+    "judged": "school",
+    "result": "right"
+   },
+   {
+    "session": "36-7",
+    "from": "17:19",
+    "to": "17:21",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-8",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "school",
+    "judged": "school",
+    "result": "right"
+   },
+   {
+    "session": "36-8",
+    "from": "16:33",
+    "to": "16:43",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-8",
+    "from": "16:44",
+    "to": "16:44",
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "36-8",
+    "from": "16:45",
+    "to": "16:46",
+    "truth": "own interest",
+    "judged": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": "36-8",
+    "from": "16:50",
+    "to": "16:52",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   },
+   {
+    "session": "36-8",
+    "from": "16:53",
+    "to": "17:02",
+    "truth": "play",
+    "judged": "play",
+    "result": "right"
+   },
+   {
+    "session": "36-8",
+    "from": "17:03",
+    "to": "17:06",
+    "truth": "school",
+    "judged": "school",
+    "result": "right"
+   },
+   {
+    "session": "36-8",
+    "from": "17:07",
+    "to": "17:09",
+    "truth": "own interest",
+    "judged": "own interest",
+    "result": "right"
+   }
+  ],
+  "unseen_not_counted": [
+   "36-2 10:45-10:48",
+   "36-8 16:47-16:49",
+   "36-2 10:20-10:25",
+   "36-6 08:53-09:00"
+  ],
+  "notes": [
+   "Counted by the truth file's stretches, school against not school. Own interest, worthwhile other and play all count as not school.",
+   "Four stretches had no page to judge (screen locked, lid closed, app in front, no activity). No answer was given and they are left out of the total.",
+   "36-3 is counted as cannotTell; the truth file agrees it is truly unclear.",
+   "36-8 16:44 is one minute the truth file calls truly unclear. It was judged school, so it is counted as wrongFree, the nearest fit."
+  ]
+ }
+}

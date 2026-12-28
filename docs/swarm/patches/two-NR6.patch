@@ -1,0 +1,45 @@
+--- a/rules/README.md
++++ b/rules/README.md
+@@ -25,7 +25,7 @@
+ 
+ - **A stop beats every gift**, also a later one. The other parent takes the stop back.
+ - **An order for a site is laid over the list.** The closest fit wins, so opening youtube.com leaves /shorts shut. It never turns homework into play.
+-- **fun-until also keeps the laptop open**, so homework is never more shut than fun. Of several, the newest replaces the others, even if it is shorter. Pressed in the morning, it opens fun before its usual time too.
++- **fun-until also keeps the laptop open**, so homework is never more shut than fun. Of several, the newest replaces the others, even if it is shorter. It moves only the closing time: pressed in the morning, fun and the laptop still open at their usual times.
+ - **Stops and later closings end at 04:00**, whatever they say.
+ - **Just finding out keeps fun's hours and stops.** For school does not, while it is free.
+ - **With `uses-fun`, a For school page has a deadline from the start:** its trust time, then fun.
+--- a/rules/src/case.ts
++++ b/rules/src/case.ts
+@@ -51,13 +51,14 @@
+     const until = each.map((o) => o.what).findLast((w) => w.kind === 'fun-until' && ofToday(w, at));
+     const longer = until?.kind === 'fun-until' && within(until, now);
+     const { laptopOpens, laptopCloses } = plan;
++    // Below, longer stands in for the two closing times and never for an opening time.
+     // Hours that never open would shut homework all day. That is a slip and not a wish.
+     const nonsense = laptopOpens !== null && laptopCloses !== null && laptopCloses <= laptopOpens;
+-    const laptop = nonsense || ((laptopOpens === null || laptopOpens <= clock) && (laptopCloses === null || clock < laptopCloses));
++    const laptop = nonsense || ((laptopOpens === null || laptopOpens <= clock) && (laptopCloses === null || clock < laptopCloses || longer));
+     // Homework is never more shut than fun.
+-    if (!laptop && !longer) return 'laptop-closed';
++    if (!laptop) return 'laptop-closed';
+     if (each.some(({ what }) => what.kind === 'stop-fun' && ofToday(what, at) && within(what, now))) return 'stopped';
+-    return longer || (plan.funOpens <= clock && clock < plan.funCloses) ? 'open' : 'fun-closed';
++    return plan.funOpens <= clock && (clock < plan.funCloses || longer) ? 'open' : 'fun-closed';
+   }
+ 
+   function at(moment: number, used: Used | null, said: Button | null): State {
+--- a/rules/test/worked.test.ts
++++ b/rules/test/worked.test.ts
+@@ -140,7 +140,10 @@
+   ['after closing, minutes alone open nothing', juniper, T('19:10'), game, 60, 'fun-closed', null, { orders: [give(15)] }],
+   ['yesterday\'s gift is gone', juniper, T('17:00'), game, 60, 'no-time-left', null, { orders: [give(15, '2026-12-07')] }],
+   ['the newest closing time wins, though shorter', juniper, T('19:40'), game, 0, 'fun-closed', null, { orders: [until(T('18:00'), T('21:00')), until(T('18:30'), T('19:30'))] }],
+-  ['fun until noon, pressed at ten on a day at home, opens it now', juniper, T('10:00'), game, 0, 'open', 'fun', { orders: [until(T('10:00'), T('12:00'))], stops: T('11:00') }],
++  // Fun until moves only the closing time, whenever it is pressed.
++  ['closing moved at eight in the morning opens nothing before school', juniper, T('08:10'), game, 0, 'fun-closed', null, { orders: [until(T('08:00'), T('20:00'))], opens: T('15:30') }],
++  ['and that same order still keeps fun open past its usual 19:00', juniper, T('19:30'), game, 0, 'open', 'fun', { orders: [until(T('08:00'), T('20:00'))], stops: T('20:00') }],
++  ['nor does it open the laptop early', strictHours, T('06:00'), doc, 0, 'laptop-closed', null, { orders: [until(T('05:00'), T('20:00'))], opens: T('07:00') }],
+   ['homework is never more shut than fun', strictHours, T('19:45'), doc, 0, 'open', 'school', { orders: [until(T('19:00'), T('20:00'))], stops: T('20:00') }],
+ 
+   // ----- Stop (E10, E11, E85, E89)

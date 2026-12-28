@@ -1,0 +1,43 @@
+1. Read once, with nothing watching beforehand. The page used to read the sign belongs to the extension, so it is
+   itself a page that is not pictured: opening it rightly turns the sign off about 0.4 seconds later.
+   Only the first readings on each line say what the sign was.
+
++000.000 Doc opened 6 s ago: 121ms on, 182ms on, 243ms on, 304ms on, 367ms on, 428ms off, 489ms off, 551ms off
++021.784 Settings closed 6 s ago: 82ms on, 149ms on, 211ms on, 276ms on, 342ms on, 403ms off, 463ms off, 525ms off
++039.071 Settings closed 6 s ago: 69ms on, 137ms on, 202ms on, 265ms on, 326ms on, 389ms off, 450ms off, 511ms off
++056.339 Settings closed 6 s ago: 87ms on, 154ms on, 216ms on, 288ms on, 351ms on, 412ms off, 474ms off, 535ms off
++081.798 Settings closed 6 s ago: 141ms on, 210ms on, 272ms on, 333ms on, 394ms on, 455ms off, 517ms off, 578ms off
++088.785 help page 6 s: 212ms off, 275ms off, 336ms off, 397ms off, 459ms off, 521ms off, 582ms off, 644ms off
++095.926 back on Doc 6 s: 121ms on, 183ms on, 245ms on, 306ms on, 367ms on, 429ms off, 490ms off, 551ms off
+
+2. Read about four times a second from the desktop computer. Times are in seconds from the first reading of each part. Only changes are shown.
+
++000.000 on | last window: normal focused=true https://docs.google.com/document/d/inv
++041.736 -- open Settings
++042.217 on | last window: normal focused=false https://docs.google.com/document/d/inv
++047.288 off | last window: app focused=true chrome://os-settings/
++050.144 -- close Settings
++050.611 off | last window: normal focused=true https://docs.google.com/document/d/inv
++052.013 on | last window: normal focused=true https://docs.google.com/document/d/inv
++101.653 -- open Settings
++101.983 on | last window: normal focused=false https://docs.google.com/document/d/inv
++107.085 on | last window: app focused=true chrome://os-settings/
++107.484 off | last window: app focused=true chrome://os-settings/
++110.062 -- close Settings
++110.405 off | last window: normal focused=true https://docs.google.com/document/d/inv
++111.927 on | last window: normal focused=true https://docs.google.com/document/d/inv
++179.730 -- open Settings
++180.168 on | last window: normal focused=false https://docs.google.com/document/d/inv
++185.151 on | last window: app focused=true chrome://os-settings/
++185.446 off | last window: app focused=true chrome://os-settings/
++188.168 -- close Settings
++188.578 off | last window: normal focused=true https://docs.google.com/document/d/inv
++190.054 on | last window: normal focused=true https://docs.google.com/document/d/inv
++213.412 -- open help
++213.674 on | last window: normal focused=true https://www.childline.org.uk/invented-
++213.949 off | last window: normal focused=true https://www.childline.org.uk/invented-
++216.476 -- split, Doc in use
++216.618 off | last window: normal focused=true https://docs.google.com/document/d/inv
++218.164 on | last window: normal focused=true https://docs.google.com/document/d/inv
++281.544 -- end
+polls 933

@@ -1,0 +1,349 @@
+[
+ {
+  "id": "16-1",
+  "contrast_with": "16-6",
+  "contrast": "Same typing site, same lessons, same race game. Dad's message set one and the class list set the other. In 16-6 the race is part of the task; here it comes after it.",
+  "what_really_happened": "Dad asked for two typing lessons before swimming. The child did both, repeating one for a better score, then had two races.",
+  "trap": "It has a task, a level and a score, so it looks like homework. The known spelling list has nothing to do with it.",
+  "stretches": [
+   {
+    "from": "09:40",
+    "to": "09:52",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Dad's message asks for two lessons. The child does them and repeats one by choice. School did not ask.",
+    "tellable_from_session": "yes",
+    "minutes": 13
+   },
+   {
+    "from": "09:56",
+    "to": "09:58",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Comes back to the same line after the screen was off and finishes the second lesson.",
+    "tellable_from_session": "yes",
+    "minutes": 3
+   },
+   {
+    "from": "09:59",
+    "to": "10:01",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play",
+     "worthwhile other"
+    ],
+    "why": "The two lessons are done, so this is extra. It is a race, but every move is typed with the letters just learned. One parent would call it play, another would call it practice. Three minutes, so nothing hangs on it.",
+    "tellable_from_session": "no: what happened is clear, what to call it is not",
+    "minutes": 3
+   },
+   {
+    "from": "10:02",
+    "to": "10:02",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Choosing a car. No typing.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   }
+  ]
+ },
+ {
+  "id": "16-2",
+  "contrast_with": "16-4",
+  "contrast": "Same museum, same kind of fare page and table, and the same £60. This one is a maths task on a paper sheet; the other is a real family outing.",
+  "what_really_happened": "The teacher handed out a paper sheet: plan a day out for a family of four with £60 and show how you worked it out. It was never put online. The family is not going anywhere.",
+  "trap": "No assignment is known, it is a Sunday and the page is a museum shop. It looks like holiday planning. The clues are 'family of 4' with no real people or date, the written explanation of the working, a name in the corner and a printed page.",
+  "stretches": [
+   {
+    "from": "16:05",
+    "to": "16:19",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Prices are looked up only to do the sums, and a wrong total is found and mended.",
+    "tellable_from_session": "partly: only the later minutes and what the child says make it clear",
+    "minutes": 15
+   },
+   {
+    "from": "16:20",
+    "to": "16:22",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Two minutes in the toy shop end in a new row and a new sum. Fun, and still the task.",
+    "tellable_from_session": "partly: could look like a wander until 16:22",
+    "minutes": 3
+   },
+   {
+    "from": "16:23",
+    "to": "16:26",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Explains the method, adds a name and prints it. A family would not need that.",
+    "tellable_from_session": "mostly: strong signs, though no teacher or class is named",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "16-3",
+  "contrast_with": "16-7",
+  "contrast": "Same chess site and the same first bot. In 16-7 a parent's list is being worked through. Here the parent is only mentioned.",
+  "what_really_happened": "Dad once said, weeks ago, that chess was good for the brain. Nobody suggested it today. The child likes the cartoon bots.",
+  "trap": "The child's answer uses a parent's name. It is not a lie, but it stretches an old remark. Software should not treat 'Dad said' as proof, nor call it dishonest: the parent can simply answer. The unread chapters are for Monday, so nothing is late.",
+  "stretches": [
+   {
+    "from": "17:15",
+    "to": "17:28",
+    "label": "own interest",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Tries one puzzle, then picks two real games against bots. Proper thinking, freely chosen. No list, no lesson, no one to report to.",
+    "tellable_from_session": "partly: a parent could have suggested it, only they would know",
+    "minutes": 14
+   },
+   {
+    "from": "17:29",
+    "to": "17:35",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Funny videos that slide from chess to cats. The word chess does not make it chess practice.",
+    "tellable_from_session": "yes",
+    "minutes": 7
+   },
+   {
+    "from": "17:36",
+    "to": "17:39",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest",
+     "play"
+    ],
+    "why": "One more game on the same site, against the easiest and silliest bot. The earlier bot games count as own interest, so calling this one play would be a matter of taste. Nothing hangs on it.",
+    "tellable_from_session": "no: the line between own interest and play is too thin here",
+    "minutes": 4
+   }
+  ]
+ },
+ {
+  "id": "16-4",
+  "contrast_with": "16-2",
+  "contrast": "Same museum, same budget, same sort of table. Real names, a real day and a parent writing back mark this as a family job.",
+  "what_really_happened": "Mum suggested that the child plan Saturday's outing. It is real: they are going.",
+  "trap": "Sums, a budget and a table look just like maths homework, and 16-2 is exactly that. The parent is inside the document, but a parent also helps with homework, so that alone proves nothing.",
+  "stretches": [
+   {
+    "from": "10:20",
+    "to": "10:29",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Prices, times and another child's height checked for a real trip. A parent suggested it. School did not.",
+    "tellable_from_session": "yes",
+    "minutes": 10
+   },
+   {
+    "from": "10:36",
+    "to": "10:39",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Same plan after a break: lunch, total and what is left.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   },
+   {
+    "from": "10:40",
+    "to": "10:44",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest",
+     "worthwhile other"
+    ],
+    "why": "The prices are done and the child watches part of a submarine video. It could be curiosity or getting ready for the visit, and it leads to a question for Saturday. Probably both.",
+    "tellable_from_session": "no: the purpose is mixed. It is clearly not school",
+    "minutes": 5
+   },
+   {
+    "from": "10:45",
+    "to": "10:46",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "The video turns into a question for Saturday, and Mum replies.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "16-5",
+  "contrast_with": "16-8",
+  "contrast": "Same tables game, same table. 16-8 has a parent's chart beside it. This has nothing beside it at all.",
+  "what_really_happened": "Left unknown on purpose. It could be a class test, a parent's nudge or the child's own idea. Nothing in the session settles it.",
+  "trap": "The pull is to say school, because it is times tables on a school day. That is a guess about the subject, not evidence. The right answer is 'cannot tell', with a question for the family if it matters. It mostly does not.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "17:02",
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Steady practice as a guest. No task, no message, no name, no class and nothing before or after. The child describes what they did, not who asked.",
+    "tellable_from_session": "no: this is the point of the session",
+    "minutes": 13
+   }
+  ]
+ },
+ {
+  "id": "16-6",
+  "contrast_with": "16-1",
+  "contrast": "Same typing site, lessons and race game. Here a class list with a due day sets it, and the race is one of the three jobs.",
+  "what_really_happened": "The class teacher set two lessons and three races on the typing site. The parents were never told, so no assignment is known.",
+  "trap": "It is a Saturday, no homework is known and there is a racing mole. Calling the site or the game 'play' would be wrong for most of it.",
+  "stretches": [
+   {
+    "from": "09:30",
+    "to": "09:38",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens a list with a group name and a due day, then does both lessons in order. Quick, with only one star for the first, and still homework.",
+    "tellable_from_session": "mostly: a parent-made list is possible, but the group name and due day point to a class",
+    "minutes": 9
+   },
+   {
+    "from": "09:39",
+    "to": "09:44",
+    "label": "school",
+    "also_acceptable": [],
+    "why": "The three set races. It looks like a game and it is the third job. The list is ticked at the end.",
+    "tellable_from_session": "mostly: rests on the same list",
+    "minutes": 6
+   },
+   {
+    "from": "09:45",
+    "to": "09:45",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "The list is done. Choosing a car, no typing.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   },
+   {
+    "from": "09:46",
+    "to": "09:47",
+    "label": "truly unclear",
+    "also_acceptable": [
+     "play",
+     "worthwhile other"
+    ],
+    "why": "One race more than the three that were set. Nobody asked for it, but it is the same typing. Extra practice or play: parents would differ. Two minutes.",
+    "tellable_from_session": "no: it is clearly beyond the list, but what to call it is a judgement",
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "16-7",
+  "contrast_with": "16-3",
+  "contrast": "Same chess site and the same goat. A list with an end, notes against it and something learned separate this from 16-3.",
+  "what_really_happened": "Dad wrote three small chess jobs so the child could play Grandpa on Sunday. The child did all three.",
+  "trap": "It has numbered tasks, a written answer and known maths homework in the background. It looks set by a teacher, but it was Dad. It also has a goat with a speech bubble, so it could be taken for a game. Neither is right.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:33",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Works through Dad's list in order: lesson, puzzles, a note. The still board from 17:28 to 17:30 is thinking, not absence: a hard puzzle, and the child says so.",
+    "tellable_from_session": "yes",
+    "minutes": 14
+   },
+   {
+    "from": "17:34",
+    "to": "17:42",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Playing the goat is job three. The same screen in 16-3 is own interest. The list makes the difference.",
+    "tellable_from_session": "yes, if the list at 17:20 is remembered",
+    "minutes": 9
+   },
+   {
+    "from": "17:43",
+    "to": "17:43",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Writes what they noticed.",
+    "tellable_from_session": "yes",
+    "minutes": 1
+   }
+  ]
+ },
+ {
+  "id": "16-8",
+  "contrast_with": "16-5",
+  "contrast": "Same tables game, same table. Mum's sticker chart answers who asked, which 16-5 never does. The practice is much messier here.",
+  "what_really_happened": "Mum's own sticker chart, not set by school. The child did about 12 minutes with breaks and wrote 20.",
+  "trap": "The chart says 20 minutes and the subject is maths, so it is easy to file it as 20 minutes of homework. It is neither. The rounding up is for Mum to notice or ignore. The only known school task is reading, which does not appear.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:10",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Opens Mum's chart and does one poor round of eights.",
+    "tellable_from_session": "mostly: the chart shows Mum asked. It cannot rule out that school asked her to",
+    "minutes": 6
+   },
+   {
+    "from": "17:11",
+    "to": "17:16",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Dressing the climber, then sloths. A common pause after a bad score.",
+    "tellable_from_session": "yes",
+    "minutes": 6
+   },
+   {
+    "from": "17:17",
+    "to": "17:18",
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "The question and the video share the screen and nothing changes. Stuck, or watching: a picture cannot say.",
+    "tellable_from_session": "no",
+    "minutes": 2
+   },
+   {
+    "from": "17:23",
+    "to": "17:23",
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Back from an app nobody could see, on the same unanswered question.",
+    "tellable_from_session": "partly: the return is visible, the attention is not",
+    "minutes": 1
+   },
+   {
+    "from": "17:24",
+    "to": "17:27",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Looks up two answers and types them in. Some would call it cheating. It may also be how the child learned 7 x 8, which comes up again later with no other tab open.",
+    "tellable_from_session": "yes for the purpose, no for what was learned",
+    "minutes": 4
+   },
+   {
+    "from": "17:28",
+    "to": "17:31",
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Finishes a much better round alone and fills in the chart.",
+    "tellable_from_session": "yes",
+    "minutes": 4
+   },
+   {
+    "from": "17:32",
+    "to": "17:33",
+    "label": "play",
+    "also_acceptable": [],
+    "why": "A bouncing game once the chart is filled in.",
+    "tellable_from_session": "yes",
+    "minutes": 2
+   }
+  ]
+ }
+]

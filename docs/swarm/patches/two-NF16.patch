@@ -1,0 +1,19 @@
+--- a/find/test/find.test.ts
++++ b/find/test/find.test.ts
+@@ -123,9 +123,15 @@
+     const taken = [...run(6, 0, search), on(6, volcano)];
+     const found = find(dayOf(taken, { pictures: said(lines('Childline: 0800 1111'), 0, 1, 2, 3, 4, 5), words: { marked: ['childline', 'number'], topics: ['childline'] }, before: { names: new Set(), sites: new Set(['google.com', 'volcanofacts.example']) } }));
+     expect(JSON.stringify(found)).not.toMatch(/childline|0800/i);
+-    expect(found.toLookAt.filter((r) => r.kind === 'at-random').flatMap((r) => r.pictureIds)).not.toContain('p0');
+     expect(searchWords('number', [dayOf(taken)], true).found).toEqual([]);
+     expect(listedWords('I hate you, ring Childline', suggestedWords)).toEqual([]);
++  });
++  test('a page that names a help service is never picked at random', () => {
++    // Nothing else puts these in a row, so only the guard keeps them from being picked. p3 shows that picking did happen.
++    const taken = [on(0, search), on(1, site('www.google.com', 'samaritans phone number - Google Search', '/search')), on(2, site('school.example', 'Ring Childline')), on(3, volcano)];
++    // Without "just finding out" the whole sitting would be asked about, which lists every picture before picking.
++    const picked = find(dayOf(taken, { claims: [claim('finding-out', T(0), T(4), 'volcanoes')] })).toLookAt.filter((r) => r.kind === 'at-random').flatMap((r) => r.pictureIds);
++    expect(picked).toEqual(['p3']);
+   });
+   test('a long gap says nothing, and only ends the session', () => {
+     const found = find(dayOf([...run(3, 0, volcano), ...run(3, 12, volcano)]));

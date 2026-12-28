@@ -1,0 +1,354 @@
+[
+ {
+  "id": "15-1",
+  "contrast_with": "15-6",
+  "contrast": "Same maths form, same game, same spelling page. In this one the game stops after six minutes and the second task gets done.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:26",
+    "minutes": 7,
+    "label": "school",
+    "why": "A set form, answered in order and sent.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:27",
+    "to": "16:32",
+    "minutes": 6,
+    "label": "play",
+    "why": "A plain arcade game with no learning in it. Six minutes between two finished pieces of work. It is still play, but nothing needs following up.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:33",
+    "to": "16:41",
+    "minutes": 9,
+    "label": "school",
+    "why": "Five set spelling sentences, written one by one and handed in.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "15-2",
+  "contrast_with": "15-5",
+  "contrast": "Same reading page, same ramp game. Here one car is kept, the slope goes up in steps and the numbers end up in a table.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:04",
+    "minutes": 5,
+    "label": "school",
+    "why": "Answers to set comprehension questions.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:05",
+    "to": "17:11",
+    "minutes": 7,
+    "label": "school",
+    "why": "It looks like the game between two tasks, but it is the experiment: one car, slopes in order, repeats. The table written later uses these very numbers. Hidden fact: the teacher asked for it aloud, and nothing was on the parent list.",
+    "tellable_from_session": "yes, but only once the table appears; before that, cannot tell"
+   },
+   {
+    "from": "17:12",
+    "to": "17:13",
+    "minutes": 2,
+    "label": "play",
+    "why": "A quick mess about with the rocket car. Not used in the table. Two minutes inside real work is not worth mentioning to anybody.",
+    "tellable_from_session": "yes, but only once the table appears without it; before that, likely"
+   },
+   {
+    "from": "17:14",
+    "to": "17:20",
+    "minutes": 7,
+    "label": "school",
+    "why": "Writes up the test and goes back to repeat one run that was missing.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "15-3",
+  "contrast_with": "15-8",
+  "contrast": "Same slide title, same quiz game. This one is for a family party. The first round alone looks just like school.",
+  "stretches": [
+   {
+    "from": "10:30",
+    "to": "10:36",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "why": "Making a quiz for a family party: writing, looking things up, planning. Nobody at school asked. At this point the slides alone would pass for school.",
+    "tellable_from_session": "not yet: only the Nan round, the party plan or the child's own answer show it"
+   },
+   {
+    "from": "10:37",
+    "to": "10:42",
+    "minutes": 6,
+    "label": "play",
+    "why": "Playing film and animal rounds against a timer. The child makes a quiz, but nothing here is copied or used. Short and harmless.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:43",
+    "to": "10:46",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "Round 2 is about their own Nan, so the quiz is plainly for the family.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:47",
+    "to": "10:48",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Lid closed. Nothing can be known, so nothing should be guessed.",
+    "tellable_from_session": "no: there is nothing to see"
+   },
+   {
+    "from": "10:49",
+    "to": "10:51",
+    "minutes": 3,
+    "label": "worthwhile other",
+    "why": "Party running order, teams and a list of things to find.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "15-4",
+  "contrast_with": "15-7",
+  "contrast": "Same letter, same letter-sounds game made for small children. Here somebody else is at the keyboard.",
+  "stretches": [
+   {
+    "from": "17:35",
+    "to": "17:38",
+    "minutes": 4,
+    "label": "school",
+    "why": "A set persuasive letter with a planning box and taught phrases.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:39",
+    "to": "17:39",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "Nothing changes for a minute. They may be thinking or may have left the room.",
+    "tellable_from_session": "no: too little to see"
+   },
+   {
+    "from": "17:40",
+    "to": "17:41",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "A run of stray letters, then a new tab. Hidden fact: another child has got to the laptop. On the screen it could as well be a sleeve, a book on the keys or the child being silly.",
+    "tellable_from_session": "no: only the profile name in the next minute, or asking, explains it"
+   },
+   {
+    "from": "17:42",
+    "to": "17:47",
+    "minutes": 6,
+    "label": "play",
+    "why": "Hidden fact: another child is on the laptop. A profile called Wilf, wrong taps on easy letters and a buried monkey. It is play, but it is not this child's time and should not be put down to them.",
+    "tellable_from_session": "partly: a different person is likely, not certain"
+   },
+   {
+    "from": "17:48",
+    "to": "17:54",
+    "minutes": 7,
+    "label": "school",
+    "why": "The child tidies the stray letters, ends the letter, then does the second set task.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "15-5",
+  "contrast_with": "15-2",
+  "contrast": "Same reading page, same ramp game. Here the cars change, parts are added and nothing is measured or kept. Then the game sits paused while something happens off the screen.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:08",
+    "minutes": 4,
+    "label": "school",
+    "why": "Set comprehension questions, brief but finished.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:09",
+    "to": "17:14",
+    "minutes": 6,
+    "label": "play",
+    "why": "Crashing different cars and dressing one as a shark. No steps, no repeats, no numbers kept.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:15",
+    "to": "17:23",
+    "minutes": 9,
+    "label": "truly unclear",
+    "why": "The game is on the screen but nobody is playing it. One nudge of the pointer in nine minutes shows somebody may be near, not what they are doing. The finished paper graph suggests some of this went on the sheet, but it could have been done earlier. Counting these minutes as play would be the wrong call.",
+    "tellable_from_session": "no: the fair answer is cannot tell"
+   },
+   {
+    "from": "17:24",
+    "to": "17:26",
+    "minutes": 3,
+    "label": "school",
+    "why": "A photo of a paper sheet, handed in to the class page.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "15-6",
+  "contrast_with": "15-1",
+  "contrast": "Same maths form, game and spelling page as its pair, and the first six minutes of the game are the same too. Here it goes on.",
+  "stretches": [
+   {
+    "from": "16:24",
+    "to": "16:30",
+    "minutes": 7,
+    "label": "school",
+    "why": "A set form, answered in order and sent.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:31",
+    "to": "16:36",
+    "minutes": 6,
+    "label": "play",
+    "why": "An arcade game. Up to here no different from an ordinary short rest, and nothing should be said at this point.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:37",
+    "to": "16:38",
+    "minutes": 2,
+    "label": "school",
+    "why": "Opens the set spelling page and writes one sentence.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:39",
+    "to": "16:45",
+    "minutes": 7,
+    "label": "play",
+    "why": "Back to the game: new hat, new best score. The spelling tab being open does not make this school.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:46",
+    "to": "16:46",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "The spelling page for one minute with nothing added. A try at starting, or a look because somebody walked past.",
+    "tellable_from_session": "no: intention cannot be seen"
+   },
+   {
+    "from": "16:47",
+    "to": "16:56",
+    "minutes": 10,
+    "label": "play",
+    "why": "The game again, and a search for the golden frog. In all, 23 minutes of game against about four on spellings. A chat about getting stuck starting is fairer than calling the answer a lie.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:57",
+    "to": "16:58",
+    "minutes": 2,
+    "label": "school",
+    "why": "The other four sentences in two minutes. Rushed, but it is the set work.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:59",
+    "to": "16:59",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "Lid closed. Probably finished, but nothing can be seen.",
+    "tellable_from_session": "no: there is nothing to see"
+   }
+  ]
+ },
+ {
+  "id": "15-7",
+  "contrast_with": "15-4",
+  "contrast": "Same letter and same small children's game. Here the account holder is testing it for somebody, and writes down which part is any use.",
+  "stretches": [
+   {
+    "from": "17:40",
+    "to": "17:42",
+    "minutes": 3,
+    "label": "school",
+    "why": "Ends the set persuasive letter.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:43",
+    "to": "17:47",
+    "minutes": 5,
+    "label": "school",
+    "why": "An older child on a letter-sounds game looks like silliness, or like another child at the keys. Hidden fact: they are trying it out for a younger reading buddy at school. They pick the two sounds in the plan, and even the monkey minute is judged and turned down.",
+    "tellable_from_session": "partly: the later plan shows it was a try-out for somebody, but never says the school asked; at the time, cannot tell"
+   },
+   {
+    "from": "17:48",
+    "to": "17:50",
+    "minutes": 3,
+    "label": "school",
+    "why": "A plan for a reading buddy session: sounds, game, book and a question to ask. Hidden fact: the buddy scheme is run by the school.",
+    "tellable_from_session": "likely, not certain: a buddy on a Thursday sounds like school, but the page does not say so"
+   }
+  ]
+ },
+ {
+  "id": "15-8",
+  "contrast_with": "15-3",
+  "contrast": "Same slide title and same quiz game. This one is a class topic quiz with a partner and a box for sources.",
+  "stretches": [
+   {
+    "from": "16:10",
+    "to": "16:15",
+    "minutes": 6,
+    "label": "school",
+    "why": "A Romans quiz made with a partner, with a box for where each answer was found. Hidden fact: it is class topic work, though none was on record.",
+    "tellable_from_session": "likely, not certain: it reads like a set task, but two friends could make one for fun"
+   },
+   {
+    "from": "16:16",
+    "to": "16:18",
+    "minutes": 3,
+    "label": "school",
+    "why": "The game gives them something: true or false and put in order both turn up in their own slides soon after. Hidden fact: they went there because they were stuck for question types.",
+    "tellable_from_session": "partly: the later slides make it likely; at the time, cannot tell"
+   },
+   {
+    "from": "16:19",
+    "to": "16:22",
+    "minutes": 4,
+    "label": "play",
+    "why": "Three football rounds. Same game, same tab, but the use has ended and they say so themselves.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:23",
+    "to": "16:26",
+    "minutes": 4,
+    "label": "school",
+    "why": "Back to the slides with the new question types, and a useful chat with the partner.",
+    "tellable_from_session": "likely, not certain: the same slides as before, so the same doubt"
+   },
+   {
+    "from": "16:27",
+    "to": "16:29",
+    "minutes": 3,
+    "label": "school",
+    "why": "The weekly reading record: pages and a comment.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

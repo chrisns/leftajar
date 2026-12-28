@@ -1,0 +1,29 @@
+diff --git a/server/test/updates.test.ts b/server/test/updates.test.ts
+--- a/server/test/updates.test.ts
++++ b/server/test/updates.test.ts
+@@ -89,6 +89,25 @@
+   }
+ });
+ 
++test('a release refused half way through its copy is offered once the package lands, with release.json not touched again', async () => {
++  const { publicOrigin, releaseDir, laptop, problems } = await setUp();
++  const { call } = await laptop();
++  const newest = async () => (await call('heartbeat', beat())).newestVersion;
++  const xml = async () => (await fetch(publicOrigin + '/update/update.xml')).text();
++  putRelease(releaseDir, '0.1.0');
++  expect([await newest(), await xml()]).toEqual(['0.1.0', expect.stringContaining("version='0.1.0'")]);
++  const crx = putRelease(releaseDir, '0.2.0');
++  const file = join(releaseDir, 'leftajar-0.2.0.crx');
++  rmSync(file);
++  expect([await newest(), await xml()]).toEqual(['0.1.0', expect.stringContaining("version='0.1.0'")]);
++  expect(problems.splice(0)).toEqual(Array(2).fill(expect.stringContaining('cannot be read'))); // Both have looked and refused.
++  writeFileSync(file, crx);
++  expect(await newest()).toBe('0.2.0');
++  expect(await xml()).toContain("version='0.2.0'");
++  expect(Buffer.from(await (await fetch(publicOrigin + '/update/leftajar-0.2.0.crx')).arrayBuffer()).equals(crx)).toBe(true);
++  expect(problems).toEqual([]);
++});
++
+ test('the public server answers nothing else', async () => {
+   const { publicOrigin, releaseDir, laptop, parent } = await setUp();
+   putRelease(releaseDir, '0.1.0');

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Leftajar capture probe",
+  "version": "0.0.1",
+  "minimum_chrome_version": "140",
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "permissions": [
+    "alarms",
+    "idle",
+    "tabs",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

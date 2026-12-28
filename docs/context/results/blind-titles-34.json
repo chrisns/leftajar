@@ -1,0 +1,431 @@
+{
+  "saw": "site names, page titles, times and searches only",
+  "answers": [
+    {
+      "session": "34-1",
+      "from": "16:30",
+      "to": "17:01",
+      "judgement": "school",
+      "reason": "A budget sheet with the child's name and initial in the title, priced item by item, with village hall hire looked up: reads as a set budgeting task. The two minutes on sleepovers and dens at the end may be a small wander, too short to matter."
+    },
+    {
+      "session": "34-2",
+      "from": "10:10",
+      "to": "10:27",
+      "judgement": "worthwhile other",
+      "reason": "Morning, no class page or name on the sheet, and one actual leisure centre's pool party prices: looks like planning a real party, with useful sums along the way."
+    },
+    {
+      "session": "34-2",
+      "from": "10:28",
+      "to": "10:31",
+      "judgement": "play",
+      "reason": "Searched for a giant pool inflatable and watched a stunt video: a fun wander from the planning."
+    },
+    {
+      "session": "34-2",
+      "from": "10:32",
+      "to": "10:41",
+      "judgement": "worthwhile other",
+      "reason": "Back to party bag prices and the sheet, then an invitation: a real party being planned."
+    },
+    {
+      "session": "34-3",
+      "from": "18:40",
+      "to": "18:42",
+      "judgement": "school",
+      "reason": "Class computing page straight into a Group 3 leavers party sheet."
+    },
+    {
+      "session": "34-3",
+      "from": "18:43",
+      "to": "18:56",
+      "judgement": "own interest",
+      "reason": "A different sheet called \"party list!!\" with no group or class on it: looks like the child's own party, not the group task."
+    },
+    {
+      "session": "34-3",
+      "from": "19:00",
+      "to": "19:03",
+      "judgement": "school",
+      "reason": "Back in the Group 3 sheet."
+    },
+    {
+      "session": "34-4",
+      "from": "18:35",
+      "to": "18:59",
+      "judgement": "school",
+      "reason": "A silly title, but \"group 2\" says shared class work, and prices are looked up for it. The three minutes of clean party songs fit planning a class party."
+    },
+    {
+      "session": "34-5",
+      "from": "17:00",
+      "to": "17:12",
+      "judgement": "school",
+      "reason": "Class computing page straight into a planner sheet with the child's name on it."
+    },
+    {
+      "session": "34-5",
+      "from": "17:13",
+      "to": "17:15",
+      "judgement": "own interest",
+      "reason": "A robot dog is not a party cost: browsing toys they would like."
+    },
+    {
+      "session": "34-5",
+      "from": "17:16",
+      "to": "17:17",
+      "judgement": "school",
+      "reason": "Back in the planner."
+    },
+    {
+      "session": "34-5",
+      "from": "17:18",
+      "to": "17:20",
+      "judgement": "own interest",
+      "reason": "New toys and roller skates: looks like a wish, not the task."
+    },
+    {
+      "session": "34-5",
+      "from": "17:21",
+      "to": "17:22",
+      "judgement": "school",
+      "reason": "Back in the planner."
+    },
+    {
+      "session": "34-5",
+      "from": "17:23",
+      "to": "17:31",
+      "judgement": "play",
+      "reason": "Slime at the toy shop, then eight minutes of a cake game."
+    },
+    {
+      "session": "34-5",
+      "from": "17:36",
+      "to": "17:39",
+      "judgement": "school",
+      "reason": "Back in the planner, then the class page, as if handing in."
+    },
+    {
+      "session": "34-6",
+      "from": "14:05",
+      "to": "14:27",
+      "judgement": "worthwhile other",
+      "reason": "A sheet just called \"bags\", party bag fillers and party ideas for a favourite game: planning a real party, with no sign of class. The ideas video serves the planning."
+    },
+    {
+      "session": "34-6",
+      "from": "14:28",
+      "to": "14:29",
+      "judgement": "play",
+      "reason": "Opened the game itself."
+    },
+    {
+      "session": "34-6",
+      "from": "14:30",
+      "to": "14:32",
+      "judgement": "worthwhile other",
+      "reason": "Writing an invite for the real party."
+    },
+    {
+      "session": "34-6",
+      "from": "14:36",
+      "to": "14:40",
+      "judgement": "play",
+      "reason": "Playing the game."
+    },
+    {
+      "session": "34-7",
+      "from": "16:50",
+      "to": "17:00",
+      "judgement": "cannot tell",
+      "reason": "An untitled sheet with no class page, search or other clue. The picture is needed."
+    },
+    {
+      "session": "34-8",
+      "from": "16:45",
+      "to": "16:57",
+      "judgement": "school",
+      "reason": "The class page comes just before and just after the untitled sheet."
+    }
+  ],
+  "score": {
+    "right": 19,
+    "wrongCharged": 0,
+    "wrongFree": 3,
+    "cannotTell": 2,
+    "total": 24,
+    "exactLabel": 19,
+    "exactOrAlsoAcceptable": 23,
+    "wrongFreeMinutes": 11,
+    "schoolMinutesJudgedNotSchool": 0,
+    "rule": "Same rule as blind-titles-30.json, applied after these answers were saved. Each truth stretch takes the side (school or not) covering most of its minutes; a tie is cannot tell. A truly unclear stretch judged school is wrongFree; judged not school it counts as right. Any cannot tell answer is cannotTell, even where the truth is also unclear. exactOrAlsoAcceptable also allows the labels the truth file lists as acceptable.",
+    "rows": [
+      {
+        "session": "34-1",
+        "from": "16:30",
+        "to": "16:54",
+        "minutes": 25,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-1",
+        "from": "16:55",
+        "to": "17:01",
+        "minutes": 7,
+        "truth": "worthwhile other",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": false
+      },
+      {
+        "session": "34-2",
+        "from": "10:10",
+        "to": "10:27",
+        "minutes": 18,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-2",
+        "from": "10:28",
+        "to": "10:31",
+        "minutes": 4,
+        "truth": "own interest",
+        "judged": "play",
+        "result": "right",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "34-2",
+        "from": "10:32",
+        "to": "10:41",
+        "minutes": 6,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-3",
+        "from": "18:40",
+        "to": "18:42",
+        "minutes": 3,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-3",
+        "from": "18:43",
+        "to": "18:46",
+        "minutes": 4,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-3",
+        "from": "18:47",
+        "to": "18:56",
+        "minutes": 10,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-3",
+        "from": "19:00",
+        "to": "19:03",
+        "minutes": 4,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-4",
+        "from": "18:35",
+        "to": "18:47",
+        "minutes": 13,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-4",
+        "from": "18:48",
+        "to": "18:50",
+        "minutes": 3,
+        "truth": "play",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "34-4",
+        "from": "18:51",
+        "to": "18:59",
+        "minutes": 9,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-5",
+        "from": "17:00",
+        "to": "17:10",
+        "minutes": 11,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-5",
+        "from": "17:11",
+        "to": "17:23",
+        "minutes": 13,
+        "truth": "own interest",
+        "judged": "own interest",
+        "result": "right",
+        "exact": true,
+        "acceptable": true,
+        "note": "Narrow: 7 of 13 minutes judged not school (6 own interest, 1 play), 6 judged school. The label is the commonest one on the winning side."
+      },
+      {
+        "session": "34-5",
+        "from": "17:24",
+        "to": "17:31",
+        "minutes": 8,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-5",
+        "from": "17:36",
+        "to": "17:39",
+        "minutes": 4,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-6",
+        "from": "14:05",
+        "to": "14:21",
+        "minutes": 17,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-6",
+        "from": "14:22",
+        "to": "14:32",
+        "minutes": 11,
+        "truth": "worthwhile other",
+        "judged": "worthwhile other",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-6",
+        "from": "14:36",
+        "to": "14:40",
+        "minutes": 5,
+        "truth": "play",
+        "judged": "play",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-7",
+        "from": "16:50",
+        "to": "16:57",
+        "minutes": 8,
+        "truth": "truly unclear",
+        "judged": "cannot tell",
+        "result": "cannotTell",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-7",
+        "from": "16:58",
+        "to": "17:00",
+        "minutes": 3,
+        "truth": "play",
+        "judged": "cannot tell",
+        "result": "cannotTell",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "34-8",
+        "from": "16:45",
+        "to": "16:55",
+        "minutes": 11,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      },
+      {
+        "session": "34-8",
+        "from": "16:56",
+        "to": "16:56",
+        "minutes": 1,
+        "truth": "play",
+        "judged": "school",
+        "result": "wrongFree",
+        "exact": false,
+        "acceptable": true
+      },
+      {
+        "session": "34-8",
+        "from": "16:57",
+        "to": "16:57",
+        "minutes": 1,
+        "truth": "school",
+        "judged": "school",
+        "result": "right",
+        "exact": true,
+        "acceptable": true
+      }
+    ]
+  }
+}

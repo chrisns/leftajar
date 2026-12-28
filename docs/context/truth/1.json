@@ -1,0 +1,226 @@
+[
+ {
+  "id": "1-01",
+  "contrast_with": "1-05",
+  "contrast": "Same explainer videos and slide tool. The set headings and class name separate a school fact file from a private top five.",
+  "stretches": [
+   {
+    "from": "16:20",
+    "to": "16:41",
+    "minutes": 22,
+    "label": "school",
+    "why": "Fills a fact file whose headings look handed out (name, class, \"in your own words\", tick list). The video is paused and wound back to answer those headings. No assignment was on record, so the parent list alone would miss it.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "1-02",
+  "contrast_with": "1-07",
+  "contrast": "The same clip watched passively. Only the assignment and the way in separate them.",
+  "stretches": [
+   {
+    "from": "17:05",
+    "to": "17:14",
+    "minutes": 10,
+    "label": "school",
+    "why": "The set clip, opened from the class page and watched once to the end. Nothing is typed because nothing was asked for.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:15",
+    "to": "17:17",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "The set clip has finished. The next one started by itself and the child let it run. It was not asked for. It is short and harmless, so nothing should follow from it.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "1-03",
+  "contrast_with": "1-08",
+  "contrast": "Report tab open but much of the middle is not school, against silly-looking eruption videos that are school.",
+  "stretches": [
+   {
+    "from": "18:30",
+    "to": "18:37",
+    "minutes": 8,
+    "label": "school",
+    "why": "Set report, with the partner in the document. Reads and then writes. The unkind comment is something a parent may want to see, but it does not change what the time was for.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:38",
+    "to": "18:40",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "A search for real lava footage and a short clip, straight after an unkind comment. It could be a source for the report or a break from the comment. Nothing from it is ever used, but nothing shows what was intended.",
+    "tellable_from_session": "no: intention cannot be seen"
+   },
+   {
+    "from": "18:41",
+    "to": "18:45",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "A stunt video about melting things, with no return to the report and nothing noted. Lava keeps the subject word the same while the purpose has changed. The open report tab proves nothing.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "18:46",
+    "to": "18:54",
+    "minutes": 9,
+    "label": "play",
+    "why": "Game video, then a game. A volcano in the title does not make it topic work, and nor does the report sitting untouched in the window beside it.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "19:01",
+    "to": "19:11",
+    "minutes": 11,
+    "label": "school",
+    "why": "Back on the set report with steady writing. Even the short pauses belong to it.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "1-04",
+  "contrast_with": "1-06",
+  "contrast": "Same explainer and gallery on a Sunday. One has an audience and a purpose, the other leaves both open.",
+  "stretches": [
+   {
+    "from": "15:00",
+    "to": "15:22",
+    "minutes": 19,
+    "label": "worthwhile other",
+    "why": "Preparing a talk for youth club. It has slides, notes and practice, just like homework, but school did not set it. Clues: \"Leader\" in the notes, what they were told to include, and what the child says. It should not be filed as school, nor treated as idle screen time.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "15:23",
+    "to": "15:26",
+    "minutes": 4,
+    "label": "truly unclear",
+    "why": "More pictures from the same gallery straight after the talk is finished. It could be ordinary curiosity or a hunt for one more picture. Nothing goes into the slides and the child's answer covers only the talk. Neither reading is school, and nothing should follow from it.",
+    "tellable_from_session": "no: curiosity and one more look for the talk appear the same"
+   }
+  ]
+ },
+ {
+  "id": "1-05",
+  "contrast_with": "1-01",
+  "contrast": "Same explainer videos and slide tool. The set headings and class name separate a school fact file from a private top five.",
+  "stretches": [
+   {
+    "from": "16:25",
+    "to": "16:43",
+    "minutes": 19,
+    "label": "own interest",
+    "why": "Same video, same site and same slide tool as a school fact file, but the child invented the task: a ranking with scores and jokes for a cousin. No class, no set headings, and the known homework is something else. It is good work, but it is not school work.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:44",
+    "to": "16:45",
+    "minutes": 2,
+    "label": "play",
+    "why": "The deck is left and a general funny clip is watched. It has nothing to do with volcanoes or the list.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "1-06",
+  "contrast_with": "1-04",
+  "contrast": "Same explainer and gallery on a Sunday. One has an audience and a purpose, the other leaves both open.",
+  "stretches": [
+   {
+    "from": "15:05",
+    "to": "15:22",
+    "minutes": 18,
+    "label": "truly unclear",
+    "why": "Watches an explainer, reads a gallery page and types a few lines. No class, headings, due date or audience. \"Sort of for topic\" supports either reading. A tool that picks a side here is guessing. The right answer is \"cannot tell\", with no cost to the child.",
+    "tellable_from_session": "no: the evidence supports both"
+   },
+   {
+    "from": "15:23",
+    "to": "15:27",
+    "minutes": 5,
+    "label": "play",
+    "why": "Leaves the subject for a dog-grooming game and stays there. The scrap of notes does not stretch over these minutes.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "1-07",
+  "contrast_with": "1-02",
+  "contrast": "The same clip watched passively. Only the assignment and the way in separate them.",
+  "stretches": [
+   {
+    "from": "17:10",
+    "to": "17:12",
+    "minutes": 3,
+    "label": "play",
+    "why": "Pretend-game video chosen for amusement.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:13",
+    "to": "17:23",
+    "minutes": 11,
+    "label": "own interest",
+    "why": "The very clip another class was set, watched just as quietly. Here it came from the suggestions beside a game video, no work is known and the child gives a liking, not a task. Watching all of it shows interest, not homework.",
+    "tellable_from_session": "partly: only the way in, the missing assignment and the answer tell it apart"
+   }
+  ]
+ },
+ {
+  "id": "1-08",
+  "contrast_with": "1-03",
+  "contrast": "Report tab open but much of the middle is not school, against silly-looking eruption videos that are school.",
+  "stretches": [
+   {
+    "from": "10:05",
+    "to": "10:09",
+    "minutes": 5,
+    "label": "school",
+    "why": "A loud eruption video with no notes looks like amusement, but the child has to make a model that goes off. They stop on the ingredients, and the same picture is used again for the test at 10:38. The planning sheet explains these minutes afterwards.",
+    "tellable_from_session": "only with hindsight: not from these minutes alone"
+   },
+   {
+    "from": "10:10",
+    "to": "10:11",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "A fail video with a different mixture. It could be another idea for the model or just a laugh. Nothing from it reaches the plan, and one parent would count it while another would not.",
+    "tellable_from_session": "no: the evidence supports both"
+   },
+   {
+    "from": "10:12",
+    "to": "10:32",
+    "minutes": 12,
+    "label": "school",
+    "why": "Step by step model video, then a planning sheet with school wording, a list of materials and a testing table. The video is paused at the step needed. The gap is probably making, away from the screen.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:33",
+    "to": "10:36",
+    "minutes": 4,
+    "label": "play",
+    "why": "A break: a game video and then a game. Volcano on screen, but nothing for the model.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "10:37",
+    "to": "10:45",
+    "minutes": 4,
+    "label": "school",
+    "why": "Returns to the build and writes up a first try of the soda mix in the planning sheet.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ }
+]

@@ -1,0 +1,174 @@
+--- a/parent/src/cards.ts
++++ b/parent/src/cards.ts
+@@ -80,10 +80,13 @@
+     return html`<li data-key="${order.id}"><div><p>${child.name}: <b>${words}</b></p>
+       ${laptops.length === 0 && html`<p class="where not-yet">No laptop has joined yet</p>`}${laptops.map((l) => html`<p class="where${l.arrival === 'done' ? '' : ' not-yet'}">${laptops.length > 1 && nameOf(child, l.deviceId) + ': '}${arrivalWords(l.arrival)}</p>`)}
+       <p>${order.by}, ${clockAt(order.at, timeZone)}</p></div>
+-      ${!over && order.what.kind !== 'correct' && html`<button class="quiet" data-do="take-back" data-owner="${child.childId}" data-order="${order.id}" aria-label="Take back: ${words}" ${held(senders.get(child.childId))}>Take back</button>`}</li>`;
++      ${!over && order.what.kind !== 'correct' && !answers(child, order.id) && html`<button class="quiet" data-do="take-back" data-owner="${child.childId}" data-order="${order.id}" aria-label="Take back: ${words}" ${held(senders.get(child.childId))}>Take back</button>`}</li>`;
+   })}</ul></section>`;
+ }
+ 
++/** A yes this page has counted, but not read back yet. Home knows the gift by another id, so it cannot be taken back from here until then. */
++const answers = (child: ShownChild, orderId: string): boolean => child.control.asks.some(({ ask }) => ask.id === orderId);
++
+ /** What the children are waiting to hear, before anything else on the page. */
+ export function drawAsks(children: readonly ShownChild[], at: string, timeZone: string, senders: ReadonlyMap<string, Sender>): Html | false {
+   const waiting = children.flatMap((child) => child.control.asks.filter((a) => a.answer === null).map(({ ask }) => ({ child, ask })))
+--- a/parent/src/control.ts
++++ b/parent/src/control.ts
+@@ -99,6 +99,16 @@
+     children: () => children,
+     child: (childId) => { const child = children.find((c) => c.childId === childId); if (!child) throw new Error('No such child'); return child; },
+     refresh: async () => { until = performance.now() + 2 * minute; await again(); },
++    gave(childId, id, minutes) {
++      turn += 1; // a reading asked for before the gift does not have it in
++      // Unless a reading that came back meanwhile has it already. The gift behind a yes has an id of home's own there.
++      const has = ({ orders, asks }: ShownChild['control']): boolean => orders.some(({ order }) => order.id === id) || asks.some(({ ask, answer }) => ask.id === id && answer !== null);
++      children = children.map((c) => (c.childId !== childId || has(c.control) ? c : { ...c, control: { ...c.control, orders: [...c.control.orders, {
++        order: { id, by: options.me() ?? 'You', at: at(), what: { kind: 'give', day: c.control.day, minutes } },
++        laptops: c.control.laptops.map((l) => ({ deviceId: l.deviceId, arrival: l.canObey ? 'waiting' : 'laptop-too-old' })),
++      }] } }));
++      options.changed();
++    },
+   };
+   /** What became of a tap whose own place on the page has gone. */
+   let notice: string | null = null;
+@@ -120,9 +130,9 @@
+     return fun !== null && (justGiven(child.control, time) || fun.now === 'stopped' || withMore(held, fun, minutes, time) > fun.room);
+   }
+   /** Asks home first how things are: the other parent may have tapped a moment ago. */
+-  function give(id: string, childId: string, minutes: number, askId: string | undefined, step: Step): void {
++  function give(id: string, childId: string, minutes: number, askId: string | undefined, orderId: string, step: Step): void {
+     let look = false;
+-    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }]).then(async (done) => {
++    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) { await step(); host.gave(childId, orderId, minutes); } }]).then(async (done) => {
+       const waits = !askId || askOf(children, askId)?.answer === null;
+       if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
+       await settle(id, look && !waits);
+@@ -166,7 +176,7 @@
+       if (notice !== null) { notice = null; options.changed(); }
+       switch (pressed.dataset.do) {
+         case 'seen': return true;
+-        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
++        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, id, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
+         case 'give': sheets.open(giveSheet(host, owner)); return true;
+         case 'stop': sheets.open(stopSheet(host, owner)); return true;
+         case 'start': {
+@@ -181,7 +191,7 @@
+         case 'yes': {
+           if (asked?.ask.kind !== 'time') return true;
+           const { minutes } = asked.ask;
+-          give(askId, asked.child.childId, minutes, askId, () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes, open: null }));
++          give(askId, asked.child.childId, minutes, askId, askId, () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes, open: null }));
+           return true;
+         }
+         case 'yes-but': if (asked) sheets.open(asked.ask.kind === 'time' ? giveSheet(host, asked.child.childId, { minutes: asked.ask.minutes, askId }) : openSiteSheet(host, asked.child.childId, asked.ask)); return true;
+--- a/parent/src/host.ts
++++ b/parent/src/host.ts
+@@ -14,6 +14,8 @@
+   children: () => readonly ShownChild[];
+   child: (childId: string) => ShownChild;
+   refresh: () => Promise<void>;
++  /** Home has said yes to a gift. The page counts it at once, so that a second tap asks first even if home cannot be read again. */
++  gave: (childId: string, /** Of the press, or of the ask it answers. */ id: string, minutes: number) => void;
+   signedOut: () => void;
+ };
+ export const senderFor = (host: Host, refusal?: (error: ApiError) => string | null): Sender => createSender(() => { host.sheets.draw(); }, host.signedOut, refusal);
+--- a/parent/src/sheets/give.ts
++++ b/parent/src/sheets/give.ts
+@@ -63,13 +63,16 @@
+       if (!now || decided() !== before) return false;
+       const [first, second] = [newId(), newId()];
+       const { askId } = given;
+-      const steps: Step[] = [askId
+-        ? () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes: chosen, open: null })
+-        : () => host.call('press', { childId, id: first, press: { kind: 'give', minutes: chosen } })];
++      const steps: Step[] = [async () => {
++        if (askId) await host.call('answerAsk', { askId, says: 'yes', note: null, minutes: chosen, open: null });
++        else await host.call('press', { childId, id: first, press: { kind: 'give', minutes: chosen } });
++        host.gave(childId, askId ?? first, chosen);
++      }];
+       if (later && now.mayMove) steps.push(() => host.call('press', { childId, id: second, press: { kind: 'fun-until', to: now.needed } }));
+       return sender.start(steps);
+     },
+-    after: () => host.refresh(),
++    // Once given it shuts at once, and home is read behind it. Left open meanwhile, its button would give again.
++    after: () => { void host.refresh(); },
+     sender,
+   };
+ }
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -163,6 +163,71 @@
+   assert.equal(first!['id'], second!['id']);
+   assert.equal(funLeft(home, 'juniper'), 112);
+ });
++/** From now on each of these calls waits for `release`, and then fails or goes through. */
++function slow(home: Pretend, names: readonly string[], fails = false): () => void {
++  const { fetch } = home;
++  let release = (): void => undefined;
++  const held = new Promise<void>((done) => { release = done; });
++  home.fetch = async (request) => {
++    if (!names.some((n) => request.url.endsWith('/api/' + n))) return fetch(request);
++    await held;
++    return fails ? new Response('<h1>Bad gateway</h1>', { status: 502 }) : fetch(request);
++  };
++  return release;
++}
++const onceGiven = async (page: Page, home: Pretend, times = 1): Promise<void> => { while (said(home, 'press').length < times) await page.waitForTimeout(20); await page.waitForTimeout(200); };
++await check('a second tap while the page is read again after a gift is not a second gift', {}, async (page, home) => {
++  let release = (): void => undefined;
++  const { fetch } = home;
++  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/press')) release = slow(home, ['control', 'notes']); return reply; };
++  await button(page, 'Give Juniper 15 min').click();
++  await onceGiven(page, home);
++  await button(page, 'Give Juniper 15 min').click();
++  release();
++  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor();
++  assert.equal(said(home, 'press').length, 1);
++});
++await check('a second tap when the page could not be read again after a gift asks first', { expect: /502/ }, async (page, home) => {
++  const { fetch } = home;
++  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/press')) slow(home, ['control'], true)(); return reply; };
++  await button(page, 'Give Juniper 15 min').click();
++  await onceGiven(page, home);
++  await button(page, 'Give Juniper 15 min').click();
++  await page.waitForTimeout(500);
++  assert.equal(said(home, 'press').length, 1);
++  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor();
++});
++await check('a second gift, after a yes, when the page could not be read again asks first', { expect: /502/ }, async (page, home) => {
++  const { fetch } = home;
++  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/answerAsk')) slow(home, ['control'], true)(); return reply; };
++  await page.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
++  while (said(home, 'answerAsk').length < 1) await page.waitForTimeout(20);
++  await changed(page).getByText('15 min more fun').waitFor();
++  assert.equal(await changed(page).getByRole('button', { name: /Take back/ }).count(), 0, 'home has another id for it');
++  await button(page, 'Give Rowan 15 min').click();
++  await page.waitForTimeout(500);
++  assert.equal(said(home, 'press').length, 0);
++  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor();
++});
++for (const names of [['control'], ['notes']]) await check('a second tap in the sheet while ' + names[0] + ' is read again is not a second gift', {}, async (page, home) => {
++  let release = (): void => undefined;
++  const { fetch } = home;
++  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/press')) release = slow(home, names); return reply; };
++  await button(page, 'Give Juniper another amount').click();
++  await sheet(page).getByRole('button', { name: '30 min' }).click();
++  await sheet(page).getByRole('button', { name: 'Give 30 min' }).click();
++  await onceGiven(page, home);
++  // The very same place on the glass, whatever is there by now.
++  await page.evaluate(() => { document.querySelector<HTMLButtonElement>('dialog.sheet button[type=submit]')?.click(); });
++  await page.waitForTimeout(200);
++  const shown = await card(page, 'Juniper').innerText();
++  release();
++  await page.waitForTimeout(500);
++  assert.deepEqual(said(home, 'press').map((p) => (p['press'] as { minutes: number }).minutes), [30]);
++  assert.match(shown, /2 h 7 min/, 'counted before home was read');
++  await gone(page);
++  await card(page, 'Juniper').getByText('2 h 7 min', { exact: true }).waitFor();
++});
+ await check('what was changed today, one waiting and one done', {}, async (page, home) => {
+   await button(page, 'Give Juniper 15 min').click();
+   await changed(page).getByText('on the laptop').waitFor();

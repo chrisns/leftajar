@@ -1,0 +1,383 @@
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/contract/src/claims.ts b/contract/src/claims.ts
+--- a/contract/src/claims.ts	2026-12-22
++++ b/contract/src/claims.ts	2026-12-23
+@@ -90,5 +90,5 @@
+   const school = new Set(known.claims.filter((k) => k.deviceId === c.deviceId && k.button === 'for-school').map((k) => k.id));
+   if (c.minutes + already > minutesOf(here.filter((m) => m.as === 'trust' && m.claimId !== null && school.has(m.claimId)))) return 'More than was called school';
+   const thatDay = before.filter((e) => e.day === c.day).reduce((sum, e) => sum + e.minutes, 0);
+-  return c.minutes + thatDay <= Math.floor(planFor(known.rules, c.day).funMinutes / 2) ? null : 'Never more than half of a day';
++  return c.minutes + thatDay <= Math.floor(planFor(known.rules, c.day).funMinutes / 2) ? null : "Never more than half of that day's fun";
+ }
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/contract/src/rules.ts b/contract/src/rules.ts
+--- a/contract/src/rules.ts	2026-12-22
++++ b/contract/src/rules.ts	2026-12-23
+@@ -68,7 +68,9 @@
+   const keys = draft.sites.map((s) => s.domain + (s.path ?? ''));
+   keys.forEach((key, i) => { if (keys.indexOf(key) !== i) wrong(['sites', i], 'Already in the list'); });
+   for (const day of DayType.options) for (const night of ['beforeSchool', 'other'] as const) {
+-    if (draft.days[day].funOpens >= draft.nights[night].funCloses) wrong(['nights', night], 'Fun closes before it opens');
++    if (draft.days[day].funOpens >= draft.nights[night].funCloses) {
++      wrong(['nights', night], `On ${{ school: 'school days', weekend: 'weekends', holiday: 'holidays' }[day]} fun opens at ${draft.days[day].funOpens}, but ${night === 'beforeSchool' ? 'before a school day' : 'on any other night'} it shuts at ${draft.nights[night].funCloses}`);
++    }
+   }
+ });
+ export type RulesDraft = z.infer<typeof RulesDraft>;
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/contract/test/rules.test.ts b/contract/test/rules.test.ts
+--- a/contract/test/rules.test.ts	2026-12-22
++++ b/contract/test/rules.test.ts	2026-12-23
+@@ -14,6 +14,10 @@
+   expect([T('02:59', '2027-06-08'), T('03:00', '2027-06-08')].map((at) => playDay(at, zone))).toEqual(['2027-06-07', '2027-06-08']);
+   expect(clockAt(T('15:30', '2027-06-08'), zone)).toBe('16:30');
+ });
++test('fun that would shut before it opens: says which day, which night and both times', () => {
++  const late = RulesDraft.safeParse({ ...juniper, days: { ...juniper.days, school: { ...juniper.days.school, funOpens: '20:00' } } });
++  expect(late.error?.issues[0]?.message).toBe('On school days fun opens at 20:00, but before a school day it shuts at 19:00');
++});
+ test('the kind of day', () => {
+   const of = (date: string) => dayType(juniper.calendar, date);
+   expect(['2026-12-08', '2026-12-12', '2026-12-22', '2027-02-16', '2027-01-22', '2027-09-01'].map(of))
+@@ -122,7 +126,7 @@
+   expect(ask({ ...take, answerId: 'yes' }, 'Alex', may)).toContain('own interest');
+   expect(ask(take, 'Alex', { ...may, claims: [{ ...claim, button: 'finding-out' }] })).toBe('More than was called school');
+   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true } })).toBeNull();
+-  expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true, days: { ...rowan.days, school: { ...rowan.days.school, funMinutes: 20 } } } })).toContain('half');
++  expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true, days: { ...rowan.days, school: { ...rowan.days.school, funMinutes: 20 } } } })).toBe("Never more than half of that day's fun");
+ });
+ test('software cannot make an answer, and its guess can hold no minutes', () => {
+   const guess = { ...span, says: 'cannot-tell', changedAt: null, pictures: 2, reasons: [], because: 'Too few pictures' };
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/find/src/look.ts b/find/src/look.ts
+--- a/find/src/look.ts	2026-12-22
++++ b/find/src/look.ts	2026-12-23
+@@ -13,7 +13,6 @@
+   'someone-was-horrible': 'someone was horrible', 'saw-something-upsetting': 'they saw something upsetting',
+   'asked-for-photo-or-secret': 'someone asked for a photo or a secret', 'did-something-i-regret': 'they did something they regret', 'something-else': 'they want to talk about something',
+ };
+-const guesses = { school: 'It may be school work', 'own-interest': 'It may be their own interest', 'changed-part-way': 'It seems to change part way', 'cannot-tell': "Leftajar can't tell" };
+ 
+ /**
+  * "What to look at". The order is by kind, then by time, and the kinds are always in this order: flags from a person, then every
+@@ -49,8 +48,9 @@
+     const answered = here.every((m) => standing(input.claims, input.answers, deviceId, m.at)?.by);
+     if (!ask || answered) continue;
+     const said = claim ? childName + (claim.button === 'for-school' ? ' said it was for school' : ' said just finding out') + (claim.words ? ': ' + quoted(short(claim.words, 60)) : '') : 'Nobody has said what this was for';
+-    const facts = reasons.length > 0 ? ': ' + reasons.map((r) => r.text).join('; ') : '';
+-    add(claim?.button === 'for-school' ? 'said-school' : 'nobody-said', said + '. ' + guesses[says] + facts, here.flatMap((m) => m.sights));
++    // Only a guess that helps the child is said. A doubt, or its reasons, would be read as a charge.
++    const guess = says === 'school' ? '. It may be school work: ' + reasons.map((r) => r.text).join('; ') : '';
++    add(claim?.button === 'for-school' ? 'said-school' : 'nobody-said', said + guess, here.flatMap((m) => m.sights));
+   }
+ 
+   for (const { pictureId, because } of marks) {
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/find/test/find.test.ts b/find/test/find.test.ts
+--- a/find/test/find.test.ts	2026-12-22
++++ b/find/test/find.test.ts	2026-12-23
+@@ -202,7 +202,7 @@
+   test('a claim a parent has answered is not asked again. "Not sure" leaves it', () => {
+     const answer = (says: Answer['says']): Answer => ({ id: 'a', childId: 'child-1', deviceId: 'laptop-1', from: T(0), to: T(6), says, by: 'Alex', at: T(90) });
+     const rows = (...answers: Answer[]) => find(dayOf(run(6, 0, volcano), { claims: [claim('for-school', T(0), T(6), 'poster')], answers })).toLookAt.filter((r) => r.kind === 'said-school');
+-    expect(rows()[0]!.why).toMatch(/^Juniper said it was for school: “poster”\. Leftajar can't tell: /);
++    expect(rows()[0]!.why).toMatch(/^Juniper said it was for school: “poster”$/);
+     expect([rows(answer('school')), rows(answer('own-interest')), rows(answer('not-sure'))].map((r) => r.length)).toEqual([0, 0, 1]);
+   });
+   test('what does not fit is counted, never dropped in silence', () => {
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/cards.ts b/parent/src/cards.ts
+--- a/parent/src/cards.ts	2026-12-22
++++ b/parent/src/cards.ts	2026-12-23
+@@ -63,7 +63,7 @@
+   return today !== null && control.laptops.some((l) => l.canObey && l.rulesRefused === null && l.rulesVersion < today.version);
+ };
+ const tooOld = (child: ShownChild): Html[] => child.control.laptops.filter((l) => !l.canObey)
+-  .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is too old to count or stop anything. It takes pictures, and must update first.</p>`);
++  .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} still has the older Leftajar, which takes pictures but cannot count or stop anything. It should update by itself.</p>`);
+ const rulesComing = (control: ChildControl): Html | false => { const waiting = waitingRules(control); return waiting !== null && html`<p>${waiting.savedBy} set some. They start tomorrow.</p>`; };
+ export const nameOf = (child: ShownChild, deviceId: string): string => child.laptops.find((l) => l.deviceId === deviceId)?.name ?? 'A laptop';
+ 
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/control.ts b/parent/src/control.ts
+--- a/parent/src/control.ts	2026-12-22
++++ b/parent/src/control.ts	2026-12-23
+@@ -46,7 +46,7 @@
+   const at = (): string => iso(options.now());
+   const senderOf = (id: string): Sender => {
+     let sender = senders.get(id);
+-    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null)));
++    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? `${e.message}. Nothing was changed.` : null)));
+     return sender;
+   };
+   const sheets = createSheets(options.root, options.fillIn);
+@@ -122,7 +122,7 @@
+   /** Asks home first how things are: the other parent may have tapped a moment ago. */
+   function give(id: string, childId: string, minutes: number, askId: string | undefined, step: Step): void {
+     let look = false;
+-    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }]).then(async (done) => {
++    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }], true).then(async (done) => {
+       const waits = !askId || askOf(children, askId)?.answer === null;
+       if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
+       await settle(id, look && !waits);
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/look.ts b/parent/src/look.ts
+--- a/parent/src/look.ts	2026-12-22
++++ b/parent/src/look.ts	2026-12-23
+@@ -64,6 +64,6 @@
+   const { author, text, timeShown, kind } = m.message;
+   const listed = [...new Set(notes.marks.flatMap(({ because }) => (because.kind === 'listed-word' && because.message.text === text && because.message.author === author ? [because.word] : [])))];
+   return html`<li><div><p><b>${author ?? 'No name shown'}</b></p><p>${text}</p>
+-    <small>${messageKinds[kind]}${timeShown && ', ' + timeShown}. In a picture from ${at}.${m.copies > 1 && ` There ${m.copies} times.`}${m.noLongerOnPage && ' Later it was not showing.'}</small>
++    <small>${messageKinds[kind]}${timeShown && ', ' + timeShown}. In a picture from ${at}.${m.copies > 1 && ` Showing ${m.copies} times.`}${m.noLongerOnPage && ' Later it was not showing.'}</small>
+     ${listed.length > 0 && html`<small class="listed">On the family's list: ${listed.join(', ')}</small>`}</div>${see}</li>`;
+ }
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/say.ts b/parent/src/say.ts
+--- a/parent/src/say.ts	2026-12-22
++++ b/parent/src/say.ts	2026-12-23
+@@ -60,7 +60,7 @@
+     case 'done': return 'on the laptop';
+     case 'cannot': return 'the laptop could not do this';
+     case 'too-late': return 'too late, the laptop never heard';
+-    case 'laptop-too-old': return 'not done, this laptop is too old. It must update first';
++    case 'laptop-too-old': return 'not done, this laptop still has the older Leftajar';
+     default: throw new Error('No words for this: ' + String(arrival satisfies never));
+   }
+ }
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/sender.ts b/parent/src/sender.ts
+--- a/parent/src/sender.ts	2026-12-22
++++ b/parent/src/sender.ts	2026-12-23
+@@ -4,18 +4,20 @@
+ export type Step = () => Promise<unknown>;
+ export type Sender = {
+   readonly state: 'idle' | 'busy' | 'lost' | 'refused'; readonly why: string;
+-  /** Resolves true once every step is through. Ignored while busy, so a double tap is one tap. */
+-  start(steps: readonly Step[]): Promise<boolean>;
++  /** Resolves true once every step is through. Ignored while busy, so a double tap is one tap. `looksFirst`: the first step only reads. */
++  start(steps: readonly Step[], looksFirst?: boolean): Promise<boolean>;
+   /** The same steps with the same ids, from the one that failed. */
+   again(): Promise<boolean>;
+ };
+ 
+ /**
+  * 'lost' may have reached home and only the reply gone missing. Then nothing may be changed, only tried again: a new
+- * choice under a new id could count as well as the old one. 'refused' did nothing, and may be changed.
++ * choice under a new id could count as well as the old one. 'refused' did nothing at that step, and may be changed.
+  */
+ export function createSender(changed: () => void, signedOut: () => void, refusal: (error: ApiError) => string | null = () => null): Sender {
+   let [left, state, why]: [Step[], Sender['state'], string] = [[], 'idle', ''];
++  /** How many of the steps would change something. */
++  let writes = 0;
+   const set = (next: Sender['state'], words = ''): void => { [state, why] = [next, words]; changed(); };
+   async function run(): Promise<boolean> {
+     set('busy');
+@@ -27,14 +29,17 @@
+       if (error instanceof ApiError && error.code === 'unauthorised') { signedOut(); return false; }
+       console.warn(error);
+       const refused = error instanceof ApiError && ['bad-request', 'conflict', 'not-found', 'forbidden'].includes(error.code) ? error : null;
+-      if (refused) set('refused', refusal(refused) ?? (refused.code === 'not-found' ? 'The server at home is too old for this, or it has gone. Nothing was changed.' : 'Home would not do this: ' + refused.message));
+-      else set('lost', 'This may not have got through.');
++      if (refused) {
++        const said = refusal(refused) ?? (refused.code === 'not-found' ? 'Home does not know this one. It may have gone already, or home may need the newer Leftajar.' : 'Home would not do this: ' + refused.message);
++        // After an earlier step got through, "nothing was added" would be untrue.
++        set('refused', left.length < writes ? 'Part of this went through, so look before you press again. ' + said.replace(/ Nothing was (added|changed)\.$/, '') : said);
++      } else set('lost', 'This may not have got through. Trying again is safe: it counts only once.');
+       return false;
+     }
+   }
+   return {
+     get state() { return state; }, get why() { return why; },
+-    async start(steps) { if (state === 'busy' || state === 'lost') return false; left = [...steps]; return run(); },
++    async start(steps, looksFirst = false) { if (state === 'busy' || state === 'lost') return false; left = [...steps]; writes = left.length - (looksFirst ? 1 : 0); return run(); },
+     async again() { return state === 'lost' ? run() : false; },
+   };
+ }
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/sheets/give.ts b/parent/src/sheets/give.ts
+--- a/parent/src/sheets/give.ts	2026-12-22
++++ b/parent/src/sheets/give.ts	2026-12-23
+@@ -11,7 +11,7 @@
+ 
+ /** More fun today. If it will not fit before fun shuts, says so and offers to move that too. */
+ export function giveSheet(host: Host, childId: string, given: { minutes?: number; /** Answers this ask instead of pressing. */ askId?: string } = {}): Sheet {
+-  const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'This has been answered already. Nothing was added.' : null));
++  const sender = senderFor(host, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was added.` : null));
+   let chosen = given.minutes ?? 15;
+   let later = false;
+   let checking = false;
+@@ -44,7 +44,7 @@
+           tight && !(later && mayMove) && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
+           fun.now === 'stopped' && `Fun is stopped until ${clockAt(fun.stop!.until, zone)}. This does not start it again.`)}
+         <p class="soft">Only for today. Homework never uses it.</p>
+-        ${control.laptops.some((l) => !l.canObey) && html`<p class="soft">A laptop that is too old will not hear this.</p>`}`;
++        ${control.laptops.some((l) => !l.canObey) && html`<p class="soft">A laptop that still has the older Leftajar will not hear this.</p>`}`;
+     },
+     main: () => (look() ? { off: checking, words: checking ? 'Sending' : `Give ${minutesOf(chosen)}${later && look()!.mayMove ? ', until ' + clockAt(look()!.needed, host.timeZone()) : ''}` } : null),
+     tap: (what, value) => { if (what === 'minutes') chosen = Number(value); else later = value === 'yes'; },
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/sheets/limits.ts b/parent/src/sheets/limits.ts
+--- a/parent/src/sheets/limits.ts	2026-12-22
++++ b/parent/src/sheets/limits.ts	2026-12-23
+@@ -10,6 +10,12 @@
+ type Night = keyof RulesDraft['nights'];
+ const dayNames: Record<DayType, string> = { school: 'School days', weekend: 'Weekends', holiday: 'Holidays' };
+ const at = (type: DayType) => `On ${dayNames[type].toLowerCase()}`;
++/** Which box, by its key: it may be one for other days, and out of sight. */
++const placeOf = (key: string): string => {
++  const [what, which] = key.split('-') as [string, string];
++  if (what === 'opens') return `"${at(which as DayType)}, fun opens at"`;
++  return `"${what === 'closes' ? 'Fun shuts' : 'Homework at night'}, ${which === 'beforeSchool' ? 'before a school day' : 'any other night'}"`;
++};
+ const shutsAtFirst = { beforeSchool: '20:00', other: '20:30' } as const;
+ 
+ /**
+@@ -35,7 +41,8 @@
+   const time = (key: string, label: string, value: string): Html => html`<div data-key="${key}">${field(key, label, wrongTimes.get(key) ?? value, { type: 'time' })}</div>`;
+ 
+   function problem(): string | null {
+-    if (wrongTimes.size > 0) return 'One of the times is missing or not between 04:00 and 23:59.';
++    const [first] = wrongTimes.keys();
++    if (first !== undefined) return `${placeOf(first)} needs a time from 04:00 to 23:59.`;
+     const read = RulesDraft.safeParse(draft());
+     return read.success ? problemWith(read.data) : read.error.issues[0]!.message + '.';
+   }
+@@ -73,7 +80,7 @@
+         <div class="ask-row"><h3>The child's two buttons</h3><p class="soft">${trustWords(rules)}</p></div>
+         ${stepper('trust', 'Free minutes a day', minutesOf(rules.trustMinutes), rules.trustMinutes > 0, rules.trustMinutes < 120)}
+         ${chips('past', 'When they are gone, "For school"', [{ value: 'stays-free', words: 'Stays free' }, { value: 'uses-fun', words: 'Uses fun time' }], rules.schoolPastTrust)}
+-        ${chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: 'Up to half a day' }], rules.mayTakeMinutes ? 'yes' : 'no')}
++        ${chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: "Up to half a day's fun" }], rules.mayTakeMinutes ? 'yes' : 'no')}
+         ${chips('unlisted', 'A site on no list', [{ value: 'either', words: 'The child says' }, { value: 'just-play', words: 'Is fun' }, { value: 'ask', words: 'Ask first' }], rules.unlisted)}
+         <p class="soft">${unlistedWords[rules.unlisted]}</p>
+         ${holidays(rules)}
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/sheets/open-site.ts b/parent/src/sheets/open-site.ts
+--- a/parent/src/sheets/open-site.ts	2026-12-22
++++ b/parent/src/sheets/open-site.ts	2026-12-23
+@@ -14,7 +14,7 @@
+ 
+ /** Open a site for a while or for always. With an ask, this is the answer to it. */
+ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { kind: 'site' }> | null = null): Sheet {
+-  const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? 'This has been answered already. Nothing was changed.' : 'The rules were changed a moment ago. Look again, then press once more.'));
++  const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? `${e.message}. Nothing was changed.` : 'The rules were changed a moment ago. Look again, then press once more.'));
+   // One page asked for is not a wish for the whole site, so start with the narrowest.
+   const picker = createPicker(ask?.url ?? '', true);
+   let as: OpenAs | null = null;
+@@ -69,7 +69,7 @@
+ 
+ /** A no, with a line for the child if there is one to give. */
+ export function sayNoSheet(host: Host, childId: string, ask: Ask): Sheet {
+-  const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null));
++  const sender = senderFor(host, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was changed.` : null));
+   let note = '';
+   const quick = ['Not today', 'After tea', 'Come and talk to me'];
+   return {
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/sheets/session.ts b/parent/src/sheets/session.ts
+--- a/parent/src/sheets/session.ts	2026-12-22
++++ b/parent/src/sheets/session.ts	2026-12-23
+@@ -97,7 +97,7 @@
+       return html`<div class="film reel" tabindex="-1">${inside.map((s) => html`<button type="button" class="frame" data-key="${s.key}" data-tap="look" data-value="${s.key}" aria-label="${clockAt(iso(s.from), zone)}, ${s.main.page.title}">${picture(s.main.picture.id, s.main.picture.hasSmall ? 'small' : 'full')}<time>${clockAt(iso(s.from), zone)}</time></button>`)}</div>
+         <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone)}</li>`)}${claims.length === 0 && html`<li>${host.child(childId).name} did not mark this.</li>`}
+           <li>${countedLine(countedAs(notes, span()))}</li>${answerLines(notes, span(), zone).map((l) => html`<li>${l}</li>`)}</ul>
+-        ${suggestion && suggested(suggestion)}
++        ${suggestion?.says === 'school' && suggested(suggestion)}
+         ${parts().length > 1 && chips('part', 'Which part?', parts(), `${from}/${to}`)}
+         <div class="nudges">${nudge('from', 'From', from)}${nudge('to', 'To', to)}</div>
+         ${chips('says', 'You say it was', [{ value: 'school', words: 'School' }, { value: 'own-interest', words: 'Own interest' }, { value: 'not-sure', words: 'Not sure' }], says)}
+@@ -159,6 +159,5 @@
+ 
+ /** Under the pictures, as a guess with its reasons. It fills nothing in. */
+ function suggested(s: Suggestion): Html {
+-  const words = { school: 'This may be school.', 'own-interest': 'This may be their own interest.', 'changed-part-way': 'This may have changed part way.', 'cannot-tell': 'The computer cannot tell.' }[s.says];
+-  return html`<div class="guess"><p><b>${words}</b> Only a guess, from page names.</p>${s.reasons.length > 0 ? html`<ul>${s.reasons.map((r) => html`<li>${r.text}</li>`)}</ul>` : html`<p>${s.because}</p>`}</div>`;
++  return html`<div class="guess"><p><b>This may be school.</b> Only a guess, from page names.</p><ul>${s.reasons.map((r) => html`<li>${r.text}</li>`)}</ul></div>`;
+ }
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/src/told.ts b/parent/src/told.ts
+--- a/parent/src/told.ts	2026-12-22
++++ b/parent/src/told.ts	2026-12-23
+@@ -17,11 +17,10 @@
+   ...answersIn(notes, span).map((a) => `${a.by} said ${{ school: 'school', 'own-interest': 'own interest', 'not-sure': 'not sure' }[a.says]} at ${clockAt(a.at, timeZone)}, for ${clockAt(a.from, timeZone)} to ${clockAt(a.to, timeZone)}.`),
+   ...correctionsIn(notes, span).map((c) => (c.way === 'give-back' ? `${c.by} gave ${minutesOf(c.minutes)} back.` : `${c.by} took ${minutesOf(c.minutes)} off.`)),
+ ];
+-const guessWords = { school: 'this may be school', 'own-interest': 'this may be own interest', 'changed-part-way': 'this may have changed part way', 'cannot-tell': '' };
+ /** Goes under a strip. `who` is "Juniper", or "You" on the child's own page. */
+ export function drawTold(notes: DayNotes, span: Span, who: string, timeZone: string, button: Html | false): Html {
+-  const guess = notes.suggestions.find((g) => g.deviceId === span.deviceId && Date.parse(g.from) < Date.parse(span.to) && Date.parse(g.to) > Date.parse(span.from) && g.says !== 'cannot-tell');
++  const guess = notes.suggestions.find((g) => g.deviceId === span.deviceId && Date.parse(g.from) < Date.parse(span.to) && Date.parse(g.to) > Date.parse(span.from) && g.says === 'school');
+   const lines = [...claimsIn(notes, span).map((c) => claimLine(c, who, timeZone)), countedLine(countedAs(notes, span)), ...answerLines(notes, span, timeZone),
+-    ...(guess ? [`Only a guess, from page names: ${guessWords[guess.says]}.`] : [])];
++    ...(guess ? ['Only a guess, from page names: this may be school.'] : [])];
+   return html`<div class="told-under"><div>${lines.map((l) => html`<p>${l}</p>`)}</div>${button}</div>`;
+ }
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/test/control-browser.ts b/parent/test/control-browser.ts
+--- a/parent/test/control-browser.ts	2026-12-22
++++ b/parent/test/control-browser.ts	2026-12-23
+@@ -234,7 +234,7 @@
+   await sheet(page).getByRole('button', { name: 'After tea' }).click();
+   home.kids['rowan']!.asks[0]!.answer = { askId: 'ask-time', says: 'yes', note: null, by: 'Sam', at: '2026-12-22T16:42:00Z' };
+   await sheet(page).getByRole('button', { name: 'Say no', exact: true }).click();
+-  await sheet(page).getByText('This has been answered already. Nothing was changed.').waitFor();
++  await sheet(page).getByText('Sam has already said yes. Nothing was changed.').waitFor();
+   assert.equal(home.kids['rowan']!.asks[0]!.answer.by, 'Sam');
+   await sheet(page).getByRole('button', { name: 'Close' }).click();
+   await button(page, 'Say no to Rowan').click();
+@@ -271,7 +271,7 @@
+   await button(page, 'More: On school days, fun for').click();
+   await sheet(page).getByLabel('On school days, fun opens at').fill('16:00');
+   await sheet(page).getByLabel('Before a school day').fill('');
+-  await sheet(page).getByText(/One of the times is missing/).waitFor();
++  await sheet(page).getByText('"Fun shuts, before a school day" needs a time from 04:00 to 23:59.').waitFor();
+   await sheet(page).getByLabel('Before a school day').fill('18:45');
+   await sheet(page).getByRole('button', { name: 'Close' }).click();
+   // Meanwhile.
+@@ -396,8 +396,8 @@
+ });
+ await check('a laptop too old to obey is never called waiting', { before: (h) => { h.overview.children[1]!.laptops[0]!.version = '0.1.0'; } }, async (page) => {
+   await button(page, 'Give Rowan 15 min').click();
+-  await changed(page).getByText('not done, this laptop is too old. It must update first').waitFor();
+-  await card(page, 'Rowan').getByText(/too old to count or stop anything/).waitFor();
++  await changed(page).getByText('not done, this laptop still has the older Leftajar').waitFor();
++  await card(page, 'Rowan').getByText(/still has the older Leftajar, which takes pictures/).waitFor();
+   assert.equal(await page.getByText('waiting for').count(), 0);
+   await shot(page, 'too-old');
+   await audit(page);
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/test/control-household.ts b/parent/test/control-household.ts
+--- a/parent/test/control-household.ts	2026-12-22
++++ b/parent/test/control-household.ts	2026-12-23
+@@ -105,7 +105,7 @@
+       const child = Object.values(kids).find((k) => k.asks.some((a) => a.ask.id === askId));
+       const asked = child?.asks.find((a) => a.ask.id === askId);
+       if (!child || !asked) throw new ApiError('not-found', 'No such ask');
+-      if (asked.answer) throw new ApiError('conflict', 'Already answered');
++      if (asked.answer) throw new ApiError('conflict', `${asked.answer.by} has already said ${asked.answer.says}`);
+       const by = { by: caller.name, at: now };
+       if (given) push(child, { id: 'for-' + askId, ...by, what: { kind: 'give', day, minutes: given } });
+       if (open?.until) push(child, { id: 'for-' + askId, ...by, what: { kind: 'open-site', site: open.site, as: open.as, from: now, to: open.until } });
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/test/mended-browser.ts b/parent/test/mended-browser.ts
+--- a/parent/test/mended-browser.ts	2026-12-22
++++ b/parent/test/mended-browser.ts	2026-12-23
+@@ -297,7 +297,7 @@
+   const askId = await askTime(h); const p = await h.open('Alex');
+   await p.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: /Another amount/ }).click();
+   await h.sam('answerAsk', { askId, says: 'no', note: null, minutes: null, open: null });
+-  await sheet(p).locator('button[type=submit]').click(); await sheet(p).getByText(/answered already/).waitFor();
++  await sheet(p).locator('button[type=submit]').click(); await sheet(p).getByText('Sam has already said no. Nothing was added.').waitFor();
+   assert.equal((await h.control()).orders.length, 0);
+ });
+ await browser.close();
+diff --color -ruN -x node_modules -x dist -x out -x build -x *.log -x .git a/parent/test/sender.test.ts b/parent/test/sender.test.ts
+--- a/parent/test/sender.test.ts	2026-12-22
++++ b/parent/test/sender.test.ts	2026-12-23
+@@ -27,6 +27,23 @@
+   expect(sent).toEqual(['answer', 'correct', 'correct']);
+   expect(sender.state).toBe('idle');
+ });
++test('a refusal part of the way says that part went through, and never that nothing did', async () => {
++  const sender = createSender(() => undefined, () => undefined, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was added.` : null));
++  await sender.start([async () => undefined, async () => { throw new ApiError('conflict', 'Sam has already said no'); }]);
++  expect([sender.state, sender.why]).toEqual(['refused', 'Part of this went through, so look before you press again. Sam has already said no.']);
++  await sender.start([async () => { throw new ApiError('bad-request', 'That day is over'); }]);
++  expect(sender.why).toBe('Home would not do this: That day is over');
++});
++test('a first step that only looks is not a part that went through', async () => {
++  const sender = make();
++  await sender.start([async () => undefined, async () => { throw new ApiError('bad-request', 'That day is over'); }], true);
++  expect(sender.why).toBe('Home would not do this: That day is over');
++});
++test('a lost reply says that trying again is safe', async () => {
++  const sender = make();
++  await sender.start([async () => { throw new Error('no reply'); }]);
++  expect(sender.why).toBe('This may not have got through. Trying again is safe: it counts only once.');
++});
+ test('a refusal did nothing, so another choice may be made', async () => {
+   const sender = make();
+   await sender.start([async () => { throw new ApiError('conflict', 'Somebody else was first'); }]);

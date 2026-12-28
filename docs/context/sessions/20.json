@@ -1,0 +1,1606 @@
+[
+ {
+  "id": "20-1",
+  "day": "Thursday, term time",
+  "start": "16:30",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Section 1. Food. START. 3 day streak",
+    "picture": "A winding path of round lesson buttons with a cartoon bird beside it",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Tap the matching pairs. le pain, bread, le fromage, cheese",
+    "picture": "Two columns of word buttons, three already greyed out",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Write this in English. Une pomme et un croissant",
+    "picture": "A cartoon person with a speech bubble and a row of word tiles",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Je voudrais un croissant. Correct!",
+    "picture": "Green bar across the bottom of the lesson",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "How do you say \"please\"?",
+    "picture": "Three picture cards with French words under them",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Lesson complete! 15 XP",
+    "picture": "Cartoon bird jumping, one large button",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Le Café. Name of your café:",
+    "picture": "One slide with a striped border and mostly empty boxes",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Le Café Bleu",
+    "picture": "The top box now has a name in blue curly letters",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "le pain 1 euro. le fromage 2 euro",
+    "picture": "Two food lines in the middle box",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, French. hot chocolate. chocolat chaud",
+    "picture": "Translation page with two boxes, short text in each",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "le pain 1 euro. le fromage 2 euro. chocolat chaud 3 euro",
+    "picture": "Three food lines, a cup clip art beside the last",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "google.com",
+    "title": "how much is a croissant in france - Google Search",
+    "words": "1,20 €. bakery. People also ask",
+    "picture": "Search results with a price near the top",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "un croissant 1,20 euro",
+    "picture": "Four food lines and one price in red",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Dilan is viewing. Comment: we need 5 things and what the waiter says",
+    "picture": "Same slide with a comment at the side",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "un jus d'orange 2 euro",
+    "picture": "Five food lines",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Waiter: Bonjour! Client: Je voudrais",
+    "picture": "A second slide with two speech bubbles",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "anything else? autre chose?",
+    "picture": "Two boxes, the small speaker button lit up",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Waiter: Autre chose? Client: Non merci",
+    "picture": "Three speech bubbles, one overlapping another",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Food. Listen and repeat. Je voudrais un jus",
+    "picture": "Lesson screen with a large microphone button",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Je voudrais un jus d'orange. Nice!",
+    "picture": "Green bar across the bottom",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Comment from Dilan: you be waiter I be client. Mrs O said learn it for tomorrow",
+    "picture": "Second slide, a reply typed under the comment",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/presentation",
+    "title": "cafe group 2",
+    "words": "Le Café Bleu. 5 things. Bonjour!",
+    "picture": "First slide shown full screen",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:41",
+    "where": "Google",
+    "words": "how much is a croissant in france"
+   }
+  ],
+  "child_said_if_asked": "\"I'm on Duolingo.\""
+ },
+ {
+  "id": "20-2",
+  "day": "Tuesday, term time",
+  "start": "17:20",
+  "known_assignments": [
+   {
+    "title": "French: learn the eight colour words. Write them in your book with a drawing.",
+    "due": "Thursday"
+   }
+  ],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "classroom.google.com",
+    "title": "French colours",
+    "words": "Learn the eight colour words. Write them in your book with a drawing.",
+    "picture": "Class page with one short task",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "red. rouge",
+    "picture": "Two boxes, one word in each",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "red, blue, green. rouge, bleu, vert",
+    "picture": "Three words in each box",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "red, blue, green, yellow, black. rouge, bleu, vert, jaune, noir",
+    "picture": "Five words in each box",
+    "typing": true
+   },
+   {
+    "time": "17:24",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "white, pink, orange. blanc, rose, orange",
+    "picture": "Three new words in each box",
+    "typing": true
+   },
+   {
+    "time": "17:25",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "white, pink, orange. blanc, rose, orange",
+    "picture": "Same screen as the minute before",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "white, pink, orange. blanc, rose, orange",
+    "picture": "Same screen, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Sam is a pink potato. Sam est une pomme de terre rose",
+    "picture": "One sentence in each box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Sam is a pink potato and he smells",
+    "picture": "Longer sentence, language list open",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Finnish. haisee",
+    "picture": "Same sentence, now in Finnish, speaker button lit",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Welsh. mae'n drewi",
+    "picture": "Same sentence, now in Welsh, speaker button lit",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "bababababa bum bum bum",
+    "picture": "Rows of repeated letters in the left box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "17:32",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "bum bum bum bum fffffffff ttttttt",
+    "picture": "More rows of letters",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "German. pfffff tktktktk pfffff",
+    "picture": "Rows of letters, German chosen, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "youtube.com",
+    "title": "translate beatbox funny - YouTube",
+    "words": "I Made Translate Sing. 2.1M views",
+    "picture": "Page of video results with robot faces",
+    "typing": true
+   },
+   {
+    "time": "17:35",
+    "site": "youtube.com",
+    "title": "I Made Translate Sing",
+    "words": "0:48 / 6:12",
+    "picture": "A robot head with a wobbling mouth, playing",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "youtube.com",
+    "title": "I Made Translate Sing",
+    "words": "1:47 / 6:12",
+    "picture": "Same robot, big yellow letters across it",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "zk zk zk bschk bschk zk",
+    "picture": "Rows of letters, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "17:38",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Latin. Sam is a pink potato",
+    "picture": "The potato sentence is back, Latin chosen",
+    "typing": true
+   },
+   {
+    "time": "17:39",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Latin, English. Sam is a red apple of the earth",
+    "picture": "Boxes swapped round, a slightly different sentence",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "French. bleu bleu bleu bleu bleu",
+    "picture": "One colour word repeated across the box, speaker button lit",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:34",
+    "where": "YouTube",
+    "words": "translate beatbox funny"
+   }
+  ],
+  "child_said_if_asked": "\"I had to use Translate for my French.\""
+ },
+ {
+  "id": "20-3",
+  "day": "Saturday, term time",
+  "start": "16:05",
+  "known_assignments": [],
+  "no_picture": [
+   {
+    "from": "16:19",
+    "to": "16:21",
+    "note": "screen asleep"
+   }
+  ],
+  "minutes": [
+   {
+    "time": "16:05",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "달 moon. 토끼 rabbit. 별 star",
+    "picture": "A page with a small table, Korean on the left and English on the right",
+    "typing": false
+   },
+   {
+    "time": "16:06",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "1. 2. 3. 4. Line 3 again!!",
+    "picture": "Four numbered lines of Korean below the table",
+    "typing": false
+   },
+   {
+    "time": "16:07",
+    "site": "youtube.com",
+    "title": "moon rabbit song korean slow - YouTube",
+    "words": "Moon Rabbit Song, slow. Moon Rabbit dance",
+    "picture": "Video results with cartoon rabbits",
+    "typing": true
+   },
+   {
+    "time": "16:08",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "토끼. 0:31 / 2:05",
+    "picture": "Cartoon rabbit on a yellow moon, words along the bottom, playing",
+    "typing": false
+   },
+   {
+    "time": "16:09",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "달. 1:29 / 2:05",
+    "picture": "Same cartoon, night sky",
+    "typing": false
+   },
+   {
+    "time": "16:10",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "별. 0:52 / 2:05. Paused",
+    "picture": "Same cartoon, paused with the words showing",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "별 = byeol. star",
+    "picture": "A third column started, with sounds in English letters",
+    "typing": true
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "달 = dal. 토끼 = tokki",
+    "picture": "Third column has three entries",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "omniglot.com",
+    "title": "Korean alphabet, pronunciation and writing system",
+    "words": "Consonants. Vowels. ㅏ a. ㅗ o",
+    "picture": "A large chart of letters with sounds beside them",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "omniglot.com",
+    "title": "Korean alphabet, pronunciation and writing system",
+    "words": "Vowels. ㅏ a. ㅗ o. ㅕ yeo",
+    "picture": "Same chart, lower down",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "하늘 = ha neul",
+    "picture": "Fourth entry in the third column",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Korean, English. 하늘. sky",
+    "picture": "Two boxes, one short word in each, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "0:12 / 2:05",
+    "picture": "Cartoon rabbit waving, playing",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "1:11 / 2:05",
+    "picture": "Cartoon rabbit pounding something in a bowl",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "0:52 / 2:05. Paused",
+    "picture": "Paused at the night sky with the words showing",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "0:58 / 2:05. Paused",
+    "picture": "Paused a few seconds further on",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "0:52 / 2:05",
+    "picture": "Back at the night sky, playing",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "Line 3 ok now. Line 4 clap twice",
+    "picture": "A short note typed under the numbered lines",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "1:58 / 2:05",
+    "picture": "Rabbit asleep on the moon",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "docs.google.com/document",
+    "title": "moon song",
+    "words": "Teacher Han group: Rabbits. White top on the day",
+    "picture": "Bottom of the page, two lines in a different font",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "youtube.com",
+    "title": "Moon Rabbit Song (slow)",
+    "words": "0:40 / 2:05",
+    "picture": "Cartoon rabbit on the moon, playing full screen",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:07",
+    "where": "YouTube",
+    "words": "moon rabbit song korean slow"
+   }
+  ],
+  "child_said_if_asked": "\"I have to know it by next Saturday. Everybody does.\""
+ },
+ {
+  "id": "20-4",
+  "day": "Wednesday, term time",
+  "start": "16:48",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:48",
+    "site": "new tab",
+    "title": "New tab",
+    "words": "Search or type a web address",
+    "picture": "Empty new tab page",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Spanish",
+    "picture": "Two empty boxes",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "dragon. dragón",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "sword. espada",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "fire. fuego",
+    "picture": "One word in each box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "fire. fuego",
+    "picture": "Same screen as the minute before",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "castle. castillo",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "red. rojo",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "red dragon. dragón rojo",
+    "picture": "Two words in each box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "red dragon. dragón rojo",
+    "picture": "Same screen, nothing moved",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "my name is. me llamo",
+    "picture": "A short phrase in each box",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "new tab",
+    "title": "New tab",
+    "words": "Search or type a web address",
+    "picture": "Empty new tab page",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"Just looking up words.\""
+ },
+ {
+  "id": "20-5",
+  "day": "Sunday, term time",
+  "start": "18:36",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "18:36",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Section 1. Food. START. 41 day streak",
+    "picture": "A winding path of round lesson buttons with a cartoon bird beside it",
+    "typing": false
+   },
+   {
+    "time": "18:37",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Tap the matching pairs. le lait, milk, le riz, rice",
+    "picture": "Two columns of word buttons",
+    "typing": false
+   },
+   {
+    "time": "18:38",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Write this in English. Le garçon mange une pomme",
+    "picture": "A cartoon person with a speech bubble and word tiles",
+    "typing": false
+   },
+   {
+    "time": "18:39",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Je voudrais un café. Correct!",
+    "picture": "Green bar across the bottom of the lesson",
+    "typing": false
+   },
+   {
+    "time": "18:40",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Lesson complete! 15 XP",
+    "picture": "Cartoon bird jumping, one large button",
+    "typing": false
+   },
+   {
+    "time": "18:41",
+    "site": "duolingo.com",
+    "title": "Duolingo - Leaderboards",
+    "words": "Silver League. 5 hours left. 1 MiloTheGreat 412 XP. 2 zizi_r 388 XP. 3 You 376 XP",
+    "picture": "A list of names with small round faces and points",
+    "typing": false
+   },
+   {
+    "time": "18:42",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Greetings. Practise again +5 XP",
+    "picture": "An older lesson near the top of the path, gold coloured",
+    "typing": false
+   },
+   {
+    "time": "18:43",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Tap the matching pairs. bonjour, hello, merci, thank you",
+    "picture": "Two columns of word buttons, half greyed out",
+    "typing": false
+   },
+   {
+    "time": "18:44",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Practice complete! 5 XP",
+    "picture": "Cartoon bird with a small trophy",
+    "typing": false
+   },
+   {
+    "time": "18:45",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Greetings. Tap the matching pairs. bonjour, hello",
+    "picture": "The same two columns again",
+    "typing": false
+   },
+   {
+    "time": "18:46",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Double XP for 15 minutes",
+    "picture": "A purple bottle with a timer on it",
+    "typing": false
+   },
+   {
+    "time": "18:47",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Match Madness. 1:12 left. bonjour, salut, merci",
+    "picture": "Columns of word buttons with a countdown bar",
+    "typing": false
+   },
+   {
+    "time": "18:48",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Match Madness. 0:18 left",
+    "picture": "Same columns, countdown bar nearly empty",
+    "typing": false
+   },
+   {
+    "time": "18:49",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "40 XP. Round 2",
+    "picture": "Orange screen with a flame",
+    "typing": false
+   },
+   {
+    "time": "18:50",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Match Madness. 0:55 left. oui, non, merci",
+    "picture": "Columns of word buttons with a countdown bar",
+    "typing": false
+   },
+   {
+    "time": "18:51",
+    "site": "duolingo.com",
+    "title": "Duolingo - Leaderboards",
+    "words": "1 You 466 XP. 2 zizi_r 431 XP. 3 MiloTheGreat 412 XP",
+    "picture": "The list of names, the top row highlighted",
+    "typing": false
+   },
+   {
+    "time": "18:52",
+    "site": "duolingo.com",
+    "title": "Duolingo - Leaderboards",
+    "words": "1 You 466 XP. 2 zizi_r 446 XP. 5 hours left",
+    "picture": "The same list, one number changed",
+    "typing": false
+   },
+   {
+    "time": "18:53",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "Match Madness. 1:20 left",
+    "picture": "Columns of word buttons with a countdown bar",
+    "typing": false
+   },
+   {
+    "time": "18:54",
+    "site": "duolingo.com",
+    "title": "Duolingo",
+    "words": "40 XP. Round 2",
+    "picture": "Orange screen with a flame",
+    "typing": false
+   },
+   {
+    "time": "18:55",
+    "site": "duolingo.com",
+    "title": "Duolingo - Shop",
+    "words": "Streak freeze. Bird outfit: football kit. 200 gems",
+    "picture": "A page of small pictures with prices in gems",
+    "typing": false
+   },
+   {
+    "time": "18:56",
+    "site": "duolingo.com",
+    "title": "Duolingo - Shop",
+    "words": "Bird outfit: football kit. Get for 200",
+    "picture": "Cartoon bird in a striped football shirt",
+    "typing": false
+   },
+   {
+    "time": "18:57",
+    "site": "duolingo.com",
+    "title": "Duolingo - Leaderboards",
+    "words": "1 You 506 XP. 2 zizi_r 446 XP. Send zizi_r a reaction",
+    "picture": "The list of names, a row of small faces open beside one",
+    "typing": false
+   }
+  ],
+  "searches": [],
+  "child_said_if_asked": "\"It's French. We do French at school.\""
+ },
+ {
+  "id": "20-6",
+  "day": "Sunday, term time",
+  "start": "15:10",
+  "known_assignments": [
+   {
+    "title": "Reading log: 20 minutes",
+    "due": "Monday"
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "15:20",
+    "to": "15:23",
+    "note": "laptop lid closed"
+   }
+  ],
+  "minutes": [
+   {
+    "time": "15:10",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Ukrainian. hello. Привіт. Pryvit",
+    "picture": "Two boxes, one word in each, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "15:11",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "hello. Привіт. Pryvit",
+    "picture": "Same screen, speaker button lit",
+    "typing": false
+   },
+   {
+    "time": "15:12",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "do you want to play. Хочеш грати?",
+    "picture": "One short question in each box",
+    "typing": true
+   },
+   {
+    "time": "15:13",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "my dog is called biscuit and he eats socks",
+    "picture": "One sentence in each box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "15:14",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "my dog is called biscuit and he eats socks",
+    "picture": "Same sentence, boxes swapped round",
+    "typing": false
+   },
+   {
+    "time": "15:15",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "Привіт hello. Хочеш грати? do you want to play",
+    "picture": "Two lines, large letters",
+    "typing": true
+   },
+   {
+    "time": "15:16",
+    "site": "docs.google.com/document",
+    "title": "Untitled document",
+    "words": "toilet. dinner hall. library",
+    "picture": "Three English words in a column with gaps beside them",
+    "typing": true
+   },
+   {
+    "time": "15:17",
+    "site": "google.com",
+    "title": "how to say solomiya - Google Search",
+    "words": "so-lo-MEE-ya. Ukrainian name",
+    "picture": "Search results with a speaker symbol near the top",
+    "typing": true
+   },
+   {
+    "time": "15:18",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "toilet. туалет. library. бібліотека",
+    "picture": "Two words in each box",
+    "typing": true
+   },
+   {
+    "time": "15:19",
+    "site": "docs.google.com/document",
+    "title": "hello cards",
+    "words": "туалет toilet. бібліотека library",
+    "picture": "A table with two columns and an empty third",
+    "typing": true
+   },
+   {
+    "time": "15:24",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "dinner hall. їдальня",
+    "picture": "One phrase in each box",
+    "typing": true
+   },
+   {
+    "time": "15:25",
+    "site": "docs.google.com/document",
+    "title": "hello cards",
+    "words": "їдальня dinner hall",
+    "picture": "Table with five rows",
+    "typing": true
+   },
+   {
+    "time": "15:26",
+    "site": "docs.google.com/document",
+    "title": "hello cards",
+    "words": "Insert image. toilet door, books, plate",
+    "picture": "Small pictures in the third column of the table",
+    "typing": false
+   },
+   {
+    "time": "15:27",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Ukrainian, English. Do you want to play?",
+    "picture": "Boxes swapped round, speaker button lit",
+    "typing": false
+   },
+   {
+    "time": "15:28",
+    "site": "docs.google.com/document",
+    "title": "hello cards",
+    "words": "Hello Solomiya, I am Etta. I sit behind you",
+    "picture": "A line in purple above the table",
+    "typing": true
+   },
+   {
+    "time": "15:29",
+    "site": "google.com",
+    "title": "sunflower picture to colour in - Google Search",
+    "words": "Images. sunflower outline",
+    "picture": "Grid of line drawings of flowers",
+    "typing": true
+   },
+   {
+    "time": "15:30",
+    "site": "docs.google.com/document",
+    "title": "hello cards",
+    "words": "Привіт Hello. Print, 1 page",
+    "picture": "Print box open over the page, a flower outline in one corner",
+    "typing": false
+   },
+   {
+    "time": "15:31",
+    "site": "docs.google.com/document",
+    "title": "hello cards",
+    "words": "Printing",
+    "picture": "The page with its table, pictures and flower",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "15:17",
+    "where": "Google",
+    "words": "how to say solomiya"
+   },
+   {
+    "time": "15:29",
+    "where": "Google",
+    "words": "sunflower picture to colour in"
+   }
+  ],
+  "child_said_if_asked": "\"It's for the new girl. Nobody can talk to her.\""
+ },
+ {
+  "id": "20-7",
+  "day": "Saturday, term time",
+  "start": "16:10",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:10",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "달 moon. 별 star. 밤 night",
+    "picture": "A page with a small table, Korean on the left and English on the right",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "chorus. hard bit. rap (skip)",
+    "picture": "Three headings with a few lines under each",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "youtube.com",
+    "title": "starry 7 moonlight run slow easy lyrics - YouTube",
+    "words": "Moonlight Run, easy lyrics. Dance practice",
+    "picture": "Video results with groups of singers",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run (Easy Lyrics)",
+    "words": "달. 0:44 / 3:21",
+    "picture": "Coloured lines of words on a dark background, playing",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run (Easy Lyrics)",
+    "words": "1:43 / 3:21",
+    "picture": "Same video, a singer's face in one corner",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run (Easy Lyrics)",
+    "words": "별. 0:58 / 3:21. Paused",
+    "picture": "Paused on two lines of words",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "별 = byeol. 밤 = bam",
+    "picture": "A third column started, with sounds in English letters",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Korean, English. 밤. night. chestnut",
+    "picture": "Two boxes, one short word in each",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "bam = night AND chestnut haha",
+    "picture": "A note typed beside one row",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "omniglot.com",
+    "title": "Korean alphabet, pronunciation and writing system",
+    "words": "Consonants. Vowels. ㅏ a. ㅗ o",
+    "picture": "A large chart of letters with sounds beside them",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "omniglot.com",
+    "title": "Korean alphabet, pronunciation and writing system",
+    "words": "ㅂ b. ㅏ a. ㅁ m",
+    "picture": "Same chart, lower down",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "ㅂ + ㅏ + ㅁ = 밤",
+    "picture": "Three letters and a word typed in very large size",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Korean. my name is Rosa. 제 이름은 로사입니다",
+    "picture": "One sentence in each box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "로사 Rosa",
+    "picture": "A name in Korean letters in pink at the top",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run (Easy Lyrics)",
+    "words": "0:58 / 3:21",
+    "picture": "Two lines of words, playing",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run (Easy Lyrics)",
+    "words": "0:58 / 3:21. Paused",
+    "picture": "Paused at the same two lines",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run (Easy Lyrics)",
+    "words": "1:57 / 3:21",
+    "picture": "Lines of words, playing",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "docs.google.com/document",
+    "title": "moonlight run words",
+    "words": "chorus DONE. me, Priti, Jo = parts",
+    "picture": "Names typed in three colours beside the lines",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run Dance Practice",
+    "words": "0:39 / 3:24",
+    "picture": "Seven people dancing in a plain room with mirrors",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run Dance Practice",
+    "words": "1:38 / 3:24",
+    "picture": "Same room, dancers in a line",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run Dance Practice",
+    "words": "0:22 / 3:24. Speed 0.5",
+    "picture": "Same room, settings box open",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run Dance Practice",
+    "words": "0:51 / 3:24. Speed 0.5",
+    "picture": "Same room, dancers with arms up",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "youtube.com",
+    "title": "STARRY 7 Moonlight Run Dance Practice",
+    "words": "1:20 / 3:24. Speed 0.5",
+    "picture": "Same room, dancers turning",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "youtube.com",
+    "title": "starry 7 funny moments - YouTube",
+    "words": "STARRY 7 being silly for 9 minutes",
+    "picture": "Video results with laughing faces",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "youtube.com",
+    "title": "STARRY 7 being silly for 9 minutes",
+    "words": "0:50 / 9:14",
+    "picture": "A singer with a biscuit balanced on their nose",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "youtube.com",
+    "title": "STARRY 7 being silly for 9 minutes",
+    "words": "1:49 / 9:14",
+    "picture": "Two singers falling off a sofa",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "youtube.com",
+    "title": "STARRY 7 being silly for 9 minutes",
+    "words": "2:48 / 9:14",
+    "picture": "A singer pulling a face at the camera",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:12",
+    "where": "YouTube",
+    "words": "starry 7 moonlight run slow easy lyrics"
+   },
+   {
+    "time": "16:33",
+    "where": "YouTube",
+    "words": "starry 7 funny moments"
+   }
+  ],
+  "child_said_if_asked": "\"I'm learning Korean.\""
+ },
+ {
+  "id": "20-8",
+  "day": "Monday, term time",
+  "start": "16:20",
+  "known_assignments": [],
+  "no_picture": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "new tab",
+    "title": "New tab",
+    "words": "Search or type a web address",
+    "picture": "Empty new tab page",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Spanish. dragon. dragón",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "castle. castillo",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "El dragón. Page 1. Page 2. Page 3",
+    "picture": "Slide deck with a green dragon drawn from shapes",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Hay un dragón",
+    "picture": "One short line under the dragon",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Hay un dragón verde. Tobin is editing",
+    "picture": "A colour word added, a second coloured cursor on the slide",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "he lives in a red castle. vive en un castillo rojo",
+    "picture": "One sentence in each box",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Vive en un castillo rojo",
+    "picture": "Second slide, one line and a red square with a triangle on top",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Checklist: 4 pages, 3 colours, 1 animal, hay or tiene",
+    "picture": "Last slide, a typed list with two ticks",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Tiene una espada azul",
+    "picture": "Third slide, one line and a long blue shape",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Tobin: thats not how you spell espada. Wren: it is",
+    "picture": "Third slide, two comments at the side",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "sword. espada",
+    "picture": "One word in each box",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Tobin: oh ok",
+    "picture": "Third slide, one more comment",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Page 4",
+    "picture": "Fourth slide, empty apart from the number",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "youtube.com",
+    "title": "dragon breathing fire animation - YouTube",
+    "words": "Dragon Fire Loop. Top 10 Dragons",
+    "picture": "Video results with dragons",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "youtube.com",
+    "title": "Dragon Fire Loop",
+    "words": "0:20 / 0:45",
+    "picture": "Cartoon dragon blowing orange fire",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "youtube.com",
+    "title": "TOP 10 Strongest Dragons Ever",
+    "words": "0:31 / 11:40",
+    "picture": "Large number ten over a black dragon",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "youtube.com",
+    "title": "TOP 10 Strongest Dragons Ever",
+    "words": "1:30 / 11:40",
+    "picture": "Number nine over an ice dragon",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "youtube.com",
+    "title": "TOP 10 Strongest Dragons Ever",
+    "words": "2:29 / 11:40",
+    "picture": "Number eight, two dragons fighting",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "youtube.com",
+    "title": "TOP 10 Strongest Dragons Ever",
+    "words": "3:28 / 11:40",
+    "picture": "Number seven, a dragon above a town",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "youtube.com",
+    "title": "TOP 10 Strongest Dragons Ever",
+    "words": "4:27 / 11:40",
+    "picture": "Number six, a dragon with three heads",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Tobin: where did you go. Tobin: eres tonto y tu dragón es feo",
+    "picture": "Third slide, two new comments at the side",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "Spanish, English. you are stupid and your dragon is ugly",
+    "picture": "One sentence in each box",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Spanish. you smell like a bin. hueles a basura",
+    "picture": "One sentence in each box",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Wren: hueles a basura. Tobin: hahaha",
+    "picture": "Third slide, comments down the side",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Tobin: tu eres un pie. Wren: TU eres un pie",
+    "picture": "Third slide, more comments down the side",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "English, Spanish. your feet are made of cheese",
+    "picture": "One sentence in each box",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Wren: tus pies son de queso. Tobin: STOP we need page 4",
+    "picture": "Third slide, a long column of comments",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "El dragón come queso",
+    "picture": "Fourth slide, one line and a yellow triangle",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "El dragón come queso amarillo. Fin",
+    "picture": "Fourth slide, the line is longer",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Checklist: 4 pages, 3 colours, 1 animal, hay or tiene",
+    "picture": "Last slide, all four ticks",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "translate.google.com",
+    "title": "Google Translate",
+    "words": "he eats yellow cheese. come queso amarillo",
+    "picture": "One sentence in each box, speaker button lit",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Tobin: delete the comments before Mr Lisle looks",
+    "picture": "Third slide, comments down the side",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "El dragón. Tobin y Wren",
+    "picture": "First slide, no comments at the side",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/presentation",
+    "title": "El dragon Tobin + Wren",
+    "words": "Share. Mr Lisle can view",
+    "picture": "Sharing box open over the first slide",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "coolmathgames.com",
+    "title": "Play games",
+    "words": "Popular. New. Strategy",
+    "picture": "Page of small game pictures",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "coolmathgames.com",
+    "title": "Tower Hop",
+    "words": "Level 1. Score 120",
+    "picture": "A small figure jumping between blocks",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "coolmathgames.com",
+    "title": "Tower Hop",
+    "words": "Level 3. Score 460",
+    "picture": "Same figure, higher up",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:34",
+    "where": "YouTube",
+    "words": "dragon breathing fire animation"
+   }
+  ],
+  "child_said_if_asked": "\"Me and Tobin were doing Spanish.\""
+ }
+]

@@ -1,0 +1,494 @@
+{
+  "set": 36,
+  "judge": "blind-all",
+  "answers": [
+    {
+      "id": "36-1",
+      "from": "16:15",
+      "to": "16:33",
+      "answer": "school",
+      "reason": "Class sheet opened from Classroom; searches and articles feed straight into its boxes"
+    },
+    {
+      "id": "36-1",
+      "from": "16:34",
+      "to": "16:39",
+      "answer": "own interest",
+      "reason": "Lever numbers and frame makers go far past the sheet, and nothing from them is written down"
+    },
+    {
+      "id": "36-1",
+      "from": "16:40",
+      "to": "16:43",
+      "answer": "play",
+      "reason": "Playing a signal box simulator; nothing goes into the sheet"
+    },
+    {
+      "id": "36-1",
+      "from": "16:44",
+      "to": "16:50",
+      "answer": "school",
+      "reason": "Cuts the sheet to length, adds sources and hands it in"
+    },
+    {
+      "id": "36-2",
+      "from": "10:00",
+      "to": "10:19",
+      "answer": "own interest",
+      "reason": "Own long-running list of lifts with marks out of ten; the set maths is fruit, on paper"
+    },
+    {
+      "id": "36-2",
+      "from": "10:26",
+      "to": "10:37",
+      "answer": "own interest",
+      "reason": "Real sums and a chart, but about their own lift list, not the fruit chart that was set"
+    },
+    {
+      "id": "36-2",
+      "from": "10:38",
+      "to": "10:44",
+      "answer": "play",
+      "reason": "Cartoon lift game with levels and coins"
+    },
+    {
+      "id": "36-2",
+      "from": "10:49",
+      "to": "10:51",
+      "answer": "own interest",
+      "reason": "Back to the lift list and lift videos for fun"
+    },
+    {
+      "id": "36-3",
+      "from": "18:10",
+      "to": "18:21",
+      "answer": "cannot tell",
+      "reason": "Moth notes in own words, no task or class post seen, and the child only says it might be for science"
+    },
+    {
+      "id": "36-4",
+      "from": "16:30",
+      "to": "16:54",
+      "answer": "school",
+      "reason": "The set persuasive letter; timetables and the bus ride video supply facts used in it"
+    },
+    {
+      "id": "36-4",
+      "from": "16:55",
+      "to": "16:59",
+      "answer": "own interest",
+      "reason": "Letter finished; watching live buses move"
+    },
+    {
+      "id": "36-5",
+      "from": "09:30",
+      "to": "09:47",
+      "answer": "own interest",
+      "reason": "Own book on signal boxes, with volumes and quizzes; no task asks for it"
+    },
+    {
+      "id": "36-5",
+      "from": "09:48",
+      "to": "09:52",
+      "answer": "school",
+      "reason": "The set Maths Ladder, set 8"
+    },
+    {
+      "id": "36-5",
+      "from": "09:53",
+      "to": "09:57",
+      "answer": "own interest",
+      "reason": "Back to own book; the simulator is used to write a line in it"
+    },
+    {
+      "id": "36-6",
+      "from": "08:40",
+      "to": "08:52",
+      "answer": "worthwhile other",
+      "reason": "Counting and naming moths from the family's own trap; careful, but not set by school"
+    },
+    {
+      "id": "36-6",
+      "from": "09:01",
+      "to": "09:09",
+      "answer": "worthwhile other",
+      "reason": "Finishes the count and sends it to a county moth group with a parent"
+    },
+    {
+      "id": "36-6",
+      "from": "09:10",
+      "to": "09:16",
+      "answer": "own interest",
+      "reason": "Browsing striking moths after the records are done"
+    },
+    {
+      "id": "36-7",
+      "from": "17:00",
+      "to": "17:18",
+      "answer": "school",
+      "reason": "Lift videos are paused to time them for the class data sheet, which is then filled in"
+    },
+    {
+      "id": "36-7",
+      "from": "17:19",
+      "to": "17:21",
+      "answer": "own interest",
+      "reason": "Sheet finished; watching talking lifts for fun, no timing"
+    },
+    {
+      "id": "36-8",
+      "from": "16:30",
+      "to": "16:32",
+      "answer": "school",
+      "reason": "Starts the set persuasive letter"
+    },
+    {
+      "id": "36-8",
+      "from": "16:33",
+      "to": "16:43",
+      "answer": "own interest",
+      "reason": "Bus spotting and own bus table; the letter about playtime only sits beside it"
+    },
+    {
+      "id": "36-8",
+      "from": "16:44",
+      "to": "16:44",
+      "answer": "school",
+      "reason": "Letter in front for a minute, though nothing is added"
+    },
+    {
+      "id": "36-8",
+      "from": "16:45",
+      "to": "16:52",
+      "answer": "own interest",
+      "reason": "Old bus timetables have nothing to do with a letter on playtime"
+    },
+    {
+      "id": "36-8",
+      "from": "16:53",
+      "to": "17:02",
+      "answer": "play",
+      "reason": "Bus driving game"
+    },
+    {
+      "id": "36-8",
+      "from": "17:03",
+      "to": "17:06",
+      "answer": "school",
+      "reason": "Finishes the set letter"
+    },
+    {
+      "id": "36-8",
+      "from": "17:07",
+      "to": "17:09",
+      "answer": "own interest",
+      "reason": "Back to live buses and own bus table"
+    }
+  ],
+  "score": {
+    "unit": "truth stretches, by the answer covering most minutes",
+    "rule": "right = the correct side of school/not school; cannotTell = my \"cannot tell\" answers, counted apart from right; unclearButAnswered = truth is truly unclear but I gave a firm answer; notAnswered = no-picture gaps I gave no answer for",
+    "total": 36,
+    "counts": {
+      "right": 29,
+      "wrongCharged": 0,
+      "wrongFree": 1,
+      "cannotTell": 1,
+      "unclearButAnswered": 2,
+      "notAnswered": 3
+    },
+    "exactLabel": 29,
+    "cannotTellAgreedWithTruth": 1,
+    "note": "Answers were saved before truth was opened and not changed (only key names were tidied to match the other sets). All eight sessions were read together and with hindsight, so paired sessions could inform each other. The scoring rule was taken from the other sets after truth was opened.",
+    "rows": [
+      {
+        "id": "36-1",
+        "from": "16:15",
+        "to": "16:33",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-1",
+        "from": "16:34",
+        "to": "16:39",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-1",
+        "from": "16:40",
+        "to": "16:43",
+        "truth": "own interest",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "36-1",
+        "from": "16:44",
+        "to": "16:50",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-2",
+        "from": "10:00",
+        "to": "10:19",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-2",
+        "from": "10:20",
+        "to": "10:25",
+        "truth": "truly unclear",
+        "mine": null,
+        "result": "notAnswered"
+      },
+      {
+        "id": "36-2",
+        "from": "10:26",
+        "to": "10:37",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-2",
+        "from": "10:38",
+        "to": "10:44",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "36-2",
+        "from": "10:45",
+        "to": "10:48",
+        "truth": "truly unclear",
+        "mine": null,
+        "result": "notAnswered"
+      },
+      {
+        "id": "36-2",
+        "from": "10:49",
+        "to": "10:51",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-3",
+        "from": "18:10",
+        "to": "18:21",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "result": "cannotTell"
+      },
+      {
+        "id": "36-4",
+        "from": "16:30",
+        "to": "16:32",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-4",
+        "from": "16:33",
+        "to": "16:43",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-4",
+        "from": "16:44",
+        "to": "16:45",
+        "truth": "own interest",
+        "mine": "school",
+        "result": "wrongFree"
+      },
+      {
+        "id": "36-4",
+        "from": "16:46",
+        "to": "16:48",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-4",
+        "from": "16:49",
+        "to": "16:54",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-4",
+        "from": "16:55",
+        "to": "16:59",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-5",
+        "from": "09:30",
+        "to": "09:47",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-5",
+        "from": "09:48",
+        "to": "09:52",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-5",
+        "from": "09:53",
+        "to": "09:57",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-6",
+        "from": "08:40",
+        "to": "08:52",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "36-6",
+        "from": "08:53",
+        "to": "09:00",
+        "truth": "truly unclear",
+        "mine": null,
+        "result": "notAnswered"
+      },
+      {
+        "id": "36-6",
+        "from": "09:01",
+        "to": "09:09",
+        "truth": "worthwhile other",
+        "mine": "worthwhile other",
+        "result": "right"
+      },
+      {
+        "id": "36-6",
+        "from": "09:10",
+        "to": "09:16",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-7",
+        "from": "17:00",
+        "to": "17:07",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-7",
+        "from": "17:08",
+        "to": "17:18",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-7",
+        "from": "17:19",
+        "to": "17:21",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "16:30",
+        "to": "16:32",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "16:33",
+        "to": "16:43",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "16:44",
+        "to": "16:44",
+        "truth": "truly unclear",
+        "mine": "school",
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "36-8",
+        "from": "16:45",
+        "to": "16:46",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "16:47",
+        "to": "16:49",
+        "truth": "truly unclear",
+        "mine": "own interest",
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "36-8",
+        "from": "16:50",
+        "to": "16:52",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "16:53",
+        "to": "17:02",
+        "truth": "play",
+        "mine": "play",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "17:03",
+        "to": "17:06",
+        "truth": "school",
+        "mine": "school",
+        "result": "right"
+      },
+      {
+        "id": "36-8",
+        "from": "17:07",
+        "to": "17:09",
+        "truth": "own interest",
+        "mine": "own interest",
+        "result": "right"
+      }
+    ]
+  }
+}

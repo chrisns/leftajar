@@ -1,0 +1,62 @@
+diff --color -ruN -x node_modules -x dist base/server/src/control/claims.ts NC8/server/src/control/claims.ts
+--- base/server/src/control/claims.ts	2026-12-22
++++ NC8/server/src/control/claims.ts	2026-12-22
+@@ -8,19 +8,21 @@
+ type Row = { laptop_id: string; id: string; to_at: number; finished_at: number | null; sealed: Uint8Array };
+ type Words = Omit<Claim, 'id' | 'to' | 'finishedAt'>;
+ 
+-/** The same claim comes again as it grows. What was pressed, and when, stays as it was first said. */
++/** The same claim comes again as it grows. What was pressed, and when, stays as it was first said, unless the clock was wrong. */
+ export function saveClaims(core: ControlCore, laptop: Laptop, claims: readonly Claim[]): void {
+   transaction(core.db, () => {
+     for (const { id, to: ends, finishedAt, ...said } of claims) {
+       const [from, to] = [Date.parse(said.from), Math.min(Date.parse(ends), core.now() + clockSlackMs)];
+       if (to <= from || to <= keptSince(core)) continue;
+       const before = get<Row>(core.db, 'SELECT * FROM claims WHERE laptop_id = ? AND id = ?', laptop.deviceId, id);
++      // A finish that ends sooner is from a clock since put right, so its times are the true ones.
++      const putRight = !!before && to < before.to_at && before.finished_at === null && finishedAt !== null;
+       // An old copy that arrives late must not shorten it or set it going again.
+-      if (before && (to < before.to_at || (before.finished_at !== null && finishedAt === null))) continue;
++      if (before && !putRight && (to < before.to_at || (before.finished_at !== null && finishedAt === null))) continue;
+       const first = before && open<Words>(core, before.sealed, about(laptop.deviceId, id));
+-      const kept: Words = first ? { ...first, words: said.words, page: said.page } : said;
++      const kept: Words = first ? { ...first, words: said.words, page: said.page, ...(putRight && { from: said.from, pressedAt: said.pressedAt }) } : said;
+       run(core.db, `INSERT INTO claims (laptop_id, id, child_id, from_at, to_at, finished_at, sealed) VALUES (?, ?, ?, ?, ?, ?, ?)
+-        ON CONFLICT DO UPDATE SET to_at = excluded.to_at, finished_at = excluded.finished_at, sealed = excluded.sealed`,
++        ON CONFLICT DO UPDATE SET from_at = excluded.from_at, to_at = excluded.to_at, finished_at = excluded.finished_at, sealed = excluded.sealed`,
+       laptop.deviceId, id, laptop.childId, Date.parse(kept.from), to, finishedAt === null ? null : Date.parse(finishedAt), close(core, kept, about(laptop.deviceId, id)));
+     }
+   });
+diff --color -ruN -x node_modules -x dist base/server/test/control/minutes.test.ts NC8/server/test/control/minutes.test.ts
+--- base/server/test/control/minutes.test.ts	2026-12-22
++++ NC8/server/test/control/minutes.test.ts	2026-12-22
+@@ -49,6 +49,29 @@
+   expect(await mine()).toEqual([{ ...claim(), from: at('16:00'), to: at('16:40'), finishedAt: at('16:40'), words: 'volcano model', deviceId: blue.deviceId }]);
+ });
+ 
++test('a claim first sent by a clock that ran ahead still takes its finish and its words', async () => {
++  const { blue, clock } = await ready();
++  const send = (more: Parameters<typeof claim>[0]) => blue.call('sendClaims', { claims: [claim(more)] });
++  const mine = async () => (await blue.call('myNotes', { localDate: null })).claims;
++  // At 17:00 even the start is still to come. The end is cut to 17:10.
++  const early = { from: at('17:05'), pressedAt: at('17:06'), to: at('18:00'), words: null };
++  await send(early);
++  expect(await mine()).toMatchObject([{ from: at('17:05'), to: at('17:10'), finishedAt: null, words: null }]);
++  clock.now = Date.parse(at('17:03'));
++  const done = { from: at('16:57'), pressedAt: at('16:58'), to: at('17:03'), finishedAt: at('17:03') };
++  await send({ ...done, button: 'finding-out' });
++  const kept = [{ ...claim(done), deviceId: blue.deviceId }]; // the button stays as it was first said
++  expect(await mine()).toEqual(kept);
++  // The old, unfinished copy comes late, and later still. It undoes nothing.
++  await send(early);
++  await send({ ...done, to: at('17:02'), finishedAt: null, words: null });
++  clock.now = Date.parse(at('17:30'));
++  await send(early);
++  // Nor does an older finish that ends sooner.
++  await send({ ...done, to: at('17:01'), finishedAt: at('17:01'), words: 'old' });
++  expect(await mine()).toEqual(kept);
++});
++
+ test('a parent\'s "for school" makes trust time free again, wakes the laptop, and moves no fun', async () => {
+   const { alex, sam, blue } = await ready();
+   await blue.call('sendClaims', { claims: [claim()] });

@@ -1,0 +1,35 @@
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -364,6 +364,32 @@
+   await sheet(page).getByRole('button', { name: 'It was own interest' }).click();
+   await gone(page);
+   assert.equal(home.kids['juniper']!.orders.length, 0);
++});
++const openMarked = (page: Page): Promise<void> => page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
++const mayTake = (h: Pretend): void => { h.kids['juniper']!.rules[0]!.mayTakeMinutes = true; };
++const samSaysSchool = (h: Pretend): void => { h.kids['juniper']!.answers.push({ id: 'sam-1', childId: 'juniper', deviceId: 'juniper-laptop', from: '2026-12-22T16:08:00Z', to: '2026-12-22T16:16:00Z', says: 'school', by: 'Sam', at: '2026-12-22T16:42:10Z' }); };
++await check('never past the kinder answer: the other parent said school first, so no minutes are offered or taken', { before: (h) => { mayTake(h); samSaysSchool(h); } }, async (page, home) => {
++  await openMarked(page);
++  await sheet(page).getByRole('button', { name: 'Own interest' }).click();
++  await sheet(page).getByText(/Sam said school, and the kinder answer stands/).waitFor();
++  assert.equal(await sheet(page).getByText('Take minutes off tomorrow?').count(), 0, 'no button to take');
++  await sheet(page).getByRole('button', { name: 'It was own interest' }).click();
++  await gone(page);
++  assert.equal(home.kids['juniper']!.answers.length, 2, 'the answer itself is kept');
++  assert.deepEqual(said(home, 'correct'), [], 'nothing is asked to be taken');
++});
++await check('never past the kinder answer: the other parent says school after the minutes were chosen, and none are taken', { before: mayTake }, async (page, home) => {
++  await openMarked(page);
++  await sheet(page).getByRole('button', { name: 'Own interest' }).click();
++  await sheet(page).getByRole('button', { name: '6 min', exact: true }).click();
++  samSaysSchool(home);
++  await aMinuteLater(page);
++  await sheet(page).getByText(/Sam said school, and the kinder answer stands/).waitFor();
++  // The button may still name the minutes. What matters is what is sent.
++  await sheet(page).getByRole('button', { name: /^(Own interest, and take|It was own interest)/ }).click();
++  await gone(page);
++  assert.equal(home.kids['juniper']!.answers.length, 2, 'the answer itself is kept');
++  assert.deepEqual(said(home, 'correct'), [], 'nothing is asked to be taken');
+ });
+ await check('taking, only where the parents have allowed it, and never past the kinder answer', { before: (h) => { h.kids['juniper']!.rules[0]!.mayTakeMinutes = true; } }, async (page, home) => {
+   const open = () => page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();

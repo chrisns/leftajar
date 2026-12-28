@@ -1,0 +1,212 @@
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -258,8 +258,21 @@
+   chrome.windows.onFocusChanged.addListener((id) => { run('Window', () => used(id)); nudge(); });
+   chrome.webNavigation.onCommitted.addListener(({ tabId, frameId }) => { if (frameId === 0) pageChanged(tabId, deps.now()); nudge(); });
+   chrome.tabs.onRemoved.addListener(tabGone);
+-  chrome.tabs.onActivated.addListener(({ tabId }) => { run('Sign', () => showTab(tabId, deps.now())); nudge(); });
+-  chrome.tabs.onUpdated.addListener((tabId, change) => { if (change.status || change.url) run('Sign', () => showTab(tabId, deps.now())); });
++  /** The tabs being looked at. true: it changed meanwhile, so look once more. */
++  const signing = new Map<number, boolean>();
++  /** One look at a time for each tab: a map being dragged changes its address twenty times a second, and each look runs our script in every frame. */
++  function signSoon(tabId: number): void {
++    if (signing.has(tabId)) { signing.set(tabId, true); return; }
++    signing.set(tabId, false);
++    run('Sign', async () => {
++      try {
++        await showTab(tabId, deps.now());
++        while (signing.get(tabId)) { signing.set(tabId, false); await deps.wait(500); await showTab(tabId, deps.now()); }
++      } finally { signing.delete(tabId); }
++    });
++  }
++  chrome.tabs.onActivated.addListener(({ tabId }) => { signSoon(tabId); nudge(); });
++  chrome.tabs.onUpdated.addListener((tabId, change) => { if (change.status || change.url) signSoon(tabId); });
+   deps.pulse?.(nudge);
+   chrome.runtime.onMessage.addListener((message: JoinMessage, sender, reply: (answer: JoinReply) => void) => {
+     nudge(); // a page in use speaks to ./enforce/ three times a minute, and wakes us both
+--- /dev/null
++++ b/extension/test/enforce/cover-strikes.test.ts
+@@ -0,0 +1,75 @@
++import { afterEach, beforeEach, expect, test, vi } from 'vitest';
++import { Curtain } from '../../src/enforce/page/curtain.ts';
++import type { Typed } from '../../src/enforce/page/typed.ts';
++import type { Cover } from '../../src/enforce/messages.ts';
++
++// U58. The count of looks that find the cover gone, without a browser: only what the curtain touches is stood in for.
++const made = vi.hoisted(() => ({ frame: null as null | { isConnected: boolean } }));
++vi.mock('../../src/enforce/page/box.ts', () => {
++  const piece = () => ({ style: { cssText: '' }, parentElement: null as unknown, setAttribute() {}, removeAttribute() {}, append() {} });
++  return {
++    box: () => ({ host: piece(), root: piece() }), el: () => piece(), button: () => piece(), statusLine: piece, hardened: (css: string) => css, buttonWords: {},
++  };
++});
++const cover: Cover = { title: 'Fun is over', body: 'For today.', ask: null, buttons: [], fault: false };
++const page = { visibilityState: 'visible' };
++let lost = 0;
++let curtain: Curtain;
++
++beforeEach(() => {
++  vi.useFakeTimers();
++  lost = 0;
++  page.visibilityState = 'visible';
++  let host: unknown;
++  const dialog = () => {
++    const frame = {
++      style: { cssText: '' }, isConnected: false, setAttribute() {}, close() {}, showModal() {}, matches: () => true, remove() {},
++      append(child: { parentElement: unknown }) { child.parentElement = frame; host = child; },
++    };
++    made.frame = frame;
++    return frame;
++  };
++  vi.stubGlobal('document', Object.assign(page, {
++    body: { inert: false }, addEventListener() {}, querySelectorAll: () => [], createElement: dialog, elementFromPoint: () => host,
++    documentElement: { append: (frame: { isConnected: boolean }) => { frame.isConnected = true; } },
++  }));
++  vi.stubGlobal('addEventListener', () => {});
++  vi.stubGlobal('innerWidth', 1366);
++  vi.stubGlobal('innerHeight', 728);
++  curtain = new Curtain({ words: () => '' } as unknown as Typed, async () => '', () => { lost += 1; }, new AbortController().signal);
++  curtain.draw(cover);
++});
++afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
++
++/** The page takes the cover out, and the curtain looks a quarter of a second later. */
++const torn = (times: number): void => { for (let i = 0; i < times; i += 1) { made.frame!.isConnected = false; vi.advanceTimersByTime(250); } };
++
++test('the page is given up as lost after the twelfth look that finds the cover gone, and not the eleventh', () => {
++  torn(11);
++  expect(lost).toBe(0);
++  torn(1);
++  expect(lost).toBe(1);
++  torn(11);
++  expect(lost).toBe(1);
++});
++test('one look that finds it whole starts the count again, and so does lifting it', () => {
++  torn(11);
++  vi.advanceTimersByTime(250);
++  torn(11);
++  expect(lost).toBe(0);
++  curtain.lift();
++  curtain.draw(cover);
++  torn(11);
++  expect(lost).toBe(0);
++});
++test('a page that is open, or hidden, or tiny, is never counted', () => {
++  curtain.lift();
++  torn(100);
++  curtain.draw(cover);
++  page.visibilityState = 'hidden';
++  torn(100);
++  page.visibilityState = 'visible';
++  vi.stubGlobal('innerWidth', 0);
++  torn(100);
++  expect(lost).toBe(0);
++});
+--- /dev/null
++++ b/extension/test/enforce/made-up-events.test.ts
+@@ -0,0 +1,51 @@
++import { afterAll, expect, test, vi } from 'vitest';
++
++// U59. Our script in a page, against a page that makes events up. The curtain and the corner are not what is looked at.
++const curtain = vi.hoisted(() => ({ lost: () => {} }));
++vi.mock('../../src/enforce/page/box.ts', () => ({ keepToOurselves() {} }));
++vi.mock('../../src/enforce/page/curtain.ts', () => ({ Curtain: class { up = true; constructor(_typed: unknown, _act: unknown, lost: () => void) { curtain.lost = lost; } draw() {} lift() {} } }));
++vi.mock('../../src/enforce/page/corner.ts', () => ({ Corner: class { show() {} clear() {} forget() {} say() {} } }));
++afterAll(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
++
++test('10,000 made-up events ask the worker nothing, and real ones wait their turn', async () => {
++  vi.useFakeTimers();
++  const listeners = new Map<string, ((event: unknown) => void)[]>();
++  const listen = (type: string, listener: (event: unknown) => void): void => { listeners.set(type, [...(listeners.get(type) ?? []), listener]); };
++  const fire = (type: string, isTrusted: boolean): void => { for (const l of listeners.get(type) ?? []) l({ type, isTrusted, persisted: true, composedPath: () => [] }); };
++  const asked: string[] = [];
++  let answers = true;
++  let heard: (message: unknown, sender: unknown, reply: (r: boolean) => void) => void = () => {};
++  // A page with time running, so that every coming and going would be worth a question.
++  const order = { kind: 'leftajar-page', cover: null, game: false, strip: null, say: [], stop: { inMs: 600_000, at: Date.now() + 600_000, warnings: [], cover: null } };
++  class Frame {}
++  vi.stubGlobal('chrome', { runtime: {
++    getURL: (path: string) => 'chrome-extension://fake/' + path,
++    sendMessage: (message: { do: { what: string } }) => { asked.push(message.do.what); return answers ? Promise.resolve({ ok: true, value: order }) : new Promise(() => {}); },
++    onMessage: { addListener: (listener: typeof heard) => { heard = listener; } },
++  } });
++  vi.stubGlobal('document', { readyState: 'loading', addEventListener: listen, activeElement: new Frame() });
++  vi.stubGlobal('addEventListener', listen);
++  vi.stubGlobal('Element', class {});
++  vi.stubGlobal('HTMLIFrameElement', Frame);
++  await import('../../src/enforce/page/main.ts');
++  await vi.advanceTimersByTimeAsync(0);
++  expect(asked).toEqual(['hello']);
++
++  for (let i = 0; i < 2500; i += 1) for (const type of ['visibilitychange', 'pageshow', 'blur', 'input']) fire(type, false);
++  await vi.advanceTimersByTimeAsync(0);
++  expect(asked).toEqual(['hello']);
++  const held: boolean[] = [];
++  heard({ kind: 'leftajar-typed' }, null, (r) => held.push(r));
++  expect(held).toEqual([false]); // nor did a made-up blur pass for somebody typing
++
++  answers = false;
++  for (let i = 0; i < 100; i += 1) fire('visibilitychange', true);
++  await vi.advanceTimersByTimeAsync(0);
++  expect(asked).toEqual(['hello', 'here']);
++
++  // U58, from the count in cover-strikes.test.ts to the worker: a cover given up as lost asks for the tab to be moved, once.
++  answers = true;
++  curtain.lost();
++  curtain.lost();
++  expect(asked).toEqual(['hello', 'here', 'leave']);
++});
+--- a/extension/test/enforce/resisting.test.ts
++++ b/extension/test/enforce/resisting.test.ts
+@@ -62,6 +62,9 @@
+ test('a page the camera would leave out is never named, for the warning may be in a picture', async () => {
+   expect(await behind(bank, cloudgame)).toEqual(['About 10 min of fun left today. Another tab is using it: cloudgame.example. Close it if you do not need it.']);
+   expect(await behind(bank)).toEqual([]);
++  const signIn = 'https://games.example/login/';
++  expect(await behind(signIn, cloudgame)).toEqual(['About 10 min of fun left today. Another tab is using it: cloudgame.example. Close it if you do not need it.']);
++  expect(await behind(signIn)).toEqual([]);
+ });
+ test('fun in front, or the very tab that uses it, is told nothing of another tab', async () => {
+   const laptop = new Laptop({ rules: [juniper], used: leaving(11) });
+@@ -78,6 +81,14 @@
+   await alone.boot();
+   await alone.pass(90);
+   expect(said(game)).toEqual(['About 10 min of fun left today.']);
++  // Sounding from in front, with homework beside it in a window of its own: what runs down is there to be seen.
++  const side = new Laptop({ rules: [juniper], used: leaving(11) });
++  const beside = side.chrome.open(homework, {}, { width: 683 });
++  const front = side.chrome.open(cloudgame, {}, { left: 683, width: 683 });
++  front.audible = true;
++  await side.boot();
++  await side.pass(90);
++  expect([said(beside), said(front)]).toEqual([['About 10 min of fun left today.'], ['About 10 min of fun left today.']]);
+ });
+ test('fun closing by the clock is nobody\'s doing, so no tab is blamed', async () => {
+   const laptop = new Laptop();
+--- /dev/null
++++ b/extension/test/sign-flood.test.ts
+@@ -0,0 +1,24 @@
++import { expect, it, vi } from 'vitest';
++import { help, homework, Laptop } from './laptop.ts';
++
++/** U59. A map being dragged, or a page doing it on purpose, changes its address about twenty times a second. */
++it('looks twice, not fifty times, at 50 changes of address at once, and the sign is right for the last page', async () => {
++  const l = await new Laptop().joined();
++  const tab = l.chrome.open(homework);
++  await l.worker.settled();
++  const sign = vi.spyOn(l.chrome.api.action, 'setIcon');
++  const change = (url: string): void => { tab.url = url; l.chrome.events.onUpdated.emit(tab.id, { url }); };
++  const from = l.time;
++  for (let i = 1; i < 50; i += 1) change(homework + '#' + i);
++  change(help);
++  await l.worker.settled();
++  expect(sign).toHaveBeenCalledTimes(2);
++  expect(l.time - from).toBe(500); // a breath between looks, or a flood that never ends would keep us looking without a pause
++  expect(l.chrome.tabSigns.get(tab.id)).toBe('off');
++
++  // And the next change is looked at afresh.
++  change(homework);
++  await l.worker.settled();
++  expect(sign).toHaveBeenCalledTimes(3);
++  expect(l.chrome.tabSigns.get(tab.id)).toBe('on');
++});

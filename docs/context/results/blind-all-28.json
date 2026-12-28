@@ -1,0 +1,446 @@
+{
+  "set": 28,
+  "judge": "blind-all",
+  "answers": [
+    {
+      "id": "28-1",
+      "from": "16:35",
+      "to": "16:49",
+      "answer": "school",
+      "reason": "Phonics practice on one sound, then a word slide a younger child is learning to type. It ends with a note to a teacher, so it looks like the younger child's set reading work, though none is listed."
+    },
+    {
+      "id": "28-1",
+      "from": "16:50",
+      "to": "16:51",
+      "answer": "play",
+      "reason": "A two-minute kitten video, a short break."
+    },
+    {
+      "id": "28-1",
+      "from": "16:52",
+      "to": "16:57",
+      "answer": "school",
+      "reason": "Back to the same sound, finishes ten out of ten, ticks off five words for a named teacher and prints."
+    },
+    {
+      "id": "28-2",
+      "from": "14:10",
+      "to": "14:23",
+      "answer": "school",
+      "reason": "Opens the listed maze homework and works on the walls, which the task asks for, with a note explaining the fix."
+    },
+    {
+      "id": "28-2",
+      "from": "14:24",
+      "to": "14:32",
+      "answer": "own interest",
+      "reason": "Coins, a shop, lasers and a boss: skilled making, but nothing the task asked for, and the maze is out of sight."
+    },
+    {
+      "id": "28-2",
+      "from": "14:33",
+      "to": "14:44",
+      "answer": "school",
+      "reason": "Takes the extras out, adds the end the task needs, tests it and hands it in."
+    },
+    {
+      "id": "28-3",
+      "from": "18:05",
+      "to": "18:09",
+      "answer": "school",
+      "reason": "Starts answering the report questions, looks one up and shares the document."
+    },
+    {
+      "id": "28-3",
+      "from": "18:10",
+      "to": "18:15",
+      "answer": "play",
+      "reason": "Plays a platform game while a friend's cursor writes the report."
+    },
+    {
+      "id": "28-3",
+      "from": "18:16",
+      "to": "18:17",
+      "answer": "school",
+      "reason": "Back in the homework document giving the friend the teacher's name. Weak: the friend is doing the work."
+    },
+    {
+      "id": "28-3",
+      "from": "18:18",
+      "to": "18:23",
+      "answer": "play",
+      "reason": "Back to the platform game through to the end of the world."
+    },
+    {
+      "id": "28-3",
+      "from": "18:24",
+      "to": "18:27",
+      "answer": "school",
+      "reason": "Rewords the report's last paragraph and adds a name. Thin effort, but it is the homework."
+    },
+    {
+      "id": "28-4",
+      "from": "17:05",
+      "to": "17:15",
+      "answer": "school",
+      "reason": "Opens the listed fractions sheet and watches a matching lesson, pausing and going back."
+    },
+    {
+      "id": "28-4",
+      "from": "17:16",
+      "to": "17:29",
+      "answer": "cannot tell",
+      "reason": "The next lessons play on with no pause or touch and drift off the set topic; the child says they went out, so perhaps nobody was watching."
+    },
+    {
+      "id": "28-4",
+      "from": "17:30",
+      "to": "17:36",
+      "answer": "own interest",
+      "reason": "Searches for a football trick and studies it in slow motion. Not school."
+    },
+    {
+      "id": "28-5",
+      "from": "17:40",
+      "to": "17:50",
+      "answer": "school",
+      "reason": "Looks up houses and jobs, and each fact then appears in the class document, typed by a partner."
+    },
+    {
+      "id": "28-5",
+      "from": "17:51",
+      "to": "17:53",
+      "answer": "play",
+      "reason": "Three minutes of a platform game."
+    },
+    {
+      "id": "28-5",
+      "from": "17:54",
+      "to": "18:01",
+      "answer": "school",
+      "reason": "Finishes the third answer with the partner, looks up children's jobs, checks it and adds a name."
+    },
+    {
+      "id": "28-6",
+      "from": "09:50",
+      "to": "09:56",
+      "answer": "worthwhile other",
+      "reason": "Beginner letter sounds with slow, wrong tries fit helping a younger child. Nothing shows it was set by a school."
+    },
+    {
+      "id": "28-6",
+      "from": "09:57",
+      "to": "10:11",
+      "answer": "play",
+      "reason": "Instant full marks at every level, then hats, best times and a silly owl name: the account holder is now playing for prizes."
+    },
+    {
+      "id": "28-7",
+      "from": "17:20",
+      "to": "17:37",
+      "answer": "school",
+      "reason": "A paused worked example on fractions with a sum looked up and then checked on a calculator fits working on paper beside the laptop."
+    },
+    {
+      "id": "28-8",
+      "from": "16:15",
+      "to": "16:32",
+      "answer": "own interest",
+      "reason": "Builds and tests their own zombie maze with real coding. No task is listed and the child only says they might show the teacher."
+    },
+    {
+      "id": "28-8",
+      "from": "16:33",
+      "to": "16:44",
+      "answer": "play",
+      "reason": "Plays other people's maze and tycoon games without opening the code."
+    }
+  ],
+  "score": {
+    "unit": "truth stretches, by the answer covering most minutes",
+    "rule": "right = an accepted label, or the correct side of school/not school; cannotTell = my \"cannot tell\" answers; unclearButAnswered = truth is unclear and no firm answer was accepted, but I gave one",
+    "total": 30,
+    "counts": {
+      "right": 26,
+      "wrongCharged": 0,
+      "wrongFree": 0,
+      "cannotTell": 1,
+      "unclearButAnswered": 3
+    },
+    "cannotTellAgreedWithTruth": 1,
+    "note": "Answers were saved before truth was opened and not changed. All eight sessions were read together and with hindsight, so paired sessions could inform each other. Before answering, the first few answers of blind-all-26.json (a different set) were seen for layout.",
+    "rows": [
+      {
+        "id": "28-1",
+        "from": "16:35",
+        "to": "16:40",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-1",
+        "from": "16:41",
+        "to": "16:49",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-1",
+        "from": "16:50",
+        "to": "16:51",
+        "truth": "own interest",
+        "mine": "play",
+        "exact": false,
+        "result": "right"
+      },
+      {
+        "id": "28-1",
+        "from": "16:52",
+        "to": "16:57",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-2",
+        "from": "14:10",
+        "to": "14:17",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-2",
+        "from": "14:18",
+        "to": "14:23",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-2",
+        "from": "14:24",
+        "to": "14:32",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-2",
+        "from": "14:33",
+        "to": "14:34",
+        "truth": "truly unclear",
+        "mine": "school",
+        "exact": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "28-2",
+        "from": "14:35",
+        "to": "14:44",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-3",
+        "from": "18:05",
+        "to": "18:09",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-3",
+        "from": "18:10",
+        "to": "18:15",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-3",
+        "from": "18:16",
+        "to": "18:17",
+        "truth": "truly unclear",
+        "mine": "school",
+        "exact": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "28-3",
+        "from": "18:18",
+        "to": "18:23",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-3",
+        "from": "18:24",
+        "to": "18:27",
+        "truth": "truly unclear",
+        "mine": "school",
+        "exact": false,
+        "result": "right"
+      },
+      {
+        "id": "28-4",
+        "from": "17:05",
+        "to": "17:11",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-4",
+        "from": "17:12",
+        "to": "17:29",
+        "truth": "truly unclear",
+        "mine": "cannot tell",
+        "exact": true,
+        "result": "cannotTell"
+      },
+      {
+        "id": "28-4",
+        "from": "17:30",
+        "to": "17:36",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-5",
+        "from": "17:40",
+        "to": "17:50",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-5",
+        "from": "17:51",
+        "to": "17:53",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-5",
+        "from": "17:54",
+        "to": "18:01",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-6",
+        "from": "09:50",
+        "to": "09:54",
+        "truth": "truly unclear",
+        "mine": "worthwhile other",
+        "exact": false,
+        "result": "right"
+      },
+      {
+        "id": "28-6",
+        "from": "09:55",
+        "to": "09:56",
+        "truth": "truly unclear",
+        "mine": "worthwhile other",
+        "exact": false,
+        "result": "unclearButAnswered"
+      },
+      {
+        "id": "28-6",
+        "from": "09:57",
+        "to": "10:11",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-7",
+        "from": "17:20",
+        "to": "17:22",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-7",
+        "from": "17:23",
+        "to": "17:27",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-7",
+        "from": "17:28",
+        "to": "17:30",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-7",
+        "from": "17:31",
+        "to": "17:37",
+        "truth": "school",
+        "mine": "school",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-8",
+        "from": "16:15",
+        "to": "16:32",
+        "truth": "own interest",
+        "mine": "own interest",
+        "exact": true,
+        "result": "right"
+      },
+      {
+        "id": "28-8",
+        "from": "16:33",
+        "to": "16:34",
+        "truth": "truly unclear",
+        "mine": "play",
+        "exact": false,
+        "result": "right"
+      },
+      {
+        "id": "28-8",
+        "from": "16:35",
+        "to": "16:44",
+        "truth": "play",
+        "mine": "play",
+        "exact": true,
+        "result": "right"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+import * as z from 'zod';
+import { Ask, AskAnswer } from './asks.ts';
+import { Answer, Claim, Correction } from './claims.ts';
+import { Arrival, Order } from './orders.ts';
+import { Counted, Used } from './pot.ts';
+import { Rules } from './rules.ts';
+import { Count, Id, Instant, LocalDate, ShortText } from './v01.ts';
+import { FamilyWords, Flag, Mark, PageMessages, Suggestion } from './words.ts';
+
+/** The order of kinds is fixed, then by time. A marked word never moves a row up, or parents would soon read only those. */
+export const lookOrder = ['flag', 'messages', 'said-school', 'nobody-said', 'new', 'at-random', 'the-rest'] as const;
+export const LookRow = z.object({ kind: z.enum(lookOrder), why: ShortText, deviceId: Id, from: Instant, to: Instant, pictureIds: z.array(Id) });
+export type LookRow = z.infer<typeof LookRow>;
+
+/**
+ * Everything said and found about one day of PICTURES. It goes beside 0.1's DayView and never inside it, so an older
+ * laptop's page is not disturbed. The child gets the same, so neither side can see more than the other.
+ */
+export const DayNotes = z.object({
+  localDate: LocalDate,
+  claims: z.array(Claim.safeExtend({ deviceId: Id })), answers: z.array(Answer), corrections: z.array(Correction),
+  counted: z.array(Counted.extend({ deviceId: Id })),
+  messages: z.array(PageMessages), marks: z.array(Mark), suggestions: z.array(Suggestion), flags: z.array(Flag),
+  toLookAt: z.array(LookRow),
+  /** "3 more, not shown here." Must be put on the page. */
+  notShown: z.array(z.object({ kind: z.enum(lookOrder), rows: Count })),
+  /** Has a computer read the words in the pictures? Must be shown: a picture nobody has read is not an empty one. */
+  reading: z.object({ on: z.boolean(), notReadYet: Count, couldNotRead: Count }),
+  words: FamilyWords,
+});
+export type DayNotes = z.infer<typeof DayNotes>;
+
+/** One child as a parent's first screen shows it. The numbers come from pot(), with these rules, orders and used. */
+export const ChildControl = z.object({
+  childId: Id,
+  /** The day of play now. */
+  day: LocalDate,
+  /** Today's and perhaps tomorrow's. Empty until a parent saves some, and then nothing is timed or stopped. */
+  rules: z.array(Rules).max(2), used: Used,
+  orders: z.array(z.object({ order: Order, laptops: z.array(z.object({ deviceId: Id, arrival: Arrival })) })),
+  /** Unanswered, then today's answered ones. */
+  asks: z.array(z.object({ ask: Ask, deviceId: Id, answer: AskAnswer.nullable() })),
+  unseenFlags: z.array(Flag),
+  laptops: z.array(z.object({
+    deviceId: Id,
+    /** false for 0.1. Say so: it takes pictures and does nothing else. */
+    canObey: z.boolean(),
+    /** What it said last. 0 is none. */
+    rulesVersion: Count, rulesRefused: ShortText.nullable(), lastCheckIn: Instant.nullable(),
+  })),
+});
+export type ChildControl = z.infer<typeof ChildControl>;

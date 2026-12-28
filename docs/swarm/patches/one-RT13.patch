@@ -1,0 +1,76 @@
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-22
+@@ -105,6 +105,8 @@
+ 
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+ 
++If you also use Google's own blocking (`URLBlocklist`), put the help sites in `URLAllowlist`, which overrules it. Leftajar cannot open what Google shuts. The list is `helpSites` in `contract/src/private.ts`: only the names, one on each line. After **every** change to these policies, on each laptop choose **Reload policies** on `chrome://policy`, then open childline.org.uk. It should open. If it does not, undo the change.
++
+ Before a real child uses an account like this, also decide on `ForceGoogleSafeSearch` (`true`) and `ForceYouTubeRestrict` (`1` moderate, `2` strict). Google leaves both off outside schools.
+ 
+ ## 5. Add the pretend child to a laptop
+@@ -174,6 +176,8 @@
+ 
+ ## Afterwards
+ 
++**Does the new version watch anything more?** Look for a new line in the list the child is read, `notice` in `parent/src/words.ts`. If there is one, stop. Read the new lines aloud to each child before you update the server, because a server can start on pictures it already holds before any laptop changes.
++
+ | To | Run, in `release/` |
+ |---|---|
+ | Send a new version to the trial | `npm run release`, about a quarter of an hour |
+@@ -189,6 +193,8 @@
+ 
+ **For a real child**, once there are limits you are happy with. The order matters: the `child-1` address holds nothing until the first two are done, and nothing would install.
+ 
++Before any of it, **make both parents a super administrator**, each with their own account: Directory > Users > the parent's name > **Admin roles and privileges** > **Super Admin**. Then each of you, alone, takes Leftajar off the pretend child ("Backing out", 1) and puts it back with steps 4 and 7. Otherwise only one of you can stop the pictures.
++
+ 1. `npm run promote -- child-1`, then copy what is inside `staged` to the server.
+ 2. Open the first child's update address on your phone. You should see the extension ID and the version, as you did for the trial.
+ 3. Set `updates` to `child-1` for that child in the household file, and restart the family server as `deploy/README.md` says.
+@@ -202,7 +208,7 @@
+ 
+ Stop at whichever is enough.
+ 
+-1. **Stop the pictures.** Admin console, `Trial`, the Leftajar row, **Remove** (or set it to Block). Within a few hours, or at once with **Reload policies**, Chrome takes it off. Pictures still waiting on that laptop go with it.
++1. **Stop the pictures.** Admin console, `Trial`, the Leftajar row, **Remove** (or set it to Block). Within a few hours, or at once with **Reload policies**, Chrome takes it off. Pictures still waiting on that laptop go with it. For a real child, do the same on that child's own unit. Turning the server off does not stop them: laptops go on taking pictures, and send up to seven days of them when it is back.
+ 2. **Take the pretend child off the laptop.** At the sign-in screen, open the menu beside **the pretend child's name**, check the name again, and remove it from this laptop. This clears that person's files on this laptop only. Do not do it to anybody else.
+ 3. **Lock the pretend account.** Directory > Users > Suspend. It can be undone. A suspended account still costs money if it has a paid licence, so look at its **Licenses** first: there should be only Cloud Identity Free. When you are sure you have finished with the pretend child, delete that account, and only that one.
+ 4. **Turn automatic licensing back on** only if you relied on it, and only after looking at `Leftajar` in **Billing > License settings**. It must say **Off** and that it overrides the setting above. Otherwise every account in it can be given a paid licence, and Google does not let you take an automatic one away from one person. Look at **Billing** the next day.
+--- a/release/test/install-parents.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/release/test/install-parents.test.ts	2026-12-22
+@@ -0,0 +1,35 @@
++import { helpSites, isHelpSite } from '@leftajar/contract';
++import { readFileSync } from 'node:fs';
++import { expect, test } from 'vitest';
++
++// Google's console and two parents are not code, so INSTALL.md is all that holds them to what the children are promised.
++const read = (path: string) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
++const install = read('INSTALL.md');
++/** From a heading to the next one of the same size. */
++const section = (heading: string) => install.split(/^## /m).find((part) => part.startsWith(heading)) ?? '';
++
++test("a help site stays open whatever Google's own blocking says, and somebody looks", () => {
++  const policies = section('4. Set the policies');
++  expect(policies).toMatch(/help site[^\n]*`URLAllowlist`/);
++  const [, list] = /`helpSites` in `([^`]+)`/.exec(policies) ?? [];
++  expect(list && read(list)).toContain('export const helpSites');
++  // The site we send them to look at must be one that the sign keeps quiet about.
++  const [, look] = /After \*\*every\*\* change to these policies[^\n]* open ([a-z.]+)/.exec(policies) ?? [];
++  expect(look && isHelpSite('https://' + look), `open one of ${helpSites.join(', ')}`).toBe(true);
++});
++
++test('either parent can stop the pictures alone', () => {
++  const first = section('Afterwards').split('**For a real child**')[1] ?? '';
++  expect(first.indexOf('super administrator'), 'before anything is given to a child').toBeGreaterThan(-1);
++  expect(first.indexOf('super administrator')).toBeLessThan(first.indexOf('npm run promote'));
++  expect(section('Backing out')).toContain('Turning the server off does not stop them');
++});
++
++test('a child is told before a version that watches more', () => {
++  const afterwards = section('Afterwards');
++  const told = afterwards.indexOf('before you update the server');
++  expect(told).toBeGreaterThan(-1);
++  expect(told, 'before the commands that send it').toBeLessThan(afterwards.indexOf('npm run release'));
++  const [, words] = /`notice` in `([^`]+)`/.exec(afterwards) ?? [];
++  expect(words && read(words)).toContain('export const notice');
++});

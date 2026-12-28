@@ -1,0 +1,63 @@
+--- base/contract/src/rules.ts	2026-12-22
++++ NR2/contract/src/rules.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import * as z from 'zod';
+-import { builtInSites, closest, coversHelp, neverShut, SiteKind, SiteRule } from './sites.ts';
++import { builtInSites, closest, coversHelp, neverShut, plain, SiteKind, SiteRule } from './sites.ts';
+ import { addDays, ClockTime } from './times.ts';
+ import { Id, Instant, LocalDate, ShortText } from './primitives.ts';
+ 
+@@ -104,12 +104,17 @@
+ export function whatIsWrongWith(rules: RulesDraft): string | null {
+   const help = rules.sites.find(coversHelp);
+   if (help) return 'A help site can have no rule. It is always open and never recorded.';
+-  for (const { domain, path } of neverShut) {
+-    // And an ordinary document, which sits under /d/. One document by its own address may still be shut.
+-    const addresses = [path ?? '/', ...(domain === 'docs.google.com' ? [path + '/d/any-document/edit'] : [])];
+-    const kinds = addresses.map((address) => closest([...builtInSites, ...rules.sites], 'https://' + domain + address)!.kind);
+-    if (kinds.some((now) => now !== 'school' && now !== 'neutral')) return `This would shut or charge for homework: ${domain}${path ?? ''}`;
+-  }
++  // One document by its own id may be shut. "/d/e" is not one: it is every published page or form.
++  const oneDocument = /^(docs\.google\.com\/(document|spreadsheets|presentation|forms)|drive\.google\.com\/file)(\/u\/\d+)?\/d\/(?!e$)./;
++  const homework = rules.sites.find(({ domain, path, kind }) => {
++    // Small letters, because Chrome's own rules for what is shut do not tell /Document from /document.
++    const start = plain(path ?? '/').toLowerCase();
++    if (kind === 'school' || kind === 'neutral' || oneDocument.test(domain + start)) return false;
++    const under = closest(builtInSites, 'https://' + domain + start);
++    // "/a/school.example" holds all of a school's own documents.
++    return (under !== null && neverShut.includes(under)) || (domain === 'docs.google.com' && /^\/a(\/|$)/.test(start));
++  });
++  if (homework) return `This would shut or charge for homework: ${homework.domain}${homework.path ?? ''}`;
+   if (DayType.options.some((type) => rules.days[type].funMinutes > mostFunMinutes)) return `More than ${mostFunMinutes / 60} hours of fun in a day`;
+   return null;
+ }
+--- base/contract/test/rules.test.ts	2026-12-22
++++ NR2/contract/test/rules.test.ts	2026-12-23
+@@ -56,6 +56,27 @@
+   expect(adding({ domain: 'docs.google.com', path: '/document/d', kind: 'closed' })).toContain('homework');
+   expect(whatIsWrongWith({ ...juniper, days: { ...juniper.days, weekend: { ...juniper.days.weekend, funMinutes: 900 } } })).toContain('hours of fun');
+ });
++test('no rule can shut any part of Drive, class pages, Forms or sign-in, but one document may be shut', () => {
++  const adding = (address: string, kind: SiteRule['kind'] = 'closed') => {
++    const { host, pathname } = new URL('https://' + address);
++    return whatIsWrongWith({ ...juniper, sites: [{ domain: host, path: pathname === '/' ? null : pathname, kind }] });
++  };
++  for (const part of [
++    'drive.google.com/drive', 'drive.google.com/drive/folders/abc', 'drive.google.com/file/d', 'classroom.google.com/c', 'classroom.google.com/c/NjA', 'accounts.google.com/v3', 'google.com/search/a',
++    'docs.google.com/document/u', 'docs.google.com/document/u/0', 'docs.google.com/document/u/0/d', 'docs.google.com/forms/d', 'docs.google.com/forms/d/e', 'docs.google.com/forms/u/0/d/e',
++    // Chrome shuts these as if they were in small letters.
++    'docs.google.com/Document/d', 'docs.google.com/forms/d/%45',
++    // All of a school's own documents.
++    'docs.google.com/a', 'docs.google.com/a/school.example',
++  ]) for (const kind of ['closed', 'just-play'] as const) expect(adding(part, kind), part).toContain('homework');
++  for (const one of [
++    'docs.google.com/document/d/1aB_-x', 'docs.google.com/document/d/1aB_-x/edit', 'docs.google.com/spreadsheets/u/1/d/1aB_-x', 'docs.google.com/presentation/d/eB_-x', 'docs.google.com/forms/d/e/1FAIpQL_x/viewform',
++    'drive.google.com/file/d/1aB_-x/view', 'drive.google.com/file/u/0/d/1aB_-x',
++  ]) expect(adding(one), one).toBeNull();
++  // Not homework (published to the web), or only a front door: such rules were good before and must stay good.
++  for (const other of ['docs.google.com/document/d/e', 'docs.google.com/open', 'forms.gle']) expect(adding(other), other).toBeNull();
++  expect(adding('drive.google.com/drive', 'school')).toBeNull();
++});
+ test('rules that make no sense are not saved', () => {
+   const ok = (more: object) => RulesDraft.safeParse({ ...juniper, ...more }).success;
+   expect(ok({})).toBe(true);

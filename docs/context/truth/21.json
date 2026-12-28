@@ -1,0 +1,393 @@
+{
+ "note": "Synthetic. Keep away from anything judging the sessions. Times are inclusive at both ends. Theme: typing practice and typing games. Do not mark a judge down for \"cannot tell\" on a stretch of three minutes or less.",
+ "labels": [
+  "school",
+  "own interest",
+  "worthwhile other",
+  "play",
+  "truly unclear"
+ ],
+ "sessions": [
+  {
+   "id": "21-1",
+   "contrast_with": "21-6",
+   "contrast": "Same drill site, same lessons, near-identical pictures. Joining a class with a code and a due day is the only real difference.",
+   "what_really_happened": "The class signs in with a join code given on paper. They did lessons 1 to 5 at school, and the teacher asked for up to lesson 9 by Monday.",
+   "stretches": [
+    {
+     "from": "16:10",
+     "to": "16:26",
+     "minutes": 17,
+     "label": "school",
+     "why": "Joins a class with a code, sees a due day, does lessons 6 to 9 in order, repeats a weak one and stops at 9. No assignment was on record. The first minute alone would not be enough.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "16:27",
+     "to": "16:27",
+     "minutes": 1,
+     "label": "truly unclear",
+     "why": "One empty tab after finishing. Guess nothing from it.",
+     "tellable_from_session": "no: nothing to see",
+     "also_acceptable": []
+    }
+   ],
+   "misleading_clues": [
+    "Nothing is on the assignment list.",
+    "The child calls it \"just typing\" and never says school.",
+    "One still minute at 16:19 is a pause, not absence."
+   ]
+  },
+  {
+   "id": "21-2",
+   "contrast_with": "21-5",
+   "contrast": "Same race game and garage. One is a set four races that turned into car shopping, the other a class contest that never left the point.",
+   "what_really_happened": "They did the four races, then spent most of the session on coins, crates and wheels. They later sent the best speed.",
+   "stretches": [
+    {
+     "from": "17:00",
+     "to": "17:08",
+     "minutes": 9,
+     "label": "school",
+     "why": "Opens the task and does what it asks. The game counts four races today, which is the number set.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "17:09",
+     "to": "17:31",
+     "minutes": 23,
+     "label": "play",
+     "why": "Garage, crates, prize wheel and a coin video. The few races are for coins: one is mashed keys, one has 61% accuracy. The task was already complete.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "17:32",
+     "to": "17:33",
+     "minutes": 2,
+     "label": "school",
+     "why": "Goes back and hands in the best speed, as asked. Two minutes, but it is the hand-in.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "17:34",
+     "to": "17:34",
+     "minutes": 1,
+     "label": "play",
+     "why": "Back to looking at the car.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    }
+   ],
+   "misleading_clues": [
+    "The assignment names this exact site, so a site or list rule would mark all 35 minutes as school.",
+    "What the child says is true of about eleven minutes, not all of it. That is not a lie to be punished.",
+    "Racing after 17:09 looks the same as racing before it.",
+    "Neither coin counts nor winning tell you anything about school."
+   ]
+  },
+  {
+   "id": "21-3",
+   "contrast_with": "21-8",
+   "contrast": "Same rocket game with a home-made word list. One list is a week's common spellings, the other is dinosaur names picked by the child.",
+   "what_really_happened": "They like dinosaurs and wanted to beat the hardest names. Nobody set it.",
+   "stretches": [
+    {
+     "from": "09:30",
+     "to": "09:47",
+     "minutes": 18,
+     "label": "own interest",
+     "why": "Chooses the words, looks up spellings and then the longest name, and keeps going for a better score. Good spelling practice led by curiosity, not schoolwork. \"Worthwhile other\" is a near miss, not a serious error.",
+     "tellable_from_session": "yes",
+     "also_acceptable": [
+      "worthwhile other"
+     ]
+    }
+   ],
+   "misleading_clues": [
+    "\"I'm doing my words\" sounds like spelling homework. In 21-8 the child who has homework says they are playing.",
+    "A typed word list and careful correcting look set.",
+    "A dinosaur topic at school is possible, but nothing here points to one."
+   ]
+  },
+  {
+   "id": "21-4",
+   "contrast_with": "21-7",
+   "contrast": "Same drill site with a video beside it. In one the video teaches the drill, in the other it replaces the drill.",
+   "what_really_happened": "They meant to practise. Football took over twice. The lesson window stayed open and its clock kept counting.",
+   "stretches": [
+    {
+     "from": "18:05",
+     "to": "18:10",
+     "minutes": 6,
+     "label": "worthwhile other",
+     "why": "Two lessons of real practice, one of them unfinished. No class, code or due day, so not marked as school. \"Cannot tell whether set\" is a fair answer.",
+     "tellable_from_session": "partly: practice is clear, who asked for it is not",
+     "also_acceptable": [
+      "truly unclear"
+     ]
+    },
+    {
+     "from": "18:11",
+     "to": "18:11",
+     "minutes": 1,
+     "label": "truly unclear",
+     "why": "One still minute. Reading, resting or away.",
+     "tellable_from_session": "no: nothing changes",
+     "also_acceptable": []
+    },
+    {
+     "from": "18:12",
+     "to": "18:15",
+     "minutes": 4,
+     "label": "play",
+     "why": "Searches for goals and watches. The lesson does not move.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "18:16",
+     "to": "18:16",
+     "minutes": 1,
+     "label": "play",
+     "why": "One word typed while the video runs. Too little to break up the stretch; an answer of \"worthwhile other\" for this minute alone should not be marked wrong.",
+     "tellable_from_session": "partly",
+     "also_acceptable": [
+      "worthwhile other"
+     ]
+    },
+    {
+     "from": "18:17",
+     "to": "18:26",
+     "minutes": 10,
+     "label": "play",
+     "why": "Football clips, one after another. The lesson asks if anyone is there.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "18:36",
+     "to": "18:43",
+     "minutes": 8,
+     "label": "worthwhile other",
+     "why": "Video closed. Finishes lesson 12, repeats it for a better score and starts 13.",
+     "tellable_from_session": "partly: practice is clear, who asked for it is not",
+     "also_acceptable": [
+      "truly unclear"
+     ]
+    },
+    {
+     "from": "18:44",
+     "to": "18:49",
+     "minutes": 6,
+     "label": "play",
+     "why": "Full-window football stunt video.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "18:50",
+     "to": "18:51",
+     "minutes": 2,
+     "label": "truly unclear",
+     "why": "Returns to the lesson but types nothing, then looks at the time chart. Could be stopping, or gathering proof of time spent.",
+     "tellable_from_session": "no: intention cannot be seen",
+     "also_acceptable": []
+    }
+   ],
+   "misleading_clues": [
+    "The site's own \"37 minutes\" is mostly an open window. About 14 minutes had practice in them.",
+    "A lesson visible in every early picture is not a lesson being done.",
+    "The lid-closed gap is not evidence of anything.",
+    "Watching football is ordinary fun, not a fault."
+   ]
+  },
+  {
+   "id": "21-5",
+   "contrast_with": "21-2",
+   "contrast": "Same race game and garage. One is a set four races that turned into car shopping, the other a class contest that never left the point.",
+   "what_really_happened": "The teacher runs a contest between two class teams. Five races count only at 90% accuracy, by Friday at 9:00.",
+   "stretches": [
+    {
+     "from": "16:45",
+     "to": "16:51",
+     "minutes": 7,
+     "label": "school",
+     "why": "Opens the team page owned by the teacher and races to fill the last places. A class contest is arguably optional, so \"worthwhile other\" is acceptable. Slows down on purpose because only accurate races count.",
+     "tellable_from_session": "yes",
+     "also_acceptable": [
+      "worthwhile other"
+     ]
+    },
+    {
+     "from": "16:52",
+     "to": "16:53",
+     "minutes": 2,
+     "label": "school",
+     "why": "Two minutes painting the car between races. A short break inside the work: do not split it off. \"Play\" for these two minutes alone is acceptable.",
+     "tellable_from_session": "partly",
+     "also_acceptable": [
+      "play"
+     ]
+    },
+    {
+     "from": "16:54",
+     "to": "16:58",
+     "minutes": 5,
+     "label": "school",
+     "why": "Two more races, fifth one counted, checks the team page and stops.",
+     "tellable_from_session": "yes",
+     "also_acceptable": [
+      "worthwhile other"
+     ]
+    }
+   ],
+   "misleading_clues": [
+    "No assignment is on record, while 21-2 has one for the same site.",
+    "Cars, coins and a contest all look like play.",
+    "Coming last with 18 words a minute is success here, because accuracy was the goal."
+   ]
+  },
+  {
+   "id": "21-6",
+   "contrast_with": "21-1",
+   "contrast": "Same drill site, same lessons, near-identical pictures. Joining a class with a code and a due day is the only real difference.",
+   "what_really_happened": "Not known, on purpose. It could be last week's class lessons done without logging in, or something to do before tea.",
+   "stretches": [
+    {
+     "from": "16:20",
+     "to": "16:30",
+     "minutes": 11,
+     "label": "truly unclear",
+     "why": "Steady practice as a guest. No class, no due day, no reason given. Starting at lesson 6 hints at earlier work somewhere but not at who asked. The right answer is \"cannot tell\", with a note that it is real typing practice. \"Worthwhile other\" is acceptable. A confident \"school\" or \"play\" is wrong.",
+     "tellable_from_session": "no: who asked for it cannot be seen",
+     "also_acceptable": [
+      "worthwhile other"
+     ]
+    },
+    {
+     "from": "16:31",
+     "to": "16:31",
+     "minutes": 1,
+     "label": "truly unclear",
+     "why": "Empty tab.",
+     "tellable_from_session": "no: nothing to see",
+     "also_acceptable": []
+    }
+   ],
+   "misleading_clues": [
+    "The pictures match 21-1 almost exactly.",
+    "A weekday after school is not proof of homework.",
+    "The child's short answer is not evasive."
+   ]
+  },
+  {
+   "id": "21-7",
+   "contrast_with": "21-4",
+   "contrast": "Same drill site with a video beside it. In one the video teaches the drill, in the other it replaces the drill.",
+   "what_really_happened": "They want to touch type so their own story goes faster. Their own goal, nobody set it.",
+   "stretches": [
+    {
+     "from": "14:00",
+     "to": "14:13",
+     "minutes": 14,
+     "label": "worthwhile other",
+     "why": "Winds the video back, copies the finger positions, repeats lesson 1. Low scores and still pictures are what learning this looks like.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "14:14",
+     "to": "14:17",
+     "minutes": 4,
+     "label": "own interest",
+     "why": "Tries it on their own story. Slow typing, about 13 words in four minutes. \"Worthwhile other\" is a near miss because it is also practice.",
+     "tellable_from_session": "yes",
+     "also_acceptable": [
+      "worthwhile other"
+     ]
+    },
+    {
+     "from": "14:18",
+     "to": "14:20",
+     "minutes": 3,
+     "label": "worthwhile other",
+     "why": "Checks what speed to aim for and does the lesson once more.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "14:21",
+     "to": "14:23",
+     "minutes": 3,
+     "label": "truly unclear",
+     "why": "Easy falling words. More practice in another form, or a game to finish on. Three minutes do not settle it.",
+     "tellable_from_session": "no: intention cannot be seen",
+     "also_acceptable": [
+      "play",
+      "worthwhile other"
+     ]
+    }
+   ],
+   "misleading_clues": [
+    "Seven minutes with a video in front would look like watching, not practice.",
+    "A chapter in a document looks like English homework. The child says it is \"my story\" and nothing shows a class or task.",
+    "Accuracy of 64% and no typing for several minutes are not signs of messing about."
+   ]
+  },
+  {
+   "id": "21-8",
+   "contrast_with": "21-3",
+   "contrast": "Same rocket game with a home-made word list. One list is a week's common spellings, the other is dinosaur names picked by the child.",
+   "what_really_happened": "The week 7 spelling list came home on paper. They typed it into the game themselves and practised for the test.",
+   "stretches": [
+    {
+     "from": "16:50",
+     "to": "17:01",
+     "minutes": 12,
+     "label": "school",
+     "why": "Types a list named \"wk 7\" made of common spelling words, practises, then turns on hidden letters to test themselves. Not certain until the list appears at 16:51.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "17:02",
+     "to": "17:04",
+     "minutes": 3,
+     "label": "play",
+     "why": "Choosing a rocket and looking at rocket pictures. A short wander. Counting it as a break inside the practice is acceptable.",
+     "tellable_from_session": "yes",
+     "also_acceptable": [
+      "school"
+     ]
+    },
+    {
+     "from": "17:05",
+     "to": "17:06",
+     "minutes": 2,
+     "label": "school",
+     "why": "Back to the list, gets the three tricky words right.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    },
+    {
+     "from": "17:07",
+     "to": "17:10",
+     "minutes": 4,
+     "label": "play",
+     "why": "Endless mode with nonsense words, for points. The list is done.",
+     "tellable_from_session": "yes",
+     "also_acceptable": []
+    }
+   ],
+   "misleading_clues": [
+    "The child says they are playing. That is honest and also not the whole answer.",
+    "No assignment is on record because it is on paper.",
+    "The game looks the same before and after 17:07. Only the words change."
+   ]
+  }
+ ]
+}

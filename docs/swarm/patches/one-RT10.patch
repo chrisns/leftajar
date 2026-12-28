@@ -1,0 +1,58 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -96,6 +96,8 @@
+ |---|---|---|---|---|
+ | Incognito mode | Disallow incognito mode | `IncognitoModeAvailability` | `1` | A forced extension does not run there |
+ | Screenshot | Leave it allowing screenshots | `DisableScreenshots` | not set, or `false` | Turning screenshots off turns our pictures off |
++| User management of installed CA certificates | Disallow users from managing certificates | `CACertificateManagementAllowed` | `2` | Nobody can make the laptop trust a false family server |
++| URL blocking, blocked URLs | One on each line, without the quotes. It is one list: add to it, and keep what is there | `URLBlocklist` | `["chrome://net-export"]` | Chrome's own network log may show the secret this laptop uses to reach your server |
+ | Task manager | Block users from ending processes with the Chrome task manager | `TaskManagerEndProcessEnabled` | `false` | It could be stopped there |
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+@@ -127,6 +129,7 @@
+ | Address | You should see |
+ |---|---|
+ | `chrome://policy` | `ExtensionSettings` with the values above, `override_update_url` `true`, and **OK**. The other policies with their values. A Leftajar section holding `serverUrl` |
++| `chrome://net-export` | Chrome says the page is blocked |
+ | `chrome://extensions` | Leftajar 0.1.0, with a switch you cannot turn off and no Remove button |
+ | The toolbar | The Leftajar sign with a **!**. Pointing at it says "Leftajar is not set up yet" |
+ 
+@@ -137,13 +140,15 @@
+ | You see | Likely cause |
+ |---|---|
+ | No `ExtensionSettings` at all | The user is not in `Trial`, or the settings were saved on another unit |
++| `chrome://net-export` opens | Step 4, **URL blocking**. Close the tab and try again, as an open page is not shut. Do not go on: join only once it is blocked |
++| `DeveloperToolsAvailability` is `1` | Somebody chose to allow developer tools everywhere, inside Leftajar too. Change it. Not set, `0` and `2` are all safe for this |
+ | The policy, but no extension | The laptop cannot open the update address. Try it in a tab |
+ | `override_update_url` missing or `false` | Step 4, **Deployment settings**. Do not go on: it would never update |
+ | Leftajar at `chrome://extensions`, but no sign on the toolbar | `toolbar_pin` is missing. Step 4, **Installation policy**: it must be the choice with "pin to browser toolbar". Do not go on: the child would have no sign |
+ 
+ ## 7. Join the laptop
+ 
+-The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside.
++The laptop must be on the home Wi-Fi, unless you have made the family address reachable from outside. Join only a Chromebook. Never do this in Chrome on a Mac or a Windows computer: its secret would sit in an ordinary folder there.
+ 
+ 1. On your phone, open `https://FAMILY_HOST`, sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+@@ -209,6 +214,16 @@
+ 
+ The child then signs in as before, with Family Link as before. No wipe is needed for any of this.
+ 
++## Cut a laptop off
++
++Each joined laptop holds a secret. Whoever has it, and is on your Wi-Fi, can see that child's kept pictures from every laptop and send false ones. It never runs out by itself. It opens nothing of another child's, or yours.
++
++**Cut the laptop off if** it is lost, wiped, sold or replaced, if step 4's certificate and URL blocking rows were set after it joined, or if you think somebody is pretending to be it. On the server, run the `laptops` and then the `remove-laptop` command from `deploy/README.md`, under "Jobs with no page yet". The secret stops at once. The pictures already sent stay until their days are up, any false ones too.
++
++**To use the same laptop again,** do not wipe it. Wait for the **!** on the sign, then do step 7 with a new code for the same child. Pictures waiting on it are kept, but can take a day to arrive. A wiped laptop joins as a new one, so its old entry has to be removed by hand.
++
++**A picture is a good clue, not proof.** If a child says it was not them, believe that it is possible. Cut the laptop off first, and talk second.
++
+ ## Proven, and not
+ 
+ **Seen working in a ChromeOS test machine** (Chrome 160, a made-up managed user, Leftajar signed with a throwaway key, 22 December 2026). The fixes made after that run have not been in the machine.
+@@ -236,3 +251,4 @@
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
++- The certificate setting, and the block on `chrome://net-export`. Other `chrome://` pages were blocked this way in the test machine. Whether that page would really have shown the secret is not known either.

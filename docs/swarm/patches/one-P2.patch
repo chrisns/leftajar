@@ -1,0 +1,120 @@
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -1,7 +1,7 @@
+ import type { DayView } from '@leftajar/contract';
+ import { html, type Html } from './html.ts';
+ import { picture } from './pictures.ts';
+-import { rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
++import { inFrontOf, rowsOf, siteOf, stopsOf, type GapStop, type Group, type Row, type Stop } from './strips.ts';
+ import { clock, duration, sayDay } from './times.ts';
+ import { count, gapWords } from './words.ts';
+ 
+@@ -51,8 +51,10 @@
+   }
+   const { main, minute } = stop;
+   const windows = minute.windows.length;
+-  return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}">
+-    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${windows > 1 && html`<small>${windows} windows</small>`}</time></button>`;
++  const other = inFrontOf(minute);
++  const front = other && 'In front: ' + gapWords(other).short;
++  return html`<button class="frame" data-key="${stop.key}" data-do="open" data-where="${where}" data-stop="${stop.key}" aria-label="${time}, ${main.page.title || siteOf(main.page.url)}${front && '. ' + front}">
++    ${picture(main.picture.id, main.picture.hasSmall ? 'small' : 'full')}<time>${time}${windows > 1 && html`<small>${windows} windows</small>`}</time>${front && html`<small class="front">${front}</small>`}</button>`;
+ }
+ 
+ const drawBreak = (stop: GapStop, timeZone: string): Html =>
+--- a/parent/src/strips.ts
++++ b/parent/src/strips.ts
+@@ -23,6 +23,10 @@
+ export const seenIn = (m: Minute): Seen[] => m.windows.filter((w) => w.pictured);
+ export const picturesIn = (m: Minute): PictureRef[] => seenIn(m).map((w) => w.picture);
+ 
++/** What was in front, when it was not a page in a picture. Time then is not time on the page behind. Said in the words for a gap. */
++export const inFrontOf = (m: Minute): 'other-app' | 'not-pictured' | null =>
++  m.otherAppInFront ? 'other-app' : seenIn(m).some((w) => w.source.front) ? null : 'not-pictured';
++
+ /** Everything in order. Gaps that touch and have one reason become one. */
+ export function stopsOf(laptop: LaptopDay): Stop[] {
+   const all: Stop[] = laptop.gaps.map((gap): Stop => ({ kind: 'gap', key: 'gap-' + gap.from, from: Date.parse(gap.from), to: Date.parse(gap.to), gap }));
+@@ -74,7 +78,7 @@
+   for (const stop of stops) {
+     const page = stop.kind === 'minute' ? stop.main.page : null;
+     if (stop.kind === 'minute') pictures += picturesIn(stop.minute).length;
+-    if (page) sites.set(siteOf(page.url), (sites.get(siteOf(page.url)) ?? 0) + 1);
++    if (stop.kind === 'minute' && page && !inFrontOf(stop.minute)) sites.set(siteOf(page.url), (sites.get(siteOf(page.url)) ?? 0) + 1);
+     const last = groups.at(-1);
+     if (page && last?.page?.url === page.url) last.stops.push(stop);
+     else groups.push({ key: 'group-' + stop.key, page, stops: [stop] });
+--- a/parent/src/style.css
++++ b/parent/src/style.css
+@@ -87,9 +87,10 @@
+ /* The title is as wide as its frames and stays in view while they pass. */
+ .page { display: grid; height: 1.25rem; font-size: .8125rem; line-height: 1.25rem; }
+ .page b { grid-area: 1 / 1; width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+-.frames { display: flex; gap: 4px; }
++.frames { display: flex; gap: 4px; align-items: flex-start; }
+ .frame { display: block; width: 9rem; flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }
+ .frame time { display: flex; justify-content: space-between; font-size: .8125rem; padding: 2px 2px 0; }
++.front { display: block; padding: 0 2px; font-size: .75rem; }
+ .group.gap .frame { width: 5.5rem; }
+ .empty { display: grid; place-content: center; text-align: center; height: 4.5rem; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }
+ .break { padding: 4px 12px; font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -179,6 +179,25 @@
+   await button(page, 'Later').click();
+   await viewer(page).getByText(/Something outside Chrome was in front/).waitFor();
+ });
++await check('a frame says when something else was in front, and the pictures stay level', {
++  size: small,
++  before: (home) => {
++    const at = (time: string) => home.days.juniper![today]![0]!.minutes.find((m) => m.at.includes('T' + time))!;
++    for (const w of at('16:14').windows) w.source.front = !w.pictured; // the window left out is the one in use
++    at('16:34').otherAppInFront = true; // one frame in the middle of a game
++  },
++}, async (page) => {
++  for (const name of ['16:14, Types of volcano. In front: Not pictured', '16:15, Types of volcano. In front: Outside Chrome']) {
++    const frame = button(page, name);
++    await frame.scrollIntoViewIfNeeded();
++    await frame.getByText(name.split('. ')[1]!, { exact: true }).waitFor();
++  }
++  const tops = await day(page, 'Juniper').locator('.group:has([aria-label^="16:34"]) .shot').evaluateAll((all) => all.map((i) => i.getBoundingClientRect().top));
++  assert.equal(tops.length, 9);
++  assert.equal(new Set(tops).size, 1, 'pictures in a strip are not level: ' + tops);
++  await audit(page);
++  await shot(page, 'in-front-small-phone');
++});
+ await check('a picture on a desktop and on a phone turned sideways', { size: desktop }, async (page) => {
+   await button(page, /^16:12, /).click();
+   await shot(page, 'two-windows-desktop');
+--- a/parent/test/pages.test.ts
++++ b/parent/test/pages.test.ts
+@@ -45,6 +45,29 @@
+   const [row] = rowsOf(stopsOf(laptop(m)));
+   expect(row?.kind === 'strip' && row.groups.length).toBe(3);
+ });
++/** Ten minutes with a document on show and something else in use: an app outside Chrome, or a window we leave out. */
++const behind = (what: 'other-app' | 'not-pictured') => minutes('10:00', 10, ['doc']).map((m) => {
++  const windows: typeof m.windows = m.windows.map((w) => ({ ...w, source: { ...w.source, front: false } }));
++  if (what === 'other-app') return { ...m, otherAppInFront: true, windows };
++  return { ...m, windows: [{ pictured: false as const, source: { ...windows[0]!.source, windowId: 99, front: true } }, ...windows] };
++});
++test.each(['other-app', 'not-pictured'] as const)('time with something else in front is not time on the page behind it: %s', (what) => {
++  const m = behind(what);
++  const [row] = rowsOf(stopsOf(laptop(m)));
++  expect(row?.kind === 'strip' && row.sites).toEqual([]);
++  expect(shape([row!])).toEqual(['10 pictures']); // all still there to open
++  const { text } = drawDay(day(laptop(m)), { owner: 'x', showAll: true });
++  expect(text).not.toMatch(/\d+ min\b/);
++  expect(text.match(/data-do="open"/g)).toHaveLength(10);
++  expect(text.split('>In front: ' + gapWords(what).short + '<')).toHaveLength(11);
++  expect(text).toContain(`aria-label="10:00, Rivers project - Google Docs. In front: ${gapWords(what).short}"`);
++});
++test('only the minutes with the page itself in front count towards its site', () => {
++  const m = [...minutes('09:50', 10, ['doc']), ...behind('other-app'), ...minutes('10:10', 3, ['game'])];
++  const [row] = rowsOf(stopsOf(laptop(m)));
++  expect(row?.kind === 'strip' && row.sites).toEqual([{ site: 'docs.google.com', minutes: 10 }, { site: 'blockgames.example', minutes: 3 }]);
++  expect(drawDay(day(laptop(minutes('09:50', 10, ['doc']))), { owner: 'x', showAll: true }).text).not.toContain('In front');
++});
+ test('the latest picture is the latest on any laptop', () => {
+   expect(latestMinute(day(laptop(minutes('10:00', 3, ['doc'])), { ...laptop(minutes('09:00', 90, ['game'])), deviceId: 'two' }))?.minute.at).toBe('2026-12-22T10:29:00Z');
+   expect(latestMinute(day())).toBeNull();

@@ -1,0 +1,21 @@
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -21,8 +21,10 @@
+ 
+ const browser = await chromium.launch();
+ let failures = 0;
++let ran = 0;
+ async function check(name: string, setUp: SetUp, work: (page: Page, home: Pretend) => Promise<void>): Promise<void> {
+   if (!name.includes(only)) return;
++  ran += 1;
+   const home = pretendHousehold();
+   setUp.before?.(home);
+   const { origin, close } = await serve(pages, withLaptop(home));
+@@ -553,5 +555,5 @@
+   assert.ok(last.marked.includes('smelly socks') && !last.marked.includes('stupid') && last.marked.length === suggestedWords.length);
+ });
+ await browser.close();
+-console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');
+-process.exit(failures === 0 ? 0 : 1);
++console.log(ran === 0 ? 'No job is named like "' + only + '": nothing ran.' : ran + ' run. ' + (failures === 0 ? 'Every job done.' : failures + ' failed.'));
++process.exit(ran > 0 && failures === 0 ? 0 : 1);

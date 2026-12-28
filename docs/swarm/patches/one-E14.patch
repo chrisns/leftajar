@@ -1,0 +1,53 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -161,6 +161,7 @@
+ | Wi-Fi off for ten minutes, then on | The missing minutes arrive |
+ | Shut the lid for ten minutes | "Not in use" |
+ | Restart, and sign in again | Pictures go on, with nothing to set up |
++| Right-click the sign, then **Options** | The setup page. If anything has gone wrong, **Notes for a grown-up** is at the bottom, newest first. **Unproven** |
+ 
+ ## 9. Prove it updates
+ 
+--- a/extension/static/manifest.json
++++ b/extension/static/manifest.json
+@@ -5,6 +5,7 @@
+   "minimum_chrome_version": "140",
+   "background": { "service_worker": "worker.js" },
+   "action": { "default_title": "Pictures are on. Click to see them.", "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" } },
++  "options_ui": { "page": "setup.html", "open_in_tab": true },
+   "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
+   "permissions": ["alarms", "idle", "scripting", "storage", "system.display", "tabs", "unlimitedStorage", "webNavigation"],
+   "host_permissions": ["<all_urls>"],
+--- a/extension/test/parts.test.ts
++++ b/extension/test/parts.test.ts
+@@ -55,6 +55,9 @@
+   const manifest = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')) as Record<string, unknown>;
+   expect(manifest).toMatchObject({ version: built.version, update_url: 'https://updates.invalid/update.xml', manifest_version: 3 });
+   expect(manifest).not.toHaveProperty('key');
++  // A right-click on the sign, then Options: once joined, the only way to the notes for a grown-up.
++  expect(manifest).toHaveProperty('options_ui', { page: 'setup.html', open_in_tab: true });
++  expect(files).toContain('setup.html');
+   const places = [...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]);
+   expect(new Set(places)).toEqual(new Set(['json-schema.org', 'www.childline.org.uk', 'updates.invalid']));
+   expect(text).not.toMatch(/chrome\.management|juniper|rowan|\b192\.168|\/Users\//i);
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -35,6 +35,18 @@
+   expect(l.shelf.minutes.size).toBe(0);
+ });
+ 
++it('leaves one note, at its newest time, for a fault that goes on for half an hour, and keeps the first cause', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.chrome.capture = async () => { throw new Error('No graphics'); };
++  await l.pass(1);
++  l.chrome.capture = async () => 'QUJD';
++  Object.assign(l.server, { fetch: async () => new Response('Bad gateway', { status: 502 }) });
++  await l.pass(30, { kill: true });
++  expect(l.saved.problems.map((p) => p.what)).toEqual([expect.stringContaining('could not take a picture'), expect.stringContaining('502')]);
++  expect(l.time - l.saved.problems[1]!.at).toBeLessThan(60_000);
++});
++
+ it('joins with a typed code, takes a picture at once and then one a minute', async () => {
+   const l = new Laptop();
+   l.chrome.open(homework);

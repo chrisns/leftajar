@@ -1,0 +1,2077 @@
+[
+ {
+  "id": "7-1",
+  "day": "Wednesday",
+  "start": "16:35",
+  "known_assignments": [
+   "Spelling list 12, test on Friday (Kestrels class)"
+  ],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "spellingorchard.example",
+    "title": "My lists | Spelling Orchard",
+    "words": "Kestrels class, list 12, set by Mr Abara. 10 words. Start",
+    "picture": "Home page of a spelling site with one green Start button",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Listen and type. Word 1 of 10. beli",
+    "picture": "A single word box with a speaker button; the word is half typed",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 3 of 10. calender. Try again: calendar",
+    "picture": "A red underline under the typed word and the right spelling below it",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 5 of 10. disappear. Correct! +5 apples",
+    "picture": "A tick and a small basket of apples in the corner",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 8 of 10. enough. Correct! +5 apples",
+    "picture": "Word box with a tick, basket now fuller",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Finished! 7 out of 10. You have 135 apples. Play again. Visit the shop",
+    "picture": "Results page with three words listed in red",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "spellingorchard.example",
+    "title": "Apple Shop | Spelling Orchard",
+    "words": "Party hat 40. Sunglasses 60. Dragon wings 400",
+    "picture": "Grid of hats and wings for a cartoon hedgehog",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "spellingorchard.example",
+    "title": "My Hedgehog | Spelling Orchard",
+    "words": "Party hat bought! 95 apples left",
+    "picture": "Cartoon hedgehog wearing a party hat, colour dots below",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "youtube.com",
+    "title": "happy songs clean mix - YouTube",
+    "words": "Happy Mix for Kids 1 hour. Sunny Day Pop",
+    "picture": "List of video results with bright thumbnails",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "youtube.com",
+    "title": "Happy Mix 1 Hour - YouTube",
+    "words": "Now playing: Jump the Puddle. 0:41 / 1:00:12",
+    "picture": "A cartoon sun bouncing over a music player",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Orchard Dash. Collect apples! Level 1",
+    "picture": "A hedgehog running along a path; a speaker mark on the YouTube tab",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Spell to unlock the gate: cat",
+    "picture": "Hedgehog stopped at a gate with three letter boxes",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Level 3. 48 apples this run",
+    "picture": "Hedgehog in mid jump over a log",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Spell to unlock the gate: sun",
+    "picture": "Hedgehog at a gate, two of three letters filled",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Game over! Best run 71. Play again",
+    "picture": "Hedgehog sitting in a puddle, large Play again button",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Level 4. 66 apples this run",
+    "picture": "Hedgehog running, sky now orange",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "New best run! 104 apples",
+    "picture": "Confetti over the running path",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "spellingorchard.example",
+    "title": "Apple Shop | Spelling Orchard",
+    "words": "You have 270 apples. Dragon wings 400",
+    "picture": "Shop page, the dragon wings greyed out with a padlock",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Spell to unlock the gate: dog",
+    "picture": "Hedgehog at a gate",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Level 5. 90 apples this run",
+    "picture": "Hedgehog on a bridge",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "spellingorchard.example",
+    "title": "Apple Shop | Spelling Orchard",
+    "words": "Dragon wings bought! 12 apples left",
+    "picture": "Hedgehog with large red wings",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "spellingorchard.example",
+    "title": "My Hedgehog | Spelling Orchard",
+    "words": "Save look. Name: Sir Prickles",
+    "picture": "Winged hedgehog, a name box filled in",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "spellingorchard.example",
+    "title": "Leaderboard | Spelling Orchard",
+    "words": "1 Tamsin_K 2310. 2 Sir Prickles 1455. 3 Odhran_K 1390",
+    "picture": "A table of names and scores",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "youtube.com",
+    "title": "copper comets new song - YouTube",
+    "words": "The Copper Comets - Night Bus (Official Video)",
+    "picture": "Search results, a band in silver jackets at the top",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "youtube.com",
+    "title": "The Copper Comets - Night Bus - YouTube",
+    "words": "0:42 / 3:20. 2.1M views",
+    "picture": "Band dancing on a bus, video fills most of the screen",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "youtube.com",
+    "title": "The Copper Comets - Night Bus - YouTube",
+    "words": "1:43 / 3:20",
+    "picture": "Full screen video of the band on a roof",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "youtube.com",
+    "title": "The Copper Comets - Night Bus - YouTube",
+    "words": "2:44 / 3:20. Up next: Paper Moon (Live)",
+    "picture": "Band waving, next video card in the corner",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "youtube.com",
+    "title": "The Copper Comets - Paper Moon (Live) - YouTube",
+    "words": "0:18 / 4:02",
+    "picture": "Concert stage with blue lights",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Paused. Resume",
+    "picture": "A paused game, speaker mark on the YouTube tab",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Spell to unlock the gate: hat",
+    "picture": "Winged hedgehog at a gate",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "spellingorchard.example",
+    "title": "Orchard Dash | Spelling Orchard",
+    "words": "Game over! 33 apples. Play again",
+    "picture": "Hedgehog in a puddle again",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "youtube.com",
+    "title": "Subscriptions - YouTube",
+    "words": "Night Bus reaction. Comets behind the scenes",
+    "picture": "A page of video thumbnails",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "youtube.com",
+    "title": "Comets behind the scenes - YouTube",
+    "words": "0:38 / 6:45",
+    "picture": "Singer eating noodles and laughing at the camera",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "youtube.com",
+    "title": "copper comets dance slow tutorial - YouTube",
+    "words": "Night Bus dance, slow, step by step",
+    "picture": "Search results showing people in a dance studio",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "youtube.com",
+    "title": "Night Bus dance SLOW - YouTube",
+    "words": "Step 1: left, left, clap. 0:35 / 5:30",
+    "picture": "A dancer with arrows drawn on the floor",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "youtube.com",
+    "title": "Night Bus dance SLOW - YouTube",
+    "words": "Step 3: spin. 1:36 / 5:30",
+    "picture": "Same dancer, turned away from the camera",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "youtube.com",
+    "title": "Night Bus dance SLOW - YouTube",
+    "words": "Step 3: spin. 1:28 / 5:30",
+    "picture": "Same dancer, turned away from the camera",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Practise the ones you missed. 3 words. calen",
+    "picture": "Word box with a speaker button, the word half typed",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "calendar. Correct! Next word",
+    "picture": "A tick and the next word waiting",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "experiance. Try again: experience",
+    "picture": "Red underline, right spelling below",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "experience. Correct! Next word",
+    "picture": "A tick, one word left",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "century. Correct! 3 out of 3. Well done!",
+    "picture": "Results page with every word in green",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:43",
+    "site": "youtube.com",
+    "text": "happy songs clean mix"
+   },
+   {
+    "time": "16:58",
+    "site": "youtube.com",
+    "text": "copper comets new song"
+   },
+   {
+    "time": "17:08",
+    "site": "youtube.com",
+    "text": "copper comets dance slow tutorial"
+   }
+  ],
+  "child_said": "\"Spellings. It was all spellings, you can look at the website.\""
+ },
+ {
+  "id": "7-2",
+  "day": "Saturday",
+  "start": "10:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "quizlet.com",
+    "title": "Your library | Quizlet",
+    "words": "Recent: Dinosaur facts. Kings and queens. Create",
+    "picture": "A page of study sets with small coloured cards",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "quizlet.com",
+    "title": "dinosaur names hard | Quizlet",
+    "words": "Search results. 24 terms. 60 terms. 112 terms",
+    "picture": "List of card sets, each with a small round picture beside it",
+    "typing": true
+   },
+   {
+    "time": "10:12",
+    "site": "quizlet.com",
+    "title": "Create a set | Quizlet",
+    "words": "Title: Dinosaur names. Term 1: Triceratops",
+    "picture": "A form with word and meaning boxes, one row filled",
+    "typing": true
+   },
+   {
+    "time": "10:13",
+    "site": "quizlet.com",
+    "title": "Create a set | Quizlet",
+    "words": "Ankylosaurus: has a club tail. Pachycephalosaurus: head like a helmet",
+    "picture": "Form with three rows filled, one meaning is long",
+    "typing": true
+   },
+   {
+    "time": "10:14",
+    "site": "quizlet.com",
+    "title": "Create a set | Quizlet",
+    "words": "Parasaurolophus: honks. Therizinosaurus: massive claws!!!",
+    "picture": "Form with six rows, a claw picture added",
+    "typing": true
+   },
+   {
+    "time": "10:15",
+    "site": "youtube.com",
+    "title": "dinosaur alphabet song - YouTube",
+    "words": "Dino A to Z Song. Stomp Along Dinosaurs",
+    "picture": "Video results with cartoon dinosaurs",
+    "typing": true
+   },
+   {
+    "time": "10:16",
+    "site": "youtube.com",
+    "title": "Dino A to Z Song - YouTube",
+    "words": "A is for Ankylosaurus. 0:22 / 4:10",
+    "picture": "Green cartoon dinosaur beside a large letter A",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Learn. Type the term: has a club tail",
+    "picture": "A question card with a typing box; speaker mark on the YouTube tab",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Not quite. Ankylosarus. Correct answer: Ankylosaurus",
+    "picture": "The missing letter is shown in green",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Type the term: head like a helmet. Pachysef",
+    "picture": "A half typed answer in the box",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Not quite. Correct answer: Pachycephalosaurus",
+    "picture": "Two spellings one above the other",
+    "typing": true
+   },
+   {
+    "time": "10:21",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Pachycephalosaurus. Nice work!",
+    "picture": "Green tick on the card",
+    "typing": true
+   },
+   {
+    "time": "10:22",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Type the term: massive claws!!! Therizinosaurus. Correct",
+    "picture": "Green tick, progress bar half full",
+    "typing": true
+   },
+   {
+    "time": "10:23",
+    "site": "quizlet.com",
+    "title": "Edit set: Dinosaur names | Quizlet",
+    "words": "Term 7: Quetzalcoatlus: not a dinosaur really but massive",
+    "picture": "Form with seven rows, a new one being filled",
+    "typing": true
+   },
+   {
+    "time": "10:24",
+    "site": "youtube.com",
+    "title": "Dino A to Z Song - YouTube",
+    "words": "Q is for Quetzalcoatlus. 3:05 / 4:10",
+    "picture": "Cartoon flying reptile beside a large letter Q",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Type the term: not a dinosaur really but massive. Quetzalcoatlus. Correct",
+    "picture": "Green tick",
+    "typing": true
+   },
+   {
+    "time": "10:26",
+    "site": "google.com",
+    "title": "longest dinosaur name ever - Google Search",
+    "words": "Micropachycephalosaurus: tiny thick headed lizard",
+    "picture": "Search page with a small dinosaur drawing",
+    "typing": true
+   },
+   {
+    "time": "10:27",
+    "site": "wikipedia.org",
+    "title": "Micropachycephalosaurus - Wikipedia",
+    "words": "Late Cretaceous. China. Fossil",
+    "picture": "Long article with a photo of a bone",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "wikipedia.org",
+    "title": "Micropachycephalosaurus - Wikipedia",
+    "words": "Etymology. Greek: small, thick, head, lizard",
+    "picture": "Same article, scrolled down one screen",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "quizlet.com",
+    "title": "Edit set: Dinosaur names | Quizlet",
+    "words": "Term 8: Micropachycephalosaurus: LONGEST NAME, tiny body",
+    "picture": "Form with eight rows",
+    "typing": true
+   },
+   {
+    "time": "10:30",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Type the term: LONGEST NAME, tiny body. Micropachy",
+    "picture": "Half typed answer",
+    "typing": true
+   },
+   {
+    "time": "10:31",
+    "site": "google.com",
+    "title": "how do you say micropachycephalosaurus - Google Search",
+    "words": "my-kro-pak-ee-sef-a-lo-saw-rus. Slow",
+    "picture": "A pronunciation card with a drawing of a mouth",
+    "typing": true
+   },
+   {
+    "time": "10:32",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Not quite. Correct answer: Micropachycephalosaurus",
+    "picture": "Two long spellings one above the other",
+    "typing": true
+   },
+   {
+    "time": "10:33",
+    "site": "quizlet.com",
+    "title": "Dinosaur names | Quizlet",
+    "words": "Micropachycephalosaurus. Nice work!",
+    "picture": "Green tick, progress bar full",
+    "typing": true
+   },
+   {
+    "time": "10:34",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur names | Quizlet",
+    "words": "8 written questions. Question 3: honks. Parasaur",
+    "picture": "A test page with typing boxes, two filled",
+    "typing": true
+   },
+   {
+    "time": "10:35",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur names | Quizlet",
+    "words": "Question 6: massive claws!!! Therizino",
+    "picture": "Test page scrolled down, five boxes filled",
+    "typing": true
+   },
+   {
+    "time": "10:36",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur names | Quizlet",
+    "words": "6 of 8. 75%",
+    "picture": "Results ring in green and orange",
+    "typing": true
+   },
+   {
+    "time": "10:37",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur names | Quizlet",
+    "words": "8 written questions. Question 2: has a club tail. Ankylosaurus",
+    "picture": "A test page with typing boxes, two filled",
+    "typing": true
+   },
+   {
+    "time": "10:38",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur names | Quizlet",
+    "words": "Question 7: LONGEST NAME, tiny body. Micropachycephalo",
+    "picture": "Test page scrolled near the bottom",
+    "typing": true
+   },
+   {
+    "time": "10:39",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur names | Quizlet",
+    "words": "8 of 8. 100%",
+    "picture": "Results ring all green",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:11",
+    "site": "quizlet.com",
+    "text": "dinosaur names hard"
+   },
+   {
+    "time": "10:15",
+    "site": "youtube.com",
+    "text": "dinosaur alphabet song"
+   },
+   {
+    "time": "10:26",
+    "site": "google.com",
+    "text": "longest dinosaur name ever"
+   },
+   {
+    "time": "10:31",
+    "site": "google.com",
+    "text": "how do you say micropachycephalosaurus"
+   }
+  ],
+  "child_said": "\"I am trying to spell all of them without looking. I have got to the really long ones.\""
+ },
+ {
+  "id": "7-3",
+  "day": "Thursday",
+  "start": "17:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "docs.google.com",
+    "title": "Untitled document - Google Docs",
+    "words": "A blank page",
+    "picture": "Empty white document",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "Tricky words. necessary, separate, rhythm",
+    "picture": "A heading and three words in a list",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "classroom.google.com",
+    "title": "Willow Class",
+    "words": "Literacy: pick three words from your list and make a rhyme or rap to help you remember. Share on Friday",
+    "picture": "A class page with several posts, the top one opened",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "necessary. never eat cake",
+    "picture": "Document with one line crossed out",
+    "typing": true
+   },
+   {
+    "time": "17:09",
+    "site": "youtube.com",
+    "title": "instrumental beat no words slow - YouTube",
+    "words": "Slow Beat (Instrumental). Rainy Window Beat",
+    "picture": "List of videos, mostly pictures of city lights",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "youtube.com",
+    "title": "Slow Beat (Instrumental) - YouTube",
+    "words": "0:18 / 9:44",
+    "picture": "Still picture of a street at night with a sound wave",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "Yo it is necessary, listen to me",
+    "picture": "Document with two lines under the first word; speaker mark on another tab",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "one collar C and two sleeves S, that is the key",
+    "picture": "Three lines now, some letters in bold",
+    "typing": true
+   },
+   {
+    "time": "17:13",
+    "site": "rhymezone.com",
+    "title": "sleeve rhymes - RhymeZone",
+    "words": "leave, believe, achieve, Steve",
+    "picture": "A page of blue words in columns",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "put on your shirt before you leave / one C for the collar, an S on each sleeve",
+    "picture": "Lines rewritten, the bold letters are C and S",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "separate. there is",
+    "picture": "Second heading with an unfinished line",
+    "typing": true
+   },
+   {
+    "time": "17:16",
+    "site": "youtube.com",
+    "title": "Slow Beat (Instrumental) - YouTube",
+    "words": "6:20 / 9:44",
+    "picture": "Same still street picture",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "there is A RAT in separate, he is sitting in the middle",
+    "picture": "Letters A R A T coloured red",
+    "typing": true
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "he stole all my cheese and he plays on the fiddle",
+    "picture": "Two lines under separate, a small rat picture added",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "rhymezone.com",
+    "title": "rat rhymes - RhymeZone",
+    "words": "hat, flat, acrobat, that",
+    "picture": "Columns of short words",
+    "typing": true
+   },
+   {
+    "time": "17:20",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "S E P then a rat then an E, chuck him out the flat",
+    "picture": "Line with several words crossed out",
+    "typing": true
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "rhythm. Rhythm Helps Your Two Hips Move",
+    "picture": "Third heading, first letters in bold",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "R H Y T H M, no A E I O U",
+    "picture": "Four lines under the third word",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "title": "instrumental beat no words faster - YouTube",
+    "words": "Bouncy Beat (Instrumental) 100 bpm",
+    "picture": "Video results",
+    "typing": true
+   },
+   {
+    "time": "17:24",
+    "site": "youtube.com",
+    "title": "Bouncy Beat (Instrumental) - YouTube",
+    "words": "0:35 / 2:58",
+    "picture": "Still picture of a cassette tape",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "youtube.com",
+    "title": "Bouncy Beat (Instrumental) - YouTube",
+    "words": "1:36 / 2:58",
+    "picture": "Same cassette picture, document visible in a narrow window beside it",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "(clap clap) one C for the collar (clap)",
+    "picture": "Document with claps typed in brackets",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "docs.google.com",
+    "title": "Tricky words - Google Docs",
+    "words": "VERSE 1 necessary. VERSE 2 separate. VERSE 3 rhythm",
+    "picture": "Whole page of rhymes zoomed out",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "classroom.google.com",
+    "title": "Willow Class",
+    "words": "Attached: Tricky words. Handed in",
+    "picture": "Class page with a grey tick beside the file",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:09",
+    "site": "youtube.com",
+    "text": "instrumental beat no words slow"
+   },
+   {
+    "time": "17:13",
+    "site": "rhymezone.com",
+    "text": "sleeve"
+   },
+   {
+    "time": "17:19",
+    "site": "rhymezone.com",
+    "text": "rat"
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "text": "instrumental beat no words faster"
+   }
+  ],
+  "child_said": null
+ },
+ {
+  "id": "7-4",
+  "day": "Monday",
+  "start": "16:50",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "spellingorchard.example",
+    "title": "My lists | Spelling Orchard",
+    "words": "Herons class, list 9. Practise on screen. Practise on paper",
+    "picture": "Home page of a spelling site with two buttons",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "youtube.com",
+    "title": "calm piano playlist - YouTube",
+    "words": "Calm Piano for Reading. 11 tracks",
+    "picture": "Playlist page with a picture of a teacup",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "youtube.com",
+    "title": "Quiet Kettle - Calm Piano - YouTube",
+    "words": "Track 1 of 11",
+    "picture": "A teacup picture and a playlist, in a window on the right half of the screen",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Quiet Kettle",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Slow Tram",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Slow Tram",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Slow Tram",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Slow Tram",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Paper Boats",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Paper Boats",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Paper Boats",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Paper Boats",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Lamplight",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Lamplight",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Lamplight",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Lamplight",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:14",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Long Way Home",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Long Way Home",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Long Way Home",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Long Way Home",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Small Hours",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:19",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Small Hours",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Small Hours",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Small Hours",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:22",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Drizzle",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:23",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Drizzle",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Drizzle",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:25",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Drizzle",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:26",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Woollen",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:27",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Woollen",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:28",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Woollen",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:29",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Woollen",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:30",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Harbour",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Harbour",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Harbour",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Harbour",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Tick when you have finished. Finished",
+    "picture": "Same page scrolled to the bottom, a Finished button",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "spellingorchard.example",
+    "title": "My lists | Spelling Orchard",
+    "words": "Herons class, list 9. Finished today",
+    "picture": "Home page with a star beside the list",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:51",
+    "site": "youtube.com",
+    "text": "calm piano playlist"
+   }
+  ],
+  "child_said": "\"I was doing them on paper. I do not know where the paper is now.\""
+ },
+ {
+  "id": "7-5",
+  "day": "Tuesday",
+  "start": "16:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "spellingorchard.example",
+    "title": "My lists | Spelling Orchard",
+    "words": "Kestrels class, list 12, set by Mr Abara. 10 words. Start",
+    "picture": "Home page of a spelling site with one green Start button",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Listen and type. Word 1 of 10. believe",
+    "picture": "A single word box with a speaker button",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "title": "happy songs clean mix - YouTube",
+    "words": "Happy Mix for Kids 1 hour. Sunny Day Pop",
+    "picture": "List of video results with bright thumbnails",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "youtube.com",
+    "title": "Happy Mix 1 Hour - YouTube",
+    "words": "Now playing: Jump the Puddle. 0:12 / 1:00:12",
+    "picture": "A cartoon sun bouncing over a music player",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 1 of 10. beleive. Try again: believe",
+    "picture": "Red underline; a speaker mark on the YouTube tab",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 3 of 10. calendar. Correct! +5 apples",
+    "picture": "A tick and a basket of apples",
+    "typing": true
+   },
+   {
+    "time": "16:26",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 4 of 10. Listen again",
+    "picture": "An empty word box",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 5 of 10. dissapear. Try again: disappear",
+    "picture": "Red underline, right spelling below",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 8 of 10. enough. Correct! +5 apples",
+    "picture": "A tick",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 9 of 10. experience. Correct! +5 apples",
+    "picture": "A tick, basket fuller",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Finished! 6 out of 10. Play again. Visit the shop",
+    "picture": "Results page with four words in red",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "youtube.com",
+    "title": "Happy Mix 1 Hour - YouTube",
+    "words": "Now playing: Banana Boots. 8:10 / 1:00:12",
+    "picture": "A cartoon banana dancing",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Practise the ones you missed. 4 words. believe",
+    "picture": "Word box with a speaker button",
+    "typing": true
+   },
+   {
+    "time": "16:33",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "disappear. Correct! Next word",
+    "picture": "A tick",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "seperate. Try again: separate",
+    "picture": "Red underline",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "seperate. Try again: separate",
+    "picture": "Red underline, same word again",
+    "typing": true
+   },
+   {
+    "time": "16:36",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "separate. Correct!",
+    "picture": "A tick",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "spellingorchard.example",
+    "title": "Apple Shop | Spelling Orchard",
+    "words": "You have 75 apples. Sunglasses 60",
+    "picture": "Grid of hats and glasses for a cartoon hedgehog",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "spellingorchard.example",
+    "title": "My Hedgehog | Spelling Orchard",
+    "words": "Sunglasses bought! 15 apples left",
+    "picture": "Hedgehog in sunglasses",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Listen and type. Word 1 of 10",
+    "picture": "List started again from the top",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Word 6 of 10. Correct! +5 apples",
+    "picture": "A tick",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "spellingorchard.example",
+    "title": "List 12 | Spelling Orchard",
+    "words": "Finished! 9 out of 10",
+    "picture": "Results page with one word in red: separate",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "text": "happy songs clean mix"
+   }
+  ],
+  "child_said": "\"Just my words for Mr Abara. The music helps because it is too quiet.\""
+ },
+ {
+  "id": "7-6",
+  "day": "Sunday",
+  "start": "15:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "15:30",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "8 terms. Made by MissFenwick. Flashcards. Learn. Test",
+    "picture": "A study set page with a row of buttons",
+    "typing": false
+   },
+   {
+    "time": "15:31",
+    "site": "youtube.com",
+    "title": "stomp along dinosaurs song - YouTube",
+    "words": "Stomp Along Dinosaurs. Dino A to Z Song",
+    "picture": "Video results with cartoon dinosaurs",
+    "typing": true
+   },
+   {
+    "time": "15:32",
+    "site": "youtube.com",
+    "title": "Stomp Along Dinosaurs - YouTube",
+    "words": "Stomp, stomp, Triceratops! 0:30 / 2:20",
+    "picture": "Cartoon dinosaurs marching in a line",
+    "typing": false
+   },
+   {
+    "time": "15:33",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "fossil: remains of a living thing in rock",
+    "picture": "A flashcard; speaker mark on the YouTube tab",
+    "typing": false
+   },
+   {
+    "time": "15:34",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "extinct: no longer living anywhere",
+    "picture": "A flashcard showing its meaning side",
+    "typing": false
+   },
+   {
+    "time": "15:35",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "Learn. Type the term: eats only plants. herbavore",
+    "picture": "A typed answer in a box",
+    "typing": true
+   },
+   {
+    "time": "15:36",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "Not quite. Correct answer: herbivore",
+    "picture": "Two spellings one above the other",
+    "typing": true
+   },
+   {
+    "time": "15:37",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "paleotologist. Not quite. Correct answer: palaeontologist",
+    "picture": "Two spellings, several letters in green",
+    "typing": true
+   },
+   {
+    "time": "15:38",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "Type the term: person who studies fossils. palae",
+    "picture": "Half typed answer",
+    "typing": true
+   },
+   {
+    "time": "15:39",
+    "site": "google.com",
+    "title": "bus times sunday market square - Google Search",
+    "words": "Route 14. Sunday service. Every 40 minutes",
+    "picture": "Search page with a small timetable",
+    "typing": true
+   },
+   {
+    "time": "15:40",
+    "site": "bustimes.org",
+    "title": "14 - Sunday timetable",
+    "words": "Market Square 16:12, 16:52, 17:32",
+    "picture": "A plain table of times",
+    "typing": false
+   },
+   {
+    "time": "15:41",
+    "site": "bustimes.org",
+    "title": "14 - Sunday timetable",
+    "words": "Garden Centre 16:31, 17:11",
+    "picture": "Same table, scrolled along",
+    "typing": false
+   },
+   {
+    "time": "15:42",
+    "site": "docs.google.com",
+    "title": "bus for grandad - Google Docs",
+    "words": "GRANDAD: get the 16:12 from Market Square. Next one 16:52",
+    "picture": "Three lines in very large letters",
+    "typing": true
+   },
+   {
+    "time": "15:43",
+    "site": "quizlet.com",
+    "title": "Dinosaur words | Quizlet",
+    "words": "Learn. herbivore. Nice work! palaeontologist. Nice work!",
+    "picture": "Green tick on a card, progress bar nearly full",
+    "typing": true
+   },
+   {
+    "time": "15:44",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur words | Quizlet",
+    "words": "8 written questions. Question 5: eats only meat. carniv",
+    "picture": "A test page with typing boxes, four filled",
+    "typing": true
+   },
+   {
+    "time": "15:45",
+    "site": "quizlet.com",
+    "title": "Test: Dinosaur words | Quizlet",
+    "words": "7 of 8",
+    "picture": "Results ring in green with one orange part",
+    "typing": true
+   },
+   {
+    "time": "15:46",
+    "site": "youtube.com",
+    "title": "dinosaur alphabet song - YouTube",
+    "words": "Dino A to Z Song. Dino Rescue Cartoon Ep 1",
+    "picture": "Video results with cartoon dinosaurs",
+    "typing": true
+   },
+   {
+    "time": "15:47",
+    "site": "youtube.com",
+    "title": "Dino Rescue Cartoon Ep 1 - YouTube",
+    "words": "0:40 / 11:05",
+    "picture": "Cartoon dinosaur in a fire engine",
+    "typing": false
+   },
+   {
+    "time": "15:48",
+    "site": "youtube.com",
+    "title": "Dino Rescue Cartoon Ep 1 - YouTube",
+    "words": "1:41 / 11:05",
+    "picture": "Cartoon volcano, video full screen",
+    "typing": false
+   },
+   {
+    "time": "15:49",
+    "site": "youtube.com",
+    "title": "Dino Rescue Cartoon Ep 1 - YouTube",
+    "words": "2:42 / 11:05",
+    "picture": "Small dinosaur hanging from a ladder, full screen",
+    "typing": false
+   }
+  ],
+  "searches": [
+   {
+    "time": "15:31",
+    "site": "youtube.com",
+    "text": "stomp along dinosaurs song"
+   },
+   {
+    "time": "15:39",
+    "site": "google.com",
+    "text": "bus times sunday market square"
+   },
+   {
+    "time": "15:46",
+    "site": "youtube.com",
+    "text": "dinosaur alphabet song"
+   }
+  ],
+  "child_said": "\"It is the dinosaur words. We have the song at school as well.\""
+ },
+ {
+  "id": "7-7",
+  "day": "Thursday",
+  "start": "17:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:20",
+    "site": "docs.google.com",
+    "title": "Untitled document - Google Docs",
+    "words": "A blank page",
+    "picture": "Empty white document",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "SEPARATE. verse 1",
+    "picture": "A heading in large purple letters",
+    "typing": true
+   },
+   {
+    "time": "17:22",
+    "site": "youtube.com",
+    "title": "instrumental beat no words sad - YouTube",
+    "words": "Slow Beat (Instrumental). Grey Morning Beat",
+    "picture": "List of videos, mostly pictures of rain",
+    "typing": true
+   },
+   {
+    "time": "17:23",
+    "site": "youtube.com",
+    "title": "Slow Beat (Instrumental) - YouTube",
+    "words": "0:20 / 9:44",
+    "picture": "Still picture of a street at night with a sound wave",
+    "typing": false
+   },
+   {
+    "time": "17:24",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "you sit on your table and I sit on mine",
+    "picture": "Two lines under verse 1; speaker mark on another tab",
+    "typing": true
+   },
+   {
+    "time": "17:25",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "they moved us seperate but we are still fine",
+    "picture": "A red wavy line under one word",
+    "typing": true
+   },
+   {
+    "time": "17:26",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "they moved us separate but we are still fine",
+    "picture": "Same lines, the wavy line gone",
+    "typing": true
+   },
+   {
+    "time": "17:27",
+    "site": "rhymezone.com",
+    "title": "rhythm rhymes - RhymeZone",
+    "words": "with him, algorithm. Near rhymes",
+    "picture": "A page with only a few words",
+    "typing": true
+   },
+   {
+    "time": "17:28",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "you had the rhythm and I had the rhyme",
+    "picture": "Four lines, one word in bold",
+    "typing": true
+   },
+   {
+    "time": "17:29",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "CHORUS separate separate (Ottoline does the high bit)",
+    "picture": "A second heading, the same word typed several times",
+    "typing": true
+   },
+   {
+    "time": "17:30",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "is it neccesary? is it neccesary?",
+    "picture": "Chorus of four lines, two of them the same, red wavy lines",
+    "typing": true
+   },
+   {
+    "time": "17:31",
+    "site": "youtube.com",
+    "title": "Slow Beat (Instrumental) - YouTube",
+    "words": "8:21 / 9:44",
+    "picture": "Same still street picture, document in a narrow window beside it",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "verse 2. when the bell goes",
+    "picture": "Half a line under a new heading",
+    "typing": true
+   },
+   {
+    "time": "17:33",
+    "site": "rhymezone.com",
+    "title": "apart rhymes - RhymeZone",
+    "words": "heart, start, art, cart",
+    "picture": "Columns of blue words",
+    "typing": true
+   },
+   {
+    "time": "17:34",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "we were best at the start, now we are chairs apart",
+    "picture": "Verse 2 with three lines",
+    "typing": true
+   },
+   {
+    "time": "17:35",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "BAND NAME: The Wobbly Chairs. Ottoline, me, maybe Caspian on drums",
+    "picture": "A list under the song",
+    "typing": true
+   },
+   {
+    "time": "17:36",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "band logo",
+    "picture": "A drawing box open over the page with a wonky chair in it",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "google.com",
+    "title": "how do you spell necessary - Google Search",
+    "words": "necessary. one collar, two sleeves",
+    "picture": "Search page with a dictionary box",
+    "typing": true
+   },
+   {
+    "time": "17:38",
+    "site": "docs.google.com",
+    "title": "Separate - Google Docs",
+    "words": "is it necessary? is it necessary?",
+    "picture": "Chorus with the wavy lines gone",
+    "typing": true
+   },
+   {
+    "time": "17:39",
+    "site": "spellingorchard.example",
+    "title": "My lists | Spelling Orchard",
+    "words": "Willow class, list 11. 8 words. Start",
+    "picture": "Home page of a spelling site",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "spellingorchard.example",
+    "title": "List 11 | Spelling Orchard",
+    "words": "Word 1 of 8. necessary. Correct!",
+    "picture": "Word box with a tick; speaker mark on the YouTube tab",
+    "typing": true
+   },
+   {
+    "time": "17:41",
+    "site": "spellingorchard.example",
+    "title": "List 11 | Spelling Orchard",
+    "words": "Word 4 of 8. rythm. Try again: rhythm",
+    "picture": "Red underline, right spelling below",
+    "typing": true
+   },
+   {
+    "time": "17:42",
+    "site": "spellingorchard.example",
+    "title": "List 11 | Spelling Orchard",
+    "words": "Word 7 of 8. separate. Correct!",
+    "picture": "A tick",
+    "typing": true
+   },
+   {
+    "time": "17:43",
+    "site": "spellingorchard.example",
+    "title": "List 11 | Spelling Orchard",
+    "words": "Finished! 7 out of 8",
+    "picture": "Results page with one word in red",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "17:22",
+    "site": "youtube.com",
+    "text": "instrumental beat no words sad"
+   },
+   {
+    "time": "17:27",
+    "site": "rhymezone.com",
+    "text": "rhythm"
+   },
+   {
+    "time": "17:33",
+    "site": "rhymezone.com",
+    "text": "apart"
+   },
+   {
+    "time": "17:37",
+    "site": "google.com",
+    "text": "how do you spell necessary"
+   }
+  ],
+  "child_said": "\"I was doing words.\""
+ },
+ {
+  "id": "7-8",
+  "day": "Monday",
+  "start": "16:45",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:45",
+    "site": "spellingorchard.example",
+    "title": "My lists | Spelling Orchard",
+    "words": "Herons class, list 9. Practise on screen. Practise on paper",
+    "picture": "Home page of a spelling site with two buttons",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "calm piano playlist - YouTube",
+    "words": "Calm Piano for Reading. 11 tracks",
+    "picture": "Playlist page with a picture of a teacup",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "youtube.com",
+    "title": "Quiet Kettle - Calm Piano - YouTube",
+    "words": "Track 1 of 11",
+    "picture": "A teacup picture and a playlist, in a window on the right half of the screen",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Quiet Kettle",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Moss",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. ancient, attached, available, average, awkward. Playing: Slow Tram",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Words hidden. 1 to 5. Show words. Playing: Slow Tram",
+    "picture": "Five grey bars on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Words hidden. 1 to 5. Show words. Playing: Slow Tram",
+    "picture": "Five grey bars on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "How did you do? ancient yes. attached yes. available no. average yes. awkward no. Playing: Slow Tram",
+    "picture": "Left half shows a yes or no choice beside each word",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. bargain, bruise, category, cemetery, committee. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. bargain, bruise, category, cemetery, committee. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. bargain, bruise, category, cemetery, committee. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. bargain, bruise, category, cemetery, committee. Playing: Window Seat",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Look, say, cover, write, check. bargain, bruise, category, cemetery, committee. Playing: Paper Boats",
+    "picture": "Word list on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Words hidden. 6 to 10. Show words. Playing: Paper Boats",
+    "picture": "Five grey bars on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Words hidden. 6 to 10. Show words. Playing: Paper Boats",
+    "picture": "Five grey bars on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Words hidden. 6 to 10. Show words. Playing: Paper Boats",
+    "picture": "Five grey bars on the left half, teacup and playlist on the right",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "How did you do? bargain yes. bruise yes. category yes. cemetery no. committee no. Playing: Lamplight",
+    "picture": "Left half shows a yes or no choice beside each word",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Write these again: available, awkward, cemetery, committee. Playing: Lamplight",
+    "picture": "Left half shows four words only",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Write these again: available, awkward, cemetery, committee. Playing: Lamplight",
+    "picture": "Left half shows four words only",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "spellingorchard.example",
+    "title": "List 9 on paper | Spelling Orchard",
+    "words": "Write these again: available, awkward, cemetery, committee. Playing: Lamplight",
+    "picture": "Left half shows four words only",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "spellingorchard.example",
+    "title": "List 9 | Spelling Orchard",
+    "words": "Quick check on screen. Word 1 of 4. available. Correct!",
+    "picture": "Word box with a tick",
+    "typing": true
+   },
+   {
+    "time": "17:10",
+    "site": "spellingorchard.example",
+    "title": "List 9 | Spelling Orchard",
+    "words": "Word 3 of 4. cemetary. Try again: cemetery",
+    "picture": "Red underline",
+    "typing": true
+   },
+   {
+    "time": "17:11",
+    "site": "spellingorchard.example",
+    "title": "List 9 | Spelling Orchard",
+    "words": "3 out of 4. Finished today",
+    "picture": "Results page with one word in red",
+    "typing": true
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "text": "calm piano playlist"
+   }
+  ],
+  "child_said": "\"I was doing them on paper.\""
+ }
+]

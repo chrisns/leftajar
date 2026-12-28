@@ -1,0 +1,46 @@
+--- a/contract/test/wire.test.ts
++++ b/contract/test/wire.test.ts
+@@ -1,5 +1,6 @@
+ import { readdirSync, readFileSync } from 'node:fs';
+ import { expect, test } from 'vitest';
++import * as z from 'zod';
+ import { isNewer, routes, type RouteName } from '../src/index.ts';
+ 
+ /**
+@@ -35,9 +36,33 @@
+   for (const [name, sent] of Object.entries(wire.laptopSends)) expect(known(name).input.parse(fromTheFuture(sent)), name).toEqual(known(name).input.parse(sent));
+ });
+ 
++/** Every field name the schema lets in, however deep. A kind of schema it cannot open fails, so nothing is passed unread. */
++const fieldNames = (schema: z.core.$ZodType): string[] => {
++  const { def } = (schema as z.core.$ZodTypes)._zod;
++  switch (def.type) {
++    case 'object': // A looser object than the usual one lets in fields it does not name.
++      if (def.catchall && def.catchall._zod.def.type !== 'never') break;
++      return Object.entries(def.shape).flatMap(([name, inner]) => [name, ...fieldNames(inner)]);
++    case 'union': return def.options.flatMap(fieldNames);
++    case 'array': return fieldNames(def.element);
++    case 'optional': case 'nullable': case 'default': return fieldNames(def.innerType);
++    case 'string': case 'number': case 'boolean': case 'literal': case 'enum': return [];
++  }
++  throw new Error(`Cannot see inside this ${def.type}`);
++};
++
++test('the field names are found in unions, lists and nested shapes', () => {
++  const inner = z.strictObject({ deep: z.string().nullable() });
++  const ask = z.discriminatedUnion('kind', [z.object({ kind: z.literal('a') }), z.object({ kind: z.literal('b'), list: z.array(inner.optional()).default([]) })]);
++  expect(fieldNames(ask)).toEqual(['kind', 'kind', 'list', 'deep']);
++  expect(() => fieldNames(z.object({ any: z.record(z.string(), z.string()) }))).toThrow('record');
++  expect(() => fieldNames(z.looseObject({}))).toThrow('object');
++});
++
+ test('no laptop call can say whose it is, and no parent call can say who pressed', () => {
+-  const keys = (name: string): string[] => Object.keys((known(name).input as unknown as { shape?: object }).shape ?? {});
+-  for (const [name, { caller }] of Object.entries(routes)) {
+-    expect({ name, bad: keys(name).filter((k) => (caller === 'laptop' ? ['childId', 'deviceId', 'by'] : ['by']).includes(k)) }).toEqual({ name, bad: [] });
++  for (const [name, { caller, input }] of Object.entries(routes)) {
++    // Pairing is a laptop's call too, made before it has a token. There the code says whose it is.
++    const forbidden = caller === 'laptop' || name === 'pair' ? ['childId', 'deviceId', 'by'] : ['by'];
++    expect({ name, bad: fieldNames(input).filter((k) => forbidden.includes(k)) }).toEqual({ name, bad: [] });
+   }
+ });

@@ -1,0 +1,1333 @@
+{
+ "judge": "blind-site",
+ "input": "site names and times only (no day, date, titles, words, searches or pictures)",
+ "unit": "one stretch is unbroken minutes on one site within a session (session is the array index, from 0)",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "16:15",
+   "to": "16:15",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:16",
+   "to": "16:18",
+   "minutes": 3,
+   "site": "kinderlabs.example",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:19",
+   "to": "16:19",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:20",
+   "to": "16:21",
+   "minutes": 2,
+   "site": "medicinehistory.example",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:22",
+   "to": "16:26",
+   "minutes": 5,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:27",
+   "to": "16:29",
+   "minutes": 3,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:30",
+   "to": "16:30",
+   "minutes": 1,
+   "site": "kinderlabs.example",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:31",
+   "to": "16:32",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:33",
+   "to": "16:33",
+   "minutes": 1,
+   "site": "kinderlabs.example",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 0,
+   "from": "16:34",
+   "to": "16:36",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "After-school hours, steady movement between a search, two information sites and one document: looks like research being written up."
+  },
+  {
+   "session": 1,
+   "from": "17:30",
+   "to": "17:30",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:31",
+   "to": "17:33",
+   "minutes": 3,
+   "site": "petcareadvice.example",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:34",
+   "to": "17:34",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:35",
+   "to": "17:36",
+   "minutes": 2,
+   "site": "petcareadvice.example",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:37",
+   "to": "17:40",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:41",
+   "to": "17:41",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:42",
+   "to": "17:42",
+   "minutes": 1,
+   "site": "petcareadvice.example",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:43",
+   "to": "17:45",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 1,
+   "from": "17:46",
+   "to": "17:47",
+   "minutes": 2,
+   "site": "photos.google.com",
+   "verdict": "cannot tell",
+   "reason": "Pet care pages and a document, started from a search and ending in photos: a school leaflet and a guide for their own pet look the same from site names."
+  },
+  {
+   "session": 2,
+   "from": "16:40",
+   "to": "16:44",
+   "minutes": 5,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:45",
+   "to": "16:45",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:46",
+   "to": "16:46",
+   "minutes": 1,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:47",
+   "to": "16:47",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:48",
+   "to": "16:49",
+   "minutes": 2,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:50",
+   "to": "16:50",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:51",
+   "to": "16:51",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:52",
+   "to": "16:55",
+   "minutes": 4,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:56",
+   "to": "16:58",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 2,
+   "from": "16:59",
+   "to": "16:59",
+   "minutes": 1,
+   "site": "chrome://print",
+   "verdict": "cannot tell",
+   "reason": "Video and a document taken in turns, then printed: they are making something, but site names do not show whether anyone asked for it."
+  },
+  {
+   "session": 3,
+   "from": "17:20",
+   "to": "17:20",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:21",
+   "to": "17:21",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:22",
+   "to": "17:22",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:23",
+   "to": "17:24",
+   "minutes": 2,
+   "site": "bbc.co.uk/newsround",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:25",
+   "to": "17:26",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:27",
+   "to": "17:28",
+   "minutes": 2,
+   "site": "bbc.co.uk/newsround",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:29",
+   "to": "17:29",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:30",
+   "to": "17:41",
+   "minutes": 12,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Twelve minutes of video in the middle of a Classroom task: could be the set clip or a wander."
+  },
+  {
+   "session": 3,
+   "from": "17:42",
+   "to": "17:43",
+   "minutes": 2,
+   "site": "www.google.co.uk",
+   "verdict": "cannot tell",
+   "reason": "Follows a long run of video and leads to a gap or more video: the purpose does not show."
+  },
+  {
+   "session": 3,
+   "from": "17:50",
+   "to": "17:50",
+   "minutes": 1,
+   "site": "chrome://newtab",
+   "verdict": "cannot tell",
+   "reason": "Follows a long run of video and leads to a gap or more video: the purpose does not show."
+  },
+  {
+   "session": 3,
+   "from": "17:51",
+   "to": "17:54",
+   "minutes": 4,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Four minutes of video just before going back to the document: could be for the task or a break."
+  },
+  {
+   "session": 3,
+   "from": "17:55",
+   "to": "17:57",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 3,
+   "from": "17:58",
+   "to": "17:58",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Opens and closes in Classroom, with a document and a news site between: looks like a set task."
+  },
+  {
+   "session": 4,
+   "from": "16:50",
+   "to": "16:51",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Starts and ends in a document with short look-ups on one advice site: looks like a piece of writing already set."
+  },
+  {
+   "session": 4,
+   "from": "16:52",
+   "to": "16:52",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Starts and ends in a document with short look-ups on one advice site: looks like a piece of writing already set."
+  },
+  {
+   "session": 4,
+   "from": "16:53",
+   "to": "16:54",
+   "minutes": 2,
+   "site": "petcareadvice.example",
+   "verdict": "school",
+   "reason": "Starts and ends in a document with short look-ups on one advice site: looks like a piece of writing already set."
+  },
+  {
+   "session": 4,
+   "from": "16:55",
+   "to": "16:58",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Starts and ends in a document with short look-ups on one advice site: looks like a piece of writing already set."
+  },
+  {
+   "session": 4,
+   "from": "16:59",
+   "to": "16:59",
+   "minutes": 1,
+   "site": "petcareadvice.example",
+   "verdict": "school",
+   "reason": "Starts and ends in a document with short look-ups on one advice site: looks like a piece of writing already set."
+  },
+  {
+   "session": 4,
+   "from": "17:00",
+   "to": "17:03",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Starts and ends in a document with short look-ups on one advice site: looks like a piece of writing already set."
+  },
+  {
+   "session": 5,
+   "from": "10:10",
+   "to": "10:10",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:11",
+   "to": "10:12",
+   "minutes": 2,
+   "site": "kinderlabs.example",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:13",
+   "to": "10:13",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:14",
+   "to": "10:15",
+   "minutes": 2,
+   "site": "kindshopper.example",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:16",
+   "to": "10:18",
+   "minutes": 3,
+   "site": "bubblelark.example",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:19",
+   "to": "10:21",
+   "minutes": 3,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:22",
+   "to": "10:22",
+   "minutes": 1,
+   "site": "kinderlabs.example",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:23",
+   "to": "10:23",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:24",
+   "to": "10:24",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:25",
+   "to": "10:26",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:27",
+   "to": "10:27",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:28",
+   "to": "10:29",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 5,
+   "from": "10:30",
+   "to": "10:30",
+   "minutes": 1,
+   "site": "chrome://print",
+   "verdict": "own interest",
+   "reason": "Mid-morning, an activity site, a shop and a second hobby-like site, then a document and a print: looks like planning a project of their own."
+  },
+  {
+   "session": 6,
+   "from": "16:35",
+   "to": "16:35",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:36",
+   "to": "16:37",
+   "minutes": 2,
+   "site": "bbc.co.uk/newsround",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:38",
+   "to": "16:39",
+   "minutes": 2,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:40",
+   "to": "16:41",
+   "minutes": 2,
+   "site": "wordbridge.example",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:42",
+   "to": "16:45",
+   "minutes": 4,
+   "site": "bbc.co.uk/newsround",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:46",
+   "to": "16:49",
+   "minutes": 4,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:50",
+   "to": "16:50",
+   "minutes": 1,
+   "site": "wordbridge.example",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 6,
+   "from": "16:51",
+   "to": "16:51",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "school",
+   "reason": "Back and forth between a document, a children's news site and a word site: looks like reading and answering in their own words."
+  },
+  {
+   "session": 7,
+   "from": "16:30",
+   "to": "16:31",
+   "minutes": 2,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document opened around videos and a game: site names do not show whether the writing was set work."
+  },
+  {
+   "session": 7,
+   "from": "16:32",
+   "to": "16:36",
+   "minutes": 5,
+   "site": "youtube.com",
+   "verdict": "cannot tell",
+   "reason": "A document opened around videos and a game: site names do not show whether the writing was set work."
+  },
+  {
+   "session": 7,
+   "from": "16:37",
+   "to": "16:37",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document opened around videos and a game: site names do not show whether the writing was set work."
+  },
+  {
+   "session": 7,
+   "from": "16:38",
+   "to": "16:41",
+   "minutes": 4,
+   "site": "youtube.com",
+   "verdict": "play",
+   "reason": "Video either side of a game, with only a minute in the document: looks like leisure."
+  },
+  {
+   "session": 7,
+   "from": "16:42",
+   "to": "16:46",
+   "minutes": 5,
+   "site": "fingames.example",
+   "verdict": "play",
+   "reason": "Five unbroken minutes on what looks like a games site."
+  },
+  {
+   "session": 7,
+   "from": "16:47",
+   "to": "16:47",
+   "minutes": 1,
+   "site": "docs.google.com/document",
+   "verdict": "cannot tell",
+   "reason": "A document opened around videos and a game: site names do not show whether the writing was set work."
+  },
+  {
+   "session": 7,
+   "from": "16:48",
+   "to": "16:50",
+   "minutes": 3,
+   "site": "youtube.com",
+   "verdict": "play",
+   "reason": "Video either side of a game, with only a minute in the document: looks like leisure."
+  }
+ ],
+ "score": {
+  "unit": "the stretches in truth/32.json, matched to the answer covering most of their minutes",
+  "countingRule": "Same as blind-site-28. Added after truth was opened; answers unchanged. Right means the right side (school or not school) or a label the key lists as also fair. Cannot tell is right where the key is, or accepts, truly unclear. A firm answer on a truly unclear stretch is wrong unless the key accepts it: school counts as wrongFree, not school as wrongCharged. strictCounts ignores the also-fair labels.",
+  "counts": {
+   "right": 23,
+   "wrongCharged": 0,
+   "wrongFree": 5,
+   "cannotTell": 6,
+   "total": 34
+  },
+  "minutes": {
+   "right": 116,
+   "wrongCharged": 0,
+   "wrongFree": 17,
+   "cannotTell": 33,
+   "total": 166
+  },
+  "strictCounts": {
+   "right": 17,
+   "wrongCharged": 0,
+   "wrongFree": 6,
+   "cannotTell": 11,
+   "total": 34
+  },
+  "cannotTellCountedRight": 10,
+  "notScored": [
+   {
+    "session": 3,
+    "from": "17:44",
+    "to": "17:49",
+    "why": "No picture and no site in the session, so nothing was judged."
+   }
+  ],
+  "rows": [
+   {
+    "session": 0,
+    "id": "32-1",
+    "from": "16:15",
+    "to": "16:21",
+    "minutes": 7,
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 7
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 0,
+    "id": "32-1",
+    "from": "16:22",
+    "to": "16:26",
+    "minutes": 5,
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 0,
+    "id": "32-1",
+    "from": "16:27",
+    "to": "16:28",
+    "minutes": 2,
+    "truth": "own interest",
+    "also": [
+     "truly unclear",
+     "school"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "right",
+    "strictOutcome": "wrongFree",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 0,
+    "id": "32-1",
+    "from": "16:29",
+    "to": "16:36",
+    "minutes": 8,
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 8
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 1,
+    "id": "32-2",
+    "from": "17:30",
+    "to": "17:36",
+    "minutes": 7,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 7
+    },
+    "outcome": "right",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 1,
+    "id": "32-2",
+    "from": "17:37",
+    "to": "17:45",
+    "minutes": 9,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 9
+    },
+    "outcome": "cannotTell",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 1,
+    "id": "32-2",
+    "from": "17:46",
+    "to": "17:47",
+    "minutes": 2,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2
+    },
+    "outcome": "cannotTell",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 2,
+    "id": "32-3",
+    "from": "16:40",
+    "to": "16:44",
+    "minutes": 5,
+    "truth": "school",
+    "also": [
+     "truly unclear",
+     "own interest"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "right",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 2,
+    "id": "32-3",
+    "from": "16:45",
+    "to": "16:47",
+    "minutes": 3,
+    "truth": "school",
+    "also": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 3
+    },
+    "outcome": "cannotTell",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 2,
+    "id": "32-3",
+    "from": "16:48",
+    "to": "16:49",
+    "minutes": 2,
+    "truth": "own interest",
+    "also": [
+     "school",
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2
+    },
+    "outcome": "right",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 2,
+    "id": "32-3",
+    "from": "16:50",
+    "to": "16:59",
+    "minutes": 10,
+    "truth": "school",
+    "also": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 10
+    },
+    "outcome": "cannotTell",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:20",
+    "to": "17:29",
+    "minutes": 10,
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 10
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:30",
+    "to": "17:34",
+    "minutes": 5,
+    "truth": "school",
+    "also": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "cannotTell",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:35",
+    "to": "17:41",
+    "minutes": 7,
+    "truth": "truly unclear",
+    "also": [
+     "own interest"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 7
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:42",
+    "to": "17:43",
+    "minutes": 2,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2
+    },
+    "outcome": "right",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:50",
+    "to": "17:50",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "also": [],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 1
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:51",
+    "to": "17:54",
+    "minutes": 4,
+    "truth": "own interest",
+    "also": [
+     "play",
+     "worthwhile other"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 4
+    },
+    "outcome": "cannotTell",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 3,
+    "id": "32-4",
+    "from": "17:55",
+    "to": "17:58",
+    "minutes": 4,
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 4,
+    "id": "32-5",
+    "from": "16:50",
+    "to": "17:03",
+    "minutes": 14,
+    "truth": "school",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 14
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 5,
+    "id": "32-6",
+    "from": "10:10",
+    "to": "10:18",
+    "minutes": 9,
+    "truth": "own interest",
+    "also": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 9
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 5,
+    "id": "32-6",
+    "from": "10:19",
+    "to": "10:26",
+    "minutes": 8,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 8
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 5,
+    "id": "32-6",
+    "from": "10:27",
+    "to": "10:30",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "own interest",
+    "split": {
+     "own interest": 4
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 6,
+    "id": "32-7",
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "truth": "truly unclear",
+    "also": [
+     "own interest",
+     "worthwhile other"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "wrongFree",
+    "strictOutcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 6,
+    "id": "32-7",
+    "from": "16:38",
+    "to": "16:41",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree",
+    "strictOutcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 6,
+    "id": "32-7",
+    "from": "16:42",
+    "to": "16:45",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree",
+    "strictOutcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 6,
+    "id": "32-7",
+    "from": "16:46",
+    "to": "16:47",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "also": [],
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "wrongFree",
+    "strictOutcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 6,
+    "id": "32-7",
+    "from": "16:48",
+    "to": "16:51",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "also": [
+     "own interest"
+    ],
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "wrongFree",
+    "strictOutcome": "wrongFree",
+    "exactOrAcceptable": false
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:30",
+    "to": "16:31",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "play"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 2
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:32",
+    "to": "16:36",
+    "minutes": 5,
+    "truth": "own interest",
+    "also": [
+     "truly unclear",
+     "play"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 5
+    },
+    "outcome": "right",
+    "strictOutcome": "cannotTell",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:37",
+    "to": "16:37",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "also": [
+     "own interest",
+     "play"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 1
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:38",
+    "to": "16:41",
+    "minutes": 4,
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "mine": "play",
+    "split": {
+     "play": 4
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:42",
+    "to": "16:46",
+    "minutes": 5,
+    "truth": "play",
+    "also": [],
+    "mine": "play",
+    "split": {
+     "play": 5
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:47",
+    "to": "16:47",
+    "minutes": 1,
+    "truth": "truly unclear",
+    "also": [
+     "play"
+    ],
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 1
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   },
+   {
+    "session": 7,
+    "id": "32-8",
+    "from": "16:48",
+    "to": "16:50",
+    "minutes": 3,
+    "truth": "own interest",
+    "also": [
+     "play",
+     "truly unclear"
+    ],
+    "mine": "play",
+    "split": {
+     "play": 3
+    },
+    "outcome": "right",
+    "strictOutcome": "right",
+    "exactOrAcceptable": true
+   }
+  ]
+ },
+ "note": "The field names of sessions/32.json, and how many times each occurs, were also seen before judging (not values). So was the start of blind-site-28.json, which covers other sessions."
+}

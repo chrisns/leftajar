@@ -1,0 +1,38 @@
+--- a/release/src/check-package.ts
++++ b/release/src/check-package.ts
+@@ -60,12 +60,19 @@
+   for (const [name, data] of files) {
+     if (!/\.(?:js|css|html|json|png|svg|woff2|txt)$/.test(name) || /(?:^|\/)\./.test(name)) problems.push(`${name} is not a kind of file that belongs in the package`);
+     const text = name === 'manifest.json' ? JSON.stringify({ ...manifest, version: '' }) : data.toString('utf8');
+-    for (const [what, pattern] of searches) if (pattern.test(text) || pattern.test(name)) problems.push(`${name} holds ${what}`);
++    const looked = [text, spoken(text), name];
++    for (const [what, pattern] of searches) if (looked.some((one) => pattern.test(one))) problems.push(`${name} holds ${what}`);
+   }
+   return problems;
+ }
+ 
+ const escaped = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++
++/** Text with its escapes read, since in "\nSam" the letter n hides the name. A white space or control one becomes a space. */
++const spoken = (text: string): string => text.replace(/\\(?:u\{([\da-fA-F]{1,5})\}|u([\da-fA-F]{4})|x([\da-fA-F]{2})|([bfnrtv0])|[^])/g, (all, ...[long, four, two, control]: (string | undefined)[]) => {
++  const code = long ?? four ?? two;
++  return code ? String.fromCodePoint(parseInt(code, 16)) : control ? ' ' : all;
++});
+ 
+ /** The files without which Chrome refuses the package, or it does nothing. */
+ function filesNamedBy(manifest: Manifest): string[] {
+--- a/release/test/release.test.ts
++++ b/release/test/release.test.ts
+@@ -206,6 +206,12 @@
+     expect(look(['family.elsewhere.example'])).toEqual(['background.js holds name 1 on your list']);
+     expect(look(['Bartholomew'])).toEqual([]); // only the list can know it
+   });
++  test.each([
++    ['a new line', '"Hello\\nBartholomew"', 'name 1 on your list'], ['a tab', '"\\tBartholomew"', 'name 1 on your list'], ['a space as a code', '"\\x20Bartholomew"', 'name 1 on your list'],
++    ['letters written as codes', '"\\u0042arth\\x6Flom\\u{65}w"', 'name 1 on your list'],
++    ['a new line, our domain', '"\\nhome.example"', 'our domain'], ['a new line, a token', `"\\nghp_${'a'.repeat(36)}"`, 'a token'],
++  ])('straight after an escape, or written with one: %s', (_, code, what) => { expect(check(code)).toEqual([`background.js holds ${what}`]); });
++  test('a longer word after an escaped backslash passes', () => { expect(check('"nBartholomew"; "a\\\\nBartholomew"; "\\u{FFFFF}"; "\\u{FFFFFF}"')).toEqual([]); });
+   test('and never says the name', () => { expect(check('Bartholomew').join()).not.toMatch(/bartholomew/i); });
+   test('the name in a file name or the manifest', () => {
+     expect(check('', { name: "Bartholomew's jar" })).toHaveLength(1);

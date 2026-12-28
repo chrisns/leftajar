@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --ink: light-dark(#1f2933, #e8ecef); --soft: light-dark(#52606d, #a9b4be); --paper: light-dark(#fbfaf7, #1b2025);
+  --card: light-dark(#fff, #262d34); --line: light-dark(#dcd9d0, #3b444d); --leaf: light-dark(#1f6f63, #7fd0c0); --on-leaf: light-dark(#fff, #10201d); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, sans-serif; }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1 { font-size: 1.7rem; margin: 0 0 .3rem; }
+h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
+p { margin: .3rem 0; }
+a { color: var(--leaf); }
+.soft { color: var(--soft); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; margin: .8rem 0; }
+.card h2 { margin-top: 0; }
+.card ul { margin: .3rem 0; padding-left: 1.2rem; }
+label { display: block; margin: .8rem 0; font-weight: 600; }
+input { display: block; width: 100%; max-width: 26rem; margin-top: .2rem; padding: .55rem .7rem; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--soft); border-radius: 8px; }
+button { font: inherit; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; cursor: pointer; }
+button.main { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+[role="status"] { min-height: 1.5em; font-weight: 600; }

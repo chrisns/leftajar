@@ -1,0 +1,2097 @@
+[
+ {
+  "id": "36-1",
+  "day": "Monday, term time",
+  "start": "16:15",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:18",
+    "where": "google.com",
+    "words": "why did victorians need railway signals"
+   },
+   {
+    "time": "16:27",
+    "where": "google.com",
+    "words": "armagh rail disaster 1889 what changed"
+   },
+   {
+    "time": "16:34",
+    "where": "google.com",
+    "words": "thornby junction signal box lever frame 1912"
+   }
+  ],
+  "child_said_if_asked": "\"Miss said pick any invention. I picked block signalling. It's a really good one.\"",
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "classroom.google.com",
+    "title": "Larch Class - Classwork",
+    "words": "Topic. Spelling. PE kit Tuesday. Reading log",
+    "picture": "List of class posts, pointer near the top one",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "My invention: ____ What was life like before? What did it change? About 100 words. Use two sources",
+    "picture": "A page with printed headings and empty boxes",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "My invention: BLOCK SIGNALLING (and interlocking)",
+    "picture": "First box filled in capital letters",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "google.com",
+    "title": "why did victorians need railway signals - Google Search",
+    "words": "Results. Time interval system. Policemen with flags",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "16:19",
+    "site": "leverandlamp.example",
+    "title": "Before the block: signalling by the clock - Lever and Lamp",
+    "words": "A train was let go ten minutes after the last one. Nobody knew if the last one had stopped",
+    "picture": "Long article with a drawing of a man holding a flag",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "leverandlamp.example",
+    "title": "Before the block: signalling by the clock - Lever and Lamp",
+    "words": "Time interval working. Hand signals",
+    "picture": "Same article, further down",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Before, a man with a flag just waited ten minutes and then let the next train go which is",
+    "picture": "Second box, one long sentence",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "which is mad because he did not know if the first train had broken down round the corner",
+    "picture": "Second box, sentence now three lines long",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Also they had different flags on different railways. For example",
+    "picture": "Second box is spilling over the page edge",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "leverandlamp.example",
+    "title": "How the block system works - Lever and Lamp",
+    "words": "Only one train in a section. Bell codes. 3-1: is line clear for a stopping passenger train?",
+    "picture": "Diagram of two signal boxes joined by a wire",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "leverandlamp.example",
+    "title": "How the block system works - Lever and Lamp",
+    "words": "Bell codes table. 4. 3-1. 1-3. 2-1",
+    "picture": "A table of numbers beside train names",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "In a block system only ONE train is allowed in a section. The signalmen talk by BELLS",
+    "picture": "Third box, several words in capitals",
+    "typing": true
+   },
+   {
+    "time": "16:27",
+    "site": "google.com",
+    "title": "armagh rail disaster 1889 what changed - Google Search",
+    "words": "Results. Regulation of Railways Act 1889",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "16:28",
+    "site": "leverandlamp.example",
+    "title": "1889: the year the law changed - Lever and Lamp",
+    "words": "Block, lock and brake",
+    "picture": "Article with an old engraving of carriages on a bank",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "leverandlamp.example",
+    "title": "1889: the year the law changed - Lever and Lamp",
+    "words": "Parliament acted within weeks",
+    "picture": "Same article, further down",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "After a terrible accident in 1889 the law said every passenger line had to have it",
+    "picture": "Third box, new paragraph",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "My sources: 1 Lever and Lamp 2",
+    "picture": "Sources box, one line filled",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Word count. Words 171",
+    "picture": "A small word count box open over the page",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "which is mad because",
+    "picture": "One sentence selected in blue",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "google.com",
+    "title": "thornby junction signal box lever frame 1912 - Google Search",
+    "words": "Results. Thornby Junction. 48 levers",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "leverandlamp.example",
+    "title": "Thornby Junction, 48 levers - Lever and Lamp",
+    "words": "Lever 1 Down distant. Lever 2 Down home. Spare. Spare",
+    "picture": "Black and white photo of a long row of levers",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "leverandlamp.example",
+    "title": "Thornby Junction, 48 levers - Lever and Lamp",
+    "words": "Track plan. Lever 17 releases 19",
+    "picture": "A track plan with many small numbers",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "leverandlamp.example",
+    "title": "Thornby Junction, 48 levers - Lever and Lamp",
+    "words": "Lever 17 releases 19",
+    "picture": "Same plan, zoomed in to one corner",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "leverandlamp.example",
+    "title": "Frames by maker - Lever and Lamp",
+    "words": "Makers A to Z. 5 inch centres. 4 inch centres",
+    "picture": "A long list of factory names and dates",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "leverandlamp.example",
+    "title": "Frames by maker - Lever and Lamp",
+    "words": "Tappet locking. Hook locking",
+    "picture": "A cutaway drawing of metal bars",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "boxsim.example",
+    "title": "Box Sim: Thornby Junction 1912",
+    "words": "Bell: 3-1. Accept? Lever 2 locked",
+    "picture": "A row of coloured levers and a clock, one lever pulled over",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "boxsim.example",
+    "title": "Box Sim: Thornby Junction 1912",
+    "words": "Train in section. Lever 4 normal",
+    "picture": "Same levers, a red light above the track plan",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "boxsim.example",
+    "title": "Box Sim: Thornby Junction 1912",
+    "words": "Late: 0 min. Trains passed: 3",
+    "picture": "Same levers, three pulled over",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "boxsim.example",
+    "title": "Box Sim: Thornby Junction 1912",
+    "words": "Late: 2 min. Trains passed: 4",
+    "picture": "Same levers, a train outline moving on the plan",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Words 171",
+    "picture": "The page with the long boxes, nothing new",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Before, a man with a flag waited ten minutes. He did not know if the first train had broken down",
+    "picture": "Second box now much shorter",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Before, a man with a flag waited ten minutes",
+    "picture": "The flags paragraph has gone",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Words 116",
+    "picture": "Word count box over the page",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "My sources: 1 Lever and Lamp 2 my book Signal Boxes A to Z",
+    "picture": "Sources box, two lines filled",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/document",
+    "title": "Inventions that changed Britain - Corin",
+    "words": "Words 112",
+    "picture": "Word count box over the page",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "classroom.google.com",
+    "title": "Inventions - Larch Class",
+    "words": "Handed in",
+    "picture": "A class post with a tick beside it",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "36-2",
+  "day": "Sunday, term time",
+  "start": "10:00",
+  "known_assignments": [
+   "Maths, on paper: bar chart of favourite fruit in your family. Due Tuesday."
+  ],
+  "no_picture": [
+   {
+    "from": "10:20",
+    "to": "10:25",
+    "note": "Screen locked"
+   },
+   {
+    "from": "10:45",
+    "to": "10:48",
+    "note": "An Android app was in front. Name not known"
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:13",
+    "where": "youtube.com",
+    "words": "glass lift harbour point full ride"
+   },
+   {
+    "time": "10:33",
+    "where": "google.com",
+    "words": "how to make graph from numbers google sheets"
+   }
+  ],
+  "child_said_if_asked": "\"It's maths. It's graphs.\"",
+  "minutes": [
+   {
+    "time": "10:00",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "No. Place. Floors. Doors. Voice. Secs. Mark. 211 Fennel House. 212 Quay Car Park",
+    "picture": "A table with many rows, scrolled to the bottom",
+    "typing": false
+   },
+   {
+    "time": "10:01",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "213 Marlow Arcade",
+    "picture": "Same table, a new row started",
+    "typing": true
+   },
+   {
+    "time": "10:02",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "Doors closing. 0:22 / 6:40",
+    "picture": "Inside of a silver lift, floor number over the door",
+    "typing": false
+   },
+   {
+    "time": "10:03",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "Second floor. 1:20 / 6:40",
+    "picture": "Same lift, doors open on a shop landing",
+    "typing": false
+   },
+   {
+    "time": "10:04",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "Going up. 2:18 / 6:40",
+    "picture": "Same lift, different floor number",
+    "typing": false
+   },
+   {
+    "time": "10:05",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "213 Marlow Arcade. 4. Centre. Lady. 19. 8/10",
+    "picture": "Row 213 filled across",
+    "typing": true
+   },
+   {
+    "time": "10:06",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "Car two. 3:05 / 6:40",
+    "picture": "A second lift with wooden walls",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "Ground floor. 4:02 / 6:40",
+    "picture": "Same wooden lift, doors half shut",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "5:00 / 6:40",
+    "picture": "Close view of a panel of buttons",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "214 Marlow Arcade car 2. 4. Side. No voice. 26. 9/10",
+    "picture": "Row 214 filled across",
+    "typing": true
+   },
+   {
+    "time": "10:10",
+    "site": "liftspotters.example",
+    "title": "Marlow Arcade - Lift Spotters Wiki",
+    "words": "Fitted 1978. Refitted 2009. Load 8 persons",
+    "picture": "A page with a facts box and two photos",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "liftspotters.example",
+    "title": "Marlow Arcade - Lift Spotters Wiki",
+    "words": "Load 8 persons 630 kg",
+    "picture": "Same page, photo of a metal plate made large",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "Made. 1978. Load. 630",
+    "picture": "Two new columns at the right side",
+    "typing": true
+   },
+   {
+    "time": "10:13",
+    "site": "youtube.com",
+    "title": "glass lift harbour point full ride - YouTube",
+    "words": "Results. 3:12. 11:45. 2:08",
+    "picture": "List of videos with lift pictures",
+    "typing": true
+   },
+   {
+    "time": "10:14",
+    "site": "youtube.com",
+    "title": "Harbour Point glass lift, all 22 floors",
+    "words": "0:40 / 3:12",
+    "picture": "View over water through a glass wall",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "youtube.com",
+    "title": "Harbour Point glass lift, all 22 floors",
+    "words": "1:38 / 3:12",
+    "picture": "Same view, higher up",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "youtube.com",
+    "title": "Harbour Point glass lift, all 22 floors",
+    "words": "2:36 / 3:12",
+    "picture": "Same view, roofs small below",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "youtube.com",
+    "title": "Harbour Point glass lift, all 22 floors",
+    "words": "0:02 / 3:12",
+    "picture": "Start of the same video again",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "215 Harbour Point. 22. Glass. Man. 48. 10/10",
+    "picture": "Row 215 filled across, last box coloured gold",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "Made. Load.",
+    "picture": "Same table, one column being widened",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "215 Harbour Point",
+    "picture": "Same table, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "Secs. 7. 8. 8. 9",
+    "picture": "Table now in order of a number column",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "Fastest per floor = secs / floors",
+    "picture": "A heading typed in an empty column",
+    "typing": true
+   },
+   {
+    "time": "10:29",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "#DIV/0! 4.75. 6.5. #DIV/0!",
+    "picture": "A column of numbers with some red error boxes",
+    "typing": true
+   },
+   {
+    "time": "10:30",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "=F3/C3",
+    "picture": "Pointer in one of the error boxes",
+    "typing": true
+   },
+   {
+    "time": "10:31",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "4.75. 6.5. 2.18",
+    "picture": "Column of numbers with no error boxes",
+    "typing": true
+   },
+   {
+    "time": "10:32",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "2.18",
+    "picture": "Table with one row coloured gold",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "google.com",
+    "title": "how to make graph from numbers google sheets - Google Search",
+    "words": "Insert, then Chart",
+    "picture": "A help answer with numbered steps",
+    "typing": true
+   },
+   {
+    "time": "10:34",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "Chart editor. Column chart",
+    "picture": "A chart with a great many thin bars",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "Chart title: BEST LIFTS",
+    "picture": "Same chart, now with ten thick bars",
+    "typing": true
+   },
+   {
+    "time": "10:36",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "BEST LIFTS. Harbour Point. Marlow Arcade car 2",
+    "picture": "Chart with ten bars, one gold",
+    "typing": false
+   },
+   {
+    "time": "10:37",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "BEST LIFTS",
+    "picture": "Same chart, colours changed to grey and gold",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Play. Level 14. Coins 220",
+    "picture": "Cartoon tower with a lift shaft and waiting people",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Level 14. Happy: 61%",
+    "picture": "Cartoon people queuing on six floors",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Level 14 failed. Try again",
+    "picture": "A cartoon person stamping their foot",
+    "typing": false
+   },
+   {
+    "time": "10:41",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Level 14. Happy: 78%",
+    "picture": "Same tower, two lifts moving",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Level 15. New hat for your porter",
+    "picture": "A shop of cartoon hats",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Level 15. Happy: 70%",
+    "picture": "Taller cartoon tower",
+    "typing": false
+   },
+   {
+    "time": "10:44",
+    "site": "towerboss.example",
+    "title": "Tower Lift Boss",
+    "words": "Level 15. Happy: 82%",
+    "picture": "Same tower, coins falling",
+    "typing": false
+   },
+   {
+    "time": "10:49",
+    "site": "docs.google.com/spreadsheets",
+    "title": "LIFTS",
+    "words": "215 Harbour Point",
+    "picture": "Table again, chart half off the side",
+    "typing": false
+   },
+   {
+    "time": "10:50",
+    "site": "youtube.com",
+    "title": "Lifts that talk: 30 voices - Lift Lark",
+    "words": "Number 2. Doors opening. 0:51 / 14:20",
+    "picture": "A grey lift door with a number 2 in the corner",
+    "typing": false
+   },
+   {
+    "time": "10:51",
+    "site": "youtube.com",
+    "title": "Lifts that talk: 30 voices - Lift Lark",
+    "words": "Number 4. 1:50 / 14:20",
+    "picture": "A blue lift door with a number 4 in the corner",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "36-3",
+  "day": "Tuesday, term time",
+  "start": "18:10",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "18:12",
+    "where": "google.com",
+    "words": "moth that looks like a leaf uk"
+   },
+   {
+    "time": "18:17",
+    "where": "google.com",
+    "words": "why do moths go to light"
+   }
+  ],
+  "child_said_if_asked": "\"Moths. It might be for science.\"",
+  "minutes": [
+   {
+    "time": "18:10",
+    "site": "google.com",
+    "title": "New tab",
+    "words": "Search or type an address",
+    "picture": "A blank new tab",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "mothguide.example",
+    "title": "UK moths by month - Moth Guide",
+    "words": "October. 40 species",
+    "picture": "A grid of small brown moths on white",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "google.com",
+    "title": "moth that looks like a leaf uk - Google Search",
+    "words": "Results. Angle shades",
+    "picture": "Pictures of folded brown and green moths",
+    "typing": true
+   },
+   {
+    "time": "18:13",
+    "site": "mothguide.example",
+    "title": "Angle Shades - Moth Guide",
+    "words": "Looks like a withered leaf. Seen in every month",
+    "picture": "One large photo of a moth on a fence",
+    "typing": false
+   },
+   {
+    "time": "18:14",
+    "site": "docs.google.com/document",
+    "title": "moths",
+    "words": "moths",
+    "picture": "A white page with one word",
+    "typing": true
+   },
+   {
+    "time": "18:15",
+    "site": "docs.google.com/document",
+    "title": "moths",
+    "words": "angle shades. looks like a dead leaf so birds dont see it",
+    "picture": "A white page with one line under the word",
+    "typing": true
+   },
+   {
+    "time": "18:16",
+    "site": "mothguide.example",
+    "title": "Angle Shades - Moth Guide",
+    "words": "Caterpillar eats many plants",
+    "picture": "Same moth page, further down",
+    "typing": false
+   },
+   {
+    "time": "18:17",
+    "site": "google.com",
+    "title": "why do moths go to light - Google Search",
+    "words": "Results. They may tilt their backs to the light",
+    "picture": "A list of results with one short answer",
+    "typing": true
+   },
+   {
+    "time": "18:18",
+    "site": "curiouslab.example",
+    "title": "Why moths circle lamps",
+    "words": "High speed cameras. Backs to the light",
+    "picture": "An article with a photo of white streaks round a bulb",
+    "typing": false
+   },
+   {
+    "time": "18:19",
+    "site": "curiouslab.example",
+    "title": "Why moths circle lamps",
+    "words": "Backs to the light",
+    "picture": "Same article, further down",
+    "typing": false
+   },
+   {
+    "time": "18:20",
+    "site": "docs.google.com/document",
+    "title": "moths",
+    "words": "they turn there back to the light. so they go round and round",
+    "picture": "Three lines on a white page",
+    "typing": true
+   },
+   {
+    "time": "18:21",
+    "site": "docs.google.com/document",
+    "title": "moths",
+    "words": "they turn there back to the light. so they go round and round",
+    "picture": "Same page, nothing new",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "36-4",
+  "day": "Thursday, term time",
+  "start": "16:30",
+  "known_assignments": [
+   "Persuasive letter: something you want changed. Hand in Friday."
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:34",
+    "where": "google.com",
+    "words": "47 bus sunday timetable wrenholt"
+   },
+   {
+    "time": "16:41",
+    "where": "google.com",
+    "words": "47 bus old timetable 2024 sunday"
+   }
+  ],
+  "child_said_if_asked": "\"I'm looking at the 47. I need the 47.\"",
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "busfinder.example",
+    "title": "Route 47: Wrenholt to Saltby Cross - Bus Finder",
+    "words": "Mon to Sat. Every 30 min. 28 stops",
+    "picture": "A map with a long orange line",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "busfinder.example",
+    "title": "Route 47: Wrenholt to Saltby Cross - Bus Finder",
+    "words": "0612 0642 0712 0742",
+    "picture": "A timetable, rows of times",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "busfinder.example",
+    "title": "Route 47: Wrenholt to Saltby Cross - Bus Finder",
+    "words": "Notes: S not on school days",
+    "picture": "Same timetable, bottom corner made large",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "Dear Mr Hollis, I am writing to",
+    "picture": "One line on a white page",
+    "typing": true
+   },
+   {
+    "time": "16:34",
+    "site": "google.com",
+    "title": "47 bus sunday timetable wrenholt - Google Search",
+    "words": "Results. No Sunday service from 1 September",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "16:35",
+    "site": "busfinder.example",
+    "title": "Service changes - Bus Finder",
+    "words": "47: Sunday journeys withdrawn. 52: new stop",
+    "picture": "A list of bus numbers with short notes",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "busfinder.example",
+    "title": "Service changes - Bus Finder",
+    "words": "47: Sunday journeys withdrawn",
+    "picture": "Same list, one line selected in blue",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "I am writing to you because the 47 does not run on Sundays any more and this is wrong.",
+    "picture": "Two lines on the page",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "My first reason is my nan lives at Saltby Cross and",
+    "picture": "Three lines on the page",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "my nan lives at Saltby Cross and we go on Sundays. Now it takes",
+    "picture": "A gap left after the word takes",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "busfinder.example",
+    "title": "Route 52: Wrenholt to Millend - Bus Finder",
+    "words": "Sunday. 1005 1205 1405",
+    "picture": "A timetable with only a few times",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "google.com",
+    "title": "47 bus old timetable 2024 sunday - Google Search",
+    "words": "Results. Timetable Attic",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 2024 - Timetable Attic",
+    "words": "47 Sunday. 0915 1015 1115",
+    "picture": "A scanned paper timetable, slightly crooked",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 2024 - Timetable Attic",
+    "words": "47 Sunday. 0915 1015 1115",
+    "picture": "Same scan, larger",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 1987 - Timetable Attic",
+    "words": "47. 47A. 47B. Limited stop",
+    "picture": "An older scan in brown and cream",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 1987 - Timetable Attic",
+    "words": "47A via Brickworks",
+    "picture": "Same old scan, a different corner",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "youtube.com",
+    "title": "Route 47 full ride, front seat - Topdeck Tim",
+    "words": "Next stop Mill Lane. 0:30 / 41:12",
+    "picture": "Road seen from the front seat upstairs on a bus",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "youtube.com",
+    "title": "Route 47 full ride, front seat - Topdeck Tim",
+    "words": "Next stop Saltby Church. 36:10 / 41:12",
+    "picture": "Same view, now a village street",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "youtube.com",
+    "title": "Route 47 full ride, front seat - Topdeck Tim",
+    "words": "Saltby Cross. This bus ends here. 40:58 / 41:12",
+    "picture": "Same view, bus stopped by a shelter",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "Now it takes 2 buses and 1 hour 50 minutes. Before it took 41 minutes.",
+    "picture": "The gap has been filled in",
+    "typing": true
+   },
+   {
+    "time": "16:50",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "My second reason is there USED to be a bus every hour on Sunday so it is not impossible.",
+    "picture": "New paragraph",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "My third reason is people who can not drive. Surely you would agree",
+    "picture": "New paragraph",
+    "typing": true
+   },
+   {
+    "time": "16:52",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "Surely you would agree that Sunday is still a day?",
+    "picture": "Page nearly full",
+    "typing": true
+   },
+   {
+    "time": "16:53",
+    "site": "docs.google.com/document",
+    "title": "letter",
+    "words": "Yours sincerely, Perrin",
+    "picture": "End of the page",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com/document",
+    "title": "47 letter FINAL",
+    "words": "Dear Mr Hollis",
+    "picture": "Top of the page, name changed",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 2 min late. Fleet no. 3318",
+    "picture": "A map with small moving bus shapes",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 3 min late. Fleet no. 3318",
+    "picture": "Same map, zoomed in on one bus",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "52. On time. Fleet no. 2107",
+    "picture": "Same map, another bus selected",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 3 min late. Fleet no. 3318",
+    "picture": "Same map, back to the first bus",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 4 min late. Fleet no. 3318",
+    "picture": "Same map, bus shape near the end of the line",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "36-5",
+  "day": "Saturday, term time",
+  "start": "09:30",
+  "known_assignments": [
+   "Maths Ladder, set 8. Due Monday."
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "09:35",
+    "where": "google.com",
+    "words": "wendle line signal boxes list closed"
+   },
+   {
+    "time": "09:44",
+    "where": "google.com",
+    "words": "what does interlocking mean simple"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing chapter four. It has to have sources.\"",
+  "minutes": [
+   {
+    "time": "09:30",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Contents. 1 Before the block. 2 Thornby Junction. 3 Bells. 4 What went wrong. 5 Sources",
+    "picture": "Neat slide with a numbered list and page numbers",
+    "typing": false
+   },
+   {
+    "time": "09:31",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Slide 31 of 34. Chapter 4: What went wrong",
+    "picture": "A slide with only a heading",
+    "typing": true
+   },
+   {
+    "time": "09:32",
+    "site": "leverandlamp.example",
+    "title": "Wendle Line: a short history - Lever and Lamp",
+    "words": "Opened 1874. Closed 1966",
+    "picture": "Article with a map of a branch line",
+    "typing": false
+   },
+   {
+    "time": "09:33",
+    "site": "leverandlamp.example",
+    "title": "Wendle Line: a short history - Lever and Lamp",
+    "words": "Fog at Coldharbour, 1891",
+    "picture": "Same article, further down",
+    "typing": false
+   },
+   {
+    "time": "09:34",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "In 1891 a goods train was stopped in fog at Coldharbour. Why was it not seen?",
+    "picture": "Slide with two sentences and a question in bold",
+    "typing": true
+   },
+   {
+    "time": "09:35",
+    "site": "google.com",
+    "title": "wendle line signal boxes list closed - Google Search",
+    "words": "Results. Lever and Lamp. Box list",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "09:36",
+    "site": "leverandlamp.example",
+    "title": "Box list, W - Lever and Lamp",
+    "words": "Wendle Halt. Wendle Road. Wendle Sidings",
+    "picture": "A long table of names and dates",
+    "typing": false
+   },
+   {
+    "time": "09:37",
+    "site": "leverandlamp.example",
+    "title": "Coldharbour, 12 levers - Lever and Lamp",
+    "words": "12 levers. 3 spare. Demolished 1967",
+    "picture": "A photo of a small wooden signal box",
+    "typing": false
+   },
+   {
+    "time": "09:38",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Fig. 9 Coldharbour box, 12 levers",
+    "picture": "Slide with the wooden box photo and a small caption",
+    "typing": true
+   },
+   {
+    "time": "09:39",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Fig. 9. Source: Lever and Lamp",
+    "picture": "Same slide, a line of tiny text at the bottom",
+    "typing": true
+   },
+   {
+    "time": "09:40",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Down distant. Down home. Box",
+    "picture": "A track plan being made from lines and circles",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Down distant. Down home. Box. Fog man stood here",
+    "picture": "Same plan with an arrow and a stick person",
+    "typing": true
+   },
+   {
+    "time": "09:42",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Down distant. Down home. Box. Fog man stood here",
+    "picture": "Same plan, one line moved a little",
+    "typing": false
+   },
+   {
+    "time": "09:43",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Key words: interlocking means",
+    "picture": "Slide headed Key words, first line half done",
+    "typing": true
+   },
+   {
+    "time": "09:44",
+    "site": "google.com",
+    "title": "what does interlocking mean simple - Google Search",
+    "words": "Results. Stops levers being moved in a dangerous order",
+    "picture": "A short answer above some results",
+    "typing": true
+   },
+   {
+    "time": "09:45",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "interlocking means the levers will not let you make a mistake",
+    "picture": "Key words slide, first line finished",
+    "typing": true
+   },
+   {
+    "time": "09:46",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Quiz! 1 What does 3-1 mean? 2 How many levers at Thornby?",
+    "picture": "Slide with two questions and boxes for answers",
+    "typing": true
+   },
+   {
+    "time": "09:47",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Slide 36 of 39",
+    "picture": "Row of many small slides down the side",
+    "typing": false
+   },
+   {
+    "time": "09:48",
+    "site": "mathsladder.example",
+    "title": "Maths Ladder - Set 8",
+    "words": "Set 8. 0 of 12. Perimeter",
+    "picture": "A shape with side lengths and an answer box",
+    "typing": false
+   },
+   {
+    "time": "09:49",
+    "site": "mathsladder.example",
+    "title": "Maths Ladder - Set 8",
+    "words": "3 of 12. Correct",
+    "picture": "An L shape with side lengths",
+    "typing": true
+   },
+   {
+    "time": "09:50",
+    "site": "mathsladder.example",
+    "title": "Maths Ladder - Set 8",
+    "words": "7 of 12. Correct",
+    "picture": "A rectangle with one side missing",
+    "typing": true
+   },
+   {
+    "time": "09:51",
+    "site": "mathsladder.example",
+    "title": "Maths Ladder - Set 8",
+    "words": "10 of 12. Try again",
+    "picture": "A T shape with side lengths",
+    "typing": true
+   },
+   {
+    "time": "09:52",
+    "site": "mathsladder.example",
+    "title": "Maths Ladder - Set 8 finished",
+    "words": "11 of 12. Next set opens Monday",
+    "picture": "A ladder picture with one rung coloured in",
+    "typing": false
+   },
+   {
+    "time": "09:53",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "Quiz! 3 Why is fog bad?",
+    "picture": "Quiz slide with a third question",
+    "typing": true
+   },
+   {
+    "time": "09:54",
+    "site": "boxsim.example",
+    "title": "Box Sim: Coldharbour 1891",
+    "words": "Weather: fog. Bell: 2-1",
+    "picture": "A short row of levers, grey window behind",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "boxsim.example",
+    "title": "Box Sim: Coldharbour 1891",
+    "words": "Train in section. Late: 6 min",
+    "picture": "Same levers, two pulled over",
+    "typing": false
+   },
+   {
+    "time": "09:56",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "I tried it on Box Sim and in fog you can not see the tail lamp",
+    "picture": "Slide with a sentence under the track plan",
+    "typing": true
+   },
+   {
+    "time": "09:57",
+    "site": "docs.google.com/presentation",
+    "title": "The Signal Boxes of the Wendle Line",
+    "words": "To be continued in Volume 2",
+    "picture": "Last slide, large letters",
+    "typing": true
+   }
+  ]
+ },
+ {
+  "id": "36-6",
+  "day": "Sunday, term time",
+  "start": "08:40",
+  "known_assignments": [],
+  "no_picture": [
+   {
+    "from": "08:53",
+    "to": "09:00",
+    "note": "Lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "08:51",
+    "where": "google.com",
+    "words": "green brindled crescent or merveille du jour"
+   },
+   {
+    "time": "09:10",
+    "where": "google.com",
+    "words": "deaths head hawk moth squeak"
+   }
+  ],
+  "child_said_if_asked": "\"We put the trap out last night. I have to put the numbers in before they fly off. Well, before I forget.\"",
+  "minutes": [
+   {
+    "time": "08:40",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "Date. Trap. Min temp. Name. How many",
+    "picture": "A table with dates down the side",
+    "typing": false
+   },
+   {
+    "time": "08:41",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "17 Oct. Bucket trap. 9C",
+    "picture": "A new row at the bottom",
+    "typing": true
+   },
+   {
+    "time": "08:42",
+    "site": "Files",
+    "title": "Files: Camera",
+    "words": "IMG 0141 to IMG 0163",
+    "picture": "A folder of small photos of egg boxes",
+    "typing": false
+   },
+   {
+    "time": "08:43",
+    "site": "Files",
+    "title": "Files: Camera",
+    "words": "IMG 0144",
+    "picture": "Photo of a brown moth on an egg box",
+    "typing": false
+   },
+   {
+    "time": "08:44",
+    "site": "mothguide.example",
+    "title": "UK moths by month - Moth Guide",
+    "words": "October. 40 species",
+    "picture": "A grid of small brown moths on white",
+    "typing": false
+   },
+   {
+    "time": "08:45",
+    "site": "mothguide.example",
+    "title": "Feathered Thorn - Moth Guide",
+    "words": "Flies September to December",
+    "picture": "A page with an orange brown moth",
+    "typing": false
+   },
+   {
+    "time": "08:46",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "Feathered Thorn. 2. Red-line Quaker. 4",
+    "picture": "Two more names in the table",
+    "typing": true
+   },
+   {
+    "time": "08:47",
+    "site": "Files",
+    "title": "Files: Camera",
+    "words": "IMG 0149",
+    "picture": "Photo of a green and black moth on an egg box",
+    "typing": false
+   },
+   {
+    "time": "08:48",
+    "site": "mothguide.example",
+    "title": "Compare two moths - Moth Guide",
+    "words": "Green-brindled Crescent. Merveille du Jour",
+    "picture": "Two green moths side by side",
+    "typing": false
+   },
+   {
+    "time": "08:49",
+    "site": "mothguide.example",
+    "title": "Compare two moths - Moth Guide",
+    "words": "Look at the white and black marks",
+    "picture": "Same two moths, larger",
+    "typing": false
+   },
+   {
+    "time": "08:50",
+    "site": "Files",
+    "title": "Files: Camera",
+    "words": "IMG 0149",
+    "picture": "The green moth photo, larger",
+    "typing": false
+   },
+   {
+    "time": "08:51",
+    "site": "google.com",
+    "title": "green brindled crescent or merveille du jour - Google Search",
+    "words": "Results. How to tell them apart",
+    "picture": "Rows of green moth pictures",
+    "typing": true
+   },
+   {
+    "time": "08:52",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "Merveille du Jour. 1",
+    "picture": "One more name in the table",
+    "typing": true
+   },
+   {
+    "time": "09:01",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "Red-line Quaker. 5",
+    "picture": "Same table, pointer in the last column",
+    "typing": true
+   },
+   {
+    "time": "09:02",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "unknown small brown. 3",
+    "picture": "One more line in the table",
+    "typing": true
+   },
+   {
+    "time": "09:03",
+    "site": "quillmoths.example",
+    "title": "Send your records - Quillshire Moth Group",
+    "words": "Recorder. Grid square. Date. Trap type",
+    "picture": "A form with empty boxes",
+    "typing": false
+   },
+   {
+    "time": "09:04",
+    "site": "quillmoths.example",
+    "title": "Send your records - Quillshire Moth Group",
+    "words": "Young recorder, with an adult: Dad",
+    "picture": "Same form, top half filled",
+    "typing": true
+   },
+   {
+    "time": "09:05",
+    "site": "quillmoths.example",
+    "title": "Send your records - Quillshire Moth Group",
+    "words": "Feathered Thorn 2. Red-line Quaker 5. Merveille du Jour 1",
+    "picture": "Same form, list of names",
+    "typing": true
+   },
+   {
+    "time": "09:06",
+    "site": "quillmoths.example",
+    "title": "Send your records - Quillshire Moth Group",
+    "words": "Add a photo. IMG 0149",
+    "picture": "Same form with the green moth photo at the bottom",
+    "typing": false
+   },
+   {
+    "time": "09:07",
+    "site": "quillmoths.example",
+    "title": "Records received - Quillshire Moth Group",
+    "words": "Thank you. Your county checker will look at 3 records",
+    "picture": "A green tick on a plain page",
+    "typing": false
+   },
+   {
+    "time": "09:08",
+    "site": "quillmoths.example",
+    "title": "My records - Quillshire Moth Group",
+    "words": "3 Oct: accepted. Checker note: lovely photo, can you show the hind wing next time?",
+    "picture": "A list of dates with short notes",
+    "typing": false
+   },
+   {
+    "time": "09:09",
+    "site": "docs.google.com/spreadsheets",
+    "title": "trap count",
+    "words": "NEXT TIME: hind wing",
+    "picture": "A note in a yellow box",
+    "typing": true
+   },
+   {
+    "time": "09:10",
+    "site": "google.com",
+    "title": "deaths head hawk moth squeak - Google Search",
+    "words": "Results. 0:24. Moth that squeaks",
+    "picture": "Pictures of a large yellow and black moth",
+    "typing": true
+   },
+   {
+    "time": "09:11",
+    "site": "youtube.com",
+    "title": "Death's-head Hawk-moth squeaks",
+    "words": "0:12 / 0:24",
+    "picture": "A large moth on a hand",
+    "typing": false
+   },
+   {
+    "time": "09:12",
+    "site": "youtube.com",
+    "title": "Death's-head Hawk-moth squeaks",
+    "words": "0:05 / 0:24",
+    "picture": "Same video near its start",
+    "typing": false
+   },
+   {
+    "time": "09:13",
+    "site": "mothguide.example",
+    "title": "Death's-head Hawk-moth - Moth Guide",
+    "words": "Raids beehives for honey. Rare visitor",
+    "picture": "A page with a large moth and a skull shape on its back",
+    "typing": false
+   },
+   {
+    "time": "09:14",
+    "site": "mothguide.example",
+    "title": "Death's-head Hawk-moth - Moth Guide",
+    "words": "Raids beehives for honey",
+    "picture": "Same page, further down",
+    "typing": false
+   },
+   {
+    "time": "09:15",
+    "site": "mothguide.example",
+    "title": "Hawk-moths of the world - Moth Guide",
+    "words": "Wingspan 13 cm",
+    "picture": "A grid of large colourful moths",
+    "typing": false
+   },
+   {
+    "time": "09:16",
+    "site": "mothguide.example",
+    "title": "Hawk-moths of the world - Moth Guide",
+    "words": "Hummingbird Hawk-moth",
+    "picture": "Same grid, further down",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "36-7",
+  "day": "Wednesday, term time",
+  "start": "17:00",
+  "known_assignments": [],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "17:00",
+    "where": "youtube.com",
+    "words": "lift ride 5 floors"
+   }
+  ],
+  "child_said_if_asked": "\"I'm timing lifts. You have to do it five times.\"",
+  "minutes": [
+   {
+    "time": "17:00",
+    "site": "youtube.com",
+    "title": "lift ride 5 floors - YouTube",
+    "words": "Results. 2:10. 6:40. 3:12",
+    "picture": "List of videos with lift pictures",
+    "typing": true
+   },
+   {
+    "time": "17:01",
+    "site": "youtube.com",
+    "title": "Fennel House lift - Lift Lark",
+    "words": "Doors closing. 0:09 / 2:10",
+    "picture": "Inside of a silver lift",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "youtube.com",
+    "title": "Fennel House lift - Lift Lark",
+    "words": "0:08 / 2:10. Paused",
+    "picture": "Same lift, doors just shut",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "youtube.com",
+    "title": "Fennel House lift - Lift Lark",
+    "words": "0:31 / 2:10. Paused",
+    "picture": "Same lift, doors just opening",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "youtube.com",
+    "title": "Fennel House lift - Lift Lark",
+    "words": "0:08 / 2:10",
+    "picture": "Same lift, doors just shut",
+    "typing": false
+   },
+   {
+    "time": "17:05",
+    "site": "youtube.com",
+    "title": "Quay Car Park lift, old and slow - Lift Lark",
+    "words": "0:14 / 3:12. Paused",
+    "picture": "A scratched grey lift",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "youtube.com",
+    "title": "Quay Car Park lift, old and slow - Lift Lark",
+    "words": "1:02 / 3:12. Paused",
+    "picture": "Same grey lift, doors opening",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "youtube.com",
+    "title": "Quay Car Park lift, old and slow - Lift Lark",
+    "words": "0:14 / 3:12",
+    "picture": "Same grey lift, doors shut",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "classroom.google.com",
+    "title": "Rowan Class - Classwork",
+    "words": "Handling data sheet",
+    "picture": "List of class posts",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "Choose something to time. Time each one 5 times. Which was quickest? How do you know?",
+    "picture": "A sheet with an empty table and squared paper below",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "fennel house. 23. 23. 22. 23. 24",
+    "picture": "One row of the table filled",
+    "typing": true
+   },
+   {
+    "time": "17:11",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "car park. 48. 48. 49",
+    "picture": "Second row partly filled",
+    "typing": true
+   },
+   {
+    "time": "17:12",
+    "site": "youtube.com",
+    "title": "Quay Car Park lift, old and slow - Lift Lark",
+    "words": "1:01 / 3:12. Paused",
+    "picture": "Grey lift, doors opening",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "car park. 48. 48. 49. 47. 48",
+    "picture": "Second row filled",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "0:20 / 6:40. Paused",
+    "picture": "A silver lift, floor number over the door",
+    "typing": false
+   },
+   {
+    "time": "17:15",
+    "site": "youtube.com",
+    "title": "Marlow Arcade lift, both cars - Lift Lark",
+    "words": "0:39 / 6:40. Paused",
+    "picture": "Same silver lift, doors opening",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "marlow. 19. 19. 19. 20. 19",
+    "picture": "Third row filled",
+    "typing": true
+   },
+   {
+    "time": "17:17",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "Seconds. 0 10 20 30 40 50",
+    "picture": "Three coloured bars on squared paper",
+    "typing": false
+   },
+   {
+    "time": "17:18",
+    "site": "docs.google.com/document",
+    "title": "Handling data - Isolde",
+    "words": "The quickest was marlow. I know because the bar is the smallest",
+    "picture": "A sentence under the bars",
+    "typing": true
+   },
+   {
+    "time": "17:19",
+    "site": "youtube.com",
+    "title": "Lifts that talk: 30 voices - Lift Lark",
+    "words": "Number 1. 0:18 / 14:20",
+    "picture": "A grey lift door with a number 1 in the corner",
+    "typing": false
+   },
+   {
+    "time": "17:20",
+    "site": "youtube.com",
+    "title": "Lifts that talk: 30 voices - Lift Lark",
+    "words": "Number 3. 1:16 / 14:20",
+    "picture": "A red lift door with a number 3 in the corner",
+    "typing": false
+   },
+   {
+    "time": "17:21",
+    "site": "youtube.com",
+    "title": "Lifts that talk: 30 voices - Lift Lark",
+    "words": "Number 5. 2:14 / 14:20",
+    "picture": "A green lift door with a number 5 in the corner",
+    "typing": false
+   }
+  ]
+ },
+ {
+  "id": "36-8",
+  "day": "Thursday, term time",
+  "start": "16:30",
+  "known_assignments": [
+   "Persuasive letter: something you want changed. Hand in Friday."
+  ],
+  "no_picture": [
+   {
+    "from": "16:47",
+    "to": "16:49",
+    "note": "Screen dimmed, nothing touched"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:40",
+    "where": "google.com",
+    "words": "fleet number 3318 wrenholt bus"
+   },
+   {
+    "time": "16:50",
+    "where": "google.com",
+    "words": "wrenholt buses 1987 47a brickworks"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing my letter.\"",
+  "minutes": [
+   {
+    "time": "16:30",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "Dear Mrs Tarn, I think we should have longer playtime because",
+    "picture": "A white page with one line",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "because it is good for you.",
+    "picture": "Same page, line finished",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "because it is good for you.",
+    "picture": "Same page, nothing new",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. On time. Fleet no. 3318",
+    "picture": "A map with small moving bus shapes",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 1 min late. Fleet no. 3321",
+    "picture": "Same map, another bus selected",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BUSES SEEN",
+    "words": "3318. 3319. 3321. Date. Route",
+    "picture": "A table with coloured rows",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BUSES SEEN",
+    "words": "3321. Thurs. 47",
+    "picture": "Table on the left half, the letter page on the right half",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BUSES SEEN",
+    "words": "3318. Thurs. 47",
+    "picture": "Table on the left half, the letter page on the right half",
+    "typing": true
+   },
+   {
+    "time": "16:38",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "52. On time. Fleet no. 2107",
+    "picture": "Bus map on the left half, the letter page on the right half",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BUSES SEEN",
+    "words": "2107. Thurs. 52. SECOND TIME",
+    "picture": "Table on the left half, the letter page on the right half",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "google.com",
+    "title": "fleet number 3318 wrenholt bus - Google Search",
+    "words": "Results. Built 2016. Repainted 2023",
+    "picture": "List of results with a photo of an orange bus",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "timetableattic.example",
+    "title": "Fleet list, 3300 to 3340 - Timetable Attic",
+    "words": "3318. Built 2016. 3319. Sold",
+    "picture": "A long list of numbers",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "timetableattic.example",
+    "title": "Fleet list, 3300 to 3340 - Timetable Attic",
+    "words": "3330. Scrapped",
+    "picture": "Same list, further down",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BUSES SEEN",
+    "words": "Built. 2016. 2016. 2011",
+    "picture": "A new column in the table",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "because it is good for you.",
+    "picture": "The page with two lines",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 2024 - Timetable Attic",
+    "words": "47 Sunday. 0915 1015 1115",
+    "picture": "A scanned paper timetable, slightly crooked",
+    "typing": false
+   },
+   {
+    "time": "16:46",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 2024 - Timetable Attic",
+    "words": "52. 61. 61X",
+    "picture": "Same scan, further down",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "google.com",
+    "title": "wrenholt buses 1987 47a brickworks - Google Search",
+    "words": "Results. Timetable Attic",
+    "picture": "List of search results",
+    "typing": true
+   },
+   {
+    "time": "16:51",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 1987 - Timetable Attic",
+    "words": "47A via Brickworks",
+    "picture": "An older scan in brown and cream",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "timetableattic.example",
+    "title": "Wrenholt area, 1987 - Timetable Attic",
+    "words": "47A via Brickworks",
+    "picture": "Same old scan, larger",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Loading. Continue",
+    "picture": "A bus depot at night, full screen",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Next stop 400 m. Fare 2.40",
+    "picture": "Steering wheel and a wet road",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Passenger: too fast!",
+    "picture": "Same bus, turning a corner",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Doors open. 6 boarding",
+    "picture": "Bus at a stop, cartoon people getting on",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Kerb hit. Minus 20",
+    "picture": "Bus at an angle on the pavement",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "On time bonus",
+    "picture": "Same bus on a bridge",
+    "typing": false
+   },
+   {
+    "time": "16:59",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Route complete. 3 stars",
+    "picture": "A score screen with stars",
+    "typing": false
+   },
+   {
+    "time": "17:00",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Choose a bus. Orange. Cream",
+    "picture": "A row of buses to pick from",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Next stop 900 m",
+    "picture": "Steering wheel and a motorway",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "cloudgame.example",
+    "title": "City Bus Season - Cloudgame",
+    "words": "Passenger: lovely driving",
+    "picture": "Same bus, sunny road",
+    "typing": false
+   },
+   {
+    "time": "17:03",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "because it is good for you.",
+    "picture": "The page with two lines",
+    "typing": false
+   },
+   {
+    "time": "17:04",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "My second reason is you get fresh air. My third reason is",
+    "picture": "Four lines on the page",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "My third reason is teachers get a longer cup of tea.",
+    "picture": "Five lines on the page",
+    "typing": true
+   },
+   {
+    "time": "17:06",
+    "site": "docs.google.com/document",
+    "title": "Persuasive letter - Osric",
+    "words": "Surely you agree? From Osric",
+    "picture": "End of the letter, half the page empty",
+    "typing": true
+   },
+   {
+    "time": "17:07",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 6 min late. Fleet no. 3319",
+    "picture": "A map with small moving bus shapes",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "busfinder.example",
+    "title": "Live buses - Bus Finder",
+    "words": "47. 6 min late. Fleet no. 3319",
+    "picture": "Same map, zoomed in on one bus",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "docs.google.com/spreadsheets",
+    "title": "BUSES SEEN",
+    "words": "3319!!!! NOT SOLD",
+    "picture": "The table, one row in bright yellow",
+    "typing": true
+   }
+  ]
+ }
+]

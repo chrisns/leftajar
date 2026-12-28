@@ -1,0 +1,4 @@
+#!/bin/bash
+# keyboard, mouse and screen dump for the lab VM: q key shift -- sleep 1 -- shot /vm/x.png
+: "${LAB_HOST:?}" "${LAB_CONTAINER:?}" "${LAB_DIR:?}"
+ssh -o BatchMode=yes -o ControlMaster=auto -o ControlPath="$LAB_DIR/cm" -o ControlPersist=600 "$LAB_HOST" "docker exec $LAB_CONTAINER python3 /vm/q.py $(printf '%q ' "$@")"

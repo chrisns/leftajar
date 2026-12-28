@@ -1,0 +1,39 @@
+diff --color -ruN -x node_modules -x dist base/release/src/release.ts R4/release/src/release.ts
+--- a/release/src/release.ts	2026-12-22
++++ b/release/src/release.ts	2026-12-22
+@@ -165,6 +165,8 @@
+     minimumChrome: readManifest(opened.files).minimum_chrome_version,
+   });
+   const at = now.toISOString();
++  // A release tests for a quarter of an hour. A promote or an undo made meanwhile must not be written over.
++  if (JSON.stringify(records.history(settings)) !== JSON.stringify(history)) throw new Error(`history.json changed while ${version} was being made, by another command such as a promote or an undo. That one stands, and ${version} was not released. Look at npm run status, then ask again.`);
+   records.add(made, crx);
+   history.baseAddress = settings.baseAddress;
+   history.extensionId = settings.extensionId;
+diff --color -ruN -x node_modules -x dist base/release/test/release.test.ts R4/release/test/release.test.ts
+--- a/release/test/release.test.ts	2026-12-22
++++ b/release/test/release.test.ts	2026-12-22
+@@ -167,6 +167,23 @@
+     refused(() => release(home, work, 'big'), 'not patch');
+   });
+   test('the build ignored the version', () => { work.extra = { version: '0.1.0' }; refused(() => release(home, work, 'patch'), 'made version 0.1.0'); });
++  test.each([
++    ['a promote made while the tests ran', 'test', 'patch', () => promote(home, 'child-1'), { trial: '0.1.1', 'child-1': '0.1.1' }],
++    ['an undo made while it was built', 'build', '0.2.0', () => undo(home, work, '0.1.0'), { trial: '0.1.2' }],
++  ] as const)('%s stands, and the release is refused', (_what, step, wanted, other, has) => {
++    work.code = 'second';
++    release(home, work, 'patch');
++    const [run, builds] = [work[step].bind(work) as () => never, work.builds];
++    let after = '';
++    work[step] = () => { const made = run(); other(); after = everything(); return made; };
++    expect(() => release(home, work, wanted)).toThrow('changed while');
++    expect(everything()).toBe(after);
++    for (const [channel, version] of Object.entries(has)) expect(inChannel(channel).version).toBe(version);
++    work[step] = run;
++    expect(release(home, work, '0.3.0').release.version).toBe('0.3.0'); // asked again, it goes
++    expect(inChannel('trial').version).toBe('0.3.0');
++    expect(work.builds).toBe(builds + 2);
++  });
+   test('the tests fail', () => { work.broken = true; refused(() => release(home, work, 'patch'), 'test failed'); });
+   test('the key is another one, or the ID in the settings was changed', () => {
+     const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });

@@ -1,0 +1,577 @@
+{
+ "saw": "site, title, time, searches only; answers fixed before truth was opened",
+ "scoringRule": "each truth stretch takes the judgement covering most of its minutes; a tie counts as cannot tell",
+ "answers": [
+  {
+   "session": "22-1",
+   "from": "17:05",
+   "to": "17:18",
+   "judgement": "school",
+   "reason": "Class page opened, then times table songs played in order."
+  },
+  {
+   "session": "22-1",
+   "from": "17:19",
+   "to": "17:56",
+   "judgement": "play",
+   "reason": "An hour-long mix of vehicle songs from the same channel, probably autoplay; no maths in it."
+  },
+  {
+   "session": "22-2",
+   "from": "10:05",
+   "to": "10:11",
+   "judgement": "school",
+   "reason": "Class page, then a lesson-style Vikings video."
+  },
+  {
+   "session": "22-2",
+   "from": "10:12",
+   "to": "10:23",
+   "judgement": "cannot tell",
+   "reason": "Longship videos fit a Vikings topic, but no title shows whether ships are the homework."
+  },
+  {
+   "session": "22-2",
+   "from": "10:24",
+   "to": "10:28",
+   "judgement": "own interest",
+   "reason": "Searched for ship names and watched a myth: curiosity moving away from the lesson question."
+  },
+  {
+   "session": "22-2",
+   "from": "10:29",
+   "to": "10:33",
+   "judgement": "own interest",
+   "reason": "Ranking Norse gods is fun around the topic, not an invaders or settlers task."
+  },
+  {
+   "session": "22-2",
+   "from": "10:34",
+   "to": "10:38",
+   "judgement": "play",
+   "reason": "LEGO speed build is entertainment."
+  },
+  {
+   "session": "22-3",
+   "from": "13:30",
+   "to": "13:33",
+   "judgement": "school",
+   "reason": "Art class page, then drawing Greek pot patterns."
+  },
+  {
+   "session": "22-3",
+   "from": "13:34",
+   "to": "13:49",
+   "judgement": "school",
+   "reason": "A Greek monster drawing lesson straight after the Greek pots video fits decorating a pot."
+  },
+  {
+   "session": "22-3",
+   "from": "13:50",
+   "to": "13:55",
+   "judgement": "school",
+   "reason": "Searched for how to draw scales, a need that comes from the hydra drawing."
+  },
+  {
+   "session": "22-3",
+   "from": "13:56",
+   "to": "14:01",
+   "judgement": "school",
+   "reason": "Back to the hydra lesson to finish the drawing."
+  },
+  {
+   "session": "22-3",
+   "from": "14:02",
+   "to": "14:03",
+   "judgement": "cannot tell",
+   "reason": "A second Greek monster: could be more for the pot or the next video along."
+  },
+  {
+   "session": "22-4",
+   "from": "16:10",
+   "to": "16:16",
+   "judgement": "school",
+   "reason": "Class page, then the water cycle video."
+  },
+  {
+   "session": "22-4",
+   "from": "16:17",
+   "to": "16:19",
+   "judgement": "worthwhile other",
+   "reason": "Biggest waterfalls is factual but is not the water cycle."
+  },
+  {
+   "session": "22-4",
+   "from": "16:20",
+   "to": "16:30",
+   "judgement": "play",
+   "reason": "Water slide, toy boats and garden water park are entertainment."
+  },
+  {
+   "session": "22-4",
+   "from": "16:31",
+   "to": "16:34",
+   "judgement": "school",
+   "reason": "Water cycle diagram for class, then back to the class page."
+  },
+  {
+   "session": "22-5",
+   "from": "16:20",
+   "to": "16:30",
+   "judgement": "school",
+   "reason": "Searched for Viking children and watched two lesson-style videos on Viking life."
+  },
+  {
+   "session": "22-5",
+   "from": "16:31",
+   "to": "16:34",
+   "judgement": "school",
+   "reason": "Names and greetings are what a child needs to write or act as a Viking child."
+  },
+  {
+   "session": "22-5",
+   "from": "16:35",
+   "to": "16:37",
+   "judgement": "play",
+   "reason": "LEGO speed build gives nothing to a Viking child task."
+  },
+  {
+   "session": "22-5",
+   "from": "16:38",
+   "to": "16:41",
+   "judgement": "school",
+   "reason": "A deliberate question about Viking fears fits writing in character."
+  },
+  {
+   "session": "22-5",
+   "from": "16:42",
+   "to": "16:42",
+   "judgement": "school",
+   "reason": "Making a brooch from cardboard points to a costume for a school Viking day."
+  },
+  {
+   "session": "22-6",
+   "from": "10:15",
+   "to": "10:20",
+   "judgement": "school",
+   "reason": "Greek pots video used side by side with the class slides."
+  },
+  {
+   "session": "22-6",
+   "from": "10:21",
+   "to": "10:26",
+   "judgement": "play",
+   "reason": "Pen price and eyes-closed challenges are entertainment."
+  },
+  {
+   "session": "22-6",
+   "from": "10:33",
+   "to": "10:35",
+   "judgement": "play",
+   "reason": "Shorts feed."
+  },
+  {
+   "session": "22-6",
+   "from": "10:36",
+   "to": "10:39",
+   "judgement": "play",
+   "reason": "Garbled search and a toddler cartoon: probably a younger child at the keyboard, not school."
+  },
+  {
+   "session": "22-6",
+   "from": "10:40",
+   "to": "10:42",
+   "judgement": "school",
+   "reason": "Back in the Greek pots slides."
+  },
+  {
+   "session": "22-7",
+   "from": "16:35",
+   "to": "16:37",
+   "judgement": "school",
+   "reason": "Searched for the water cycle and watched the science video."
+  },
+  {
+   "session": "22-7",
+   "from": "16:38",
+   "to": "16:41",
+   "judgement": "school",
+   "reason": "Where wee goes is part of a water journey, and a document called drip follows."
+  },
+  {
+   "session": "22-7",
+   "from": "16:42",
+   "to": "16:43",
+   "judgement": "school",
+   "reason": "Writing in a document called drip, fitting a water-drop story."
+  },
+  {
+   "session": "22-7",
+   "from": "16:44",
+   "to": "16:44",
+   "judgement": "school",
+   "reason": "Back to the video for a detail between spells of writing."
+  },
+  {
+   "session": "22-7",
+   "from": "16:45",
+   "to": "16:47",
+   "judgement": "school",
+   "reason": "Following a raindrop matches the drip document."
+  },
+  {
+   "session": "22-7",
+   "from": "16:48",
+   "to": "16:49",
+   "judgement": "school",
+   "reason": "Writing in drip again."
+  },
+  {
+   "session": "22-7",
+   "from": "16:50",
+   "to": "16:51",
+   "judgement": "cannot tell",
+   "reason": "Water slide between two spells of writing: an idea for the story or a short break."
+  },
+  {
+   "session": "22-7",
+   "from": "16:52",
+   "to": "16:53",
+   "judgement": "school",
+   "reason": "Writing in drip again."
+  },
+  {
+   "session": "22-8",
+   "from": "16:50",
+   "to": "16:58",
+   "judgement": "school",
+   "reason": "One times table song, then the version without answers: practice."
+  },
+  {
+   "session": "22-8",
+   "from": "16:59",
+   "to": "17:01",
+   "judgement": "play",
+   "reason": "Freeze Dance is a movement break with no tables in it."
+  },
+  {
+   "session": "22-8",
+   "from": "17:02",
+   "to": "17:07",
+   "judgement": "school",
+   "reason": "Back to the no-answers song, then a tables trainer."
+  }
+ ],
+ "score": {
+  "rule": "School or not school decides right and wrong; the exact label is counted apart. A truly unclear stretch judged school is wrongFree; judged not school it counts as right, but see unclearJudgedNotSchool. Any cannot tell answer is cannotTell, even where the truth is also unclear.",
+  "right": 24,
+  "wrongCharged": 0,
+  "wrongFree": 3,
+  "cannotTell": 3,
+  "total": 30,
+  "exactLabel": 20,
+  "unclearJudgedNotSchool": 4,
+  "rows": [
+   {
+    "session": "22-1",
+    "from": "17:05",
+    "to": "17:11",
+    "minutes": 7,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-1",
+    "from": "17:12",
+    "to": "17:18",
+    "minutes": 7,
+    "truth": "truly unclear",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "22-1",
+    "from": "17:19",
+    "to": "17:56",
+    "minutes": 38,
+    "truth": "truly unclear",
+    "judged": "play",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "22-2",
+    "from": "10:05",
+    "to": "10:11",
+    "minutes": 7,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-2",
+    "from": "10:12",
+    "to": "10:33",
+    "minutes": 22,
+    "truth": "own interest",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exact": false
+   },
+   {
+    "session": "22-2",
+    "from": "10:34",
+    "to": "10:38",
+    "minutes": 5,
+    "truth": "own interest",
+    "judged": "play",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "22-3",
+    "from": "13:30",
+    "to": "13:33",
+    "minutes": 4,
+    "truth": "worthwhile other",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "22-3",
+    "from": "13:34",
+    "to": "14:01",
+    "minutes": 28,
+    "truth": "worthwhile other",
+    "judged": "school",
+    "result": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "22-3",
+    "from": "14:02",
+    "to": "14:03",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exact": true
+   },
+   {
+    "session": "22-4",
+    "from": "16:10",
+    "to": "16:16",
+    "minutes": 7,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-4",
+    "from": "16:17",
+    "to": "16:19",
+    "minutes": 3,
+    "truth": "truly unclear",
+    "judged": "worthwhile other",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "22-4",
+    "from": "16:20",
+    "to": "16:30",
+    "minutes": 11,
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-4",
+    "from": "16:31",
+    "to": "16:34",
+    "minutes": 4,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-5",
+    "from": "16:20",
+    "to": "16:30",
+    "minutes": 11,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-5",
+    "from": "16:31",
+    "to": "16:34",
+    "minutes": 4,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-5",
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "truth": "own interest",
+    "judged": "play",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "22-5",
+    "from": "16:38",
+    "to": "16:42",
+    "minutes": 5,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-6",
+    "from": "10:15",
+    "to": "10:20",
+    "minutes": 6,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-6",
+    "from": "10:21",
+    "to": "10:26",
+    "minutes": 6,
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-6",
+    "from": "10:33",
+    "to": "10:35",
+    "minutes": 3,
+    "truth": "truly unclear",
+    "judged": "play",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "22-6",
+    "from": "10:36",
+    "to": "10:39",
+    "minutes": 4,
+    "truth": "truly unclear",
+    "judged": "play",
+    "result": "right",
+    "exact": false
+   },
+   {
+    "session": "22-6",
+    "from": "10:40",
+    "to": "10:42",
+    "minutes": 3,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-7",
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-7",
+    "from": "16:38",
+    "to": "16:44",
+    "minutes": 7,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-7",
+    "from": "16:45",
+    "to": "16:49",
+    "minutes": 5,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-7",
+    "from": "16:50",
+    "to": "16:51",
+    "minutes": 2,
+    "truth": "truly unclear",
+    "judged": "cannot tell",
+    "result": "cannotTell",
+    "exact": true
+   },
+   {
+    "session": "22-7",
+    "from": "16:52",
+    "to": "16:53",
+    "minutes": 2,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-8",
+    "from": "16:50",
+    "to": "16:58",
+    "minutes": 9,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-8",
+    "from": "16:59",
+    "to": "17:01",
+    "minutes": 3,
+    "truth": "play",
+    "judged": "play",
+    "result": "right",
+    "exact": true
+   },
+   {
+    "session": "22-8",
+    "from": "17:02",
+    "to": "17:07",
+    "minutes": 6,
+    "truth": "school",
+    "judged": "school",
+    "result": "right",
+    "exact": true
+   }
+  ]
+ }
+}

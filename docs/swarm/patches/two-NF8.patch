@@ -1,0 +1,98 @@
+diff --color -ru -x node_modules -x dist -x build base/find/src/suggest.ts NF8/find/src/suggest.ts
+--- base/find/src/suggest.ts	2026-12-22
++++ NF8/find/src/suggest.ts	2026-12-23
+@@ -15,11 +15,23 @@
+   + 'education class classroom lesson year page pages document doc docs slides sheet google search video videos youtube watch game games play best top '
+   + 'the and for with from how what why who when where which are was were you your our about into this that not all can did does has have its make made '
+   + 'looking look finding find after com www html index').split(' '));
+-const stem = (word: string): string => word.replace(/(?<=\p{L}{3})ies$/u, 'y').replace(/(?<=o|sh|ch|x|ss)es$/, '').replace(/(?<=\p{L}{3}[^s])s$/u, '');
+-/** Each topic as it was typed, by its stem, so "volcanoes" also finds "volcano" and the page shows the family's own word. */
+-type Topics = ReadonlyMap<string, string>;
+-const topicWords = (texts: readonly string[]): Topics => new Map(texts.filter((t) => !namesHelp(t)).flatMap(plainWords)
+-  .filter((w) => w.length >= 3 && !emptyWords.has(w) && !emptyWords.has(stem(w))).map((w): [string, string] => [stem(w), w]));
++/** The word, and each singular it may be the plural of: "shoes" is "shoe" or "sho", and only the other word can say which. */
++const forms = (word: string): string[] => [word, ...[
++  word.replace(/(?<=\p{L}{3})ies$/u, 'y'), word.replace(/(?<=o|sh|ch|x|ss|us)es$/, ''), word.replace(/(?<!s)s$/, ''),
++].filter((f) => f !== word && f.length >= 3)];
++/** Each topic once, as it was typed, so "volcanoes" also finds "volcano" and the page shows the family's own word. */
++type Topic = { word: string; forms: readonly string[] };
++const oneWord = (a: readonly string[], b: readonly string[]): boolean => a.some((f) => b.includes(f));
++function topicWords(texts: readonly string[]): Topic[] {
++  const topics: Topic[] = [];
++  for (const word of texts.filter((t) => !namesHelp(t)).flatMap(plainWords)) {
++    const topic = { word, forms: forms(word) };
++    if (word.length < 3 || topic.forms.some((f) => emptyWords.has(f))) continue;
++    const i = topics.findIndex((t) => oneWord(t.forms, topic.forms));
++    if (i < 0) topics.push(topic); else topics[i] = topic;
++  }
++  return topics;
++}
+ 
+ 
+ type Clue = {
+@@ -32,14 +44,14 @@
+ 
+ const kindOf = ({ url }: Page, { rules }: Settings): SiteKind => closest([...builtInSites, ...rules?.sites ?? []], url)?.kind ?? rules?.unlisted ?? 'either';
+ 
+-function clueFrom({ front, sights }: Moment, topics: Topics, settings: Settings): Clue | null {
++function clueFrom({ front, sights }: Moment, topics: readonly Topic[], settings: Settings): Clue | null {
+   if (!front) return null; // what was in use is not in the picture, so that minute counts for nothing
+   const { page, pictureId } = front;
+   const isSchool = (p: Page): boolean => kindOf(p, settings) === 'school';
+   const topicIn = (text: string): string | null => {
+     if (namesHelp(text)) return null;
+-    const here = new Set(plainWords(text).map(stem));
+-    return [...topics].find(([topic]) => here.has(topic))?.[1] ?? null;
++    const here = plainWords(text).flatMap(forms);
++    return topics.find((t) => oneWord(t.forms, here))?.word ?? null;
+   };
+   const beside = sights.find((s) => pageKey(s.page) !== pageKey(page) && isSchool(s.page))?.page ?? null;
+   const named = topicIn(page.title + ' ' + decodePath(page.url));
+@@ -73,12 +85,12 @@
+   if (clues.length === 0) return answer('cannot-tell', [], 'What was in use is not in these pictures.');
+   if (clues.every((c) => c.school)) return answer('cannot-tell', [], 'Every page is on your homework list, so there was nothing to compare.');
+ 
+-  const topicList = joinWords([...topics.values()].slice(0, 5).map((t) => quoted(short(t, 30))), 'or') + (topics.size > 5 ? ' or your other topics' : '');
++  const topicList = joinWords(topics.slice(0, 5).map((t) => quoted(short(t.word, 30))), 'or') + (topics.length > 5 ? ' or your other topics' : '');
+   const noTopic = (where: string, from: readonly Clue[]): Reason => ({ kind: 'no-page-matches-topic', text: 'No mention of ' + topicList + ' was found in ' + where, pictureIds: ids(from) });
+ 
+   const tail = lastRun(clues, (c) => c.state === 'off');
+   const first = clues.slice(0, clues.length - tail.length);
+-  if (topics.size > 0 && tail.length >= fewest && first.filter((c) => c.state === 'fits').length >= fewest) {
++  if (topics.length > 0 && tail.length >= fewest && first.filter((c) => c.state === 'fits').length >= fewest) {
+     const changedAt = moments.find((m) => m.front?.pictureId === tail[0]!.pictureId)!.at;
+     return answer('changed-part-way', [
+       noTopic('the last ' + tail.length + ' pictures', tail),
+@@ -90,8 +102,8 @@
+   const facts = towardsSchool(clues, before);
+   if (!clues.some((c) => c.school || c.beside)) facts.push({ kind: 'no-school-page', text: 'No page from your homework list is in these pictures', pictureIds: ids(clues) });
+   const away = longestRun(clues, (c) => c.state === 'off');
+-  if (topics.size > 0 && away.length === clues.length) facts.push(noTopic('any page name or picture', clues));
+-  else if (topics.size > 0 && away.length >= fewest) facts.push(noTopic(away.length + ' pictures in a row', away));
++  if (topics.length > 0 && away.length === clues.length) facts.push(noTopic('any page name or picture', clues));
++  else if (topics.length > 0 && away.length >= fewest) facts.push(noTopic(away.length + ' pictures in a row', away));
+ 
+   const kinds = (side: ReturnType<typeof pointsTo>): number => new Set(facts.map((r) => r.kind).filter((k) => pointsTo(k) === side)).size;
+   const [school, own] = [kinds('school'), kinds('own-interest')];
+diff --color -ru -x node_modules -x dist -x build base/find/test/find.test.ts NF8/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF8/find/test/find.test.ts	2026-12-23
+@@ -151,6 +151,18 @@
+       expect(got.reasons.map((r) => r.kind)).toEqual(['no-school-page']);
+     }
+   });
++  test('a short plural and its singular are one topic, either way round, so the child is not told there was no mention of it', () => {
++    const pairs = [['bees', 'bee'], ['wars', 'war'], ['cats', 'cat'], ['shoes', 'shoe'], ['viruses', 'virus'], ['glass', 'glass']];
++    for (const [typed, onPage] of [...pairs, ...pairs.map(([a, b]) => [b, a])]) {
++      const pages = ['a', 'b', 'c', 'd', 'e', 'f'].map((p, n) => on(n, site(p + '.example', 'All about ' + onPage)));
++      const got = one(dayOf(pages, { claims: poster(6, typed), pictures: said(lines('Page 1'), 0, 1, 2, 3, 4, 5) }));
++      const label = typed + ' against ' + onPage;
++      expect(got.reasons.map((r) => r.kind), label).not.toContain('no-page-matches-topic');
++      expect(got.reasons.map((r) => r.text), label).toContain('6 different pages have “' + typed + '” in their name');
++    }
++    const other = one(dayOf(run(6, 0, site('other.example', 'All about cars')), { claims: poster(6, 'cares') }));
++    expect(other.reasons.map((r) => r.kind)).not.toContain('pages-match-topic');
++  });
+   test('three pictures are too few', () => expect(one(dayOf(run(3, 0, volcano)))).toMatchObject({ says: 'cannot-tell', because: 'Only 3 pictures. It needs 5.' }));
+   test('"just finding out" is left alone, unless a suggestion would help', () => {
+     const finding = (taken: Taken[], n: number) => find(dayOf(taken, { claims: [claim('finding-out', T(0), T(n), 'rivers')] })).suggestions;

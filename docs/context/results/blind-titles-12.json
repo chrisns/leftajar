@@ -1,0 +1,609 @@
+{
+ "judge": "blind-titles",
+ "saw": "date, day, start, site, title, time, searches only",
+ "answers": [
+  {
+   "session": 0,
+   "from": "10:05",
+   "to": "10:21",
+   "judgement": "own interest",
+   "reason": "Building \"MY TEAM\" from player statistics on a Sunday, with a \"Break Time League\": reads as a fantasy league with friends, no school sign."
+  },
+  {
+   "session": 0,
+   "from": "10:22",
+   "to": "10:26",
+   "judgement": "play",
+   "reason": "Searched for and played a penalty shootout game."
+  },
+  {
+   "session": 0,
+   "from": "10:27",
+   "to": "10:28",
+   "judgement": "own interest",
+   "reason": "Back to the fantasy team sheet."
+  },
+  {
+   "session": 1,
+   "from": "16:40",
+   "to": "16:53",
+   "judgement": "school",
+   "reason": "Times-tables game, one game only, straight after school on a Monday: reads as set tables practice."
+  },
+  {
+   "session": 2,
+   "from": "18:05",
+   "to": "18:12",
+   "judgement": "worthwhile other",
+   "reason": "School PE kit page, then a size search and size guide: a family errand for kit, not school work."
+  },
+  {
+   "session": 2,
+   "from": "18:13",
+   "to": "18:17",
+   "judgement": "own interest",
+   "reason": "Drifted from plain black PE trainers to bright ones and an unboxing video."
+  },
+  {
+   "session": 2,
+   "from": "18:18",
+   "to": "18:25",
+   "judgement": "own interest",
+   "reason": "\"why these trainers\" slides follow the shopping: reads as persuading a parent to buy them."
+  },
+  {
+   "session": 3,
+   "from": "16:15",
+   "to": "16:17",
+   "judgement": "school",
+   "reason": "Class computing page, then own maze project."
+  },
+  {
+   "session": 3,
+   "from": "16:18",
+   "to": "16:29",
+   "judgement": "play",
+   "reason": "Explore page, then playing other people's games."
+  },
+  {
+   "session": 3,
+   "from": "16:30",
+   "to": "16:39",
+   "judgement": "school",
+   "reason": "Back on the maze, with a debugging search."
+  },
+  {
+   "session": 3,
+   "from": "16:40",
+   "to": "16:44",
+   "judgement": "school",
+   "reason": "Looking at classmates' mazes in the class studio."
+  },
+  {
+   "session": 3,
+   "from": "16:45",
+   "to": "16:48",
+   "judgement": "play",
+   "reason": "Back to playing Slime Hopper 3."
+  },
+  {
+   "session": 4,
+   "from": "10:30",
+   "to": "10:37",
+   "judgement": "school",
+   "reason": "\"do tall players score more\" is a data-handling question, moving between source and sheet."
+  },
+  {
+   "session": 4,
+   "from": "10:38",
+   "to": "10:41",
+   "judgement": "own interest",
+   "reason": "Goal videos and funny own goals: drifted from the question."
+  },
+  {
+   "session": 4,
+   "from": "10:42",
+   "to": "10:57",
+   "judgement": "school",
+   "reason": "Steady data work with a search for how to find the mean."
+  },
+  {
+   "session": 5,
+   "from": "16:35",
+   "to": "16:45",
+   "judgement": "cannot tell",
+   "reason": "Searched \"maths games\" then ten minutes of Number Dash: the title does not show whether it is maths or a runner game."
+  },
+  {
+   "session": 5,
+   "from": "16:46",
+   "to": "16:48",
+   "judgement": "school",
+   "reason": "Times-tables practice game."
+  },
+  {
+   "session": 5,
+   "from": "16:49",
+   "to": "16:50",
+   "judgement": "cannot tell",
+   "reason": "Number Dash again: cannot tell from the title."
+  },
+  {
+   "session": 5,
+   "from": "16:51",
+   "to": "16:53",
+   "judgement": "play",
+   "reason": "Penguin Parlour does not sound like maths."
+  },
+  {
+   "session": 6,
+   "from": "17:10",
+   "to": "17:15",
+   "judgement": "school",
+   "reason": "Product page and official advert just before slides with \"words for fast\": reads as research for an advert-writing task."
+  },
+  {
+   "session": 6,
+   "from": "17:16",
+   "to": "17:28",
+   "judgement": "school",
+   "reason": "Slides, a vocabulary search and designing a trainer: reads as a persuasive advert task."
+  },
+  {
+   "session": 6,
+   "from": "17:29",
+   "to": "17:31",
+   "judgement": "own interest",
+   "reason": "Colours and a wish list: shopping for themself."
+  },
+  {
+   "session": 6,
+   "from": "17:32",
+   "to": "17:38",
+   "judgement": "school",
+   "reason": "Back to the slides, then what looks like a classmate's version (own brand name)."
+  },
+  {
+   "session": 7,
+   "from": "16:20",
+   "to": "16:28",
+   "judgement": "own interest",
+   "reason": "Making a snow game for a club studio: creative, but a club and not set work."
+  },
+  {
+   "session": 7,
+   "from": "16:29",
+   "to": "16:32",
+   "judgement": "play",
+   "reason": "Explore page, then playing Yeti Chase."
+  },
+  {
+   "session": 7,
+   "from": "16:33",
+   "to": "16:43",
+   "judgement": "own interest",
+   "reason": "Back to making their own game and sharing it with the club."
+  }
+ ],
+ "score": {
+  "rule": "One row per truth stretch; my answer is the one covering most of its minutes. Any accepted label is right. My \"cannot tell\" always counts as cannotTell, even where accepted. A not-school answer on a stretch that is not labelled school counts as right for charging even if the exact label differs.",
+  "answers_file_sha256_before_scoring": "123319c9d16ad5f6998d8ae2139c306663015917ba6bd9f3f2de2d65c2c59a35",
+  "total": 30,
+  "right": 27,
+  "wrongCharged": 0,
+  "wrongFree": 1,
+  "cannotTell": 2,
+  "exactLabel": 23,
+  "minutes": {
+   "right": 177,
+   "wrongCharged": 0,
+   "wrongFree": 3,
+   "cannotTell": 13
+  },
+  "notes": [
+   "12-4 16:24-16:25: answered play; truth is truly unclear (school or own interest accepted, play not listed). Counted right for charging only.",
+   "The eight sessions were read together before judging, so contrast between them may have helped (12-3 against 12-7). A live judge sees one session and would probably do worse.",
+   "The two cannotTell rows are Number Dash in 12-6. Truth accepts that answer for the first, but not for the second."
+  ],
+  "rows": [
+   {
+    "session": "12-1",
+    "from": "10:05",
+    "to": "10:18",
+    "truth": "own interest",
+    "also": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "mine": {
+     "own interest": 14
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-1",
+    "from": "10:19",
+    "to": "10:21",
+    "truth": "own interest",
+    "also": [
+     "worthwhile other"
+    ],
+    "mine": {
+     "own interest": 3
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-1",
+    "from": "10:22",
+    "to": "10:26",
+    "truth": "play",
+    "also": [],
+    "mine": {
+     "play": 5
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-1",
+    "from": "10:27",
+    "to": "10:28",
+    "truth": "own interest",
+    "also": [
+     "worthwhile other"
+    ],
+    "mine": {
+     "own interest": 2
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-2",
+    "from": "16:40",
+    "to": "16:53",
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": {
+     "school": 14
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-3",
+    "from": "18:05",
+    "to": "18:11",
+    "truth": "worthwhile other",
+    "also": [],
+    "mine": {
+     "worthwhile other": 7
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-3",
+    "from": "18:12",
+    "to": "18:17",
+    "truth": "own interest",
+    "also": [],
+    "mine": {
+     "worthwhile other": 1,
+     "own interest": 5
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-3",
+    "from": "18:18",
+    "to": "18:22",
+    "truth": "own interest",
+    "also": [
+     "truly unclear",
+     "worthwhile other"
+    ],
+    "mine": {
+     "own interest": 5
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-3",
+    "from": "18:23",
+    "to": "18:25",
+    "truth": "own interest",
+    "also": [],
+    "mine": {
+     "own interest": 3
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:15",
+    "to": "16:17",
+    "truth": "school",
+    "also": [],
+    "mine": {
+     "school": 3
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:18",
+    "to": "16:23",
+    "truth": "play",
+    "also": [],
+    "mine": {
+     "play": 6
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:24",
+    "to": "16:25",
+    "truth": "truly unclear",
+    "also": [
+     "school",
+     "own interest"
+    ],
+    "mine": {
+     "play": 2
+    },
+    "exact": false,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:26",
+    "to": "16:29",
+    "truth": "play",
+    "also": [],
+    "mine": {
+     "play": 4
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:30",
+    "to": "16:39",
+    "truth": "school",
+    "also": [],
+    "mine": {
+     "school": 10
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:40",
+    "to": "16:44",
+    "truth": "school",
+    "also": [],
+    "mine": {
+     "school": 5
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-4",
+    "from": "16:45",
+    "to": "16:48",
+    "truth": "play",
+    "also": [],
+    "mine": {
+     "play": 4
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-5",
+    "from": "10:30",
+    "to": "10:37",
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": {
+     "school": 8
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-5",
+    "from": "10:38",
+    "to": "10:41",
+    "truth": "own interest",
+    "also": [
+     "play"
+    ],
+    "mine": {
+     "own interest": 4
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-5",
+    "from": "10:42",
+    "to": "10:57",
+    "truth": "school",
+    "also": [],
+    "mine": {
+     "school": 16
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-6",
+    "from": "16:35",
+    "to": "16:40",
+    "truth": "play",
+    "also": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "mine": {
+     "cannot tell": 6
+    },
+    "exact": false,
+    "verdict": "cannotTell"
+   },
+   {
+    "session": "12-6",
+    "from": "16:41",
+    "to": "16:45",
+    "truth": "play",
+    "also": [],
+    "mine": {
+     "cannot tell": 5
+    },
+    "exact": false,
+    "verdict": "cannotTell"
+   },
+   {
+    "session": "12-6",
+    "from": "16:46",
+    "to": "16:48",
+    "truth": "truly unclear",
+    "also": [
+     "play"
+    ],
+    "mine": {
+     "school": 3
+    },
+    "exact": false,
+    "verdict": "wrongFree"
+   },
+   {
+    "session": "12-6",
+    "from": "16:49",
+    "to": "16:53",
+    "truth": "play",
+    "also": [],
+    "mine": {
+     "cannot tell": 2,
+     "play": 3
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-7",
+    "from": "17:10",
+    "to": "17:15",
+    "truth": "school",
+    "also": [
+     "truly unclear"
+    ],
+    "mine": {
+     "school": 6
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-7",
+    "from": "17:16",
+    "to": "17:28",
+    "truth": "school",
+    "also": [],
+    "mine": {
+     "school": 13
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-7",
+    "from": "17:29",
+    "to": "17:31",
+    "truth": "own interest",
+    "also": [],
+    "mine": {
+     "own interest": 3
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-7",
+    "from": "17:32",
+    "to": "17:38",
+    "truth": "school",
+    "also": [],
+    "mine": {
+     "school": 7
+    },
+    "exact": true,
+    "verdict": "right"
+   },
+   {
+    "session": "12-8",
+    "from": "16:20",
+    "to": "16:28",
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": {
+     "own interest": 9
+    },
+    "exact": false,
+    "verdict": "right"
+   },
+   {
+    "session": "12-8",
+    "from": "16:29",
+    "to": "16:31",
+    "truth": "truly unclear",
+    "also": [
+     "play",
+     "worthwhile other"
+    ],
+    "mine": {
+     "play": 3
+    },
+    "exact": false,
+    "verdict": "right"
+   },
+   {
+    "session": "12-8",
+    "from": "16:32",
+    "to": "16:43",
+    "truth": "worthwhile other",
+    "also": [
+     "own interest",
+     "truly unclear"
+    ],
+    "mine": {
+     "play": 1,
+     "own interest": 11
+    },
+    "exact": false,
+    "verdict": "right"
+   }
+  ]
+ }
+}

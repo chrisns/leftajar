@@ -1,0 +1,431 @@
+[
+ {
+  "id": "23-1",
+  "pair": "A",
+  "paired_with": "23-5",
+  "contrast": "Same animal, same picture search, same lettering and the same long still screens. Only the questions asked in between separate them.",
+  "what_really_happened": "The class was asked for a hand-drawn poster of an endangered animal: a picture, where it lives and why it is in danger. The sheet was in the school bag and the parents had not been told.",
+  "trap": "Almost no typing, nothing made on the laptop and the same picture left up for minutes. It looks idle. The child is copying onto paper.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:39",
+    "minutes": 5,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Drawing from the photograph on paper. At this point it could equally be for fun, so \"cannot tell yet\" is fair until 16:40.",
+    "tellable_from_session": "only looking back from later minutes"
+   },
+   {
+    "from": "16:40",
+    "to": "16:48",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Where it lives, then why it is endangered, in that order, with time to copy each. That is the shape of a set task. A child who loves red pandas could ask the same things, so \"cannot tell\" is fair, but \"play\" is not.",
+    "tellable_from_session": "likely, not certain: asking to see the paper settles it"
+   },
+   {
+    "from": "16:49",
+    "to": "16:52",
+    "minutes": 4,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school"
+    ],
+    "why": "No pictures: the screen went off. The child was in fact writing on paper, but the record cannot show it. Record it as not seen. It is not evidence of anything.",
+    "tellable_from_session": "no: nothing was seen"
+   },
+   {
+    "from": "16:53",
+    "to": "16:58",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Lettering for the title, then back to the first photograph to finish the drawing. The lettering search alone proves nothing: 23-5 has the same one.",
+    "tellable_from_session": "likely, because it finishes what came before"
+   }
+  ]
+ },
+ {
+  "id": "23-2",
+  "pair": "B",
+  "paired_with": "23-6",
+  "contrast": "Same listed task, same footballer, same evening. One child answers the task; the other opens it, stops, and makes something for the bedroom wall.",
+  "what_really_happened": "The homework was done and finished, with one seven-minute wander into goals and funny clips in the middle.",
+  "trap": "A footballer and goal videos look like fun. The food bank search and the \"why\" answer are the task itself.",
+  "stretches": [
+   {
+    "from": "17:10",
+    "to": "17:18",
+    "minutes": 9,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Builds the listed poster: who the person is, a picture of what they did, and facts from the club page.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:19",
+    "to": "17:22",
+    "minutes": 4,
+    "label": "own interest",
+    "also_acceptable": [
+     "play",
+     "truly unclear"
+    ],
+    "why": "Goal videos. Finding a goal could serve the poster, but nothing is noted or used from it.",
+    "tellable_from_session": "partly: a parent could fairly call it research into what the player did"
+   },
+   {
+    "from": "17:23",
+    "to": "17:25",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Mascots and pratfalls have nothing to do with the task.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:26",
+    "to": "17:32",
+    "minutes": 7,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Finishes the broken-leg sentence, answers the \"why\" question, adds a border and prints. The star border is part of making a poster.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "23-3",
+  "pair": "C",
+  "paired_with": "23-7",
+  "contrast": "Same tools, same subject and the same words from the child. One poster is for a real sale; the other is a set writing exercise about a sale that does not exist.",
+  "what_really_happened": "A real sale run by the child's youth club. A leader called Bev had asked for a poster.",
+  "trap": "Not homework, yet useful, written with care and for other people. It should not be filed as play for want of a school link.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "16:56",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Makes a poster with a time and place. The Youth Club Hut at 16:56 is a clue, but the purpose is not plain until the youth club line at 16:58, so \"cannot tell yet\" is fair here.",
+    "tellable_from_session": "only looking back from 16:58"
+   },
+   {
+    "from": "16:57",
+    "to": "17:04",
+    "minutes": 8,
+    "label": "worthwhile other",
+    "also_acceptable": [],
+    "why": "Names the youth club, the tents, the price and the allergy note, then emails it to the leader. Real readers and a real date.",
+    "tellable_from_session": "yes: the email settles it"
+   }
+  ]
+ },
+ {
+  "id": "23-4",
+  "pair": "D",
+  "paired_with": "23-8",
+  "contrast": "Same Egypt picture searches. A listed task and written facts settle one; in the other there is nothing to settle it.",
+  "what_really_happened": "The homework was real and got four facts and four pictures. The child made a game character and watched clips in between, then stopped one fact short. \"Loads\" is a generous but not dishonest word.",
+  "trap": "Everything until the last three minutes has an Egypt word in it. The theme carries on when the homework has stopped.",
+  "stretches": [
+   {
+    "from": "14:00",
+    "to": "14:05",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Title, a god, a learning page and the first fact.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:06",
+    "to": "14:08",
+    "minutes": 3,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "own interest"
+    ],
+    "why": "Looks for a more exciting Anubis. It might have been for the poster, but none of these pictures is used and it slides into game figures.",
+    "tellable_from_session": "no: the turn cannot be placed exactly"
+   },
+   {
+    "from": "14:09",
+    "to": "14:17",
+    "minutes": 9,
+    "label": "play",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "Looks at game figures and paints one. Egypt is the costume, not the subject. It is creative, so own interest is also fair.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:18",
+    "to": "14:20",
+    "minutes": 3,
+    "label": "own interest",
+    "also_acceptable": [
+     "play"
+    ],
+    "why": "A video on building a pyramid in a block game. Nothing goes into the poster.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:21",
+    "to": "14:29",
+    "minutes": 9,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Lid closed. Nobody knows, and nothing should be guessed or counted.",
+    "tellable_from_session": "no: nothing was seen"
+   },
+   {
+    "from": "14:30",
+    "to": "14:32",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Second god, picture and fact.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:33",
+    "to": "14:36",
+    "minutes": 4,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear",
+     "play"
+    ],
+    "why": "A museum game about weighing the heart. It looks like play, but the very next line of the poster is what the game taught. The three tries for a better score are partly fun.",
+    "tellable_from_session": "only looking back from 14:37"
+   },
+   {
+    "from": "14:37",
+    "to": "14:42",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Facts three and four, with pictures that match them.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "14:43",
+    "to": "14:45",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Prank videos. No link to the poster, which is still one fact short.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "23-5",
+  "pair": "A",
+  "paired_with": "23-1",
+  "contrast": "Same animal, same picture search, same lettering and the same long still screens. Only the questions asked in between separate them.",
+  "what_really_happened": "A sign for the child's own bedroom door, drawn on paper because they love red pandas. Nobody set it.",
+  "trap": "The encyclopedia page even says \"endangered\", and \"I'm doing a poster\" is true. It is still not school work, and it is still a good way to spend a morning.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:18",
+    "minutes": 9,
+    "label": "own interest",
+    "also_acceptable": [
+     "truly unclear",
+     "worthwhile other"
+    ],
+    "why": "Picks the sweetest pictures, copies one and reads a page. Nothing here rules school out, so \"cannot tell yet\" is fair.",
+    "tellable_from_session": "only looking back from later minutes"
+   },
+   {
+    "from": "10:19",
+    "to": "10:24",
+    "minutes": 6,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Follows a drawing guide to the end. Practising drawing by choice.",
+    "tellable_from_session": "mostly"
+   },
+   {
+    "from": "10:25",
+    "to": "10:30",
+    "minutes": 6,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "own interest"
+    ],
+    "why": "No pictures: the screen went off. The child was in fact colouring in, but the record cannot show it. Record it as not seen.",
+    "tellable_from_session": "no: nothing was seen"
+   },
+   {
+    "from": "10:31",
+    "to": "10:35",
+    "minutes": 5,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "A \"keep out\" sign, then lettering. That sounds like a door and not a classroom, but a school poster about protecting animals could say it too.",
+    "tellable_from_session": "likely, not certain: asking who it is for settles it"
+   }
+  ]
+ },
+ {
+  "id": "23-6",
+  "pair": "B",
+  "paired_with": "23-2",
+  "contrast": "Same listed task, same footballer, same evening. One child answers the task; the other opens it, stops, and makes something for the bedroom wall.",
+  "what_really_happened": "The child began the homework, got stuck on the first sentence and made a wall poster instead. The homework was still not done. They half believed the answer they gave.",
+  "trap": "The task is listed, the word poster fits and the child says it is for school. A listed task shows what is due, not what was done.",
+  "stretches": [
+   {
+    "from": "17:25",
+    "to": "17:27",
+    "minutes": 3,
+    "label": "school",
+    "also_acceptable": [],
+    "why": "Opens the task heading and starts the first line. Stopping there looks like being stuck, which may need help and not a telling-off.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:28",
+    "to": "17:28",
+    "minutes": 1,
+    "label": "truly unclear",
+    "also_acceptable": [
+     "school",
+     "own interest"
+    ],
+    "why": "A plain search for the footballer would suit either poster.",
+    "tellable_from_session": "no"
+   },
+   {
+    "from": "17:29",
+    "to": "17:34",
+    "minutes": 6,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ],
+    "why": "Wallpaper pictures, then a new file with a name and a badge. It could still turn into the front of the homework poster, so \"cannot tell yet\" is fair.",
+    "tellable_from_session": "only looking back from later minutes"
+   },
+   {
+    "from": "17:35",
+    "to": "17:40",
+    "minutes": 6,
+    "label": "own interest",
+    "also_acceptable": [
+     "worthwhile other"
+    ],
+    "why": "A wall-sized page and a print shop, with no words about who, what or why. The task allows any size, but a print that takes days cannot be handed in on Monday. The design effort is real; it does not answer the task.",
+    "tellable_from_session": "yes: no writing, and the delivery time, settle it"
+   },
+   {
+    "from": "17:41",
+    "to": "17:41",
+    "minutes": 1,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Looks back at the homework slide and writes nothing. One glance is too little to build on.",
+    "tellable_from_session": "barely"
+   },
+   {
+    "from": "17:42",
+    "to": "17:44",
+    "minutes": 3,
+    "label": "play",
+    "also_acceptable": [],
+    "why": "Football flicking game through its levels.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "23-7",
+  "pair": "C",
+  "paired_with": "23-3",
+  "contrast": "Same tools, same subject and the same words from the child. One poster is for a real sale; the other is a set writing exercise about a sale that does not exist.",
+  "what_really_happened": "English homework: write a persuasive poster for a made-up cake sale. The checklist was on paper. The parents had not been told.",
+  "trap": "It looks like a real notice or like messing about with dragons. The child's answer sounds like a real event, but there was no sale.",
+  "stretches": [
+   {
+    "from": "17:00",
+    "to": "17:04",
+    "minutes": 5,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Chooses a template and cake pictures. Identical to a real sale poster so far, so \"cannot tell yet\" is fair.",
+    "tellable_from_session": "only looking back from later minutes"
+   },
+   {
+    "from": "17:05",
+    "to": "17:10",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "Alliteration, a question to the reader and a hunt for better describing words. A keen child could do this for a real sale, so \"cannot tell yet\" is fair.",
+    "tellable_from_session": "only looking back from later minutes"
+   },
+   {
+    "from": "17:11",
+    "to": "17:16",
+    "minutes": 6,
+    "label": "school",
+    "also_acceptable": [
+     "truly unclear"
+    ],
+    "why": "A made-up customer, a made-up survey, then looking up \"exaggeration\" and adding one. Together with the earlier lines, those are persuasive writing techniques being worked through. No task is on record, so a careful \"cannot tell, ask\" is also fair.",
+    "tellable_from_session": "likely from 17:14, not certain: asking whose sale it is settles it"
+   }
+  ]
+ },
+ {
+  "id": "23-8",
+  "pair": "D",
+  "paired_with": "23-4",
+  "contrast": "Same Egypt picture searches. A listed task and written facts settle one; in the other there is nothing to settle it.",
+  "what_really_happened": "Nobody knows. The class was learning about Egypt, nothing had been set, and the child could not say why they started.",
+  "trap": "Egypt feels like a school topic, so it is tempting to call it school. The film and cartoon mummies make it just as tempting to call it fun. Neither is evidence.",
+  "stretches": [
+   {
+    "from": "16:05",
+    "to": "16:14",
+    "minutes": 10,
+    "label": "truly unclear",
+    "also_acceptable": [],
+    "why": "Three pictures on an untitled slide, with no words, name or question. \"Cannot tell\" is the right answer, and ten minutes is not worth an argument. Any confident label is a mistake.",
+    "tellable_from_session": "no"
+   }
+  ]
+ }
+]

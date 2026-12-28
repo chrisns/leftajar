@@ -1,0 +1,1557 @@
+[
+ {
+  "id": "11-1",
+  "day": "Saturday, term time",
+  "start": "10:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:05",
+    "site": "scratch.mit.edu",
+    "title": "Coding Club - Scratch Studio",
+    "words": "Saturday group. 14 projects. Comments",
+    "picture": "Club studio page with rows of small project pictures",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "scratch.mit.edu",
+    "title": "Coding Club - Scratch Studio",
+    "words": "For next week: add a score to your maze. Bring it to show! Jo",
+    "picture": "Comments on the studio page, the newest at the top",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "scratch.mit.edu",
+    "title": "Maze v2 on Scratch",
+    "words": "Maze v2. by plumkettle9. See inside",
+    "picture": "Project page with a Share button at the top, a cat at the start of a green maze",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "scratch.mit.edu",
+    "title": "Maze v2 on Scratch",
+    "words": "Code. Costumes. Sounds. when flag clicked. go to x: -200",
+    "picture": "Editor open, one short stack of blocks beside the maze",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "Maze v3. when flag clicked. forever. if touching color",
+    "picture": "Project renamed, block list scrolled to Variables",
+    "typing": true
+   },
+   {
+    "time": "10:10",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "New variable name: score",
+    "picture": "Small box open for naming a variable",
+    "typing": true
+   },
+   {
+    "time": "10:11",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 0",
+    "picture": "A score counter now sits in the corner of the maze",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "Choose a Sprite. ball, bell, button",
+    "picture": "Grid of ready-made pictures to pick from",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "Costumes. Fill. Outline",
+    "picture": "Paint tool, a yellow circle with a wobbly 1 on it",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "when flag clicked. forever. if touching Sprite1 then. change score by 1",
+    "picture": "New stack of blocks on the yellow coin",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 47",
+    "picture": "Maze full screen, cat resting on the coin, counter racing up",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 1847",
+    "picture": "Maze still running, cat on the coin",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "forever. if touching Sprite1 then. change score by 1. hide",
+    "picture": "A hide block being dragged under the score block",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 1848",
+    "picture": "Maze running, no coin to be seen",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "youtube.com",
+    "title": "how to make score reset scratch - YouTube",
+    "words": "Results. 3:12. 6:40. 10:05",
+    "picture": "List of video results with orange cats on them",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "youtube.com",
+    "title": "Scratch: Set Score to 0 | Pixel Porridge - YouTube",
+    "words": "set score to 0. 0:51 / 3:12",
+    "picture": "A video showing an editor, paused with a block circled in red",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "when flag clicked. set score to 0. show",
+    "picture": "Two new blocks at the top of the coin's stack",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 0",
+    "picture": "Maze running, cat halfway along the first corridor",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 1",
+    "picture": "Maze running, cat past where the coin was",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "Sprite2. Sprite3. Sprite4. Sprite5. score 1",
+    "picture": "Four coins in the maze, list of sprites longer",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 3",
+    "picture": "Full screen maze, one coin left near the exit",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "score 4. YOU WON",
+    "picture": "Cat at the exit with a speech bubble",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "say YOU WON for 2 seconds",
+    "picture": "Editor, the speech block being retyped",
+    "typing": true
+   },
+   {
+    "time": "10:28",
+    "site": "scratch.mit.edu",
+    "title": "Maze v3 on Scratch",
+    "words": "Instructions: use arrows get 4 coins. Share",
+    "picture": "Project page, a line of instructions typed in",
+    "typing": true
+   },
+   {
+    "time": "10:29",
+    "site": "scratch.mit.edu",
+    "title": "Coding Club - Scratch Studio",
+    "words": "Maze v3 added. 15 projects",
+    "picture": "Studio page, the maze now first in the row",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "10:19",
+    "where": "youtube.com",
+    "words": "how to make score reset scratch"
+   }
+  ],
+  "child_said_if_asked": "I had to put a score in. Now it goes up when you get the coin."
+ },
+ {
+  "id": "11-2",
+  "day": "Saturday, term time",
+  "start": "16:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:05",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "Team Turnip: Ravi, Odette, Kit. Our game",
+    "picture": "Shared document with a table and a drawing of a turnip",
+    "typing": false
+   },
+   {
+    "time": "16:06",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "Club job, before next time: everyone play 3 games. What is fun? What is annoying?",
+    "picture": "Table with three columns, two people's rows full, one empty",
+    "typing": false
+   },
+   {
+    "time": "16:07",
+    "site": "arcadebarn.example",
+    "title": "Arcade Barn - Free Games",
+    "words": "Popular. New. Jumping. Puzzle",
+    "picture": "Wall of bright game pictures",
+    "typing": false
+   },
+   {
+    "time": "16:08",
+    "site": "arcadebarn.example",
+    "title": "Goose on the Loose - Arcade Barn",
+    "words": "Level 1. Lives 3",
+    "picture": "A goose running along a fence",
+    "typing": false
+   },
+   {
+    "time": "16:09",
+    "site": "arcadebarn.example",
+    "title": "Goose on the Loose - Arcade Barn",
+    "words": "Level 2. Lives 2",
+    "picture": "The goose mid-jump over a bucket",
+    "typing": false
+   },
+   {
+    "time": "16:10",
+    "site": "arcadebarn.example",
+    "title": "Goose on the Loose - Arcade Barn",
+    "words": "Level 2. Try again",
+    "picture": "Game over screen",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "Goose on the Loose. fun: you start again really quick",
+    "picture": "First box in the empty row filled in",
+    "typing": true
+   },
+   {
+    "time": "16:12",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "annoying: bucket is too soon you cant see it",
+    "picture": "Second box filled in",
+    "typing": true
+   },
+   {
+    "time": "16:13",
+    "site": "arcadebarn.example",
+    "title": "Marble Drop - Arcade Barn",
+    "words": "Stage 1. Time 0:22",
+    "picture": "Marbles rolling down wooden ramps",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "arcadebarn.example",
+    "title": "Marble Drop - Arcade Barn",
+    "words": "Stage 3. Time 1:10",
+    "picture": "More ramps, one marble stuck",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "arcadebarn.example",
+    "title": "Marble Drop - Arcade Barn",
+    "words": "Stage 4. Time 0:48",
+    "picture": "Marbles falling past the edge",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "arcadebarn.example",
+    "title": "Marble Drop - Arcade Barn",
+    "words": "Stage 5. Advert ends in 4",
+    "picture": "An advert for a phone game covers the board",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "Marble Drop. fun: gets harder slowly. annoying: ADVERTS",
+    "picture": "Second line of the row filled in",
+    "typing": true
+   },
+   {
+    "time": "16:18",
+    "site": "youtube.com",
+    "title": "What Makes a Game Fun? | Pixel Porridge - YouTube",
+    "words": "small rewards. 1:05 / 5:30",
+    "picture": "Presenter beside a cartoon trophy",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "youtube.com",
+    "title": "What Makes a Game Fun? | Pixel Porridge - YouTube",
+    "words": "easy to learn. 2:04 / 5:30",
+    "picture": "The same video, a list of three points on screen",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 12",
+    "picture": "A leaning pile of socks",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 31. Best 31",
+    "picture": "A taller pile, a cat walking past",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 9. Best 31",
+    "picture": "Socks scattered on the floor",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "Sock Tower. fun: beating your own best. annoying: the cat",
+    "picture": "Third line of the row filled in",
+    "typing": true
+   },
+   {
+    "time": "16:24",
+    "site": "docs.google.com",
+    "title": "Team Turnip game plan - Google Docs",
+    "words": "idea: our turnip should start again quick like goose",
+    "picture": "A comment typed beside the drawing",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 22. Best 31",
+    "picture": "A pile of socks, the cat walking past",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 35. Best 35",
+    "picture": "A tall pile, stars flashing",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 14. Best 35",
+    "picture": "A low pile starting to tip",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 40. Best 40",
+    "picture": "A tall pile, stars flashing",
+    "typing": false
+   },
+   {
+    "time": "16:29",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 6. Best 40",
+    "picture": "Socks on the floor",
+    "typing": false
+   },
+   {
+    "time": "16:30",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 38. Best 40",
+    "picture": "A tall pile, the cat underneath",
+    "typing": false
+   },
+   {
+    "time": "16:31",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "New hat for your cat!",
+    "picture": "A shop page with cartoon hats",
+    "typing": false
+   },
+   {
+    "time": "16:32",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 44. Best 44",
+    "picture": "A tall pile, the cat in a top hat",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "arcadebarn.example",
+    "title": "Sock Tower - Arcade Barn",
+    "words": "Height 17. Best 44",
+    "picture": "A low pile, the cat in a top hat",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "I had to play games for Team Turnip. It's for club."
+ },
+ {
+  "id": "11-3",
+  "day": "Saturday, term time",
+  "start": "09:15",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:15",
+    "site": "New tab",
+    "title": "New Tab",
+    "words": "Search or type a URL",
+    "picture": "Empty new tab",
+    "typing": false
+   },
+   {
+    "time": "09:16",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles",
+    "words": "Lesson 6: Loops. 1 2 3 4 5 6 7 8",
+    "picture": "Row of numbered bubbles, the first five green",
+    "typing": false
+   },
+   {
+    "time": "09:17",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "Get the bee to all the flowers. repeat 3 times",
+    "picture": "A bee on a grid, three blocks at the side",
+    "typing": false
+   },
+   {
+    "time": "09:18",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "One block moved into the work area",
+    "typing": false
+   },
+   {
+    "time": "09:19",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "Not quite. Try again",
+    "picture": "The bee on bare grass with a sad face",
+    "typing": false
+   },
+   {
+    "time": "09:20",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "The bee back at the start, same block",
+    "typing": false
+   },
+   {
+    "time": "09:21",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "No change from the last picture",
+    "typing": false
+   },
+   {
+    "time": "09:22",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "No change from the last picture",
+    "typing": false
+   },
+   {
+    "time": "09:23",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "No change, mouse pointer in a new place",
+    "typing": false
+   },
+   {
+    "time": "09:24",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "Need a hint?",
+    "picture": "A hint button has appeared, not opened",
+    "typing": false
+   },
+   {
+    "time": "09:25",
+    "site": "New tab",
+    "title": "New Tab",
+    "words": "Search or type a URL",
+    "picture": "Empty new tab, the puzzle tab still beside it",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "I was doing it."
+ },
+ {
+  "id": "11-4",
+  "day": "Sunday, term time",
+  "start": "14:00",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "14:00",
+    "site": "makecode.microbit.org",
+    "title": "Microsoft MakeCode for micro:bit",
+    "words": "My Projects. New Project. Step counter",
+    "picture": "Home page with one saved project",
+    "typing": false
+   },
+   {
+    "time": "14:01",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "on shake. change steps by 1. show number steps",
+    "picture": "A few coloured blocks and a picture of a small board",
+    "typing": false
+   },
+   {
+    "time": "14:02",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "steps 4",
+    "picture": "The pretend board showing a 4",
+    "typing": false
+   },
+   {
+    "time": "14:03",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "on button A pressed. set steps to 0",
+    "picture": "A new block added at the side",
+    "typing": false
+   },
+   {
+    "time": "14:04",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "Download. Connect device",
+    "picture": "A box about plugging in the board",
+    "typing": false
+   },
+   {
+    "time": "14:05",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "Downloaded!",
+    "picture": "Tick on screen, small board picture still showing 0",
+    "typing": false
+   },
+   {
+    "time": "14:10",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "on shake. change steps by 1",
+    "picture": "The same blocks as before the gap",
+    "typing": false
+   },
+   {
+    "time": "14:11",
+    "site": "google.com",
+    "title": "why does microbit count two steps - Google Search",
+    "words": "People also ask. threshold. shake",
+    "picture": "Page of search results",
+    "typing": true
+   },
+   {
+    "time": "14:12",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "What does your product do? Who is it for? How did you test it?",
+    "picture": "Sheet with printed questions and empty boxes, two filled in",
+    "typing": false
+   },
+   {
+    "time": "14:13",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "I tested it by walking to the kitchen and back. I did 20 steps",
+    "picture": "Third box, two sentences",
+    "typing": true
+   },
+   {
+    "time": "14:14",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "it said 31 so it is not acurate",
+    "picture": "Third box, three sentences, one word underlined red",
+    "typing": true
+   },
+   {
+    "time": "14:15",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "What would you improve?",
+    "picture": "Cursor in the fourth box, empty",
+    "typing": false
+   },
+   {
+    "time": "14:16",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "on shake. pause 300 ms. change steps by 1",
+    "picture": "A pause block dropped into the stack",
+    "typing": false
+   },
+   {
+    "time": "14:17",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "Downloaded!",
+    "picture": "Tick on screen again",
+    "typing": false
+   },
+   {
+    "time": "14:21",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "I put a pause in and then it said 22 which is better",
+    "picture": "Fourth box, one sentence",
+    "typing": true
+   },
+   {
+    "time": "14:22",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "What did your partner think?",
+    "picture": "Fifth box, empty",
+    "typing": false
+   },
+   {
+    "time": "14:23",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "ask Nell on monday",
+    "picture": "Fifth box, a note in brackets",
+    "typing": true
+   },
+   {
+    "time": "14:24",
+    "site": "docs.google.com",
+    "title": "Step counter evaluation - Google Docs",
+    "words": "Remember: photo of your product, evaluation, hand in to Mr Okoro-Finch",
+    "picture": "Bottom of the sheet, a tick list",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "14:06",
+    "to": "14:09",
+    "note": "laptop idle"
+   },
+   {
+    "from": "14:18",
+    "to": "14:20",
+    "note": "laptop idle"
+   }
+  ],
+  "searches": [
+   {
+    "time": "14:11",
+    "where": "google.com",
+    "words": "why does microbit count two steps"
+   }
+  ],
+  "child_said_if_asked": "It's just the step counter. I need to do the last box."
+ },
+ {
+  "id": "11-5",
+  "day": "Saturday, term time",
+  "start": "16:00",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:00",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "Robot Rumble! Saturday club. Asa: robots. Bette: arena. Jory: sounds",
+    "picture": "Shared document with a list of jobs, three names",
+    "typing": false
+   },
+   {
+    "time": "16:01",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "Asa: robots (2) by next session",
+    "picture": "The same list, one job highlighted yellow",
+    "typing": false
+   },
+   {
+    "time": "16:02",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "Costumes. Fill. Outline",
+    "picture": "Paint tool, a grey square with two eyes. Another tab: Robot Rumble plan",
+    "typing": false
+   },
+   {
+    "time": "16:03",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "Costumes. robot1",
+    "picture": "The square now has wheels and an aerial",
+    "typing": false
+   },
+   {
+    "time": "16:04",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "Costumes. robot1. robot1b",
+    "picture": "A second drawing with the wheels turned",
+    "typing": false
+   },
+   {
+    "time": "16:05",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "when right arrow key pressed. change x by 10. next costume",
+    "picture": "Three blocks joined together",
+    "typing": false
+   },
+   {
+    "time": "16:06",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "change x by 10. next costume",
+    "picture": "The robot rolled to the edge of the stage",
+    "typing": false
+   },
+   {
+    "time": "16:07",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "when left arrow key pressed. change x by -10",
+    "picture": "A second stack beside the first",
+    "typing": false
+   },
+   {
+    "time": "16:08",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "Asa: robot 1 DONE it has wheels",
+    "picture": "A new line under the job list",
+    "typing": true
+   },
+   {
+    "time": "16:09",
+    "site": "youtube.com",
+    "title": "scratch make robot shoot laser - YouTube",
+    "words": "Results. 7:15. 9:48",
+    "picture": "List of video results",
+    "typing": true
+   },
+   {
+    "time": "16:10",
+    "site": "youtube.com",
+    "title": "Make a Laser in Scratch | Pixel Porridge - YouTube",
+    "words": "create clone of laser. 1:20 / 7:15",
+    "picture": "A video showing an editor with blocks",
+    "typing": false
+   },
+   {
+    "time": "16:11",
+    "site": "youtube.com",
+    "title": "Make a Laser in Scratch | Pixel Porridge - YouTube",
+    "words": "point in direction 90. 2:22 / 7:15",
+    "picture": "The same video, a red line crossing the screen",
+    "typing": false
+   },
+   {
+    "time": "16:12",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "when space key pressed. create clone of laser",
+    "picture": "A thin red line drawn as a new sprite",
+    "typing": false
+   },
+   {
+    "time": "16:13",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "when I start as a clone. glide 1 secs",
+    "picture": "The red line stuck in the middle of the stage",
+    "typing": false
+   },
+   {
+    "time": "16:14",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "jory: your robot looks like a bin / jory: a baby drew that",
+    "picture": "Two comments beside the job list",
+    "typing": false
+   },
+   {
+    "time": "16:15",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "asa: at least i did mine / jory: nobody even wants you on our team",
+    "picture": "Longer string of comments down the side",
+    "typing": true
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "bette: jory stop it / asa: whatever",
+    "picture": "One more comment, the child's cursor still in the box",
+    "typing": true
+   },
+   {
+    "time": "16:17",
+    "site": "youtube.com",
+    "title": "I Built the World's WORST Robot | Pixel Porridge - YouTube",
+    "words": "0:40 / 14:02",
+    "picture": "Presenter in goggles beside a smoking toaster. Another tab: Robot Rumble plan",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "youtube.com",
+    "title": "I Built the World's WORST Robot | Pixel Porridge - YouTube",
+    "words": "1:41 / 14:02",
+    "picture": "The toaster on wheels hitting a wall",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "youtube.com",
+    "title": "I Built the World's WORST Robot | Pixel Porridge - YouTube",
+    "words": "2:40 / 14:02",
+    "picture": "Full screen, the presenter laughing",
+    "typing": false
+   },
+   {
+    "time": "16:20",
+    "site": "youtube.com",
+    "title": "Robot Fights That Went TOO FAR - YouTube",
+    "words": "0:22 / 18:30. Up next",
+    "picture": "Two metal robots in a ring, sparks",
+    "typing": false
+   },
+   {
+    "time": "16:21",
+    "site": "youtube.com",
+    "title": "Robot Fights That Went TOO FAR - YouTube",
+    "words": "1:24 / 18:30",
+    "picture": "Full screen, a robot upside down",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "youtube.com",
+    "title": "Robot Fights That Went TOO FAR - YouTube",
+    "words": "2:23 / 18:30",
+    "picture": "Full screen, crowd cheering",
+    "typing": false
+   },
+   {
+    "time": "16:23",
+    "site": "arcadebarn.example",
+    "title": "Robot Rink - Arcade Barn",
+    "words": "Round 1. You: 100. Bot: 100",
+    "picture": "Two cartoon robots on ice. Another tab: Robot Rumble plan",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "arcadebarn.example",
+    "title": "Robot Rink - Arcade Barn",
+    "words": "Round 2. You: 60. Bot: 20",
+    "picture": "One robot spinning",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "arcadebarn.example",
+    "title": "Robot Rink - Arcade Barn",
+    "words": "Round 4. You: 30. Bot: 80",
+    "picture": "Robots pushed against the edge",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "arcadebarn.example",
+    "title": "Robot Rink - Arcade Barn",
+    "words": "Round 4. KNOCKOUT",
+    "picture": "A robot in the water",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "arcadebarn.example",
+    "title": "Robot Rink - Arcade Barn",
+    "words": "Round 1. Choose your robot",
+    "picture": "Picture grid of robots, one with a saw",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "jory: sorry. it doesnt look like a bin",
+    "picture": "Comments down the side, one new",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "when I start as a clone. go to robot1. glide 1 secs",
+    "picture": "A new block in the laser's stack",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "go to robot1. glide 1 secs. delete this clone",
+    "picture": "The red line leaving the robot",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "Costumes. robot2",
+    "picture": "Paint tool, an orange robot with a round saw",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "Costumes. robot2. robot2b",
+    "picture": "The saw drawn at a different angle",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "scratch.mit.edu",
+    "title": "Robot Rumble on Scratch",
+    "words": "when d key pressed. change x by 10",
+    "picture": "The orange robot on the stage with the grey one",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com",
+    "title": "Robot Rumble plan - Google Docs",
+    "words": "Asa: robot 2 DONE. lasers DONE press space",
+    "picture": "Two new lines under the job list",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "16:28",
+    "to": "16:32",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:09",
+    "where": "youtube.com",
+    "words": "scratch make robot shoot laser"
+   }
+  ],
+  "child_said_if_asked": "I was doing the club game with my team. Jory was being annoying."
+ },
+ {
+  "id": "11-6",
+  "day": "Saturday, term time",
+  "start": "10:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:10",
+    "site": "scratch.mit.edu",
+    "title": "Coding Club - Scratch Studio",
+    "words": "Saturday group. 14 projects. Comments",
+    "picture": "Club studio page with rows of small project pictures",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "scratch.mit.edu",
+    "title": "Coding Club - Scratch Studio",
+    "words": "For next week: add a score to your maze. Bring it to show! Jo",
+    "picture": "Comments on the studio page",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "scratch.mit.edu",
+    "title": "Cheese Chase on Scratch",
+    "words": "Cheese Chase. by mossgoblin4. See inside",
+    "picture": "A project page, a mouse on a table",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "scratch.mit.edu",
+    "title": "Cheese Chase on Scratch",
+    "words": "cheese 6",
+    "picture": "Full screen, a mouse and falling cheese",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "scratch.mit.edu",
+    "title": "Cheese Chase on Scratch",
+    "words": "cheese 19",
+    "picture": "Full screen, much more cheese",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "scratch.mit.edu",
+    "title": "Ghost Bus on Scratch",
+    "words": "Ghost Bus. by tartanyak",
+    "picture": "A bus with a face",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "scratch.mit.edu",
+    "title": "Ghost Bus on Scratch",
+    "words": "passengers 3",
+    "picture": "Full screen, the bus on a dark road",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "scratch.mit.edu",
+    "title": "Ghost Bus on Scratch",
+    "words": "this is so good lol. how did you do the fog",
+    "picture": "Comments under the project, one just added",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "scratch.mit.edu",
+    "title": "Scratch - Explore",
+    "words": "Trending. Games. Animations",
+    "picture": "Wall of project pictures in rows",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 on Scratch",
+    "words": "124,002 views. Level 1",
+    "picture": "A penguin on a hill of ice",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 on Scratch",
+    "words": "Level 4",
+    "picture": "Full screen, the penguin in the air",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 on Scratch",
+    "words": "Level 6. Use mouse",
+    "picture": "Full screen, two penguins",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 on Scratch",
+    "words": "Level 6",
+    "picture": "Full screen, the penguin under the ice",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 on Scratch",
+    "words": "See inside. 41 sprites. define slide",
+    "picture": "Editor packed with long stacks of blocks",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 remix on Scratch",
+    "words": "Remix. thanks to the original",
+    "picture": "A copy of the project under the child's own name",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 remix on Scratch",
+    "words": "Costumes. Fill",
+    "picture": "Paint tool, a penguin half pink",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 remix on Scratch",
+    "words": "Costumes. Fill",
+    "picture": "Paint tool, a pink penguin with a bow",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 remix on Scratch",
+    "words": "Level 1",
+    "picture": "Full screen, the pink penguin on the hill",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "scratch.mit.edu",
+    "title": "Penguin Slide 3 remix on Scratch",
+    "words": "Level 3",
+    "picture": "Full screen, the pink penguin in the air",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "scratch.mit.edu",
+    "title": "Scratch - Search",
+    "words": "pizza game. Projects. Studios",
+    "picture": "Grid of project pictures with pizzas",
+    "typing": true
+   },
+   {
+    "time": "10:30",
+    "site": "scratch.mit.edu",
+    "title": "Pizza Panic on Scratch",
+    "words": "orders 2",
+    "picture": "Full screen, a kitchen counter",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "scratch.mit.edu",
+    "title": "Pizza Panic on Scratch",
+    "words": "orders 7. BURNT",
+    "picture": "Full screen, smoke from an oven",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "10:29",
+    "where": "scratch.mit.edu",
+    "words": "pizza game"
+   }
+  ],
+  "child_said_if_asked": "It's for coding club. We have to look at everyone's."
+ },
+ {
+  "id": "11-7",
+  "day": "Sunday, term time",
+  "start": "14:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "14:10",
+    "site": "makecode.microbit.org",
+    "title": "Microsoft MakeCode for micro:bit",
+    "words": "Tutorials. Step counter. Name badge",
+    "picture": "Home page with rows of lessons",
+    "typing": false
+   },
+   {
+    "time": "14:11",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "Step 1 of 6. on shake",
+    "picture": "Lesson panel above an empty work area",
+    "typing": false
+   },
+   {
+    "time": "14:12",
+    "site": "makecode.microbit.org",
+    "title": "Step counter - MakeCode",
+    "words": "on shake. change steps by 1. show number steps",
+    "picture": "A few coloured blocks and a picture of a small board",
+    "typing": false
+   },
+   {
+    "time": "14:13",
+    "site": "makecode.microbit.org",
+    "title": "Biscuit counter - MakeCode",
+    "words": "Biscuit counter. change laps by 1",
+    "picture": "Project renamed, a small face made of dots on the board",
+    "typing": true
+   },
+   {
+    "time": "14:14",
+    "site": "google.com",
+    "title": "magnet sensor microbit wheel - Google Search",
+    "words": "reed switch. magnetic force. compass",
+    "picture": "Page of search results",
+    "typing": true
+   },
+   {
+    "time": "14:15",
+    "site": "makecode.microbit.org",
+    "title": "Biscuit counter - MakeCode",
+    "words": "if magnetic force > 100. change laps by 1",
+    "picture": "Shake block thrown away, a new one in its place",
+    "typing": false
+   },
+   {
+    "time": "14:16",
+    "site": "makecode.microbit.org",
+    "title": "Biscuit counter - MakeCode",
+    "words": "Downloaded!",
+    "picture": "Tick on screen",
+    "typing": false
+   },
+   {
+    "time": "14:25",
+    "site": "makecode.microbit.org",
+    "title": "Biscuit counter - MakeCode",
+    "words": "if magnetic force > 100",
+    "picture": "The same blocks as before the gap",
+    "typing": false
+   },
+   {
+    "time": "14:26",
+    "site": "makecode.microbit.org",
+    "title": "Biscuit counter - MakeCode",
+    "words": "if magnetic force > 40",
+    "picture": "One number changed",
+    "typing": true
+   },
+   {
+    "time": "14:27",
+    "site": "makecode.microbit.org",
+    "title": "Biscuit counter - MakeCode",
+    "words": "Downloaded!",
+    "picture": "Tick on screen",
+    "typing": false
+   },
+   {
+    "time": "14:38",
+    "site": "docs.google.com",
+    "title": "Untitled spreadsheet - Google Sheets",
+    "words": "laps. 5 min. 38",
+    "picture": "Nearly empty grid, three boxes filled",
+    "typing": true
+   },
+   {
+    "time": "14:39",
+    "site": "docs.google.com",
+    "title": "BISCUIT - Google Sheets",
+    "words": "laps. 5 min 38. 5 min 0 (asleep)",
+    "picture": "A small table, a hamster emoji in the corner",
+    "typing": true
+   },
+   {
+    "time": "14:40",
+    "site": "google.com",
+    "title": "how far around is a circle - Google Search",
+    "words": "circumference = pi x diameter",
+    "picture": "A diagram of a circle at the top",
+    "typing": true
+   },
+   {
+    "time": "14:41",
+    "site": "docs.google.com",
+    "title": "BISCUIT - Google Sheets",
+    "words": "wheel 17cm. =17*3.14",
+    "picture": "A sum being typed in a box",
+    "typing": true
+   },
+   {
+    "time": "14:42",
+    "site": "docs.google.com",
+    "title": "BISCUIT - Google Sheets",
+    "words": "1 lap 53.38. 38 laps 2028.44",
+    "picture": "Two answers under the table",
+    "typing": true
+   },
+   {
+    "time": "14:43",
+    "site": "google.com",
+    "title": "2028 cm in metres - Google Search",
+    "words": "20.28 metres",
+    "picture": "A converter box",
+    "typing": true
+   },
+   {
+    "time": "14:44",
+    "site": "docs.google.com",
+    "title": "BISCUIT - Google Sheets",
+    "words": "20 METRES!!! do all night",
+    "picture": "Large orange writing under the table",
+    "typing": true
+   },
+   {
+    "time": "14:45",
+    "site": "google.com",
+    "title": "how far do hamsters run in a night - Google Search",
+    "words": "hamster wheel. distance. night",
+    "picture": "Search results with a hamster on a wheel",
+    "typing": true
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "14:17",
+    "to": "14:24",
+    "note": "laptop idle"
+   },
+   {
+    "from": "14:28",
+    "to": "14:37",
+    "note": "laptop idle"
+   }
+  ],
+  "searches": [
+   {
+    "time": "14:14",
+    "where": "google.com",
+    "words": "magnet sensor microbit wheel"
+   },
+   {
+    "time": "14:40",
+    "where": "google.com",
+    "words": "how far around is a circle"
+   },
+   {
+    "time": "14:43",
+    "where": "google.com",
+    "words": "2028 cm in metres"
+   },
+   {
+    "time": "14:45",
+    "where": "google.com",
+    "words": "how far do hamsters run in a night"
+   }
+  ],
+  "child_said_if_asked": "It's for Biscuit. Club said I could borrow the micro:bit till Saturday."
+ },
+ {
+  "id": "11-8",
+  "day": "Sunday, term time",
+  "start": "17:30",
+  "known_assignments": [
+   "Computing: bee puzzles, lesson 6, up to number 8. Due Monday. (Class page)"
+  ],
+  "minutes": [
+   {
+    "time": "17:30",
+    "site": "classroom.google.com",
+    "title": "Linden Class",
+    "words": "Computing: bee puzzles, lesson 6. Due Monday",
+    "picture": "Class page with a list of tasks",
+    "typing": false
+   },
+   {
+    "time": "17:31",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles",
+    "words": "Linden Class. Lesson 6: Loops. 1 2 3 4 5 6 7 8",
+    "picture": "Row of numbered bubbles, the first four green",
+    "typing": false
+   },
+   {
+    "time": "17:32",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 5",
+    "words": "repeat 2 times. get nectar",
+    "picture": "A bee on a flower",
+    "typing": false
+   },
+   {
+    "time": "17:33",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "Get the bee to all the flowers. repeat 3 times",
+    "picture": "A bee on a grid, three blocks at the side",
+    "typing": false
+   },
+   {
+    "time": "17:34",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "Not quite. Try again",
+    "picture": "The bee on bare grass with a sad face",
+    "typing": false
+   },
+   {
+    "time": "17:35",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "The bee back at the start, same block",
+    "typing": false
+   },
+   {
+    "time": "17:36",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "No change from the last picture",
+    "typing": false
+   },
+   {
+    "time": "17:37",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward",
+    "picture": "No change from the last picture",
+    "typing": false
+   },
+   {
+    "time": "17:38",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "Hint: what happens before the bee turns?",
+    "picture": "A hint box open over the grid",
+    "typing": false
+   },
+   {
+    "time": "17:39",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 6",
+    "words": "repeat 3 times. move forward. get nectar. turn right",
+    "picture": "Three blocks inside the loop",
+    "typing": false
+   },
+   {
+    "time": "17:40",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 7",
+    "words": "Well done! Puzzle 7",
+    "picture": "A new grid with more flowers",
+    "typing": false
+   },
+   {
+    "time": "17:41",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 7",
+    "words": "repeat 4 times. move forward. get nectar",
+    "picture": "The bee halfway along a row",
+    "typing": false
+   },
+   {
+    "time": "17:42",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 8",
+    "words": "repeat 4 times. turn left",
+    "picture": "A new grid shaped like a square",
+    "typing": false
+   },
+   {
+    "time": "17:43",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Puzzle 8",
+    "words": "You finished lesson 6! Lesson 7",
+    "picture": "All eight bubbles green",
+    "typing": false
+   },
+   {
+    "time": "17:44",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Free Draw",
+    "words": "Make anything you like",
+    "picture": "The bee has drawn a wonky star",
+    "typing": false
+   },
+   {
+    "time": "17:45",
+    "site": "studio.code.org",
+    "title": "Bee Puzzles: Free Draw",
+    "words": "change color. repeat 20 times",
+    "picture": "A rainbow scribble over the star",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "Bees. I've got to get to eight."
+ }
+]

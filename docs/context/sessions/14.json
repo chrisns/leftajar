@@ -1,0 +1,1427 @@
+[
+ {
+  "id": "14-1",
+  "day": "Tuesday, term time",
+  "start": "16:15",
+  "known_assignments": [
+   "Egyptians: five facts about mummies, in the class document. Hand in by Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:15",
+    "site": "classroom.google.com",
+    "title": "Heron Class - Topic",
+    "words": "Egyptians: five facts about mummies. Due Friday",
+    "picture": "Class page with one task open and a blank document attached",
+    "typing": false
+   },
+   {
+    "time": "16:16",
+    "site": "docs.google.com",
+    "title": "Mummies - five facts - Nell",
+    "words": "1. 2. 3. 4. 5.",
+    "picture": "Document with five empty numbers",
+    "typing": false
+   },
+   {
+    "time": "16:17",
+    "site": "museumofoldthings.example",
+    "title": "How to make a mummy",
+    "words": "Step 1 wash the body. Step 2 take out the insides",
+    "picture": "Page of cartoon steps, first two showing",
+    "typing": false
+   },
+   {
+    "time": "16:18",
+    "site": "museumofoldthings.example",
+    "title": "How to make a mummy",
+    "words": "Step 3 cover in natron, a kind of salt. 40 days",
+    "picture": "Same page scrolled down to a heap of white salt",
+    "typing": false
+   },
+   {
+    "time": "16:19",
+    "site": "docs.google.com",
+    "title": "Mummies - five facts - Nell",
+    "words": "1. They used salt called natron to dry the body",
+    "picture": "One line filled in",
+    "typing": true
+   },
+   {
+    "time": "16:20",
+    "site": "docs.google.com",
+    "title": "Mummies - five facts - Nell",
+    "words": "2. It took 70 days. 3. They left the heart in",
+    "picture": "Three numbers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "museumofoldthings.example",
+    "title": "How to make a mummy",
+    "words": "The brain came out through the nose",
+    "picture": "Drawing of a long hook beside a head",
+    "typing": false
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com",
+    "title": "Mummies - five facts - Nell",
+    "words": "4. The brain came out of the nose!!! 5. Wrapped in linen",
+    "picture": "All five numbers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "classroom.google.com",
+    "title": "Heron Class - Topic",
+    "words": "Handed in. Tuesday 16:23",
+    "picture": "Same task with a tick beside it",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "museumofoldthings.example",
+    "title": "How to make a mummy",
+    "words": "More like this: Cat mummies. Tombs. Hieroglyphs",
+    "picture": "Bottom of the mummy page, three picture links",
+    "typing": false
+   },
+   {
+    "time": "16:25",
+    "site": "museumofoldthings.example",
+    "title": "Cat mummies",
+    "words": "Thousands of cats were wrapped and buried",
+    "picture": "Photo of a thin wrapped cat with a painted face",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "museumofoldthings.example",
+    "title": "Cat mummies",
+    "words": "This one has only a few bones inside",
+    "picture": "X-ray picture of a wrapped cat",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "museumofoldthings.example",
+    "title": "Cat mummies",
+    "words": "Crocodiles were made into mummies too",
+    "picture": "Long wrapped crocodile in a glass case",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "www.google.co.uk",
+    "title": "hieroglyphs my name - Google Search",
+    "words": "Write your name in hieroglyphs. Images",
+    "picture": "Search results with rows of small bird and snake signs",
+    "typing": true
+   },
+   {
+    "time": "16:29",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Type a name. NELL",
+    "picture": "Four signs in an oval frame",
+    "typing": true
+   },
+   {
+    "time": "16:30",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Type a name. BISCUIT",
+    "picture": "Seven signs in an oval frame",
+    "typing": true
+   },
+   {
+    "time": "16:31",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Type a name. POO",
+    "picture": "Three signs in an oval frame",
+    "typing": true
+   },
+   {
+    "time": "16:32",
+    "site": "www.youtube.com",
+    "title": "Tiny robot goes inside a pyramid",
+    "words": "0:20 / 9:12",
+    "picture": "Video of a small wheeled robot in a stone tunnel",
+    "typing": false
+   },
+   {
+    "time": "16:33",
+    "site": "www.youtube.com",
+    "title": "Tiny robot goes inside a pyramid",
+    "words": "1:19 / 9:12",
+    "picture": "Robot lamp shining on a stone door",
+    "typing": false
+   },
+   {
+    "time": "16:34",
+    "site": "www.youtube.com",
+    "title": "Tiny robot goes inside a pyramid",
+    "words": "2:21 / 9:12",
+    "picture": "Same tunnel, a person watching a screen outside",
+    "typing": false
+   },
+   {
+    "time": "16:35",
+    "site": "www.youtube.com",
+    "title": "Tiny robot goes inside a pyramid",
+    "words": "3:20 / 9:12",
+    "picture": "Drill touching the stone door",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "www.youtube.com",
+    "title": "Tiny robot goes inside a pyramid",
+    "words": "4:22 / 9:12. Paused",
+    "picture": "Small dark space behind the door, video paused",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:28",
+    "where": "google",
+    "words": "hieroglyphs my name"
+   },
+   {
+    "time": "16:31",
+    "where": "youtube",
+    "words": "whats inside a pyramid"
+   }
+  ],
+  "child_said_if_asked": "\"I did my facts. Then I did Biscuit. He is our dog.\""
+ },
+ {
+  "id": "14-2",
+  "day": "Wednesday, term time",
+  "start": "16:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:40",
+    "site": "docs.google.com",
+    "title": "Mummies - five facts - Tobi",
+    "words": "3. The heart was left inside. 4.",
+    "picture": "Document with three of five numbers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "museumofoldthings.example",
+    "title": "How to make a mummy",
+    "words": "Wrapped in linen, up to 20 layers",
+    "picture": "Cartoon of two people wrapping a body",
+    "typing": false
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com",
+    "title": "Mummies - five facts - Tobi",
+    "words": "4. They wrapped it in linen. 5. It took 70 days",
+    "picture": "All five numbers filled in",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "classroom.google.com",
+    "title": "Heron Class - Topic",
+    "words": "Handed in. Wednesday 16:43",
+    "picture": "Task with a tick beside it",
+    "typing": false
+   },
+   {
+    "time": "16:44",
+    "site": "classroom.google.com",
+    "title": "Heron Class - Topic",
+    "words": "Finished early? Put your name in hieroglyphs for our door. Bring it Friday",
+    "picture": "Same page scrolled to a line in small letters under the task",
+    "typing": false
+   },
+   {
+    "time": "16:45",
+    "site": "www.google.co.uk",
+    "title": "name in hieroglyphs - Google Search",
+    "words": "Write your name in hieroglyphs. Images",
+    "picture": "Search results with rows of small signs",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Type a name. TOBI",
+    "picture": "Four signs in an oval frame",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Type a name. TOBIAS",
+    "picture": "Six signs in an oval frame",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Which sign is which? A vulture, B leg",
+    "picture": "Chart of signs with letters under them",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Which sign is which? A vulture, B leg",
+    "picture": "Same chart, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Which sign is which? A vulture, B leg",
+    "picture": "Same chart, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Which sign is which? S folded cloth",
+    "picture": "Chart moved down a little",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Which sign is which? S folded cloth",
+    "picture": "Same chart, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "Type a name. BUM",
+    "picture": "Three signs in an oval frame",
+    "typing": true
+   },
+   {
+    "time": "16:54",
+    "site": "museumofoldthings.example",
+    "title": "Write your name in hieroglyphs",
+    "words": "More like this: Tomb Runner game",
+    "picture": "Bottom of the page, three picture links",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "museumofoldthings.example",
+    "title": "Tomb Runner",
+    "words": "Score 140. Mind the snakes",
+    "picture": "Cartoon explorer jumping over a pit",
+    "typing": true
+   },
+   {
+    "time": "16:56",
+    "site": "museumofoldthings.example",
+    "title": "Tomb Runner",
+    "words": "Score 610. Snake! Try again",
+    "picture": "Explorer lying flat with stars round the head",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "museumofoldthings.example",
+    "title": "Tomb Runner",
+    "words": "Score 890. Did you know? Scarabs are beetles",
+    "picture": "Explorer jumping, a fact box in the corner",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "museumofoldthings.example",
+    "title": "Tomb Runner",
+    "words": "Score 1,220. New best",
+    "picture": "Gold coins falling down the screen",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:45",
+    "where": "google",
+    "words": "name in hieroglyphs"
+   }
+  ],
+  "child_said_if_asked": "\"I was just doing my name. I drew it with pens.\""
+ },
+ {
+  "id": "14-3",
+  "day": "Thursday, term time",
+  "start": "17:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "17:05",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "Drag the names. New Moon, Crescent, Half, Full",
+    "picture": "Eight grey moons in a ring, no names on them",
+    "typing": false
+   },
+   {
+    "time": "17:06",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "3 of 8 placed",
+    "picture": "Three names under three moons",
+    "typing": false
+   },
+   {
+    "time": "17:07",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "5 of 8 placed. Try that one again",
+    "picture": "One name has slid back to the side",
+    "typing": false
+   },
+   {
+    "time": "17:08",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "8 of 8. Well done. Sent to your teacher",
+    "picture": "Ring of moons, all named, a green star",
+    "typing": false
+   },
+   {
+    "time": "17:09",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Tonight: Full Moon. Already up. Look east",
+    "picture": "Big photo of a round yellow Moon",
+    "typing": false
+   },
+   {
+    "time": "17:10",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Best after 18:00",
+    "picture": "Small arrow drawing showing which way to look",
+    "typing": false
+   },
+   {
+    "time": "17:11",
+    "site": "skyandcloud.example",
+    "title": "Weather this evening",
+    "words": "17:00 cloud. 18:00 clear. 3 degrees",
+    "picture": "Row of small weather pictures by the hour",
+    "typing": false
+   },
+   {
+    "time": "17:12",
+    "site": "skyandcloud.example",
+    "title": "Weather this evening",
+    "words": "18:00 clear. 19:00 clear",
+    "picture": "Same row, moved along one",
+    "typing": false
+   },
+   {
+    "time": "17:13",
+    "site": "docs.google.com",
+    "title": "MOON WALK",
+    "words": "torch. blankit. hot choclate",
+    "picture": "Three words in very large purple letters",
+    "typing": true
+   },
+   {
+    "time": "17:14",
+    "site": "docs.google.com",
+    "title": "MOON WALK",
+    "words": "grandad. noculars. gluvs",
+    "picture": "Six lines in the same purple letters",
+    "typing": true
+   },
+   {
+    "time": "17:15",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Can you spot the Sea of Showers?",
+    "picture": "Moon photo with names of dark patches",
+    "typing": false
+   },
+   {
+    "time": "17:16",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Can you spot the Sea of Showers?",
+    "picture": "Same Moon photo, not moved",
+    "typing": false
+   },
+   {
+    "time": "17:17",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Print this map",
+    "picture": "Moon map with a print box open",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"Me and Grandad are going up the hill. I am in charge of the list.\""
+ },
+ {
+  "id": "14-4",
+  "day": "Thursday, term time",
+  "start": "16:50",
+  "known_assignments": [
+   "Science: Moon shapes sheet. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:50",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "Drag the names. New Moon, Crescent, Half, Full",
+    "picture": "Eight grey moons in a ring, no names on them",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "6 of 8 placed",
+    "picture": "Six names under six moons",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "sciencesheets.example",
+    "title": "Moon shapes - Class sheet",
+    "words": "8 of 8. Well done. Sent to your teacher",
+    "picture": "Ring of moons, all named, a green star",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Tonight: Full Moon. Look east",
+    "picture": "Big photo of a round yellow Moon",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "moonwatch.example",
+    "title": "The Moon tonight",
+    "words": "Moon map. Moon facts. Moon Hopper",
+    "picture": "Bottom of the page, three round buttons",
+    "typing": false
+   },
+   {
+    "time": "16:55",
+    "site": "moonwatch.example",
+    "title": "Moon facts",
+    "words": "You could jump six times higher on the Moon",
+    "picture": "Cartoon astronaut in the air",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 1. Collect 5 moon rocks",
+    "picture": "Small astronaut on a grey hill",
+    "typing": true
+   },
+   {
+    "time": "16:57",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 2. Collect 10 moon rocks",
+    "picture": "Astronaut above a crater",
+    "typing": true
+   },
+   {
+    "time": "16:58",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 3. Out of air! Try again",
+    "picture": "Astronaut sitting down, a red bar at the top",
+    "typing": true
+   },
+   {
+    "time": "16:59",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 3. Collect 15 moon rocks",
+    "picture": "Same hill, the red bar nearly empty",
+    "typing": true
+   },
+   {
+    "time": "17:00",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 4. New suit: rainbow",
+    "picture": "Page of six space suits, one ticked",
+    "typing": false
+   },
+   {
+    "time": "17:01",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 5. Which shape is this? Crescent. Correct! +20 air",
+    "picture": "Moon shape question over the game",
+    "typing": false
+   },
+   {
+    "time": "17:02",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 5. Collect 25 moon rocks",
+    "picture": "Rainbow astronaut in mid jump",
+    "typing": true
+   },
+   {
+    "time": "17:03",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 6. Out of air! Try again",
+    "picture": "Astronaut sitting down again",
+    "typing": true
+   },
+   {
+    "time": "17:04",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 6. Collect 30 moon rocks",
+    "picture": "Rainbow astronaut beside a flag",
+    "typing": true
+   },
+   {
+    "time": "17:05",
+    "site": "moonwatch.example",
+    "title": "Moon Hopper",
+    "words": "Level 7. New suit: dinosaur",
+    "picture": "Page of space suits, two ticked",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"It is my Moon homework. It asks you the shapes.\""
+ },
+ {
+  "id": "14-5",
+  "day": "Monday, term time",
+  "start": "18:05",
+  "known_assignments": [
+   "Science: circuits quiz on Wire and Bulb. One go is fine. Due Tuesday."
+  ],
+  "minutes": [
+   {
+    "time": "18:05",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 1 of 10. Which bulb will light?",
+    "picture": "Two drawn circuits, one with a gap",
+    "typing": false
+   },
+   {
+    "time": "18:06",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 3 of 10. What does a switch do?",
+    "picture": "Four answers, one picked",
+    "typing": false
+   },
+   {
+    "time": "18:07",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 6 of 10. Add a second bulb. What changes?",
+    "picture": "Two bulbs in a row on a battery",
+    "typing": false
+   },
+   {
+    "time": "18:08",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 9 of 10. Add a second battery",
+    "picture": "Two batteries and one bulb",
+    "typing": false
+   },
+   {
+    "time": "18:09",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "You scored 6 out of 10. Sent to Mr Quill. Try again / Build a circuit",
+    "picture": "Results page with four red crosses",
+    "typing": false
+   },
+   {
+    "time": "18:10",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 6: you said brighter. Answer: dimmer",
+    "picture": "One question opened from the results",
+    "typing": false
+   },
+   {
+    "time": "18:11",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "Drag parts here. Battery, bulb, wire, switch",
+    "picture": "Empty grid with a tray of parts",
+    "typing": false
+   },
+   {
+    "time": "18:12",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 1 bulb. Bright",
+    "picture": "One lit bulb in a loop",
+    "typing": false
+   },
+   {
+    "time": "18:13",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 2 bulbs. Dim",
+    "picture": "Two faint bulbs in a row",
+    "typing": false
+   },
+   {
+    "time": "18:14",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 3 bulbs. Very dim",
+    "picture": "Three bulbs hardly lit",
+    "typing": false
+   },
+   {
+    "time": "18:15",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "2 batteries, 3 bulbs. Brighter",
+    "picture": "Three bulbs, a bit brighter",
+    "typing": false
+   },
+   {
+    "time": "18:16",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "Switch open. Off",
+    "picture": "Same loop with a gap at the switch",
+    "typing": false
+   },
+   {
+    "time": "18:17",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "Switch moved. Off",
+    "picture": "Switch now on the other side of the loop",
+    "typing": false
+   },
+   {
+    "time": "18:18",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 2 of 10",
+    "picture": "Quiz open again from the start",
+    "typing": false
+   },
+   {
+    "time": "18:19",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 6 of 10. Dimmer. Correct",
+    "picture": "Green tick beside two bulbs in a row",
+    "typing": false
+   },
+   {
+    "time": "18:20",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 10 of 10",
+    "picture": "Last question, one answer picked",
+    "typing": false
+   },
+   {
+    "time": "18:21",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "You scored 9 out of 10. Best: 9",
+    "picture": "Results page with one red cross",
+    "typing": false
+   },
+   {
+    "time": "18:22",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 2 bulbs. Bright. Bright",
+    "picture": "Two bulbs side by side on separate loops, both bright",
+    "typing": false
+   },
+   {
+    "time": "18:23",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 4 bulbs. Bright",
+    "picture": "Four bulbs like rungs on a ladder, all bright",
+    "typing": false
+   },
+   {
+    "time": "18:24",
+    "site": "www.google.co.uk",
+    "title": "why do bulbs stay bright side by side - Google Search",
+    "words": "Parallel circuits explained",
+    "picture": "Search results with a circuit drawing at the top",
+    "typing": true
+   },
+   {
+    "time": "18:25",
+    "site": "howthingsrun.example",
+    "title": "Parallel circuits",
+    "words": "Each bulb has its own path. The lights in your house work this way",
+    "picture": "Plan of a house with wires in red",
+    "typing": false
+   },
+   {
+    "time": "18:26",
+    "site": "howthingsrun.example",
+    "title": "Parallel circuits",
+    "words": "The lights in your house work this way",
+    "picture": "Same page, not moved",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "18:24",
+    "where": "google",
+    "words": "why do bulbs stay bright side by side"
+   }
+  ],
+  "child_said_if_asked": "\"I got six so I wanted to get more.\""
+ },
+ {
+  "id": "14-6",
+  "day": "Sunday, term time",
+  "start": "11:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "11:10",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 1 of 10. Which bulb will light?",
+    "picture": "Two drawn circuits, one with a gap",
+    "typing": false
+   },
+   {
+    "time": "11:11",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 6 of 10. Add a second bulb. What changes?",
+    "picture": "Two bulbs in a row on a battery",
+    "typing": false
+   },
+   {
+    "time": "11:12",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "Question 9 of 10. Add a second battery",
+    "picture": "Two batteries and one bulb",
+    "typing": false
+   },
+   {
+    "time": "11:13",
+    "site": "wireandbulb.example",
+    "title": "Circuits quiz - Class",
+    "words": "You scored 10 out of 10. Sent to Mr Quill. Try again / Build a circuit",
+    "picture": "Results page, all green ticks",
+    "typing": false
+   },
+   {
+    "time": "11:14",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "2 batteries, 1 bulb. Very bright",
+    "picture": "One bulb with long yellow rays",
+    "typing": false
+   },
+   {
+    "time": "11:15",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "4 batteries, 1 bulb. POP",
+    "picture": "Broken bulb with a puff of smoke",
+    "typing": false
+   },
+   {
+    "time": "11:16",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "12 batteries, 1 bulb. POP",
+    "picture": "A long line of batteries and a broken bulb",
+    "typing": false
+   },
+   {
+    "time": "11:17",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "12 batteries, 9 bulbs. POP POP POP",
+    "picture": "Nine bulbs, most of them broken",
+    "typing": false
+   },
+   {
+    "time": "11:18",
+    "site": "www.youtube.com",
+    "title": "Bouncy beats mix",
+    "words": "0:02 / 41:10",
+    "picture": "Music video page, a dancing shape",
+    "typing": false
+   },
+   {
+    "time": "11:19",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "20 batteries, 15 bulbs. POP",
+    "picture": "The whole grid full of smoke puffs",
+    "typing": false
+   },
+   {
+    "time": "11:20",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "20 batteries, 15 bulbs. Reset",
+    "picture": "Grid full, mouse on the reset button",
+    "typing": false
+   },
+   {
+    "time": "11:21",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "14 batteries, 1 bulb. POP",
+    "picture": "Batteries laid out in the shape of a face",
+    "typing": false
+   },
+   {
+    "time": "11:22",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 1 buzzer. BZZZ",
+    "picture": "Buzzer from the tray on a short loop",
+    "typing": false
+   },
+   {
+    "time": "11:23",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 1 buzzer, 1 switch",
+    "picture": "Buzzer and switch, switch open",
+    "typing": false
+   },
+   {
+    "time": "11:24",
+    "site": "www.google.co.uk",
+    "title": "how to make a door alarm with a buzzer - Google Search",
+    "words": "Foil door alarm. You will need",
+    "picture": "Search results with a picture of foil on a door frame",
+    "typing": true
+   },
+   {
+    "time": "11:25",
+    "site": "makeitmonday.example",
+    "title": "Foil door alarm",
+    "words": "You will need: buzzer, AA battery, foil, tape. Ask an adult",
+    "picture": "List of parts beside a photo",
+    "typing": false
+   },
+   {
+    "time": "11:26",
+    "site": "makeitmonday.example",
+    "title": "Foil door alarm",
+    "words": "Step 2. Tape foil to the door and the frame",
+    "picture": "Hands taping foil to a door",
+    "typing": false
+   },
+   {
+    "time": "11:27",
+    "site": "wireandbulb.example",
+    "title": "Build a circuit",
+    "words": "1 battery, 1 buzzer, 1 switch. BZZZ",
+    "picture": "Buzzer loop with the switch closed",
+    "typing": false
+   },
+   {
+    "time": "11:28",
+    "site": "docs.google.com",
+    "title": "Untitled document",
+    "words": "KEEP OUT ALARM. foil. tape. buzzer?? ask dad",
+    "picture": "Short list in red letters",
+    "typing": true
+   },
+   {
+    "time": "11:29",
+    "site": "docs.google.com",
+    "title": "Untitled document",
+    "words": "KEEP OUT ALARM. bell from old toy",
+    "picture": "One more line under the list",
+    "typing": true
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "11:24",
+    "where": "google",
+    "words": "how to make a door alarm with a buzzer"
+   }
+  ],
+  "child_said_if_asked": "\"Science. I got ten. Now I need a buzzer.\""
+ },
+ {
+  "id": "14-7",
+  "day": "Thursday, term time",
+  "start": "16:20",
+  "known_assignments": [
+   "English: diary page by a Titanic passenger. One page. Due Friday."
+  ],
+  "minutes": [
+   {
+    "time": "16:20",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "14 April 1912. Dear Diary, tonight the sea was flat as glass",
+    "picture": "Nearly a full page of writing",
+    "typing": true
+   },
+   {
+    "time": "16:21",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "I heard a scraping noise and my cup moved by itself",
+    "picture": "Last lines of the page being typed",
+    "typing": true
+   },
+   {
+    "time": "16:22",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "I have to go now. They are shouting for us",
+    "picture": "Full page, cursor at the end",
+    "typing": true
+   },
+   {
+    "time": "16:23",
+    "site": "classroom.google.com",
+    "title": "Falcon Class - English",
+    "words": "Handed in. Thursday 16:23",
+    "picture": "Task with a tick beside it",
+    "typing": false
+   },
+   {
+    "time": "16:24",
+    "site": "www.google.co.uk",
+    "title": "titanic inside cut in half picture - Google Search",
+    "words": "Images. Decks. Boiler rooms",
+    "picture": "Rows of ship drawings with the side taken off",
+    "typing": true
+   },
+   {
+    "time": "16:25",
+    "site": "greatships.example",
+    "title": "Inside Titanic, deck by deck",
+    "words": "Swimming bath. Squash court. Post room",
+    "picture": "Long drawing of the ship with tiny rooms",
+    "typing": false
+   },
+   {
+    "time": "16:26",
+    "site": "greatships.example",
+    "title": "Inside Titanic, deck by deck",
+    "words": "Four funnels, but only three were for smoke",
+    "picture": "Close view of the four funnels",
+    "typing": false
+   },
+   {
+    "time": "16:27",
+    "site": "greatships.example",
+    "title": "Inside Titanic, deck by deck",
+    "words": "First class menu. Third class menu",
+    "picture": "Two old menus side by side",
+    "typing": false
+   },
+   {
+    "time": "16:28",
+    "site": "greatships.example",
+    "title": "Inside Titanic, deck by deck",
+    "words": "Dogs on board",
+    "picture": "Old photo of dogs on a deck",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "dabdraw.example",
+    "title": "DabDraw",
+    "words": "Pick a colour",
+    "picture": "Thick green scribble all over a white page",
+    "typing": false
+   },
+   {
+    "time": "16:37",
+    "site": "dabdraw.example",
+    "title": "DabDraw",
+    "words": "Pick a colour. Stickers",
+    "picture": "Green scribble with eleven duck stickers on top",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "gggggggg hhhhhhhhhhhh",
+    "picture": "Diary page with a line of letters across the top",
+    "typing": true
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "14 April 1912. Dear Diary",
+    "picture": "Diary page, the line of letters gone",
+    "typing": false
+   },
+   {
+    "time": "16:40",
+    "site": "classroom.google.com",
+    "title": "Falcon Class - English",
+    "words": "Returned by Miss Oake. Lovely start. What could you hear and smell? Add a bit and hand it in again",
+    "picture": "Task page with a note from the teacher",
+    "typing": false
+   },
+   {
+    "time": "16:41",
+    "site": "www.google.co.uk",
+    "title": "what did titanic smell like - Google Search",
+    "words": "New paint. Coal smoke. Sea air",
+    "picture": "Search results, one opened out",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "www.youtube.com",
+    "title": "Ship horn and engine sounds, 1 hour",
+    "words": "0:20 / 1:00:00",
+    "picture": "Still picture of an old ship at night",
+    "typing": false
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "My cabin still smells of new paint",
+    "picture": "New sentence in the middle of the page",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "Under the floor the engines go thud thud thud. Then they stopped",
+    "picture": "Another new sentence, one word underlined in red",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "It was so quiet my ears hurt",
+    "picture": "New line near the end",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "www.youtube.com",
+    "title": "Ship horn and engine sounds, 1 hour",
+    "words": "4:20 / 1:00:00",
+    "picture": "Same still picture of the ship",
+    "typing": false
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Isla",
+    "words": "coal smoke and somebody's perfume",
+    "picture": "Page now runs a little on to a second page",
+    "typing": true
+   },
+   {
+    "time": "16:48",
+    "site": "classroom.google.com",
+    "title": "Falcon Class - English",
+    "words": "Handed in. Thursday 16:48",
+    "picture": "Task with a tick beside it",
+    "typing": false
+   },
+   {
+    "time": "16:49",
+    "site": "greatships.example",
+    "title": "Inside Titanic, deck by deck",
+    "words": "Dogs on board. Three dogs lived",
+    "picture": "Drawing of a small dog in a lifeboat",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "16:29",
+    "to": "16:35",
+    "note": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "16:24",
+    "where": "google",
+    "words": "titanic inside cut in half picture"
+   },
+   {
+    "time": "16:41",
+    "where": "google",
+    "words": "what did titanic smell like"
+   }
+  ],
+  "child_said_if_asked": "\"I finished it ages ago. Then I had to do it again. Another child got on it when I went to the loo.\""
+ },
+ {
+  "id": "14-8",
+  "day": "Friday, term time",
+  "start": "16:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "16:35",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Kit",
+    "words": "14 April 1912. My name is Ned and I shovel coal",
+    "picture": "Most of a page of writing",
+    "typing": false
+   },
+   {
+    "time": "16:36",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Kit",
+    "words": "The water came in fast so I ran up the ladder",
+    "picture": "Last lines being typed",
+    "typing": true
+   },
+   {
+    "time": "16:37",
+    "site": "classroom.google.com",
+    "title": "Falcon Class - English",
+    "words": "Diary page by a Titanic passenger. One page. Handed in. Friday 16:37",
+    "picture": "Task with a tick beside it",
+    "typing": false
+   },
+   {
+    "time": "16:38",
+    "site": "docs.google.com",
+    "title": "Titanic diary - Kit",
+    "words": "Make a copy. Name: Copy of Titanic diary - Kit",
+    "picture": "Same page of writing with a small box over it",
+    "typing": false
+   },
+   {
+    "time": "16:39",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "NED PART 2 THE RAT",
+    "picture": "Old writing gone, a heading in large letters",
+    "typing": true
+   },
+   {
+    "time": "16:40",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "In my pocket there was a rat called Admiral",
+    "picture": "Three lines under the heading",
+    "typing": true
+   },
+   {
+    "time": "16:41",
+    "site": "www.google.co.uk",
+    "title": "how long did titanic take to sink - Google Search",
+    "words": "2 hours 40 minutes",
+    "picture": "Search results with the answer in big letters",
+    "typing": true
+   },
+   {
+    "time": "16:42",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "We had 2 hours and 40 minutes. Admiral could smell cheese",
+    "picture": "Six lines of writing",
+    "typing": true
+   },
+   {
+    "time": "16:43",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Admiral bit the captain on the ankle",
+    "picture": "Eight lines, a rat picture pasted in",
+    "typing": true
+   },
+   {
+    "time": "16:44",
+    "site": "www.google.co.uk",
+    "title": "can rats swim - Google Search",
+    "words": "Yes. Rats are strong swimmers",
+    "picture": "Search results with a photo of a rat in water",
+    "typing": true
+   },
+   {
+    "time": "16:45",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Luckily rats can swim for ages",
+    "picture": "Rat picture and about ten lines",
+    "typing": true
+   },
+   {
+    "time": "16:46",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Share with: Rafi. Can edit",
+    "picture": "Sharing box over the page",
+    "typing": true
+   },
+   {
+    "time": "16:47",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Rafi: omg can admiral have a hat",
+    "picture": "One comment at the side, a second name in the corner",
+    "typing": false
+   },
+   {
+    "time": "16:48",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Admiral put on his tiny hat",
+    "picture": "A small hat picture pasted above the rat",
+    "typing": true
+   },
+   {
+    "time": "16:49",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Rafi: make him the king of america",
+    "picture": "Two comments at the side",
+    "typing": false
+   },
+   {
+    "time": "16:50",
+    "site": "www.youtube.com",
+    "title": "Titanic: the last night",
+    "words": "0:20 / 24:30",
+    "picture": "Actors in old coats on a dark deck",
+    "typing": false
+   },
+   {
+    "time": "16:51",
+    "site": "www.youtube.com",
+    "title": "Titanic: the last night",
+    "words": "1:20 / 24:30",
+    "picture": "Drawing of the ship tipping up",
+    "typing": false
+   },
+   {
+    "time": "16:52",
+    "site": "www.youtube.com",
+    "title": "Titanic: the last night",
+    "words": "2:21 / 24:30",
+    "picture": "Lifeboat being let down on ropes",
+    "typing": false
+   },
+   {
+    "time": "16:53",
+    "site": "www.youtube.com",
+    "title": "Titanic: the last night",
+    "words": "3:20 / 24:30",
+    "picture": "Same film, people in a lifeboat",
+    "typing": false
+   },
+   {
+    "time": "16:54",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Chapter 2. The lifeboat was called number 7",
+    "picture": "New heading on a second page",
+    "typing": true
+   },
+   {
+    "time": "16:55",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Chapter 2. The lifeboat was called number 7",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:56",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Chapter 2. The lifeboat was called number 7",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:57",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Chapter 2. The lifeboat was called number 7",
+    "picture": "Same page, not moved",
+    "typing": false
+   },
+   {
+    "time": "16:58",
+    "site": "docs.google.com",
+    "title": "NED PART 2 THE RAT",
+    "words": "Chapter 2. The lifeboat was called number 7",
+    "picture": "Same page, not moved",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "16:41",
+    "where": "google",
+    "words": "how long did titanic take to sink"
+   },
+   {
+    "time": "16:44",
+    "where": "google",
+    "words": "can rats swim"
+   }
+  ],
+  "child_said_if_asked": "\"It is my Titanic homework. I am on part two.\""
+ }
+]

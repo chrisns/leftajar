@@ -1,0 +1,88 @@
+--- a/proof/scripts/prove.ts
++++ b/proof/scripts/prove.ts
+@@ -14,15 +14,19 @@
+ import { chromium } from 'playwright';
+ import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
+ import { throwawayReleases } from './throwaway.ts';
++import { watch } from './watch.ts';
+ 
+ const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+ if (keep) mkdirSync(keep, { recursive: true });
+ const work = mkdtempSync(path(tmpdir(), 'leftajar-proof-'));
+ const began = Date.now();
++/** What went wrong on a page that a parent or a child was looking at. */
++const faults: string[] = [];
+ /** Each step needs the one before, so the first failure ends it. */
+ async function step(what: string, job: () => unknown): Promise<void> {
+   try {
+     const found = await job();
++    assert.deepEqual(faults, []);
+     console.log(`ok    ${what}${typeof found === 'string' ? ': ' + found : ''}`);
+   } catch (error) { console.log('FAIL  ' + what); throw error; }
+ }
+@@ -78,8 +82,7 @@
+ 
+   const phone = await (await phoneBrowser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce' })).newPage();
+   phone.setDefaultTimeout(15_000);
+-  const faults: string[] = [];
+-  phone.on('pageerror', (e) => { faults.push(e.message); });
++  await watch(phone, 'the parent page', faults);
+   const asParent = <T>(name: string, input: object): Promise<T> => phone.evaluate(async ([to, body]) =>
+     (await fetch(to!, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body! })).json(), ['/api/' + name, JSON.stringify(input)]) as Promise<T>;
+   const today = (): Promise<DayView> => asParent<DayView>('day', { childId: 'pretend', localDate: null });
+@@ -155,6 +158,7 @@
+   held.push(await everythingKept(context)); // now, while the queue still has something in it
+   await step('a child can still see what is waiting', async () => {
+     const mine = await context.newPage();
++    await watch(mine, "the child's page", faults);
+     await mine.goto(home + 'day.html');
+     await mine.getByText('still waiting to go home').waitFor({ timeout: 25_000 });
+     await mine.getByRole('button', { name: clock(during[0]!) + ', Page at news.example' }).waitFor();
+@@ -203,6 +207,7 @@
+   });
+   await step('the child sees the same day in the same words', async () => {
+     const mine = await context.newPage();
++    await watch(mine, "the child's page", faults);
+     await mine.setViewportSize({ width: 1366, height: 680 });
+     await mine.goto(home + 'day.html');
+     await mine.getByRole('navigation', { name: 'Day' }).waitFor();
+@@ -262,14 +267,14 @@
+ 
+   const notes = await onLaptop(async () => ((await chrome.storage.local.get('problems')) as { problems: { what: string }[] }).problems.map((p) => p.what));
+   console.log('Notes the laptop left for a grown-up: ' + (notes.join(' | ') || 'none'));
+-  await step('no faults on the parent page or in either server', () => {
++  await step("no faults on the parent page, the child's page or in either server", () => {
+     assert.deepEqual(faults, []);
+     assert.doesNotMatch(family.output + updates.output, /Internal error|NOT all deleted|refused/);
+   });
+   await step('both servers stop cleanly when asked', async () => { await family.stop('SIGTERM'); await updates.stop('SIGTERM'); });
+   console.log(`All passed in ${Math.round((Date.now() - began) / 60_000)} minutes`);
+ } catch (error) {
+-  console.log(String(error instanceof Error ? error.stack : error) + '\nThe family server said:\n' + family.output);
++  console.log(String(error instanceof Error ? error.stack : error) + '\nFaults on the pages: ' + (faults.join(' | ') || 'none') + '\nThe family server said:\n' + family.output);
+   console.log('The laptop: ' + await clues().catch((e: unknown) => 'could not be asked: ' + String(e)));
+   process.exitCode = 1;
+ } finally {
+--- /dev/null
++++ b/proof/scripts/watch.ts
+@@ -0,0 +1,20 @@
++import type { Page } from 'playwright';
++import { pageBroke } from '../../parent/src/words.ts';
++
++/**
++ * Adds to `faults` each time the page has an error or says that it has gone wrong. A fault in drawing is caught by the
++ * page and shown in words, so it is no error to a browser, and the next drawing may cover it up. Call it before the page opens.
++ */
++export async function watch(page: Page, who: string, faults: string[]): Promise<void> {
++  let lastSaid = '';
++  page.on('console', (m) => { if (m.type() === 'error') lastSaid = m.text(); });
++  page.on('pageerror', (e) => { faults.push(`${who}: ${e.message}${lastSaid && ' Last in its console: ' + lastSaid}`); });
++  await page.addInitScript((words) => {
++    const look = new MutationObserver(() => {
++      if (!document.body?.innerText.includes(words)) return;
++      look.disconnect();
++      throw new Error(words); // comes out as a page error
++    });
++    look.observe(document, { childList: true, subtree: true, characterData: true });
++  }, pageBroke);
++}

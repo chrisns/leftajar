@@ -1,0 +1,46 @@
+diff --color -ruN -x node_modules -x dist base/find/src/text.ts NF4/find/src/text.ts
+--- base/find/src/text.ts	2026-12-22
++++ NF4/find/src/text.ts	2026-12-23
+@@ -45,12 +45,24 @@
+ const same = (token: Token, wanted: string): boolean => wanted === '*' || token.forms.some((form) =>
+   form === wanted || (/(.)\1\1/.test(form) && squeeze(form) === squeeze(wanted)) || (token.spaced && wanted.length >= 4 && form.includes(wanted)));
+ 
++/** An entry goes through the same steps as the text, or it could not match itself. A "*" on its own stays: any one word. */
++function wantedWords(entry: string): string[] {
++  const out: string[] = [];
++  let run: string[] = [];
++  const take = (): void => { out.push(...tokens(run.join(' ')).map((t) => t.forms[0]!)); run = []; };
++  for (const part of entry.split(/\s+/)) {
++    if (part.includes('*') && plainWords(part).length === 0) { take(); out.push('*'); } else run.push(part);
++  }
++  take();
++  return out;
++}
++
+ /** Entries of the list that are in the text, whole words only, spelled as the parents typed them. */
+ export function listedWords(text: string, list: readonly string[]): string[] {
+   if (namesHelp(text)) return [];
+   const here = tokens(text);
+   return [...new Set(list)].filter((entry) => {
+-    const wanted = entry.toLowerCase().replace(/['’]/g, '').split(/\s+/).filter(Boolean);
++    const wanted = wantedWords(entry);
+     if (wanted.every((w) => w === '*')) return false;
+     return here.some((_, at) => at + wanted.length <= here.length && wanted.every((w, n) => same(here[at + n]!, w)));
+   });
+diff --color -ruN -x node_modules -x dist base/find/test/find.test.ts NF4/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF4/find/test/find.test.ts	2026-12-23
+@@ -108,6 +108,13 @@
+     expect(order(with_)).toEqual(order(without));
+     expect(with_!.toLookAt.slice(0, 2).map((r) => r.why.split('. ')[0])).toEqual(['1 message on “Rivers project”', '1 message on “Second”']);
+   });
++  test('every entry in the parents\' list matches its own words, apostrophes, short forms and punctuation and all', () => {
++    const entries = ['you\'re ugly', 'ur mum', 'i\'m watching you', 'go away!', 'shut-up', 'don\u{2019}t tell', 'u r a loser', 'k.y.s', 'i h8 u', 'gr8 m8', 'r u ok?', '! go away', 'what an id!ot', 'don\'t tell *', '* , ur dad'];
++    expect(entries.filter((e) => !listedWords(e.replaceAll('*', 'anyone'), [e]).includes(e))).toEqual([]);
++    expect(listedWords('i am watching you, you are ugly', ['i\'m watching you', 'youre ugly'])).toEqual(['i\'m watching you', 'youre ugly']);
++    expect(listedWords('dont tell', ['don\'t tell *'])).toEqual([]);
++    expect(listedWords('hello there', ['!', '-', '?!', '* !'])).toEqual([]);
++  });
+   test('new names and sites are said once, and not at all with nothing to compare', () => {
+     const taken = [on(0, rivers, read([unkind])), on(1, rivers, read([unkind, reply])), on(2, volcano), on(3, volcano)];
+     expect(find(dayOf(taken)).marks).toEqual([]);

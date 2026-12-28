@@ -1,0 +1,24 @@
+--- a/find/test/find.test.ts
++++ b/find/test/find.test.ts
+@@ -182,7 +182,6 @@
+     expect(rows.filter((r) => r.kind === 'nobody-said')).toHaveLength(1);
+     expect(find(dayOf([on(0, rivers), ...['a', 'b', 'c', '(2) c'].map((t, i) => on(i + 1, video('River ' + t)))], { claims: poster(5, 'river') })).suggestions[0]!.reasons.map((r) => r.text)).toContain('4 different pages have “river” in their name');
+   });
+-  test('it can say nothing about minutes', () => expect(JSON.stringify(sessions.map((s) => find(sessionDay(s, new Map())).suggestions))).not.toMatch(/minute|time left|%|score/i));
+ });
+ 
+ describe('what to look at', () => {
+@@ -261,6 +260,13 @@
+     const unfair = [...sessions.filter((s) => find(sessionDay(s, pictures)).suggestions.some((x) => !s.fair.includes(x.says))).map((s) => s.id),
+       ...evenings.filter((e) => find(eveningDay(e)).suggestions.some((x) => x.says !== 'cannot-tell' && x.says !== e.truth)).map((e) => e.id)];
+     expect(unfair).toEqual(['egypt-project', 'maths-is-karts', 'F3', 'F4', 'F11']);
++  });
++  test('it can say nothing about minutes', () => {
++    // With no pictures read, and without the evenings, most of what it can say is never said.
++    const said = [...sessions.map((s) => sessionDay(s, pictures)), ...evenings.map(eveningDay)].flatMap((day) => find(day).suggestions);
++    expect([...new Set(said.map((s) => s.says))].sort()).toEqual(['cannot-tell', 'changed-part-way', 'own-interest', 'school']);
++    expect([...new Set(said.flatMap((s) => s.reasons.map((r) => r.kind)))].sort()).toEqual(['no-page-matches-topic', 'no-school-page', 'pages-match-topic', 'returned-to-schoolwork']);
++    expect(JSON.stringify(said)).not.toMatch(/minute|time left|%|score/i);
+   });
+   test('the word list', () => {
+     const hits = (texts: string[]): number => texts.filter((t) => listedWords(t, suggestedWords).length > 0).length;

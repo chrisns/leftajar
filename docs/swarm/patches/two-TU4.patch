@@ -1,0 +1,44 @@
+diff -urN a/extension/test/enforce/refused-look.test.ts b/extension/test/enforce/refused-look.test.ts
+--- a/extension/test/enforce/refused-look.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/extension/test/enforce/refused-look.test.ts	2026-12-23
+@@ -0,0 +1,40 @@
++// TEST-PLAN.md U49, the half that is about homework: when Chrome will not say what is open, homework still opens.
++import { expect, onTestFinished, test, vi } from 'vitest';
++import { homework, juniper, Laptop, cloudgame } from './laptop.ts';
++
++const game = 'https://games.example/';
++const shut = 'chrome-extension://fake/not-open.html#' + game;
++const refuse = (laptop: Laptop): void => {
++  const warned = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
++  onTestFinished(() => { warned.mockRestore(); });
++  laptop.chrome.api.windows.getAll = async () => { throw new Error('Not allowed'); };
++};
++/** Chrome lets it load, and our worker answers the page as it loads with nothing drawn over it and no time to stop. */
++const opens = async (laptop: Laptop): Promise<void> => {
++  const tab = laptop.chrome.open(homework);
++  expect(tab.url).toBe(homework);
++  expect(await laptop.act({ what: 'hello' }, tab)).toMatchObject({ cover: null, stop: null });
++  laptop.chrome.close(tab);
++};
++
++test('Chrome stops saying what is open during a game: homework still opens for the next 30 minutes', async () => {
++  const laptop = new Laptop({ rules: [juniper] });
++  laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  await laptop.pass(600);
++  refuse(laptop);
++  await opens(laptop);
++  for (let minute = 0; minute < 30; minute += 1) { await laptop.pass(60); await opens(laptop); }
++});
++
++test('Chrome will not say what is open from the moment it starts again: homework opens and fun is shut', async () => {
++  const laptop = new Laptop({ rules: [juniper] });
++  await laptop.boot();
++  laptop.chrome.closeBrowser();
++  refuse(laptop);
++  await laptop.boot();
++  await laptop.pass(1800);
++  await opens(laptop);
++  // So homework is not open only because nothing is in force.
++  expect(laptop.chrome.routed(game)).toBe(shut);
++});

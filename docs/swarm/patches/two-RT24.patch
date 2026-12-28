@@ -1,0 +1,158 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -181,7 +181,7 @@
+ 
+ Keep `release/history.json` and `release/kept/` with the project and in its backups. They are how a release knows which numbers are used and how an undo finds the old code.
+ 
+-**For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
++**For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Once limits start for a child, give time in Leftajar only: nothing here reads or changes Family Link, so time given there is not added. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
+ ## Backing out
+ 
+--- a/extension/scripts/enforce-browser.ts
++++ b/extension/scripts/enforce-browser.ts
+@@ -241,6 +241,13 @@
+     await more.close();
+     equal([found, spoken], [[true, true, true, false, false, false], 0]);
+   });
++  await check('the cover sends them to the Leftajar sign, and its page says who stopped fun, and until when', async () => {
++    const mine = await context.newPage();
++    await mine.goto(base + 'day.html');
++    await mine.getByText(/until [\d:]{5}, by Alex/).waitFor({ timeout: 10_000 });
++    await shot(mine, 'sign-while-stopped');
++    await mine.close();
++  });
+   await takeBack(stop);
+   await check('taken back: the cover lifts, the words are there and can be added to; the game comes back by itself', async () => {
+     await until('it lifts', 20, async () => await cover(typing) === '');
+--- a/extension/src/enforce/cover-words.ts
++++ b/extension/src/enforce/cover-words.ts
+@@ -7,7 +7,7 @@
+ const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
+   'no-time-left': ["Today's fun time is used up", 'Homework still works, and never uses fun time.', 'time'],
+   'fun-closed': ['Fun is closed now', 'Homework still works.', 'time'],
+-  stopped: ['A grown-up has stopped fun for now', 'Homework still works. If you are not sure why, go and ask.', null],
++  stopped: ['A grown-up has stopped fun for now', 'Homework still works. The Leftajar sign shows who did it, and until when. Not sure why? Go and ask.', null],
+   ask: ['This site needs a yes first', 'Nobody has said no. It is not on the list yet.', 'site'],
+   closed: ['This site is closed', 'If you need it for school, or it looks like a mistake, you can ask.', 'site'],
+   'laptop-closed': ['The laptop is closed for the night', 'What you were doing is kept here.', null],
+--- a/extension/src/enforce/link.ts
++++ b/extension/src/enforce/link.ts
+@@ -167,11 +167,16 @@
+     data.toAnswer.push({ id: order.id, at, result: order.what ? 'done' : 'cannot' });
+     if (order.what) addNews(data, 'order-' + order.id, Date.parse(at), news(order as Order, at, zone));
+   }
++  // A promise must not disappear without a word. The laptop is not told who took it back.
++  const sent = new Set(orders.map((o) => o.id));
++  for (const { id, what } of data.orders) {
++    if (what.kind === 'give' && !sent.has(id) && what.day === playDay(at, zone)) addNews(data, 'back-' + id, Date.parse(at), `${what.minutes} minutes of fun you were given have been taken back. Go and ask why.`);
++  }
+   data.orders = orders.filter((o) => o.what) as Order[];
+   const now = new Set(orders.map((o) => o.id));
+   data.answered = data.answered.filter((id) => now.has(id));
+   // Taken back or over: no longer true, so no longer shown.
+-  data.news = data.news.filter((n) => !n.id.startsWith('order-') || now.has(n.id.slice(6)));
++  data.news = data.news.filter((n) => (n.id.startsWith('back-') ? playDay(iso(n.at), zone) === playDay(at, zone) : !n.id.startsWith('order-') || now.has(n.id.slice(6))));
+ }
+ 
+ async function fetchRules(tools: Tools, line: Line, version: number): Promise<void> {
+--- a/extension/test/enforce/home.test.ts
++++ b/extension/test/enforce/home.test.ts
+@@ -56,11 +56,38 @@
+   await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } });
+   await laptop.pass(60);
+   expect(told(tab)?.cover?.title).toContain('stopped fun');
++  expect((told(tab)?.cover as { body?: string }).body).toContain('The Leftajar sign shows who did it, and until when.');
+   expect(said(tab)).toEqual(expect.arrayContaining(['Alex gave you 15 more minutes of fun.', 'Alex has stopped fun until 17:30.']));
+   expect((await control()).orders.map((o) => o.laptops[0]?.arrival)).toEqual(['done', 'done']);
+   await alex('takeBack', { childId: 'child-1', orderId: 'stop' });
+   await laptop.pass(60);
+   expect(told(tab)?.cover).toBeNull();
++});
++test('a gift taken back is said once; a stop taken back, and a gift whose day is over, say nothing', async () => {
++  const { laptop, alex, control } = await joined();
++  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  const lines = (): string[] => laptop.saved.news.map((n) => n.text).filter((t) => t.includes('taken back'));
++  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 15 } });
++  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } });
++  await laptop.pass(60);
++  await alex('takeBack', { childId: 'child-1', orderId: 'stop' });
++  await laptop.pass(60);
++  expect(lines()).toEqual([]);
++  await alex('takeBack', { childId: 'child-1', orderId: 'give' });
++  await laptop.pass(120);
++  const line = '15 minutes of fun you were given have been taken back. Go and ask why.';
++  expect(lines()).toEqual([line]);
++  expect(said(tab).filter((t) => t === line)).toEqual([line]);
++  // The next day the line goes, and yesterday's gift leaving is not a taking back.
++  await alex('press', { childId: 'child-1', id: 'second', press: { kind: 'give', minutes: 20 } });
++  await laptop.pass(60);
++  expect((await control()).orders.map((o) => o.order.id)).toContain('second');
++  await laptop.sleep(24 * 60); // shut overnight
++  await laptop.pass(120);
++  expect(laptop.saved.orders).toEqual([]);
++  expect(lines()).toEqual([]);
+ });
+ test('the child asks, a parent answers, and the page opens', async () => {
+   const { laptop, alex, control } = await joined();
+--- a/parent/src/cards.ts
++++ b/parent/src/cards.ts
+@@ -13,7 +13,7 @@
+   const shuts = clockAt(fun.shuts, timeZone);
+   if (pot.funSeconds === 0 && fun.now !== 'stopped') return { big: 'None', small: 'of fun today', lines: ['No fun time is allowed today'] };
+   switch (fun.now) {
+-    case 'stopped': return { big: 'Stopped', small: `until ${stopEnd(stop!.until, timeZone)}, by ${stop!.by}`, lines: [`${left} of fun kept`] };
++    case 'stopped': return { big: 'Stopped', small: `until ${stopEnd(stop!.until, timeZone)}, by ${stop!.by}`, lines: [`${left} of fun ${fun.room > 0 ? 'kept' : 'not used'}`] };
+     case 'not-yet': return { big: left, small: 'of fun today', lines: ['Fun opens at ' + clockAt(fun.opens, timeZone)] };
+     case 'shut': return { big: 'Shut', small: 'for fun today', lines: [`It shut at ${shuts}`] };
+     case 'used-up': return { big: '0 min', small: 'of fun left', lines: ['All used'] };
+--- a/parent/src/sheets/stop.ts
++++ b/parent/src/sheets/stop.ts
+@@ -25,7 +25,7 @@
+       const until = length === '' ? last : Math.min(last, from + Number(length) * 60_000);
+       return html`${chips('wait', 'When?', waits, wait)}${chips('length', 'For how long?', lengths, length)}
+         ${well(`Fun stops ${wait === '0' ? 'at once' : 'at ' + clockAt(new Date(from).toISOString(), zone)}${until === last ? ' and stays off for the rest of today.' : ` and may start again at ${clockAt(new Date(until).toISOString(), zone)}.`}`,
+-          fun && fun.pot.funLeft > 0 && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
++          fun && fun.pot.funLeft > 0 && until < Date.parse(fun.shuts) && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
+         <p class="soft">Homework and help stay open. If the laptop is shut or away, it stops when it next hears from home.</p>`;
+     },
+     main: () => ({ words: `Stop fun ${wait === '0' ? 'now' : 'in ' + minutesOf(Number(wait))}` }),
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -202,12 +202,15 @@
+   await button(page, 'Stop fun for Juniper').click();
+   await sheet(page).getByText('Homework and help stay open.').waitFor();
+   await sheet(page).getByRole('button', { name: 'Now' }).click();
++  await sheet(page).getByText('keeps the 1 h 37 min left.').waitFor();
+   await sheet(page).getByRole('button', { name: 'Rest of today' }).click();
++  await sheet(page).getByText('stays off for the rest of today.').waitFor();
++  assert.equal(await sheet(page).getByText('keeps the').count(), 0);
+   await sheet(page).getByRole('button', { name: 'Stop fun now' }).click();
+   await gone(page);
+   await card(page, 'Juniper').getByText('Stopped', { exact: true }).waitFor();
+   await card(page, 'Juniper').getByText('until the end of today, by Alex').waitFor();
+-  await card(page, 'Juniper').getByText('1 h 37 min of fun kept').waitFor();
++  await card(page, 'Juniper').getByText('1 h 37 min of fun not used').waitFor();
+   assert.deepEqual(said(home, 'press')[0]!['press'], { kind: 'stop-fun', inMinutes: 0, forMinutes: null });
+   await shot(page, 'stopped');
+   await audit(page);
+--- a/parent/test/time.test.ts
++++ b/parent/test/time.test.ts
+@@ -57,6 +57,15 @@
+   expect(funWords(now(stopped, '16:30'), zone)).toMatchObject({ big: 'Stopped', small: 'until 17:00, by Alex' });
+   expect(now(stopped, '17:00').now).toBe('open');
+ });
++test('"kept" is only said when there is time after the stop to use it', () => {
++  const stop = (from: string, to: string) => order({ kind: 'stop-fun', from, to });
++  const lines = (to: string, ...more: Order[]) => funWords(now(held({ orders: [stop('2026-12-22T16:00:00Z', to), ...more] }), '16:30'), zone).lines;
++  expect(lines('2026-12-22T19:59:00Z')).toEqual(['2 h of fun kept']);
++  expect(lines('2026-12-22T20:00:00Z')).toEqual(['2 h of fun not used']); // fun shuts then
++  expect(lines('2026-12-23T04:00:00Z')).toEqual(['2 h of fun not used']); // the rest of today
++  // One parent stops it until 17:00, the other from 16:40 for the rest of today.
++  expect(lines('2026-12-22T17:00:00Z', stop('2026-12-22T16:40:00Z', '2026-12-23T04:00:00Z'))).toEqual(['2 h of fun not used']);
++});
+ test('fun may go on later: the newest wins, and it never closes earlier than the rules', () => {
+   const longer = (to: string, at: string) => order({ kind: 'fun-until', from: '2026-12-22T16:00:00Z', to }, at);
+   expect(now(held({ orders: [longer('2026-12-22T22:00:00Z', '2026-12-22T16:00:00Z'), longer('2026-12-22T21:00:00Z', '2026-12-22T16:10:00Z')] }), '20:30').shuts).toBe('2026-12-22T21:00:00Z');

@@ -1,0 +1,334 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -98,9 +98,13 @@
+ | Multiple sign-in access | Block it for this user | `ChromeOsMultiProfileUserBehavior` | `not-allowed` | A second person's windows would not be pictured |
+ | Developer tools, extensions page | Do not allow the use of developer mode on extensions page | `ExtensionDeveloperModeSettings` | `1` | No home-made extensions |
+ | Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
++| Idle settings: Lock screen on sleep | Lock. **We have not seen this menu**: go by the policy name | `ChromeOsLockOnIdleSuspend` | `true` | An open laptop is another child's way in, and the pictures would carry this child's name. Left alone, each child decides |
++| Managed account as secondary account | Block addition of a managed account as secondary account (in-session) | none on the laptop | | Keeps one child's account out of another's session. **Unproven** |
+ 
+-Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account.
++Leave **Sign-in to secondary accounts** as it is. Blocking it would shut out a school account. Leave **Lock screen** allowed too: without it, a laptop that should lock signs the child out instead.
+ 
++**Managed account as secondary account** is kept by Google, not by the laptop, so `chrome://policy` will not show it. Test it once there are two managed accounts: signed in as one, try to add the other. It should be refused.
++
+ **Android apps are off for a managed account unless you turn them on** (`ArcEnabled`). Leave them off for the trial. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
+ 
+ If you also use Google's own blocking (`URLBlocklist`), put the homework and help sites in `URLAllowlist`. Leftajar cannot open what Google shuts. The lists are `builtInSites` in `contract/src/sites.ts` and `helpSites` in `contract/src/private.ts`.
+@@ -145,8 +149,18 @@
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+-You should see "This laptop has joined", and the **!** goes from the sign.
++You should see "This laptop has joined. It belongs to" and **the right name**, and the **!** goes from the sign.
+ 
++**If the name is wrong, sign out at once.** Every picture goes to another child, who can see them too. Remove the laptop on the server, as `deploy/README.md` says under "Jobs with no page yet". Sign in again, wait for the **!** to come back, and join with a code made under the right name. Pictures already sent stay under the wrong name until their days are up.
++
++**With 0.2 or later, let Leftajar check it.** Beside `serverUrl` in step 4, add `"childId": { "Value": "child-1" }`, with that child's own `childId` from the household file, never a name. A code made for another child is then refused. A `childId` that is not in the household file is not checked, so still read the name.
++
++**Do this for each child on each laptop they may use.** Joining one child does not join any other, and being joined on one laptop does not join them on the next. Until it is joined, Leftajar takes no pictures there and nothing on your phone tells you. The same goes for a child who was taken off a laptop and has come back: join them again, and remove the old entry, or it says "No word" every day.
++
++If a child should not use a laptop at all, and it belongs to you, turn on **Limit who can sign-in** there. If it belongs to a child's account, do not count on that: join every child on it.
++
++**Tell each child, out loud:** "Anyone who picks up this laptop while you are signed in can see your pictures, and what they do goes in with yours. Lock it when you leave it."
++
+ ## 8. See it work
+ 
+ | Try | You should see |
+@@ -183,6 +197,10 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++**Before you rely on Leftajar's limits,** join each child on each laptop they may use (step 7). **On a laptop where a child has not joined, there are no limits.**
++
++Then do this on every laptop, for every child's old account. If there is a separate homework account, copy what is wanted from it, then take it off the laptop. Set the old Family Link account's daily limit to zero, or lock it: its limit counts each laptop separately. Delete no account.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -217,6 +235,7 @@
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update arriving by itself after a night asleep, and while a child is busy.
+-- A school account opening inside the managed account.
++- A school account opening inside the managed account, and one child's managed account being refused inside another's.
++- The lock when the lid shuts or the laptop sleeps. With an outside screen attached, shutting the lid does not lock it.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+--- a/contract/src/laptop.ts
++++ b/contract/src/laptop.ts
+@@ -16,6 +16,8 @@
+   installId: Id,
+   laptopName: ShortText,
+   version: Version,
++  /** Whose account the family's own settings say this is. Not there from a laptop with no such setting, or before 0.3. A code for another child is then a 'conflict', and can still be used where it belongs. */
++  childId: Id.optional(),
+ });
+ export const PairReply = z.object({ deviceId: Id, token: z.string().min(32), childName: ShortText, keptDays: Count });
+ export type PairReply = z.infer<typeof PairReply>;
+--- a/deploy/README.md
++++ b/deploy/README.md
+@@ -35,6 +35,14 @@
+ 
+ No restart. Both servers check the file against its sha256 and keep the last good release if it is damaged or half copied. `kubectl -n leftajar logs deployment/family` says if one was refused.
+ 
++## Jobs with no page yet
++
++```sh
++kubectl -n leftajar exec deployment/family -- node admin.mjs laptops
++kubectl -n leftajar exec deployment/family -- node admin.mjs remove-laptop <id>
++kubectl -n leftajar exec deployment/family -- node admin.mjs record
++```
++
+ ## Each release of the server
+ 
+ Update it before the extension. Build with a new tag, import it, change `newTag` in `kustomization.yaml`, apply. Laptops queue while it restarts.
+--- a/extension/README.md
++++ b/extension/README.md
+@@ -45,7 +45,7 @@
+ ## Settings the laptops need
+ 
+ - Force-install it with `override_update_url`, and pin it (`toolbar_pin`), or the child has no sign.
+-- Managed settings: `serverUrl` (https) and, if wanted, `laptopName`. Without `serverUrl` a parent types the address.
++- Managed settings: `serverUrl` (https) and, if wanted, `laptopName`. Without `serverUrl` a parent types the address. With `childId`, the household file's name for this child, a code made for another child is refused.
+ - Turn off guest and incognito windows. It sees neither.
+ - Leave the policy that disables screenshots off. It stops ours too.
+ 
+--- a/extension/src/address.ts
++++ b/extension/src/address.ts
+@@ -1,8 +1,13 @@
++import { Id } from '@leftajar/contract';
+ import * as z from 'zod';
+ import { within } from './small.ts';
+ import type { Saved } from './state.ts';
+ 
+-const Managed = z.object({ serverUrl: z.string().optional().catch(undefined), laptopName: z.string().optional().catch(undefined) });
++const Managed = z.object({
++  serverUrl: z.string().optional().catch(undefined), laptopName: z.string().optional().catch(undefined),
++  /** Whose account this is, as the household file calls them. */
++  childId: Id.optional().catch(undefined),
++});
+ /**
+  * From the family's Google Admin settings. Empty on a laptop that has none. Throws if Chrome does not say: on a computer
+  * with its processor full, Chromium left this unanswered for as long as we watched.
+--- a/extension/src/worker.ts
++++ b/extension/src/worker.ts
+@@ -206,14 +206,14 @@
+ 
+   async function join({ state, fetch, problem }: Worker, message: JoinMessage): Promise<void> {
+     if (state.data.joined && !state.data.refused) throw new Error('This laptop has already joined.');
+-    const managed = (await managedSettings()).serverUrl;
++    const { serverUrl: managed, childId } = await managedSettings();
+     const typed = managed ? null : tidyOrigin(message.address ?? '');
+     const code = tidyCode(message.code);
+     if (!PairingCode.safeParse(code).success) throw new Error('The code is 8 letters and numbers. Check it and try again.');
+     const laptopName = message.laptopName.trim();
+     if (!laptopName) throw new Error('Give the laptop a name.');
+     const call = createClient({ origin: managed ? tidyOrigin(managed) : typed!, token: null, fetch });
+-    const reply = await call('pair', { code, laptopName, installId: state.data.installId, version: chrome.runtime.getManifest().version }, AbortSignal.timeout(20_000));
++    const reply = await call('pair', { code, laptopName, installId: state.data.installId, version: chrome.runtime.getManifest().version, ...(childId ? { childId } : {}) }, AbortSignal.timeout(20_000));
+     // A different place may mean a different child. What the last one did must not be sent as this one's.
+     await deps.shelf.forgetOthers(reply.deviceId);
+     // Joining goes on without it: the limits find out for themselves within half a minute.
+@@ -277,6 +277,7 @@
+   if (error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError')) return 'The server did not answer. Check the address and that the laptop is online.';
+   if (error instanceof ApiError && error.code === 'internal') return 'Something answered, but it does not look like our server.';
+   if (error instanceof ApiError && error.code === 'too-many') return 'Too many wrong codes. Wait a few minutes.';
++  if (error instanceof ApiError && error.code === 'conflict') return 'That code is for a different child. Make one under the name of the child who is signed in here.';
+   if (error instanceof ApiError) return 'That code did not work. Make a new one on the parent page.';
+   return words(error);
+ }
+--- a/extension/static/managed-schema.json
++++ b/extension/static/managed-schema.json
+@@ -2,6 +2,7 @@
+   "type": "object",
+   "properties": {
+     "serverUrl": { "type": "string", "description": "Address of the home server, https only. Wins over one typed at the laptop." },
+-    "laptopName": { "type": "string", "description": "What parents call this laptop. Can be changed when it is joined." }
++    "laptopName": { "type": "string", "description": "What parents call this laptop. Can be changed when it is joined." },
++    "childId": { "type": "string", "description": "Whose account this is: the childId in the server's household file, never a name. The laptop then refuses a code made for another child." }
+   }
+ }
+--- a/extension/test/server.ts
++++ b/extension/test/server.ts
+@@ -48,6 +48,7 @@
+         this.pairs.push(input);
+         const childId = this.codes.get(input.code);
+         if (!childId) throw new ApiError('not-found', 'No such code');
++        if (input.childId && input.childId !== childId) throw new ApiError('conflict', 'For a different child');
+         this.codes.delete(input.code);
+         let place = this.places.find((p) => p.installId === input.installId && p.childId === childId);
+         if (!place) { place = { installId: input.installId, childId, deviceId: 'laptop-' + (this.places.length + 1), token: '' }; this.places.push(place); }
+--- a/extension/test/worker.test.ts
++++ b/extension/test/worker.test.ts
+@@ -412,6 +412,23 @@
+   expect(await said({ code: 'WXYZ6789' })).toContain('already joined');
+ });
+ 
++it("will not join with the other child's code where the settings say whose account this is", async () => {
++  const l = new Laptop();
++  l.chrome.managed.kept = { serverUrl: 'https://home.example', childId: 'juniper' };
++  l.boot();
++  expect(await l.chrome.join({ code: 'WXYZ6789' })).toEqual({ ok: false, message: 'That code is for a different child. Make one under the name of the child who is signed in here.' });
++  expect(l.saved.joined).toBeNull();
++  expect(l.server.minutes).toEqual([]);
++  expect(await l.chrome.join({ code: 'ABCD2345' })).toEqual({ ok: true });
++});
++it('still joins if whose account this is was typed as no id could be', async () => {
++  const l = new Laptop();
++  l.chrome.managed.kept = { serverUrl: 'https://home.example', childId: 'not an id' };
++  l.boot();
++  expect(await l.chrome.join()).toEqual({ ok: true });
++  expect(l.server.pairs[0]).not.toHaveProperty('childId');
++});
++
+ it('uses the managed address over a typed one, at once if it moves', async () => {
+   const l = new Laptop();
+   l.chrome.managed.kept = { serverUrl: 'https://managed.example/' };
+--- a/parent/src/cards.ts
++++ b/parent/src/cards.ts
+@@ -38,13 +38,13 @@
+   const heard = control.laptops.filter((l) => l.canObey).map((l) => l.lastCheckIn).filter((t) => t !== null).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
+   const stale = heard && Date.parse(at) - Date.parse(heard) > 5 * 60_000;
+   // The number already has the press in it, so say here, beside it, that the laptop does not.
+-  const unheard = rulesUnheard(control) || (control.takenBack ?? []).length > 0 || control.orders.some(({ order, laptops }) => order.what !== null && !('to' in order.what && Date.parse(order.what.to) <= Date.parse(at)) && laptops.some((l) => l.arrival === 'waiting'));
++  const heardBy = unheard(control, at);
+   return html`<div class="time"><p class="big">${big}</p><p class="small">${small}</p>
+     ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
+     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
+     ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
+     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
+-    ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
++    ${heardBy && html`<p class="unheard">${heardBy === 'none' ? 'Not on the laptop yet' : 'On one laptop, not on every one yet'}</p>`}
+     <div class="buttons">${giveButton(childId, name, control, at, sender)}
+       ${fun.stop ? html`<button data-do="start" data-owner="${childId}" ${held(sender)}>${fun.now === 'stopped' ? 'Start fun again' : 'Do not stop'}</button>`
+         : html`<button data-do="stop" data-owner="${childId}" aria-label="Stop fun for ${name}">Stop fun</button>`}
+@@ -57,11 +57,22 @@
+ export const justGiven = (control: ChildControl, at: string): boolean =>
+   ofKind(readable(control.orders.map((o) => o.order)), 'give').some((o) => Date.parse(at) - Date.parse(o.at) < 10 * 60_000);
+ 
+-/** Limits saved "from today" are not in force where they have not arrived. */
+-const rulesUnheard = (control: ChildControl): boolean => {
++/**
++ * null when every laptop has all that was pressed or saved. 'some' when each is on one at least: a child who may use two laptops leaves
++ * one shut most days, and that must not read as if nothing had arrived. Never quiet: the shut one may be the one in use, off the Wi-Fi.
++ */
++function unheard(control: ChildControl, at: string): 'none' | 'some' | null {
++  const able = control.laptops.filter((l) => l.canObey);
+   const today = rulesFor(control.rules, control.day);
+-  return today !== null && control.laptops.some((l) => l.canObey && l.rulesRefused === null && l.rulesVersion < today.version);
+-};
++  const behind = [
++    // Limits saved "from today" are not in force where they have not arrived.
++    ...(today ? [{ waiting: able.some((l) => l.rulesRefused === null && l.rulesVersion < today.version), arrived: able.some((l) => l.rulesVersion >= today.version) }] : []),
++    ...(control.takenBack ?? []).map(({ waiting }) => ({ waiting: true, arrived: able.some((l) => !waiting.includes(l.deviceId)) })),
++    ...control.orders.filter(({ order: { what } }) => what !== null && !('to' in what && Date.parse(what.to) <= Date.parse(at)))
++      .map(({ laptops }) => ({ waiting: laptops.some((l) => l.arrival === 'waiting'), arrived: laptops.some((l) => l.arrival === 'done') })),
++  ].filter((b) => b.waiting);
++  return behind.length === 0 ? null : behind.every((b) => b.arrived) ? 'some' : 'none';
++}
+ const tooOld = (child: ShownChild): Html[] => child.control.laptops.filter((l) => !l.canObey)
+   .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is too old to count or stop anything. It takes pictures, and must update first.</p>`);
+ const rulesComing = (control: ChildControl): Html | false => { const waiting = waitingRules(control); return waiting !== null && html`<p>${waiting.savedBy} set some. They start tomorrow.</p>`; };
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -186,7 +186,7 @@
+         ${child.laptops.map((laptop) => laptopLine(laptop, overview, now, zone))}
+         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
+     </section>`}
+-    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
++    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones. They show what was open on a child's account, not who was sitting there.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
+ }
+ 
+ /** The first thing seen: every child, side by side, as they are now. */
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -114,6 +114,7 @@
+   await page.getByRole('region', { name: 'Rowan now' }).getByText('Last heard from 36 min ago').waitFor();
+   await page.getByText('0.0.9, 0.1.0 is on its way').waitFor();
+   await page.getByText('3 minutes of pictures').waitFor();
++  await page.getByText("They show what was open on a child's account, not who was sitting there.").waitFor(); // A brother or sister may have had the laptop.
+   await audit(page);
+   await shot(page, 'home-phone');
+   await shot(page, 'home-phone-full', true);
+--- a/parent/test/time.test.ts
++++ b/parent/test/time.test.ts
+@@ -1,7 +1,7 @@
+ import { expect, test } from 'vitest';
+ import { exampleRules } from '@leftajar/contract/example';
+-import type { Order, Rules } from '@leftajar/contract';
+-import { funWords } from '../src/cards.ts';
++import type { ChildControl, Order, Rules } from '@leftajar/contract';
++import { drawTime, funWords } from '../src/cards.ts';
+ import { endOfDay, funNow, momentOf, type Held } from '../src/fun.ts';
+ import { minutes, orderWords } from '../src/say.ts';
+ 
+@@ -74,3 +74,32 @@
+   expect(orderWords(order({ kind: 'correct', day: '2026-12-23', minutes: -5, correctionId: 'c' }), zone, at)).toBe('5 min taken off tomorrow');
+   expect(() => orderWords(order({ kind: 'sing' } as never), zone, at)).toThrow();
+ });
++
++type Arrivals = ChildControl['orders'][number]['laptops'][number]['arrival'][];
++const laptop = (deviceId: string, more: Partial<ChildControl['laptops'][number]> = {}) => ({ deviceId, canObey: true, rulesVersion: exampleRules.juniper.version, rulesRefused: null, lastCheckIn: '2026-12-22T12:00:00Z', ...more });
++const onLaptops = (more: Partial<ChildControl> = {}): string => /<p class="unheard">(.*?)<\/p>/.exec(drawTime({
++  childId: 'juniper', name: 'Juniper', laptops: [], control: { childId: 'juniper', asks: [], unseenFlags: [], laptops: [laptop('blue'), laptop('red')], day, rules: [exampleRules.juniper], orders: [], used: held().used, ...more },
++}, '2026-12-22T12:00:00Z', zone, undefined).text)?.[1] ?? '';
++const pressed = (...arrivals: Arrivals): ChildControl['orders'][number] => ({ order: order({ kind: 'give', day, minutes: 15 }), laptops: arrivals.map((arrival, i) => ({ deviceId: ['blue', 'red'][i]!, arrival })) });
++const none = 'Not on the laptop yet';
++const one = 'On one laptop, not on every one yet';
++test('a press that one of two laptops has is not said to be on none, and one still to hear is not hidden', () => {
++  expect(onLaptops({ orders: [pressed('done', 'waiting')] })).toBe(one);
++  expect(onLaptops({ orders: [pressed('waiting', 'waiting')] })).toBe(none);
++  expect(onLaptops({ orders: [pressed('done', 'done')] })).toBe('');
++  // One laptop, as ever. One that said it cannot has not got it either.
++  expect(onLaptops({ orders: [pressed('waiting')] })).toBe(none);
++  expect(onLaptops({ orders: [pressed('cannot', 'waiting')] })).toBe(none);
++  // The worst of several is what is said.
++  expect(onLaptops({ orders: [pressed('done', 'waiting'), pressed('waiting', 'waiting')] })).toBe(none);
++});
++test('the same for new limits, and for a press taken back', () => {
++  const old = { rulesVersion: exampleRules.juniper.version - 1 };
++  expect(onLaptops({ laptops: [laptop('blue'), laptop('red', old)] })).toBe(one);
++  expect(onLaptops({ laptops: [laptop('blue', old), laptop('red', old)] })).toBe(none);
++  expect(onLaptops({ laptops: [laptop('blue', { ...old, rulesRefused: 'No' }), laptop('red', old)] })).toBe(none);
++  const back = (...waiting: string[]): Partial<ChildControl> => ({ takenBack: [{ order: order({ kind: 'give', day, minutes: 15 }), by: 'Alex', waiting }] });
++  expect(onLaptops(back('red'))).toBe(one);
++  expect(onLaptops(back('blue', 'red'))).toBe(none);
++  expect(onLaptops({ ...back('red'), laptops: [laptop('blue', { canObey: false }), laptop('red')] })).toBe(none);
++});
+--- a/server/src/laptops.ts
++++ b/server/src/laptops.ts
+@@ -38,6 +38,9 @@
+ 
+ function join(core: Core, input: Input<'pair'>): Output<'pair'> | null {
+   const { db, household } = core;
++  // Under the wrong name, one child would see all that the other does, and nothing takes those pictures back. One we do not know is a slip in the settings: join as if it had not said.
++  const meant = get<{ child_id: string }>(db, 'SELECT child_id FROM codes WHERE code_hash = ? AND expires_at > ?', hash(input.code), core.now())?.child_id;
++  if (meant && meant !== input.childId && household.children.some((c) => c.childId === input.childId)) throw new ApiError('conflict', 'That code is for a different child');
+   const code = get<{ child_id: string }>(db, 'DELETE FROM codes WHERE code_hash = ? AND expires_at > ? RETURNING child_id', hash(input.code), core.now());
+   const child = household.children.find((c) => c.childId === code?.child_id);
+   if (!child) return null;
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -58,6 +58,21 @@
+   await expect(join(good.code)).rejects.toEqual(failsAs('too-many'));
+ });
+ 
++test("a code for the other child is refused where the family's settings say whose account it is, and is not used up", async () => {
++  const { parent, as } = await setUp();
++  const { call } = await parent();
++  const join = (code: string, installId: string, childId?: string) => as(null)('pair', { code, installId, laptopName: 'Blue laptop', version: '0.3.0', ...(childId ? { childId } : {}) });
++  const { code } = await call('makePairingCode', { childId: 'juniper' });
++  await expect(join(code, 'in-rowans', 'rowan')).rejects.toEqual(failsAs('conflict'));
++  expect((await call('overview', {})).children.map((c) => c.laptops.length)).toEqual([0, 0]);
++  expect(await join(code, 'in-junipers', 'juniper')).toMatchObject({ childName: 'Juniper' });
++  // A slip in the settings must not keep a laptop out for ever, and one that does not say joins as before.
++  for (const childId of ['junpier', undefined]) {
++    const next = await call('makePairingCode', { childId: 'juniper' });
++    expect(await join(next.code, 'in-junipers', childId)).toMatchObject({ childName: 'Juniper' });
++  }
++});
++
+ test('pairing again keeps one laptop and stops the old token; handing it to another child keeps the days apart', async () => {
+   const { laptop, parent } = await setUp();
+   const first = await laptop('juniper', 'install-1');

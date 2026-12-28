@@ -1,0 +1,106 @@
+--- a/parent/src/child-page.ts
++++ b/parent/src/child-page.ts
+@@ -36,7 +36,7 @@
+       ${problem && html`<p class="alarm" role="alert">${problem} <button data-do="again">Try again</button></p>`}
+       ${!day && !problem && html`<p class="loading">One moment</p>`}
+       ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${drawDay(day, { owner: 'me', showAll })}</section>${drawKey()}`}
+-      <section class="told"><h2>What this laptop does</h2><ul>
++      <section class="told" data-key="told"><h2>What this laptop does</h2><ul>
+         ${[...notice(day?.keptDays ?? null), 'A gap does not mean you did anything wrong.'].map((line) => html`<li>${line}</li>`)}</ul>
+         <p>Want to talk to someone else? Call Childline on <b>0800 1111</b>. It is free.</p>
+         <a class="button" href="https://www.childline.org.uk/" target="_blank" rel="noopener noreferrer">Go to Childline</a></section></main>`);
+--- a/parent/src/day.ts
++++ b/parent/src/day.ts
+@@ -64,7 +64,7 @@
+   const all = [...new Set([today, localDate, ...views.flatMap((v) => v.days)])].sort();
+   const at = all.indexOf(localDate);
+   const [before, after] = [all[at - 1], all[at + 1]];
+-  return html`<nav class="date" aria-label="Day"><button data-do="date" data-date="${before}" ${!before && 'disabled'}>Day before</button><h2 aria-live="polite">${sayDay(localDate, today)}</h2>
++  return html`<nav class="date" data-key="date" aria-label="Day"><button data-do="date" data-date="${before}" ${!before && 'disabled'}>Day before</button><h2 aria-live="polite">${sayDay(localDate, today)}</h2>
+     <button data-do="date" data-date="${after === today ? '' : after}" ${!after && 'disabled'}>Day after</button></nav>`;
+ }
+ 
+--- a/parent/src/html.ts
++++ b/parent/src/html.ts
+@@ -13,7 +13,10 @@
+ export const html = (parts: TemplateStringsArray, ...values: Value[]): Html =>
+   new Html(parts.reduce((all, part, i) => all + render(values[i - 1] ?? null) + part));
+ 
+-/** Changes only what differs, so a refresh cannot steal focus or swallow a tap that is half way through. */
++/**
++ * Changes only what differs, so a refresh cannot steal focus or swallow a tap that is half way through.
++ * What follows something that comes and goes, such as the alarm, needs a data-key, or it and all after it are made anew.
++ */
+ export function show(target: Element, content: Html): void {
+   const next = document.createElement('template');
+   next.innerHTML = content.text;
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -159,7 +159,7 @@
+   return html`<main>
+     ${lost && html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${clock(overview.serverTime, zone)}. <button data-do="again">Try again</button></p>`}
+     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
+-    <div class="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
++    <div class="now" data-key="now">${overview.children.map((child) => nowCard(child, state, now, zone))}</div>
+     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
+       const day = days.get(childId);
+       return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day && drawDay(day, { owner: childId, showAll: state.showAll.has(childId) })}</section>`;
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -281,6 +281,56 @@
+   await page.getByRole('heading', { name: 'Yesterday' }).waitFor();
+   assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
+ });
++for (const child of [false, true]) {
++  const who = child ? 'child' : 'parent';
++  const refresh = (page: Page): Promise<unknown> => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
++  await check('home goes and comes back, and nothing is made anew: ' + who, { child, expect: /502/ }, async (page, home) => {
++    const alarm = page.getByRole('alert');
++    await page.getByRole('navigation', { name: 'Day' }).waitFor();
++    await loaded(page);
++    const film = page.locator('.film').nth(1);
++    const place = (): Promise<number> => film.evaluate((f) => f.scrollLeft);
++    await film.evaluate((f) => { f.scrollLeft = 200; });
++    await film.locator('.frame').nth(3).focus();
++    await page.evaluate(() => { scrollTo(0, 300); }); // the alarm is off the top, so nothing moves under the finger when it goes
++    await film.locator('.frame').nth(3).hover(); // this may move the strip a little
++    const before = await place();
++    assert.ok(before > 100, 'the strip is at its start anyway');
++    const all = await page.evaluateHandle(() => [...document.querySelectorAll('main :is(nav, section, details, footer, h2, a, button, .film)')]);
++    const same = async (when: string): Promise<void> => {
++      assert.equal(await place(), before, when + ': the strip lost its place');
++      assert.deepEqual(await all.evaluate((them) => them.filter((e) => !e.isConnected).map((e) => e.className || e.tagName)), [], when + ': made anew');
++      assert.equal(await film.locator('.frame').nth(3).evaluate((f) => f === document.activeElement), true, when + ': the focus was lost');
++    };
++    home.down = true;
++    await refresh(page);
++    await alarm.waitFor();
++    await same('home gone');
++    // A finger is down on a picture at the moment home comes back.
++    await film.locator('.frame').nth(3).hover();
++    await page.mouse.down();
++    home.down = false;
++    await refresh(page);
++    await alarm.waitFor({ state: 'detached' });
++    await same('home back');
++    await page.mouse.up();
++    await viewer(page).waitFor();
++  });
++  await check('the day comes late, and what is under it is not made anew: ' + who, { child, signIn: false, before: (home) => { home.signedIn = true; }, expect: /502/ }, async (page) => {
++    if (!child) await page.context().addCookies([{ name: 'session', value: 'practice', url: page.url() }]);
++    const days = child ? '**/api/myDay' : '**/api/day';
++    await page.route(days, (route) => route.fulfill({ status: 502 }));
++    await page.reload();
++    await page.getByRole('alert').waitFor();
++    const under = page.locator(child ? '.told a' : '.laptops button').first();
++    await under.focus();
++    const it = await under.elementHandle();
++    await page.unroute(days);
++    await refresh(page);
++    await page.getByRole('navigation', { name: 'Day' }).waitFor();
++    assert.equal(await it!.evaluate((e) => e === document.activeElement), true, 'made anew, and the focus was lost');
++  });
++}
+ await check('home is out of reach from the start', { signIn: false, before: (home) => { home.down = true; }, expect: /502/ }, async (page, home) => {
+   await page.getByRole('heading', { name: 'Cannot reach home' }).waitFor();
+   await audit(page);

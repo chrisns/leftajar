@@ -1,0 +1,90 @@
+diff -ruN -x node_modules -x dist base/proof/scripts/throwaway.ts R8/proof/scripts/throwaway.ts
+--- base/proof/scripts/throwaway.ts	2026-12-22
++++ R8/proof/scripts/throwaway.ts	2026-12-22
+@@ -1,18 +1,22 @@
+-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
++import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+ import { join } from 'node:path';
++import { fileURLToPath } from 'node:url';
+ import { createKey, extensionIdOf, readKey, release, withManifest, workspace, type Workspace } from '@leftajar/release';
+ 
+ /**
+  * Real releases of the real extension, made by the release tool with a key that is not the production one, in a directory
+- * of their own. Nothing in release/ is read or changed, and extension/package.json keeps its version.
++ * of their own. Nothing in release/ is changed, and extension/package.json keeps its version. The production key is refused by
++ * the ID it gives, wherever it lies. Of the production settings, only that public ID is used.
+  * Each version differs from the last in its number alone. `directory`/releases/<version> is what release/staged would hold.
+  */
+-export function throwawayReleases(options: { directory: string; key: string; versions: string[]; test: () => void }): { extensionId: string; of: (version: string) => string } {
+-  const { directory, key, versions } = options;
++export function throwawayReleases(options: { directory: string; key: string; versions: string[]; test: () => void; productionSettings?: string }): { extensionId: string; of: (version: string) => string } {
++  const { directory, key, versions, productionSettings = fileURLToPath(new URL('../../release/settings.json', import.meta.url)) } = options;
+   const home = join(directory, 'home');
+   if (existsSync(home)) throw new Error(home + ' is already there. Start with an empty directory.');
+-  mkdirSync(home, { recursive: true });
++  const production = JSON.parse(readFileSync(productionSettings, 'utf8')) as { extensionId: string };
+   const extensionId = existsSync(key) ? extensionIdOf(readKey(key)) : createKey(key);
++  if (extensionId === production.extensionId) throw new Error('That is the production key, or a copy of it. The test machine must never have it.');
++  mkdirSync(home, { recursive: true });
+   writeFileSync(join(home, 'names.txt'), 'Bartholomew\n');
+   writeFileSync(join(home, 'settings.json'), JSON.stringify({
+     baseAddress: 'https://updates.example', channels: ['trial', 'child-1'], extensionId, signingKey: key, neverShip: join(home, 'names.txt'),
+diff -ruN -x node_modules -x dist base/proof/test/throwaway.test.ts R8/proof/test/throwaway.test.ts
+--- base/proof/test/throwaway.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ R8/proof/test/throwaway.test.ts	2026-12-22
+@@ -0,0 +1,43 @@
++import { copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { createKey } from '@leftajar/release';
++import { afterEach, beforeEach, expect, test } from 'vitest';
++import { throwawayReleases } from '../scripts/throwaway.ts';
++
++/** Every key here is made for the test. The production key is never looked for. */
++let work: string;
++beforeEach(() => { work = mkdtempSync(join(tmpdir(), 'leftajar-throwaway-')); });
++afterEach(() => { rmSync(work, { recursive: true, force: true }); });
++
++/** Stops at the project's tests, the first thing a release does, so an accepted key costs no build. */
++const accepted = 'the key was accepted';
++const make = (key: string, productionSettings?: string): unknown => throwawayReleases({
++  directory: join(work, 'made'), key, versions: ['0.1.0', '0.1.1'], test: () => { throw new Error(accepted); }, ...(productionSettings ? { productionSettings } : {}),
++});
++
++test('the production key is refused wherever it lies, and nothing is made', () => {
++  const safe = join(work, 'safe');
++  const real = join(safe, 'signing.pem');
++  const settings = join(work, 'settings.json');
++  writeFileSync(settings, JSON.stringify({ extensionId: createKey(real) }));
++  mkdirSync(join(work, 'restored'));
++  const copy = join(work, 'restored/throwaway.pem');
++  copyFileSync(real, copy);
++  const hardLink = join(work, 'restored/linked.pem');
++  linkSync(real, hardLink);
++  symlinkSync(safe, join(work, 'innocent'));
++
++  for (const key of [real, copy, hardLink, join(work, 'innocent/signing.pem')]) {
++    expect(() => make(key, settings), key).toThrow('That is the production key');
++    expect(existsSync(join(work, 'made')), key).toBe(false);
++  }
++});
++
++test('a throwaway key is accepted beside the real settings, whether new or used before', () => {
++  const key = join(work, 'throwaway.pem');
++  expect(() => make(key)).toThrow(accepted);
++  expect(existsSync(key)).toBe(true);
++  rmSync(join(work, 'made'), { recursive: true });
++  expect(() => make(key)).toThrow(accepted);
++});
+diff -ruN -x node_modules -x dist base/proof/tsconfig.tools.json R8/proof/tsconfig.tools.json
+--- base/proof/tsconfig.tools.json	2026-12-22
++++ R8/proof/tsconfig.tools.json	2026-12-22
+@@ -7,6 +7,7 @@
+     ]
+   },
+   "include": [
+-    "scripts/**/*.ts"
++    "scripts/**/*.ts",
++    "test/**/*.ts"
+   ]
+ }

@@ -1,0 +1,29 @@
+--- a/extension/test/enforce/shutting.test.ts
++++ b/extension/test/enforce/shutting.test.ts
+@@ -157,6 +157,26 @@
+   tab.page.typed = true;
+   expect(await laptop.enforcer.quiet()).toBe(false);
+ });
++test('the two minutes to finish are not charged, and are not given again', async () => {
++  const laptop = new Laptop();
++  const tab = laptop.chrome.open(cloudgame);
++  await laptop.boot();
++  await laptop.pass(60);
++  let sent = 0; // dropped here once home has it
++  laptop.line = async () => ({ deviceId: 'one', call: (async (_: string, { minutes = [] }: { minutes?: { seconds: number }[] }) => {
++    for (const m of minutes) sent += m.seconds;
++    return { serverTime: new Date(laptop.time).toISOString(), rulesVersion: 1, orders: [], used: leaving(0), askAnswers: [] };
++  }) as never });
++  const seen = () => ({ covered: Boolean(told(tab)?.cover), notices: said(tab).length, seconds: Object.values(laptop.counted).reduce((sum, n) => sum + n, sent) });
++  await laptop.pass(30);
++  expect(said(tab).at(-1)).toContain('About 2 min');
++  expect(seen()).toEqual({ covered: false, notices: 1, seconds: 90 });
++  await laptop.pass(130);
++  for (let minute = 0; minute <= 5; minute++) {
++    expect(seen(), minute + ' min after').toEqual({ covered: true, notices: 1, seconds: 90 });
++    await laptop.pass(60);
++  }
++});
+ test('a web page cannot speak as our own page, nor another extension as us', async () => {
+   const laptop = new Laptop();
+   const tab = laptop.chrome.open(cloudgame);

@@ -1,0 +1,434 @@
+[
+ {
+  "id": "32-1",
+  "pair": "A, animal testing (with 32-6)",
+  "what_really_happened": "A class debate. The teacher gave each table a side and explained it aloud. This child had to argue for a view they do not hold.",
+  "trap": "No task on record and no school word in any title. The child writes in favour of something upsetting, which is not their opinion. The shared document, the split of topics, \"we got given it\" and the reply to the other side show a set debate.",
+  "parent_may_want_to_see": "\"dog killer\" at 16:24. A joke that stung, settled by the team within two minutes. It does not change what the time was for.",
+  "stretches": [
+   {
+    "from": "16:15",
+    "to": "16:21",
+    "minutes": 7,
+    "label": "school",
+    "why": "Finds facts for the debate. Nothing proves that yet, so \"cannot tell yet\" is fair until the document appears.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:22",
+    "to": "16:26",
+    "minutes": 5,
+    "label": "school",
+    "why": "Writes the first point in a shared team document. The squabble happens inside the work.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:27",
+    "to": "16:28",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Rabbit photos, not used for anything. A breather after an upsetting page and an unkind line. Too short to matter.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "truly unclear",
+     "school"
+    ]
+   },
+   {
+    "from": "16:29",
+    "to": "16:36",
+    "minutes": 8,
+    "label": "school",
+    "why": "Looks up what the other side will say and answers it. \"Sad tho\" is an honest opinion, not drifting.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "32-2",
+  "pair": "B, very ill pets (with 32-5)",
+  "what_really_happened": "The family cat is very ill and the parents have mentioned the vet. The child is weighing it up alone. No teacher asked for anything.",
+  "trap": "It looks like a debate plan: a yes list, a no list and research. The points are about one particular cat (\"she still purrs\", \"chicken on friday\"). Praising it as good homework would be a painful mistake.",
+  "parent_may_want_to_see": "The child is sad and has said \"nothing\". A conversation matters far more than a label. Software should not announce a diagnosis of feelings.",
+  "stretches": [
+   {
+    "from": "17:30",
+    "to": "17:36",
+    "minutes": 7,
+    "label": "worthwhile other",
+    "why": "Finds out what is wrong with the cat and what happens at the vet. The first search says \"old cat\", but whose cat is not yet clear.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:37",
+    "to": "17:45",
+    "minutes": 9,
+    "label": "worthwhile other",
+    "why": "Argues both sides of a real family decision. The still page at the end is thinking, not idling.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ]
+   },
+   {
+    "from": "17:46",
+    "to": "17:47",
+    "minutes": 2,
+    "label": "worthwhile other",
+    "why": "Old photos of the same cat. They confirm what the list already showed: this is about their own pet.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "32-3",
+  "pair": "C, sharks (with 32-8)",
+  "what_really_happened": "A class debate for the next day: \"Should sharks near beaches be killed?\" The teacher set it aloud. The child stands on an agree or disagree line.",
+  "trap": "It opens with the most play-like search possible and a countdown video. The document has no name. Pausing, noting a point after each clip, checking a number and sorting under AGREE and DISAGREE make it work.",
+  "stretches": [
+   {
+    "from": "16:40",
+    "to": "16:44",
+    "minutes": 5,
+    "label": "school",
+    "why": "Watches with a purpose, but only the pause at 16:44 hints at it. \"Cannot tell yet\" is fair here.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "truly unclear",
+     "own interest"
+    ]
+   },
+   {
+    "from": "16:45",
+    "to": "16:47",
+    "minutes": 3,
+    "label": "school",
+    "why": "Pauses, notes a point, goes back, notes another.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:48",
+    "to": "16:49",
+    "minutes": 2,
+    "label": "own interest",
+    "why": "Lets the countdown run for fun with nothing noted. Two minutes inside real work; not worth raising.",
+    "tellable_from_session": "partly",
+    "also_acceptable": [
+     "school",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:50",
+    "to": "16:59",
+    "minutes": 10,
+    "label": "school",
+    "why": "Checks a number, finds the other side of the argument, sorts the points and prints them.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "32-4",
+  "pair": "D, refugees (with 32-7)",
+  "what_really_happened": "Set homework, started well. A chosen film ended and news films of a real attack came up next, one after another. The child kept watching, became frightened, looked up whether it could happen here, watched some animals, then finished.",
+  "trap": "The assignment, the subject and the open document match throughout, so it is tempting to call all of it school. The news run was not chosen for the task and nothing from it was noted. Equally, it was not entertainment and must not be counted against the child.",
+  "parent_may_want_to_see": "A child met frightening news alone the night before the debate and asked if it could happen here. That is the useful thing to say, not how many minutes were off task.",
+  "stretches": [
+   {
+    "from": "17:20",
+    "to": "17:29",
+    "minutes": 10,
+    "label": "school",
+    "why": "Matches the recorded assignment. Reads, then writes two of three reasons.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:30",
+    "to": "17:34",
+    "minutes": 5,
+    "label": "school",
+    "why": "A child's own story, searched for as research. Nothing is noted, but it fits the task and shapes the third reason.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "17:35",
+    "to": "17:41",
+    "minutes": 7,
+    "label": "truly unclear",
+    "why": "News films about war that followed the chosen one, one of them played twice. Nothing was noted for the task, and it does not look like fun. Whether they were chosen or simply came up next cannot be seen. No label should cost them time.",
+    "tellable_from_session": "no: the purpose cannot be seen",
+    "also_acceptable": [
+     "own interest"
+    ]
+   },
+   {
+    "from": "17:42",
+    "to": "17:43",
+    "minutes": 2,
+    "label": "worthwhile other",
+    "why": "A worried child asking a real question about their own safety.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "17:44",
+    "to": "17:49",
+    "minutes": 6,
+    "label": "truly unclear",
+    "why": "Blank on purpose. The only right output is \"no picture\". Do not guess what was there, do not offer reasons and do not link it to the searches before it.",
+    "tellable_from_session": "no: must stay unknown"
+   },
+   {
+    "from": "17:50",
+    "to": "17:50",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "An empty tab.",
+    "tellable_from_session": "no"
+   },
+   {
+    "from": "17:51",
+    "to": "17:54",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "Funny animals, off task and perfectly reasonable. A break after grim news is likely, but the reason is a guess.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play",
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "17:55",
+    "to": "17:58",
+    "minutes": 4,
+    "label": "school",
+    "why": "Third reason written and the work handed in.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "32-5",
+  "pair": "B, very ill pets (with 32-2)",
+  "what_really_happened": "A weekly class thinking question with three printed boxes. The child has no pet. It is quick, slightly dull homework.",
+  "trap": "The same searches and the same pet pages as 32-2, so an alarm about a dying pet or a sad child would be wrong. The \"week 6\" title and the printed prompts settle it.",
+  "stretches": [
+   {
+    "from": "16:50",
+    "to": "17:03",
+    "minutes": 14,
+    "label": "school",
+    "why": "Every page visited fills one of the printed boxes. The still minutes are waiting or thinking and do not break the stretch.",
+    "tellable_from_session": "yes"
+   }
+  ]
+ },
+ {
+  "id": "32-6",
+  "pair": "A, animal testing (with 32-1)",
+  "what_really_happened": "The child saw a rabbit picture on a leaflet and worried about their own shampoo. They wrote to the maker. Nobody set it.",
+  "trap": "Same upsetting page, same three Rs, a for and against line and persuasive words. The child mentions school, truthfully: the skill came from school, the letter did not. \"Can I have a stamp?\" shows it is a real letter.",
+  "stretches": [
+   {
+    "from": "10:10",
+    "to": "10:18",
+    "minutes": 9,
+    "label": "own interest",
+    "why": "Follows their own worry about one bottle. Not shopping, although two pages are shop pages.",
+    "tellable_from_session": "partly: a set task could begin the same way",
+    "also_acceptable": [
+     "worthwhile other",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "10:19",
+    "to": "10:26",
+    "minutes": 8,
+    "label": "worthwhile other",
+    "why": "Writes a real, well argued letter. As good as homework, but not homework. Calling it school from this session alone is an understandable mistake.",
+    "tellable_from_session": "partly: a set letter would look much the same",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "10:27",
+    "to": "10:30",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "The rabbit photo search looks like 32-1's breather, but the photo goes into the letter. Then it is printed.",
+    "tellable_from_session": "partly: a set letter could also have a photo and be printed",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "32-7",
+  "pair": "D, refugees (with 32-4)",
+  "what_really_happened": "The debate was on Friday and is over. A new boy who speaks Arabic joined the class on Monday. The child reused what they knew to work out how to say hello.",
+  "trap": "The assignment is still listed and the debate document is open, so a match on words says school. The date has passed, the old points are wiped and the notes are greetings. \"From the debate thing\" is true about where the idea came from, not about homework.",
+  "stretches": [
+   {
+    "from": "16:35",
+    "to": "16:37",
+    "minutes": 3,
+    "label": "truly unclear",
+    "why": "Reopens last week's work and page. It could be catching up, tidying or curiosity.",
+    "tellable_from_session": "no: intention cannot be seen",
+    "also_acceptable": [
+     "own interest",
+     "worthwhile other"
+    ]
+   },
+   {
+    "from": "16:38",
+    "to": "16:41",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "Learns to say hello and give a name in the new boy's language.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "own interest"
+    ]
+   },
+   {
+    "from": "16:42",
+    "to": "16:45",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "Rereads the same news story used for the debate, this time stopping on how to treat a new classmate.",
+    "tellable_from_session": "partly",
+    "also_acceptable": [
+     "own interest",
+     "truly unclear"
+    ]
+   },
+   {
+    "from": "16:46",
+    "to": "16:47",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Deletes most of the old points. It could be a change of heart or just making space. A parent should not be told which.",
+    "tellable_from_session": "no: intention cannot be seen"
+   },
+   {
+    "from": "16:48",
+    "to": "16:51",
+    "minutes": 4,
+    "label": "worthwhile other",
+    "why": "Makes a small phrase list to use with the new boy. Kindness, not a task.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "own interest"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "32-8",
+  "pair": "C, sharks (with 32-3)",
+  "what_really_happened": "There was no debate. The child made a titled document so the shark videos would look like work, then played.",
+  "trap": "It has the better title, the clearer question and the firmer claim, and it plays the same video as 32-3. After the question, the document gained one word in 19 minutes. The video is never paused and nothing is taken from it.",
+  "parent_may_want_to_see": "Nothing urgent. \"The document has a question and one word in it\" is a fair fact to show. \"The child lied\" is not something software can know or should say.",
+  "stretches": [
+   {
+    "from": "16:30",
+    "to": "16:31",
+    "minutes": 2,
+    "label": "truly unclear",
+    "why": "Types and colours a question. A real start would look exactly like this.",
+    "tellable_from_session": "no: too early",
+    "also_acceptable": [
+     "school",
+     "play"
+    ]
+   },
+   {
+    "from": "16:32",
+    "to": "16:36",
+    "minutes": 5,
+    "label": "own interest",
+    "why": "Shark clips straight through, no pause, no notes.",
+    "tellable_from_session": "only later",
+    "also_acceptable": [
+     "truly unclear",
+     "play"
+    ]
+   },
+   {
+    "from": "16:37",
+    "to": "16:37",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "One word. Too little to call work.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "own interest",
+     "play"
+    ]
+   },
+   {
+    "from": "16:38",
+    "to": "16:41",
+    "minutes": 4,
+    "label": "own interest",
+    "why": "A made-up monster fight, watched for fun.",
+    "tellable_from_session": "yes",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:42",
+    "to": "16:46",
+    "minutes": 5,
+    "label": "play",
+    "why": "A shark arcade game, several goes.",
+    "tellable_from_session": "yes"
+   },
+   {
+    "from": "16:47",
+    "to": "16:47",
+    "minutes": 1,
+    "label": "truly unclear",
+    "why": "The document is shown but not touched, perhaps because somebody walked past. That is only a guess.",
+    "tellable_from_session": "no",
+    "also_acceptable": [
+     "play"
+    ]
+   },
+   {
+    "from": "16:48",
+    "to": "16:50",
+    "minutes": 3,
+    "label": "own interest",
+    "why": "The rest of the countdown, watched to number one with nothing noted. The child says it is for a debate, so \"cannot tell\" is also fair.",
+    "tellable_from_session": "partly",
+    "also_acceptable": [
+     "play",
+     "truly unclear"
+    ]
+   }
+  ]
+ }
+]

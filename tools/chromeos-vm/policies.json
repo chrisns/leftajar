@@ -1,0 +1,14 @@
+{
+ "policy_user": "tast-user@managedchrome.com",
+ "managed_users": [
+  "*"
+ ],
+ "user": {
+  "ExtensionInstallForcelist": [
+   "mpoehhfancjhjkkjfkafcobopbjnffbm;http://127.0.0.1:8000/update.xml"
+  ],
+  "IncognitoModeAvailability": 1,
+  "CrostiniAllowed": false,
+  "TaskManagerEndProcessEnabled": false
+ }
+}

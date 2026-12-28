@@ -1,0 +1,59 @@
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo -x .tmp base/find/README.md NF28/find/README.md
+--- base/find/README.md	2026-12-22
++++ NF28/find/README.md	2026-12-23
+@@ -8,7 +8,7 @@
+ |---|---|---|
+ | `@leftajar/find` | Anywhere | `findInDay`, `seenBefore`, `searchWords`, `suggestedWords` |
+ | `.../copy` | The extension's worker | `copyWords` for one picture, `inMessages` to split what is sent |
+-| `.../ocr` | Node, with `tesseract` and its English data | `openPictureReader`, which throws if either is missing, and `readPictures` |
++| `.../ocr` | Node, with `tesseract` and its English data | `openPictureReader`, which throws if either is missing |
+ 
+ ```sh
+ npx vitest run find                        
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo -x .tmp base/find/src/ocr.ts NF28/find/src/ocr.ts
+--- base/find/src/ocr.ts	2026-12-22
++++ NF28/find/src/ocr.ts	2026-12-23
+@@ -43,14 +43,6 @@
+   };
+ }
+ 
+-/** One at a time, in the order given. A picture that fails is marked, not skipped in silence. */
+-export async function readPictures(
+-  reader: PictureReader, pictureIds: readonly string[], load: (pictureId: string) => Promise<Uint8Array>,
+-  done: (pictureId: string, words: PictureWords) => Promise<void>,
+-): Promise<void> {
+-  for (const id of pictureIds) await done(id, await reader.read(await load(id)));
+-}
+-
+ export function linesFromTsv(tsv: string): Line[] {
+   const groups = new Map<string, { text: string; sure: number; x: number; y: number; right: number; bottom: number }[]>();
+   for (const row of tsv.split('\n').slice(1)) {
+diff --color -ruN -x node_modules -x dist -x *.tsbuildinfo -x .tmp base/find/test/ocr.test.ts NF28/find/test/ocr.test.ts
+--- base/find/test/ocr.test.ts	2026-12-22
++++ NF28/find/test/ocr.test.ts	2026-12-23
+@@ -1,8 +1,7 @@
+ import { readFileSync } from 'node:fs';
+ import { expect, test } from 'vitest';
+-import type { PictureWords } from '@leftajar/contract';
+ import { linesUnderATime } from '../src/messages.ts';
+-import { linesFromTsv, openPictureReader, readPictures } from '../src/ocr.ts';
++import { linesFromTsv, openPictureReader } from '../src/ocr.ts';
+ import { fixture } from './made-up.ts';
+ 
+ const file = (name: string): Buffer => readFileSync(fixture('pictures/' + name + '.jpg'));
+@@ -12,11 +11,10 @@
+   if (words.state !== 'read') throw new Error('not read');
+   expect(linesUnderATime(words.lines)).toContain('its better when you are not here');
+ });
+-test('a broken picture is marked, and the rest are still read', async () => {
+-  const got = new Map<string, PictureWords>();
+-  await readPictures(await openPictureReader(), ['bad', 'weather-30s'], async (id) => (id === 'bad' ? Buffer.from('not a picture') : file(id)), async (id, words) => { got.set(id, words); });
+-  expect(got.get('bad')).toEqual({ state: 'could-not-read' });
+-  expect(got.get('weather-30s')!.state).toBe('read');
++test('a broken picture is marked, and the reader still reads the next', async () => {
++  const reader = await openPictureReader();
++  expect(await reader.read(Buffer.from('not a picture'))).toEqual({ state: 'could-not-read' });
++  expect((await reader.read(file('weather-30s'))).state).toBe('read');
+ });
+ test('a missing program stops everything at the start', async () => {
+   await expect(openPictureReader({ program: 'no-such-reader' })).rejects.toThrow('not installed');

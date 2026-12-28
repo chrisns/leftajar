@@ -1,0 +1,55 @@
+--- a/parent/src/sheets/limits.ts
++++ b/parent/src/sheets/limits.ts
+@@ -123,9 +123,14 @@
+     press() {
+       const rules = draft();
+       const [basedOn, when] = [newestRules(control())?.version ?? 0, from];
+-      return sender.start([() => host.call('saveRules', { childId, basedOn, from: when, draft: rules })]);
++      const sent = [...kept];
++      return sender.start([async () => {
++        await host.call('saveRules', { childId, basedOn, from: when, draft: rules });
++        // Only what went is done with. More may have been changed since, in this sheet opened again.
++        for (const [key, edit] of sent) if (kept.get(key) === edit) kept.delete(key);
++      }]);
+     },
+-    after: async (done) => { if (done) kept.clear(); await host.refresh(); },
++    after: () => host.refresh(),
+     sender,
+   };
+ }
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -289,6 +289,33 @@
+   const saved = home.kids['juniper']!.rules.at(-1)!;
+   assert.deepEqual([saved.version, saved.startsOn, saved.days.school.funMinutes, saved.days.school.funOpens, saved.nights.beforeSchool.funCloses, saved.trustMinutes], [3, '2026-12-23', 75, '16:00', '18:45', 45]);
+ });
++await check('a save that lands late leaves the sheet opened since, and what was changed in it', {}, async (page, home) => {
++  let release = (): void => undefined;
++  const held = new Promise<void>((done) => { release = done; });
++  await page.route('**/api/saveRules', async (route) => { await held; await route.continue(); }, { times: 1 });
++  const open = async (): Promise<void> => { await button(page, "Change Juniper's limits").click(); await sheet(page).getByRole('button', { name: 'School days' }).click(); };
++  await open();
++  await button(page, 'More: On school days, fun for').click();
++  await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
++  await sheet(page).getByRole('button', { name: 'Sending' }).waitFor();
++  await sheet(page).getByRole('button', { name: 'Close' }).click();
++  await open();
++  await button(page, 'More: On school days, fun for').click(); // the same thing again, further
++  await sheet(page).getByLabel('On school days, fun opens at').fill('16:00');
++  const askedAgain = page.waitForResponse('**/api/notes');
++  release();
++  await askedAgain;
++  await page.waitForTimeout(400);
++  assert.ok(await sheet(page).isVisible(), 'the sheet opened since is still open');
++  await sheet(page).getByText('1 h 30 min', { exact: true }).waitFor();
++  assert.equal(await sheet(page).getByLabel('On school days, fun opens at').inputValue(), '16:00');
++  await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
++  await gone(page);
++  const saved = home.kids['juniper']!.rules.at(-1)!;
++  assert.deepEqual([saved.days.school.funMinutes, saved.days.school.funOpens, said(home, 'saveRules').length], [90, '16:00', 2]);
++  await open(); // and nothing that went is still waiting to be saved
++  assert.ok(await sheet(page).getByRole('button', { name: 'Nothing changed yet' }).isDisabled());
++});
+ await check('a snow day', {}, async (page, home) => {
+   await button(page, "Change Juniper's limits").click();
+   await sheet(page).getByLabel('What is it?').fill('Snow day');

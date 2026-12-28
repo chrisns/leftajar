@@ -1,0 +1,384 @@
+=== parent/test/browser.ts minute 0
+ok    sign in, with a wrong passphrase first
+ok    every child on the first screen, then the whole day
+ok    home in the dark, and big
+ok    home on a desktop
+ok    a phone in the dark
+ok    home on a small phone
+ok    home with very big text
+ok    open a picture, step, use the slider, make it bigger, go back
+ok    every minute and gap can be stepped to
+ok    two windows sit where they were
+ok    a picture on a desktop and on a phone turned sideways
+ok    a gap says the same thing for every page left out
+ok    swipe, and leave a zoomed picture alone
+ok    days before and after
+ok    more strips when asked
+ok    find a site inside a strip
+ok    join a laptop
+ok    a minute later: new pictures, same place
+ok    home is out of reach, then back
+ok    home is out of reach from the start
+ok    signed out elsewhere, and signed out by hand
+ok    pictures that have since gone
+ok    the first evening, with nothing yet
+ok    a broken page says so: parent
+ok    a broken page says so: child
+ok    no children yet
+ok    hostile titles, pictures failing, no small copy, two laptops, a 300 minute day
+ok    the child's page
+ok    the child's page when home is out of reach
+ok    parent and child see one day in the same words
+All passed
+=== exit 0 minute 0
+=== parent/test/control-browser.ts minute 0
+ok    look: home
+ok    look: sheets
+ok    look: child
+ok    give 15 is one tap, and says when the laptop has it
+ok    a gift whose reply is lost is tried again under the same id, and counts once
+ok    what was changed today, one waiting and one done
+ok    a lost reply in a sheet locks the choices until it is through
+ok    more fun than fits says so, and can move the closing time
+ok    stop fun, then start it again
+ok    answer both asks, and the child reads the answers
+ok    say no with a word, and lose politely to the other parent
+ok    open a site for an hour, and what cannot be opened says why
+ok    change limits, keep them through a closed sheet and another parent's save
+ok    a snow day
+ok    put a site on the homework list for both, today, without bringing tomorrow's limits forward
+ok    say a game was school: the minutes come back as promised
+ok    an answer whose correction is lost does not give twice
+ok    say the marked part was school: free minutes top up, and the guess sits under the pictures
+ok    taking, only where the parents have allowed it, and never past the kinder answer
+ok    no limits yet: nothing is timed, and the first ones can be set
+ok    a laptop too old to obey is never called waiting
+ok    a 0.1 server: the page is 0.1's, with no faults shown
+ok    home goes away: the last numbers stay, and it says so
+ok    dark, small and big text
+ok    small phone
+ok    big text
+ok    the child asks, half typed words are kept, and the answer is by name
+ok    the child asks for a site, and a help site is never asked for or kept
+ok    the child says a stretch was for school afterwards, and no count changes
+ok    the child's page with home out of reach still shows the time this laptop knows
+ok    the child's page before any limits is 0.1's
+ok    the child's page on a small screen
+Every job done.
+=== exit 0 minute 0
+=== parent/test/with-server.ts minute 0
+server says: Releases for every laptop: there is no release.json, so laptops are offered no version
+ok    signed in to the real server
+ok    joined a laptop with the code on the page, and its pictures arrived
+ok    a full picture opens at full width
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /childline|Private words/i. Input:
+
+'<!DOCTYPE html><html lang="en-GB"><head>\n' +
+  '<meta charset="utf-8">\n' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+  '<meta name="robots" content="noindex">\n' +
+  '<meta name="theme-color" content="#eceae4" media="(prefers-color-scheme: light)">\n' +
+  '<meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)">\n' +
+  '<title>Leftajar</title>\n' +
+  `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3557'/%3E%3Cpath d='M9 6h9v20H9z' fill='%23fff'/%3E%3Cpath d='M18 6l6 3v20l-6-3z' fill='%23f2b84b'/%3E%3C/svg%3E">\n` +
+  '<style>/* The pictures bring the colour. Everything round them keeps quiet, except a real fault. */\n' +
+  ':root {\n' +
+  '  color-scheme: light dark;\n' +
+  '  --ground: light-dark(#eceae4, #16181a);\n' +
+  '  --card: light-dark(#ffffff, #212427);\n' +
+  '  --well: light-dark(#dedbd3, #32373b);\n' +
+  '  --line: light-dark(#d2cec4, #3c4247);\n' +
+  '  --edge: light-dark(#827d70, #868e94);\n' +
+  '  --ink: light-dark(#1b2430, #eceff1);\n' +
+  '  --soft: light-dark(#5a5f66, #aeb5ba);\n' +
+  '  --main: light-dark(#1d3557, #f2b84b);\n' +
+  '  --on-main: light-dark(#ffffff, #1b1505);\n' +
+  '  --fault: light-dark(#fbe3dc, #4a261d);\n' +
+  '  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n' +
+  '  color: var(--ink); background: var(--ground);\n' +
+  '}\n' +
+  '* { box-sizing: border-box; margin: 0; }\n' +
+  '[hidden] { display: none !important; }\n' +
+  'body { min-height: 100dvh; -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }\n' +
+  'h1, h2, h3, h4 { line-height: 1.2; font-weight: 650; overflow-wrap: anywhere; }\n' +
+  'b { font-weight: 650; }\n' +
+  'small { font-size: .8125rem; color: var(--soft); font-weight: 400; }\n' +
+  'time { font-variant-numeric: tabular-nums; }\n' +
+  'button, .button, input { font: inherit; color: inherit; }\n' +
+  'button, .button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }\n' +
+  'button, .button {\n' +
+  '  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 600;\n' +
+  '  background: var(--well); border: 0; border-radius: 12px; min-height: 44px; min-width: 44px; padding: 8px 14px;\n' +
+  '}\n' +
+  'button.main { background: var(--main); color: var(--on-main); }\n' +
+  'button.quiet, .button { background: none; box-shadow: inset 0 0 0 1px var(--edge); }\n' +
+  'button.wide { width: 100%; min-height: 48px; }\n' +
+  'button:disabled { opacity: .4; cursor: default; }\n' +
+  ':focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }\n' +
+  '\n' +
+  'main { max-width: 1180px; margin: 0 auto; padding: 12px 12px 32px; }\n' +
+  '.banner { background: var(--main); color: var(--on-main); text-align: center; font-size: .8125rem; padding: 5px 12px; }\n' +
+  '.loading { padding: 30vh 12px; text-align: center; color: var(--soft); }\n' +
+  '.alarm { background: var(--fault); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; overflow-wrap: anywhere; }\n' +
+  '.alarm button { background: var(--card); display: flex; margin-top: 8px; }\n' +
+  '.nothing { background: var(--card); border-radius: 14px; padding: 20px 14px; text-align: center; color: var(--soft); }\n' +
+  '\n' +
+  '.sign-in { max-width: 400px; padding-top: 12vh; display: grid; gap: 14px; }\n' +
+  '.sign-in form { display: grid; gap: 14px; margin-top: 10px; }\n' +
+  '.sign-in label { display: grid; gap: 4px; font-weight: 600; }\n' +
+  '.sign-in input { width: 100%; min-height: 48px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); padding: 8px 12px; font-weight: 400; }\n' +
+  '\n' +
+  '/* Every child, now */\n' +
+  '.now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: 10px; }\n' +
+  '.card { background: var(--card); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; min-width: 0; }\n' +
+  '.card h1 { font-size: 1.25rem; }\n' +
+  '.heard { font-size: .8125rem; color: var(--soft); margin-bottom: 8px; }\n' +
+  '.heard b { display: block; font-size: 1rem; color: var(--ink); }\n' +
+  '.card .alarm { font-size: .8125rem; padding: 6px 10px; margin: 8px 0 0; font-weight: 600; }\n' +
+  '.latest { display: block; padding: 0; background: none; text-align: left; width: 100%; border-radius: 8px; }\n' +
+  '.latest > span:last-child { display: block; padding-top: 6px; }\n' +
+  '.latest b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; line-height: 1.3; overflow-wrap: anywhere; }\n' +
+  '.latest small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n' +
+  '.none { color: var(--soft); font-size: .875rem; padding: 16px 0; }\n' +
+  '\n' +
+  '.shot { display: block; position: relative; background: var(--well); overflow: hidden; border-radius: 6px; aspect-ratio: 2 / 1; }\n' +
+  '.shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; opacity: 0; }\n' +
+  '.shot img[data-state=shown] { opacity: 1; }\n' +
+  '.shot:has([data-state=shown]) { background: none; }\n' +
+  '.shot em { display: none; position: absolute; inset: 0; place-content: center; text-align: center; padding: 4px; font-size: .75rem; line-height: 1.25; font-style: normal; font-weight: 500; color: var(--ink); }\n' +
+  '.shot img[data-state=gone] + em, .shot img[data-state=failed] + em { display: grid; }\n' +
+  '\n' +
+  '/* One day */\n' +
+  '.date { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 14px; }\n' +
+  '.date h2 { font-size: 1.125rem; text-align: center; overflow-wrap: normal; flex: 1; }\n' +
+  '.date button { background: var(--card); flex: none; font-size: .9375rem; }\n' +
+  '.days { display: grid; gap: 24px; }\n' +
+  '.days[aria-busy=true] { opacity: .5; }\n' +
+  '.day { min-width: 0; }\n' +
+  '.day > h2 { font-size: 1.25rem; margin-bottom: 8px; }\n' +
+  '.day h3 { font-size: 1rem; margin: 14px 0 6px; }\n' +
+  '.rows { display: grid; gap: 8px; }\n' +
+  '.rows + button { margin-top: 8px; }\n' +
+  '.strip { background: var(--card); border-radius: 14px; padding: 10px 0 0; min-width: 0; }\n' +
+  '.strip h4 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 12px; font-variant-numeric: tabular-nums; }\n' +
+  '.sites { padding: 0 12px; font-size: .875rem; display: flex; align-items: center; gap: 16px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }\n' +
+  '.sites > * { flex: none; }\n' +
+  '.sites button { background: none; padding: 0; border-radius: 6px; font-weight: 400; gap: .3em; text-align: left; }\n' +
+  '.sites button span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--edge); }\n' +
+  '.film { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; padding: 8px 12px 10px; scrollbar-width: thin; }\n' +
+  '.group { flex: none; }\n' +
+  '/* The title is as wide as its frames and stays in view while they pass. */\n' +
+  '.page { display: grid; height: 1.25rem; font-size: .8125rem; line-height: 1.25rem; }\n' +
+  '.page b { grid-area: 1 / 1; width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n' +
+  '.frames { display: flex; gap: 4px; }\n' +
+  '.frame { display: block; width: 9rem; flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }\n' +
+  '.frame time { display: flex; justify-content: space-between; font-size: .8125rem; padding: 2px 2px 0; }\n' +
+  '.group.gap .frame { width: 5.5rem; }\n' +
+  '.empty { display: grid; place-content: center; text-align: center; height: 4.5rem; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }\n' +
+  '.break { padding: 4px 12px; font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }\n' +
+  '.key { margin-top: 14px; font-size: .875rem; }\n' +
+  '.key summary { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }\n' +
+  '.key dl { background: var(--card); border-radius: 14px; padding: 12px; }\n' +
+  '.key dt { font-weight: 650; } .key dd { margin-bottom: 8px; color: var(--soft); } .key dd:last-child { margin: 0; }\n' +
+  '\n' +
+  '.laptops { margin-top: 28px; display: grid; gap: 12px; }\n' +
+  '.laptops > h2 { font-size: 1.25rem; }\n' +
+  '.laptops > div { background: var(--card); border-radius: 14px; padding: 12px; }\n' +
+  '.laptops h3 { font-size: 1rem; margin-bottom: 6px; }\n' +
+  '.laptop { padding: 8px 0 10px; border-top: 1px solid var(--line); }\n' +
+  '.laptop h4 { font-size: .9375rem; margin-bottom: 4px; }\n' +
+  '.laptop dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: .875rem; }\n' +
+  '.laptop dt { color: var(--soft); } .laptop dd { overflow-wrap: anywhere; }\n' +
+  'main > footer { margin-top: 24px; font-size: .875rem; color: var(--soft); display: grid; gap: 12px; justify-items: start; }\n' +
+  'main > footer button { color: var(--ink); }\n' +
+  '\n' +
+  'dialog { color: var(--ink); border: 0; }\n' +
+  '.joining { margin: auto; width: min(400px, calc(100vw - 24px)); background: var(--card); border-radius: 18px; padding: 18px; }\n' +
+  '.joining[open] { display: grid; gap: 12px; }\n' +
+  '.joining h2 { font-size: 1.25rem; }\n' +
+  '.joining::backdrop { background: #000a; }\n' +
+  '.code { font: 650 2.125rem/1.3 ui-monospace, Menlo, Consolas, monospace; text-align: center; letter-spacing: .04em; background: var(--ground); border-radius: 12px; padding: 12px 4px; user-select: all; }\n' +
+  '\n' +
+  '/* One picture. Dark in both themes, so that the page in the picture is the bright thing. */\n' +
+  '.viewer { color-scheme: dark; background: #101214; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; }\n' +
+  '.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }\n' +
+  '.viewer header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 8px 8px 14px; }\n' +
+  '.viewer header b { font-size: 1.375rem; font-variant-numeric: tabular-nums; margin-right: 6px; }\n' +
+  '.viewer header span { color: var(--soft); overflow-wrap: anywhere; }\n' +
+  '.stage { container-type: size; display: grid; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; }\n' +
+  '.one { display: block; width: 100%; height: 100%; padding: 0; background: none; border-radius: 0; cursor: zoom-in; outline-offset: -3px; }\n' +
+  '.one .shot, .window .shot { aspect-ratio: auto; height: 100%; background: none; border-radius: 0; }\n' +
+  '.one img { object-fit: contain; object-position: center; }'... 202603 more characters
+
+    at leftajar-next/trial/parent/test/with-server.ts:89:10
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '<!DOCTYPE html><html lang="en-GB"><head>\n' +
+    '<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+    '<meta name="robots" content="noindex">\n' +
+    '<meta name="theme-color" content="#eceae4" media="(prefers-color-scheme: light)">\n' +
+    '<meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)">\n' +
+    '<title>Leftajar</title>\n' +
+    `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3557'/%3E%3Cpath d='M9 6h9v20H9z' fill='%23fff'/%3E%3Cpath d='M18 6l6 3v20l-6-3z' fill='%23f2b84b'/%3E%3C/svg%3E">\n` +
+    '<style>/* The pictures bring the colour. Everything round them keeps quiet, except a real fault. */\n' +
+    ':root {\n' +
+    '  color-scheme: light dark;\n' +
+    '  --ground: light-dark(#eceae4, #16181a);\n' +
+    '  --card: light-dark(#ffffff, #212427);\n' +
+    '  --well: light-dark(#dedbd3, #32373b);\n' +
+    '  --line: light-dark(#d2cec4, #3c4247);\n' +
+    '  --edge: light-dark(#827d70, #868e94);\n' +
+    '  --ink: light-dark(#1b2430, #eceff1);\n' +
+    '  --soft: light-dark(#5a5f66, #aeb5ba);\n' +
+    '  --main: light-dark(#1d3557, #f2b84b);\n' +
+    '  --on-main: light-dark(#ffffff, #1b1505);\n' +
+    '  --fault: light-dark(#fbe3dc, #4a261d);\n' +
+    '  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;\n' +
+    '  color: var(--ink); background: var(--ground);\n' +
+    '}\n' +
+    '* { box-sizing: border-box; margin: 0; }\n' +
+    '[hidden] { display: none !important; }\n' +
+    'body { min-height: 100dvh; -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }\n' +
+    'h1, h2, h3, h4 { line-height: 1.2; font-weight: 650; overflow-wrap: anywhere; }\n' +
+    'b { font-weight: 650; }\n' +
+    'small { font-size: .8125rem; color: var(--soft); font-weight: 400; }\n' +
+    'time { font-variant-numeric: tabular-nums; }\n' +
+    'button, .button, input { font: inherit; color: inherit; }\n' +
+    'button, .button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }\n' +
+    'button, .button {\n' +
+    '  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 600;\n' +
+    '  background: var(--well); border: 0; border-radius: 12px; min-height: 44px; min-width: 44px; padding: 8px 14px;\n' +
+    '}\n' +
+    'button.main { background: var(--main); color: var(--on-main); }\n' +
+    'button.quiet, .button { background: none; box-shadow: inset 0 0 0 1px var(--edge); }\n' +
+    'button.wide { width: 100%; min-height: 48px; }\n' +
+    'button:disabled { opacity: .4; cursor: default; }\n' +
+    ':focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }\n' +
+    '\n' +
+    'main { max-width: 1180px; margin: 0 auto; padding: 12px 12px 32px; }\n' +
+    '.banner { background: var(--main); color: var(--on-main); text-align: center; font-size: .8125rem; padding: 5px 12px; }\n' +
+    '.loading { padding: 30vh 12px; text-align: center; color: var(--soft); }\n' +
+    '.alarm { background: var(--fault); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; overflow-wrap: anywhere; }\n' +
+    '.alarm button { background: var(--card); display: flex; margin-top: 8px; }\n' +
+    '.nothing { background: var(--card); border-radius: 14px; padding: 20px 14px; text-align: center; color: var(--soft); }\n' +
+    '\n' +
+    '.sign-in { max-width: 400px; padding-top: 12vh; display: grid; gap: 14px; }\n' +
+    '.sign-in form { display: grid; gap: 14px; margin-top: 10px; }\n' +
+    '.sign-in label { display: grid; gap: 4px; font-weight: 600; }\n' +
+    '.sign-in input { width: 100%; min-height: 48px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); padding: 8px 12px; font-weight: 400; }\n' +
+    '\n' +
+    '/* Every child, now */\n' +
+    '.now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: 10px; }\n' +
+    '.card { background: var(--card); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; min-width: 0; }\n' +
+    '.card h1 { font-size: 1.25rem; }\n' +
+    '.heard { font-size: .8125rem; color: var(--soft); margin-bottom: 8px; }\n' +
+    '.heard b { display: block; font-size: 1rem; color: var(--ink); }\n' +
+    '.card .alarm { font-size: .8125rem; padding: 6px 10px; margin: 8px 0 0; font-weight: 600; }\n' +
+    '.latest { display: block; padding: 0; background: none; text-align: left; width: 100%; border-radius: 8px; }\n' +
+    '.latest > span:last-child { display: block; padding-top: 6px; }\n' +
+    '.latest b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; line-height: 1.3; overflow-wrap: anywhere; }\n' +
+    '.latest small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n' +
+    '.none { color: var(--soft); font-size: .875rem; padding: 16px 0; }\n' +
+    '\n' +
+    '.shot { display: block; position: relative; background: var(--well); overflow: hidden; border-radius: 6px; aspect-ratio: 2 / 1; }\n' +
+    '.shot img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; opacity: 0; }\n' +
+    '.shot img[data-state=shown] { opacity: 1; }\n' +
+    '.shot:has([data-state=shown]) { background: none; }\n' +
+    '.shot em { display: none; position: absolute; inset: 0; place-content: center; text-align: center; padding: 4px; font-size: .75rem; line-height: 1.25; font-style: normal; font-weight: 500; color: var(--ink); }\n' +
+    '.shot img[data-state=gone] + em, .shot img[data-state=failed] + em { display: grid; }\n' +
+    '\n' +
+    '/* One day */\n' +
+    '.date { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 14px; }\n' +
+    '.date h2 { font-size: 1.125rem; text-align: center; overflow-wrap: normal; flex: 1; }\n' +
+    '.date button { background: var(--card); flex: none; font-size: .9375rem; }\n' +
+    '.days { display: grid; gap: 24px; }\n' +
+    '.days[aria-busy=true] { opacity: .5; }\n' +
+    '.day { min-width: 0; }\n' +
+    '.day > h2 { font-size: 1.25rem; margin-bottom: 8px; }\n' +
+    '.day h3 { font-size: 1rem; margin: 14px 0 6px; }\n' +
+    '.rows { display: grid; gap: 8px; }\n' +
+    '.rows + button { margin-top: 8px; }\n' +
+    '.strip { background: var(--card); border-radius: 14px; padding: 10px 0 0; min-width: 0; }\n' +
+    '.strip h4 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 12px; font-variant-numeric: tabular-nums; }\n' +
+    '.sites { padding: 0 12px; font-size: .875rem; display: flex; align-items: center; gap: 16px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }\n' +
+    '.sites > * { flex: none; }\n' +
+    '.sites button { background: none; padding: 0; border-radius: 6px; font-weight: 400; gap: .3em; text-align: left; }\n' +
+    '.sites button span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--edge); }\n' +
+    '.film { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; padding: 8px 12px 10px; scrollbar-width: thin; }\n' +
+    '.group { flex: none; }\n' +
+    '/* The title is as wide as its frames and stays in view while they pass. */\n' +
+    '.page { display: grid; height: 1.25rem; font-size: .8125rem; line-height: 1.25rem; }\n' +
+    '.page b { grid-area: 1 / 1; width: 0; min-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n' +
+    '.frames { display: flex; gap: 4px; }\n' +
+    '.frame { display: block; width: 9rem; flex: none; padding: 0; background: none; border-radius: 6px; font-weight: 400; text-align: left; }\n' +
+    '.frame time { display: flex; justify-content: space-between; font-size: .8125rem; padding: 2px 2px 0; }\n' +
+    '.group.gap .frame { width: 5.5rem; }\n' +
+    '.empty { display: grid; place-content: center; text-align: center; height: 4.5rem; border-radius: 6px; font-size: .8125rem; line-height: 1.25; padding: 4px; color: var(--soft); border: 1px dashed var(--edge); }\n' +
+    '.break { padding: 4px 12px; font-size: .8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }\n' +
+    '.key { margin-top: 14px; font-size: .875rem; }\n' +
+    '.key summary { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }\n' +
+    '.key dl { background: var(--card); border-radius: 14px; padding: 12px; }\n' +
+    '.key dt { font-weight: 650; } .key dd { margin-bottom: 8px; color: var(--soft); } .key dd:last-child { margin: 0; }\n' +
+    '\n' +
+    '.laptops { margin-top: 28px; display: grid; gap: 12px; }\n' +
+    '.laptops > h2 { font-size: 1.25rem; }\n' +
+    '.laptops > div { background: var(--card); border-radius: 14px; padding: 12px; }\n' +
+    '.laptops h3 { font-size: 1rem; margin-bottom: 6px; }\n' +
+    '.laptop { padding: 8px 0 10px; border-top: 1px solid var(--line); }\n' +
+    '.laptop h4 { font-size: .9375rem; margin-bottom: 4px; }\n' +
+    '.laptop dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: .875rem; }\n' +
+    '.laptop dt { color: var(--soft); } .laptop dd { overflow-wrap: anywhere; }\n' +
+    'main > footer { margin-top: 24px; font-size: .875rem; color: var(--soft); display: grid; gap: 12px; justify-items: start; }\n' +
+    'main > footer button { color: var(--ink); }\n' +
+    '\n' +
+    'dialog { color: var(--ink); border: 0; }\n' +
+    '.joining { margin: auto; width: min(400px, calc(100vw - 24px)); background: var(--card); border-radius: 18px; padding: 18px; }\n' +
+    '.joining[open] { display: grid; gap: 12px; }\n' +
+    '.joining h2 { font-size: 1.25rem; }\n' +
+    '.joining::backdrop { background: #000a; }\n' +
+    '.code { font: 650 2.125rem/1.3 ui-monospace, Menlo, Consolas, monospace; text-align: center; letter-spacing: .04em; background: var(--ground); border-radius: 12px; padding: 12px 4px; user-select: all; }\n' +
+    '\n' +
+    '/* One picture. Dark in both themes, so that the page in the picture is the bright thing. */\n' +
+    '.viewer { color-scheme: dark; background: #101214; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; }\n' +
+    '.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; }\n' +
+    '.viewer header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 8px 8px 14px; }\n' +
+    '.viewer header b { font-size: 1.375rem; font-variant-numeric: tabular-nums; margin-right: 6px; }\n' +
+    '.viewer header span { color: var(--soft); overflow-wrap: anywhere; }\n' +
+    '.stage { container-type: size; display: grid; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; }\n' +
+    '.one { display: block; width: 100%; height: 100%; padding: 0; background: none; border-radius: 0; cursor: zoom-in; outline-offset: -3px; }\n' +
+    '.one .shot, .window .shot { aspect-ratio: auto; height: 100%; background: none; border-radius: 0; }\n' +
+    '.one img { object-fit: contain; object-position: center; }'... 202603 more characters,
+  expected: /childline|Private words/i,
+  operator: 'doesNotMatch',
+  diff: 'simple'
+}
+
+Node.js v26.8.2
+=== exit 1 minute 0
+=== extension/scripts/browser.ts minute 0
+Chromium 151.0.7922.34
+PASS  opens the setup page by itself when first installed
+PASS  joins through the setup page
+FAIL  pictures arrive a minute apart with the worker stopped between each: Error: Never happened: minute 1
+FAIL  a document with a hidden sign-in frame is pictured, with no query sent: TypeError: Cannot read properties of undefined (reading 'windows')
+FAIL  with seven windows on show, only the two that may be are pictured: Error: The worker never started
+PASS  nothing sent names a page that was left out
+FAIL  a window behind the others is not pictured: Error: The worker never started
+FAIL  a help site alone is a gap like any other: Error: page.goto: Target page, context or browser has been closed
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Target page, context or browser has been closed
+    at leftajar-next/trial/extension/scripts/browser.ts:139:14 {
+  log: []
+}
+
+Node.js v26.8.2

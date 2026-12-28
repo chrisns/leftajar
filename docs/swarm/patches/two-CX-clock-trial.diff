@@ -1,0 +1,542 @@
+diff --color -ruN -x node_modules -x dist factory/two/base/contract/src/pot.ts cxfinal/contract/src/pot.ts
+--- factory/two/base/contract/src/pot.ts	2026-12-22
++++ cxfinal/contract/src/pot.ts	2026-12-23
+@@ -1,5 +1,7 @@
+ import * as z from 'zod';
+ import type { Order } from './orders.ts';
++import { standing, type Answer, type Claim } from './claims.ts';
++import { playDay } from './times.ts';
+ import { planFor, type RulesDraft } from './rules.ts';
+ import { Id, Instant, LocalDate } from './primitives.ts';
+ 
+@@ -30,6 +32,39 @@
+ export const Used = z.object({ day: LocalDate, funSeconds: z.number().int().min(0), trustSeconds: z.number().int().min(0) });
+ export type Used = z.infer<typeof Used>;
+ 
++/**
++ * The one sum of time used: what the server answers as `Used`, from every laptop's minutes. The server, the parent's preview and a
++ * laptop's own unsent minutes all come through here. The same minute heard again counts once. One real minute costs at most
++ * 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out.
++ */
++export function addUp(
++  minutes: readonly (Counted & { deviceId: string })[], timeZone: string,
++  said: { claims: readonly (Claim & { deviceId: string })[]; answers: readonly Answer[] } = { claims: [], answers: [] },
++): Used[] {
++  const once = new Map<string, Counted & { deviceId: string }>();
++  for (const m of minutes) {
++    const key = [m.deviceId, Date.parse(m.at), m.as].join(' ');
++    if ((once.get(key)?.seconds ?? 0) < m.seconds) once.set(key, m);
++  }
++  const byMinute = new Map<number, { fun: number; trust: number }>();
++  for (const m of once.values()) {
++    if (m.as === 'school') continue;
++    const word = standing(said.claims, said.answers, m.deviceId, m.at);
++    if (word?.says === 'school' && word.by !== null) continue;
++    const sum = byMinute.get(Date.parse(m.at)) ?? { fun: 0, trust: 0 };
++    sum[m.as] += m.seconds;
++    byMinute.set(Date.parse(m.at), sum);
++  }
++  const days = new Map<string, Used>();
++  for (const [at, { fun, trust }] of byMinute) {
++    const day = playDay(new Date(at).toISOString(), timeZone);
++    const used = days.get(day) ?? { day, funSeconds: 0, trustSeconds: 0 };
++    const funSeconds = Math.min(60, fun);
++    days.set(day, { day, funSeconds: used.funSeconds + funSeconds, trustSeconds: used.trustSeconds + Math.min(60 - funSeconds, trust) });
++  }
++  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
++}
++
+ export type Pot = { day: string; funSeconds: number; funLeft: number; trustSeconds: number; trustLeft: number };
+ /** The one sum. The laptop, the server and both pages use it, so they cannot tell different stories. */
+ export function pot(rules: RulesDraft, day: string, orders: readonly Order[], used: Used | null): Pot {
+@@ -39,5 +74,6 @@
+   const funSeconds = Math.max(0, planFor(rules, day).funMinutes + moved) * 60;
+   const trustSeconds = rules.trustMinutes * 60;
+   const spent = used?.day === day ? used : { funSeconds: 0, trustSeconds: 0 };
+-  return { day, funSeconds, funLeft: Math.max(0, funSeconds - spent.funSeconds), trustSeconds, trustLeft: Math.max(0, trustSeconds - spent.trustSeconds) };
++  const over = rules.unlistedAfter === 'uses-fun' ? Math.max(0, spent.trustSeconds - trustSeconds) : 0;
++  return { day, funSeconds, funLeft: Math.max(0, funSeconds - spent.funSeconds - over), trustSeconds, trustLeft: Math.max(0, trustSeconds - spent.trustSeconds) };
+ }
+diff --color -ruN -x node_modules -x dist factory/two/base/contract/src/rules.ts cxfinal/contract/src/rules.ts
+--- factory/two/base/contract/src/rules.ts	2026-12-22
++++ cxfinal/contract/src/rules.ts	2026-12-23
+@@ -59,6 +59,8 @@
+   trustMinutes: minutes,
+   /** For school, once those are gone: still free, or fun time that a parent can give back? Just finding out always becomes fun. */
+   schoolPastTrust: z.enum(['stays-free', 'uses-fun']),
++  /** The rule for a page on no list once the day's free minutes are gone. Absent: the two buttons, as before. */
++  unlistedAfter: z.enum(['uses-fun', 'stays-free']).optional(),
+   /** May a parent's answer take minutes from another day? If not, answers only give back. */
+   mayTakeMinutes: z.boolean(),
+   /** Say how long is left at these many minutes. */
+diff --color -ruN -x node_modules -x dist factory/two/base/cx.log cxfinal/cx.log
+--- factory/two/base/cx.log	1970-01-01
++++ cxfinal/cx.log	2026-12-23
+@@ -0,0 +1,44 @@
++
++ RUN  v5.1.2 /tmp/cxfinal
++
++ ✓ extension/test/enforce/cx.test.ts > both listed 754ms
++stdout | extension/test/enforce/cx.test.ts > only lessonsite listed (report)
++ONE LISTED true {"fun":2700}
++
++stdout | extension/test/enforce/cx.test.ts > only lessonsite listed (report)
++ONE LISTED false {"fun":2700}
++
++ ✓ extension/test/enforce/cx.test.ts > only lessonsite listed (report) 946ms
++ ✓ extension/test/enforce/cx.test.ts > a game beside the lesson 919ms
++stdout | extension/test/enforce/cx.test.ts > cover words today over an unlisted page (report)
++COVER {"title":"Today's fun time is used up","body":"Homework still works, and never uses fun time.","ask":"time","buttons":["for-school"],"fault":false}
++
++ ✓ extension/test/enforce/cx.test.ts > cover words today over an unlisted page (report) 0ms
++ ✓ rules/test/cx.test.ts > worked example > A: 20 of the set races cost fun, game shuts 17:45, one tap at 17:35 makes it 18:05 214ms
++stdout | rules/test/cx.test.ts > worked example > today with nothing pressed
++TODAY {"shut":"tableracers.example 16:55","uses":{"doodle.example":{"fun":45},"tableracers.example":{"fun":15,"shut":5},"games.example":{"shut":110}},"left":0}
++
++ ✓ rules/test/cx.test.ts > worked example > B: nothing to give back, 18:05 at once 67ms
++ ✓ rules/test/cx.test.ts > worked example > today with nothing pressed 44ms
++stdout | rules/test/cx.test.ts > A and B > today a press does change it
++TODAY press 0 30 60
++
++ ✓ rules/test/cx.test.ts > A and B > A: a press never changes the clock while there are minutes 48ms
++ ✓ rules/test/cx.test.ts > A and B > B: a press never changes the clock while there are minutes 48ms
++ ✓ rules/test/cx.test.ts > A and B > today a press does change it 33ms
++stdout | rules/test/cx.test.ts > warnings: a game takes both, then an unlisted page opens with two and a half minutes left
++WARN today 600 180 null
++WARN A 600 180 null
++
++ ✓ rules/test/cx.test.ts > A and B > A: when fun ends, covered with one button; one press opens it free; a listed game stays shut 2ms
++ ✓ rules/test/cx.test.ts > A and B > B: when fun ends, covered with one button; one press opens it free; a listed game stays shut 1ms
++ ✓ rules/test/cx.test.ts > A and B > A: one deadline over free and fun together, none once pressed. B: the closing time 1ms
++ ✓ rules/test/cx.test.ts > A and B > A: 20 set minutes before, in the middle of or after 45 of doodles are worth 20 83ms
++ ✓ rules/test/cx.test.ts > A and B > a set video on a listed Fun site comes back 5ms
++ ✓ rules/test/cx.test.ts > warnings: a game takes both, then an unlisted page opens with two and a half minutes left 2ms
++ ✓ rules/test/cx.test.ts > an old laptop reads the new field and drops it 1ms
++
++ Test Files  2 passed (2)
++      Tests  17 passed (17)
++   Duration  3.62s (tests 93%, import 5%, transform 2%)
++
+diff --color -ruN -x node_modules -x dist factory/two/base/extension/test/enforce/cx.test.ts cxfinal/extension/test/enforce/cx.test.ts
+--- factory/two/base/extension/test/enforce/cx.test.ts	1970-01-01
++++ cxfinal/extension/test/enforce/cx.test.ts	2026-12-23
+@@ -0,0 +1,17 @@
++import { expect, test } from 'vitest';
++import { coverFor } from '../../src/enforce/cover-words.ts';
++import { juniper, Laptop, cloudgame, told, leaving } from './laptop.ts';
++const lessonsite = 'https://lessonsite.example/lesson', call = 'https://call.example/wc/1';
++const left = { left: 0, top: 0, width: 640, height: 800 }, right = { left: 640, top: 0, width: 640, height: 800 };
++async function lesson(kinds: ('lessonsite' | 'call')[], frontIsCall: boolean, beside = call) {
++  const sites = [...juniper.sites, ...kinds.map((k) => ({ domain: k + '.example', path: null, kind: 'school' as const }))];
++  const l = new Laptop({ rules: [{ ...juniper, sites }] });
++  const open = [() => l.chrome.open(lessonsite, {}, left), () => l.chrome.open(beside, { playing: true }, right)];
++  (frontIsCall ? open : open.reverse()).forEach((o) => o());
++  await l.boot(); await l.pass(45 * 60);
++  return l.counted;
++}
++test('both listed', async () => { for (const f of [true, false]) expect(await lesson(['lessonsite', 'call'], f)).toEqual({ school: 2700 }); });
++test('only lessonsite listed (report)', async () => { for (const f of [true, false]) console.log('ONE LISTED', f, JSON.stringify(await lesson(['lessonsite'], f))); });
++test('a game beside the lesson', async () => { for (const f of [true, false]) expect((await lesson(['lessonsite', 'call'], f, cloudgame)).fun).toBe(2700); });
++test('cover words today over an unlisted page (report)', () => console.log('COVER', JSON.stringify(coverFor('no-time-left', ['for-school']))));
+diff --color -ruN -x node_modules -x dist factory/two/base/parent/src/judge.ts cxfinal/parent/src/judge.ts
+--- factory/two/base/parent/src/judge.ts	2026-12-22
++++ cxfinal/parent/src/judge.ts	2026-12-23
+@@ -1,5 +1,5 @@
+ import {
+-  addDays, coversHelp, playDay, pot, standing, whatIsWrongWithCorrection, within, whatIsWrongWith,
++  addDays, addUp, coversHelp, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
+   type Answer, type AnswerInput, type Correction, type CorrectionInput, type Counted, type DayNotes, type RulesDraft,
+ } from '@leftajar/contract';
+ import type { Held } from './fun.ts';
+@@ -25,14 +25,7 @@
+ 
+ /** Free minutes come back if a parent has called them school. One real minute counts once, however many laptops. */
+ function trustSeconds(notes: Notes, answers: readonly Answer[], day: string, timeZone: string): number {
+-  const byMinute = new Map<string, number>();
+-  for (const m of notes.counted) {
+-    if (m.as !== 'trust' || playDay(m.at, timeZone) !== day) continue;
+-    const stands = standing(notes.claims, answers, m.deviceId, m.at);
+-    if (stands?.says === 'school' && stands.by !== null) continue;
+-    byMinute.set(m.at, Math.min(60, (byMinute.get(m.at) ?? 0) + m.seconds));
+-  }
+-  return [...byMinute.values()].reduce((sum, s) => sum + s, 0);
++  return addUp(notes.counted, timeZone, { claims: notes.claims, answers }).find((u) => u.day === day)?.trustSeconds ?? 0;
+ }
+ 
+ export type Change = { funLeft: number; trustLeft: number };
+diff --color -ruN -x node_modules -x dist factory/two/base/parent/test/sums.test.ts cxfinal/parent/test/sums.test.ts
+--- factory/two/base/parent/test/sums.test.ts	1970-01-01
++++ cxfinal/parent/test/sums.test.ts	2026-12-23
+@@ -0,0 +1,48 @@
++import { pot, readable, type Counted } from '@leftajar/contract';
++import { usedNow } from '@leftajar/rules';
++import { expect, test } from 'vitest';
++import { at, checking, counts, ready, start } from '../../server/test/control/helpers.ts';
++import { heldBy } from '../src/fun.ts';
++import { outcomeOf } from '../src/judge.ts';
++
++// One set of cases through everything that adds up time used: the server, the parent's preview of "for school", and a laptop.
++type Minute = [laptop: 'blue' | 'green', clock: string, as: Counted['as'], seconds: number];
++/** A parent says school for green's minute at 16:00. Seconds of fun and free time used, before and after. */
++const cases: { name: string; minutes: Minute[]; before: [number, number]; after: [number, number] }[] = [
++  { name: 'one laptop on free time', minutes: [['green', '16:00', 'trust', 60], ['green', '16:10', 'trust', 60]], before: [0, 120], after: [0, 60] },
++  { name: 'play, then free time, in one minute of one laptop', minutes: [['green', '16:00', 'fun', 40], ['green', '16:00', 'trust', 20]], before: [40, 20], after: [40, 0] },
++  {
++    name: 'one laptop playing and another on free time in one minute',
++    minutes: [['blue', '16:00', 'fun', 40], ['green', '16:00', 'trust', 40], ['green', '16:10', 'trust', 60]], before: [40, 80], after: [40, 60],
++  },
++  { name: 'two laptops on free time in one minute', minutes: [['blue', '16:00', 'trust', 60], ['green', '16:00', 'trust', 60]], before: [0, 60], after: [0, 60] },
++];
++
++test.each(cases)('$name: the server, the preview and the laptop agree', async ({ minutes, before, after }) => {
++  const { alex, blue, laptop, control } = await ready();
++  const laptops = { blue, green: await laptop('juniper') };
++  for (const name of ['blue', 'green'] as const) {
++    const mine = minutes.filter(([who]) => who === name).flatMap(([, clock, as, seconds]) => counts(at(clock), 1, as, { seconds }));
++    if (mine.length > 0) await laptops[name].call('sendCounted', { minutes: mine });
++  }
++  const serverSays = async () => (await blue.call('checkIn', checking())).used.at(-1)!;
++  const sums = (fun: number, trust: number) => ({ day: '2026-12-08', funSeconds: fun, trustSeconds: trust });
++  expect(await serverSays()).toEqual(sums(...before));
++
++  const span = { deviceId: laptops.green.deviceId, from: at('16:00'), to: at('16:01') };
++  const child = await control();
++  const rules = child.rules[0]!;
++  const notes = await alex.call('notes', { childId: 'juniper', localDate: null });
++  const preview = outcomeOf({ says: 'school', move: 0, span, notes, held: heldBy(child), rules, by: 'Alex', at: new Date(start).toISOString() });
++  await alex.call('answer', { id: 'answer-1', childId: 'juniper', ...span, says: 'school' });
++  const said = await serverSays();
++  expect(said).toEqual(sums(...after));
++  const shown = pot(rules, child.day, readable(child.orders.map((o) => o.order)), said);
++  expect(preview.after).toEqual({ funLeft: shown.funLeft, trustLeft: shown.trustLeft });
++
++  // A laptop only ever adds up its own minutes, before a parent has said anything.
++  if (minutes.every(([who]) => who === 'green')) {
++    const unsent = minutes.flatMap(([, clock, as, seconds]) => counts(at(clock), 1, as, { seconds }));
++    expect(usedNow(start, rules.timeZone, [], [], unsent)).toEqual(sums(...before));
++  }
++});
+diff --color -ruN -x node_modules -x dist factory/two/base/rules/src/case.ts cxfinal/rules/src/case.ts
+--- factory/two/base/rules/src/case.ts	2026-12-22
++++ cxfinal/rules/src/case.ts	2026-12-23
+@@ -12,11 +12,11 @@
+ 
+ const atHome = (kind: SiteKind): boolean => kind === 'school' || kind === 'neutral';
+ /** What a child may say about each kind. */
+-export const buttonsFor = (kind: SiteKind): Button[] => (kind === 'either' ? ['for-school', 'finding-out'] : kind === 'play' ? ['for-school'] : []);
++export const buttonsFor = (kind: SiteKind, rules: RulesDraft): Button[] => (kind === 'either' ? (rules.unlistedAfter ? ['for-school'] : ['for-school', 'finding-out']) : kind === 'play' ? ['for-school'] : []);
+ 
+ /** The button in force, if it means anything on this kind of page. A video needs a claim for that very video. */
+-export function buttonOf(kind: SiteKind, claim: Claim | null, at: number): Button | null {
+-  if (!claim || !buttonsFor(kind).includes(claim.button) || (kind === 'play' && claim.page === null)) return null;
++export function buttonOf(kind: SiteKind, claim: Claim | null, at: number, rules: RulesDraft): Button | null {
++  if (!claim || !buttonsFor(kind, rules).includes(claim.button) || (kind === 'play' && claim.page === null)) return null;
+   return claim.finishedAt !== null && ms(claim.finishedAt) <= at ? null : claim.button;
+ }
+ 
+@@ -60,20 +60,31 @@
+     return longer || (plan.funOpens <= clock && clock < plan.funCloses) ? 'open' : 'fun-closed';
+   }
+ 
++  /** THE decision for a page nobody has judged. A press changes no price: it matters only where the page would shut. */
++  function undecided(hours: 'open' | 'stopped' | 'fun-closed', money: Pot, pressed: boolean, say: (shut: WhyShut | null, spends?: Spends) => State): State {
++    const paid = rules.unlistedAfter === 'stays-free' || money.trustLeft + money.funLeft > 0;
++    if (hours === 'open' && paid) return say(null, 'trust');
++    return pressed ? { ...say(null), homework: true } : say(hours === 'open' ? 'no-time-left' : hours);
++  }
++  /** Seconds until what this page takes from is gone. */
++  const lasts = ({ spends, pot: money }: State): number => (spends === 'fun' ? money.funLeft : spends === 'free' ? Infinity
++    : money.trustLeft || (rules.unlistedAfter === 'uses-fun' ? money.funLeft : rules.unlistedAfter ? Infinity : 0));
++
+   function at(moment: number, used: Used | null, said: Button | null): State {
+     const kind = kindAt(moment);
+     const money = pot(rules, dayAt(moment, timeZone), each, used);
+     const hours = hoursAt(moment);
+-    const forSchool = said === 'for-school' && buttonsFor(kind).includes(said);
+-    const findingOut = said === 'finding-out' && buttonsFor(kind).includes(said);
++    const forSchool = said === 'for-school' && buttonsFor(kind, rules).includes(said);
++    const findingOut = said === 'finding-out' && buttonsFor(kind, rules).includes(said);
+     const staysFree = forSchool && rules.schoolPastTrust === 'stays-free';
+-    const homework = atHome(kind) || staysFree;
++    const homework = atHome(kind) || (staysFree && !(kind === 'either' && rules.unlistedAfter));
+     const say = (shut: WhyShut | null, spends: Spends = 'free'): State => ({ kind, shut, spends, homework, pot: money });
+ 
+     if (kind === 'closed') return say('closed');
+     if (hours === 'laptop-closed') return say(hours);
+     if (kind === 'ask') return say('ask');
+     if (atHome(kind)) return say(null);
++    if (kind === 'either' && rules.unlistedAfter) return undecided(hours, money, forSchool, say);
+     if (forSchool && money.trustLeft > 0) return say(null, 'trust'); // whatever the hours are for fun
+     if (staysFree) return say(null);
+     if (hours !== 'open') return say(hours);
+@@ -104,7 +115,7 @@
+     const ahead = edges(from);
+     const end = ahead.at(-1)!;
+     while (now < end) {
+-      const left = state.spends === 'fun' ? state.pot.funLeft : state.spends === 'trust' ? state.pot.trustLeft : Infinity;
++      const left = lasts(state);
+       const next = Math.min(ahead.find((m) => m > now)!, now + Math.max(1, Math.round(left * 1000)));
+       if (state.spends === 'fun') fun += (next - now) / 1000;
+       if (state.spends === 'trust') trust += (next - now) / 1000;
+@@ -122,13 +133,13 @@
+   /** When trust time runs out and fun time starts to go, on a page that stays open. null: it does not. */
+   function trustEnds(from: number, used: Used | null, said: Button | null): number | null {
+     const state = at(from, used, said);
+-    if (state.spends !== 'trust' || state.homework) return null;
++    if (state.spends !== 'trust' || state.homework || state.pot.trustLeft === 0 || rules.unlistedAfter === 'stays-free') return null;
+     const end = from + state.pot.trustLeft * 1000;
+     const stop = nextStop(from, used, said);
+     return stop && stop.at <= end ? null : end;
+   }
+ 
+-  return { at, kindAt, hoursAt, edges, nextStop, trustEnds };
++  return { at, kindAt, hoursAt, edges, nextStop, trustEnds, lasts };
+ }
+ export type Case = ReturnType<typeof openCase>;
+ 
+@@ -137,5 +148,5 @@
+   if (!question.rules) return null;
+   const now = ms(question.now);
+   const house = openCase({ ...question, rules: question.rules });
+-  return { house, now, said: buttonOf(house.kindAt(now), question.claim, now) };
++  return { house, now, said: buttonOf(house.kindAt(now), question.claim, now, question.rules) };
+ }
+diff --color -ruN -x node_modules -x dist factory/two/base/rules/src/decide.ts cxfinal/rules/src/decide.ts
+--- factory/two/base/rules/src/decide.ts	2026-12-22
++++ cxfinal/rules/src/decide.ts	2026-12-23
+@@ -20,12 +20,12 @@
+   const state = house.at(now, question.used, said);
+   const { funLeft, trustLeft } = state.pot;
+   const stop = state.homework ? null : house.nextStop(now, question.used, said);
+-  const runsOut = state.spends === 'fun' ? funLeft : state.spends === 'trust' ? trustLeft : Infinity;
++  const runsOut = house.lasts(state);
+   return {
+     site: state.kind, shut: state.shut, uses: usesOf(url, state),
+     deadline: stop && iso(stop.at),
+     // On a shut page, only a button that would open it.
+-    buttons: buttonsFor(state.kind).filter((button) => !state.shut || house.at(now, question.used, button).shut === null),
++    buttons: buttonsFor(state.kind, question.rules!).filter((button) => !state.shut || house.at(now, question.used, button).shut === null),
+     funLeft, trustLeft,
+     askAgainAt: iso(Math.min(house.edges(now)[0]!, now + runsOut * 1000)),
+   };
+diff --color -ruN -x node_modules -x dist factory/two/base/rules/src/index.ts cxfinal/rules/src/index.ts
+--- factory/two/base/rules/src/index.ts	2026-12-22
++++ cxfinal/rules/src/index.ts	2026-12-23
+@@ -3,5 +3,5 @@
+ export { opensAt, roomForFun, stopsAt } from './outlook.ts';
+ export { warn, type Told, type WarnedOf, type Warning } from './warn.ts';
+ export { heard, look, timeOf, type Clock, type Reading } from './clock.ts';
+-export { addUp, finished, longestGapMs, notAfter, note, usedNow, type Note } from './minutes.ts';
++export { finished, longestGapMs, notAfter, note, usedNow, type Note } from './minutes.ts';
+ export { orderFrom, whereItLands, type Landing } from './correct.ts';
+diff --color -ruN -x node_modules -x dist factory/two/base/rules/src/minutes.ts cxfinal/rules/src/minutes.ts
+--- factory/two/base/rules/src/minutes.ts	2026-12-22
++++ cxfinal/rules/src/minutes.ts	2026-12-23
+@@ -1,4 +1,4 @@
+-import { playDay, standing, type Answer, type Claim, type Counted, type Used } from '@leftajar/contract';
++import { addUp, playDay, type Counted, type Used } from '@leftajar/contract';
+ import { iso, MINUTE, ms, startOfMinute } from './moments.ts';
+ 
+ /** Time noted on this laptop and not yet sent. Like Counted, in milliseconds, so that many short looks lose nothing. */
+@@ -52,41 +52,6 @@
+     free -= MINUTE;
+   }
+   return [...early, ...late.map((m) => ({ ...m, at: moved.get(ms(m.at))! }))];
+-}
+-
+-type FromLaptop = { deviceId: string };
+-/**
+- * What the server answers as `Used`, from every laptop's minutes. The same minute heard again counts once. One real minute costs
+- * at most 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out.
+- */
+-export function addUp(
+-  minutes: readonly (Counted & FromLaptop)[], timeZone: string,
+-  said: { claims: readonly (Claim & FromLaptop)[]; answers: readonly Answer[] } = { claims: [], answers: [] },
+-): Used[] {
+-  const once = new Map<string, Counted & FromLaptop>();
+-  for (const m of minutes) {
+-    const key = [m.deviceId, ms(m.at), m.as].join(' ');
+-    if ((once.get(key)?.seconds ?? 0) < m.seconds) once.set(key, m);
+-  }
+-  const byMinute = new Map<number, { fun: number; trust: number }>();
+-  for (const m of once.values()) {
+-    if (m.as === 'school') continue;
+-    if (m.as === 'trust') {
+-      const word = standing(said.claims, said.answers, m.deviceId, m.at);
+-      if (word?.says === 'school' && word.by !== null) continue;
+-    }
+-    const sum = byMinute.get(ms(m.at)) ?? { fun: 0, trust: 0 };
+-    sum[m.as] += m.seconds;
+-    byMinute.set(ms(m.at), sum);
+-  }
+-  const days = new Map<string, Used>();
+-  for (const [at, { fun, trust }] of byMinute) {
+-    const day = playDay(iso(at), timeZone);
+-    const used = days.get(day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+-    const funSeconds = Math.min(60, fun);
+-    days.set(day, { day, funSeconds: used.funSeconds + funSeconds, trustSeconds: used.trustSeconds + Math.min(60 - funSeconds, trust) });
+-  }
+-  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
+ }
+ 
+ /**
+diff --color -ruN -x node_modules -x dist factory/two/base/rules/test/cx.test.ts cxfinal/rules/test/cx.test.ts
+--- factory/two/base/rules/test/cx.test.ts	1970-01-01
++++ cxfinal/rules/test/cx.test.ts	2026-12-23
+@@ -0,0 +1,77 @@
++import { addUp, playDay, pot, type Answer, type Button, type Claim, type Counted, type Order, type RulesDraft, Rules } from '@leftajar/contract';
++import { exampleRules } from '@leftajar/contract/example';
++import { describe, expect, test } from 'vitest';
++import { decide, stopsAt, warn, type Told } from '../src/index.ts';
++const old = exampleRules.juniper; const day = '2026-12-08'; const min = 60_000;
++const T = (t: string) => day + 'T' + t + ':00Z';
++const none = 'https://tableracers.example/go', doodle = 'https://doodle.example/', game = 'https://games.example/play';
++const claim = (button: Button | null): Claim | null => button && ({ id: 'k', button, from: T('00:00'), to: T('23:59'), pressedAt: T('15:30'), finishedAt: null, words: null, page: null });
++type Run = [url: string, from: string, minutes: number];
++type Here = Counted & { deviceId: string };
++let n = 0;
++const back = (from: string, minutes: number, by = 'Alex', at = '17:35'): Answer => ({ id: 'n' + ++n, childId: 'child-1', deviceId: 'a', from: T(from), to: new Date(Date.parse(T(from)) + minutes * min).toISOString(), says: 'school', by, at: T(at) });
++/** Minute by minute through decide(), addUp() and pot(). An answer counts from the moment it is given. */
++function evening(rules: RulesDraft, runs: Run[], pressed: Button | null = null, answers: Answer[] = [], orders: Order[] = []) {
++  const counted: Here[] = []; const shut: string[] = []; const uses: Record<string, Record<string, number>> = {};
++  const used = (at: number) => addUp(counted, rules.timeZone, { claims: [], answers: answers.filter((a) => Date.parse(a.at) <= at) }).find((u) => u.day === day) ?? null;
++  for (const [url, from, minutes] of runs) for (let i = 0; i < minutes; i++) {
++    const at = Date.parse(T(from)) + i * min;
++    const v = decide({ rules: rules as never, now: new Date(at).toISOString(), url, orders, used: used(at), claim: claim(pressed) });
++    const as = v.shut ? 'shut' : v.uses ?? 'none'; const host = new URL(url).host;
++    (uses[host] ??= {})[as] = (uses[host]![as] ?? 0) + 1;
++    if (v.shut) { shut.push(host + ' ' + new Date(at).toISOString().slice(11, 16)); continue; }
++    if (v.uses) counted.push({ at: new Date(at).toISOString(), as: v.uses, seconds: 60, claimId: null, deviceId: 'a' });
++  }
++  return { shut: shut[0] ?? null, uses, left: pot(rules, day, orders, used(Infinity)).funLeft / 60 };
++}
++const A = { ...old, unlistedAfter: 'uses-fun' as const, trustMinutes: 45 };
++const B = { ...old, unlistedAfter: 'stays-free' as const, trustMinutes: 45 };
++const runs: Run[] = [[doodle, '15:45', 45], [none, '16:40', 20], [game, '17:05', 110]];
++describe('worked example', () => {
++  test('A: 20 of the set races cost fun, game shuts 17:45, one tap at 17:35 makes it 18:05', () => {
++    const a = evening(A, runs);
++    expect(a.uses['tableracers.example']).toEqual({ trust: 20 });
++    expect(a.shut).toBe('games.example 17:45');
++    expect(evening(A, runs, null, [back('16:40', 20)]).shut).toBe('games.example 18:05');
++    expect(evening(A, runs, null, [back('16:40', 20), back('16:40', 20, 'Sam')]).shut).toBe('games.example 18:05');
++  });
++  test('B: nothing to give back, 18:05 at once', () => expect(evening(B, runs).shut).toBe('games.example 18:05'));
++  test('today with nothing pressed', () => { const t = evening(old, runs); console.log('TODAY', JSON.stringify(t)); });
++});
++describe('A and B', () => {
++  test.each([['A', A], ['B', B]] as const)('%s: a press never changes the clock while there are minutes', (_, r) => {
++    const x: Run[] = [[none, '15:45', 60], [game, '16:50', 20], [doodle, '17:15', 10]];
++    expect(evening(r, x)).toEqual(evening(r, x, 'for-school'));
++  });
++  test('today a press does change it', () => { const x: Run[] = [[none, '15:45', 60]]; console.log('TODAY press', evening(old, x).left, evening(old, x, 'finding-out').left, evening(old, x, 'for-school').left); });
++  test.each([['A', A], ['B', B]] as const)('%s: when fun ends, covered with one button; one press opens it free; a listed game stays shut', (_, r) => {
++    const gone = { day, funSeconds: 3600, trustSeconds: 45 * 60 };
++    const stop: Order = { id: 's', by: 'Alex', at: T('16:00'), what: { kind: 'stop-fun', from: T('16:00'), to: T('20:00') } };
++    const cases = [[T('19:00'), [], null, 'fun-closed'], [T('16:30'), [stop], null, 'stopped'], [T('15:00'), [], null, 'fun-closed'], ...(r === A ? [[T('17:00'), [], gone, 'no-time-left']] : [])] as [string, Order[], typeof gone | null, string][];
++    for (const [now, orders, used, why] of cases) {
++      const q = { rules: r as Rules, now, url: none, orders, used };
++      expect(decide({ ...q, claim: null })).toMatchObject({ shut: why, buttons: ['for-school'] });
++      expect(decide({ ...q, claim: claim('for-school') })).toMatchObject({ shut: null, uses: 'school', deadline: null });
++      expect(decide({ ...q, url: game, claim: claim('for-school') }).shut).toBe(why);
++    }
++  });
++  test('A: one deadline over free and fun together, none once pressed. B: the closing time', () => {
++    const q = { now: T('16:00'), url: none, orders: [], used: { day, funSeconds: 40 * 60, trustSeconds: 25 * 60 } };
++    expect(stopsAt({ ...q, rules: A as Rules, claim: null })?.at).toBe('2026-12-08T16:40:00.000Z');
++    expect(stopsAt({ ...q, rules: A as Rules, claim: claim('for-school') })).toBeNull();
++    expect(stopsAt({ ...q, rules: B as Rules, claim: null })?.at).toBe('2026-12-08T19:00:00.000Z');
++  });
++  test('A: 20 set minutes before, in the middle of or after 45 of doodles are worth 20', () => {
++    for (const [r, from] of [[[[none, '16:00', 20], [doodle, '16:20', 45]], '16:00'], [[[doodle, '16:00', 20], [none, '16:20', 20], [doodle, '16:40', 25]], '16:20'], [[[doodle, '16:00', 45], [none, '16:45', 20]], '16:45']] as [Run[], string][])
++      expect([evening(A, r).left, evening(A, r, null, [back(from, 20)]).left]).toEqual([40, 60]);
++  });
++  test('a set video on a listed Fun site comes back', () => expect([evening(A, [[game, '16:00', 10]]).left, evening(A, [[game, '16:00', 10]], null, [back('16:00', 10)]).left]).toEqual([50, 60]));
++});
++test('warnings: a game takes both, then an unlisted page opens with two and a half minutes left', () => {
++  for (const r of [old, A]) {
++    const ask = (url: string, funUsed: number, told: Told | null) => warn({ rules: r as Rules, now: T('17:00'), url, orders: [], used: { day, funSeconds: funUsed, trustSeconds: r === A ? 45 * 60 : 0 }, claim: null }, told);
++    const one = ask(game, 3600 - 600, null); const two = ask(game, 3600 - 180, one.told); const three = ask(none, 3600 - 150, two.told);
++    console.log('WARN', r === A ? 'A' : 'today', one.say?.secondsLeft, two.say?.secondsLeft, three.say);
++  }
++});
++test('an old laptop reads the new field and drops it', () => { expect(Rules.parse({ ...old, unlistedAfter: 'uses-fun', somethingNew: 1 })).not.toHaveProperty('somethingNew'); });
+diff --color -ruN -x node_modules -x dist factory/two/base/rules/test/evening.test.ts cxfinal/rules/test/evening.test.ts
+--- factory/two/base/rules/test/evening.test.ts	2026-12-22
++++ cxfinal/rules/test/evening.test.ts	2026-12-23
+@@ -1,8 +1,8 @@
+-import { Counted, Order, playDay, type Answer, type Claim, type Rules, type Used } from '@leftajar/contract';
++import { addUp, Counted, Order, playDay, type Answer, type Claim, type Rules, type Used } from '@leftajar/contract';
+ import { exampleRules } from '@leftajar/contract/example';
+ import { describe, expect, test } from 'vitest';
+ import {
+-  addUp, decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
++  decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
+ } from '../src/index.ts';
+ import { randomFrom } from './random.ts';
+ 
+diff --color -ruN -x node_modules -x dist factory/two/base/server/src/control/used.ts cxfinal/server/src/control/used.ts
+--- factory/two/base/server/src/control/used.ts	2026-12-22
++++ cxfinal/server/src/control/used.ts	2026-12-23
+@@ -1,6 +1,6 @@
+-import { addDays, playDay, standing, type Answer, type Counted, type Used } from '@leftajar/contract';
++import { addDays, addUp, playDay, type Counted, type Used } from '@leftajar/contract';
+ import { answersBetween } from './answers.ts';
+-import { countedBetween, type CountedHere } from './counted.ts';
++import { countedBetween } from './counted.ts';
+ import { endOfDay, type ControlCore } from './shared.ts';
+ 
+ /** Every day these minutes fall on, those we did not keep as well: the laptop may only drop a minute when its day is in the reply. */
+@@ -11,22 +11,7 @@
+ export function usedOn(core: ControlCore, childId: string, day: string): Used {
+   const { timeZone } = core.household;
+   const [from, to] = [endOfDay(addDays(day, -1), timeZone), endOfDay(day, timeZone)];
+-  return { day, ...addUp(countedBetween(core, childId, from, to), answersBetween(core, childId, from, to)) };
+-}
+-/** One real minute costs at most 60 seconds over every laptop, fun first. Trust time that a parent has called school costs nothing. */
+-export function addUp(counted: readonly CountedHere[], answers: readonly Answer[]): Omit<Used, 'day'> {
+-  const minutes = new Map<string, { fun: number; trust: number }>();
+-  for (const { at, as, seconds, deviceId } of counted) {
+-    if (as === 'school' || (as === 'trust' && standing([], answers, deviceId, at)?.says === 'school')) continue;
+-    const minute = minutes.get(at) ?? { fun: 0, trust: 0 };
+-    minute[as] += seconds;
+-    minutes.set(at, minute);
+-  }
+-  let [funSeconds, trustSeconds] = [0, 0];
+-  for (const { fun, trust } of minutes.values()) {
+-    const charged = Math.min(60, fun);
+-    funSeconds += charged;
+-    trustSeconds += Math.min(60 - charged, trust);
+-  }
+-  return { funSeconds, trustSeconds };
++  const sums = addUp(countedBetween(core, childId, from, to), timeZone, { claims: [], answers: answersBetween(core, childId, from, to) });
++  // A child's button is never taken as a parent's word, so no claims are needed here.
++  return sums.find((u) => u.day === day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+ }
+diff --color -ruN -x node_modules -x dist factory/two/base/server/test/control/minutes.test.ts cxfinal/server/test/control/minutes.test.ts
+--- factory/two/base/server/test/control/minutes.test.ts	2026-12-22
++++ cxfinal/server/test/control/minutes.test.ts	2026-12-23
+@@ -1,6 +1,5 @@
+-import { pot, readable, type CorrectionInput } from '@leftajar/contract';
++import { addUp, pot, readable, type CorrectionInput } from '@leftajar/contract';
+ import { expect, test } from 'vitest';
+-import { addUp } from '../../src/control/used.ts';
+ import { at, checking, claim, counts, day, drafts, failsAs, minute, ready, start } from './helpers.ts';
+ 
+ const used = (fun: number, trust = 0, on = '2026-12-08') => ({ day: on, funSeconds: fun * 60, trustSeconds: trust * 60 });
+@@ -26,8 +25,8 @@
+   expect(await green.call('sendCounted', { minutes: counts(at('16:05'), 10, 'fun') })).toEqual({ used: [used(15)] });
+   expect((await blue.call('checkIn', checking())).used.at(-1)).toEqual(used(15));
+   const row = (deviceId: string, as: 'fun' | 'trust' | 'school', seconds: number) => ({ deviceId, at: at('16:00'), as, seconds, claimId: null });
+-  expect(addUp([row('a', 'fun', 40), row('b', 'trust', 40)], [])).toEqual({ funSeconds: 40, trustSeconds: 20 });
+-  expect(addUp([row('a', 'fun', 60), row('b', 'trust', 60), row('b', 'school', 60)], [])).toEqual({ funSeconds: 60, trustSeconds: 0 });
++  expect(addUp([row('a', 'fun', 40), row('b', 'trust', 40)], 'Europe/London')).toEqual([{ day: '2026-12-08', funSeconds: 40, trustSeconds: 20 }]);
++  expect(addUp([row('a', 'fun', 60), row('b', 'trust', 60), row('b', 'school', 60)], 'Europe/London')).toEqual([{ day: '2026-12-08', funSeconds: 60, trustSeconds: 0 }]);
+ });
+ 
+ test('the day of play turns at 04:00, and every day sent is in the reply, even one too old or too new to keep', async () => {
+diff --color -ruN -x node_modules -x dist factory/two/base/sim.json cxfinal/sim.json
+--- factory/two/base/sim.json	1970-01-01
++++ cxfinal/sim.json	2026-12-23
+@@ -0,0 +1 @@
++[{"set":"all","yt":"unlisted","fun":60,"N":0,"evs":160,"q1":159,"q3":154,"qSchool":119,"schoolLost":1577,"lostEvs":121,"most":36,"back":4700,"schoolBeforeShut":1,"shutEvs":1,"otherFree":0,"other":3135,"weeksMax":5,"weekMid":5},{"set":"all","yt":"unlisted","fun":60,"N":15,"evs":160,"q1":132,"q3":129,"qSchool":102,"schoolLost":1232,"lostEvs":105,"most":29,"back":2501,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1306,"other":3135,"weeksMax":5,"weekMid":4},{"set":"all","yt":"unlisted","fun":60,"N":30,"evs":160,"q1":76,"q3":65,"qSchool":52,"schoolLost":505,"lostEvs":60,"most":24,"back":811,"schoolBeforeShut":0,"shutEvs":0,"otherFree":2509,"other":3135,"weeksMax":5,"weekMid":2},{"set":"all","yt":"unlisted","fun":60,"N":45,"evs":160,"q1":19,"q3":13,"qSchool":11,"schoolLost":99,"lostEvs":16,"most":17,"back":157,"schoolBeforeShut":0,"shutEvs":0,"otherFree":3009,"other":3135,"weeksMax":3,"weekMid":0},{"set":"all","yt":"unlisted","fun":60,"N":60,"evs":160,"q1":3,"q3":2,"qSchool":2,"schoolLost":24,"lostEvs":3,"most":12,"back":36,"schoolBeforeShut":0,"shutEvs":0,"otherFree":3100,"other":3135,"weeksMax":1,"weekMid":0},{"set":"all","yt":"unlisted","fun":60,"N":999,"evs":160,"q1":0,"q3":0,"qSchool":0,"schoolLost":0,"lostEvs":0,"most":0,"back":0,"schoolBeforeShut":0,"shutEvs":0,"otherFree":3135,"other":3135,"weeksMax":0,"weekMid":0},{"set":"all","yt":"unlisted","fun":30,"N":0,"evs":160,"q1":159,"q3":154,"qSchool":101,"schoolLost":1096,"lostEvs":103,"most":30,"back":3925,"schoolBeforeShut":185,"shutEvs":33,"otherFree":0,"other":3135,"weeksMax":5,"weekMid":5},{"set":"all","yt":"unlisted","fun":30,"N":15,"evs":160,"q1":132,"q3":129,"qSchool":99,"schoolLost":1142,"lostEvs":102,"most":29,"back":2353,"schoolBeforeShut":31,"shutEvs":7,"otherFree":1306,"other":3135,"weeksMax":5,"weekMid":4},{"set":"all","yt":"unlisted","fun":30,"N":30,"evs":160,"q1":76,"q3":65,"qSchool":51,"schoolLost":481,"lostEvs":59,"most":22,"back":775,"schoolBeforeShut":1,"shutEvs":1,"otherFree":2509,"other":3135,"weeksMax":5,"weekMid":2},{"set":"all","yt":"unlisted","fun":30,"N":45,"evs":160,"q1":19,"q3":13,"qSchool":11,"schoolLost":90,"lostEvs":16,"most":17,"back":148,"schoolBeforeShut":0,"shutEvs":0,"otherFree":3009,"other":3135,"weeksMax":3,"weekMid":0},{"set":"all","yt":"unlisted","fun":30,"N":60,"evs":160,"q1":3,"q3":2,"qSchool":2,"schoolLost":24,"lostEvs":3,"most":12,"back":36,"schoolBeforeShut":0,"shutEvs":0,"otherFree":3100,"other":3135,"weeksMax":1,"weekMid":0},{"set":"all","yt":"unlisted","fun":30,"N":999,"evs":160,"q1":0,"q3":0,"qSchool":0,"schoolLost":0,"lostEvs":0,"most":0,"back":0,"schoolBeforeShut":0,"shutEvs":0,"otherFree":3135,"other":3135,"weeksMax":0,"weekMid":0},{"set":"all","yt":"play","fun":60,"N":0,"evs":160,"q1":152,"q3":141,"qSchool":109,"schoolLost":1577,"lostEvs":121,"most":36,"back":3387,"schoolBeforeShut":1,"shutEvs":1,"otherFree":0,"other":2191,"weeksMax":5,"weekMid":5},{"set":"all","yt":"play","fun":60,"N":15,"evs":160,"q1":98,"q3":94,"qSchool":73,"schoolLost":1194,"lostEvs":102,"most":29,"back":1507,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1130,"other":2191,"weeksMax":5,"weekMid":3},{"set":"all","yt":"play","fun":60,"N":30,"evs":160,"q1":45,"q3":34,"qSchool":27,"schoolLost":667,"lostEvs":74,"most":29,"back":408,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1882,"other":2191,"weeksMax":4,"weekMid":1},{"set":"all","yt":"play","fun":60,"N":45,"evs":160,"q1":9,"q3":7,"qSchool":7,"schoolLost":440,"lostEvs":55,"most":29,"back":59,"schoolBeforeShut":0,"shutEvs":0,"otherFree":2151,"other":2191,"weeksMax":2,"weekMid":0},{"set":"all","yt":"play","fun":60,"N":60,"evs":160,"q1":1,"q3":0,"qSchool":0,"schoolLost":383,"lostEvs":48,"most":29,"back":2,"schoolBeforeShut":0,"shutEvs":0,"otherFree":2190,"other":2191,"weeksMax":0,"weekMid":0},{"set":"all","yt":"play","fun":60,"N":999,"evs":160,"q1":0,"q3":0,"qSchool":0,"schoolLost":381,"lostEvs":47,"most":29,"back":0,"schoolBeforeShut":0,"shutEvs":0,"otherFree":2191,"other":2191,"weeksMax":0,"weekMid":0},{"set":"all","yt":"play","fun":30,"N":0,"evs":160,"q1":151,"q3":140,"qSchool":92,"schoolLost":1096,"lostEvs":103,"most":30,"back":2796,"schoolBeforeShut":185,"shutEvs":33,"otherFree":0,"other":2191,"weeksMax":5,"weekMid":5},{"set":"all","yt":"play","fun":30,"N":15,"evs":160,"q1":98,"q3":94,"qSchool":72,"schoolLost":1083,"lostEvs":99,"most":29,"back":1408,"schoolBeforeShut":47,"shutEvs":12,"otherFree":1130,"other":2191,"weeksMax":5,"weekMid":3},{"set":"all","yt":"play","fun":30,"N":30,"evs":160,"q1":45,"q3":34,"qSchool":27,"schoolLost":623,"lostEvs":72,"most":28,"back":396,"schoolBeforeShut":23,"shutEvs":7,"otherFree":1882,"other":2191,"weeksMax":4,"weekMid":1},{"set":"all","yt":"play","fun":30,"N":45,"evs":160,"q1":9,"q3":7,"qSchool":7,"schoolLost":408,"lostEvs":53,"most":28,"back":59,"schoolBeforeShut":22,"shutEvs":6,"otherFree":2151,"other":2191,"weeksMax":2,"weekMid":0},{"set":"all","yt":"play","fun":30,"N":60,"evs":160,"q1":1,"q3":0,"qSchool":0,"schoolLost":351,"lostEvs":46,"most":28,"back":2,"schoolBeforeShut":22,"shutEvs":6,"otherFree":2190,"other":2191,"weeksMax":0,"weekMid":0},{"set":"all","yt":"play","fun":30,"N":999,"evs":160,"q1":0,"q3":0,"qSchool":0,"schoolLost":349,"lostEvs":45,"most":28,"back":0,"schoolBeforeShut":22,"shutEvs":6,"otherFree":2191,"other":2191,"weeksMax":0,"weekMid":0},{"set":"even","yt":"unlisted","fun":60,"N":0,"evs":80,"q1":79,"q3":75,"qSchool":57,"schoolLost":725,"lostEvs":59,"most":34,"back":2265,"schoolBeforeShut":1,"shutEvs":1,"otherFree":0,"other":1552,"weeksMax":5,"weekMid":5},{"set":"even","yt":"unlisted","fun":60,"N":15,"evs":80,"q1":62,"q3":61,"qSchool":48,"schoolLost":580,"lostEvs":49,"most":27,"back":1212,"schoolBeforeShut":0,"shutEvs":0,"otherFree":620,"other":1552,"weeksMax":5,"weekMid":4},{"set":"even","yt":"unlisted","fun":60,"N":30,"evs":80,"q1":37,"q3":32,"qSchool":25,"schoolLost":266,"lostEvs":29,"most":24,"back":410,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1229,"other":1552,"weeksMax":4,"weekMid":2},{"set":"even","yt":"unlisted","fun":60,"N":45,"evs":80,"q1":9,"q3":5,"qSchool":5,"schoolLost":51,"lostEvs":9,"most":17,"back":80,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1482,"other":1552,"weeksMax":2,"weekMid":0},{"set":"even","yt":"unlisted","fun":60,"N":60,"evs":80,"q1":2,"q3":1,"qSchool":1,"schoolLost":14,"lostEvs":2,"most":12,"back":26,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1527,"other":1552,"weeksMax":1,"weekMid":0},{"set":"even","yt":"unlisted","fun":60,"N":999,"evs":80,"q1":0,"q3":0,"qSchool":0,"schoolLost":0,"lostEvs":0,"most":0,"back":0,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1552,"other":1552,"weeksMax":0,"weekMid":0},{"set":"even","yt":"unlisted","fun":30,"N":0,"evs":80,"q1":79,"q3":75,"qSchool":48,"schoolLost":473,"lostEvs":50,"most":30,"back":1881,"schoolBeforeShut":87,"shutEvs":14,"otherFree":0,"other":1552,"weeksMax":5,"weekMid":5},{"set":"even","yt":"unlisted","fun":30,"N":15,"evs":80,"q1":62,"q3":61,"qSchool":46,"schoolLost":538,"lostEvs":47,"most":26,"back":1141,"schoolBeforeShut":10,"shutEvs":4,"otherFree":620,"other":1552,"weeksMax":5,"weekMid":4},{"set":"even","yt":"unlisted","fun":30,"N":30,"evs":80,"q1":37,"q3":32,"qSchool":24,"schoolLost":252,"lostEvs":28,"most":22,"back":384,"schoolBeforeShut":1,"shutEvs":1,"otherFree":1229,"other":1552,"weeksMax":4,"weekMid":2},{"set":"even","yt":"unlisted","fun":30,"N":45,"evs":80,"q1":9,"q3":5,"qSchool":5,"schoolLost":42,"lostEvs":9,"most":17,"back":71,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1482,"other":1552,"weeksMax":2,"weekMid":0},{"set":"even","yt":"unlisted","fun":30,"N":60,"evs":80,"q1":2,"q3":1,"qSchool":1,"schoolLost":14,"lostEvs":2,"most":12,"back":26,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1527,"other":1552,"weeksMax":1,"weekMid":0},{"set":"even","yt":"unlisted","fun":30,"N":999,"evs":80,"q1":0,"q3":0,"qSchool":0,"schoolLost":0,"lostEvs":0,"most":0,"back":0,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1552,"other":1552,"weeksMax":0,"weekMid":0},{"set":"even","yt":"play","fun":60,"N":0,"evs":80,"q1":75,"q3":67,"qSchool":52,"schoolLost":725,"lostEvs":59,"most":34,"back":1576,"schoolBeforeShut":1,"shutEvs":1,"otherFree":0,"other":1024,"weeksMax":5,"weekMid":5},{"set":"even","yt":"play","fun":60,"N":15,"evs":80,"q1":44,"q3":43,"qSchool":33,"schoolLost":556,"lostEvs":48,"most":27,"back":688,"schoolBeforeShut":0,"shutEvs":0,"otherFree":529,"other":1024,"weeksMax":5,"weekMid":3},{"set":"even","yt":"play","fun":60,"N":30,"evs":80,"q1":20,"q3":16,"qSchool":13,"schoolLost":316,"lostEvs":37,"most":24,"back":175,"schoolBeforeShut":0,"shutEvs":0,"otherFree":895,"other":1024,"weeksMax":2,"weekMid":1},{"set":"even","yt":"play","fun":60,"N":45,"evs":80,"q1":3,"q3":3,"qSchool":3,"schoolLost":200,"lostEvs":27,"most":23,"back":27,"schoolBeforeShut":0,"shutEvs":0,"otherFree":998,"other":1024,"weeksMax":2,"weekMid":0},{"set":"even","yt":"play","fun":60,"N":60,"evs":80,"q1":1,"q3":0,"qSchool":0,"schoolLost":175,"lostEvs":25,"most":23,"back":2,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1023,"other":1024,"weeksMax":0,"weekMid":0},{"set":"even","yt":"play","fun":60,"N":999,"evs":80,"q1":0,"q3":0,"qSchool":0,"schoolLost":173,"lostEvs":24,"most":23,"back":0,"schoolBeforeShut":0,"shutEvs":0,"otherFree":1024,"other":1024,"weeksMax":0,"weekMid":0},{"set":"even","yt":"play","fun":30,"N":0,"evs":80,"q1":75,"q3":66,"qSchool":43,"schoolLost":473,"lostEvs":50,"most":30,"back":1308,"schoolBeforeShut":87,"shutEvs":14,"otherFree":0,"other":1024,"weeksMax":5,"weekMid":5},{"set":"even","yt":"play","fun":30,"N":15,"evs":80,"q1":44,"q3":43,"qSchool":33,"schoolLost":508,"lostEvs":47,"most":26,"back":657,"schoolBeforeShut":16,"shutEvs":5,"otherFree":529,"other":1024,"weeksMax":5,"weekMid":3},{"set":"even","yt":"play","fun":30,"N":30,"evs":80,"q1":20,"q3":16,"qSchool":13,"schoolLost":297,"lostEvs":36,"most":23,"back":173,"schoolBeforeShut":13,"shutEvs":3,"otherFree":895,"other":1024,"weeksMax":2,"weekMid":1},{"set":"even","yt":"play","fun":30,"N":45,"evs":80,"q1":3,"q3":3,"qSchool":3,"schoolLost":183,"lostEvs":26,"most":23,"back":27,"schoolBeforeShut":12,"shutEvs":2,"otherFree":998,"other":1024,"weeksMax":2,"weekMid":0},{"set":"even","yt":"play","fun":30,"N":60,"evs":80,"q1":1,"q3":0,"qSchool":0,"schoolLost":158,"lostEvs":24,"most":23,"back":2,"schoolBeforeShut":12,"shutEvs":2,"otherFree":1023,"other":1024,"weeksMax":0,"weekMid":0},{"set":"even","yt":"play","fun":30,"N":999,"evs":80,"q1":0,"q3":0,"qSchool":0,"schoolLost":156,"lostEvs":23,"most":23,"back":0,"schoolBeforeShut":12,"shutEvs":2,"otherFree":1024,"other":1024,"weeksMax":0,"weekMid":0}]

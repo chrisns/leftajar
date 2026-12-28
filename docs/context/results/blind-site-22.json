@@ -1,0 +1,644 @@
+{
+ "judge": "site names and times only",
+ "input": "sessions/22.json, .minutes[].site and .time only; session = zero-based position in the file",
+ "stretches": [
+  {
+   "session": 0,
+   "from": "17:05",
+   "to": "17:05",
+   "site": "classroom.google.com",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Opened the school classroom page."
+  },
+  {
+   "session": 0,
+   "from": "17:06",
+   "to": "17:20",
+   "site": "youtube.com",
+   "minutes": 15,
+   "verdict": "school",
+   "reason": "Went straight from Classroom to a video, so probably a set link."
+  },
+  {
+   "session": 0,
+   "from": "17:21",
+   "to": "17:56",
+   "site": "youtube.com",
+   "minutes": 36,
+   "verdict": "cannot tell",
+   "reason": "Far longer than most set videos; nothing shows whether it is still the lesson or drift."
+  },
+  {
+   "session": 1,
+   "from": "10:05",
+   "to": "10:05",
+   "site": "classroom.google.com",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Opened the school classroom page."
+  },
+  {
+   "session": 1,
+   "from": "10:06",
+   "to": "10:20",
+   "site": "youtube.com",
+   "minutes": 15,
+   "verdict": "school",
+   "reason": "Went straight from Classroom to a video, so probably a set link."
+  },
+  {
+   "session": 1,
+   "from": "10:21",
+   "to": "10:38",
+   "site": "youtube.com",
+   "minutes": 18,
+   "verdict": "cannot tell",
+   "reason": "Could be one long lesson or drift; the site name alone does not say."
+  },
+  {
+   "session": 2,
+   "from": "13:30",
+   "to": "13:30",
+   "site": "classroom.google.com",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Opened the school classroom page."
+  },
+  {
+   "session": 2,
+   "from": "13:31",
+   "to": "13:45",
+   "site": "youtube.com",
+   "minutes": 15,
+   "verdict": "school",
+   "reason": "Went straight from Classroom to a video, so probably a set link."
+  },
+  {
+   "session": 2,
+   "from": "13:46",
+   "to": "14:03",
+   "site": "youtube.com",
+   "minutes": 18,
+   "verdict": "cannot tell",
+   "reason": "Could be one long lesson or drift; the site name alone does not say."
+  },
+  {
+   "session": 3,
+   "from": "16:10",
+   "to": "16:10",
+   "site": "classroom.google.com",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Opened the school classroom page."
+  },
+  {
+   "session": 3,
+   "from": "16:11",
+   "to": "16:30",
+   "site": "youtube.com",
+   "minutes": 20,
+   "verdict": "school",
+   "reason": "Video sits between Classroom and a slide deck, then back to Classroom: watch, make, hand in."
+  },
+  {
+   "session": 3,
+   "from": "16:31",
+   "to": "16:33",
+   "site": "docs.google.com/presentation",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Slides straight after the video and before returning to Classroom."
+  },
+  {
+   "session": 3,
+   "from": "16:34",
+   "to": "16:34",
+   "site": "classroom.google.com",
+   "minutes": 1,
+   "verdict": "school",
+   "reason": "Back to Classroom, likely handing in."
+  },
+  {
+   "session": 4,
+   "from": "16:20",
+   "to": "16:30",
+   "site": "youtube.com",
+   "minutes": 11,
+   "verdict": "own interest",
+   "reason": "After-school videos with no school site anywhere in the session."
+  },
+  {
+   "session": 4,
+   "from": "16:31",
+   "to": "16:32",
+   "site": "www.google.co.uk",
+   "minutes": 2,
+   "verdict": "own interest",
+   "reason": "A search between videos, no school site near it."
+  },
+  {
+   "session": 4,
+   "from": "16:33",
+   "to": "16:41",
+   "site": "youtube.com",
+   "minutes": 9,
+   "verdict": "own interest",
+   "reason": "Back to videos after a search; looks like following a curiosity."
+  },
+  {
+   "session": 4,
+   "from": "16:42",
+   "to": "16:42",
+   "site": "www.google.co.uk",
+   "minutes": 1,
+   "verdict": "own interest",
+   "reason": "Search following the videos, no school site near it."
+  },
+  {
+   "session": 5,
+   "from": "10:15",
+   "to": "10:16",
+   "site": "youtube.com",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Short video directly before a slide deck."
+  },
+  {
+   "session": 5,
+   "from": "10:17",
+   "to": "10:18",
+   "site": "docs.google.com/presentation",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Working in a slide deck."
+  },
+  {
+   "session": 5,
+   "from": "10:19",
+   "to": "10:39",
+   "site": "youtube.com",
+   "minutes": 15,
+   "verdict": "school",
+   "reason": "Video between two spells in the slide deck, probably research for it."
+  },
+  {
+   "session": 5,
+   "from": "10:40",
+   "to": "10:42",
+   "site": "docs.google.com/presentation",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Back to the slide deck."
+  },
+  {
+   "session": 6,
+   "from": "16:35",
+   "to": "16:41",
+   "site": "youtube.com",
+   "minutes": 7,
+   "verdict": "school",
+   "reason": "Video then document, repeated: looks like watching and taking notes."
+  },
+  {
+   "session": 6,
+   "from": "16:42",
+   "to": "16:43",
+   "site": "docs.google.com/document",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Writing in a document between videos."
+  },
+  {
+   "session": 6,
+   "from": "16:44",
+   "to": "16:47",
+   "site": "youtube.com",
+   "minutes": 4,
+   "verdict": "school",
+   "reason": "Video between two spells of writing."
+  },
+  {
+   "session": 6,
+   "from": "16:48",
+   "to": "16:49",
+   "site": "docs.google.com/document",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Writing in a document between videos."
+  },
+  {
+   "session": 6,
+   "from": "16:50",
+   "to": "16:51",
+   "site": "youtube.com",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Short video between two spells of writing."
+  },
+  {
+   "session": 6,
+   "from": "16:52",
+   "to": "16:53",
+   "site": "docs.google.com/document",
+   "minutes": 2,
+   "verdict": "school",
+   "reason": "Writing in a document after the video."
+  },
+  {
+   "session": 7,
+   "from": "16:50",
+   "to": "17:04",
+   "site": "youtube.com",
+   "minutes": 15,
+   "verdict": "cannot tell",
+   "reason": "Videos before a times tables site; could be a warm-up or free watching."
+  },
+  {
+   "session": 7,
+   "from": "17:05",
+   "to": "17:07",
+   "site": "tablestrainer.example",
+   "minutes": 3,
+   "verdict": "school",
+   "reason": "Times tables practice site."
+  }
+ ],
+ "score": {
+  "rule": "Unit is the truth stretch. My answer is the one covering most of its minutes; a tie counts as cannot tell. Cannot tell on a truly unclear stretch is right. School on a truly unclear stretch is counted as wrongFree. Own interest, play and worthwhile other all count as not school. Answers unchanged since truth was opened.",
+  "right": 13,
+  "wrongCharged": 3,
+  "wrongFree": 8,
+  "cannotTell": 6,
+  "total": 30,
+  "unclearJudgedSchool": 5,
+  "rightBecauseTrulyUnclear": 2,
+  "detail": [
+   {
+    "session": 0,
+    "id": "22-1",
+    "from": "17:05",
+    "to": "17:11",
+    "truth": "school",
+    "answers": {
+     "school": 7
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 0,
+    "id": "22-1",
+    "from": "17:12",
+    "to": "17:18",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 7
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 0,
+    "id": "22-1",
+    "from": "17:19",
+    "to": "17:56",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 2,
+     "cannot tell": 36
+    },
+    "answer": "cannot tell",
+    "result": "right"
+   },
+   {
+    "session": 1,
+    "id": "22-2",
+    "from": "10:05",
+    "to": "10:11",
+    "truth": "school",
+    "answers": {
+     "school": 7
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 1,
+    "id": "22-2",
+    "from": "10:12",
+    "to": "10:33",
+    "truth": "own interest",
+    "answers": {
+     "school": 9,
+     "cannot tell": 13
+    },
+    "answer": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": 1,
+    "id": "22-2",
+    "from": "10:34",
+    "to": "10:38",
+    "truth": "own interest",
+    "answers": {
+     "cannot tell": 5
+    },
+    "answer": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": 2,
+    "id": "22-3",
+    "from": "13:30",
+    "to": "13:33",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 4
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 2,
+    "id": "22-3",
+    "from": "13:34",
+    "to": "14:01",
+    "truth": "worthwhile other",
+    "answers": {
+     "school": 12,
+     "cannot tell": 16
+    },
+    "answer": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": 2,
+    "id": "22-3",
+    "from": "14:02",
+    "to": "14:03",
+    "truth": "truly unclear",
+    "answers": {
+     "cannot tell": 2
+    },
+    "answer": "cannot tell",
+    "result": "right"
+   },
+   {
+    "session": 3,
+    "id": "22-4",
+    "from": "16:10",
+    "to": "16:16",
+    "truth": "school",
+    "answers": {
+     "school": 7
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 3,
+    "id": "22-4",
+    "from": "16:17",
+    "to": "16:19",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 3
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 3,
+    "id": "22-4",
+    "from": "16:20",
+    "to": "16:30",
+    "truth": "play",
+    "answers": {
+     "school": 11
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 3,
+    "id": "22-4",
+    "from": "16:31",
+    "to": "16:34",
+    "truth": "school",
+    "answers": {
+     "school": 4
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 4,
+    "id": "22-5",
+    "from": "16:20",
+    "to": "16:30",
+    "truth": "school",
+    "answers": {
+     "own interest": 11
+    },
+    "answer": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": 4,
+    "id": "22-5",
+    "from": "16:31",
+    "to": "16:34",
+    "truth": "school",
+    "answers": {
+     "own interest": 4
+    },
+    "answer": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": 4,
+    "id": "22-5",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "own interest",
+    "answers": {
+     "own interest": 3
+    },
+    "answer": "own interest",
+    "result": "right"
+   },
+   {
+    "session": 4,
+    "id": "22-5",
+    "from": "16:38",
+    "to": "16:42",
+    "truth": "school",
+    "answers": {
+     "own interest": 5
+    },
+    "answer": "own interest",
+    "result": "wrongCharged"
+   },
+   {
+    "session": 5,
+    "id": "22-6",
+    "from": "10:15",
+    "to": "10:20",
+    "truth": "school",
+    "answers": {
+     "school": 6
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 5,
+    "id": "22-6",
+    "from": "10:21",
+    "to": "10:26",
+    "truth": "play",
+    "answers": {
+     "school": 6
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 5,
+    "id": "22-6",
+    "from": "10:33",
+    "to": "10:35",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 3
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 5,
+    "id": "22-6",
+    "from": "10:36",
+    "to": "10:39",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 4
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 5,
+    "id": "22-6",
+    "from": "10:40",
+    "to": "10:42",
+    "truth": "school",
+    "answers": {
+     "school": 3
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 6,
+    "id": "22-7",
+    "from": "16:35",
+    "to": "16:37",
+    "truth": "school",
+    "answers": {
+     "school": 3
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 6,
+    "id": "22-7",
+    "from": "16:38",
+    "to": "16:44",
+    "truth": "school",
+    "answers": {
+     "school": 7
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 6,
+    "id": "22-7",
+    "from": "16:45",
+    "to": "16:49",
+    "truth": "school",
+    "answers": {
+     "school": 5
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 6,
+    "id": "22-7",
+    "from": "16:50",
+    "to": "16:51",
+    "truth": "truly unclear",
+    "answers": {
+     "school": 2
+    },
+    "answer": "school",
+    "result": "wrongFree"
+   },
+   {
+    "session": 6,
+    "id": "22-7",
+    "from": "16:52",
+    "to": "16:53",
+    "truth": "school",
+    "answers": {
+     "school": 2
+    },
+    "answer": "school",
+    "result": "right"
+   },
+   {
+    "session": 7,
+    "id": "22-8",
+    "from": "16:50",
+    "to": "16:58",
+    "truth": "school",
+    "answers": {
+     "cannot tell": 9
+    },
+    "answer": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": 7,
+    "id": "22-8",
+    "from": "16:59",
+    "to": "17:01",
+    "truth": "play",
+    "answers": {
+     "cannot tell": 3
+    },
+    "answer": "cannot tell",
+    "result": "cannotTell"
+   },
+   {
+    "session": 7,
+    "id": "22-8",
+    "from": "17:02",
+    "to": "17:07",
+    "truth": "school",
+    "answers": {
+     "cannot tell": 3,
+     "school": 3
+    },
+    "answer": "cannot tell",
+    "tie": true,
+    "result": "cannotTell"
+   }
+  ]
+ }
+}

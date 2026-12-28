@@ -1,0 +1,51 @@
+--- a/find/scripts/browser.ts
++++ b/find/scripts/browser.ts
+@@ -61,6 +61,19 @@
+   const folded = (await copied('folded')).comments;
+   check('folded replies are cut short, and left folded', folded.state === 'read' && folded.cutShort && await tab.locator('.docos-showrepliesbutton-container').count() === 1, folded);
+ 
++  const exactly = async (name: string, what: string, messages: [string, string | null, string, string][], cutShort = false): Promise<void> => {
++    const got = (await copied(name)).comments;
++    const want = { state: 'read', messages: messages.map(([kind, author, timeShown, text]) => ({ kind, author, timeShown, text })), cutShort };
++    check(what, JSON.stringify(got) === JSON.stringify(want), got);
++  };
++  await exactly('panel-open', 'comments and replies in the side panel, with names and times', [
++    ['comment', 'Linden Example', '4:12 PM Today', 'nobody wants you in our group'], ['reply', 'Nell Example', '4:13 PM Today', 'stop it'],
++    ['comment', 'Wren Example', '4:14 PM Today', 'you are so slow'], ['reply', 'Kit Example', '4:15 PM Today', 'no they are not']]);
++  await exactly('panel-no-name', 'a panel post with no name is not given the next one\'s', [
++    ['comment', null, '4:14 PM Today', 'you are so slow'], ['reply', 'Kit Example', '4:15 PM Today', 'no they are not']], true);
++  await exactly('margin-and-panel', 'a thread in the margin and the side panel is listed once', [
++    ['comment', 'Linden Example', '4:12 PM Today', 'your drawing is babyish'], ['reply', 'Nell Example', '4:13 PM Today', 'i like it']]);
++
+   await open(doc('typing').url, docsPages['typing']!);
+   await tab.locator('[contenteditable]').first().click();
+   await tab.keyboard.type(' and more');
+--- a/find/test/docs-pages.ts
++++ b/find/test/docs-pages.ts
+@@ -21,3 +21,26 @@
+   folded: page(button + '<div class="docos-docoview docos-anchoreddocoview">' + post('Linden Example', '4:12 PM Today', 'one') + '<div class="docos-showrepliesbutton-container">Show 3 replies</div></div>'),
+   typing: page(button + '<div class="docos-docoview docos-anchoreddocoview">' + post('Linden Example', '4:12 PM Today', 'one') + '<div class="docos-input"><div class="docos-replyview-body" contenteditable="true">' + half + '</div></div></div>'),
+ };
++
++// The side panel. These carry only the panel's own class names, so losing one of them cannot be covered by a margin name.
++// Invented like the rest: where each name sits in a real panel is a guess.
++type In = 'streamdocoview' | 'streamreplyview';
++const part = (view: In, what: string, text: string): string => '<div class="docos-' + view + '-' + what + '">' + text + '</div>';
++const said = (view: In, author: string, time: string, text: string): string =>
++  (author ? part(view, 'author', author) : '') + part(view, 'timestamp', time) + part(view, 'body', text);
++const inPost = (name: 'streamrootreplyview' | 'streamreplyview', author: string, time: string, text: string): string =>
++  '<div class="docos-' + name + '">' + said('streamreplyview', author, time, text) + '</div>';
++const panelThread = (inner: string): string => '<div class="docos-docoview docos-streamdocoview">' + inner + '</div>';
++const panel = (...threads: string[]): string => '<div class="docos-activity-sidebar">' + threads.join('') + '</div>';
++
++// One thread with its first words straight in it, one with them in a post of their own.
++docsPages['panel-open'] = page(button + panel(
++  panelThread(said('streamdocoview', 'Linden Example', '4:12 PM Today', 'nobody wants you in our group') + inPost('streamreplyview', 'Nell Example', '4:13 PM Today', 'stop it')),
++  panelThread(inPost('streamrootreplyview', 'Wren Example', '4:14 PM Today', 'you are so slow') + inPost('streamreplyview', 'Kit Example', '4:15 PM Today', 'no they are not'))));
++// The first post shows no name. The name under it is somebody else's.
++docsPages['panel-no-name'] = page(button + panel(
++  panelThread(inPost('streamrootreplyview', '', '4:14 PM Today', 'you are so slow') + inPost('streamreplyview', 'Kit Example', '4:15 PM Today', 'no they are not'))));
++// The same thread in the margin and in the side panel at once.
++docsPages['margin-and-panel'] = page(button
++  + thread(post('Linden Example', '4:12 PM Today', 'your drawing is babyish'), post('Nell Example', '4:13 PM Today', 'i like it'))
++  + panel(panelThread(inPost('streamrootreplyview', 'Linden Example', '4:12 PM Today', 'your drawing is babyish') + inPost('streamreplyview', 'Nell Example', '4:13 PM Today', 'i like it'))));

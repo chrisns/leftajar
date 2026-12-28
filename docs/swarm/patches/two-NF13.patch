@@ -1,0 +1,65 @@
+diff --color -ruN -x node_modules -x dist base/find/src/search.ts NF13/find/src/search.ts
+--- base/find/src/search.ts	2026-12-22
++++ NF13/find/src/search.ts	2026-12-23
+@@ -7,6 +7,16 @@
+ export type FoundLine = { pictureId: string; localDate: string; foundIn: 'page-name' | 'message' | 'picture'; line: string };
+ export const mostFound = 100;
+ 
++/** A long line is cut round the first word found, not at its start, or the part shown may not hold it. Who wrote a message stays. */
++function excerpt(text: string, wanted: readonly string[], who: string): string {
++  if (who.length + text.length <= 300) return who + text;
++  const lead = who && short(who.trimEnd(), 60) + ' ';
++  const at = [...text.matchAll(/[\p{L}\p{M}\p{N}\p{S}\p{Cf}@!'‘’]+/gu)].find((m) => plainWords(m[0]).some((h) => wanted.some((w) => h.startsWith(w))))?.index ?? 0;
++  const room = 300 - lead.length;
++  const from = Math.max(0, Math.min(at - 100, text.length - room + 3));
++  return lead + short((from > 0 ? '...' : '') + text.slice(from), room);
++}
++
+ /**
+  * Lines with every word asked for, in page names, messages and words read from pictures. A word matches from its start, so
+  * "volcan" finds "volcanoes". Each line is given once for each page and day. It reads through everything: a week is a few megabytes.
+@@ -25,18 +35,19 @@
+   for (const { day, pages, pictures } of days) for (const sight of momentsOf(day, pages).flatMap((m) => m.sights)) {
+     const seen = pictures.get(sight.pictureId);
+     if (seen?.state !== 'read') notRead += 1;
+-    const lines: [FoundLine['foundIn'], string][] = [
++    const lines: [FoundLine['foundIn'], string, string?][] = [
+       ['page-name', sight.page.title],
+-      ...copied(sight).map((m): ['message', string] => ['message', (m.author ? m.author + ': ' : '') + m.text]),
++      ...copied(sight).map((m): ['message', string, string] => ['message', m.text, m.author ? m.author + ': ' : '']),
+       ...(seen?.state === 'read' ? seen.lines : []).map((l): ['picture', string] => ['picture', l.text]),
+     ];
+-    for (const [foundIn, line] of lines) {
++    for (const [foundIn, text, who = ''] of lines) {
++      const line = who + text;
+       const has = plainWords(line);
+       if (!wanted.every((w) => has.some((h) => h.startsWith(w))) || namesHelp(line)) continue;
+       const key = JSON.stringify([day.localDate, pageKey(sight.page), has.join(' ')]);
+       if (done.has(key)) continue;
+       done.add(key);
+-      found.push({ pictureId: sight.pictureId, localDate: day.localDate, foundIn, line: short(line.trim()) });
++      found.push({ pictureId: sight.pictureId, localDate: day.localDate, foundIn, line: excerpt(text.trim(), wanted, who) });
+     }
+   }
+   return { found: found.slice(0, mostFound), more: found.length > mostFound, notRead };
+diff --color -ruN -x node_modules -x dist base/find/test/find.test.ts NF13/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF13/find/test/find.test.ts	2026-12-23
+@@ -232,6 +232,17 @@
+   expect(searchWords('rubbish', [day], true)).toEqual({ found: [{ pictureId: 'p0', localDate: '2026-12-08', foundIn: 'message', line: 'Linden Example: your part is rubbish, go away' }], more: false, notRead: 2 });
+   expect(['magm', 'volcan'].map((w) => searchWords(w, [day], true).found.map((f) => f.foundIn))).toEqual([['picture'], ['page-name']]);
+ });
++test('a word found late in a long line is in the part shown, with who wrote it', () => {
++  const late = 'go on and on '.repeat(31) + 'Zébra';
++  const day = dayOf([on(0, rivers, read([say(late)]))], { pictures: said(lines(late), 0) });
++  const found = searchWords('zebra', [day], true).found;
++  expect(found.map((f) => f.foundIn)).toEqual(['message', 'picture']);
++  for (const { line } of found) {
++    expect(line).toMatch(/\.\.\..*and on Zébra$/);
++    expect(line.length).toBeLessThanOrEqual(300);
++  }
++  expect(found[0]!.line).toMatch(/^Linden Example: \.\.\./);
++});
+ test('it bundles for a browser, with nothing of Node or Chrome in it', async () => {
+   const made = await build({ entryPoints: [new URL('../src/index.ts', import.meta.url).pathname], bundle: true, platform: 'browser', format: 'esm', write: false, logLevel: 'silent' });
+   expect(made.outputFiles[0]!.text).not.toMatch(/\bchrome\.|node:/);

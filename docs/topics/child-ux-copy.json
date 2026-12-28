@@ -1,0 +1,1624 @@
+{
+ "version": 1,
+ "date": "2026-12-22",
+ "messages": [
+  {
+   "id": "clock.play",
+   "group": "Time left",
+   "when": "Play clock is running",
+   "older": {
+    "title": "{n} minutes left",
+    "body": "Your play clock is on."
+   },
+   "younger": {
+    "title": "You can play",
+    "body": "The clock is on."
+   },
+   "buttons": [
+    "My laptop"
+   ],
+   "note": "Younger view shows the shrinking bar, never a number."
+  },
+  {
+   "id": "clock.low",
+   "group": "Time left",
+   "when": "10 minutes or less left",
+   "older": {
+    "title": "{n} minutes left",
+    "body": "Pick a good place to stop."
+   },
+   "younger": {
+    "title": "Nearly time to stop",
+    "body": "Find a good place to stop."
+   },
+   "buttons": [
+    "Ask for more time"
+   ],
+   "note": ""
+  },
+  {
+   "id": "clock.homework",
+   "group": "Time left",
+   "when": "Front tab is a homework site",
+   "older": {
+    "title": "Homework is free",
+    "body": "Your play clock has stopped. You still have {n} minutes to play."
+   },
+   "younger": {
+    "title": "Homework is free",
+    "body": "Your play clock has stopped."
+   },
+   "buttons": [],
+   "note": "Book picture replaces the clock."
+  },
+  {
+   "id": "clock.free",
+   "group": "Time left",
+   "when": "Site is set to never count",
+   "older": {
+    "title": "This one is free",
+    "body": "It does not use up your play time."
+   },
+   "younger": {
+    "title": "This one is free",
+    "body": "The clock has stopped."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "clock.nolimit",
+   "group": "Time left",
+   "when": "No limit is set today",
+   "older": {
+    "title": "No play clock today",
+    "body": "Bedtime is still at {time}."
+   },
+   "younger": {
+    "title": "No clock today",
+    "body": "You can play."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "clock.noplay",
+   "group": "Time left",
+   "when": "Limit today is zero",
+   "older": {
+    "title": "No play time today",
+    "body": "You can still do your homework. You can play again {day}."
+   },
+   "younger": {
+    "title": "No play today",
+    "body": "You can do homework."
+   },
+   "buttons": [
+    "Ask for more time"
+   ],
+   "note": "Shown at first use that day, so it is no surprise."
+  },
+  {
+   "id": "clock.idle",
+   "group": "Time left",
+   "when": "Lid shut, or nobody using it",
+   "older": {
+    "title": "Your clock has stopped",
+    "body": "It starts when you use the laptop."
+   },
+   "younger": {
+    "title": "The clock has stopped",
+    "body": "It starts when you play."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "clock.unsure",
+   "group": "Time left",
+   "when": "Cannot work out the time left",
+   "older": {
+    "title": "We can not see your time",
+    "body": "This is not your fault. Show {grown} this page."
+   },
+   "younger": {
+    "title": "The clock is stuck",
+    "body": "Go and get {grown}."
+   },
+   "buttons": [],
+   "note": "Never guess a number."
+  },
+  {
+   "id": "warn.10",
+   "group": "Warnings",
+   "when": "10 minutes left",
+   "older": {
+    "title": "10 minutes left",
+    "body": "Finish this go. Then find a good place to stop."
+   },
+   "younger": {
+    "title": "One more go",
+    "body": "Then it is time to stop."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": "Read aloud in the younger view."
+  },
+  {
+   "id": "warn.next",
+   "group": "Warnings",
+   "when": "Extra line on the 10 minute message, if parents set what comes next",
+   "older": {
+    "title": "Next is {next}",
+    "body": ""
+   },
+   "younger": {
+    "title": "Next is {next}",
+    "body": ""
+   },
+   "buttons": [],
+   "note": "Examples: tea, bath, park."
+  },
+  {
+   "id": "warn.3",
+   "group": "Warnings",
+   "when": "3 minutes left",
+   "older": {
+    "title": "3 minutes left",
+    "body": "Save what you are doing now."
+   },
+   "younger": {
+    "title": "Time to stop soon",
+    "body": "Finish up now."
+   },
+   "buttons": [
+    "OK",
+    "Finish my go"
+   ],
+   "note": ""
+  },
+  {
+   "id": "warn.bed15",
+   "group": "Warnings",
+   "when": "15 minutes before bedtime",
+   "older": {
+    "title": "The laptop goes to bed at {time}",
+    "body": "That is in 15 minutes. Save your work."
+   },
+   "younger": {
+    "title": "Nearly bedtime",
+    "body": "The laptop goes to bed soon."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "warn.bed3",
+   "group": "Warnings",
+   "when": "3 minutes before bedtime",
+   "older": {
+    "title": "3 minutes to bedtime",
+    "body": "Save your work now."
+   },
+   "younger": {
+    "title": "Bedtime now",
+    "body": "Say night night to the laptop."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "grace.on",
+   "group": "Warnings",
+   "when": "Child taps Finish my go, once a day",
+   "older": {
+    "title": "You have 5 more minutes",
+    "body": "This is to end your go. You get this once a day."
+   },
+   "younger": {
+    "title": "Finish your go",
+    "body": "Then we stop."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": "Not offered at bedtime. No parent needed."
+  },
+  {
+   "id": "grace.used",
+   "group": "Warnings",
+   "when": "Finish my go is already used",
+   "older": {
+    "title": "You have used this today",
+    "body": "You can ask {grown} for more time."
+   },
+   "younger": {
+    "title": "Not again today",
+    "body": "You can ask {grown}."
+   },
+   "buttons": [
+    "Ask for more time"
+   ],
+   "note": ""
+  },
+  {
+   "id": "end.time",
+   "group": "Time is up",
+   "when": "Play limit reached and a play site is open",
+   "older": {
+    "title": "Play time is done",
+    "body": "You can still do your homework. You can play again {day}."
+   },
+   "younger": {
+    "title": "Play time is done",
+    "body": "What will you do now?"
+   },
+   "buttons": [
+    "Do homework",
+    "Ask for more time"
+   ],
+   "note": "No blame, no sad face, no countdown to tomorrow."
+  },
+  {
+   "id": "end.ideas",
+   "group": "Time is up",
+   "when": "Picture ideas under the message (parents edit the list)",
+   "older": {
+    "title": "What next?",
+    "body": "Draw. Build. Read. Go outside. Help make tea."
+   },
+   "younger": {
+    "title": "What next?",
+    "body": "Draw. Build. Play outside."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "end.back",
+   "group": "Time is up",
+   "when": "More time arrives while this page is open",
+   "older": {
+    "title": "You have more time",
+    "body": "We kept your page for you."
+   },
+   "younger": {
+    "title": "You can play",
+    "body": "Tap to go back."
+   },
+   "buttons": [
+    "Go back to my page"
+   ],
+   "note": "The child taps. The page never jumps by itself."
+  },
+  {
+   "id": "bed.now",
+   "group": "Bedtime and pause",
+   "when": "Bedtime has started",
+   "older": {
+    "title": "It is bedtime",
+    "body": "The laptop is off until {time}. Your work in Docs is safe."
+   },
+   "younger": {
+    "title": "Night night",
+    "body": "The laptop is asleep. See you in the morning."
+   },
+   "buttons": [
+    "Ask a grown-up"
+   ],
+   "note": "Drop the Docs line unless Docs had finished saving."
+  },
+  {
+   "id": "bed.early",
+   "group": "Bedtime and pause",
+   "when": "Opened before the morning start",
+   "older": {
+    "title": "It is too early",
+    "body": "The laptop wakes up at {time}."
+   },
+   "younger": {
+    "title": "Too early",
+    "body": "The laptop is still asleep."
+   },
+   "buttons": [
+    "Ask a grown-up"
+   ],
+   "note": ""
+  },
+  {
+   "id": "lock.now",
+   "group": "Bedtime and pause",
+   "when": "A parent pressed Pause",
+   "older": {
+    "title": "{who} has paused the laptop",
+    "body": "Your play time is safe. Go and see {who}."
+   },
+   "younger": {
+    "title": "Time to stop for now",
+    "body": "Go and see {who}."
+   },
+   "buttons": [],
+   "note": "The clock stops too."
+  },
+  {
+   "id": "lock.lifted",
+   "group": "Bedtime and pause",
+   "when": "Pause ends",
+   "older": {
+    "title": "You can use the laptop",
+    "body": "You have {n} minutes to play."
+   },
+   "younger": {
+    "title": "You can use the laptop",
+    "body": "Off you go."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hwfirst.on",
+   "group": "Homework",
+   "when": "Parents have set homework first",
+   "older": {
+    "title": "Homework comes first",
+    "body": "Play time opens at {time}. Homework is open now."
+   },
+   "younger": {
+    "title": "Homework first",
+    "body": "Then you can play."
+   },
+   "buttons": [
+    "Do homework",
+    "I have done it"
+   ],
+   "note": "I have done it asks a parent to open play time early."
+  },
+  {
+   "id": "hwfirst.sent",
+   "group": "Homework",
+   "when": "Child tapped I have done it",
+   "older": {
+    "title": "We told {grown}",
+    "body": "Go and show them your work."
+   },
+   "younger": {
+    "title": "We told {grown}",
+    "body": "Go and show them your work."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "homework.home",
+   "group": "Homework",
+   "when": "Homework page, from the button",
+   "older": {
+    "title": "Your homework",
+    "body": "These are free. They do not use up play time."
+   },
+   "younger": {
+    "title": "Homework",
+    "body": "Tap a picture."
+   },
+   "buttons": [
+    "{site}",
+    "I need a new site"
+   ],
+   "note": "One tile for each site on the parents list."
+  },
+  {
+   "id": "homework.leave",
+   "group": "Homework",
+   "when": "Child moves from homework to a play site",
+   "older": {
+    "title": "Your play clock is on",
+    "body": "You have {n} minutes left to play."
+   },
+   "younger": {
+    "title": "Play time",
+    "body": "The clock is on."
+   },
+   "buttons": [],
+   "note": "Small, 5 seconds, no sound."
+  },
+  {
+   "id": "homework.mixed",
+   "group": "Homework",
+   "when": "Homework in front, game or video sound still on behind",
+   "older": {
+    "title": "A play page is still on",
+    "body": "So your play clock is on too. Shut it to stop the clock."
+   },
+   "younger": {
+    "title": "A play page is still on",
+    "body": "Shut it to stop the clock."
+   },
+   "buttons": [
+    "Shut it"
+   ],
+   "note": "Only if the time counter really works this way."
+  },
+  {
+   "id": "homework.move",
+   "group": "Homework",
+   "when": "First sign-in after a second homework account is retired, if there was one",
+   "older": {
+    "title": "Your work is all in one place",
+    "body": "You do not need to swap names for homework now."
+   },
+   "younger": {
+    "title": "All your work is here",
+    "body": "You do not need to swap."
+   },
+   "buttons": [
+    "Show me my work"
+   ],
+   "note": "Show only after a parent has checked the files moved."
+  },
+  {
+   "id": "block.new",
+   "group": "Site not open",
+   "when": "Site is not on the list",
+   "older": {
+    "title": "This site is not open yet",
+    "body": "{site} is new to us. Do you want to ask for it?"
+   },
+   "younger": {
+    "title": "This one is not open",
+    "body": "You can ask {grown}."
+   },
+   "buttons": [
+    "Ask for it",
+    "Go back"
+   ],
+   "note": ""
+  },
+  {
+   "id": "block.no",
+   "group": "Site not open",
+   "when": "A parent has said no to this site",
+   "older": {
+    "title": "{who} said no to this one",
+    "body": "You can talk about it with {who}."
+   },
+   "younger": {
+    "title": "Not this one",
+    "body": "You can ask {who} why."
+   },
+   "buttons": [
+    "Go back"
+   ],
+   "note": "No ask button for 7 days after a no. Show the reason if a parent wrote one."
+  },
+  {
+   "id": "block.kind",
+   "group": "Site not open",
+   "when": "Site is of a closed kind (adult, gambling and so on)",
+   "older": {
+    "title": "This site is for grown-ups",
+    "body": "You are not in trouble. It is easy to land here by mistake."
+   },
+   "younger": {
+    "title": "Oops, not this one",
+    "body": "You are not in trouble."
+   },
+   "buttons": [
+    "Go back",
+    "Tell a grown-up"
+   ],
+   "note": "Never name the kind. Never show the full address."
+  },
+  {
+   "id": "block.danger",
+   "group": "Site not open",
+   "when": "Site is known to be harmful",
+   "older": {
+    "title": "This site could harm the laptop",
+    "body": "You did not do a bad thing. Go back now."
+   },
+   "younger": {
+    "title": "Not safe",
+    "body": "You are not in trouble. Go back now."
+   },
+   "buttons": [
+    "Go back"
+   ],
+   "note": "No ask button."
+  },
+  {
+   "id": "block.search",
+   "group": "Site not open",
+   "when": "Search is not allowed",
+   "older": {
+    "title": "We can not look for that",
+    "body": "Try some other words. Or ask {grown} to help you look."
+   },
+   "younger": {
+    "title": "Try other words",
+    "body": "Or get {grown} to help."
+   },
+   "buttons": [
+    "Try again",
+    "Tell a grown-up"
+   ],
+   "note": "Never repeat the words on screen."
+  },
+  {
+   "id": "block.video",
+   "group": "Site not open",
+   "when": "Video or channel is not open",
+   "older": {
+    "title": "This video is not open yet",
+    "body": "Is it for school? You can ask for it."
+   },
+   "younger": {
+    "title": "This one is not open",
+    "body": "You can ask {grown}."
+   },
+   "buttons": [
+    "Ask for it",
+    "Go back"
+   ],
+   "note": ""
+  },
+  {
+   "id": "block.app",
+   "group": "Site not open",
+   "when": "App or add-on is not allowed",
+   "older": {
+    "title": "This app is not open yet",
+    "body": "Ask {grown} if you need it."
+   },
+   "younger": {
+    "title": "This app is not open",
+    "body": "You can ask {grown}."
+   },
+   "buttons": [
+    "Ask for it",
+    "Go back"
+   ],
+   "note": "Only if Chrome lets us show our own page here."
+  },
+  {
+   "id": "block.check",
+   "group": "Site not open",
+   "when": "Cannot check a new site: offline or home server down",
+   "older": {
+    "title": "We can not check this site now",
+    "body": "The sites you use most still work. Try this one later."
+   },
+   "younger": {
+    "title": "Not just now",
+    "body": "Try a page you know."
+   },
+   "buttons": [
+    "Go back",
+    "Try again"
+   ],
+   "note": ""
+  },
+  {
+   "id": "block.adult",
+   "group": "Site not open",
+   "when": "Child tapped Tell a grown-up",
+   "older": {
+    "title": "We told {grown}",
+    "body": "You did the right thing. You can shut the lid and go to them."
+   },
+   "younger": {
+    "title": "Well done for telling",
+    "body": "Shut the lid. Go and find {grown}."
+   },
+   "buttons": [
+    "Show me something else"
+   ],
+   "note": "Parents get: {child} would like you to come. No page address is sent with it."
+  },
+  {
+   "id": "ask.why",
+   "group": "Asking",
+   "when": "Ask for time, step 1",
+   "older": {
+    "title": "Why do you want more time?",
+    "body": ""
+   },
+   "younger": {
+    "title": "Why?",
+    "body": ""
+   },
+   "buttons": [
+    "To finish my game",
+    "To finish my video",
+    "It is for school",
+    "I just want to play"
+   ],
+   "note": "Picture buttons. All answers are fine."
+  },
+  {
+   "id": "ask.much",
+   "group": "Asking",
+   "when": "Ask for time, step 2 (older view only)",
+   "older": {
+    "title": "How much time?",
+    "body": "{grown} will pick in the end."
+   },
+   "younger": {
+    "title": "",
+    "body": ""
+   },
+   "buttons": [
+    "10 minutes",
+    "20 minutes",
+    "30 minutes"
+   ],
+   "note": "Younger view skips this."
+  },
+  {
+   "id": "ask.site",
+   "group": "Asking",
+   "when": "Ask for a site",
+   "older": {
+    "title": "What is {site} for?",
+    "body": ""
+   },
+   "younger": {
+    "title": "What is it for?",
+    "body": ""
+   },
+   "buttons": [
+    "For school",
+    "For fun",
+    "My friend told me",
+    "I do not know"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ask.say",
+   "group": "Asking",
+   "when": "Extra words (older view only)",
+   "older": {
+    "title": "Do you want to say more?",
+    "body": "{grown} will see this."
+   },
+   "younger": {
+    "title": "",
+    "body": ""
+   },
+   "buttons": [
+    "Send",
+    "Skip"
+   ],
+   "note": "80 letters at most."
+  },
+  {
+   "id": "ask.sent",
+   "group": "Asking",
+   "when": "Server has taken the ask",
+   "older": {
+    "title": "We asked {grown}",
+    "body": "You do not have to wait here."
+   },
+   "younger": {
+    "title": "We asked {grown}",
+    "body": "You can go and play."
+   },
+   "buttons": [
+    "OK",
+    "Stop asking"
+   ],
+   "note": "Show only after the server confirms. Until then: Sending."
+  },
+  {
+   "id": "ask.wait",
+   "group": "Asking",
+   "when": "Child opens an ask still waiting",
+   "older": {
+    "title": "No answer yet",
+    "body": "You can go and ask {grown}."
+   },
+   "younger": {
+    "title": "No answer yet",
+    "body": "Go and find {grown}."
+   },
+   "buttons": [
+    "OK",
+    "Stop asking"
+   ],
+   "note": "Never turns into a no by itself."
+  },
+  {
+   "id": "ask.already",
+   "group": "Asking",
+   "when": "Same ask is already open",
+   "older": {
+    "title": "You have asked for this",
+    "body": "We will tell you when they answer."
+   },
+   "younger": {
+    "title": "You have asked",
+    "body": "We will tell you."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ask.rest",
+   "group": "Asking",
+   "when": "Asked again within 30 minutes of a no",
+   "older": {
+    "title": "{who} said not now",
+    "body": "You can ask again after {time}."
+   },
+   "younger": {
+    "title": "Not now",
+    "body": "You can go and talk to {who}."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ask.closed",
+   "group": "Asking",
+   "when": "A parent ticked No more asks today",
+   "older": {
+    "title": "No more asks today",
+    "body": "You can still talk to {grown}."
+   },
+   "younger": {
+    "title": "No more asks today",
+    "body": "You can talk to {grown}."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ask.expired",
+   "group": "Asking",
+   "when": "Time ask still open at bedtime",
+   "older": {
+    "title": "Your ask has ended",
+    "body": "No one said no. You can ask again {day}."
+   },
+   "younger": {
+    "title": "Your ask has ended",
+    "body": "You can ask again."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": "Site asks stay open until answered."
+  },
+  {
+   "id": "ask.offline",
+   "group": "Asking",
+   "when": "No internet",
+   "older": {
+    "title": "We can not send this yet",
+    "body": "Go and ask {grown}. Or we will send it later."
+   },
+   "younger": {
+    "title": "Go and find {grown}",
+    "body": "The laptop can not ask for you."
+   },
+   "buttons": [
+    "A grown-up is here",
+    "Send it later"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ask.failed",
+   "group": "Asking",
+   "when": "Internet works, home server does not answer",
+   "older": {
+    "title": "That did not send",
+    "body": "It is not your fault. Go and ask {grown}."
+   },
+   "younger": {
+    "title": "That did not work",
+    "body": "Go and find {grown}."
+   },
+   "buttons": [
+    "Try again",
+    "A grown-up is here"
+   ],
+   "note": ""
+  },
+  {
+   "id": "yes.time",
+   "group": "Answers",
+   "when": "Yes to time",
+   "older": {
+    "title": "{who} said yes",
+    "body": "You have {n} more minutes."
+   },
+   "younger": {
+    "title": "{who} said yes",
+    "body": "You can play some more."
+   },
+   "buttons": [
+    "OK",
+    "Go back to my page"
+   ],
+   "note": ""
+  },
+  {
+   "id": "yes.less",
+   "group": "Answers",
+   "when": "Yes, but less than asked",
+   "older": {
+    "title": "{who} said yes to {n} minutes",
+    "body": "That is less than you asked for. Use it for the best bit."
+   },
+   "younger": {
+    "title": "{who} said yes",
+    "body": "You can play a bit more."
+   },
+   "buttons": [
+    "OK",
+    "Go back to my page"
+   ],
+   "note": ""
+  },
+  {
+   "id": "yes.site",
+   "group": "Answers",
+   "when": "Site opened, counts as play",
+   "older": {
+    "title": "{who} said yes to {site}",
+    "body": "It uses up your play time."
+   },
+   "younger": {
+    "title": "{who} said yes",
+    "body": "You can go there now."
+   },
+   "buttons": [
+    "Open it",
+    "Not now"
+   ],
+   "note": ""
+  },
+  {
+   "id": "yes.school",
+   "group": "Answers",
+   "when": "Site opened as homework",
+   "older": {
+    "title": "{who} said yes to {site}",
+    "body": "It is for homework, so it is free."
+   },
+   "younger": {
+    "title": "{who} said yes",
+    "body": "It is free."
+   },
+   "buttons": [
+    "Open it",
+    "Not now"
+   ],
+   "note": ""
+  },
+  {
+   "id": "yes.today",
+   "group": "Answers",
+   "when": "Site opened for today only",
+   "older": {
+    "title": "{who} said yes for today",
+    "body": "{site} is open until {time}."
+   },
+   "younger": {
+    "title": "{who} said yes for today",
+    "body": "You can go there now."
+   },
+   "buttons": [
+    "Open it",
+    "Not now"
+   ],
+   "note": ""
+  },
+  {
+   "id": "no.now",
+   "group": "Answers",
+   "when": "Not now",
+   "older": {
+    "title": "{who} said not now",
+    "body": "You can ask again after {time}."
+   },
+   "younger": {
+    "title": "{who} said not now",
+    "body": "You can go and talk to {who}."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "no.after",
+   "group": "Answers",
+   "when": "After something",
+   "older": {
+    "title": "{who} said after {next}",
+    "body": "Ask again when that is done."
+   },
+   "younger": {
+    "title": "After {next}",
+    "body": "Then you can ask again."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "no.today",
+   "group": "Answers",
+   "when": "Not today",
+   "older": {
+    "title": "{who} said not today",
+    "body": "You can play again {day}."
+   },
+   "younger": {
+    "title": "{who} said not today",
+    "body": "You can go and talk to {who}."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "no.site",
+   "group": "Answers",
+   "when": "No to a site",
+   "older": {
+    "title": "{who} said no to {site}",
+    "body": "You can ask {who} why."
+   },
+   "younger": {
+    "title": "Not this one",
+    "body": "You can ask {who} why."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "no.talk",
+   "group": "Answers",
+   "when": "Come and talk",
+   "older": {
+    "title": "{who} wants to talk about it",
+    "body": "Go and see {who}. You are not in trouble."
+   },
+   "younger": {
+    "title": "Go and see {who}",
+    "body": "You are not in trouble."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "answer.note",
+   "group": "Answers",
+   "when": "Parent added a note",
+   "older": {
+    "title": "{who} says",
+    "body": "\"{note}\""
+   },
+   "younger": {
+    "title": "{who} says",
+    "body": "\"{note}\""
+   },
+   "buttons": [
+    "Read it to me",
+    "OK"
+   ],
+   "note": "Word for word."
+  },
+  {
+   "id": "here.start",
+   "group": "A grown-up is here",
+   "when": "Parent answers on the laptop, works offline",
+   "older": {
+    "title": "Give the laptop to a grown-up",
+    "body": ""
+   },
+   "younger": {
+    "title": "Give the laptop to {grown}",
+    "body": ""
+   },
+   "buttons": [
+    "I am the grown-up",
+    "Go back"
+   ],
+   "note": "The code screen after this is for the adult, in adult wording."
+  },
+  {
+   "id": "here.wrong",
+   "group": "A grown-up is here",
+   "when": "Wrong code",
+   "older": {
+    "title": "That is not right",
+    "body": "Try again. Or go back."
+   },
+   "younger": {
+    "title": "That is not right",
+    "body": "Go and find {grown}."
+   },
+   "buttons": [
+    "Try again",
+    "Go back"
+   ],
+   "note": "No alarm and no threat. Slow down repeats."
+  },
+  {
+   "id": "see.sign",
+   "group": "What grown-ups see",
+   "when": "Tooltip on the toolbar sign, always there",
+   "older": {
+    "title": "{grown} can see the sites you use",
+    "body": "Tap to see the list."
+   },
+   "younger": {
+    "title": "{grown} can see this",
+    "body": "Tap to see more."
+   },
+   "buttons": [],
+   "note": "An open eye beside the clock."
+  },
+  {
+   "id": "see.top",
+   "group": "What grown-ups see",
+   "when": "Top of the page",
+   "older": {
+    "title": "What {grown} can see",
+    "body": "You can see it too. It is the same list."
+   },
+   "younger": {
+    "title": "{grown} can see this",
+    "body": "You can see it too."
+   },
+   "buttons": [
+    "Read it to me"
+   ],
+   "note": ""
+  },
+  {
+   "id": "see.sites",
+   "group": "What grown-ups see",
+   "when": "Setting: site history on",
+   "older": {
+    "title": "The sites you go to",
+    "body": "And how long you stay."
+   },
+   "younger": {
+    "title": "Where you go",
+    "body": ""
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "see.search",
+   "group": "What grown-ups see",
+   "when": "Setting: searches on",
+   "older": {
+    "title": "What you look up",
+    "body": "The words you put in a search box."
+   },
+   "younger": {
+    "title": "What you look up",
+    "body": ""
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "see.asks",
+   "group": "What grown-ups see",
+   "when": "Always",
+   "older": {
+    "title": "What you ask for",
+    "body": "And the answer you got."
+   },
+   "younger": {
+    "title": "What you ask for",
+    "body": ""
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "see.stop",
+   "group": "What grown-ups see",
+   "when": "Setting: refused pages listed",
+   "older": {
+    "title": "Sites that did not open",
+    "body": "It is OK. This helps us fix the list."
+   },
+   "younger": {
+    "title": "Pages that did not open",
+    "body": ""
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "see.pics",
+   "group": "What grown-ups see",
+   "when": "Only if screen pictures are switched on",
+   "older": {
+    "title": "Pictures of your screen",
+    "body": "The camera sign shows when we take one. You can see them all here."
+   },
+   "younger": {
+    "title": "Pictures of your screen",
+    "body": "You can see them too."
+   },
+   "buttons": [],
+   "note": "Leave out when the feature is off."
+  },
+  {
+   "id": "see.live",
+   "group": "What grown-ups see",
+   "when": "Only if live view exists, all the time it is on",
+   "older": {
+    "title": "{who} can see your screen now",
+    "body": "This sign goes when they stop."
+   },
+   "younger": {
+    "title": "{who} can see your screen now",
+    "body": ""
+   },
+   "buttons": [],
+   "note": "Banner on every page. Never late, never hidden."
+  },
+  {
+   "id": "see.not",
+   "group": "What grown-ups see",
+   "when": "Always",
+   "older": {
+    "title": "What we do not keep",
+    "body": "What you type in games or chats. Your passwords. Your voice. Your face. The help pages for kids."
+   },
+   "younger": {
+    "title": "We do not keep",
+    "body": "Your voice. Your face. Your passwords."
+   },
+   "buttons": [],
+   "note": "Each item must be true of the build."
+  },
+  {
+   "id": "see.why",
+   "group": "What grown-ups see",
+   "when": "Always",
+   "older": {
+    "title": "Why?",
+    "body": "To help keep you safe. To know when to help you."
+   },
+   "younger": {
+    "title": "Why?",
+    "body": "To help keep you safe."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "see.keep",
+   "group": "What grown-ups see",
+   "when": "Always",
+   "older": {
+    "title": "We keep it for {keep} days",
+    "body": "Then it is gone."
+   },
+   "younger": {
+    "title": "Then it goes away",
+    "body": "We do not keep it for long."
+   },
+   "buttons": [],
+   "note": "Number comes from the real setting."
+  },
+  {
+   "id": "see.sib",
+   "group": "What grown-ups see",
+   "when": "Always",
+   "older": {
+    "title": "This list is just yours",
+    "body": "Someone else can not see it here."
+   },
+   "younger": {
+    "title": "This is your list",
+    "body": "{grown} can see it too."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "see.wrong",
+   "group": "What grown-ups see",
+   "when": "Beside each line, older view",
+   "older": {
+    "title": "Is this wrong?",
+    "body": "Tell {grown} and we can fix it."
+   },
+   "younger": {
+    "title": "",
+    "body": ""
+   },
+   "buttons": [
+    "This was not me",
+    "I went here by mistake"
+   ],
+   "note": "Adds a note parents see. Changes nothing else."
+  },
+  {
+   "id": "rule.time",
+   "group": "Rules",
+   "when": "Limit changed",
+   "older": {
+    "title": "Your play time has changed",
+    "body": "It is now {n} minutes. Ask {who} why."
+   },
+   "younger": {
+    "title": "Your play time has changed",
+    "body": "Ask {who} why."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": "At next use, never in the middle of a go."
+  },
+  {
+   "id": "rule.bed",
+   "group": "Rules",
+   "when": "Bedtime changed",
+   "older": {
+    "title": "Bedtime has changed",
+    "body": "The laptop now goes to bed at {time}."
+   },
+   "younger": {
+    "title": "Bedtime has changed",
+    "body": "Ask {who} why."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "rule.see",
+   "group": "Rules",
+   "when": "More is about to be recorded",
+   "older": {
+    "title": "{grown} will see more from now on",
+    "body": "They will see {thing} too. Go and talk about it."
+   },
+   "younger": {
+    "title": "{grown} will see more now",
+    "body": "Go and talk about it."
+   },
+   "buttons": [
+    "Show me"
+   ],
+   "note": "Must appear before the new recording starts."
+  },
+  {
+   "id": "rule.list",
+   "group": "Rules",
+   "when": "My rules page",
+   "older": {
+    "title": "My rules",
+    "body": "Play time: {n} minutes. Bedtime: {time}. Homework: free."
+   },
+   "younger": {
+    "title": "My rules",
+    "body": "Play a bit. Sleep at night. Homework is free."
+   },
+   "buttons": [
+    "Can we change a rule?"
+   ],
+   "note": ""
+  },
+  {
+   "id": "rule.ask",
+   "group": "Rules",
+   "when": "Child taps Can we change a rule?",
+   "older": {
+    "title": "Which rule?",
+    "body": "We will tell {grown} you want to talk."
+   },
+   "younger": {
+    "title": "Which rule?",
+    "body": "We will tell {grown}."
+   },
+   "buttons": [
+    "Play time",
+    "Bedtime",
+    "A site",
+    "What {grown} can see"
+   ],
+   "note": ""
+  },
+  {
+   "id": "help.button",
+   "group": "Someone to talk to",
+   "when": "Small heart link on every page of ours",
+   "older": {
+    "title": "I need to talk to someone",
+    "body": ""
+   },
+   "younger": {
+    "title": "I am sad or scared",
+    "body": ""
+   },
+   "buttons": [],
+   "note": "Same corner always. Works at bedtime, at time up and offline."
+  },
+  {
+   "id": "help.page",
+   "group": "Someone to talk to",
+   "when": "Help page",
+   "older": {
+    "title": "You can talk to someone",
+    "body": "Call Childline on 0800 1111. It is free. They help with big and small things."
+   },
+   "younger": {
+    "title": "You can tell someone",
+    "body": "Tell a grown-up you trust. You can call Childline on 0800 1111."
+   },
+   "buttons": [
+    "Go to Childline",
+    "Shut this page"
+   ],
+   "note": "Number is stored on the laptop so it shows offline."
+  },
+  {
+   "id": "help.private",
+   "group": "Someone to talk to",
+   "when": "Privacy line",
+   "older": {
+    "title": "This is private",
+    "body": "We do not keep a list of this page. We do not tell {grown}."
+   },
+   "younger": {
+    "title": "This is just for you",
+    "body": "We do not tell."
+   },
+   "buttons": [],
+   "note": "Use only once the live test in section 10 has passed."
+  },
+  {
+   "id": "help.limits",
+   "group": "Someone to talk to",
+   "when": "Second privacy line, older view",
+   "older": {
+    "title": "Good to know",
+    "body": "Chrome may still list the page. If you are in danger, Childline may need to get help."
+   },
+   "younger": {
+    "title": "",
+    "body": ""
+   },
+   "buttons": [],
+   "note": "Drop the Chrome sentence only if removal is proved on the laptop."
+  },
+  {
+   "id": "help.999",
+   "group": "Someone to talk to",
+   "when": "Last line of the help page",
+   "older": {
+    "title": "In danger now?",
+    "body": "Call 999."
+   },
+   "younger": {
+    "title": "In danger now?",
+    "body": "Call 999. Or shout for help."
+   },
+   "buttons": [],
+   "note": ""
+  },
+  {
+   "id": "hello.1",
+   "group": "First talk",
+   "when": "Card 1, read together",
+   "older": {
+    "title": "Hello {child}",
+    "body": "This is how your laptop works now. Read it with {grown}."
+   },
+   "younger": {
+    "title": "Hello {child}",
+    "body": "Let us look at this with {grown}."
+   },
+   "buttons": [
+    "Read it to me",
+    "Next"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hello.2",
+   "group": "First talk",
+   "when": "Card 2",
+   "older": {
+    "title": "You have play time",
+    "body": "A clock shows how much is left. We tell you before it ends."
+   },
+   "younger": {
+    "title": "You have play time",
+    "body": "The bar gets small. Then we stop."
+   },
+   "buttons": [
+    "Next"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hello.3",
+   "group": "First talk",
+   "when": "Card 3",
+   "older": {
+    "title": "Homework is free",
+    "body": "It does not use up play time."
+   },
+   "younger": {
+    "title": "Homework is free",
+    "body": "It stops the play clock."
+   },
+   "buttons": [
+    "Next"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hello.4",
+   "group": "First talk",
+   "when": "Card 4",
+   "older": {
+    "title": "You can ask",
+    "body": "Ask for more time or a new site. {grown} can say yes or no."
+   },
+   "younger": {
+    "title": "You can ask",
+    "body": "Tap the hand."
+   },
+   "buttons": [
+    "Next"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hello.5",
+   "group": "First talk",
+   "when": "Card 5",
+   "older": {
+    "title": "{grown} can see where you go",
+    "body": "You can see the same list. Tap the eye to look."
+   },
+   "younger": {
+    "title": "{grown} can see where you go",
+    "body": "You can see it too."
+   },
+   "buttons": [
+    "Show me",
+    "Next"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hello.6",
+   "group": "First talk",
+   "when": "Card 6",
+   "older": {
+    "title": "You can always get help",
+    "body": "If you feel sad, scared or mixed up, tap the heart."
+   },
+   "younger": {
+    "title": "You can always get help",
+    "body": "Tap the heart."
+   },
+   "buttons": [
+    "I have heard this"
+   ],
+   "note": "Not consent and not a gate."
+  },
+  {
+   "id": "sys.offline",
+   "group": "When things break",
+   "when": "No internet, known rules still work",
+   "older": {
+    "title": "No internet",
+    "body": "Your clock and your rules still work."
+   },
+   "younger": {
+    "title": "No internet",
+    "body": "Some pages will not work."
+   },
+   "buttons": [
+    "OK"
+   ],
+   "note": ""
+  },
+  {
+   "id": "sys.old",
+   "group": "When things break",
+   "when": "Rules on the laptop are over 24 hours old",
+   "older": {
+    "title": "We have not had news from home",
+    "body": "You can use the same rules as before."
+   },
+   "younger": {
+    "title": "",
+    "body": ""
+   },
+   "buttons": [],
+   "note": "On My laptop only. Younger view says nothing. Parents get the alert."
+  },
+  {
+   "id": "sys.setup",
+   "group": "When things break",
+   "when": "No rules on this laptop yet",
+   "older": {
+    "title": "The laptop is not ready",
+    "body": "Ask {grown} to set it up."
+   },
+   "younger": {
+    "title": "Not ready yet",
+    "body": "Go and find {grown}."
+   },
+   "buttons": [
+    "A grown-up is here"
+   ],
+   "note": "Built-in help page still opens."
+  },
+  {
+   "id": "sys.oops",
+   "group": "When things break",
+   "when": "Our page has a fault",
+   "older": {
+    "title": "Oops, this went wrong",
+    "body": "It is not your fault. Try again, or go and get {grown}."
+   },
+   "younger": {
+    "title": "Oops",
+    "body": "It is not your fault. Go and get {grown}."
+   },
+   "buttons": [
+    "Try again"
+   ],
+   "note": ""
+  },
+  {
+   "id": "sys.clock",
+   "group": "When things break",
+   "when": "Laptop time looks wrong",
+   "older": {
+    "title": "The laptop has the wrong time",
+    "body": "Go and get {grown} to fix it."
+   },
+   "younger": {
+    "title": "The laptop is mixed up",
+    "body": "Go and get {grown}."
+   },
+   "buttons": [],
+   "note": "Do not hint that the child changed it."
+  }
+ ]
+}

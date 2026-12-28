@@ -1,0 +1,67 @@
+diff --color -ruN -x node_modules -x dist -x build base/server/src/control/README.md NC4/server/src/control/README.md
+--- base/server/src/control/README.md	2026-12-22
++++ NC4/server/src/control/README.md	2026-12-22
+@@ -40,7 +40,7 @@
+ |---|---|
+ | Counts, claims, answers, corrections, asks, seen flags, words from pages and pictures, searches | `keptDays`, like the pictures |
+ | Orders | `keptDays` after they end |
+-| Answers to asks | 7 days, as the contract promises |
++| Answers to asks | 7 days, as the contract promises, or until the ask goes if that is later. A laptop is told for 7 days only |
+ | Rules | 90 days, and those in force always |
+ | Who changed what | 90 days, in the record. Read it with `admin.mjs record` |
+ 
+diff --color -ruN -x node_modules -x dist -x build base/server/src/control/clean-up.ts NC4/server/src/control/clean-up.ts
+--- base/server/src/control/clean-up.ts	2026-12-22
++++ NC4/server/src/control/clean-up.ts	2026-12-22
+@@ -20,7 +20,8 @@
+     run(db, 'DELETE FROM corrections WHERE to_at <= ? AND day < ?', oldest, dayNow(core));
+     run(db, 'DELETE FROM orders WHERE ends_at <= ?', oldest);
+     run(db, 'DELETE FROM asks WHERE at <= ?', oldest);
+-    run(db, 'DELETE FROM ask_answers WHERE at <= ?', now - answerDays * dayMs);
++    // Never before its ask, which would then be waiting again and could be given twice.
++    run(db, 'DELETE FROM ask_answers WHERE at <= ? AND NOT EXISTS (SELECT 1 FROM asks WHERE id = ask_answers.ask_id)', now - answerDays * dayMs);
+     run(db, 'DELETE FROM searches WHERE at <= ?', oldest);
+     // Never one that no parent has opened.
+     run(db, 'DELETE FROM flags WHERE about_at <= ? AND seen_at IS NOT NULL', oldest);
+diff --color -ruN -x node_modules -x dist -x build base/server/test/control/asks.test.ts NC4/server/test/control/asks.test.ts
+--- base/server/test/control/asks.test.ts	2026-12-22
++++ NC4/server/test/control/asks.test.ts	2026-12-22
+@@ -1,6 +1,8 @@
+ import { closest, type AskAnswerInput } from '@leftajar/contract';
++import { join } from 'node:path';
+ import { expect, test } from 'vitest';
+-import { at, checking, day, drafts, everything, failsAs, ready, start } from './helpers.ts';
++import { all, openDatabase } from '../../src/db.ts';
++import { at, checking, day, drafts, everything, failsAs, household, ready, start } from './helpers.ts';
+ 
+ const time = { kind: 'time' as const, id: 'ask-1', at: at('16:59'), words: 'nearly at the end', minutes: 20 };
+ const site = { kind: 'site' as const, id: 'ask-2', at: at('16:59'), words: 'for my poster', url: 'https://new.example/lava/rocks', title: 'Lava' };
+@@ -82,6 +84,28 @@
+   clock.now = start + 10 * day;
+   await family.cleanUp();
+   expect((await blue.call('checkIn', checking())).askAnswers).toEqual([]);
++});
++
++test('when asks are kept for longer than a week, an answered one does not come back to be given twice', async () => {
++  const { alex, blue, clock, control, dataDir, family } = await ready({ household: { ...household, keptDays: 14 } });
++  const cleanedOn = async (days: number) => {
++    clock.now = start + days * day;
++    await family.cleanUp();
++    const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++    const left = [all(db, 'SELECT id FROM asks').length, all(db, 'SELECT ask_id FROM ask_answers').length];
++    db.close();
++    return left;
++  };
++  await blue.call('ask', time);
++  await alex.call('answerAsk', yes({ minutes: 10 }));
++  const kept = await cleanedOn(8);
++  expect((await control()).asks).toEqual([]);
++  await expect(alex.call('answerAsk', yes({ minutes: 20 }))).rejects.toEqual(failsAs('conflict', 'Alex has already said yes'));
++  const { askAnswers, orders } = await blue.call('checkIn', checking());
++  expect(askAnswers).toEqual([]); // The child is still told for a week only.
++  expect(orders).toEqual([]);
++  expect(kept).toEqual([1, 1]);
++  expect(await cleanedOn(14)).toEqual([0, 0]); // The answer goes with its ask.
+ });
+ 
+ test('one laptop cannot use another\'s ask', async () => {

@@ -1,0 +1,64 @@
+Chromium 160.0.8195.16, image 16905.9.0, managed fake user, not enrolled, user not affiliated. No Isolated Web App flag was set.
+Rig flags that WERE set: a fake policy server address, --disable-policy-key-verification, --force-devtools-available, a debugging port, and the test-login flags.
+
+/var/log/chrome/chrome:
+2026-12-22 +14.339069s ERROR chrome[3844:3844]: [chrome/browser/web_applications/isolated_web_apps/policy/isolated_web_app_installer.cc:178] App bzu4bozlndtppvaschoek4yk73ayh3ij4czkyq3s7f3lk76mhjyqaaic installation failed: Not in the managed allowlist.
+2026-12-22 +14.339129s ERROR chrome[3844:3844]: [chrome/browser/web_applications/isolated_web_apps/policy/isolated_web_app_policy_manager.cc:542] Could not force-install IWA bzu4bozlndtppvaschoek4yk73ayh3ij4czkyq3s7f3lk76mhjyqaaic. Error: {
+
+chrome://web-app-internals:
+{ "IsolatedWebAppPolicyManager": {
+    "policy_is_being_processed": false,
+    "policy_reprocessing_is_queued": false,
+    "process_logs": [
+      {
+        "!metadata": {
+          "!name": "IsolatedWebAppPolicyManager::ProcessPolicy",
+          "id": 152,
+          "initial_lock_request": {
+            "app_ids": [],
+            "type": "AllApps"
+          },
+          "scheduled_location": "ProcessPolicy@chrome/browser/web_applications/isolated_web_apps/policy/isolated_web_app_policy_manager.cc:293",
+          "started": true
+        },
+        "app_actions": [
+          {
+            "action": {
+              "type": "AppActionInstall",
+              "update_channel": "default",
+              "update_manifest_url": "http://127.0.0.1:8000/iwa.json"
+            },
+            "web_bundle_id": "bzu4bozlndtppvaschoek4yk73ayh3ij4czkyq3s7f3lk76mhjyqaaic"
+          }
+        ],
+        "apps_in_policy": [
+          "bzu4bozlndtppvaschoek4yk73ayh3ij4czkyq3s7f3lk76mhjyqaaic"
+        ],
+        "component": {
+          "is_preloaded": true,
+          "version": "2026.11.12.0"
+        },
+        "end_time": "Tuesday, December 22, 2026, +14s",
+        "install_progress": {
+          "bzu4bozlndtppvaschoek4yk73ayh3ij4czkyq3s7f3lk76mhjyqaaic": []
+        },
+        "install_results": {
+          "bzu4bozlndtppvaschoek4yk73ayh3ij4czkyq3s7f3lk76mhjyqaaic": {
+            "message": "Not in the managed allowlist.",
+            "type": "kErrorAppNotInAllowlist"
+          }
+        },
+        "installed_iwas": [],
+        "start_time": "Tuesday, December 22, 2026, +14s"
+      },
+      {
+        "component": {
+          "is_preloaded": true,
+          "version": "2026.11.12.0"
+        },
+        "end_time": "Tuesday, December 22, 2026, +0s",
+        "info": "IsolatedWebAppPolicyManager::Start()",
+        "start_time": "Tuesday, December 22, 2026, +0s"
+      }
+    ]
+  }, }

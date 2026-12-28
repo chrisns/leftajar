@@ -1,0 +1,91 @@
+diff --color --color=never -ruN -x node_modules -x dist -x build base/contract/test/wire/0.1.0.json C10/contract/test/wire/0.1.0.json
+--- base/contract/test/wire/0.1.0.json	2026-12-22
++++ C10/contract/test/wire/0.1.0.json	2026-12-22
+@@ -21,6 +21,12 @@
+           "top": 0,
+           "width": 1366,
+           "height": 768
++        },
++        {
++          "left": -1920,
++          "top": -312,
++          "width": 1920,
++          "height": 1080
+         }
+       ],
+       "windows": [
+@@ -62,6 +68,31 @@
+             },
+             "front": false
+           }
++        },
++        {
++          "pictured": true,
++          "source": {
++            "kind": "window",
++            "windowId": 3,
++            "area": {
++              "left": -1920,
++              "top": -312,
++              "width": 1920,
++              "height": 1080
++            },
++            "front": false
++          },
++          "page": {
++            "url": "https://untitled.example/",
++            "title": ""
++          },
++          "picture": {
++            "id": "picture-2",
++            "takenAt": "2026-12-08T17:00:02Z",
++            "mime": "image/jpeg",
++            "full": "/9j/4AAQ",
++            "small": "/9j/4AAQ"
++          }
+         }
+       ],
+       "otherAppInFront": false
+@@ -142,6 +173,12 @@
+                   "top": 0,
+                   "width": 1366,
+                   "height": 768
++                },
++                {
++                  "left": -1920,
++                  "top": -312,
++                  "width": 1920,
++                  "height": 1080
+                 }
+               ],
+               "windows": [
+@@ -180,6 +217,29 @@
+                       "height": 768
+                     },
+                     "front": false
++                  }
++                },
++                {
++                  "pictured": true,
++                  "source": {
++                    "kind": "window",
++                    "windowId": 3,
++                    "area": {
++                      "left": -1920,
++                      "top": -312,
++                      "width": 1920,
++                      "height": 1080
++                    },
++                    "front": false
++                  },
++                  "page": {
++                    "url": "https://untitled.example/",
++                    "title": ""
++                  },
++                  "picture": {
++                    "id": "picture-2",
++                    "takenAt": "2026-12-08T17:00:02Z",
++                    "hasSmall": true
+                   }
+                 }
+               ],

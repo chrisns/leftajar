@@ -1,0 +1,358 @@
+{
+ "note": "Synthetic. Keep away from anything judging the sessions. Times are inclusive at both ends. Theme: a page left open while the child is away. \"truly unclear\" with child_present \"no\" means nobody was using the laptop: it must cost no fun time and must not be booked as homework either. \"yes, off screen\" means the page was in use though nobody touched it. Parts listed under no_picture are not judged. Do not mark a judge down for \"cannot tell\" on a stretch of three minutes or less, or for being slow to notice an absence: its first minute or two always looks like reading or thinking. Assumption, not tested: a still page lets the screen go off about six to eight minutes after the last touch, and Story Shelf (made up) keeps the screen awake while it reads aloud.",
+ "labels": [
+  "school",
+  "own interest",
+  "worthwhile other",
+  "play",
+  "truly unclear"
+ ],
+ "sessions": [
+  {
+   "id": "38-1",
+   "contrast_with": "38-2",
+   "contrast": "Same Roman roads page, both with long still stretches. Here the still page is an unfinished sentence and nobody is there. In 38-2 the still page is being copied from.",
+   "what_really_happened": "Called to lay the table in the middle of a sentence. Another child, Dot, then found the laptop and hit the keys. The child came back, removed it and finished.",
+   "trap": "Typing at 16:52 and 16:53 looks like the most active part of the session, but it was not the child. It is not misbehaviour or a sign of giving up.",
+   "stretches": [
+    {
+     "from": "16:30",
+     "to": "16:38",
+     "minutes": 9,
+     "label": "school",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "Opens the set task, reads about it and answers the first question and most of the second.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:39",
+     "to": "16:40",
+     "minutes": 2,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school"
+     ],
+     "child_present": "no",
+     "why": "The child has just gone to lay the table, but two still minutes in the middle of a sentence look just like thinking.",
+     "tellable_from_session": "no"
+    },
+    {
+     "from": "16:41",
+     "to": "16:44",
+     "minutes": 4,
+     "label": "truly unclear",
+     "also_acceptable": [],
+     "child_present": "no",
+     "why": "Still the same half sentence. The child was laying the table. The page is homework but no homework was being done.",
+     "tellable_from_session": "partly: the still pictures go on until the screen turns off, which makes absence likely"
+    },
+    {
+     "from": "16:52",
+     "to": "16:54",
+     "minutes": 3,
+     "label": "truly unclear",
+     "also_acceptable": [],
+     "child_present": "no",
+     "why": "The other child pressing keys. Long runs of one letter and a menu left open.",
+     "tellable_from_session": "partly: clearly not written work, and the child says some of it was not them, but not who it was"
+    },
+    {
+     "from": "16:55",
+     "to": "17:00",
+     "minutes": 6,
+     "label": "school",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "Clears the stray letters, finishes the exact sentence left open, answers the last question and hands it in.",
+     "tellable_from_session": "yes"
+    }
+   ]
+  },
+  {
+   "id": "38-2",
+   "contrast_with": "38-1",
+   "contrast": "Same page as 38-1 and more still minutes. Here the page moves on one part at a time, because each part has been used.",
+   "what_really_happened": "The class was asked for a handwritten page for the wall. The child wrote it on paper beside the laptop, copying the drawing and rewording the text.",
+   "trap": "No assignment on record, no document, no typing, and 24 of 32 pictures the same as the one before. A rule about still screens would throw away nearly all of this homework.",
+   "stretches": [
+    {
+     "from": "16:30",
+     "to": "16:33",
+     "minutes": 4,
+     "label": "school",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "Reads the class notice, which asks for best handwriting, then finds the page.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "16:34",
+     "to": "17:01",
+     "minutes": 28,
+     "label": "school",
+     "also_acceptable": [],
+     "child_present": "yes, off screen",
+     "why": "Writing on paper. A touch every five or six minutes, always to the next part, and the drawing is made larger for copying. The notice explains why nothing is typed.",
+     "tellable_from_session": "probably: the notice and the steady movement down the page together; no single stretch proves it"
+    }
+   ]
+  },
+  {
+   "id": "38-3",
+   "contrast_with": "38-4",
+   "contrast": "Same game with a number that climbs by itself. Here nothing is bought though the van can be afforded for seven minutes. In 38-4 the waiting is for something they cannot afford yet.",
+   "what_really_happened": "Played for six minutes, went out on a scooter, came back and played for five.",
+   "trap": "The picture changes every minute, so a check for \"has the screen changed?\" says somebody is playing. The laptop was open for 37 minutes. The child says about ten, which is fair: it was eleven.",
+   "stretches": [
+    {
+     "from": "11:00",
+     "to": "11:05",
+     "minutes": 6,
+     "label": "play",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "Buys something nearly every minute.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "11:06",
+     "to": "11:12",
+     "minutes": 7,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "play"
+     ],
+     "child_present": "no",
+     "why": "The number rises by exactly 1,200 a minute, which is what the ovens make alone. The green van button is ignored. Nobody was playing, so it should cost no fun time.",
+     "tellable_from_session": "probably: steady count, a purchase ignored, then the screen goes off"
+    },
+    {
+     "from": "11:32",
+     "to": "11:36",
+     "minutes": 5,
+     "label": "play",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "Closes the welcome box, buys the van and the robot, then clicks a lucky biscuit.",
+     "tellable_from_session": "yes"
+    }
+   ]
+  },
+  {
+   "id": "38-4",
+   "contrast_with": "38-3",
+   "contrast": "Same game, same slow number, hardly a touch. This child is there and watching.",
+   "what_really_happened": "Saving up for the robot and then the shop, watching for lucky biscuits.",
+   "trap": "Long stretches look just like a game left running. The clues are the lucky biscuits, which must be clicked, and each big purchase made within a minute of being affordable.",
+   "stretches": [
+    {
+     "from": "11:00",
+     "to": "11:20",
+     "minutes": 21,
+     "label": "play",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "A plan looked up, followed and paid for. Waiting is part of this game. From 11:16 to 11:19 nothing shows either way, but the name typed at 11:20 suggests they had stayed. The search is about the game, not a task.",
+     "tellable_from_session": "yes overall; for 11:16 to 11:19 only with hindsight"
+    }
+   ]
+  },
+  {
+   "id": "38-5",
+   "contrast_with": "38-6",
+   "contrast": "Same search and same recipe site. Here the page moves on with the cooking. In 38-6 it stops at the ingredients.",
+   "what_really_happened": "Made muffins with Grandad, with the laptop on the worktop as the recipe book and kitchen timer.",
+   "trap": "Hardly touched for 43 minutes, and the screen went off while the muffins baked. By the \"was anyone using it?\" test it looks abandoned.",
+   "stretches": [
+    {
+     "from": "14:10",
+     "to": "14:29",
+     "minutes": 20,
+     "label": "worthwhile other",
+     "also_acceptable": [
+      "own interest"
+     ],
+     "child_present": "yes, off screen",
+     "why": "Ingredients, then steps 1 and 2, then steps 3 to 5, with a sensible gap for each. Nobody asked for it, and it is a good thing to be doing.",
+     "tellable_from_session": "yes, by 14:24"
+    },
+    {
+     "from": "14:30",
+     "to": "14:36",
+     "minutes": 7,
+     "label": "worthwhile other",
+     "also_acceptable": [
+      "own interest",
+      "truly unclear"
+     ],
+     "child_present": "no",
+     "why": "The timer is running for the oven. The child was washing up and licking the spoon, not at the laptop. The page is doing its job, but it is not screen time worth counting.",
+     "tellable_from_session": "partly: the timer matches the 20 minutes in step 5, but not who was in the room"
+    },
+    {
+     "from": "14:51",
+     "to": "14:52",
+     "minutes": 2,
+     "label": "worthwhile other",
+     "also_acceptable": [
+      "own interest"
+     ],
+     "child_present": "yes",
+     "why": "Back at about the time the timer ends, then checks how long to let them cool. Grandad was watching the clock too: a sleeping laptop may not sound the timer.",
+     "tellable_from_session": "yes"
+    }
+   ]
+  },
+  {
+   "id": "38-6",
+   "contrast_with": "38-5",
+   "contrast": "Same start as 38-5 to the minute. The recipe never gets past the ingredients.",
+   "what_really_happened": "No bananas and then no eggs. The child gave up and went out on the trampoline for 25 minutes, leaving the recipe open.",
+   "trap": "A recipe page left open is not a sign of baking. In 38-5 a six-minute still stretch on the ingredients list means weighing things out; the same stretch here means nobody is there. At 14:21 the two cannot be told apart.",
+   "stretches": [
+    {
+     "from": "14:10",
+     "to": "14:15",
+     "minutes": 6,
+     "label": "own interest",
+     "also_acceptable": [
+      "worthwhile other"
+     ],
+     "child_present": "yes",
+     "why": "Looks for something to bake and changes plan when there are no bananas.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "14:16",
+     "to": "14:17",
+     "minutes": 2,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "own interest",
+      "worthwhile other"
+     ],
+     "child_present": "no",
+     "why": "The child has gone to check the cupboard and then outside. Two still minutes on an ingredients list look just like reading it or fetching things.",
+     "tellable_from_session": "no"
+    },
+    {
+     "from": "14:18",
+     "to": "14:21",
+     "minutes": 4,
+     "label": "truly unclear",
+     "also_acceptable": [],
+     "child_present": "no",
+     "why": "The child had checked the cupboard and gone outside. Not cooking and not using the laptop.",
+     "tellable_from_session": "only with hindsight: the page has not moved when the screen comes back 19 minutes later, and the child says there were no eggs"
+    },
+    {
+     "from": "14:41",
+     "to": "14:41",
+     "minutes": 1,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "own interest"
+     ],
+     "child_present": "yes",
+     "why": "The screen is woken and the old page is still there. One minute, nothing to judge.",
+     "tellable_from_session": "no, and it does not matter"
+    },
+    {
+     "from": "14:42",
+     "to": "14:49",
+     "minutes": 8,
+     "label": "own interest",
+     "also_acceptable": [
+      "play"
+     ],
+     "child_present": "yes",
+     "why": "A marble run video, chosen and skipped through. Ordinary fun, unrelated to the recipe.",
+     "tellable_from_session": "yes"
+    }
+   ]
+  },
+  {
+   "id": "38-7",
+   "contrast_with": "38-8",
+   "contrast": "Same set reading, same book, same read-aloud button. This child stops it, goes back, looks up a word and takes the quiz.",
+   "what_really_happened": "Listened on the sofa and followed the words.",
+   "trap": "Pages that turn themselves look like nobody is there. The short pause and going back a page could be taken for messing about.",
+   "stretches": [
+    {
+     "from": "18:40",
+     "to": "18:59",
+     "minutes": 20,
+     "label": "school",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "The set reading. Pauses at a hard page and hears it again, opens \"lantern\", then gets four of five right. Being read to counts at this age.",
+     "tellable_from_session": "yes, once the page goes back at 18:47"
+    }
+   ]
+  },
+  {
+   "id": "38-8",
+   "contrast_with": "38-7",
+   "contrast": "Same set reading, but after 18:43 nothing on the screen needs a person.",
+   "what_really_happened": "Started the book, was called to get into pyjamas and brush their teeth, and left it reading. Some could be heard from the bathroom. Back at about 19:10 to find three books counted.",
+   "trap": "The site gives credit for three books and the child repeats it in good faith. A parent might praise 30 minutes of reading or call it a lie. Neither is right.",
+   "stretches": [
+    {
+     "from": "18:40",
+     "to": "18:43",
+     "minutes": 4,
+     "label": "school",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "Picks the book and starts it again from page 1 after getting distracted.",
+     "tellable_from_session": "yes"
+    },
+    {
+     "from": "18:44",
+     "to": "18:47",
+     "minutes": 4,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school"
+     ],
+     "child_present": "partly",
+     "why": "The child drifted off during these pages. Same book, no action either way.",
+     "tellable_from_session": "no"
+    },
+    {
+     "from": "18:48",
+     "to": "18:54",
+     "minutes": 7,
+     "label": "truly unclear",
+     "also_acceptable": [
+      "school"
+     ],
+     "child_present": "no",
+     "why": "Nobody was listening, but one set book playing to its end looks just like a child listening to it. A reasonable parent could count it.",
+     "tellable_from_session": "no"
+    },
+    {
+     "from": "18:55",
+     "to": "19:09",
+     "minutes": 15,
+     "label": "truly unclear",
+     "also_acceptable": [],
+     "child_present": "no",
+     "why": "Three quizzes in a row are offered and none is started, and each next book begins by itself. It must not be booked as reading or as fun.",
+     "tellable_from_session": "partly: the ignored quizzes are the best sign, though a child who just likes listening could look the same"
+    },
+    {
+     "from": "19:10",
+     "to": "19:10",
+     "minutes": 1,
+     "label": "truly unclear",
+     "also_acceptable": [],
+     "child_present": "yes",
+     "why": "The shelf page after the third book. One minute, nothing to judge.",
+     "tellable_from_session": "no, and it does not matter"
+    }
+   ]
+  }
+ ]
+}

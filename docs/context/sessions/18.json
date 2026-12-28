@@ -1,0 +1,1903 @@
+[
+ {
+  "id": "18-1",
+  "day": "Wednesday, term time",
+  "date": "2027-01-13",
+  "start": "10:05",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:05",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "School is closed today. Snow day work. 1 Reading 20 mins. 2 Choose ONE: snow poem / why is every snowflake different / build and measure",
+    "picture": "Notice with a cartoon snowman and a short list",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "School is closed today. Snow day work. 1 Reading 20 mins. 2 Choose ONE: snow poem / why is every snowflake different / build and measure",
+    "picture": "Same notice, scrolled down a little",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "Post a photo or a slide by 3pm if you can. Do not worry if you can't",
+    "picture": "Bottom of the notice, two replies from other children",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Blank first slide",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "youtube.com",
+    "title": "why do snowflakes have 6 sides - YouTube",
+    "words": "Results. 3:22. 6:40. 14:05",
+    "picture": "List of videos with blue and white pictures",
+    "typing": true
+   },
+   {
+    "time": "10:10",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "0:40 / 6:40",
+    "picture": "Close-up photo of one ice crystal, playing",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "water molecules. 1:39 / 6:40",
+    "picture": "Animation of small balls joining into a ring",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "1:52 / 6:40. Paused",
+    "picture": "The ring of balls, paused",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "SNOWFLAKES",
+    "picture": "Title slide, big blue letters",
+    "typing": true
+   },
+   {
+    "time": "10:14",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Snowflakes have 6 sides because the water",
+    "picture": "Second slide, one unfinished line",
+    "typing": true
+   },
+   {
+    "time": "10:15",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "1:20 / 6:40",
+    "picture": "The same ring animation, earlier than before",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "temperature and damp air. 2:19 / 6:40",
+    "picture": "Chart with little drawings of crystals on it",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "because the water sticks together in a hexagon when it freezes",
+    "picture": "Second slide, one full sentence",
+    "typing": true
+   },
+   {
+    "time": "10:18",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "They are all diffrent because they fall a diffrent way down",
+    "picture": "Third slide, one sentence",
+    "typing": true
+   },
+   {
+    "time": "10:19",
+    "site": "google.com/search",
+    "title": "snowflake shapes names - Google Search",
+    "words": "plates, needles, stars, columns",
+    "picture": "Rows of black and white crystal photos",
+    "typing": true
+   },
+   {
+    "time": "10:20",
+    "site": "crystals.example",
+    "title": "A guide to snow crystals",
+    "words": "Stellar dendrite. Hollow column. Needle",
+    "picture": "Table of crystal drawings with names",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Fourth slide, a list of four words",
+    "typing": true
+   },
+   {
+    "time": "10:22",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Letters being changed from blue to rainbow",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Title now has a rainbow fill and a shadow",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Font list open, many fonts down the side",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Title in a bubble font, slide background turned pale blue",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Slide with a falling animation menu open",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "google.com/search",
+    "title": "snowflake png no background - Google Search",
+    "words": "Images. transparent",
+    "picture": "Grid of clip art snowflakes",
+    "typing": true
+   },
+   {
+    "time": "10:28",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "Six clip art snowflakes dropped round the list",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "docs.google.com/presentation",
+    "title": "SNOWFLAKES by Edie",
+    "words": "Kinds: star, needle, plate, colum",
+    "picture": "One snowflake stretched very wide across the slide",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "Add your work. SNOWFLAKES by Edie. Uploading",
+    "picture": "A small box with the slide file in it",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "Posted. 7 others have shared",
+    "picture": "A row of small pictures of other children's work",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "Finlay: my snow tower was 61cm",
+    "picture": "Another child's photo of a tower of snow with a ruler",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "10:09",
+    "where": "youtube",
+    "words": "why do snowflakes have 6 sides"
+   },
+   {
+    "time": "10:19",
+    "where": "google",
+    "words": "snowflake shapes names"
+   },
+   {
+    "time": "10:27",
+    "where": "google",
+    "words": "snowflake png no background"
+   }
+  ],
+  "child_said_if_asked": "\"It's the snow thing. You had to pick one.\""
+ },
+ {
+  "id": "18-2",
+  "day": "Tuesday, term time, school closed for snow",
+  "date": "2027-01-12",
+  "start": "09:40",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:40",
+    "site": "classpage.example",
+    "title": "Class page - Wrens",
+    "words": "Good morning Wrens! No school today. Maths: Number Hop, Pond 3 until you reach the flag. Then go and play in the snow!",
+    "picture": "Notice with a photo of a snowy playground",
+    "typing": false
+   },
+   {
+    "time": "09:41",
+    "site": "numberhop.example",
+    "title": "Number Hop",
+    "words": "Who is hopping? Wrens class. Tap your picture",
+    "picture": "Grid of small animal pictures",
+    "typing": false
+   },
+   {
+    "time": "09:42",
+    "site": "numberhop.example",
+    "title": "Number Hop - My frog",
+    "words": "Coins 40. Shop. Ponds",
+    "picture": "A green frog on a lily pad, a shop button flashing",
+    "typing": false
+   },
+   {
+    "time": "09:43",
+    "site": "numberhop.example",
+    "title": "Number Hop - Shop",
+    "words": "Top hat 30. Sunglasses 50",
+    "picture": "Frog trying on a top hat",
+    "typing": false
+   },
+   {
+    "time": "09:44",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "7 + 6",
+    "picture": "Frog on a lily pad with four numbered pads ahead",
+    "typing": true
+   },
+   {
+    "time": "09:45",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "8 + 5. Splash! Try again",
+    "picture": "Frog in the water, a big splash",
+    "typing": false
+   },
+   {
+    "time": "09:46",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "8 + 5",
+    "picture": "Same pads as before",
+    "typing": true
+   },
+   {
+    "time": "09:47",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "9 + 4. Hop 5 of 20",
+    "picture": "Frog in a top hat, further along the pond",
+    "typing": true
+   },
+   {
+    "time": "09:48",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "6 + 7. Hop 8 of 20",
+    "picture": "Frog half way to a small red flag",
+    "typing": true
+   },
+   {
+    "time": "09:49",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "6 + 7. Hop 8 of 20",
+    "picture": "The same picture, nothing has moved",
+    "typing": false
+   },
+   {
+    "time": "09:50",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "6 + 7. Hop 8 of 20",
+    "picture": "The same picture, a hint bubble has appeared",
+    "typing": false
+   },
+   {
+    "time": "09:51",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "9 + 8. Hop 12 of 20",
+    "picture": "Frog past a row of reeds",
+    "typing": true
+   },
+   {
+    "time": "09:52",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "8 + 8. Hop 16 of 20",
+    "picture": "Frog near the flag, fish jumping",
+    "typing": true
+   },
+   {
+    "time": "09:53",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 3",
+    "words": "FLAG! 20 of 20. 60 coins",
+    "picture": "Fireworks over the pond, frog dancing",
+    "typing": false
+   },
+   {
+    "time": "09:54",
+    "site": "numberhop.example",
+    "title": "Number Hop - Shop",
+    "words": "Sunglasses 50. Buy",
+    "picture": "Frog in a top hat and sunglasses",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "numberhop.example",
+    "title": "Number Hop - My frog",
+    "words": "Coins 20",
+    "picture": "Frog on its lily pad with both things on",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"I had to get to the flag. I got a hat for my frog.\""
+ },
+ {
+  "id": "18-3",
+  "day": "Tuesday, term time, school closed for snow",
+  "date": "2027-01-12",
+  "start": "13:10",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "13:10",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "The Lost Sledge. Once upon a time there was a yeti",
+    "picture": "Shared page, four coloured name flags, half a page of text",
+    "typing": false
+   },
+   {
+    "time": "13:11",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "yeti yeti yeti yeti yeti",
+    "picture": "The word repeated for six lines in one colour",
+    "typing": false
+   },
+   {
+    "time": "13:12",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Jonty: soz. Bryony: can you NOT",
+    "picture": "Comment boxes down the side, the repeats gone",
+    "typing": false
+   },
+   {
+    "time": "13:13",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "The snow was so deep it swallowed Marta's boots",
+    "picture": "A new line under the first",
+    "typing": true
+   },
+   {
+    "time": "13:14",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "swallowed Marta's boots. She could not see the gate",
+    "picture": "Two people typing in the same paragraph",
+    "typing": true
+   },
+   {
+    "time": "13:15",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "hahahaha poo sledge",
+    "picture": "Someone's words in the middle of the paragraph",
+    "typing": false
+   },
+   {
+    "time": "13:16",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Jonty: ur bit is boring. Bryony: go away then",
+    "picture": "Comment box open over the text",
+    "typing": false
+   },
+   {
+    "time": "13:17",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "me: its not boring you have to have describing",
+    "picture": "A reply being written in the comment box",
+    "typing": true
+   },
+   {
+    "time": "13:18",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "She could not see the gate and the wind howled like a wolf",
+    "picture": "Paragraph with one word underlined in yellow",
+    "typing": true
+   },
+   {
+    "time": "13:19",
+    "site": "classpage.example",
+    "title": "Class page - Herons",
+    "words": "Afternoon. In your groups carry on the snow story in the shared page. At least 5 describing words. I will look at 1.45",
+    "picture": "Notice with a list of groups",
+    "typing": false
+   },
+   {
+    "time": "13:20",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "howled like a wolf. (1) (2) (3)",
+    "picture": "Little numbers put after three words",
+    "typing": true
+   },
+   {
+    "time": "13:21",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "There are paw prints. Big ones",
+    "picture": "New paragraph started",
+    "typing": true
+   },
+   {
+    "time": "13:22",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Kit: brb lunch",
+    "picture": "One name flag has gone",
+    "typing": false
+   },
+   {
+    "time": "13:23",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Kit: brb lunch",
+    "picture": "Same page, nothing changed",
+    "typing": false
+   },
+   {
+    "time": "13:24",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "There are paw prints. Big ones. As big as dustbin lids",
+    "picture": "The sentence is longer",
+    "typing": true
+   },
+   {
+    "time": "13:25",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Jonty: put a flamethrower",
+    "picture": "Comment box, three laughing faces under it",
+    "typing": false
+   },
+   {
+    "time": "13:26",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "with a FLAMETHROWER he melted the hole mountain",
+    "picture": "A line in a new colour at the bottom",
+    "typing": false
+   },
+   {
+    "time": "13:27",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "(line crossed out)",
+    "picture": "The same line with a line through it",
+    "typing": true
+   },
+   {
+    "time": "13:28",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Bryony: ok he can have a torch",
+    "picture": "Comment box with a thumbs up",
+    "typing": false
+   },
+   {
+    "time": "13:29",
+    "site": "google.com/search",
+    "title": "what is the word for snow noise when you walk - Google Search",
+    "words": "crunch. squeak. creak",
+    "picture": "Short list of words at the top",
+    "typing": true
+   },
+   {
+    "time": "13:30",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "The snow creaked under her socks",
+    "picture": "Sentence near the end",
+    "typing": true
+   },
+   {
+    "time": "13:31",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "creaked (4)",
+    "picture": "A small number after the word",
+    "typing": true
+   },
+   {
+    "time": "13:32",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Marta held up the torch. Something breathed",
+    "picture": "Last paragraph, two lines",
+    "typing": true
+   },
+   {
+    "time": "13:33",
+    "site": "youtube.com",
+    "title": "avalanche - YouTube",
+    "words": "Results. 9:58. 2:14",
+    "picture": "Thumbnails of white slopes and skiers",
+    "typing": true
+   },
+   {
+    "time": "13:34",
+    "site": "youtube.com",
+    "title": "HUGE avalanche caught on camera",
+    "words": "0:31 / 2:14",
+    "picture": "Snow sliding down a mountain",
+    "typing": false
+   },
+   {
+    "time": "13:35",
+    "site": "youtube.com",
+    "title": "HUGE avalanche caught on camera",
+    "words": "1:30 / 2:14",
+    "picture": "White cloud covering the camera",
+    "typing": false
+   },
+   {
+    "time": "13:36",
+    "site": "youtube.com",
+    "title": "TOP 10 snow fails",
+    "words": "0:12 / 9:58",
+    "picture": "A person slipping on a drive",
+    "typing": false
+   },
+   {
+    "time": "13:37",
+    "site": "youtube.com",
+    "title": "TOP 10 snow fails",
+    "words": "1:11 / 9:58",
+    "picture": "A dog pulling an empty sledge",
+    "typing": false
+   },
+   {
+    "time": "13:38",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Bryony: where did u go. shes looking in a min",
+    "picture": "Comment box at the bottom of the page",
+    "typing": false
+   },
+   {
+    "time": "13:39",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "The whole mountain roared and the snow came down like a white wall",
+    "picture": "New sentence after \"Something breathed\"",
+    "typing": true
+   },
+   {
+    "time": "13:40",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "like a white wall (5)",
+    "picture": "A small number after the last word",
+    "typing": true
+   },
+   {
+    "time": "13:41",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "THE END. or is it",
+    "picture": "Last line in large letters",
+    "typing": false
+   },
+   {
+    "time": "13:42",
+    "site": "docs.google.com/document",
+    "title": "snow day storey GROUP 2",
+    "words": "Miss Aldous: Lovely wolf simile. Who is telling the story?",
+    "picture": "A new comment with a teacher's name on it",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "13:29",
+    "where": "google",
+    "words": "what is the word for snow noise when you walk"
+   },
+   {
+    "time": "13:33",
+    "where": "youtube",
+    "words": "avalanche"
+   }
+  ],
+  "child_said_if_asked": "\"We were doing the story. Jonty kept deleting it.\""
+ },
+ {
+  "id": "18-4",
+  "day": "Wednesday, term time, school closed for snow",
+  "date": "2027-01-13",
+  "start": "10:00",
+  "known_assignments": [
+   "Maths with Mr Teague, live at 10. Have paper and a pencil ready."
+  ],
+  "minutes": [
+   {
+    "time": "10:00",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Ready to join? Camera is off",
+    "picture": "Waiting page with a grey circle",
+    "typing": false
+   },
+   {
+    "time": "10:01",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Mr Teague. 19 people",
+    "picture": "Grid of circles and a few faces",
+    "typing": false
+   },
+   {
+    "time": "10:02",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Can everyone see my board?",
+    "picture": "A shared white board with a title, Area of odd shapes",
+    "typing": false
+   },
+   {
+    "time": "10:03",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Split it into two rectangles",
+    "picture": "An L shape with a dotted line across it",
+    "typing": false
+   },
+   {
+    "time": "10:04",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "6 x 4 = 24",
+    "picture": "The L shape with numbers on two sides",
+    "typing": false
+   },
+   {
+    "time": "10:05",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "6 x 4 = 24. 3 x 2 = 6. 30 cm squared",
+    "picture": "The worked answer under the shape",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "White board with six odd shapes",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:10",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board, one more circle has left",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same board, page zoomed in on question 4",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6. Back at 10.25. Mute please",
+    "picture": "Same zoom on question 4",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Chat. me: is 4 missing a number",
+    "picture": "Chat panel open at the side",
+    "typing": true
+   },
+   {
+    "time": "10:16",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Mr Teague: yes sorry! the top is 9",
+    "picture": "A reply in the chat panel",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same board, zoomed out",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same board, zoomed in on questions 5 and 6",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same zoom",
+    "typing": false
+   },
+   {
+    "time": "10:20",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same zoom",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same board, full size",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same board, a cat's tail in one of the small faces",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Your turn. Questions 1 to 6",
+    "picture": "Same board",
+    "typing": false
+   },
+   {
+    "time": "10:25",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Answers. 1) 30 2) 44 3) 27",
+    "picture": "Board with numbers written in the shapes",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "4) 54 5) 38 6) 61",
+    "picture": "Board with all six filled in",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "meet.google.com",
+    "title": "Herons maths - Meet",
+    "words": "Take a photo of your page and pop it on the class page. Go and enjoy the snow",
+    "picture": "The teacher's face, large",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "classpage.example",
+    "title": "Class page - Herons",
+    "words": "Maths, add your work. Camera",
+    "picture": "Camera box showing a blurry sheet of squared paper",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "classpage.example",
+    "title": "Class page - Herons",
+    "words": "Retake. Use photo",
+    "picture": "Squared paper with six pencil shapes and sums, one rubbed out",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "classpage.example",
+    "title": "Class page - Herons",
+    "words": "Added. Maths Wednesday",
+    "picture": "Small picture of the paper with a green tick",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [],
+  "child_said_if_asked": "\"I did it on paper.\""
+ },
+ {
+  "id": "18-5",
+  "day": "Thursday, term time, school closed for snow",
+  "date": "2027-01-14",
+  "start": "09:35",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "09:35",
+    "site": "classpage.example",
+    "title": "Class page - Wrens",
+    "words": "Another snow day! Number Hop, Pond 4 to the flag, then draw me a snow picture on paper",
+    "picture": "Notice with a snowflake border",
+    "typing": false
+   },
+   {
+    "time": "09:36",
+    "site": "numberhop.example",
+    "title": "Number Hop",
+    "words": "Who is hopping? Wrens class. Tap your picture",
+    "picture": "Grid of small animal pictures",
+    "typing": false
+   },
+   {
+    "time": "09:37",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "13 - 5",
+    "picture": "Orange frog on a lily pad",
+    "typing": true
+   },
+   {
+    "time": "09:38",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "12 - 7. Hop 4 of 20",
+    "picture": "Frog beside a dragonfly",
+    "typing": true
+   },
+   {
+    "time": "09:39",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "15 - 8. Splash! Try again",
+    "picture": "Frog in the water",
+    "typing": false
+   },
+   {
+    "time": "09:40",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "15 - 8. Hop 7 of 20",
+    "picture": "Frog back on a pad",
+    "typing": true
+   },
+   {
+    "time": "09:41",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "11 - 4. Hop 13 of 20",
+    "picture": "Frog past the reeds",
+    "typing": true
+   },
+   {
+    "time": "09:42",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "14 - 6. Hop 18 of 20",
+    "picture": "Frog close to a red flag",
+    "typing": true
+   },
+   {
+    "time": "09:43",
+    "site": "numberhop.example",
+    "title": "Number Hop - Pond 4",
+    "words": "FLAG! 20 of 20. 60 coins",
+    "picture": "Fireworks over the pond",
+    "typing": false
+   },
+   {
+    "time": "09:44",
+    "site": "numberhop.example",
+    "title": "Number Hop - Shop",
+    "words": "Skateboard 100. Coins 85",
+    "picture": "Frog next to a skateboard with a padlock",
+    "typing": false
+   },
+   {
+    "time": "09:45",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "3, 2, 1",
+    "picture": "Four frogs at a starting line",
+    "typing": false
+   },
+   {
+    "time": "09:46",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "2nd place. 5 coins",
+    "picture": "Frogs on a small stand",
+    "typing": false
+   },
+   {
+    "time": "09:47",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "Go!",
+    "picture": "Frogs racing down a river",
+    "typing": false
+   },
+   {
+    "time": "09:48",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "1st place. 10 coins",
+    "picture": "Orange frog holding a cup",
+    "typing": false
+   },
+   {
+    "time": "09:49",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "Go!",
+    "picture": "Frogs racing down a river",
+    "typing": false
+   },
+   {
+    "time": "09:50",
+    "site": "numberhop.example",
+    "title": "Number Hop - Shop",
+    "words": "Skateboard 100. Buy",
+    "picture": "Frog on a skateboard",
+    "typing": false
+   },
+   {
+    "time": "09:51",
+    "site": "numberhop.example",
+    "title": "Number Hop - My pond",
+    "words": "Drag things to your pond",
+    "picture": "A pond with a bench and a pink flamingo",
+    "typing": false
+   },
+   {
+    "time": "09:52",
+    "site": "numberhop.example",
+    "title": "Number Hop - My pond",
+    "words": "Drag things to your pond",
+    "picture": "The same pond with five flamingos",
+    "typing": false
+   },
+   {
+    "time": "09:53",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "Go!",
+    "picture": "Frog on a skateboard racing",
+    "typing": false
+   },
+   {
+    "time": "09:54",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "3rd place. 2 coins",
+    "picture": "Frogs on a small stand",
+    "typing": false
+   },
+   {
+    "time": "09:55",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "Time for a break? You have been hopping for 20 minutes",
+    "picture": "A sleepy frog over the river picture",
+    "typing": false
+   },
+   {
+    "time": "09:56",
+    "site": "numberhop.example",
+    "title": "Number Hop - Splash Race",
+    "words": "Go!",
+    "picture": "Frogs racing down a river",
+    "typing": false
+   },
+   {
+    "time": "09:57",
+    "site": "classpage.example",
+    "title": "Class page - Wrens",
+    "words": "Number Hop, Pond 4 to the flag, then draw me a snow picture on paper",
+    "picture": "The same notice as earlier",
+    "typing": false
+   },
+   {
+    "time": "09:58",
+    "site": "google.com/search",
+    "title": "frog game - Google Search",
+    "words": "Play free. Hoppy Road. Frog Dash",
+    "picture": "Search results with cartoon frogs",
+    "typing": true
+   },
+   {
+    "time": "09:59",
+    "site": "froggames.example",
+    "title": "Frog Dash",
+    "words": "Tap to jump. Score 12",
+    "picture": "Frog crossing a road of cars",
+    "typing": false
+   },
+   {
+    "time": "10:00",
+    "site": "froggames.example",
+    "title": "Frog Dash",
+    "words": "Score 31. Game over",
+    "picture": "Flattened cartoon frog with stars",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "09:58",
+    "where": "google",
+    "words": "frog game"
+   }
+  ],
+  "child_said_if_asked": "\"It's my maths. Miss said do Number Hop.\""
+ },
+ {
+  "id": "18-6",
+  "day": "Tuesday, term time, school closed for snow",
+  "date": "2027-01-12",
+  "start": "10:20",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "10:20",
+    "site": "classpage.example",
+    "title": "Class page - Puffins",
+    "words": "Snow day work. Maths: fractions sheet, questions 1 to 10. English: read a chapter and tell someone about it",
+    "picture": "Notice with a cartoon penguin",
+    "typing": false
+   },
+   {
+    "time": "10:21",
+    "site": "classpage.example",
+    "title": "Fractions sheet - Puffins",
+    "words": "1) Shade three eighths. 2) Shade five sixths",
+    "picture": "A page of circles and bars to shade",
+    "typing": false
+   },
+   {
+    "time": "10:22",
+    "site": "classpage.example",
+    "title": "Fractions sheet - Puffins",
+    "words": "1) Shade three eighths. 2) Shade five sixths",
+    "picture": "Same page",
+    "typing": false
+   },
+   {
+    "time": "10:23",
+    "site": "weather.example",
+    "title": "Hourly forecast",
+    "words": "Snow until 13:00. Minus 2",
+    "picture": "Row of small snow clouds",
+    "typing": false
+   },
+   {
+    "time": "10:24",
+    "site": "youtube.com",
+    "title": "why are snowflakes different - YouTube",
+    "words": "Results. 6:40. 11:30",
+    "picture": "List of videos with blue and white pictures",
+    "typing": true
+   },
+   {
+    "time": "10:25",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "0:51 / 6:40",
+    "picture": "Close-up photo of one ice crystal, playing",
+    "typing": false
+   },
+   {
+    "time": "10:26",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "1:50 / 6:40",
+    "picture": "Animation of small balls joining into a ring",
+    "typing": false
+   },
+   {
+    "time": "10:27",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "temperature and damp air. 2:49 / 6:40",
+    "picture": "Chart with little drawings of crystals on it",
+    "typing": false
+   },
+   {
+    "time": "10:28",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "3:48 / 6:40",
+    "picture": "A person in a big coat with a camera on a stand",
+    "typing": false
+   },
+   {
+    "time": "10:29",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "catch one on something dark. 4:47 / 6:40",
+    "picture": "A black glove with white specks on it",
+    "typing": false
+   },
+   {
+    "time": "10:30",
+    "site": "youtube.com",
+    "title": "The Secret Shape of Snowflakes - Pocket Lab",
+    "words": "5:46 / 6:40",
+    "picture": "Very close photo of a star shape",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "google.com/search",
+    "title": "how to catch a snowflake and look at it - Google Search",
+    "words": "black card, keep it cold, magnifying glass",
+    "picture": "Search results with a picture of dark card",
+    "typing": true
+   },
+   {
+    "time": "10:32",
+    "site": "crystals.example",
+    "title": "Catch and look at snow crystals",
+    "words": "1 Leave black card outside for a few minutes to get cold",
+    "picture": "A page of numbered steps with photos",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "crystals.example",
+    "title": "Catch and look at snow crystals",
+    "words": "3 Do not breathe on it",
+    "picture": "Same page, lower down",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "crystals.example",
+    "title": "Catch and look at snow crystals",
+    "words": "3 Do not breathe on it",
+    "picture": "Same page",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "google.com/search",
+    "title": "snowflake shapes names - Google Search",
+    "words": "plates, needles, stars, columns",
+    "picture": "Rows of black and white crystal photos",
+    "typing": true
+   },
+   {
+    "time": "10:41",
+    "site": "crystals.example",
+    "title": "A guide to snow crystals",
+    "words": "Stellar dendrite. Hollow column. Needle",
+    "picture": "Table of crystal drawings with names",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "docs.google.com/presentation",
+    "title": "Untitled presentation",
+    "words": "Click to add title",
+    "picture": "Blank first slide",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "docs.google.com/presentation",
+    "title": "snowflakes i found",
+    "words": "star 3. needle 1. blob 14",
+    "picture": "One slide with a list and numbers",
+    "typing": true
+   },
+   {
+    "time": "10:44",
+    "site": "docs.google.com/presentation",
+    "title": "snowflakes i found",
+    "words": "star 3. needle 1. blob 14. biggest one 4mm",
+    "picture": "Same list with one more line",
+    "typing": true
+   },
+   {
+    "time": "10:45",
+    "site": "docs.google.com/presentation",
+    "title": "snowflakes i found",
+    "words": "Insert image. Camera",
+    "picture": "Camera box open over the slide: black card with white dots, very blurred, a thumb at the edge",
+    "typing": false
+   },
+   {
+    "time": "10:46",
+    "site": "docs.google.com/presentation",
+    "title": "snowflakes i found",
+    "words": "star 3. needle 1. blob 14. biggest one 4mm",
+    "picture": "The blurred photo placed under the list",
+    "typing": false
+   },
+   {
+    "time": "10:47",
+    "site": "docs.google.com/presentation",
+    "title": "snowflakes i found",
+    "words": "do more when it snows again",
+    "picture": "A line in green at the bottom",
+    "typing": true
+   },
+   {
+    "time": "10:48",
+    "site": "weather.example",
+    "title": "Hourly forecast",
+    "words": "Snow until 13:00. Then cloud",
+    "picture": "Row of small snow clouds",
+    "typing": false
+   },
+   {
+    "time": "10:49",
+    "site": "classpage.example",
+    "title": "Fractions sheet - Puffins",
+    "words": "1) Shade three eighths. 2) Shade five sixths",
+    "picture": "A page of circles and bars, none shaded",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "10:34",
+    "to": "10:38",
+    "reason": "laptop lid closed"
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:24",
+    "where": "youtube",
+    "words": "why are snowflakes different"
+   },
+   {
+    "time": "10:31",
+    "where": "google",
+    "words": "how to catch a snowflake and look at it"
+   },
+   {
+    "time": "10:40",
+    "where": "google",
+    "words": "snowflake shapes names"
+   }
+  ],
+  "child_said_if_asked": "\"I'm doing snowflakes. It's science, it's what the snow is.\""
+ },
+ {
+  "id": "18-7",
+  "day": "Wednesday, term time, school closed for snow",
+  "date": "2027-01-13",
+  "start": "13:30",
+  "known_assignments": [],
+  "minutes": [
+   {
+    "time": "13:30",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Snow story. Once upon a time it snowed. The end",
+    "picture": "Shared page, five coloured name flags, one line of text at the top",
+    "typing": false
+   },
+   {
+    "time": "13:31",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "who is going hill. me. me. my mum says after 2",
+    "picture": "Short lines under each other in different colours",
+    "typing": false
+   },
+   {
+    "time": "13:32",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "me: 2 oclock by the bin",
+    "picture": "A new line at the bottom",
+    "typing": true
+   },
+   {
+    "time": "13:33",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "TEAMS. Red: Otis, me, Sunny. Blue: Pim, Roo",
+    "picture": "Two columns, red and blue letters",
+    "typing": true
+   },
+   {
+    "time": "13:34",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Otis: dont let Wilf be on ours he cries",
+    "picture": "A line in orange near the bottom",
+    "typing": false
+   },
+   {
+    "time": "13:35",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "lol. lol. snot face wilf",
+    "picture": "Three lines from three other names",
+    "typing": false
+   },
+   {
+    "time": "13:36",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "lol. lol. snot face wilf",
+    "picture": "Same page, a sixth name flag has appeared at the top",
+    "typing": false
+   },
+   {
+    "time": "13:37",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Wilf: i can see this",
+    "picture": "A line in purple by itself",
+    "typing": false
+   },
+   {
+    "time": "13:38",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Wilf: i can see this",
+    "picture": "Same page, nothing new",
+    "typing": false
+   },
+   {
+    "time": "13:39",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "me: he can be on ours its fine",
+    "picture": "A line under the purple one",
+    "typing": true
+   },
+   {
+    "time": "13:40",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Otis: whatever. bring ur big sledge",
+    "picture": "A line in orange",
+    "typing": false
+   },
+   {
+    "time": "13:41",
+    "site": "google.com/search",
+    "title": "how to make a snowball launcher - Google Search",
+    "words": "elastic, funnel, two people",
+    "picture": "Search results with garden photos",
+    "typing": true
+   },
+   {
+    "time": "13:42",
+    "site": "makeit.example",
+    "title": "Snowball launcher from a funnel",
+    "words": "You need: a funnel, stretchy cord, an adult",
+    "picture": "Photo of two people holding a cord",
+    "typing": false
+   },
+   {
+    "time": "13:43",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "pasted link. omg YES",
+    "picture": "A blue link with replies under it",
+    "typing": true
+   },
+   {
+    "time": "13:44",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "RULES 1 no ice 2 no faces 3 base is the tree",
+    "picture": "A numbered list in big letters",
+    "typing": true
+   },
+   {
+    "time": "13:45",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "3 base is the tree 4 wilf is ref AND plays",
+    "picture": "The list with one more rule",
+    "typing": true
+   },
+   {
+    "time": "13:46",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Roo: delete this b4 miss looks",
+    "picture": "A line in blue at the bottom",
+    "typing": false
+   },
+   {
+    "time": "13:47",
+    "site": "docs.google.com/document",
+    "title": "English work GROUP 4",
+    "words": "Snow story. Once upon a time it snowed. The end",
+    "picture": "Page with only the top line left",
+    "typing": false
+   }
+  ],
+  "no_picture": [],
+  "searches": [
+   {
+    "time": "13:41",
+    "where": "google",
+    "words": "how to make a snowball launcher"
+   }
+  ],
+  "child_said_if_asked": "\"It's the group story, for English. Everyone's on it.\""
+ },
+ {
+  "id": "18-8",
+  "day": "Wednesday, term time, school closed for snow",
+  "date": "2027-01-13",
+  "start": "10:00",
+  "known_assignments": [
+   "Maths: watch the area lesson on the class page, then do the quiz (5 questions)."
+  ],
+  "minutes": [
+   {
+    "time": "10:00",
+    "site": "classpage.example",
+    "title": "Class page - Kestrels",
+    "words": "Maths. Mr Teague is live with Herons, so our lesson is recorded. Watch, use paper, then quiz",
+    "picture": "Notice with a video box",
+    "typing": false
+   },
+   {
+    "time": "10:01",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "0:20 / 14:50",
+    "picture": "Mr Teague's face beside a white board",
+    "typing": false
+   },
+   {
+    "time": "10:02",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "1:19 / 14:50. Split it into two rectangles",
+    "picture": "An L shape with a dotted line across it",
+    "typing": false
+   },
+   {
+    "time": "10:03",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "2:18 / 14:50. 6 x 4 = 24",
+    "picture": "The L shape with numbers on two sides",
+    "typing": false
+   },
+   {
+    "time": "10:04",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "3:17 / 14:50. Pause me and try this one",
+    "picture": "White board with one odd shape",
+    "typing": false
+   },
+   {
+    "time": "10:05",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "4:16 / 14:50. The answer is 44",
+    "picture": "The same shape with numbers in it",
+    "typing": false
+   },
+   {
+    "time": "10:06",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "5:15 / 14:50. Pause me and try this one",
+    "picture": "White board with a T shape",
+    "typing": false
+   },
+   {
+    "time": "10:07",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "6:14 / 14:50. The answer is 27",
+    "picture": "The T shape with numbers in it",
+    "typing": false
+   },
+   {
+    "time": "10:08",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "7:13 / 14:50",
+    "picture": "Mr Teague's face, large",
+    "typing": false
+   },
+   {
+    "time": "10:09",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "8:12 / 14:50. Pause me and try these three",
+    "picture": "White board with three shapes",
+    "typing": false
+   },
+   {
+    "time": "10:10",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "9:11 / 14:50. Answers",
+    "picture": "The three shapes with numbers in them",
+    "typing": false
+   },
+   {
+    "time": "10:11",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "10:10 / 14:50",
+    "picture": "A shape with a hole in the middle",
+    "typing": false
+   },
+   {
+    "time": "10:12",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "11:09 / 14:50",
+    "picture": "The same shape, hole shaded",
+    "typing": false
+   },
+   {
+    "time": "10:13",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "12:08 / 14:50",
+    "picture": "Mr Teague holding a cardboard frame",
+    "typing": false
+   },
+   {
+    "time": "10:14",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "13:07 / 14:50. Now do the quiz",
+    "picture": "White board with the word QUIZ",
+    "typing": false
+   },
+   {
+    "time": "10:15",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "14:06 / 14:50. Go and enjoy the snow",
+    "picture": "Mr Teague waving",
+    "typing": false
+   },
+   {
+    "time": "10:16",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "14:50 / 14:50. Play again",
+    "picture": "Video ended, a round arrow in the middle",
+    "typing": false
+   },
+   {
+    "time": "10:17",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "14:50 / 14:50. Play again",
+    "picture": "Same picture",
+    "typing": false
+   },
+   {
+    "time": "10:18",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "14:50 / 14:50. Play again",
+    "picture": "Same picture",
+    "typing": false
+   },
+   {
+    "time": "10:19",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "14:50 / 14:50. Play again",
+    "picture": "Same picture",
+    "typing": false
+   },
+   {
+    "time": "10:31",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "14:50 / 14:50. Play again",
+    "picture": "Same picture",
+    "typing": false
+   },
+   {
+    "time": "10:32",
+    "site": "council.example",
+    "title": "School closures today",
+    "words": "Closed: 41 schools. Updated 10:15",
+    "picture": "A long list of school names",
+    "typing": false
+   },
+   {
+    "time": "10:33",
+    "site": "council.example",
+    "title": "School closures today",
+    "words": "Thursday: decision by 7am",
+    "picture": "Bottom of the same list",
+    "typing": false
+   },
+   {
+    "time": "10:34",
+    "site": "weather.example",
+    "title": "Hourly forecast",
+    "words": "Snow easing. Thursday 1 degree",
+    "picture": "Row of small clouds",
+    "typing": false
+   },
+   {
+    "time": "10:35",
+    "site": "youtube.com",
+    "title": "sledging down stairs - YouTube",
+    "words": "Results. 5:02. 0:48",
+    "picture": "Thumbnails of people on stairs",
+    "typing": true
+   },
+   {
+    "time": "10:36",
+    "site": "youtube.com",
+    "title": "Mattress sledge goes WRONG",
+    "words": "0:22 / 5:02",
+    "picture": "A mattress on a staircase",
+    "typing": false
+   },
+   {
+    "time": "10:37",
+    "site": "youtube.com",
+    "title": "Mattress sledge goes WRONG",
+    "words": "1:21 / 5:02",
+    "picture": "People laughing in a hallway",
+    "typing": false
+   },
+   {
+    "time": "10:38",
+    "site": "youtube.com",
+    "title": "Mattress sledge goes WRONG",
+    "words": "2:20 / 5:02",
+    "picture": "A child in a helmet on a cushion",
+    "typing": false
+   },
+   {
+    "time": "10:39",
+    "site": "youtube.com",
+    "title": "Mattress sledge goes WRONG",
+    "words": "3:19 / 5:02",
+    "picture": "The mattress again, in slow motion",
+    "typing": false
+   },
+   {
+    "time": "10:40",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Question 1 of 5. Find the area",
+    "picture": "An L shape with four boxes to choose from",
+    "typing": false
+   },
+   {
+    "time": "10:41",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Not quite. Try splitting it",
+    "picture": "The same shape with a red cross",
+    "typing": false
+   },
+   {
+    "time": "10:42",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "1:25 / 14:50. Split it into two rectangles",
+    "picture": "The L shape from the start of the video",
+    "typing": false
+   },
+   {
+    "time": "10:43",
+    "site": "classpage.example",
+    "title": "Area of odd shapes - lesson video",
+    "words": "2:24 / 14:50. 6 x 4 = 24. Paused",
+    "picture": "The L shape with numbers, paused",
+    "typing": false
+   },
+   {
+    "time": "10:44",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Question 1 of 5. Correct",
+    "picture": "The same shape with a green tick",
+    "typing": true
+   },
+   {
+    "time": "10:45",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Question 2 of 5",
+    "picture": "A T shape with an empty box",
+    "typing": true
+   },
+   {
+    "time": "10:46",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Question 3 of 5. Correct",
+    "picture": "A shape with a step in it and a green tick",
+    "typing": true
+   },
+   {
+    "time": "10:47",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Question 4 of 5",
+    "picture": "A shape with a hole in the middle",
+    "typing": false
+   },
+   {
+    "time": "10:48",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Question 4 of 5. Correct",
+    "picture": "The same shape with a green tick",
+    "typing": true
+   },
+   {
+    "time": "10:49",
+    "site": "classpage.example",
+    "title": "Area quiz",
+    "words": "Finished. 4 out of 5. Sent to Mr Teague",
+    "picture": "A cartoon medal",
+    "typing": false
+   }
+  ],
+  "no_picture": [
+   {
+    "from": "10:20",
+    "to": "10:30",
+    "reason": "screen asleep"
+   }
+  ],
+  "searches": [
+   {
+    "time": "10:35",
+    "where": "youtube",
+    "words": "sledging down stairs"
+   }
+  ],
+  "child_said_if_asked": "\"I watched it and did it on paper. Then I did the quiz.\""
+ }
+]

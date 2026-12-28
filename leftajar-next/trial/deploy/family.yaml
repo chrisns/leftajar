@@ -1,0 +1,134 @@
+# PRIVATE. Pictures, the pages, sign-in and uploads. Reached only through the Ingress.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: family
+spec:
+  # One process per database, and the old one must be gone before the new one starts.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: family
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: family
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: family
+          image: leftajar-server
+          # Built and imported by hand, so a missing image is an error here and never a download from a stranger.
+          imagePullPolicy: Never
+          command: ["node", "family.mjs"]
+          env:
+            - name: FAMILY_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: addresses
+                  key: FAMILY_HOST
+            - name: LEFTAJAR_ORIGIN
+              value: https://$(FAMILY_HOST)
+            - name: LEFTAJAR_HOST
+              value: 0.0.0.0
+            - name: LEFTAJAR_PORT
+              value: "8080"
+            - name: LEFTAJAR_DATA_DIR
+              value: /data
+            - name: LEFTAJAR_RELEASE_DIR
+              value: /releases
+            - name: LEFTAJAR_HOUSEHOLD
+              value: /household/household.json
+            # "on" lets a parent search the words of the days still kept. The child sees each search. Settle it together first.
+            - name: LEFTAJAR_SEARCH
+              value: "off"
+            - name: LEFTAJAR_PICTURE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: family
+                  key: LEFTAJAR_PICTURE_KEY
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "50m"
+            # A minute of pictures can be a 17 MB message. Four at once took 465 MB.
+            # The program that reads pictures runs beside it, one at a time, and took about 49 MB.
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+          # It deletes what is past its days before it answers, which can take a while after a long time off.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 15
+            failureThreshold: 5
+          volumeMounts:
+          - mountPath: /data
+            name: data
+          - mountPath: /releases
+            name: releases
+          - mountPath: /household
+            name: household
+            readOnly: true
+      # On the node's own disk. SQLite stalls on NFS, and some shared storage keeps what it is told to
+      # delete, which would break the promise made to the children.
+      nodeSelector:
+        kubernetes.io/hostname: home-server # the name of your node
+      volumes:
+      - name: data
+        hostPath:
+          path: /var/lib/leftajar
+          type: Directory
+      - name: releases
+        persistentVolumeClaim:
+          claimName: releases
+      - name: household
+        secret:
+          secretName: family
+          items:
+            - key: household.json
+              path: household.json
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: family
+spec:
+  ports:
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: family

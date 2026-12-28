@@ -1,0 +1,56 @@
+diff --git a/extension/scripts/browser.ts b/extension/scripts/browser.ts
+--- a/extension/scripts/browser.ts
++++ b/extension/scripts/browser.ts
+@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
+ import { build } from 'esbuild';
+ import type { MinuteUpload } from '@leftajar/contract';
+ import { buildExtension } from './build.ts';
+-import { everythingKept, join, minuteNow, openBrowser, pause, Receiver, until, worker } from './rig.ts';
++import { boxes, everythingKept, join, minuteNow, openBrowser, pause, Receiver, until, worker } from './rig.ts';
+ 
+ const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+ if (keep) mkdirSync(keep, { recursive: true });
+@@ -132,6 +132,18 @@ try {
+     equal(gap!.reason, 'not-pictured');
+     if ((await everythingKept(context)).includes('childline')) throw new Error('it was saved on the laptop');
+   });
++  await check('a readable password or one-time code keeps the page out, and an ordinary box does not', async () => {
++    const wrong: string[] = [];
++    for (const [i, [what, , out]] of boxes.entries()) {
++      await page.goto('https://box-' + i + '.example/');
++      await pause(1000);
++      // The sign and the camera ask the same question, and the sign answers at once.
++      const title = await (await worker(context)).evaluate(async () => chrome.action.getTitle({ tabId: (await chrome.tabs.query({ active: true }))[0]!.id! }));
++      if ((title === 'No pictures of this page.') !== out) wrong.push(what + (out ? ' would be pictured' : ' would be left out'));
++    }
++    equal(wrong, []);
++    return boxes.length + ' boxes';
++  });
+   await check('a help tab shown for a moment while the picture is taken is not in it', async () => {
+     await page.goto('https://docs.example/castles');
+     const opened = context.waitForEvent('page');
+diff --git a/extension/scripts/rig.ts b/extension/scripts/rig.ts
+--- a/extension/scripts/rig.ts
++++ b/extension/scripts/rig.ts
+@@ -42,6 +42,13 @@ const words = 'The castle stood on a hill above the river. Its walls were three
+ const shapes = `<canvas width=1366 height=700 style="width:100%"></canvas><script>const c=document.querySelector('canvas').getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<900;i++){const g=c.createRadialGradient(0,0,2,0,0,60);g.addColorStop(0,'hsl('+r()*360+' 80% 60%)');g.addColorStop(1,'hsl('+r()*360+' 70% 30%)');c.setTransform(1,0,0,1,r()*1366,r()*700);c.fillStyle=g;c.fillRect(-50,-50,r()*110,r()*110);c.fillStyle='#fff';c.fillText('+'+(r()*99|0),0,0)}</script>`;
+ const secretBox = '<form><label>Password <input type="password" name="pw"></label></form>';
++/** "Show password" makes a box an ordinary one, and a code is never hidden. Each is a page of its own, box-0.example and on: what it is, its HTML, and whether the page is left out. */
++export const boxes: [string, string, boolean][] = [
++  ['name password', '<input name="password">', true], ['id newPasswd', '<input id="newPasswd">', true], ['name passcode', '<input name="passcode">', true],
++  ['autocomplete current-password', '<input autocomplete="current-password">', true], ['autocomplete new-password', '<input autocomplete="new-password">', true],
++  ['autocomplete one-time-code', '<input autocomplete="one-time-code">', true],
++  ['name search', '<input name="search" autocomplete="off">', false], ['a password box made invisible', '<input name="password" style="visibility:hidden">', false],
++];
+ /** A tiny moving video on every page. The person at this computer may be away, and then only something playing counts as use. */
+ const playing = `<video autoplay muted width=2 height=2></video><script>{const v=document.querySelector('video'),k=document.createElement('canvas'),d=k.getContext('2d');let n=0;setInterval(()=>{d.fillStyle=n++%2?'#000':'#111';d.fillRect(0,0,300,150)},200);v.srcObject=k.captureStream(5);v.play()}</script>`;
+ export const pages: Record<string, string> = {
+@@ -51,6 +58,7 @@ export const pages: Record<string, string> = {
+   'news.example': `<h1 style="background:#b80000;color:#fff;padding:12px">News for children</h1><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font:14px sans-serif">${('<div><div style="height:110px;background:linear-gradient(45deg,#27a,#fc6,#2a7)"></div><b>A red panda is born</b><p>' + words + '</p></div>').repeat(12)}</div>`,
+   'secret.example': '<h1>Join the game</h1>' + secretBox,
+   'shadow.example': `<h1>Join</h1><my-box></my-box><script>document.querySelector('my-box').attachShadow({mode:'closed'}).innerHTML='${secretBox}'</script>`,
++  ...Object.fromEntries(boxes.map(([, html], i) => ['box-' + i + '.example', '<h1>A form</h1>' + html])),
+   'framed.example': '<h1>School</h1><iframe src="https://www.childline.org.uk/chat"></iframe>',
+   'accounts.google.com': secretBox,
+   'www.childline.org.uk': '<h1>Help</h1>',

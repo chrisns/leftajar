@@ -1,0 +1,114 @@
+--- a/extension/src/enforce/cover-words.ts
++++ b/extension/src/enforce/cover-words.ts
+@@ -5,13 +5,13 @@
+ 
+ export type Why = WhyShut | 'fault';
+ const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
+-  'no-time-left': ["Today's fun time is used up", 'Homework still works, and never uses fun time.', 'time'],
+-  'fun-closed': ['Fun is closed now', 'Homework still works.', 'time'],
+-  stopped: ['A grown-up has stopped fun for now', 'Homework still works. If you are not sure why, go and ask.', null],
++  'no-time-left': ["Today's fun time is used up", 'Homework sites still work, and never use fun time.', 'time'],
++  'fun-closed': ['Fun is closed now', 'Homework sites still work.', 'time'],
++  stopped: ['A grown-up has stopped fun for now', 'Homework sites still work. If you are not sure why, go and ask.', null],
+   ask: ['This site needs a yes first', 'Nobody has said no. It is not on the list yet.', 'site'],
+   closed: ['This site is closed', 'If you need it for school, or it looks like a mistake, you can ask.', 'site'],
+   'laptop-closed': ['The laptop is closed for the night', 'What you were doing is kept here.', null],
+-  fault: ['Leftajar has gone wrong', 'It is not your fault. Homework still works. Please tell a grown-up, and try turning the laptop off and on.', null],
++  fault: ['Leftajar has gone wrong', 'It is not your fault. Homework sites still work. Please tell a grown-up, and try turning the laptop off and on.', null],
+ };
+ export function coverFor(why: Why, buttons: Verdict['buttons'] = []): Cover {
+   const [title, body, ask] = said[why];
+--- a/extension/src/enforce/our-page.ts
++++ b/extension/src/enforce/our-page.ts
+@@ -77,7 +77,7 @@
+     status,
+     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
+     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
+-    alone ? p('Leftajar is not answering, so nothing new can open. Homework still works. Please tell a grown-up: turning the laptop off and on may mend it.', 'p', 'soft') : null,
++    alone ? p('Leftajar is not answering, so nothing new can open. Homework sites still work. Please tell a grown-up: turning the laptop off and on may mend it.', 'p', 'soft') : null,
+     childline,
+     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
+   ];
+@@ -90,7 +90,7 @@
+   sessionStorage.setItem('tries', JSON.stringify([...tries, Date.now()]));
+   return true;
+ }
+-const again = (): void => { show().catch((error: unknown) => { main.replaceChildren(p('This page is not open', 'h1'), p('Homework still works. Please tell a grown-up. (' + String(error) + ')')); }); };
++const again = (): void => { show().catch((error: unknown) => { main.replaceChildren(p('This page is not open', 'h1'), p('Homework sites still work. Please tell a grown-up. (' + String(error) + ')')); }); };
+ // Any site may put this page in a frame with an address of its choosing, so in a frame it does nothing.
+ if (top === self) {
+   again();
+--- a/parent/src/child-now.ts
++++ b/parent/src/child-now.ts
+@@ -148,7 +148,7 @@
+       if (!fun) return false; // no parent has set limits, so there is nothing to tell
+       const { big, small, lines } = funWords(fun, zone());
+       return html`<section class="card my-time" aria-label="My time"><div><p class="big">${big}</p><p class="small">${small}</p></div>
+-        <div>${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)} It never uses your fun time.</p></div>
++        <div>${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)} Homework sites never use your fun time.</p></div>
+         <div class="buttons"><button class="main" data-do="ask-time">Ask for more time</button><button data-do="ask-site">Ask for a site</button></div>
+         ${told(now, at(), zone())}</section>`;
+     },
+--- a/parent/src/sheets/give.ts
++++ b/parent/src/sheets/give.ts
+@@ -43,7 +43,7 @@
+         ${well(`${name} will have ${minutes(willBe)} left today.`,
+           tight && !(later && mayMove) && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
+           fun.now === 'stopped' && `Fun is stopped until ${clockAt(fun.stop!.until, zone)}. This does not start it again.`)}
+-        <p class="soft">Only for today. Homework never uses it.</p>
++        <p class="soft">Only for today. Homework sites never use it.</p>
+         ${control.laptops.some((l) => !l.canObey) && html`<p class="soft">A laptop that is too old will not hear this.</p>`}`;
+     },
+     main: () => (look() ? { off: checking, words: checking ? 'Sending' : `Give ${minutesOf(chosen)}${later && look()!.mayMove ? ', until ' + clockAt(look()!.needed, host.timeZone()) : ''}` } : null),
+--- a/parent/src/sheets/stop.ts
++++ b/parent/src/sheets/stop.ts
+@@ -26,7 +26,7 @@
+       return html`${chips('wait', 'When?', waits, wait)}${chips('length', 'For how long?', lengths, length)}
+         ${well(`Fun stops ${wait === '0' ? 'at once' : 'at ' + clockAt(new Date(from).toISOString(), zone)}${until === last ? ' and stays off for the rest of today.' : ` and may start again at ${clockAt(new Date(until).toISOString(), zone)}.`}`,
+           fun && fun.pot.funLeft > 0 && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
+-        <p class="soft">Homework and help stay open. If the laptop is shut or away, it stops when it next hears from home.</p>`;
++        <p class="soft">Homework sites and help stay open. If the laptop is shut or away, it stops when it next hears from home.</p>`;
+     },
+     main: () => ({ words: `Stop fun ${wait === '0' ? 'now' : 'in ' + minutesOf(Number(wait))}` }),
+     tap: (what, value) => { if (what === 'wait') wait = value; else length = value; },
+--- a/parent/src/words.ts
++++ b/parent/src/words.ts
+@@ -29,7 +29,7 @@
+   'It leaves out help pages like Childline, bank pages, and pages where you type a password. It does not say which one it was.',
+   'Pictures miss a lot, so please tell a grown-up if something is wrong.',
+   keptDays === null ? 'The pictures are kept for a while and then go.' : `The pictures are kept for ${count(keptDays, 'day')}. Then they go.`,
+-  'It counts the minutes you spend on fun. Homework does not use them up. It does not count or note help pages.',
++  'It counts the minutes you spend on fun. Homework sites do not use them up. It does not count or note help pages.',
+   'When your fun time is gone, or it is late, fun pages shut. You are told before. Help pages never shut.',
+ ];
+ 
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -200,7 +200,7 @@
+ });
+ await check('stop fun, then start it again', {}, async (page, home) => {
+   await button(page, 'Stop fun for Juniper').click();
+-  await sheet(page).getByText('Homework and help stay open.').waitFor();
++  await sheet(page).getByText('Homework sites and help stay open.').waitFor();
+   await sheet(page).getByRole('button', { name: 'Now' }).click();
+   await sheet(page).getByRole('button', { name: 'Rest of today' }).click();
+   await sheet(page).getByRole('button', { name: 'Stop fun now' }).click();
+--- /dev/null
++++ b/parent/test/homework-sites.test.ts
+@@ -0,0 +1,16 @@
++import { readdirSync, readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { expect, test } from 'vitest';
++
++// With "Uses fun time" chosen, work on a site on no list can use fun time and be shut with it (rules/test/worked.test.ts,
++// "the stricter choice"). So a promise made for all homework would be untrue. Comments may say what they like.
++const tooMuch = /\bhomework( and help)? (still works?|never uses?|does not use|stays? open)|\bit never uses your fun/i;
++const withoutComments = (text: string): string => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/ .*$/gm, '');
++
++test('what we show promises only homework sites', () => {
++  const root = join(import.meta.dirname, '../..');
++  const found = ['contract', 'extension', 'parent', 'server']
++    .flatMap((part) => readdirSync(join(root, part, 'src'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => join(part, 'src', f)))
++    .flatMap((file) => withoutComments(readFileSync(join(root, file), 'utf8')).split('\n').filter((line) => tooMuch.test(line)).map((line) => file + ': ' + line.trim()));
++  expect(found).toEqual([]);
++});

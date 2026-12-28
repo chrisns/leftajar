@@ -1,0 +1,27 @@
+--- a/server/test/access.test.ts
++++ b/server/test/access.test.ts
+@@ -3,7 +3,7 @@
+ import { expect, test } from 'vitest';
+ import { all, openDatabase } from '../src/db.ts';
+ import { hashPassphrase } from '../src/index.ts';
+-import { beat, failsAs, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
++import { beat, day, failsAs, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
+ 
+ const cookieOf = (reply: Response): string => reply.headers.getSetCookie()[0] ?? '';
+ 
+@@ -17,6 +17,15 @@
+   expect(cookieOf(await post('signOut', {}, { cookie }))).toContain('Max-Age=0');
+   expect((await post('overview', {}, { cookie })).status).toBe(401);
+   expect((await fetch(origin + '/api/overview', { method: 'POST', body: '{}', headers: { cookie } })).status).toBe(400);
++});
++
++test('a sign-in ends thirty days after it began, whatever the browser still sends', async () => {
++  const { parent, post, clock } = await setUp();
++  const { cookie } = await parent();
++  clock.now = start + 30 * day - 1;
++  expect((await post('overview', {}, { cookie })).status).toBe(200);
++  clock.now += 1; // and being used a moment ago has not made it last longer
++  expect((await post('overview', {}, { cookie })).status).toBe(401);
+ });
+ 
+ test('ten wrong passphrases, even at once, then a wait; the other parent is not locked out', async () => {

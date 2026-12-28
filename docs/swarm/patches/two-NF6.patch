@@ -1,0 +1,54 @@
+diff --color --color=never -ruN -x node_modules -x dist base/find/src/messages.ts NF6/find/src/messages.ts
+--- base/find/src/messages.ts	2026-12-22
++++ NF6/find/src/messages.ts	2026-12-23
+@@ -22,7 +22,7 @@
+ function linesIn({ words, pictureId }: Sight, pictures: Pictures): string[] {
+   if (words?.comments.state === 'read' && words.chat.state !== 'unreadable') return [];
+   const seen = pictures.get(pictureId);
+-  return seen?.state === 'read' ? linesUnderATime(seen.lines) : [];
++  return seen?.state === 'read' ? linesUnderATime(seen.lines, words?.comments.state === 'shut') : [];
+ }
+ /** Lines found in a picture are never the whole of it, so that picture counts as not read. */
+ function failed(sight: Sight, pictures: Pictures): boolean {
+@@ -83,12 +83,15 @@
+ 
+ // With a dot it needs "am" or "pm": "6.00" alone was a price in a shop, and the words under it were listed as a message.
+ const time = /\b\d{1,2}(?::\d\d\b(?:\s*[ap]\.?m\.?)?|\.\d\d\s*[ap]\.?m\.?)(\s*,?\s*(today|yesterday|\d{1,2} \p{L}{3,9}|\p{L}{3,9} \d{1,2}))?$/iu;
++/** The whole line is a time, with at most a day or date either side. "The train left at 4:15" and "Lunch 12:30" are not. */
++const onlyTime = new RegExp(String.raw`^[^\p{L}\d]*(?:(?:today|yesterday|\d{1,2} \p{L}{3,9}|\p{L}{3,9} \d{1,2})\s*,?\s*)?${time.source}`, 'iu');
+ /**
+  * A message in a picture is the text just under a time such as "4:04 PM Today", starting at the same left edge. Without this
+  * rule the whole document would be listed as messages. Tried only on invented pages, so a real Google page may defeat it.
++ * Where the copier said the comments are shut, the words around are mostly the child's own, so the time must stand alone.
+  */
+-export function linesUnderATime(lines: readonly Line[]): string[] {
+-  const isTime = (line: Line): boolean => time.test(line.text) && line.text.split(/\s+/).length <= 7;
++export function linesUnderATime(lines: readonly Line[], alone = false): string[] {
++  const isTime = (line: Line): boolean => (alone ? onlyTime : time).test(line.text) && line.text.split(/\s+/).length <= 7;
+   const out: string[] = [];
+   for (const heading of lines.filter(isTime)) {
+     const block: Line[] = [];
+diff --color --color=never -ruN -x node_modules -x dist base/find/test/find.test.ts NF6/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF6/find/test/find.test.ts	2026-12-23
+@@ -71,6 +71,20 @@
+     }
+     expect(find(dayOf(doc(read([])), { pictures })).messages).toEqual([]);
+   });
++  test('a story with a time in it, in a document whose comments are shut, is not a message', () => {
++    const story = (text: string): PictureWords => ({ state: 'read', lines: [text, 'and nobody was on it'].map((text, n) => ({ text, x: 72, y: 185 + n * 17, width: 300, height: 10 })) });
++    for (const text of ['The train left at 4:15', 'Lunch 12:30', 'Ada 16:41']) {
++      const found = find(dayOf(doc(shut), { pictures: said(story(text), 0) }));
++      expect(found.messages, text).toEqual([]);
++      expect(found.toLookAt.filter((r) => r.kind === 'messages'), text).toEqual([]);
++      // Where the copier could not say, nothing changes.
++      for (const p of [undefined, unreadable]) expect(find(dayOf(doc(p), { pictures: said(story(text), 0) })).messages[0]?.messages, text).toMatchObject([{ line: 'and nobody was on it' }]);
++    }
++    // A line that is only a time, with a day or date either side of it or a stray mark before it, is still read.
++    for (const time of ['4:04 PM', '4:04 PM Today', 'Yesterday 4:04 PM', '4:04 PM Dec 5', '16:40, 5 December', 'Dec 5, 16:40', '| 4:04 PM Today']) {
++      expect(find(dayOf(doc(shut), { pictures: said(drawn('Linden Example', time, 'go away'), 0) })).messages[0]?.messages, time).toMatchObject([{ line: 'go away' }]);
++    }
++  });
+   test('a site we never copy is listed too, if its picture shows messages', () => {
+     const found = find(dayOf([on(0, site('clubhut.example', 'Coding club'))], { pictures: said(drawn('Milo', '16:40 Today', 'my robot goes backwards'), 0) }));
+     expect(found.messages[0]).toMatchObject({ notRead: 1, messages: [{ from: 'picture', line: 'my robot goes backwards' }] });

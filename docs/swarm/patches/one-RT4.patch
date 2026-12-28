@@ -1,0 +1,68 @@
+--- a/INSTALL.md
++++ b/INSTALL.md
+@@ -94,6 +94,8 @@
+ 
+ | Setting in the console | Choose | Policy | Value | Why |
+ |---|---|---|---|---|
++| Idle settings: Lock screen on sleep or lid close | Lock it, not "Allow user to configure" | `ChromeOsLockOnIdleSuspend` | `true` | An open laptop is another child's way in, and the pictures would carry this child's name. The child then needs a PIN, or you, each time. A PIN needs **Quick unlock** set to PIN (`QuickUnlockModeAllowlist`, `["PIN"]`) |
++| Managed account as secondary account | Block addition of a managed account as secondary account (in-session) | none on the laptop | | Keeps one child's account out of another's session. **Unproven** |
+ | Incognito mode | Disallow incognito mode | `IncognitoModeAvailability` | `1` | A forced extension does not run there |
+ | Screenshot | Leave it allowing screenshots | `DisableScreenshots` | not set, or `false` | Turning screenshots off turns our pictures off |
+ | Task manager | Block users from ending processes with the Chrome task manager | `TaskManagerEndProcessEnabled` | `false` | It could be stopped there |
+@@ -149,8 +151,18 @@
+ 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child.
+ 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
+ 
+-You should see "This laptop has joined", and the **!** goes from the sign.
++You should see "This laptop has joined. It belongs to" and **the right name**, and the **!** goes from the sign.
+ 
++**If the name is wrong, sign out at once.** Every picture goes to that other child, who can see them too. Remove the laptop on the server, as `deploy/README.md` says under "Jobs with no page yet". Sign in again, wait for the **!** to come back, and join with a code made under the right name. Pictures already sent stay under the wrong name until their days are up.
++
++**Do this for each child on each laptop they may use.** Joining one child does not join another, and being joined on one laptop does not join them on the next. Until it is joined, Leftajar takes no pictures there and nothing on your phone tells you. If a child's account was taken off a laptop and has come back, join it again and remove the old entry, or that one says "No word" every day.
++
++If a laptop is yours and a child should not use it, turn on **Limit who can sign-in** there. If it belongs to a child's account, do not count on that: join every child who uses it.
++
++**Try the lock, and later another child's account.** Shut the lid and open it: it should ask for the PIN or password. When there is more than one managed account, sign in as one and try to add the other: it should be refused. Google keeps that setting itself, so `chrome://policy` will not show it.
++
++**Tell each child, out loud:** "Anyone who picks up this laptop while you are signed in can see your pictures, and what they do goes in with yours. Lock it when you leave it."
++
+ ## 8. See it work
+ 
+ | Try | You should see |
+@@ -195,6 +207,7 @@
+ 4. Repeat step 4 on the unit `Child 1`, with the `child-1` address.
+ 5. Make the new account in `Child 1`, and look at its **Licenses** as in step 3.
+ 6. Go on from step 5.
++7. Before you rely on Leftajar's limits, go round **every laptop** and settle every child's old accounts, where Leftajar does not run. Copy what is wanted from an old homework account, then take it off the laptop, unless it owns the laptop. Lock the old Family Link account, or leave it a small limit and give that much less in Leftajar. Its limit counts each laptop separately. Delete no account.
+ 
+ Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
+@@ -230,6 +243,7 @@
+ 
+ - Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
++- The lock when the lid shuts or the laptop sleeps, and one child's managed account being refused inside another's. Google says a shut lid does not lock a laptop that is using an outside screen.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+ - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
+ - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+--- a/parent/src/parent-page.ts
++++ b/parent/src/parent-page.ts
+@@ -169,7 +169,7 @@
+         ${child.laptops.map((laptop) => laptopLine(laptop, overview, now, zone))}
+         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
+     </section>
+-    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
++    <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')}, then deleted. The children can see the same ones. They show what was open on a child's account, not who was sitting there.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
+ }
+ 
+ /** The first thing seen: every child, side by side, as they are now. */
+--- a/parent/test/browser.ts
++++ b/parent/test/browser.ts
+@@ -114,6 +114,7 @@
+   await page.getByRole('region', { name: 'Rowan now' }).getByText('Last heard from 36 min ago').waitFor();
+   await page.getByText('0.0.9, 0.1.0 is on its way').waitFor();
+   await page.getByText('3 minutes of pictures').waitFor();
++  await page.getByText("They show what was open on a child's account, not who was sitting there.").waitFor(); // Another child may have had the laptop.
+   await audit(page);
+   await shot(page, 'home-phone');
+   await shot(page, 'home-phone-full', true);

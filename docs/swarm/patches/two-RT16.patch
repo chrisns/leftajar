@@ -1,0 +1,790 @@
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/INSTALL.md b/INSTALL.md
+--- a/INSTALL.md	2026-12-22
++++ b/INSTALL.md	2026-12-23
+@@ -174,7 +174,7 @@
+ |---|---|
+ | Send a new version to the trial | `npm run release` |
+ | Give it to a child when the trial is happy | `npm run promote -- child-1` |
+-| Take a bad one back | `npm run undo -- 0.1.0` |
++| Take a bad one back. See "A bad version" below | `npm run undo -- 0.1.0` |
+ | See who has what | `npm run status` |
+ 
+ Then copy what is inside `staged` to the server. An undo sends the older code out under a new, higher number, because Chrome never goes back.
+@@ -183,6 +183,33 @@
+ 
+ **For a real child**, once there are limits you are happy with: put the new account in `Child 1`, repeat step 4 there with the `child-1` address, and set `updates` to `child-1` in the household file. Keep the old account. It holds their work, games and photos. If it owns the laptop, it is also what keeps guest browsing off.
+ 
++## A bad version
++
++Homework goes on working, unless the bad version shuts it by mistake, and pictures wait on the laptop for up to 7 days. **Morning is fine.**
++
++**So that it is rare**
++
++- Before you give a version to a child, somebody must really have used it on the trial laptop for half an hour, and it should have been there a day. `npm run status` says since when. On your phone the trial laptop should show the new number and new pictures. A version that mends a fault may skip the day.
++- Send it on a Saturday morning, to one child first. Never from Sunday evening to Thursday.
++- Never change the server and the extension on the same day.
++- Only this computer can take a version back. Tell the other parent so.
++
++**If it happens**
++
++1. Look at your phone. Did the trouble start with a new version, and is it one laptop or more? If the server is the trouble, stop here and leave it until morning. **Never put the old server back:** it may refuse to start.
++2. In `release/`, run `npm run undo -- 0.2.0`, with the number of **the version just before** the bad one. Name no child, and everyone on the bad one goes back. An undo brings back every fault mended since, so never go back past a mend that protects a child. Send a mended version instead.
++3. If it says `REFUSED` or `NOT FINISHED`, run `npm run status`. If the new number is there, run `npm run restage` and go on.
++4. Copy what is inside `staged` to the server, over what is there. Take nothing away first: that can make it slower.
++5. When the child has finished, save anything typed outside Google Docs, then **sign out and in on the laptop**. You can also leave it alone. If "Last heard from" is still moving, it should mend itself within about an hour, or sooner if you lock the screen for ten seconds, unless a page holds half-typed work. If "Last heard from" is not moving, Chrome looks by itself about every five hours.
++6. It is mended when your phone shows the new number **and** a new picture. Not before. "On its way" can also mean that the new version is there and cannot start.
++7. If the bad version pictured something it should not have, "Jobs with no page yet" in `deploy/README.md` has the command that deletes those pictures early.
++
++**Going back from 0.2 or later to 0.1 takes every limit away.** Tell the other parent and the child first. Then the child uses their old account, with Family Link, until it is mended: if you locked it or set its limit to zero, open it again first. Do step 5 by signing out and in, and do not wait: a page left open keeps the old cover, and its buttons do nothing.
++
++**If your phone says a laptop "is in touch, but says nothing about limits",** believe that and not the minutes shown beside it. It is right after going back to 0.1. At any other time sign out and in, and if it is still there ten minutes later, treat it as a bad version. It can show for a minute after a laptop joins, wakes or updates.
++
++Remove the Leftajar row in Google Admin only if all of that fails. Pictures still waiting on the laptop go with it, and it must join again.
++
+ ## Backing out
+ 
+ Stop at whichever is enough.
+@@ -216,7 +243,8 @@
+ - Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
+ - Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
+ - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+-- An update arriving by itself after a night asleep, and while a child is busy.
++- An update arriving by itself after a night asleep, and while a child is busy. An update an hour after a child began typing: that their words are still there.
++- Taking back a version that cannot start: that signing out and in cures it, and that locking the screen is quicker.
+ - A school account opening inside the managed account.
+ - That removing the row takes the extension off cleanly, and that removing the person leaves everyone else's files alone. Both are how Google describes it.
+ - A powerwash by a child. Nothing here stops one, and afterwards the laptop would not have Leftajar until someone signs in with the managed account.
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/README.md b/README.md
+--- a/README.md	2026-12-22
++++ b/README.md	2026-12-23
+@@ -80,7 +80,7 @@
+ - The extension sends no reason for a page left out, in any message or log.
+ - The server calls `mayPicture()` again. A page that fails is stored as not pictured, and the laptop is told all is well.
+ - The server keeps only a hash of each token, and slows down wrong codes and passphrases.
+-- After `bad-request` the laptop drops the item and records a `failed` gap. After anything else it tries again.
++- The laptop keeps a minute the server refuses, whatever the reason, and tries it again behind the others until it is 7 days old: a bad server must not cost a picture. After `bad-request` it drops anything else, such as a gap or a page's words. After any other answer it tries again.
+ 
+ ## Work on it
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/contract/src/api.ts b/contract/src/api.ts
+--- a/contract/src/api.ts	2026-12-22
++++ b/contract/src/api.ts	2026-12-23
+@@ -57,7 +57,7 @@
+ export const ErrorBody = z.object({
+   error: z.object({ code: z.enum(Object.keys(statuses) as [ErrorCode, ...ErrorCode[]]), message: z.string() }),
+ });
+-/** 'bad-request' will never succeed if sent again. Everything else may. */
++/** 'bad-request' should never succeed if sent again, but a bad server can say it too, so a laptop never deletes a picture for it. Everything else may succeed. */
+ export class ApiError extends Error {
+   readonly code: ErrorCode;
+   constructor(code: ErrorCode, message: string) { super(message); this.name = 'ApiError'; this.code = code; }
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/deploy/README.md b/deploy/README.md
+--- a/deploy/README.md	2026-12-22
++++ b/deploy/README.md	2026-12-23
+@@ -35,6 +35,15 @@
+ 
+ No restart. Both servers check the file against its sha256 and keep the last good release if it is damaged or half copied. `kubectl -n leftajar logs deployment/family` says if one was refused.
+ 
++## Jobs with no page yet
++
++```sh
++kubectl -n leftajar exec deployment/family -- node admin.mjs laptops
++kubectl -n leftajar exec deployment/family -- node admin.mjs remove-laptop <id>
++kubectl -n leftajar exec deployment/family -- node admin.mjs record
++kubectl -n leftajar exec deployment/family -- node admin.mjs forget <childId> 2026-12-08T17:05 2026-12-08T17:15   # deletes those pictures for good
++```
++
+ ## Each release of the server
+ 
+ Update it before the extension. Build with a new tag, import it, change `newTag` in `kustomization.yaml`, apply. Laptops queue while it restarts.
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/README.md b/extension/README.md
+--- a/extension/README.md	2026-12-22
++++ b/extension/README.md	2026-12-23
+@@ -21,7 +21,7 @@
+ - **The shelf** holds 3,000 pictures, 300 MB or 7 days. What is dropped becomes a `no-room` gap.
+ - **Words of a page** are copied only from Google documents, by `find/`, just after the picture and under the same check. They wait on the shelf until their minute has gone, and never hold one up.
+ - **Joining as another child** throws away what the last one had waiting.
+-- **An update** goes in when nobody has touched the laptop for a minute, or after an hour. Half-typed work or a running game holds it back, for a day at most. Chrome's page says it may put one in sooner, when our worker is asleep.
++- **An update** goes in when nobody has touched the laptop for a minute, or after an hour. Half-typed work or a running game holds it back, for that hour at most: it may be what mends us. Chrome's page says it may put one in sooner, when our worker is asleep.
+ - **Asking for updates**: hourly at most, and only while the server has something newer. Chrome answers `throttled` for about five hours after each real look.
+ 
+ ## Build and test
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/src/enforce/README.md b/extension/src/enforce/README.md
+--- a/extension/src/enforce/README.md	2026-12-22
++++ b/extension/src/enforce/README.md	2026-12-23
+@@ -43,7 +43,7 @@
+ 
+ - `../index.ts` starts `../worker.ts` first, then this. If this fails to start, pictures and updates carry on.
+ - `becomes()` is called when a laptop joins, so the last child's rules go at once.
+-- `quiet()` holds back an update under half-typed work or a running game, for a day at most.
++- `quiet()` holds back an update under half-typed work or a running game, for an hour at most.
+ - `my-time.ts` answers the child's own page: what is left, asks, and what something was. The same id twice is one ask.
+ - Saved keys all begin `enforce.` in `chrome.storage.local`. One write saves the clock and the count together. They need no schema step.
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/src/send.ts b/extension/src/send.ts
+--- a/extension/src/send.ts	2026-12-22
++++ b/extension/src/send.ts	2026-12-23
+@@ -55,7 +55,11 @@
+   return reply.newestVersion;
+ }
+ 
+-/** Sends what is waiting, for up to 50 seconds. A thing leaves the shelf only when the server has it or can never take it. */
++/**
++ * Sends what is waiting, for up to 50 seconds. A minute leaves the shelf only when the server has it or this version cannot
++ * read it. One that is refused, whatever the reason, goes behind the rest: the server may be the one at fault, and mended
++ * tomorrow. Age and room end it (shelf.ts).
++ */
+ export async function sendWaiting(link: Link): Promise<void> {
+   const { shelf, now } = link;
+   const to = await caller(link);
+@@ -86,11 +90,6 @@
+       await noting(link, to.call('sendMinute', minute, AbortSignal.timeout(120_000)));
+       await shelf.removeMinute(minute.id);
+     } catch (error) {
+-      if (error instanceof ApiError && error.code === 'bad-request') {
+-        await shelf.loseMinute(minute.id, 'failed');
+-        problem('The server would not take a minute, so it was dropped.');
+-        continue;
+-      }
+       const offline = error instanceof TypeError;
+       if (offline || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'))) throw error;
+       await shelf.putBack(minute.id);
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/src/update.ts b/extension/src/update.ts
+--- a/extension/src/update.ts	2026-12-22
++++ b/extension/src/update.ts	2026-12-23
+@@ -8,10 +8,8 @@
+  * An answer of 'throttled' costs nothing and does not lengthen the wait, so asking hourly gets the next look when it is due.
+  */
+ const askAgainMs = 60 * 60_000;
+-/** An update waits for the child to stop, but not for ever. */
++/** An update waits for the child to stop, for half-typed work and for a running game, but not for ever: it may be what mends us. */
+ const longestWaitMs = 60 * 60_000;
+-/** Longer under half-typed work or a running game. */
+-const longestUnquietMs = 24 * 60 * 60_000;
+ const tryAgainMs = 24 * 60 * 60_000;
+ /** Seen in the VM: when the update address does not answer, Chrome says nothing for 40 seconds or more. Pictures wait behind this. */
+ const answerMs = 10_000;
+@@ -39,9 +37,8 @@
+   // Chrome stops an extension that restarts again and again. If this did not work, leave it to Chrome.
+   if (last?.version === waiting.version && now - last.at < tryAgainMs) return;
+   const waitedMs = now - waiting.since;
+-  if (waitedMs < longestWaitMs && await chrome.idle.queryState(60) === 'active') return;
+-  // If it cannot say, an hour is enough: the update may be what mends it.
+-  if (waitedMs < longestUnquietMs && !await within(quiet(), 10_000).catch(() => waitedMs >= longestWaitMs)) return;
++  // A restart of ours does not reload the child's page, so what they typed stays where it is.
++  if (waitedMs < longestWaitMs && (await chrome.idle.queryState(60) === 'active' || !await within(quiet(), 10_000).catch(() => false))) return;
+   await state.change((d) => { d.restartedFor = { version: waiting.version, at: now }; });
+   chrome.runtime.reload();
+ }
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/src/worker.ts b/extension/src/worker.ts
+--- a/extension/src/worker.ts	2026-12-22
++++ b/extension/src/worker.ts	2026-12-23
+@@ -61,7 +61,7 @@
+   async function start(): Promise<Worker> {
+     const state = await State.load();
+     const stamp = (ms: number): string => new Date(ms + state.data.clockOffsetMs).toISOString();
+-    const problem = (what: string): void => { void state.change((d) => { d.problems = [...d.problems, { at: deps.now(), what }].slice(-20); }); };
++    const problem = (what: string): void => { void state.change((d) => { d.problems = [...d.problems.filter((p) => p.what !== what), { at: deps.now(), what }].slice(-20); }); };
+     await keepTime(state);
+     // Stopped after the picture was safe and before we had noted so. It may have been sent by the next minute.
+     const { unfinished } = state.data;
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/static/manifest.json b/extension/static/manifest.json
+--- a/extension/static/manifest.json	2026-12-22
++++ b/extension/static/manifest.json	2026-12-23
+@@ -4,7 +4,7 @@
+   "description": "Takes a picture of this laptop's Chrome windows once a minute. The child who uses it can see them all.",
+   "minimum_chrome_version": "140",
+   "background": { "service_worker": "worker.js" },
+-  "action": { "default_title": "Pictures are on. Click to see them.", "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" } },
++  "action": { "default_title": "Leftajar is starting. If this stays, tell a grown-up. It is not your fault.", "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" } },
+   "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
+   "permissions": ["alarms", "declarativeNetRequest", "idle", "scripting", "storage", "system.display", "tabs", "unlimitedStorage", "webNavigation"],
+   "host_permissions": ["<all_urls>"],
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/test/parts.test.ts b/extension/test/parts.test.ts
+--- a/extension/test/parts.test.ts	2026-12-22
++++ b/extension/test/parts.test.ts	2026-12-23
+@@ -53,6 +53,10 @@
+   const manifest = JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')) as Record<string, unknown>;
+   expect(manifest).toMatchObject({ version: built.version, update_url: 'https://updates.invalid/update.xml', manifest_version: 3 });
+   expect(manifest).not.toHaveProperty('key');
++  // What the sign says if our worker never runs: a bad release, most likely. It must not claim that pictures are on.
++  const sign = (manifest['action'] as { default_title: string }).default_title;
++  expect(sign).not.toMatch(/pictures are on/i);
++  expect(sign).toMatch(/grown-up.*not your fault/i);
+   const places = [...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]);
+   expect(new Set(places)).toEqual(new Set(['json-schema.org', 'unlisted.invalid' /* any page on no list */, 'play.invalid' /* any game */, 'www.childline.org.uk', 'updates.invalid']));
+   expect(text).not.toMatch(/chrome\.management|juniper|rowan|\b192\.168|\/Users\//i);
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/test/update.test.ts b/extension/test/update.test.ts
+--- a/extension/test/update.test.ts	2026-12-22
++++ b/extension/test/update.test.ts	2026-12-23
+@@ -65,15 +65,15 @@
+   expect(l.chrome.reloads).toBe(1);
+ });
+ 
+-it('does not restart under half-typed work, for a day at most', async () => {
++it('does not restart under half-typed work, for an hour at most: the update may be what mends us', async () => {
+   const l = await new Laptop().joined();
+   l.quiet = async () => false;
+   l.chrome.idle = 'idle';
+   l.chrome.events.onUpdateAvailable.emit({ version: '0.1.1' });
+   await l.worker.settled();
+-  await l.pass(23 * hour);
++  await l.pass(55);
+   expect(l.chrome.reloads).toBe(0);
+-  await l.pass(1.1 * hour);
++  await l.pass(7);
+   expect(l.chrome.reloads).toBe(1);
+ });
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/extension/test/worker.test.ts b/extension/test/worker.test.ts
+--- a/extension/test/worker.test.ts	2026-12-22
++++ b/extension/test/worker.test.ts	2026-12-23
+@@ -325,7 +325,7 @@
+   expect(l.gaps.filter((g) => g.startsWith('no-room'))).toHaveLength(5);
+ });
+ 
+-it('drops one the server can never take, and is not held up by one that keeps failing', async () => {
++it('keeps what the server refuses, and is not held up by it', async () => {
+   const l = await new Laptop().joined();
+   l.chrome.open(homework);
+   l.online = false;
+@@ -333,13 +333,35 @@
+   l.online = true;
+   const [first, second] = [...l.shelf.minutes.keys()];
+   l.server.refuse = (m) => (m.id === first ? new ApiError('bad-request', 'No') : m.id === second ? new ApiError('internal', 'Broke') : null);
+-  await l.pass(2);
+-  expect(l.gaps).toContain('failed 1');
+-  expect([...l.shelf.minutes.keys()]).toEqual([second]);
++  await l.pass(20);
++  expect([...l.shelf.minutes.keys()]).toEqual([first, second]);
++  expect(l.server.minutes).toHaveLength(22);
++  expect(l.saved.problems.length).toBeLessThan(3);
+   l.server.refuse = () => null;
+   await l.pass(1);
+   expect(l.shelf.minutes.size).toBe(0);
++  expect(l.server.minutes).toHaveLength(25);
++  expect(l.gaps.filter((g) => g.startsWith('failed'))).toEqual([]);
+   expect(JSON.stringify(l.saved.problems)).not.toContain('docs.google');
++});
++
++it('loses nothing to a bad server, even what has waited three days', async () => {
++  const l = await new Laptop().joined();
++  l.chrome.open(homework);
++  l.online = false;
++  await l.pass(5);
++  const taken = [...l.shelf.minutes.keys()];
++  await l.sleep(3 * 1440);
++  l.online = true;
++  l.server.refuse = () => new ApiError('bad-request', 'No');
++  await l.pass(10);
++  expect(l.server.minutes).toEqual([]);
++  l.server.refuse = () => null;
++  await l.pass(2);
++  expect(l.server.minutes.map((m) => m.id)).toEqual(expect.arrayContaining(taken));
++  expect(l.server.minutes.length).toBeGreaterThanOrEqual(taken.length + 10);
++  expect(l.gaps.filter((g) => g.startsWith('failed'))).toEqual([]);
++  expect(l.shelf.minutes.size).toBe(0);
+ });
+ 
+ it('drops a saved minute this version cannot read', async () => {
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/src/cards.ts b/parent/src/cards.ts
+--- a/parent/src/cards.ts	2026-12-22
++++ b/parent/src/cards.ts	2026-12-23
+@@ -31,7 +31,7 @@
+   const { childId, name, control } = child;
+   const fun = funNow(heldBy(control), at);
+   if (!fun) {
+-    return html`<div class="time"><p class="big">No limits</p><p class="small">Nothing is counted or shut.</p>${rulesComing(control)}${tooOld(child)}
++    return html`<div class="time"><p class="big">No limits</p><p class="small">Nothing is counted or shut.</p>${rulesComing(control)}${tooOld(child)}${silentOnLimits(child)}
+       <button class="main wide" data-do="limits" data-owner="${childId}">Set limits</button></div>`;
+   }
+   const { big, small, lines } = funWords(fun, timeZone);
+@@ -42,7 +42,7 @@
+   return html`<div class="time"><p class="big">${big}</p><p class="small">${small}</p>
+     ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
+     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
+-    ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
++    ${tooOld(child)}${silentOnLimits(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
+     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
+     ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
+     <div class="buttons">${giveButton(childId, name, control, at, sender)}
+@@ -64,6 +64,14 @@
+ };
+ const tooOld = (child: ShownChild): Html[] => child.control.laptops.filter((l) => !l.canObey)
+   .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is too old to count or stop anything. It takes pictures, and must update first.</p>`);
++/**
++ * Its number says it can obey, but it no longer speaks of limits: an undo to older code, or limits that would not start. A
++ * working one speaks of them at least every half minute. Both times are the server's own.
++ */
++const silentOnLimits = (child: ShownChild): Html[] => child.control.laptops.filter((l) => {
++  const heard = child.laptops.find((one) => one.deviceId === l.deviceId)?.lastHeardAt;
++  return l.canObey && heard && Date.parse(heard) - (l.lastCheckIn ? Date.parse(l.lastCheckIn) : 0) > 10 * 60_000;
++}).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is in touch, but says nothing about limits. It may not be counting or stopping anything.</p>`);
+ const rulesComing = (control: ChildControl): Html | false => { const waiting = waitingRules(control); return waiting !== null && html`<p>${waiting.savedBy} set some. They start tomorrow.</p>`; };
+ export const nameOf = (child: ShownChild, deviceId: string): string => child.laptops.find((l) => l.deviceId === deviceId)?.name ?? 'A laptop';
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/src/host.ts b/parent/src/host.ts
+--- a/parent/src/host.ts	2026-12-22
++++ b/parent/src/host.ts	2026-12-23
+@@ -3,7 +3,7 @@
+ import { createSender, type Sender } from './sender.ts';
+ import type { Sheets } from './sheet.ts';
+ 
+-export type ShownChild = { childId: string; name: string; laptops: readonly { deviceId: string; name: string }[]; control: ChildControl };
++export type ShownChild = { childId: string; name: string; laptops: readonly { deviceId: string; name: string; lastHeardAt: string | null }[]; control: ChildControl };
+ /** What a sheet may ask of the page it is on. Always the newest: another parent may have pressed something meanwhile. */
+ export type Host = {
+   call: Call; sheets: Sheets;
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/src/parent-page.ts b/parent/src/parent-page.ts
+--- a/parent/src/parent-page.ts	2026-12-22
++++ b/parent/src/parent-page.ts	2026-12-23
+@@ -208,7 +208,7 @@
+   const { lastHeardAt, lastPictureAt, version, waiting } = laptop;
+   const old = newestVersion !== null && isNewer(newestVersion, version);
+   return html`<div class="laptop" data-key="${laptop.deviceId}"><h4>${laptop.name}</h4>
+-    ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop.</p>`}
++    ${laptop.picturesFailing && html`<p class="alarm">Pictures have not worked for at least ten minutes. Try restarting the laptop. If it goes on, see "A bad version" in INSTALL.md.</p>`}
+     <dl><dt>Last heard from</dt><dd>${lastHeardAt ? sayWhen(lastHeardAt, now, zone) : 'not yet'}</dd>
+       <dt>Last picture</dt><dd>${lastPictureAt ? sayWhen(lastPictureAt, now, zone) : 'none yet'}</dd>
+       <dt>Version</dt><dd>${version}${newestVersion && (old ? `, ${newestVersion} is on its way` : ', the newest')}</dd>
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/test/pages.test.ts b/parent/test/pages.test.ts
+--- a/parent/test/pages.test.ts	2026-12-22
++++ b/parent/test/pages.test.ts	2026-12-23
+@@ -1,3 +1,4 @@
++import { readFileSync } from 'node:fs';
+ import { expect, test } from 'vitest';
+ import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+ import { dateBar, drawDay, drawKey } from '../src/day.ts';
+@@ -88,6 +89,12 @@
+   expect(clock('2027-06-07T23:02:00Z', timeZone)).toBe('00:02');
+   expect([sayDay(today, today), sayDay('2026-12-21', today), sayDay('2026-12-19', today)]).toEqual(['Today', 'Yesterday', 'Saturday 19 December']);
+   expect([1, 60, 90, 485].map((m) => duration(m * 60_000))).toEqual(['1 min', '1 h', '1 h 30 min', '8 h 5 min']);
++});
++test('failing pictures lead to the page about a bad version, and INSTALL.md has one', () => {
++  const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
++  const title = /see "([^"]+)" in INSTALL\.md/.exec(read('../src/parent-page.ts'))?.[1];
++  expect(title).toBe('A bad version');
++  expect(read('../../INSTALL.md').split('\n')).toContain('## ' + title);
+ });
+ test('how long since a laptop was heard from', () => {
+   const now = Date.parse('2026-12-22T16:42:00Z');
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/parent/test/time.test.ts b/parent/test/time.test.ts
+--- a/parent/test/time.test.ts	2026-12-22
++++ b/parent/test/time.test.ts	2026-12-23
+@@ -1,7 +1,7 @@
+ import { expect, test } from 'vitest';
+ import { exampleRules } from '@leftajar/contract/example';
+ import type { Order, Rules } from '@leftajar/contract';
+-import { funWords } from '../src/cards.ts';
++import { drawTime, funWords } from '../src/cards.ts';
+ import { endOfDay, funNow, momentOf, type Held } from '../src/fun.ts';
+ import { minutes, orderWords } from '../src/say.ts';
+ 
+@@ -73,4 +73,18 @@
+   expect(orderWords(order({ kind: 'correct', day, minutes: -5, correctionId: 'c' }), zone, at)).toBe('5 min taken off');
+   expect(orderWords(order({ kind: 'correct', day: '2026-12-23', minutes: -5, correctionId: 'c' }), zone, at)).toBe('5 min taken off tomorrow');
+   expect(() => orderWords(order({ kind: 'sing' } as never), zone, at)).toThrow();
++});
++test('a laptop that is in touch but says nothing about limits is an alarm, with limits or without. A shut one is not', () => {
++  const drawn = (lastHeardAt: string | null, lastCheckIn: string | null, rules = [exampleRules.juniper], canObey = true): string => drawTime({
++    childId: 'juniper', name: 'Juniper', laptops: [{ deviceId: 'one', name: 'Blue laptop', lastHeardAt }],
++    control: { ...held(), used: { day, funSeconds: 0, trustSeconds: 0 }, rules, childId: 'juniper', asks: [], orders: [], unseenFlags: [], laptops: [{ deviceId: 'one', canObey, rulesVersion: 1, rulesRefused: null, lastCheckIn }] },
++  }, '2026-12-22T17:00:00Z', zone, undefined).text;
++  const alarm = 'Blue laptop is in touch, but says nothing about limits. It may not be counting or stopping anything.';
++  // Undone to 0.1's code, sent out as 0.2.1: its number says it can obey.
++  expect(drawn('2026-12-22T17:00:00Z', '2026-12-22T16:49:00Z')).toContain(alarm);
++  expect(drawn('2026-12-22T17:00:00Z', '2026-12-22T16:40:00Z', [])).toContain(alarm);
++  expect(drawn('2026-12-22T17:00:00Z', null)).toContain(alarm);
++  for (const quiet of [drawn('2026-12-22T16:40:00Z', '2026-12-22T16:40:00Z'), drawn('2026-12-22T17:00:00Z', '2026-12-22T16:51:00Z'), drawn(null, null)]) expect(quiet).not.toContain('says nothing about limits');
++  // Too old has its own line, and one is enough.
++  expect(drawn('2026-12-22T17:00:00Z', null, undefined, false)).not.toContain('says nothing about limits');
+ });
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/README.md b/server/README.md
+--- a/server/README.md	2026-12-22
++++ b/server/README.md	2026-12-23
+@@ -50,12 +50,14 @@
+ 
+ `node admin.mjs` lists laptops, removes a lost one, and prints who looked at what. It works while the server runs.
+ 
++`node admin.mjs forget <childId> <from> <to>` deletes pictures early, with their titles, their addresses and the words read in them or copied from them, for when something was pictured that should not have been. It leaves an ordinary "Not pictured" and one line in the record. It cannot be undone, and it cannot reach pictures still waiting on the laptop, so run it again when they have arrived. What somebody said or asked at the time stays, such as a flag, "For school" or "Ask for this site", and with it the address and title of the page if it was about one page.
++
+ ## What it promises
+ 
+ - **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment, and on k3s it sits in a Secret on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
+ - **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. A solid-state disk can keep old blocks, and so can snapshots and backups.
+ - **Written down.** Each day and each picture opened, by a parent or a child, before it is handed over. Kept 90 days: who, which child, when, and the date or the picture's id. Never a site or a title.
+ - **Apart.** A laptop reaches its own child only. Somebody else's picture gets the same answer as one that never was.
+-- **Sent twice, kept once.** Only what can never succeed is `bad-request`, because the laptop drops those and sends the rest again.
++- **Sent twice, kept once.** Only what can never succeed is `bad-request`. The laptop drops a gap or a page's words for it, but keeps a minute and tries again until it is 7 days old.
+ - **Checked again.** A page that may not be pictured is stored as not pictured, and nothing says so. A site added to that list later does not remove pictures already held.
+ - **`no-word`** is worked out when a day is opened. Under 45 seconds between two minutes is not a gap, and the last two and a half minutes of today are still on their way.
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/admin.ts b/server/src/admin.ts
+--- a/server/src/admin.ts	2026-12-22
++++ b/server/src/admin.ts	2026-12-23
+@@ -4,6 +4,9 @@
+ import { Writable } from 'node:stream';
+ import { recordDays } from './clean-up.ts';
+ import { all, databaseFile, openDatabase, run, type Db } from './db.ts';
++import { hourMinuteBounds } from './days.ts';
++import { forget } from './forget.ts';
++import { readHousehold } from './household.ts';
+ import { newPictureKey } from './seal.ts';
+ import { hashPassphrase } from './secrets.ts';
+ import { need } from './settings.ts';
+@@ -13,9 +16,11 @@
+ node admin.mjs passphrase               type one, get the passphraseHash for the household file
+ node admin.mjs laptops                  every laptop, removed ones too
+ node admin.mjs remove-laptop <id>       a lost laptop: its token stops at once, its pictures stay until their days are up
++node admin.mjs forget <childId> <from> <to>   deletes a child's pictures early, up to but not including <to>. It cannot be undone.
++                                        Times as the page shows them, such as 2026-12-08T17:05
+ node admin.mjs record [days]            who looked at what, newest last (kept ${recordDays} days)`;
+ 
+-const [command, argument] = process.argv.slice(2);
++const [command, argument, ...more] = process.argv.slice(2);
+ switch (command) {
+   case 'new-key': console.log(newPictureKey()); break;
+   case 'passphrase': console.log(await hashPassphrase(await askQuietly('Passphrase: '))); break;
+@@ -30,6 +35,7 @@
+     }
+     console.log('Removed. It can only come back with a new pairing code.');
+   }); break;
++  case 'forget': await forgetPictures(argument ?? '', more[0] ?? '', more[1] ?? ''); break;
+   case 'record': withDatabase((db) => {
+     const days = Number(argument ?? recordDays);
+     if (!(days > 0)) throw new Error('days must be a number');
+@@ -41,11 +47,29 @@
+ }
+ 
+ function when(at: string | number | null | undefined): string { return typeof at === 'number' ? new Date(at).toISOString() : 'never'; }
++async function forgetPictures(childId: string, fromText: string, toText: string): Promise<void> {
++  const { children, timeZone } = readHousehold(need(process.env, 'LEFTAJAR_HOUSEHOLD'));
++  if (!children.some((c) => c.childId === childId)) throw new Error('No such child. Use the childId from the household file');
++  const [from, to] = [hourMinuteBounds(fromText, timeZone)?.first, hourMinuteBounds(toText, timeZone)?.last];
++  if (from === undefined || to === undefined) throw new Error('Give both times as the page shows them, such as 2026-12-08T17:05');
++  if (to <= from) throw new Error('The end must come after the start');
++  if (to - from > 25 * 3_600_000) throw new Error('A slip in the date could delete a week, so one day at most');
++  const db = theDatabase();
++  try {
++    const core = { db, now: Date.now, pictureDir: join(need(process.env, 'LEFTAJAR_DATA_DIR'), 'pictures') };
++    const gone = await forget(core, { kind: 'server', name: 'admin.mjs' }, childId, from, to);
++    if (gone === 0) throw new Error('No pictures between those times');
++    console.log(`Gone for good: ${gone} ${gone === 1 ? 'minute' : 'minutes'}. Pictures still waiting on the laptop are not. Run this again when "Still to arrive" is gone.`);
++  } finally { db.close(); }
++}
+ function withDatabase(work: (db: Db) => void): void {
++  const db = theDatabase();
++  try { work(db); } finally { db.close(); }
++}
++function theDatabase(): Db {
+   const path = join(need(process.env, 'LEFTAJAR_DATA_DIR'), databaseFile);
+   if (!existsSync(path)) throw new Error('There is no database there yet');
+-  const db = openDatabase(path);
+-  try { work(db); } finally { db.close(); }
++  return openDatabase(path);
+ }
+ /** Nothing typed is shown. Also takes a line from a pipe. */
+ function askQuietly(question: string): Promise<string> {
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/core.ts b/server/src/core.ts
+--- a/server/src/core.ts	2026-12-22
++++ b/server/src/core.ts	2026-12-23
+@@ -13,10 +13,12 @@
+ /** Anything at or before this moment is past its days. Every read checks it too, so nothing shows while it waits for clean-up. */
+ export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
+ 
+-export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'opened-day' | 'opened-full' | 'opened-small'
++export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'forgot-pictures' | 'opened-day' | 'opened-full' | 'opened-small'
+   | 'saved-rules' | 'pressed' | 'took-back' | 'answered-ask' | 'answered-time' | 'corrected' | 'saved-words' | 'flagged' | 'saw-flag' | 'opened-notes' | 'searched';
++/** 'server' is somebody at the server itself, whose name we cannot know. */
++export type Who = { kind: 'parent' | 'laptop' | 'server'; name: string };
+ /** Who did what. Never put a site or a title in it: it outlives the pictures. */
+-export function record(core: Core, who: { kind: 'parent' | 'laptop'; name: string }, did: Did, childId: string | null, detail: string | null): void {
++export function record(core: Pick<Core, 'db' | 'now'>, who: Who, did: Did, childId: string | null, detail: string | null): void {
+   run(core.db, 'INSERT INTO record (at, who_kind, who, did, child_id, detail) VALUES (?, ?, ?, ?, ?, ?)',
+     core.now(), who.kind, who.name, did, childId, detail);
+ }
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/days.ts b/server/src/days.ts
+--- a/server/src/days.ts	2026-12-22
++++ b/server/src/days.ts	2026-12-23
+@@ -9,6 +9,20 @@
+ }
+ export const addDays = (date: string, days: number): string => new Date(Date.parse(date) + days * dayMs).toISOString().slice(0, 10);
+ 
++/**
++ * A time as the page shows it, such as 2026-12-08T17:05. first and last differ only in the hour that happens twice in
++ * autumn. null if it is not a time, or is in the hour that never happens in spring.
++ */
++export function hourMinuteBounds(text: string, timeZone: string): { first: number; last: number } | null {
++  const asIfUtc = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(text) ? Date.parse(text + 'Z') : NaN;
++  if (Number.isNaN(asIfUtc)) return null;
++  // Sweden writes times as 2026-12-08 17:05.
++  const shown = new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
++  const quarterHours = Array.from({ length: 2 * 14 * 4 + 1 }, (_, i) => asIfUtc + (i - 14 * 4) * 15 * 60_000);
++  const found = quarterHours.filter((at) => shown.format(at) === text.replace('T', ' '));
++  return found.length === 0 ? null : { first: found[0]!, last: found.at(-1)! };
++}
++
+ /** The first moment that is on this date. No zone is more than 14 hours from UTC. */
+ function startOf(date: string, timeZone: string): number {
+   let before = Date.parse(date) - 15 * 3_600_000;
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/family-main.ts b/server/src/family-main.ts
+--- a/server/src/family-main.ts	2026-12-22
++++ b/server/src/family-main.ts	2026-12-23
+@@ -1,8 +1,7 @@
+-import { readFileSync } from 'node:fs';
+ import { findInDay } from '@leftajar/find';
+ import { openPictureReader } from '@leftajar/find/ocr';
+ import { openFamily } from './family.ts';
+-import { parseHousehold } from './household.ts';
++import { readHousehold } from './household.ts';
+ import { readPictureKey } from './seal.ts';
+ import { logError, logProblem, serve } from './serve.ts';
+ import { need, readListen, readSwitch } from './settings.ts';
+@@ -11,15 +10,12 @@
+ const listen = readListen(env, 'LEFTAJAR_ORIGIN', '8080');
+ if (listen.origin.startsWith('http:')) logProblem('This is not HTTPS. Use made-up pictures only');
+ 
+-function readHousehold(path: string): unknown {
+-  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Error('LEFTAJAR_HOUSEHOLD cannot be read, or is not JSON'); }
+-}
+ // Pictures matter more than the words in them. Without the program they are still taken and shown, and the page says nobody has read them.
+ const reader = await openPictureReader().catch((error: unknown) => { logProblem((error instanceof Error ? error.message : String(error)) + '. Carrying on without'); return null; });
+ const maySearch = readSwitch(env, 'LEFTAJAR_SEARCH');
+ const family = await openFamily({
+   dataDir: need(env, 'LEFTAJAR_DATA_DIR'), releaseDir: need(env, 'LEFTAJAR_RELEASE_DIR'), parentDir: need(env, 'LEFTAJAR_PARENT_DIR'),
+-  household: parseHousehold(readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD'))),
++  household: readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD')),
+   pictureKey: readPictureKey(need(env, 'LEFTAJAR_PICTURE_KEY')),
+   onInternalError: logError, onProblem: logProblem,
+   findInDay, reader, maySearch,
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/family.ts b/server/src/family.ts
+--- a/server/src/family.ts	2026-12-22
++++ b/server/src/family.ts	2026-12-23
+@@ -116,7 +116,7 @@
+ /** Five hundred gaps are about 80 kB. Everything not listed is a few words. */
+ const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000, ...addedBodyLimits };
+ 
+-/** 'bad-request', so that a laptop drops it: it would be just as big next time. */
++/** 'bad-request': it would be just as big next time. */
+ const tooBig = (): Response => Response.json(ErrorBody.parse({ error: { code: 'bad-request', message: 'Too big' } }),
+   { status: statuses['bad-request'], headers: { 'cache-control': 'private, no-store' } });
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/forget.ts b/server/src/forget.ts
+--- a/server/src/forget.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/server/src/forget.ts	2026-12-23
+@@ -0,0 +1,30 @@
++import { minuteMs, record, type Core, type Who } from './core.ts';
++import { all, run, transaction } from './db.ts';
++import { removePictures } from './picture-files.ts';
++
++/**
++ * A parent takes back pictures before their days are up, because something was pictured that should not have been. What
++ * stays is what a page we leave out leaves: "not pictured". Gives how many minutes went. The files go first, as in clean-up:
++ * if we stop between the two, the same command finishes the job.
++ */
++export async function forget(core: Pick<Core, 'db' | 'pictureDir' | 'now'>, who: Who, childId: string, from: number, to: number): Promise<number> {
++  const { db } = core;
++  const minutes = all<{ laptop_id: string; id: string; at: number }>(db, 'SELECT laptop_id, id, at FROM minutes WHERE child_id = ? AND at >= ? AND at < ?', childId, from, to);
++  if (minutes.length === 0) return 0;
++  for (const { laptop_id, id } of minutes) {
++    const files = all<{ full_file: string; small_file: string | null }>(db, 'SELECT full_file, small_file FROM pictures WHERE laptop_id = ? AND minute_id = ?', laptop_id, id);
++    await removePictures(core, files.flatMap((row) => [row.full_file, ...(row.small_file ? [row.small_file] : [])]));
++  }
++  transaction(db, () => {
++    for (const { laptop_id, id, at } of minutes) {
++      run(db, 'DELETE FROM pictures WHERE laptop_id = ? AND minute_id = ?', laptop_id, id);
++      run(db, 'DELETE FROM minutes WHERE laptop_id = ? AND id = ?', laptop_id, id);
++      run(db, `INSERT INTO gaps (laptop_id, id, child_id, from_at, to_at, reason) VALUES (?, ?, ?, ?, ?, 'not-pictured') ON CONFLICT DO NOTHING`,
++        laptop_id, id, childId, at, at + minuteMs);
++    }
++    record(core, who, 'forgot-pictures', childId, `${new Date(from).toISOString()} to ${new Date(to).toISOString()}`);
++  });
++  // The titles also sit in the write-ahead log until it is emptied.
++  db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
++  return minutes.length;
++}
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/household.ts b/server/src/household.ts
+--- a/server/src/household.ts	2026-12-22
++++ b/server/src/household.ts	2026-12-23
+@@ -1,3 +1,4 @@
++import { readFileSync } from 'node:fs';
+ import { Id, ShortText } from '@leftajar/contract';
+ import { isChannel } from './release.ts';
+ import { isPassphraseHash } from './secrets.ts';
+@@ -15,6 +16,12 @@
+     updates: string | null;
+   }[];
+ };
++
++export function readHousehold(path: string): Household {
++  let file: unknown;
++  try { file = JSON.parse(readFileSync(path, 'utf8')); } catch { throw new Error('LEFTAJAR_HOUSEHOLD cannot be read, or is not JSON'); }
++  return parseHousehold(file);
++}
+ 
+ /** Complains without repeating the file, which holds names and passphrase hashes. */
+ export function parseHousehold(value: unknown): Household {
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/minutes.ts b/server/src/minutes.ts
+--- a/server/src/minutes.ts	2026-12-22
++++ b/server/src/minutes.ts	2026-12-23
+@@ -12,8 +12,8 @@
+ export const aboutMinute = (laptopId: string, minuteId: string): string => `minute:${laptopId}:${minuteId}`;
+ 
+ /**
+- * Sending the same minute twice does no harm. Only something that can never succeed is a 'bad-request', because the
+- * laptop drops those and sends everything else again for ever.
++ * Sending the same minute twice does no harm. Only something that can never succeed is a 'bad-request'. A laptop keeps a
++ * refused minute, and tries it again behind the others until it is too old.
+  */
+ export async function saveMinute(core: Core, laptop: Laptop, minute: MinuteUpload): Promise<void> {
+   // A laptop away from home with its clock put forward sends these. A refusal would throw the pictures away, so they are kept at the time they came.
+@@ -44,8 +44,10 @@
+   }
+ }
+ 
++/** Or a gap with its id: left out, or since forgotten by a parent, and then it must not come back. */
+ const seen = (core: Core, laptop: Laptop, minuteId: string): boolean =>
+-  get(core.db, 'SELECT 1 FROM minutes WHERE laptop_id = ? AND id = ?', laptop.deviceId, minuteId) !== undefined;
++  get(core.db, 'SELECT 1 WHERE EXISTS (SELECT 1 FROM minutes WHERE laptop_id = ? AND id = ?) OR EXISTS (SELECT 1 FROM gaps WHERE laptop_id = ? AND id = ?)',
++    laptop.deviceId, minuteId, laptop.deviceId, minuteId) !== undefined;
+ /** Four base64 characters are three bytes: FF D8 FF is always "/9j/". */
+ const isJpeg = (base64: string): boolean => base64.startsWith('/9j/');
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/src/picture-files.ts b/server/src/picture-files.ts
+--- a/server/src/picture-files.ts	2026-12-22
++++ b/server/src/picture-files.ts	2026-12-23
+@@ -30,7 +30,7 @@
+   return sealed && new Uint8Array(core.seal.open(sealed, about(pictureId, size)));
+ }
+ 
+-export async function removePictures(core: Core, names: readonly string[]): Promise<void> {
++export async function removePictures(core: Pick<Core, 'pictureDir'>, names: readonly string[]): Promise<void> {
+   for (const name of names) await rm(join(core.pictureDir, name), { force: true });
+ }
+ 
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/test/control/forget.test.ts b/server/test/control/forget.test.ts
+--- a/server/test/control/forget.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/server/test/control/forget.test.ts	2026-12-23
+@@ -0,0 +1,32 @@
++import { join } from 'node:path';
++import type { PictureWords } from '@leftajar/contract';
++import { expect, test, vi } from 'vitest';
++import { all, openDatabase } from '../../src/db.ts';
++import { forget } from '../../src/forget.ts';
++import { at, minute, pictured, ready, start } from './helpers.ts';
++
++test('forgetting a picture takes the words copied from it and read in it, and they cannot come back. What was said about it stays', async () => {
++  const read: PictureWords = { state: 'could-not-read' };
++  const { alex, blue, control, clock, dataDir } = await ready({ reader: { read: async () => read } });
++  const [bad, good] = [pictured(start - 2 * minute, 'https://docs.example/diary', 'Diary', 'bad'), pictured(start - minute, 'https://docs.example/castles', 'Castles', 'good')];
++  const words = (pictureId: string) => ({ pictureId, comments: { state: 'read' as const, messages: [{ kind: 'comment' as const, author: 'Linden Example', timeShown: '4:12 PM Today', text: 'A secret' }], cutShort: false }, chat: { state: 'shut' as const } });
++  for (const sent of [bad, good]) await blue.call('sendMinute', sent);
++  await blue.call('sendPageWords', { pages: [words('bad'), words('good')] });
++  await blue.call('raiseFlag', { id: 'flag-1', at: at('16:58'), pictureId: 'bad', what: 'someone-was-horrible' });
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const held = (table: string): string[] => all<{ picture_id: string }>(db, `SELECT picture_id FROM ${table} ORDER BY picture_id`).map((r) => r.picture_id);
++  await vi.waitFor(() => { expect(held('picture_words')).toEqual(['bad', 'good']); }, 8000);
++  expect(held('page_words')).toEqual(['bad', 'good']);
++
++  const core = { db, now: () => clock.now, pictureDir: join(dataDir, 'pictures') };
++  expect(await forget(core, { kind: 'server', name: 'admin.mjs' }, 'juniper', start - 2 * minute, start - minute)).toBe(1);
++  // As a laptop does that never heard our answer.
++  await blue.call('sendMinute', bad);
++  await blue.call('sendPageWords', { pages: [words('bad')] });
++  expect([held('page_words'), held('picture_words')]).toEqual([['good'], ['good']]);
++  db.close();
++  expect((await blue.call('myNotes', { localDate: null })).reading.notReadYet).toBe(1); // only the good one is left to read
++  // A child who asked for help is never cleaned away unseen.
++  expect((await control()).unseenFlags.map((f) => f.id)).toEqual(['flag-1']);
++  await alex.call('sawFlag', { childId: 'juniper', flagId: 'flag-1' });
++});
+diff --color=never -ruN -x node_modules -x dist -x shots -x .vite* -x .DS_Store a/server/test/forget.test.ts b/server/test/forget.test.ts
+--- a/server/test/forget.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/server/test/forget.test.ts	2026-12-23
+@@ -0,0 +1,87 @@
++import { execFileSync, spawnSync } from 'node:child_process';
++import { writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { picturePath } from '@leftajar/contract';
++import { expect, test } from 'vitest';
++import { hourMinuteBounds } from '../src/days.ts';
++import { all, openDatabase } from '../src/db.ts';
++import { gap, household, minute, minuteAt, pictureFiles, setUp, shown, start, temporary } from './helpers.ts';
++
++function forget(dataDir: string, ...args: string[]): { status: number | null; said: string } {
++  const home = join(temporary(), 'household.json');
++  writeFileSync(home, JSON.stringify(household));
++  const { status, stdout, stderr } = spawnSync(process.execPath, [new URL('../src/admin.ts', import.meta.url).pathname, 'forget', ...args],
++    { env: { PATH: process.env['PATH'], LEFTAJAR_DATA_DIR: dataDir, LEFTAJAR_HOUSEHOLD: home }, encoding: 'utf8', timeout: 20_000 });
++  return { status, said: stdout + stderr };
++}
++
++/** Read by another program. If this one opened and closed the files, SQLite would lose its locks on them, and tidy up when it should not. */
++const database = (dataDir: string): Buffer => execFileSync('/bin/sh', ['-c', 'cat "$0"/leftajar.sqlite*', dataDir], { maxBuffer: 100_000_000 });
++
++test('a parent forgets ten minutes: pictures, titles and addresses go for good, and only a plain gap and one line are left', async () => {
++  const { laptop, parent, clock, dataDir } = await setUp();
++  const [child, other] = [await laptop('juniper'), await laptop('rowan')];
++  const { call, get } = await parent();
++  const bad = Array.from({ length: 10 }, (_, i) => minuteAt(start + i * minute, [shown('https://bank.example/account', 'Our money', 'SECRET ')]));
++  const [before, after] = [minuteAt(start - minute), minuteAt(start + 10 * minute)];
++  clock.now = start + 11 * minute;
++  for (const sent of [before, ...bad, after]) await child.call('sendMinute', sent);
++  await other.call('sendMinute', minuteAt(start));
++  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
++  const sealed = all<{ sealed: Uint8Array }>(db, 'SELECT sealed FROM minutes WHERE child_id = ? AND at >= ? AND at < ?', 'juniper', start, start + 10 * minute).map((row) => Buffer.from(row.sealed.slice(-64)));
++  const onDisk = (): number => { const disk = database(dataDir); return sealed.filter((bytes) => disk.includes(bytes)).length; };
++  expect(onDisk()).toBe(10);
++  expect(pictureFiles(dataDir)).toHaveLength(26);
++
++  const { status, said } = forget(dataDir, 'juniper', '2026-12-08T17:00', '2026-12-08T17:10'); // While the server runs.
++  expect([status, said]).toEqual([0, expect.stringContaining('10 minutes')]);
++
++  // Off the disk, not only unlisted.
++  expect(pictureFiles(dataDir)).toHaveLength(6);
++  expect(onDisk()).toBe(0);
++  const view = await call('day', { childId: 'juniper', localDate: null });
++  expect(view.laptops[0]!.minutes.map((m) => m.id)).toEqual([before.id, after.id]);
++  expect(view.laptops[0]!.gaps).toEqual([{ from: new Date(start).toISOString(), to: new Date(start + 10 * minute).toISOString(), reason: 'not-pictured' }]);
++  expect(await child.call('myDay', { localDate: null })).toEqual(view);
++  for (const sent of bad) for (const w of sent.windows) if (w.pictured) expect((await get(picturePath(w.picture.id, 'full'))).status).toBe(404);
++  expect((await call('day', { childId: 'rowan', localDate: null })).laptops[0]!.minutes).toHaveLength(1);
++
++  // A laptop that never heard our answer sends it again. It must not come back.
++  await child.call('sendMinute', bad[0]!);
++  expect(pictureFiles(dataDir)).toHaveLength(6);
++  expect((await child.call('myDay', { localDate: null })).laptops[0]!.gaps).toEqual(view.laptops[0]!.gaps);
++
++  // A second try finds nothing, says so, and writes nothing down.
++  expect(forget(dataDir, 'juniper', '2026-12-08T17:00', '2026-12-08T17:10')).toEqual({ status: 1, said: expect.stringContaining('No pictures') as string });
++  const lines = all<{ who_kind: string; who: string; child_id: string; detail: string }>(db, "SELECT who_kind, who, child_id, detail FROM record WHERE did = 'forgot-pictures'");
++  db.close();
++  expect(lines.map((l) => Object.values(l))).toEqual([['server', 'admin.mjs', 'juniper', '2026-12-08T17:00:00.000Z to 2026-12-08T17:10:00.000Z']]);
++});
++
++test('forgetting is refused, and touches nothing, when the child or the times are wrong', async () => {
++  const { laptop, dataDir } = await setUp();
++  const child = await laptop();
++  await child.call('sendMinute', minuteAt(start));
++  await child.call('sendGaps', { gaps: [gap(start + minute, start + 2 * minute)] });
++  const wrong: [string[], string][] = [
++    [[], 'No such child'],
++    [['june', '2026-12-08T17:00', '2026-12-08T17:10'], 'No such child'],
++    [['juniper', '2026-12-08T17:00'], 'such as 2026-12-08T17:05'],
++    [['juniper', '2026-12-08T17:00Z', '2026-12-08T17:10Z'], 'such as 2026-12-08T17:05'],
++    [['juniper', '2026-12-08', '2026-12-09'], 'such as 2026-12-08T17:05'],
++    [['juniper', '2026-12-08T17:10', '2026-12-08T17:00'], 'The end must come after the start'],
++    [['juniper', '2026-12-01T17:00', '2026-12-08T17:10'], 'one day at most'],
++  ];
++  for (const [args, why] of wrong) expect(forget(dataDir, ...args), args.join(' ')).toEqual({ status: 1, said: expect.stringContaining(why) as string });
++  expect(pictureFiles(dataDir)).toHaveLength(2);
++});
++
++test('a time typed as the page shows it is the household\'s own, summer and winter', () => {
++  const bounds = (text: string) => { const found = hourMinuteBounds(text, 'Europe/London'); return found && [found.first, found.last].map((at) => new Date(at).toISOString().slice(0, 16)); };
++  expect(bounds('2026-12-08T17:00')).toEqual(['2026-12-08T17:00', '2026-12-08T17:00']);
++  expect(bounds('2026-07-08T17:00')).toEqual(['2026-07-08T16:00', '2026-07-08T16:00']);
++  expect(bounds('2026-10-25T01:30')).toEqual(['2026-10-25T00:30', '2026-10-25T01:30']); // It happens twice.
++  expect(bounds('2027-03-28T01:30')).toBeNull(); // It never happens.
++  expect(bounds('2026-02-31T10:00')).toBeNull();
++  expect(bounds('17:00')).toBeNull();
++});

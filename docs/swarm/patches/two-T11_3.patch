@@ -1,0 +1,140 @@
+--- a/parent/src/sheets/search.ts
++++ b/parent/src/sheets/search.ts
+@@ -1,6 +1,7 @@
+-import type { SearchResult } from '@leftajar/contract';
++import type { DayView, SearchResult } from '@leftajar/contract';
+ import { html } from '../html.ts';
+ import { senderFor, type Host } from '../host.ts';
++import { stopOf } from '../look.ts';
+ import { field, well, type Sheet } from '../sheet.ts';
+ import { longDate } from '../times.ts';
+ import { count } from '../words.ts';
+@@ -8,26 +9,41 @@
+ const where = { 'page-name': 'Name of a page', message: 'A message', picture: 'Read from a picture' };
+ 
+ /** Through the words of every day still kept. The child is told, and the parent reads that before pressing. */
+-export function searchSheet(host: Host, childId: string): Sheet {
++export function searchSheet(host: Host, childId: string, look: (day: DayView, deviceId: string, stopKey: string) => void): Sheet {
+   const sender = senderFor(host, (e) => (e.code === 'not-found' ? 'Searching is not turned on at home.' : e.code === 'bad-request' ? 'Type a word to look for.' : null));
+   let words = '';
+   let shown: { words: string; result: SearchResult } | null = null;
+-  return {
++  /** Which result's picture was asked for and had gone. */
++  let gone: number | null = null;
++  const sheet: Sheet = {
+     title: () => `Search ${host.child(childId).name}'s days`,
+     body: () => html`${field('words', 'Look for', words, { hint: 'volcano', mode: 'search' })}
+       <p class="heads-up">${host.child(childId).name} will see that you looked, and for what.</p>
+       ${shown && html`<section class="found"><h3>${shown.result.found.length === 0 ? `“${shown.words}” was not found` : `“${shown.words}”`}</h3>
+         ${shown.result.notRead > 0 && html`<p class="not-read">${count(shown.result.notRead, 'picture')} not read, so it may still be there.</p>`}
+-        <ul class="list">${shown.result.found.map((f) => html`<li><span>${f.line}<small>${where[f.foundIn]}, ${longDate(f.localDate)}</small></span></li>`)}</ul>
++        <ul class="list">${shown.result.found.map((f, i) => html`<li><span>${f.line}<small>${where[f.foundIn]}, ${longDate(f.localDate)}</small>${gone === i && html`<small role="status">That picture is no longer kept.</small>`}</span><button type="button" class="quiet" data-tap="see" data-value="${i}" aria-label="See the picture: ${f.line}">See it</button></li>`)}</ul>
+         ${shown.result.more && well('There are more than these. Add a word to find fewer.')}</section>`}`,
+     main: () => ({ words: 'Search', off: words.trim() === '' }),
+     typed: (_, value) => { words = value; },
++    tap(what, value) {
++      const found = shown?.result.found[Number(value)];
++      if (what !== 'see' || !found) return;
++      gone = null;
++      void sender.start([async () => {
++        const day = await host.call('day', { childId, localDate: found.localDate });
++        if (!host.sheets.isOpen(sheet)) return; // closed while waiting, so nothing comes up unasked
++        const stop = stopOf(day, [found.pictureId]);
++        if (stop) look(day, stop.deviceId, stop.key); else gone = Number(value);
++      }]);
++    },
+     press() {
+       const asked = words.trim();
++      gone = null;
+       return sender.start([async () => { shown = { words: asked, result: await host.call('search', { childId, words: asked }) }; }]);
+     },
+     stays: true,
+     after: () => host.refresh(),
+     sender,
+   };
++  return sheet;
+ }
+--- a/parent/src/control.ts
++++ b/parent/src/control.ts
+@@ -190,7 +190,7 @@
+         case 'limits': { const mine = edits.get(owner) ?? new Map<string, Edit>(); edits.set(owner, mine); sheets.open(limitsSheet(host, owner, mine)); return true; }
+         case 'sites': sheets.open(sitesSheet(host)); return true;
+         case 'words': sheets.open(wordsSheet(host, () => [...notes.values()][0]?.words ?? null)); return true;
+-        case 'search': sheets.open(searchSheet(host, owner)); return true;
++        case 'search': sheets.open(searchSheet(host, owner, options.look)); return true;
+         case 'look-rest': restOf.add(owner); options.changed(); return true;
+         case 'what': sheets.open(sessionSheet(host, { childId: owner, deviceId: laptop, from: Date.parse(from), to: Date.parse(to),
+           day: () => options.day(owner) ?? null, notes: () => notes.get(owner) ?? null,
+--- a/parent/test/control-household.ts
++++ b/parent/test/control-household.ts
+@@ -21,6 +21,7 @@
+   kids: Record<string, Child>;
+   /** Do the laptops answer? */ hears: boolean; /** What they have done stays done. */ done: Set<string>;
+   /** This is 0.1's server. */ old: boolean; maySearch: boolean;
++  /** The picture a search finds has since been deleted. */ findGone: boolean;
+   /** Does it, and then the reply is lost, once for each name here. */ loses: string[];
+   /** Each of 0.2's calls and what it said. */ said: { name: string; input: never }[];
+   counted: (childId: string) => DayNotes['counted']; control: (childId: string) => ChildControl; childNow: () => ChildNow;
+@@ -84,7 +85,9 @@
+   const notMade = async (): Promise<never> => { throw new Error('The pages never make this call'); };
+   const handlers: AddedHandlers = {
+     checkIn: notMade, myRules: notMade, sendCounted: notMade, sendPageWords: notMade, raiseFlag: notMade, saveWords: async (next) => { words = next; return {}; },
+-    search: async ({ childId, words: asked }, { caller }) => { const { found } = find(childId); found.searches = [...found.searches ?? [], { by: caller.name, at: now, words: asked }]; return { found: [{ pictureId: 'p1', localDate: today, foundIn: 'message', line: 'Linden Example: ' + asked }], more: false, notRead: 3 }; },
++    search: async ({ childId, words: asked }, { caller }) => { const { found } = find(childId); found.searches = [...found.searches ?? [], { by: caller.name, at: now, words: asked }]; const held = Object.values(base.days[childId] ?? {}).flat().flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured && w.page.title === 'Inside a volcano' ? [w.picture.id] : []))[0];
++      // No picture is ever 'p1': each id is used once, for a minute or for a picture, and 'm1' is the first.
++      return { found: [{ pictureId: home.findGone ? 'p1' : held!, localDate: day, foundIn: 'message', line: 'Linden Example: ' + asked }], more: false, notRead: 3 }; },
+     flagPicture: notMade, sawFlag: notMade,
+     control: async () => ({ serverTime: now, children: Object.keys(kids).map(control), maySearch: home.maySearch }),
+     notes: async ({ childId, localDate }) => notes(childId, localDate),
+@@ -150,7 +153,7 @@
+   });
+   const olderFetch = base.fetch;
+   const home: Pretend = Object.assign(base, {
+-    kids, hears: true, done: new Set<string>(), old: false, maySearch: false, loses: [] as string[], said: [] as Pretend['said'], counted, control,
++    kids, hears: true, done: new Set<string>(), old: false, maySearch: false, findGone: false, loses: [] as string[], said: [] as Pretend['said'], counted, control,
+     childNow: (): ChildNow => ({ at: now, day, rules: kids['juniper']!.rules, orders: kids['juniper']!.orders, used: usedBy('juniper'), asks: kids['juniper']!.asks.map(({ ask, answer }) => ({ ask, answer, sent: true })) }),
+     fetch: async (request: Request): Promise<Response> => {
+       const name = new URL(request.url).pathname.replace('/api/', '');
+--- a/parent/test/control-browser.ts
++++ b/parent/test/control-browser.ts
+@@ -537,7 +537,40 @@
+   await sheet(page).getByRole('button', { name: 'Close' }).click();
+   await page.getByText(/Alex searched for “moat” at/).waitFor();
+   assert.deepEqual(said(home, 'search'), [{ childId: 'juniper', words: 'moat' }]);
++});
++async function searchFor(page: Page, words: string): Promise<void> {
++  await button(page, "Search Juniper's days").click();
++  await sheet(page).getByLabel('Look for').fill(words);
++  await sheet(page).getByRole('button', { name: 'Search', exact: true }).click();
++}
++const viewer = (page: Page) => page.locator('dialog.viewer[open]');
++await check('a search result has See it, which opens that picture and comes back to the search', { before: (h) => { h.maySearch = true; } }, async (page) => {
++  await searchFor(page, 'moat');
++  await sheet(page).getByRole('button', { name: 'See the picture: Linden Example: moat' }).click();
++  await viewer(page).getByRole('heading', { name: 'Inside a volcano' }).waitFor();
++  await viewer(page).getByText('16:08', { exact: true }).waitFor();
++  await loaded(page);
++  await viewer(page).getByRole('button', { name: 'Close' }).click();
++  await viewer(page).waitFor({ state: 'hidden' });
++  await sheet(page).getByText('Linden Example: moat').waitFor();
+ });
++await check('a search result whose picture has been deleted says so', { before: (h) => { h.maySearch = true; h.findGone = true; } }, async (page) => {
++  await searchFor(page, 'moat');
++  await sheet(page).getByRole('button', { name: 'See the picture: Linden Example: moat' }).click();
++  await sheet(page).getByText('That picture is no longer kept.').waitFor();
++  assert.equal(await viewer(page).count(), 0);
++});
++await check('a search closed before the picture arrives does not open it later', { before: (h) => { h.maySearch = true; } }, async (page) => {
++  await searchFor(page, 'moat');
++  await sheet(page).getByText('Linden Example: moat').waitFor();
++  await page.route('**/api/day', async (route) => { await page.waitForTimeout(500); await route.continue(); });
++  const answered = page.waitForResponse('**/api/day');
++  await sheet(page).getByRole('button', { name: 'See the picture: Linden Example: moat' }).click();
++  await sheet(page).getByRole('button', { name: 'Close' }).click();
++  await answered;
++  await page.waitForTimeout(300);
++  assert.equal(await viewer(page).count(), 0);
++});
+ await check('the family\'s words: start from the list, add one, take one off', {}, async (page, home) => {
+   await button(page, 'See and change the words').click();
+   await sheet(page).getByRole('button', { name: /Start with our list/ }).click();

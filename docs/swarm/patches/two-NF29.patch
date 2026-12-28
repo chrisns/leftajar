@@ -1,0 +1,70 @@
+diff --color -ruN -x node_modules -x dist base/find/src/index.ts NF29/find/src/index.ts
+--- base/find/src/index.ts	2026-12-22
++++ NF29/find/src/index.ts	2026-12-23
+@@ -21,5 +21,5 @@
+ };
+ 
+ export { seenBefore } from './marks.ts';
+-export { searchWords, mostFound, type FoundLine, type SearchDay } from './search.ts';
++export { searchWords } from './search.ts';
+ export { suggestedWords } from './word-list.ts';
+diff --color -ruN -x node_modules -x dist base/find/src/search.ts NF29/find/src/search.ts
+--- base/find/src/search.ts	2026-12-22
++++ NF29/find/src/search.ts	2026-12-23
+@@ -11,12 +11,11 @@
+  * Lines with every word asked for, in page names, messages and words read from pictures. A word matches from its start, so
+  * "volcan" finds "volcanoes". Each line is given once for each page and day. It reads through everything: a week is a few megabytes.
+  *
+- * Whether parents may search is each household's choice. So it throws unless the caller says they may, and whoever calls it must
+- * also record each search where the child can see it. The server does both in control/search.ts.
++ * Whether parents may search is each household's choice, and this does not check. Whoever calls it must, and must also record
++ * each search where the child can see it. The server does both in control/search.ts.
+  * notRead must be shown beside the result: nothing found in pictures nobody has read is not "it was never there".
+  */
+-export function searchWords(asked: string, days: readonly SearchDay[], parentsAllowIt: boolean): { found: FoundLine[]; more: boolean; notRead: number } {
+-  if (!parentsAllowIt) throw new Error('Searching the words is turned off');
++export function searchWords(asked: string, days: readonly SearchDay[]): { found: FoundLine[]; more: boolean; notRead: number } {
+   const wanted = plainWords(asked);
+   if (wanted.length === 0) throw new Error('Nothing to search for');
+   const found: FoundLine[] = [];
+diff --color -ruN -x node_modules -x dist base/find/test/find.test.ts NF29/find/test/find.test.ts
+--- base/find/test/find.test.ts	2026-12-22
++++ NF29/find/test/find.test.ts	2026-12-23
+@@ -124,7 +124,7 @@
+     const found = find(dayOf(taken, { pictures: said(lines('Childline: 0800 1111'), 0, 1, 2, 3, 4, 5), words: { marked: ['childline', 'number'], topics: ['childline'] }, before: { names: new Set(), sites: new Set(['google.com', 'volcanofacts.example']) } }));
+     expect(JSON.stringify(found)).not.toMatch(/childline|0800/i);
+     expect(found.toLookAt.filter((r) => r.kind === 'at-random').flatMap((r) => r.pictureIds)).not.toContain('p0');
+-    expect(searchWords('number', [dayOf(taken)], true).found).toEqual([]);
++    expect(searchWords('number', [dayOf(taken)]).found).toEqual([]);
+     expect(listedWords('I hate you, ring Childline', suggestedWords)).toEqual([]);
+   });
+   test('a long gap says nothing, and only ends the session', () => {
+@@ -225,12 +225,11 @@
+   const [laptop] = input.day.laptops;
+   expect(find({ ...input, day: { ...input.day, laptops: [{ ...laptop!, minutes: laptop!.minutes.toReversed() }] } })).toEqual(find(input));
+ });
+-test('search is refused unless the parents allow it. It says where, once, and how much nobody has read', () => {
++test('search says where, once, and how much nobody has read', () => {
+   const day = dayOf([on(0, rivers, read([unkind])), on(1, rivers, read([unkind])), on(2, volcano)], { pictures: said(lines('Magma is melted rock'), 2) });
+-  expect(() => searchWords('river', [day], false)).toThrow('turned off');
+-  expect(() => searchWords(' ? ', [day], true)).toThrow('Nothing to search for');
+-  expect(searchWords('rubbish', [day], true)).toEqual({ found: [{ pictureId: 'p0', localDate: '2026-12-08', foundIn: 'message', line: 'Linden Example: your part is rubbish, go away' }], more: false, notRead: 2 });
+-  expect(['magm', 'volcan'].map((w) => searchWords(w, [day], true).found.map((f) => f.foundIn))).toEqual([['picture'], ['page-name']]);
++  expect(() => searchWords(' ? ', [day])).toThrow('Nothing to search for');
++  expect(searchWords('rubbish', [day])).toEqual({ found: [{ pictureId: 'p0', localDate: '2026-12-08', foundIn: 'message', line: 'Linden Example: your part is rubbish, go away' }], more: false, notRead: 2 });
++  expect(['magm', 'volcan'].map((w) => searchWords(w, [day]).found.map((f) => f.foundIn))).toEqual([['picture'], ['page-name']]);
+ });
+ test('it bundles for a browser, with nothing of Node or Chrome in it', async () => {
+   const made = await build({ entryPoints: [new URL('../src/index.ts', import.meta.url).pathname], bundle: true, platform: 'browser', format: 'esm', write: false, logLevel: 'silent' });
+diff --color -ruN -x node_modules -x dist base/server/src/control/search.ts NF29/server/src/control/search.ts
+--- base/server/src/control/search.ts	2026-12-22
++++ NF29/server/src/control/search.ts	2026-12-23
+@@ -31,7 +31,7 @@
+     const ids = day.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [w.picture.id] : []));
+     return { day, pages: pageWordsBetween(core, childId, from, to), pictures: core.readPictures?.(ids) ?? new Map() };
+   });
+-  return searchWords(words, days, core.maySearch);
++  return searchWords(words, days);
+ }
+ export const searchesBetween = (core: ControlCore, childId: string, from: number, to: number): Searched[] =>
+   all<{ id: string; by_parent: string; at: number; sealed: Uint8Array }>(core.db,

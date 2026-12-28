@@ -1,0 +1,1 @@
+docker run -d --name cros-test --restart no --memory 5g --device /dev/kvm -v ~/vm:/vm -v ~/cros-image/chromiumos_test_image.bin:/base/base.bin:ro cros-vm /vm/vm.sh

@@ -1,0 +1,942 @@
+{
+ "judge": "blind, site names and times only",
+ "input": "sessions/2.json",
+ "answers": [
+  {
+   "session": 0,
+   "from": "16:10",
+   "to": "16:10",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Opens the class page first"
+  },
+  {
+   "session": 0,
+   "from": "16:11",
+   "to": "16:13",
+   "minutes": 3,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Document straight after the class page"
+  },
+  {
+   "session": 0,
+   "from": "16:14",
+   "to": "16:14",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "One search between document and video"
+  },
+  {
+   "session": 0,
+   "from": "16:15",
+   "to": "16:23",
+   "minutes": 9,
+   "site": "www.youtube.com",
+   "verdict": "cannot tell",
+   "reason": "Nine minutes of video after a search: could be the set topic or drift"
+  },
+  {
+   "session": 0,
+   "from": "16:24",
+   "to": "16:24",
+   "minutes": 1,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Back to the document"
+  },
+  {
+   "session": 0,
+   "from": "16:25",
+   "to": "16:37",
+   "minutes": 13,
+   "site": "www.youtube.com",
+   "verdict": "play",
+   "reason": "Thirteen minutes of video against one minute of document looks like drift"
+  },
+  {
+   "session": 0,
+   "from": "16:38",
+   "to": "16:38",
+   "minutes": 1,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Back to the document"
+  },
+  {
+   "session": 0,
+   "from": "16:39",
+   "to": "16:43",
+   "minutes": 5,
+   "site": "www.youtube.com",
+   "verdict": "play",
+   "reason": "Back to video again and the session ends there"
+  },
+  {
+   "session": 1,
+   "from": "17:50",
+   "to": "17:53",
+   "minutes": 4,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Building broken by regular BBC look-ups and followed by a document"
+  },
+  {
+   "session": 1,
+   "from": "17:54",
+   "to": "17:54",
+   "minutes": 1,
+   "site": "www.bbc.co.uk",
+   "verdict": "school",
+   "reason": "A look-up between building"
+  },
+  {
+   "session": 1,
+   "from": "17:55",
+   "to": "17:57",
+   "minutes": 3,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Same look-up and build pattern"
+  },
+  {
+   "session": 1,
+   "from": "17:58",
+   "to": "17:58",
+   "minutes": 1,
+   "site": "www.bbc.co.uk",
+   "verdict": "school",
+   "reason": "A look-up between building"
+  },
+  {
+   "session": 1,
+   "from": "17:59",
+   "to": "18:07",
+   "minutes": 9,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Same pattern, leads to a write-up"
+  },
+  {
+   "session": 1,
+   "from": "18:08",
+   "to": "18:09",
+   "minutes": 2,
+   "site": null,
+   "verdict": "school",
+   "reason": "Short non-web gap inside the same work"
+  },
+  {
+   "session": 1,
+   "from": "18:10",
+   "to": "18:10",
+   "minutes": 1,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Brief return just before the write-up"
+  },
+  {
+   "session": 1,
+   "from": "18:11",
+   "to": "18:14",
+   "minutes": 4,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Writing up after building"
+  },
+  {
+   "session": 1,
+   "from": "18:15",
+   "to": "18:15",
+   "minutes": 1,
+   "site": "www.bbc.co.uk",
+   "verdict": "school",
+   "reason": "Checking a fact while writing"
+  },
+  {
+   "session": 1,
+   "from": "18:16",
+   "to": "18:17",
+   "minutes": 2,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Finishing the write-up"
+  },
+  {
+   "session": 2,
+   "from": "16:45",
+   "to": "16:45",
+   "minutes": 1,
+   "site": "mail.google.com",
+   "verdict": "school",
+   "reason": "Mail read first, probably for a link"
+  },
+  {
+   "session": 2,
+   "from": "16:46",
+   "to": "16:55",
+   "minutes": 10,
+   "site": "studio.code.org",
+   "verdict": "school",
+   "reason": "Goes straight from mail to a coding lesson"
+  },
+  {
+   "session": 3,
+   "from": "18:05",
+   "to": "18:06",
+   "minutes": 2,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 3,
+   "from": "18:07",
+   "to": "18:12",
+   "minutes": 6,
+   "site": null,
+   "verdict": "school",
+   "reason": "Non-web app between two visits to the class page"
+  },
+  {
+   "session": 3,
+   "from": "18:13",
+   "to": "18:13",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 3,
+   "from": "18:14",
+   "to": "18:18",
+   "minutes": 5,
+   "site": null,
+   "verdict": "school",
+   "reason": "Non-web app between class page and document"
+  },
+  {
+   "session": 3,
+   "from": "18:19",
+   "to": "18:20",
+   "minutes": 2,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Document in a class session"
+  },
+  {
+   "session": 3,
+   "from": "18:21",
+   "to": "18:23",
+   "minutes": 3,
+   "site": null,
+   "verdict": "school",
+   "reason": "Non-web app between document visits"
+  },
+  {
+   "session": 3,
+   "from": "18:24",
+   "to": "18:25",
+   "minutes": 2,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Document in a class session"
+  },
+  {
+   "session": 3,
+   "from": "18:26",
+   "to": "18:27",
+   "minutes": 2,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Ends on the class page, as if handing in"
+  },
+  {
+   "session": 4,
+   "from": "10:05",
+   "to": "10:06",
+   "minutes": 2,
+   "site": "www.bbc.co.uk",
+   "verdict": "school",
+   "reason": "Look-up before building"
+  },
+  {
+   "session": 4,
+   "from": "10:07",
+   "to": "10:10",
+   "minutes": 4,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Building between look-ups"
+  },
+  {
+   "session": 4,
+   "from": "10:11",
+   "to": "10:11",
+   "minutes": 1,
+   "site": "www.english-heritage.org.uk",
+   "verdict": "school",
+   "reason": "Heritage site, fits a history topic"
+  },
+  {
+   "session": 4,
+   "from": "10:12",
+   "to": "10:13",
+   "minutes": 2,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Building between look-ups"
+  },
+  {
+   "session": 4,
+   "from": "10:14",
+   "to": "10:15",
+   "minutes": 2,
+   "site": "www.english-heritage.org.uk",
+   "verdict": "school",
+   "reason": "Heritage site again"
+  },
+  {
+   "session": 4,
+   "from": "10:16",
+   "to": "10:17",
+   "minutes": 2,
+   "site": "classic.minecraft.net",
+   "verdict": "school",
+   "reason": "Building between look-up and write-up"
+  },
+  {
+   "session": 4,
+   "from": "10:18",
+   "to": "10:20",
+   "minutes": 3,
+   "site": "docs.google.com",
+   "verdict": "school",
+   "reason": "Writing up"
+  },
+  {
+   "session": 4,
+   "from": "10:21",
+   "to": "10:28",
+   "minutes": 8,
+   "site": "classic.minecraft.net",
+   "verdict": "cannot tell",
+   "reason": "Eight minutes of building after the write-up: finishing it or playing on"
+  },
+  {
+   "session": 5,
+   "from": "19:40",
+   "to": "19:41",
+   "minutes": 2,
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Evening video with no class page"
+  },
+  {
+   "session": 5,
+   "from": "19:42",
+   "to": "19:42",
+   "minutes": 1,
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Document paired with video and a game wiki"
+  },
+  {
+   "session": 5,
+   "from": "19:43",
+   "to": "19:43",
+   "minutes": 1,
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Video feeding their own document"
+  },
+  {
+   "session": 5,
+   "from": "19:44",
+   "to": "19:44",
+   "minutes": 1,
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Document paired with a game topic"
+  },
+  {
+   "session": 5,
+   "from": "19:45",
+   "to": "19:46",
+   "minutes": 2,
+   "site": "minecraft.wiki",
+   "verdict": "own interest",
+   "reason": "Game wiki, no sign of a school task"
+  },
+  {
+   "session": 5,
+   "from": "19:47",
+   "to": "19:48",
+   "minutes": 2,
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Writing about the game"
+  },
+  {
+   "session": 5,
+   "from": "19:49",
+   "to": "19:52",
+   "minutes": 4,
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Video feeding their own document"
+  },
+  {
+   "session": 5,
+   "from": "19:53",
+   "to": "19:53",
+   "minutes": 1,
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Same document"
+  },
+  {
+   "session": 5,
+   "from": "19:54",
+   "to": "19:54",
+   "minutes": 1,
+   "site": "www.youtube.com",
+   "verdict": "own interest",
+   "reason": "Video feeding their own document"
+  },
+  {
+   "session": 5,
+   "from": "19:55",
+   "to": "20:00",
+   "minutes": 6,
+   "site": "docs.google.com",
+   "verdict": "own interest",
+   "reason": "Writing with no class page all session"
+  },
+  {
+   "session": 6,
+   "from": "16:30",
+   "to": "16:31",
+   "minutes": 2,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 6,
+   "from": "16:32",
+   "to": "16:32",
+   "minutes": 1,
+   "site": "education.minecraft.net",
+   "verdict": "school",
+   "reason": "Education edition opened from the class page"
+  },
+  {
+   "session": 6,
+   "from": "16:33",
+   "to": "16:39",
+   "minutes": 7,
+   "site": null,
+   "verdict": "school",
+   "reason": "Probably the education app itself"
+  },
+  {
+   "session": 6,
+   "from": "16:40",
+   "to": "16:40",
+   "minutes": 1,
+   "site": "www.google.co.uk",
+   "verdict": "school",
+   "reason": "One search in the middle of the task"
+  },
+  {
+   "session": 6,
+   "from": "16:41",
+   "to": "16:46",
+   "minutes": 6,
+   "site": null,
+   "verdict": "school",
+   "reason": "Returns to the same app"
+  },
+  {
+   "session": 6,
+   "from": "16:47",
+   "to": "16:47",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Ends on the class page, as if handing in"
+  },
+  {
+   "session": 7,
+   "from": "16:20",
+   "to": "16:20",
+   "minutes": 1,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 7,
+   "from": "16:21",
+   "to": "16:24",
+   "minutes": 4,
+   "site": "studio.code.org",
+   "verdict": "school",
+   "reason": "Coding lesson straight from the class page"
+  },
+  {
+   "session": 7,
+   "from": "16:25",
+   "to": "16:25",
+   "minutes": 1,
+   "site": "www.youtube.com",
+   "verdict": "school",
+   "reason": "One minute of video, then back to the lesson: probably help"
+  },
+  {
+   "session": 7,
+   "from": "16:26",
+   "to": "16:35",
+   "minutes": 10,
+   "site": "studio.code.org",
+   "verdict": "school",
+   "reason": "Coding lesson"
+  },
+  {
+   "session": 7,
+   "from": "16:36",
+   "to": "16:37",
+   "minutes": 2,
+   "site": "classroom.google.com",
+   "verdict": "school",
+   "reason": "Class page"
+  },
+  {
+   "session": 7,
+   "from": "16:38",
+   "to": "16:43",
+   "minutes": 6,
+   "site": "studio.code.org",
+   "verdict": "school",
+   "reason": "Coding lesson again after the class page"
+  },
+  {
+   "session": 7,
+   "from": "16:44",
+   "to": "16:47",
+   "minutes": 4,
+   "site": "classic.minecraft.net",
+   "verdict": "play",
+   "reason": "Game after the class work with no look-up or document"
+  }
+ ],
+ "score": {
+  "method": "Per truth stretch, my verdict covering most minutes. School against not school. Truly unclear judged as school counts as wrongFree.",
+  "counts": {
+   "right": 18,
+   "cannotTell": 2,
+   "wrongFree": 10,
+   "wrongCharged": 2
+  },
+  "minutes": {
+   "right": 97,
+   "cannotTell": 17,
+   "wrongFree": 56,
+   "wrongCharged": 17
+  },
+  "exactLabel": 17,
+  "unclearJudgedSchool": 5,
+  "total": 32,
+  "rows": [
+   {
+    "session": "2-1",
+    "from": "16:10",
+    "to": "16:17",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 5,
+     "cannot tell": 3
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-1",
+    "from": "16:18",
+    "to": "16:23",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 6
+    },
+    "outcome": "cannotTell",
+    "exact": false
+   },
+   {
+    "session": "2-1",
+    "from": "16:24",
+    "to": "16:24",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-1",
+    "from": "16:25",
+    "to": "16:37",
+    "truth": "play",
+    "mine": "play",
+    "split": {
+     "play": 13
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-1",
+    "from": "16:38",
+    "to": "16:38",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-1",
+    "from": "16:39",
+    "to": "16:43",
+    "truth": "play",
+    "mine": "play",
+    "split": {
+     "play": 5
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-2",
+    "from": "17:50",
+    "to": "18:01",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 12
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-2",
+    "from": "18:02",
+    "to": "18:04",
+    "truth": "play",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-2",
+    "from": "18:05",
+    "to": "18:09",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-2",
+    "from": "18:10",
+    "to": "18:17",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 8
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-3",
+    "from": "16:45",
+    "to": "16:55",
+    "truth": "worthwhile other",
+    "mine": "school",
+    "split": {
+     "school": 11
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-4",
+    "from": "18:05",
+    "to": "18:06",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:07",
+    "to": "18:12",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:13",
+    "to": "18:13",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:14",
+    "to": "18:18",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 5
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:19",
+    "to": "18:20",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 2
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:21",
+    "to": "18:23",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-4",
+    "from": "18:24",
+    "to": "18:27",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 4
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-5",
+    "from": "10:05",
+    "to": "10:17",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 13
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-5",
+    "from": "10:18",
+    "to": "10:20",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-5",
+    "from": "10:21",
+    "to": "10:28",
+    "truth": "play",
+    "mine": "cannot tell",
+    "split": {
+     "cannot tell": 8
+    },
+    "outcome": "cannotTell",
+    "exact": false
+   },
+   {
+    "session": "2-6",
+    "from": "19:40",
+    "to": "19:48",
+    "truth": "school",
+    "mine": "own interest",
+    "split": {
+     "own interest": 9
+    },
+    "outcome": "wrongCharged",
+    "exact": false
+   },
+   {
+    "session": "2-6",
+    "from": "19:49",
+    "to": "19:52",
+    "truth": "play",
+    "mine": "own interest",
+    "split": {
+     "own interest": 4
+    },
+    "outcome": "right",
+    "exact": false
+   },
+   {
+    "session": "2-6",
+    "from": "19:53",
+    "to": "20:00",
+    "truth": "school",
+    "mine": "own interest",
+    "split": {
+     "own interest": 8
+    },
+    "outcome": "wrongCharged",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:30",
+    "to": "16:32",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 3
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-7",
+    "from": "16:33",
+    "to": "16:39",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 7
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:40",
+    "to": "16:40",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:41",
+    "to": "16:46",
+    "truth": "truly unclear",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-7",
+    "from": "16:47",
+    "to": "16:47",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 1
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-8",
+    "from": "16:20",
+    "to": "16:37",
+    "truth": "school",
+    "mine": "school",
+    "split": {
+     "school": 18
+    },
+    "outcome": "right",
+    "exact": true
+   },
+   {
+    "session": "2-8",
+    "from": "16:38",
+    "to": "16:43",
+    "truth": "own interest",
+    "mine": "school",
+    "split": {
+     "school": 6
+    },
+    "outcome": "wrongFree",
+    "exact": false
+   },
+   {
+    "session": "2-8",
+    "from": "16:44",
+    "to": "16:47",
+    "truth": "play",
+    "mine": "play",
+    "split": {
+     "play": 4
+    },
+    "outcome": "right",
+    "exact": true
+   }
+  ]
+ }
+}
