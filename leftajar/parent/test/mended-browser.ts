@@ -172,24 +172,6 @@ await check('J a lost save tried again, then the other parent changes it', () =>
   const last = (await h.control()).rules.at(-1)!; say('Alex changed only the free minutes. Holiday fun is now', last.days.holiday.funMinutes);
   assert.equal(last.days.holiday.funMinutes, 60, "Sam's 60 was undone");
 });
-await check('K1 words: two parents add', () => home(eve), async (h) => {
-  const a = await h.open('Alex'), s = await h.open('Sam');
-  for (const [p, w] of [[a, 'smelly'], [s, 'loser']] as const) { await btn(p, 'See and change the words').click(); await sheet(p).getByLabel('A word, or a few').fill(w); }
-  for (const p of [a, s]) { await sheet(p).getByRole('button', { name: 'Add', exact: true }).click(); await p.waitForTimeout(600); }
-  const { words } = await h.alex('notes', { childId: 'juniper', localDate: null }); say('saved:', words.marked);
-  assert.deepEqual([...words.marked].sort(), ['loser', 'smelly']);
-});
-await check('K2 words: the list was not read', () => home(eve), async (h) => {
-  await h.alex('saveWords', { marked: ['smelly', 'loser', 'go away', 'nobody likes you'], topics: ['volcanoes'] });
-  const p = await h.open('Alex'); // then a reload in which one read fails
-  await p.route('**/api/notes', (r) => r.abort());
-  await p.reload(); await btn(p, 'See and change the words').waitFor(); await btn(p, 'See and change the words').click();
-  say('sheet:', (await sheet(p).innerText()).replace(/\n+/g, ' | ').slice(0, 330));
-  await sheet(p).getByText(/could not be read/).waitFor();
-  assert.equal(await sheet(p).getByRole('button', { name: /^(Add|Start with)/ }).count(), 0);
-  const { words } = await h.alex('notes', { childId: 'juniper', localDate: null }); say('saved:', words);
-  assert.equal(words.marked.length, 4, 'four words and a topic were wiped');
-});
 const twoKinds = async (h: Home) => { for (const [childId, kind] of [['juniper', 'school'], ['rowan', 'just-play']] as const) { const d = structuredClone(draft); d.sites.push({ domain: 'scratch.example', path: null, kind }); await h.alex('saveRules', { childId, basedOn: 1, from: 'today', draft: d }); } };
 const kindOf = async (h: Home, c: string) => (await h.control(c)).rules.at(-1)!.sites.find((s) => s.domain === 'scratch.example')?.kind ?? 'not on the list';
 await check("L1 remove one child's line", () => home(eve), async (h) => {

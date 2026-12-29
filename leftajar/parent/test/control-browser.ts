@@ -63,7 +63,9 @@ const gone = (page: Page): Promise<void> => sheet(page).waitFor({ state: 'hidden
 const aMinuteLater = (page: Page): Promise<unknown> => page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }).then(() => page.waitForTimeout(400));
 const loaded = (page: Page): Promise<unknown> => page.waitForFunction(() => {
   const scope = document.querySelector('dialog[open]') ?? document;
-  return [...scope.querySelectorAll<HTMLImageElement>('img')].filter((i) => { const r = i.getBoundingClientRect(); const f = i.closest('.film')?.getBoundingClientRect() ?? { left: 0, right: innerWidth }; return r.right > f.left && r.left < f.right && r.bottom > 0 && r.top < innerHeight; }).every((i) => i.dataset.state && i.dataset.state !== 'loading' && (!i.src || i.complete));
+  // What a sheet has scrolled out of sight, under its buttons, is not fetched yet.
+  const bottomOf = (el: Element): number => { let least = innerHeight; for (let e = el.parentElement; e; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY)) least = Math.min(least, e.getBoundingClientRect().bottom); return least; };
+  return [...scope.querySelectorAll<HTMLImageElement>('img')].filter((i) => { const r = i.getBoundingClientRect(); const f = i.closest('.film')?.getBoundingClientRect() ?? { left: 0, right: innerWidth }; return r.right > f.left && r.left < f.right && r.bottom > 0 && r.top < bottomOf(i); }).every((i) => i.dataset.state && i.dataset.state !== 'loading' && (!i.src || i.complete));
 });
 async function shot(page: Page, name: string, fullPage = false): Promise<void> {
   await loaded(page);
