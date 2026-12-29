@@ -12,6 +12,8 @@ export type ForPage = {
   cover: Cover | null;
   /** On the parents' own list of games: nothing on it is a child's work, so it is left and not only covered. */
   game: boolean;
+  /** The site inside a blank tab, whose own address would tell our "not open" page nothing. null for any other page. */
+  inside: string | null;
   /** The page keeps this itself and acts on it with our worker dead. null: it never stops by itself. */
   stop: { inMs: number; /** By this laptop's clock, for after a sleep. */ at: number; warnings: (Say & { inMs: number })[]; cover: Cover } | null;
   strip: Strip | null;

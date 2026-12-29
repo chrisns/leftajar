@@ -90,6 +90,44 @@ try {
     await until('it restarts', 10, async () => await saved('testReloads') === 1);
   });
 
+  /** A blank tab opened by a page, as games sites offer, with a page framed in it or only a game written into it. */
+  const blankFrom = async (from: Page, inside: string, how: 'put' | 'write' = 'put'): Promise<Page> => {
+    const [tab] = await Promise.all([context.waitForEvent('page'), from.evaluate(([html, way]) => { const w = open('about:blank')!; if (way === 'put') w.document.body.innerHTML = html!; else { w.document.write(html!); w.document.close(); } }, [inside, how])]);
+    await tab.evaluate(() => { const w = window as unknown as { lifted: number }; w.lifted = 0; new MutationObserver((all) => { for (const m of all) for (const n of m.removedNodes) if (n.nodeName === 'DIALOG') w.lifted += 1; }).observe(document.documentElement, { childList: true }); });
+    return tab;
+  };
+  const game = '<canvas></canvas>';
+  const framed = '<iframe src="https://games.example/play" style="width:90vw;height:90vh"></iframe>';
+  const [doc, helper] = [await context.newPage(), await context.newPage()];
+  await go(doc, 'https://docs.google.com/document/d/castles/edit');
+  await go(helper, 'https://www.childline.org.uk/');
+  const blanks = { written: await blankFrom(page, game), framed: await blankFrom(page, framed), fromHomework: await blankFrom(doc, framed), sheet: await blankFrom(doc, '<h1>To print</h1>'), help: await blankFrom(helper, framed), empty: await context.newPage() };
+  await check('a game in a blank tab costs fun, even while "For school" runs on the page that opened it', async () => {
+    const found = [];
+    for (const tab of [blanks.written, blanks.framed, blanks.fromHomework]) { await tab.bringToFront(); found.push(await until('its strip in ' + tab.url(), 10, () => reads(tab, 'leftajar-strip'))); }
+    for (const tab of [blanks.sheet, blanks.help, blanks.empty]) { await tab.bringToFront(); await pause(1500); equal([tab.url(), await reads(tab, 'leftajar-strip')], ['about:blank', '']); }
+    if (!found.every((said) => said.includes('of fun left'))) throw new Error('found ' + JSON.stringify(found));
+    return found.join(' / ');
+  });
+  const stopped = async (): Promise<void> => { await alex('press', { childId: 'child-1', id: 'stop-0', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } }); };
+  await check('fun stopped: a listed game is left, the others are covered and stay covered; a sheet to print, a help site\'s tab and an empty one are left alone', async () => {
+    await stopped();
+    // A game on the parents' own list is left, as in any other tab, and our page is told which site it was.
+    await until('the framed game is left', 60, () => blanks.fromHomework.url().endsWith('/not-open.html#https://games.example/play'));
+    for (const tab of [blanks.written, blanks.framed]) await until('the cover', 60, () => reads(tab, 'leftajar-cover'));
+    await page.bringToFront();
+    const late = await blankFrom(page, game, 'write'); // opened after the stop, so our script goes in with the cover, and says hello as the page that wrote it
+    await until('the late one', 10, () => reads(late, 'leftajar-cover'));
+    await pause(3000);
+    const all = [blanks.written, blanks.framed, late];
+    equal(await Promise.all(all.map(async (tab) => [await reads(tab, 'leftajar-cover') !== '', await tab.evaluate('lifted')])), all.map(() => [true, 0]));
+    equal(await Promise.all([blanks.sheet, blanks.help, blanks.empty].map(async (tab) => [tab.url(), await reads(tab, 'leftajar-cover')])), [['about:blank', ''], ['about:blank', ''], ['about:blank', '']]);
+    for (const tab of [...all, ...Object.values(blanks), doc, helper]) await tab.close().catch(() => undefined);
+    await alex('takeBack', { childId: 'child-1', orderId: 'stop-0' });
+    await page.bringToFront();
+    await until('the strip again', 45, async () => (await reads(page, 'leftajar-strip')).includes('Finished'));
+  });
+
   await check('with fun stopped, the ways into homework stay open, and Google\'s other pages do not turn into one', async () => {
     await pressOurs(page, 'leftajar-strip', 'Finished'); // or every page that could be either would be for school too
     await alex('press', { childId: 'child-1', id: 'stop-1', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } });

@@ -56,7 +56,7 @@ function start(typed: Typed, seenOpen: boolean): Copy {
     curtain.draw(cover);
     if (leaving || typed.holdsWords() || (wasOpen && !game)) return;
     leaving = true;
-    location.replace(away + '#' + location.href);
+    location.replace(away + '#' + (order?.inside ?? location.href));
     setTimeout(() => { leaving = false; }, 3000); // it did not go: the curtain stays
   }
   // A game may ask "Leave site?" and be kept by saying no. Ours is the first listener, so only when we leave is it silenced.

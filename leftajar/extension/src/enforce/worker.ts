@@ -1,11 +1,11 @@
 import { Ask, Claim, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
-import { isAtHome } from './address.ts';
+import { elsewhere, isAtHome } from './address.ts';
 import { deliver, forPage, type Told } from './deliver.ts';
 import { judgeAt, type Judge, type Judged } from './judge.ts';
 import { askTheTime, sendAsks, sendClaims, talk, type Line } from './link.ts';
-import { isUsed, look, type OpenTab, type Seen } from './look.ts';
+import { isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
 import type { Act, ForPage, FromOurs, FromPage, Reply, Say, View } from './messages.ts';
 import { keepAsk, keepClaim, myTime } from './my-time.ts';
 import { apply, compile } from './network.ts';
@@ -114,7 +114,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     remember(data, now);
     const judge = judgeAt(s, now, deps.decide);
     const seen = last = await look(judge);
-    const judged = new Map(seen.tabs.map((tab) => [tab.id, judge.of(tab.url)]));
+    const judged = new Map(seen.tabs.map((tab) => [tab.id, judgeTab(judge, tab)]));
     count(s, judge, seen, judged, now, passed);
     await s.save(); // before anything that waits for a page
 
@@ -247,12 +247,14 @@ export function startEnforcing(deps: Deps): Enforcer {
   function talkIfQuiet(): void { const { steady } = read(); if (steady >= awayUntil && steady - talkedAt > 25_000) talkSoon(); }
 
   // ---------- What the child does ----------
-  async function act(s: State, address: string, title: string, what: Act): Promise<string> {
-    const url = destination(address);
+  /** tabId: the tab the page is in. None for our own page, which speaks of an address. */
+  async function act(s: State, shown: string, title: string, what: Act, tabId: number | null = null): Promise<string> {
     const { data } = s;
     const { now } = await settle(s);
     const judge = judgeAt(s, now, deps.decide);
-    const j = judge.of(url);
+    const judged = tabId === null ? shown : await judgedAs(tabId, shown, judge);
+    const url = destination(judged);
+    const j = judgeTab(judge, { shown, url: judged }); // not url: a link through Google is still the page shown
     // Two minutes to finish are for what others did. A child who presses a button knows what it does.
     if (what.what === 'press' || what.what === 'finish') stopAt.clear();
     let said: string;
@@ -270,7 +272,7 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
   function ask({ data }: State, url: string, title: string, what: Extract<Act, { what: 'ask' }>, at: number): void {
     const base = { id: crypto.randomUUID(), at: new Date(at).toISOString(), words: what.words?.trim().slice(0, 300) || null };
-    const page = reportableUrl(url);
+    const page = url === elsewhere ? null : reportableUrl(url); // a saved page has no address to ask for
     if (what.for === 'site' && (page === null || isHelpSite(url))) throw new Error('That page cannot be asked for.');
     const made = Ask.safeParse(what.for === 'time' ? { ...base, kind: 'time', minutes: 15 } : { ...base, kind: 'site', url: page, title: title.slice(0, 300) });
     if (!made.success) throw new Error('That page cannot be asked for.');
@@ -278,24 +280,26 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
 
   /** A page has just opened, and must not wait for a whole look. */
-  async function greet(s: State, tab: chrome.tabs.Tab, url: string): Promise<ForPage | null> {
+  async function greet(s: State, tab: chrome.tabs.Tab & { id: number }, shown: string): Promise<ForPage | null> {
     const { now } = await settle(s);
     const judge = judgeAt(s, now, deps.decide);
-    if ((!judge.rules && !judge.broken) || isHelpSite(url)) return null;
-    const j = judge.of(url);
+    if (!judge.rules && !judge.broken) return null;
+    const url = await judgedAs(tab.id, shown, judge);
+    if (isHelpSite(url)) return null;
+    const j = judgeTab(judge, { shown, url });
     const { grace } = s.data;
     const kept = grace?.tab === tab.id && grace?.url === url && now < grace.until ? grace.until : null;
-    return forPage(judge, { url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept);
+    return forPage(judge, { shown, url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept);
   }
   async function fromPage(message: FromPage, sender: chrome.runtime.MessageSender): Promise<unknown> {
-    const { tab } = sender;
-    // Moves inside a page change the tab's address and not the sender's.
-    const url = message.do.what === 'hello' ? sender.url ?? tab?.url : tab?.url ?? sender.url;
-    if (tab?.id === undefined || !url) return null;
+    const tab = sender.tab?.id === undefined ? null : { ...sender.tab, id: sender.tab.id };
+    // Moves inside a page change the tab's address and not the sender's. A blank tab written into speaks with the address of whoever wrote it.
+    const url = message.do.what === 'hello' && !isBlank(tab?.url ?? '') ? sender.url ?? tab?.url : tab?.url ?? sender.url;
+    if (!tab || !url) return null;
     switch (message.do.what) {
       case 'hello': { pagesTold.delete(tab.id); const order = await queue((s) => greet(s, tab, url)); lookSoon(); return order; }
       case 'here': { pagesTold.delete(tab.id); lookSoon(); talkIfQuiet(); return queue((s) => greet(s, tab, url)); }
-      default: { const act_ = message.do; pagesTold.delete(tab.id); return queue((s) => act(s, url, tab.title ?? '', act_)); }
+      default: { const act_ = message.do; pagesTold.delete(tab.id); return queue((s) => act(s, url, tab.title ?? '', act_, tab.id)); }
     }
   }
   async function fromOurs({ url, do: what }: FromOurs): Promise<unknown> {
@@ -338,7 +342,7 @@ export function startEnforcing(deps: Deps): Enforcer {
       const tabs = await queue(async (s) => {
         const judge = judgeAt(s, (await settle(s)).now, deps.decide);
         const seen = await look(judge);
-        return seen.tabs.some((t) => isUsed(seen, t) && judge.of(t.url).deadline !== null) ? null : seen.tabs;
+        return seen.tabs.some((t) => isUsed(seen, t) && judgeTab(judge, t).deadline !== null) ? null : seen.tabs;
       });
       // Outside the queue and not for long: a page showing alert() never answers, and a stop must not wait for it. It may hold words, so it says no.
       const holds = async (id: number): Promise<boolean> => await within(chrome.tabs.sendMessage<unknown, boolean>(id, { kind: 'leftajar-typed' }, { frameId: 0 }).catch(() => false), 2000) ?? true;

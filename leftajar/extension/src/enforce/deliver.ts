@@ -2,7 +2,7 @@ import { closest } from '@leftajar/contract';
 import { stopsAt } from '@leftajar/rules';
 import { elsewhere } from './address.ts';
 import type { Judge, Judged } from './judge.ts';
-import type { OpenTab, Seen } from './look.ts';
+import { isBlank, type OpenTab, type Seen } from './look.ts';
 import type { ForPage, Say, Strip } from './messages.ts';
 import { notOpen } from './network-name.ts';
 import { within } from './small.ts';
@@ -22,7 +22,7 @@ export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question
 const buttonsMatter = (site: Judged['site'], alone: boolean): boolean => site === 'either' || (site === 'play' && alone);
 
 /** What one page is told. graceUntil: it was open and in use, and something far away shut it with no warning. */
-export function forPage(judge: Judge, tab: { url: string; showing: boolean }, judged: Judged, now: number, offsetMs: number, say: Say[], graceUntil: number | null): ForPage {
+export function forPage(judge: Judge, tab: { shown: string; url: string; showing: boolean }, judged: Judged, now: number, offsetMs: number, say: Say[], graceUntil: number | null): ForPage {
   const until = graceUntil ?? (judged.deadline === null ? null : Date.parse(judged.deadline));
   const why = (judged.shut === 'fault' ? null : judged.shut) ?? (judged.question && until !== null && graceUntil === null ? stopsAt(judged.question)?.why : null) ?? 'fun-closed';
   const inMs = until === null ? 0 : Math.max(0, until - now);
@@ -31,6 +31,7 @@ export function forPage(judge: Judge, tab: { url: string; showing: boolean }, ju
     cover: judged.shut && graceUntil === null ? coverFor(judged.shut, judged.buttons) : null,
     // Only a site the parents themselves put down as a game. One that is merely on no list may hold a drawing.
     game: closest(judge.sites, tab.url)?.kind === 'just-play' && !judge.heldWork(tab.url),
+    inside: isBlank(tab.shown) && tab.url !== tab.shown ? tab.url : null,
     stop: until === null ? null : {
       inMs, at: until - offsetMs, cover: coverFor(why, []),
       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)

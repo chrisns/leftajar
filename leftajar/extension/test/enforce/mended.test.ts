@@ -145,6 +145,26 @@ test('minutes played with the clock an hour fast, away from home, count today', 
   await l.pass(3 * 60);
   expect((await control()).used.funSeconds).toBeGreaterThan(30 * 60);
 });
+test.each([['an hour', hour], ['a day', 24 * hour]])('started away from home with the clock put on by %s: an hour of fun counts today, at home and here', { timeout: 60_000 }, async (_, by) => {
+  const { l, home, control } = await online();
+  l.chrome.open(cloudgame);
+  await l.look();
+  home.net.online = false;
+  l.chrome.killWorker();
+  l.wrongBy = by;
+  for (const a of l.chrome.alarms.values()) a.scheduledTime = l.now();
+  await l.boot();
+  await l.pass(60 * 60);
+  home.net.online = true;
+  await l.pass(60);
+  const { day, funSeconds } = (await control()).used;
+  expect(day).toBe('2026-12-08');
+  expect(funSeconds).toBeGreaterThanOrEqual(59 * 60);
+  // An hour and a minute were played, and one minute is charged for the jump. More than that would be counting twice.
+  expect(funSeconds).toBeLessThanOrEqual(62 * 60);
+  expect(l.saved.unsent).toEqual([]);
+  expect(l.saved.used.map((u) => [u.day, u.funSeconds]).filter(([, s]) => s !== 0)).toEqual([[day, funSeconds]]);
+});
 test('what was said about homework with the clock an hour fast reaches home', async () => {
   const { l, home, alex } = await online();
   const tab = l.chrome.open(hamsters);
@@ -192,10 +212,13 @@ test('one page showing an alert does not hold up the rest while an update waits'
   const stuck = l.chrome.tab(homework);
   await l.look();
   const { sendMessage } = l.chrome.api.tabs;
-  l.chrome.api.tabs.sendMessage = async (id, m) => (id === stuck.id ? new Promise<never>(() => undefined) : sendMessage(id, m));
+  let asked = false;
+  l.chrome.api.tabs.sendMessage = async (id, m) => { if (id !== stuck.id) return sendMessage(id, m); asked ||= m.kind === 'leftajar-typed'; return new Promise<never>(() => undefined); };
   const quiet = l.enforcer.quiet();
   await real(50);
+  expect(asked).toBe(true);
   l.chrome.show(tab);
+  await real(50); // seen in front first, or the time that passes below is counted as homework
   l.time += 120_000;
   l.chrome.events.onAlarm.emit({ name: 'enforce' });
   await real(6000);

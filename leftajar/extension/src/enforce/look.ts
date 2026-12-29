@@ -1,6 +1,6 @@
 import { isHelpSite, readAddress } from '@leftajar/contract';
 import { madeElsewhere } from './address.ts';
-import type { Judge } from './judge.ts';
+import type { Judge, Judged } from './judge.ts';
 import { within } from './small.ts';
 import { onShow, type Placed } from '../windows.ts';
 
@@ -45,6 +45,19 @@ export async function look(judge: Judge): Promise<Seen> {
   }) };
 }
 
+export const isBlank = (shown: string): boolean => /^about:blank([?#]|$)/.test(shown);
+/**
+ * The answer for one tab, by the address it is judged as. A blank tab that somebody else filled, or a page made elsewhere, is never
+ * pictured. So what the child said with a button about another page does not count there: nobody could look at it later.
+ */
+export const judgeTab = (judge: Judge, { shown, url }: Pick<OpenTab, 'shown' | 'url'>): Judged => judge.of(url, url === shown);
+/** What a running tab is judged as. Everything that judges a tab goes through here, or a page asking for itself hears something softer. */
+export async function judgedAs(id: number, shown: string, judge: Judge): Promise<string> {
+  const elsewhere = madeElsewhere(shown, chrome.runtime.getURL(''));
+  if (elsewhere) return strictest([elsewhere, ...await framed(id)], judge) ?? elsewhere;
+  return isBlank(shown) ? await whoseBlank(id, judge) ?? shown : shown;
+}
+
 /** null for a tab with no address yet. It is judged when it has one. */
 async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab | undefined): Promise<(Omit<OpenTab, 'showing'> & { inFront: boolean; hidden: boolean; moving: boolean }) | null> {
   const { id, url: shown } = tab;
@@ -52,13 +65,12 @@ async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab
   // Split view puts two tabs side by side in one window.
   const inFront = tab.active || ((tab.splitViewId ?? -1) >= 0 && tab.splitViewId === front?.splitViewId);
   const discarded = tab.discarded || tab.frozen === true;
-  const blank = /^about:blank([?#]|$)/.test(shown);
   const elsewhere = madeElsewhere(shown, chrome.runtime.getURL(''));
-  const url = discarded ? elsewhere ?? shown : elsewhere ? strictest([elsewhere, ...await framed(id)], judge) ?? elsewhere : blank ? await whoseBlank(id, judge) ?? shown : shown;
+  const url = discarded ? elsewhere ?? shown : await judgedAs(id, shown, judge);
   const audible = tab.audible === true;
   // Looked into only where it can matter: what shows or sounds, and any page that costs time, which may have a video floating.
-  const verdict = judge.of(url);
-  const worth = !discarded && !isHelpSite(url) && (readAddress(url).kind === 'web' || blank || elsewhere !== null) && (inFront || audible || verdict.deadline !== null || verdict.uses !== null);
+  const verdict = judgeTab(judge, { shown, url });
+  const worth = !discarded && !isHelpSite(url) && (readAddress(url).kind === 'web' || isBlank(shown) || elsewhere !== null) && (inFront || audible || verdict.deadline !== null || verdict.uses !== null);
   const frames = worth ? await within(chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: lookInside, injectImmediately: true }), patienceMs) : null;
   const main = frames?.find((f) => f.frameId === 0)?.result;
   return {
@@ -85,7 +97,7 @@ async function whoseBlank(tabId: number, judge: Judge): Promise<string | null> {
 /** The sites in a tab's frames. */
 const framed = async (tabId: number): Promise<string[]> => (await within(chrome.webNavigation.getAllFrames({ tabId }), patienceMs) ?? []).map((f) => f.url).filter((url) => readAddress(url).kind === 'web');
 function strictest(urls: readonly string[], judge: Judge): string | null {
-  const cost = (url: string): number => { const v = judge.of(url); return v.shut ? 3 : v.deadline !== null ? 2 : v.site === 'help' ? 0 : 1; };
+  const cost = (url: string): number => { const v = judge.of(url, false); return v.shut ? 3 : v.deadline !== null ? 2 : v.site === 'help' ? 0 : 1; };
   return urls.toSorted((a, b) => cost(b) - cost(a))[0] ?? null;
 }
 /** Runs in the blank page. Chrome's openerTabId is often missing. */

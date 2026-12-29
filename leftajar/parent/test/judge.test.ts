@@ -8,6 +8,7 @@ import { drawTold, countedLine } from '../src/told.ts';
 import { readSite } from '../src/typed-site.ts';
 import { notice } from '../src/words.ts';
 import { now, pretendHousehold, today, type Pretend } from './control-household.ts';
+import { addDays, planFor } from '@leftajar/contract';
 
 const span = (from: string, to: string) => ({ deviceId: 'juniper-laptop', from: `${today}T${from}:00Z`, to: `${today}T${to}:00Z` });
 const game = span('16:33', '16:42');
@@ -85,6 +86,15 @@ test('a site is replaced, not listed twice, and the first rules may be saved', (
   const twice = edited(first, [setSite({ domain: 'a.example', path: null }, 'school'), setSite({ domain: 'a.example', path: null }, 'just-play')]);
   expect(twice.sites).toEqual([{ domain: 'a.example', path: null, kind: 'just-play' }]);
   expect(first.sites).toEqual([]);
+});
+test('first limits that start today take a weekday for a school day, today as well', () => {
+  const monday = '2027-01-11';
+  const first = firstRules('Europe/London', monday);
+  const week = [0, 1, 2, 3, 4, 5, 6].map((n) => planFor(first, addDays(monday, n)).type);
+  expect(week).toEqual(['school', 'school', 'school', 'school', 'school', 'weekend', 'weekend']);
+  expect(planFor(first, monday)).toMatchObject({ funMinutes: 60, funOpens: '15:30', funCloses: '19:00' });
+  const snowed = edited(first, [(d) => { d.calendar.daysOff.push({ name: 'Snow day', dates: { from: monday, to: monday } }); }]);
+  expect(planFor(snowed, monday).type, 'a day off typed in for today still wins').toBe('holiday');
 });
 test('typed addresses', () => {
   const words = (typed: string) => { const r = readSite(typed); return 'problem' in r ? (r.help ? 'help' : 'no') : r.choices.map((c) => c.domain + (c.path ?? '')); };

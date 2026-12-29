@@ -1,4 +1,4 @@
-import { RulesDraft, rulesFor, type Call, type ChildControl, type SiteKind } from '@leftajar/contract';
+import { addDays, RulesDraft, rulesFor, type Call, type ChildControl, type SiteKind } from '@leftajar/contract';
 import { newestRules, waitingRules } from './host.ts';
 import type { Step } from './sender.ts';
 
@@ -35,8 +35,9 @@ export const firstRules = (timeZone: string, day: string): RulesDraft => {
   const plan = (funMinutes: number, funOpens: string) => ({ funMinutes, funOpens, laptopOpens: null });
   return {
     timeZone, sites: [], unlisted: 'either',
-    // No term dates: past knownUntil, Monday to Friday are school days, and holidays are still taken off.
-    calendar: { terms: [], daysOff: [], knownUntil: day, chosen: [] },
+    // No term dates: past knownUntil, Monday to Friday are school days, and holidays are still taken off. So it
+    // is yesterday, or limits that start today would call a school day a holiday.
+    calendar: { terms: [], daysOff: [], knownUntil: addDays(day, -1), chosen: [] },
     days: { school: plan(60, '15:30'), weekend: plan(120, '08:00'), holiday: plan(120, '08:00') },
     nights: { beforeSchool: { funCloses: '19:00', laptopCloses: null }, other: { funCloses: '20:00', laptopCloses: null } },
     trustMinutes: 30, schoolPastTrust: 'stays-free', mayTakeMinutes: false, warnAt: [10, 3],

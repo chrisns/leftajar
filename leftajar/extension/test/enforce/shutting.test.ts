@@ -1,7 +1,7 @@
-import { helpSites } from '@leftajar/contract';
+import { helpSites, type Order } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { matches } from './fake-chrome.ts';
-import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, told, video } from './laptop.ts';
+import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, rowan, said, told, video } from './laptop.ts';
 
 const notOpen = (url: string): string => 'chrome-extension://fake/not-open.html#' + url;
 const drive = 'https://drive.google.com/drive/my-drive';
@@ -163,4 +163,96 @@ test('a web page cannot speak as our own page, nor another extension as us', asy
   await laptop.boot();
   expect(await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }, tab)).toBe('ignored');
   expect(await laptop.chrome.send({ kind: 'join' })).toBe('ignored'); // 0.1's own, for its own listener
+});
+const stopped: Order = { id: 'stop', by: 'Alex', at: '2026-12-08T16:59:00Z', what: { kind: 'stop-fun', from: '2026-12-08T16:59:00Z', to: '2026-12-08T19:00:00Z' } };
+test('a game in a blank tab: counted, then shut, and it stays shut when the page asks for itself', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(1) });
+  const tab = laptop.chrome.open('about:blank', { opener: 'https://games.example/play', frames: ['https://games.example/race'] });
+  const empty = laptop.chrome.open('about:blank', {}, { left: 0, width: 200, height: 200 });
+  await laptop.boot();
+  expect(told(tab)?.stop?.inMs).toBe(60_000);
+  await laptop.pass(61);
+  expect(laptop.counted).toEqual({ fun: 60 });
+  expect(told(tab)).toMatchObject({ cover: expect.anything(), game: true, inside: expect.stringContaining('https://games.example/') });
+  expect(tab.mutedInfo.muted).toBe(true);
+  // Our script asks as it goes in, and again at the deadline. A softer answer than the worker's would lift the cover.
+  for (const what of ['hello', 'here']) expect.soft(await laptop.act({ what }, tab), what).toMatchObject({ cover: { title: "Today's fun time is used up" } });
+  expect([empty.url, told(empty)?.cover ?? null, (await laptop.act({ what: 'hello' }, empty) as { cover: unknown }).cover]).toEqual(['about:blank', null, null]);
+});
+test('a blank tab that cannot hold our script is moved off, and one a help site opened is left alone', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+  const tab = laptop.chrome.open('about:blank', { frames: ['https://games.example/race'], canHold: false });
+  const chat = laptop.chrome.open('about:blank', { opener: help, frames: ['https://games.example/race'] });
+  await laptop.boot();
+  expect(tab.url).toBe(notOpen('https://games.example/race'));
+  expect(await laptop.act({ what: 'hello' }, chat)).toBeNull();
+  expect([chat.url, chat.page.heard]).toEqual(['about:blank', []]);
+});
+test('the buttons on a covered blank tab speak of the site inside it', async () => {
+  const laptop = new Laptop({ rules: [rowan] });
+  const tab = laptop.chrome.open('about:blank', { opener: 'https://new.example/x' });
+  await laptop.boot();
+  expect(told(tab)?.cover?.ask).toBe('site');
+  expect(await laptop.act({ what: 'ask', for: 'site', words: null }, tab)).toContain('Asked');
+  expect(laptop.saved.asks[0]?.ask).toMatchObject({ kind: 'site', url: 'https://new.example/x' });
+  expect(await laptop.act({ what: 'ask', for: 'site', words: null }, laptop.chrome.open('file:///home/chronos/karts.html'))).toContain('cannot be asked for');
+});
+test('"For school" does not reach into a blank tab, which nobody can look at later', async () => {
+  const laptop = new Laptop({ rules: [juniper], orders: [stopped] });
+  const page = laptop.chrome.open(hamsters);
+  laptop.chrome.slip(page, hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, page);
+  const blank = laptop.chrome.open('about:blank', { opener: hamsters });
+  const sheet = laptop.chrome.open('about:blank', { opener: homework });
+  const framed = laptop.chrome.open('about:blank', { opener: homework, frames: ['https://games.example/race'] });
+  await laptop.look();
+  expect([page, blank, sheet, framed].map((t) => Boolean(told(t)?.cover))).toEqual([false, true, false, true]);
+  expect(told(blank)?.cover?.buttons).toEqual([]);
+  expect(await laptop.act({ what: 'press', button: 'for-school' }, blank)).toContain('does not go with this page');
+  // Written into with document.write(), it says hello with its opener's address.
+  const hello = new Promise((reply) => { laptop.chrome.events.onMessage.emit({ kind: 'leftajar-page', do: { what: 'hello' } }, { id: 'fake', url: hamsters, tab: blank }, reply); });
+  expect(await hello).toMatchObject({ value: { cover: { buttons: [] } } });
+});
+test.each([
+  ['a blank tab it opened', 'about:blank', { opener: hamsters }],
+  ['a page saved from it', 'file:///home/chronos/karts.html', {}],
+  ['a page another extension made', 'chrome-extension://abcdefghijklmnop/game.html', {}],
+  ['a saved page with a site framed in it', 'file:///home/chronos/x.html', { frames: ['https://karts.example/race'] }],
+])('"For school" on a page does not reach %s, which nobody can look at later', async (_name, url, page) => {
+  const laptop = new Laptop();
+  const own = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, own);
+  const tab = laptop.chrome.open(url, { ...page, playing: true, canHold: url === 'about:blank' });
+  await laptop.look();
+  await laptop.pass(300);
+  expect(laptop.counted).toEqual({ fun: 300 });
+  expect(await laptop.enforcer.quiet()).toBe(false); // a running game, so no restart under it
+  laptop.chrome.killWorker();
+  laptop.chrome.local.kept['enforce.orders'] = [{ id: 'stop', by: 'Alex', at: new Date(laptop.time).toISOString(), what: { kind: 'stop-fun', from: new Date(laptop.time).toISOString(), to: '2026-12-08T19:00:00Z' } }];
+  await laptop.boot();
+  if (url === 'about:blank') expect(told(tab)?.cover).toMatchObject({ title: 'A grown-up has stopped fun for now', buttons: [] });
+  else expect(tab.url).toContain('/not-open.html#');
+  // The page itself is pictured, so a grown-up can judge it. What was said there stands.
+  expect(told(own)?.cover ?? null).toBeNull();
+});
+test('a blank tab from a homework site is homework, unless a game is framed in it, whatever was said elsewhere', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+  const own = laptop.chrome.open(hamsters);
+  laptop.chrome.slip(own, hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, own);
+  const sheet = laptop.chrome.open('about:blank', { opener: homework });
+  const framed = laptop.chrome.open('about:blank', { opener: homework, frames: ['https://karts.example/race'] }); // on no list
+  await laptop.look();
+  expect([own, sheet, framed].map((t) => Boolean(told(t)?.cover))).toEqual([false, false, true]);
+});
+test('a page reached by a link through Google keeps its buttons', async () => {
+  const laptop = new Laptop();
+  const via = 'https://www.google.com/url?q=' + encodeURIComponent(hamsters);
+  const tab = laptop.chrome.open(hamsters);
+  laptop.chrome.slip(tab, via);
+  await laptop.boot();
+  expect(await laptop.act({ what: 'press', button: 'for-school' }, tab)).toContain('OK.');
 });

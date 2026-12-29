@@ -11,7 +11,8 @@ export type Judge = {
   /** There are some and they cannot be used. */
   broken: boolean;
   sites: readonly SiteRule[];
-  of: (url: string) => Judged;
+  /** pressed: may what the child said with a button count here? See judgeTab() in look.ts. */
+  of: (url: string, pressed?: boolean) => Judged;
   /** A parent opened it as homework these last days, so it may hold a child's work, whatever the list calls it. */
   heldWork: (url: string) => boolean;
 };
@@ -37,16 +38,16 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
   const without = (site: Verdict['site'], shut: Why | null): Judged =>
     ({ site, shut, uses: null, deadline: null, buttons: [], funLeft: 0, trustLeft: 0, askAgainAt: null, question: null, claim: null });
 
-  function one(url: string): Judged {
-    const claim = claimOn(url);
+  function one(url: string, pressed: boolean): Judged {
+    const claim = pressed ? claimOn(url) : null;
     const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim?.claim ?? null };
     const verdict = decide(question);
-    return { ...verdict, buttons: verdict.site === 'play' && !isAlone(url) ? [] : verdict.buttons, question, claim };
+    return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim };
   }
   return {
     rules, broken: state.broken, sites,
     heldWork: (url) => data.work.some((site) => covers(site, url)),
-    of(address) {
+    of(address, pressed = true) {
       const url = destination(address);
       // First, whatever the rules say and whether or not they work.
       if (readAddress(url).kind === 'system') return without('ours', null);
@@ -55,7 +56,7 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
       try {
         if (state.broken) throw new Error('The saved rules cannot be read');
         const other = straightened(url);
-        return [one(url), ...(other === null ? [] : [one(other)])].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
+        return [one(url, pressed), ...(other === null ? [] : [one(other, pressed)])].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
       } catch (error) {
         data.trouble = 'The rules could not be used: ' + (error instanceof Error ? error.message : String(error)).replace(/[a-z-]+:\/\/\S+/gi, '(address)').slice(0, 200);
         // What a parent opened as homework is on no list, and must not be shut by a fault of ours.
