@@ -1,5 +1,5 @@
 import {
-  builtInSites, closest, planFor, pot, readAddress, within,
+  builtInSites, closest, mayPicture, planFor, pot, readAddress, within,
   type Button, type Claim, type Order, type Pot, type Question, type RulesDraft, type SiteKind, type SiteRule, type Used, type WhyShut,
 } from '@leftajar/contract';
 import { dayAt, endOfDay, iso, momentsIn, ms, playClock } from './moments.ts';
@@ -26,6 +26,8 @@ export function buttonOf(kind: SiteKind, claim: Claim | null, at: number, rules:
  */
 export function openCase({ rules, url, orders }: Known) {
   const { timeZone } = rules;
+  /** A call, a bank and the like count for nothing, so no minutes run out there and nothing may warn that they will. See usesOf(). */
+  const counted = mayPicture(url, []);
   const each = [...new Map(orders.map((o) => [o.id, o])).values()].sort((a, b) => ms(a.at) - ms(b.at));
   const usual = closest<SiteRule>([...builtInSites, ...rules.sites], url);
   const usualKind = usual?.kind ?? rules.unlisted;
@@ -87,7 +89,7 @@ export function openCase({ rules, url, orders }: Known) {
     const staysFree = forSchool && rules.schoolPastTrust === 'stays-free';
     const chosen = kind === 'either' && rules.unlistedAfter !== undefined;
     const homework = atHome(kind) || (staysFree && !chosen);
-    const say = (shut: WhyShut | null, spends: Spends = 'free'): State => ({ kind, shut, spends, homework, pot: money });
+    const say = (shut: WhyShut | null, spends: Spends = 'free'): State => ({ kind, shut, spends: counted ? spends : 'free', homework, pot: money });
 
     if (kind === 'closed') return say('closed');
     if (hours === 'laptop-closed') return say(hours);
