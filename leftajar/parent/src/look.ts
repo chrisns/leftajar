@@ -27,7 +27,7 @@ export function drawLook(day: DayView, notes: DayNotes, { owner, showRest }: Opt
 
 /** Never lets a picture nobody has read pass for an empty one. */
 function readingWords({ on, notReadYet, couldNotRead }: DayNotes['reading']): string {
-  if (!on) return 'No computer reads the words in the pictures here. Only the messages copied from Google documents are listed. Look at the pictures for the rest.';
+  if (!on) return 'No computer reads the words in the pictures here. Look at the pictures.';
   const lines = [notReadYet > 0 && `${count(notReadYet, 'picture')} not read yet.`, couldNotRead > 0 && `${count(couldNotRead, 'picture')} could not be read.`].filter((l) => l !== false);
   return 'A computer at home reads the words in the pictures, and it misses some. Chat in games is not listed. ' + (lines.length > 0 ? lines.join(' ') : 'All of these have been read.');
 }

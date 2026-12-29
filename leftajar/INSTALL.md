@@ -160,6 +160,8 @@ What the laptop must end up with, for comparing in step 6:
 |---|---|
 | `blocked_permissions` | `["browsingData", "clipboardRead", "contentSettings", "cookies", "debugger", "desktopCapture", "downloads", "history", "identity", "management", "nativeMessaging", "pageCapture", "privacy", "proxy", "sessions", "tabCapture", "userScripts", "webRequest"]` |
 
+Do not add `declarativeNetRequest`, `scripting` or `tabs` to that list. Leftajar needs them, and Chrome would then refuse to install or update it.
+
 There may be other fields as well. The ID and address may be in `ExtensionInstallForcelist` instead, as `ID;address`, with `override_update_url` and `toolbar_pin` in `ExtensionSettings`. That works the same.
 
 ### Every other extension

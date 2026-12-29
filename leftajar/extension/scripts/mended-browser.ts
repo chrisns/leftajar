@@ -82,7 +82,7 @@ try {
     await page.locator('#t').click();
     await page.keyboard.type('Hamsters sleep all d');
     await (await worker(context)).evaluate(() => chrome.storage.session.set({ testIdle: 'idle', updateWaiting: { version: '99.0', since: Date.now() } }));
-    const minute = async (): Promise<void> => { const before = await saved('lastMinute'); await minuteNow(context); await until('the minute', 30, async () => await saved('lastMinute') !== before && await saved('unfinished') === null); await pause(4000); };
+    const minute = async (): Promise<void> => { const before = await saved('lastMinute'); await minuteNow(context); await until('the minute', 30, async () => await saved('lastMinute') !== before && await (await worker(context)).evaluate(async () => ((await chrome.storage.session.get('minute')) as { minute?: { ended: boolean } }).minute?.ended === true)); await pause(4000); };
     await minute();
     equal(await saved('testReloads') ?? 0, 0);
     await page.locator('#t').fill('');

@@ -2,10 +2,11 @@ import type { Claim, Laptop } from '@leftajar/contract';
 import { close, open, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
 import { iso, keptSince, minuteMs } from '../core.ts';
+import { refusedOf } from '../locks.ts';
 
 const clockSlackMs = 10 * minuteMs;
 const about = (laptopId: string, id: string): string => `claim:${laptopId}:${id}`;
-type Row = { laptop_id: string; id: string; to_at: number; finished_at: number | null; sealed: Uint8Array };
+type Row = { laptop_id: string; id: string; from_at: number; to_at: number; finished_at: number | null; sealed: Uint8Array };
 type Words = Omit<Claim, 'id' | 'to' | 'finishedAt'>;
 
 /** The same claim comes again as it grows. What was pressed, and when, stays as it was first said. */
@@ -26,10 +27,14 @@ export function saveClaims(core: ControlCore, laptop: Laptop, claims: readonly C
   });
 }
 
+/** What was said of a page that a parent has locked away still counts, but neither names it nor quotes what the child wrote of it. Nothing is destroyed. */
+const withoutLocked = (core: ControlCore, childId: string, from: number, said: Words): Words =>
+  (said.page !== null && refusedOf(core, childId, from, [said.page.url]).size > 0 ? { ...said, page: null, words: null } : said);
+
 export function claimsBetween(core: ControlCore, childId: string, from: number, to: number): (Claim & { deviceId: string })[] {
   return all<Row>(core.db, 'SELECT * FROM claims WHERE child_id = ? AND to_at > ? AND from_at < ? AND to_at > ? ORDER BY from_at, id', childId, from, to, keptSince(core))
     .map((row) => ({
-      ...open<Words>(core, row.sealed, about(row.laptop_id, row.id)), id: row.id, deviceId: row.laptop_id,
+      ...withoutLocked(core, childId, row.from_at, open<Words>(core, row.sealed, about(row.laptop_id, row.id))), id: row.id, deviceId: row.laptop_id,
       to: iso(row.to_at), finishedAt: row.finished_at === null ? null : iso(row.finished_at),
     }));
 }

@@ -138,3 +138,22 @@ test('a laptop cannot do what a parent can, nor a parent what a laptop can, and 
     ['laptop', 'parent'].map((who_kind) => ({ who_kind, child_id: 'juniper', detail: '2026-12-08' })));
   db.close();
 });
+
+test('what a child said of a page that was locked away no longer names it, to a parent or to the child', async () => {
+  const { alex, blue } = await ready();
+  const url = 'https://pictures.example/one';
+  await blue.call('sendMinute', pictured(start, url, 'A secret title', 'bad-1'));
+  await blue.call('sendMinute', pictured(start + 2 * minute, 'https://maths.example/', 'Maths', 'good-1'));
+  const span = { from: at('16:58'), to: at('17:10') };
+  const claims = [claim({ ...span, id: 'about-it', words: 'my own words', page: { url, title: 'A secret title' } }), claim({ ...span, id: 'about-maths', words: 'sums', page: { url: 'https://maths.example/', title: 'Maths' } })];
+  await blue.call('sendClaims', { claims });
+  const both = async () => [await alex.call('notes', { childId: 'juniper', localDate: null }), await blue.call('myNotes', { localDate: null })];
+  expect(JSON.stringify(await both())).toContain('A secret title');
+  await alex.call('lockPictures', { pictureIds: ['bad-1'] });
+  await blue.call('sendClaims', { claims }); // sent again as it grows
+  for (const notes of await both()) {
+    expect(JSON.stringify(notes)).not.toMatch(/secret title|pictures\.example|my own words/);
+    expect(notes.claims.find((c) => c.id === 'about-it')).toMatchObject({ button: 'for-school', page: null, words: null });
+    expect(notes.claims.find((c) => c.id === 'about-maths')).toMatchObject({ words: 'sums', page: { title: 'Maths' } });
+  }
+});
