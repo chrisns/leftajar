@@ -21,6 +21,8 @@ export type Deps = {
   line: () => Promise<Line | null>;
   /** The heartbeat's idea of the server's time, used until a check-in says better. */
   serverOffsetMs: () => Promise<number>;
+  /** Must a grown-up still join this laptop before there is fun? null: Chrome has not said yet. From ../address.ts. */
+  mustJoin: () => Promise<boolean | null>;
   now?: () => number;
   steady?: () => number;
   /** How long home may hold a check-in open. */
@@ -112,6 +114,8 @@ export function startEnforcing(deps: Deps): Enforcer {
     const { data } = s;
     const { now, passed } = await settle(s);
     remember(data, now);
+    // What Chrome has said stands until it says otherwise. What it has never said locks nobody out: we ask again at each look.
+    data.unjoined = data.rules.length === 0 && !s.broken && (await deps.mustJoin() ?? data.unjoined);
     const judge = judgeAt(s, now, deps.decide);
     const seen = last = await look(judge);
     const judged = new Map(seen.tabs.map((tab) => [tab.id, judgeTab(judge, tab)]));

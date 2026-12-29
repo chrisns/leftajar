@@ -19,7 +19,7 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
   // Tomorrow never comes for a site that is closed.
   const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
   return {
-    url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
+    url, cover: about?.shut ? coverFor(about.shut, about.buttons) : url === null && data.unjoined ? coverFor('not-joined') : null, opens: opens && whenAt(opens, at, zone),
     // Finding out stops with fun, so neither may say more than the hours left.
     fun: pot?.question ? minutes(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? minutes(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
     asks: asksToShow(data, now, zone)

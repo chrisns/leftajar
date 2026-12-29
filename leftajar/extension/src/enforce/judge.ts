@@ -8,7 +8,7 @@ export type Judged = Omit<Verdict, 'shut'> & { shut: Why | null; /** Asked with 
 export type Judge = {
   /** null: nobody has saved any. Nothing is stopped, counted or shown. */
   rules: Rules | null;
-  /** There are some and they cannot be used. */
+  /** There are some and they cannot be used, or a grown-up must join this laptop first. Fun is shut by the lists alone. */
   broken: boolean;
   sites: readonly SiteRule[];
   /** pressed: may what the child said with a button count here? See judgeTab() in look.ts. */
@@ -31,6 +31,7 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
   const rules = zone ? rulesFor(data.rules, playDay(at, zone)) : null;
   const used = zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null;
   const sites = rules?.sites ?? state.salvaged;
+  const unjoined = data.unjoined && !rules && !state.broken;
   const running = data.claims.filter((c) => c.claim.finishedAt === null);
 
   function claimOn(url: string): Claimed | null {
@@ -50,13 +51,15 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
     return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
   }
   return {
-    rules, broken: state.broken, sites,
+    rules, broken: state.broken || unjoined, sites,
     heldWork: (url) => data.work.some((site) => covers(site, url)),
     of(address, pressed = true) {
       const url = asYouTube(destination(address));
       // First, whatever the rules say and whether or not they work.
       if (readAddress(url).kind === 'system') return without('ours', null);
       if (isHelpSite(url)) return without('help', null);
+      // The family's own list has not come yet, so only what is built in is open. No fault of anybody's.
+      if (unjoined && !isAtHome([], url)) return without('ask', 'not-joined');
       if (!rules && !state.broken) return without(closest(builtInSites, url)?.kind ?? 'neutral', null);
       try {
         if (state.broken) throw new Error('The saved rules cannot be read');

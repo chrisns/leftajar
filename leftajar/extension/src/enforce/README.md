@@ -21,6 +21,7 @@ The extension's second worker. It counts, warns, shuts and asks. `rules/` decide
 | Our worker, after a restart | Chrome's own saved list (the floor) shuts all fun. Homework, search, sign-in and help open |
 | The rules engine, or saved rules that cannot be read | Homework and help open, by the lists alone. Fun shuts by the deadline it had |
 | Rules never received | Nothing is stopped, counted or said |
+| Never joined, or taken off the laptop and added again, with `mustJoin` set in Google Admin | Built-in homework, search, sign-in and help open. Fun is shut until a grown-up joins it. Nothing is counted |
 
 ## How a page is shut
 

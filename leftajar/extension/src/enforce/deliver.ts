@@ -27,7 +27,7 @@ const buttonsMatter = (site: Judged['site'], alone: boolean): boolean => site ==
 /** What one page is told. graceUntil: it was open and in use, and something far away shut it with no warning. */
 export function forPage(judge: Judge, tab: { shown: string; url: string; showing: boolean }, judged: Judged, now: number, offsetMs: number, say: Say[], graceUntil: number | null): ForPage {
   const until = graceUntil ?? (judged.deadline === null ? null : Date.parse(judged.deadline));
-  const why = (judged.shut === 'fault' ? null : judged.shut) ?? (judged.question && until !== null && graceUntil === null ? stopsAt(judged.question)?.why : null) ?? 'fun-closed';
+  const why = (judged.shut === 'fault' || judged.shut === 'not-joined' ? null : judged.shut) ?? (judged.question && until !== null && graceUntil === null ? stopsAt(judged.question)?.why : null) ?? 'fun-closed';
   const inMs = until === null ? 0 : Math.max(0, until - now);
   return {
     kind: 'leftajar-page', say,

@@ -1,7 +1,7 @@
 // The service worker. Everything here runs again each time Chrome wakes it, so it only wires the real browser in.
 import { createClient } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
-import { connection } from './address.ts';
+import { connection, mustStillJoin } from './address.ts';
 import { startEnforcing, type Enforcer } from './enforce/worker.ts';
 import { shrink } from './shrink.ts';
 import { DatabaseShelf } from './shelf-database.ts';
@@ -23,6 +23,7 @@ try {
       const at = await connection(saved);
       return at && saved.joined ? { deviceId: saved.joined.deviceId, call: createClient({ ...at, fetch: ourFetch }) } : null;
     },
+    mustJoin: async () => mustStillJoin(await readSaved()),
     serverOffsetMs: async () => (await readSaved()).clockOffsetMs,
   });
 } catch (error) { console.warn('The limits did not start: ' + words(error)); }

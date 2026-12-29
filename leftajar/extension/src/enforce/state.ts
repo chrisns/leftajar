@@ -22,6 +22,8 @@ const Millis = z.number().finite();
 const Shape = z.object({
   /** Whose laptop this is. Everything below belongs to it. */
   deviceId: Id.nullable().catch(null),
+  /** Google says a grown-up must join this laptop, and nobody has. Fun is shut until then. */
+  unjoined: z.boolean().catch(false),
   rules: list(Rules),
   rulesRefused: z.string().nullable().catch(null),
   /** So bad rules are not fetched again every minute. */

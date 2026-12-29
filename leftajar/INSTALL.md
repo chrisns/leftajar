@@ -695,9 +695,14 @@ Take Leftajar off in Google Admin ("Backing out", 1) only if all of that fails. 
 
 Do this on the day you save the first limits for a real child, with the child there.
 
-1. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list can be opened with "For school", and then it stays open after fun has shut.
-2. **Look at each one on the laptop.** The strip should say "of fun left", with no "For school" button. If the button is there, the game lives at another address: list that one too.
-3. **Settle the old account.** A child who can use both has two lots of time.
+1. **Decide whether joining is a must.** Anybody can take an account off a laptop from the sign-in screen, with no password. Added again, it is a fresh copy that has joined nobody, and it has no limits. To close that, open the Leftajar row in that child's unit only, and change **Policy for extensions** to this:
+   ```json
+   { "serverUrl": { "Value": "https://FAMILY_HOST" }, "mustJoin": { "Value": true } }
+   ```
+   From then on, a laptop that has not joined shuts fun and says "This laptop is not set up yet". Google's own homework pages, search, sign-in and help sites stay open. **Homework sites on your own list stay shut until you join it**, on the home Wi-Fi. A laptop that has joined does not change. **Unproven** on a Chromebook.
+2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list can be opened with "For school", and then it stays open after fun has shut.
+3. **Look at each one on the laptop.** The strip should say "of fun left", with no "For school" button. If the button is there, the game lives at another address: list that one too.
+4. **Settle the old account.** A child who can use both has two lots of time.
 
 What the first limits leave open, so that nobody is surprised:
 

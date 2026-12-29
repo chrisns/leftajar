@@ -1,5 +1,6 @@
 import { exampleRules } from '@leftajar/contract/example';
 import { expect, onTestFinished, test, vi } from 'vitest';
+import { mustStillJoin } from '../../src/address.ts';
 import { whoOpenedThis } from '../../src/enforce/look.ts';
 import { draftOf, openHome } from './home.ts';
 import { hamsters, homework, juniper, Laptop, leaving, cloudgame, rowan, said, told, video } from './laptop.ts';
@@ -464,4 +465,62 @@ test('a video for school that moves on by itself buys no minutes for the next on
   l.chrome.slip(tab, 'https://www.youtube.com/watch?v=next');
   await l.look();
   expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
+});
+
+// The account taken off the laptop and added again: a fresh copy, with no rules and nobody joined.
+const fresh = async (mustJoin: boolean | null, saved: ConstructorParameters<typeof Laptop>[0] = {}): Promise<Laptop> => { const l = new Laptop(saved); l.mustJoin = async () => mustJoin; return l; };
+const shutPage = (url: string): string => 'chrome-extension://fake/not-open.html#' + url;
+test('taken off and added again, where a laptop must join: fun is shut, homework and help are not, and nothing is called a fault', async () => {
+  const l = await fresh(true);
+  const [game, doc, help] = [cloudgame, homework, childline].map((url) => l.chrome.open(url));
+  await l.boot();
+  expect(told(game!)?.cover).toMatchObject({ title: 'This laptop is not set up yet', buttons: [], ask: null, fault: false });
+  expect([told(doc!)?.cover ?? null, help!.page.heard]).toEqual([null, []]);
+  for (const url of [cloudgame, video, hamsters, bitesize + '/..%2Fgames']) expect(l.chrome.routed(url), url).toBe(shutPage(url));
+  for (const url of [homework, childline, 'https://www.google.com/search?q=a', 'https://accounts.google.com/signin']) expect(l.chrome.routed(url), url).toBe(url);
+  expect(await l.act({ what: 'here' }, game)).toMatchObject({ cover: { title: 'This laptop is not set up yet' } });
+  await l.pass(120);
+  expect([l.saved.trouble ?? null, l.counted]).toEqual([null, {}]);
+  // Its own page knows why, with our worker awake or not.
+  const mine = await l.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } });
+  expect(mine).toMatchObject({ ok: true, value: { cover: { title: 'This laptop is not set up yet' }, trouble: null } });
+  // A grown-up joins it. Nobody has set limits yet, so nothing is stopped.
+  l.mustJoin = async () => false;
+  await l.pass(30);
+  expect([told(game!)?.cover, l.chrome.routed(cloudgame), l.chrome.floor]).toEqual([null, cloudgame, []]);
+});
+test('a slow start locks nobody out, and Chrome falling silent later opens nothing', async () => {
+  const l = await fresh(null);
+  const tab = l.chrome.open(cloudgame);
+  await l.boot();
+  expect([tab.page.heard, l.chrome.routed(cloudgame)]).toEqual([[], cloudgame]);
+  l.mustJoin = async () => true;
+  await l.pass(30);
+  expect(told(tab)?.cover?.title).toBe('This laptop is not set up yet');
+  l.mustJoin = async () => null;
+  await l.pass(60);
+  expect(l.chrome.routed(cloudgame)).toBe(shutPage(cloudgame));
+});
+test('rules are what count once there are any, whatever Google says about joining', async () => {
+  const l = await fresh(true, { rules: [juniper] });
+  const tab = l.chrome.open(cloudgame);
+  await l.boot();
+  expect([told(tab)?.cover, told(tab)?.strip?.time]).toEqual([null, '1 hr of fun left']);
+});
+test('who must join: only a laptop that has not, only where Google says so, and nobody is asked for one that has', async () => {
+  const asks = (get: () => Promise<object>) => { vi.stubGlobal('chrome', { storage: { managed: { get } } }); return get; };
+  onTestFinished(() => { vi.unstubAllGlobals(); });
+  asks(async () => ({ mustJoin: true }));
+  expect(await mustStillJoin({ joined: null })).toBe(true);
+  for (const answer of [{}, { mustJoin: false }, { mustJoin: 'true' }]) { asks(async () => answer); expect(await mustStillJoin({ joined: null })).toBe(false); }
+  const asked = vi.fn(asks(async () => ({ mustJoin: true })));
+  asks(asked);
+  expect(await mustStillJoin({ joined: { deviceId: 'one', token: 'x'.repeat(32), childName: 'Juniper', typedOrigin: null } })).toBe(false);
+  expect(asked).not.toHaveBeenCalled();
+  vi.useFakeTimers();
+  onTestFinished(() => { vi.useRealTimers(); });
+  asks(() => new Promise(() => undefined));
+  const slow = mustStillJoin({ joined: null });
+  await vi.advanceTimersByTimeAsync(3100);
+  expect(await slow).toBeNull();
 });
