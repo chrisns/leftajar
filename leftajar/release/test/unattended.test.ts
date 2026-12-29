@@ -53,6 +53,25 @@ describe('the passphrase from 1Password', () => {
     pretendOp('true');
     await expect(fromOnePassword(reference)('')).rejects.toThrow('it was empty');
   });
+  describe('in an Environment', () => {
+    const id = 'a1'.repeat(13);
+    const holds = (...secrets: object[]): string => pretendOp(`printf '%s' '${JSON.stringify(secrets)}'`);
+    const other = { name: 'OTHER', value: 'do-not-repeat-me', concealed: true };
+    test('only the one named is taken, and it is not in the command', async () => {
+      const calls = holds(other, { name: 'SIGNING', value: passphrase, concealed: true });
+      expect((await unlockFrom(key(), fromOnePassword(`op-environment://${id}/SIGNING`), 1)()).type).toBe('private');
+      expect(readFileSync(calls, 'utf8')).toBe(`--version\nenvironment secret list ${id} --reveal --format=json\n`);
+    });
+    test('one that is missing, there twice or unreadable is refused, and no other is named', async () => {
+      const ask = () => fromOnePassword(`op-environment://${id}/SIGNING`)('');
+      holds(other);
+      await expect(ask()).rejects.toThrow(/^(?!.*(do-not-repeat-me|OTHER)).*no one secret called SIGNING/);
+      holds({ ...other, name: 'SIGNING' }, { ...other, name: 'SIGNING' });
+      await expect(ask()).rejects.toThrow(/^(?!.*do-not-repeat-me).*no one secret/);
+      pretendOp("printf 'do-not-repeat-me'");
+      await expect(ask()).rejects.toThrow(/^(?!.*do-not-repeat-me).*cannot be read/);
+    });
+  });
   test('its address is taken from the private settings only', () => {
     const write = (name: string, what: object): void => { writeFileSync(join(home, name), JSON.stringify(what)); };
     const shared = { baseAddress: 'https://jar.home.example', channels: ['trial', 'child-1'], extensionId: 'a'.repeat(32), signingKey: 'x', neverShip: 'y' };
