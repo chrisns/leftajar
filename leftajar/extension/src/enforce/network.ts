@@ -1,4 +1,5 @@
 import { builtInSites, helpSites, plain, readAddress, within, type BuiltIn, type Site, type SiteRule } from '@leftajar/contract';
+import { siteIn } from './address.ts';
 import type { Judge } from './judge.ts';
 import { plain as inWords } from './small.ts';
 import type { Data } from './state.ts';
@@ -87,10 +88,16 @@ export function compile(data: Data, judge: Judge, now: number, ourPage: string):
     return kinds.get(s.kind)!;
   };
   const nowRules = layer(sites, 200_000, isOpenNow, openNow(unlisted));
-  // One video a child has said is for school, on a site that is otherwise shut.
+  // One site that the child still needs, or one video a child has said is for school, on a site that is otherwise shut.
   for (const { page, claim } of data.claims) {
     if (!page || claim.finishedAt !== null || !openNow(page.url)) continue;
-    const video = /^youtube\.com\/watch\?v=([\w-]+)$/.exec(page.key)?.[1];
+    const site = siteIn(page.key);
+    if (site !== null) {
+      // As high as if that site were on the list, so that a game or a closed part listed inside it keeps its own answer.
+      nowRules.push({ id: nowRules.length + 1, priority: 200_000 + rank({ domain: site, path: null }), action: { type: 'allow' }, condition: { regexFilter: `^https?://(?:www\\.)?${escaped(site)}(?::\\d+)?/.*`, resourceTypes: ['main_frame'] } });
+      continue;
+    }
+    const video = /^(?:site )?youtube\.com\/watch\?v=([\w-]+)$/.exec(page.key)?.[1];
     const { host, pathname, search } = new URL(page.url);
     // A pattern holding a whole address is too large for Chrome from about 114 characters. A plain filter is not. In one, "*" would be anything and "^" is any one sign.
     const only: Rule['condition'][] = video ? [{ regexFilter: `^https?://([a-z]+\\.)?youtube(-nocookie)?\\.com/(watch\\?(.*&)?v=${video}(&.*)?|embed/${video}(\\?.*)?)$` }]

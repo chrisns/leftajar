@@ -8,7 +8,7 @@ import { within } from './small.ts';
 import { State } from './state.ts';
 import { asYouTube } from './address.ts';
 import { viewOf } from './view.ts';
-import { button, buttonWords, statusLine } from './page/box.ts';
+import { button, statusLine, wordsOn } from './page/box.ts';
 
 /**
  * Shown in place of a page that is not open, with that page's address after the "#". With no address it is "My time".
@@ -74,8 +74,8 @@ async function show(): Promise<void> {
     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
     p(title, 'h1'),
     v.cover ? p(v.cover.body) : null, v.opens ? p('It opens at ' + v.opens + '.') : null,
-    v.fun === null ? !v.cover && p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for finding out: ${v.trust}.`),
-    ...(v.cover?.buttons ?? []).map((b) => button(buttonWords[b], async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
+    v.fun === null ? !v.cover && p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for ${v.still ? 'sites on no list' : 'finding out'}: ${v.trust}.`),
+    ...(v.cover?.buttons ?? []).map((b) => button(wordsOn(b, v.cover?.still), async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
     wants && why, wants && button(wants === 'site' ? 'Ask for this site' : 'Ask for 15 more minutes', () => send({ what: 'ask', for: wants, words: why.value || null }).then((said) => { why.value = ''; return String(said); }), status),
     mayGo ? button('Open it', async () => { sessionStorage.clear(); location.replace(wanted!); return 'Opening.'; }, status) : null,
     status,

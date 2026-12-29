@@ -1,4 +1,4 @@
-import { addDays, planFor, playDay, pot, rulesFor, type Correction, type Order, type Rules, type Used } from '@leftajar/contract';
+import { addDays, costOf, planFor, playDay, pot, rulesFor, type Correction, type Order, type Rules, type Used } from '@leftajar/contract';
 import { roomForFun } from './outlook.ts';
 
 type Now = { /** All that are held: tomorrow may have its own. */ rules: readonly Rules[]; orders: readonly Order[]; used: Used | null; now: string };
@@ -10,7 +10,7 @@ const nextWithPlay = (rules: readonly Rules[], today: string): string | null =>
 /** Minutes that can still be played today, on top of those left. None on a day with no play, unless a parent gave some, nor after an overspend on two laptops apart. A minute over is ordinary. */
 function roomToday(r: Rules, today: string, { orders, used, now }: Omit<Now, 'rules'>): number {
   const { funLeft, funSeconds } = pot(r, today, orders, used);
-  const over = used?.day === today ? used.funSeconds - funSeconds : 0;
+  const over = used?.day === today ? costOf(r, used) - funSeconds : 0;
   return funSeconds > 0 && over <= 60 ? Math.max(0, Math.floor((roomForFun({ rules: r, orders, now }) - funLeft) / 60)) : 0;
 }
 

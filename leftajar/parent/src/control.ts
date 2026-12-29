@@ -16,7 +16,7 @@ import { stopSheet } from './sheets/stop.ts';
 import { drawCallRules } from './calls.ts';
 import { drawLook } from './look.ts';
 import { seenIn } from './strips.ts';
-import { drawTold } from './told.ts';
+import { drawTold, hasClock } from './told.ts';
 
 const minute = 60_000;
 const whole = (ms: number): number => Math.floor(ms / minute) * minute;
@@ -176,7 +176,7 @@ export function createControl(options: ControlOptions) {
       if (!child || !known || known.localDate !== options.day(childId)?.localDate) return false;
       const span = { deviceId, from: iso(whole(strip.from)), to: iso(whole(strip.to)) };
       return drawTold(known, span, child.name, options.timeZone(), child.control.rules.length > 0
-        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`, known.opened && !lookedAt(known, strip) ? ['Not looked at yet.'] : []);
+        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`, known.opened && !lookedAt(known, strip) ? ['Not looked at yet.'] : [], hasClock(child.control));
     },
     look(childId: string): Html | false {
       const [day, known] = [options.day(childId), notes.get(childId)];

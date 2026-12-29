@@ -1,6 +1,6 @@
 import type { Decide } from '@leftajar/contract';
 import { opensAt, roomForFun } from '@leftajar/rules';
-import { judgeAt } from './judge.ts';
+import { judgeAt, stillAt } from './judge.ts';
 import { asksToShow } from './my-time.ts';
 import type { View } from './messages.ts';
 import type { State } from './state.ts';
@@ -18,13 +18,14 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
   const zone = judge.rules?.timeZone ?? 'Europe/London';
   // Tomorrow never comes for a site that is closed.
   const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
-  const cover = about?.shut ? coverFor(about.shut, about.buttons, about.site) : null;
+  const cover = about?.shut ? coverFor(about.shut, about.buttons, about.site, stillAt(about)) : null;
   // Here the page never opened, so there is nothing of it to keep.
-  if (cover && mayBeHomework(about!.shut!, about!.site)) cover.body = 'This site is not on a list yet.';
+  if (cover && mayBeHomework(about!.shut!, about!.site)) cover.body = 'That is why this page is not open. It is on no list yet.' + (cover.still ? ' If you still need it, press the button.' : '');
   return {
     url, cover: cover ?? (url === null && data.unjoined ? coverFor('not-joined') : null), opens: opens && whenAt(opens, at, zone),
     // Finding out stops with fun, so neither may say more than the hours left.
     fun: pot?.question ? minutes(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? minutes(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
+    still: judge.rules?.unlistedAfter !== undefined,
     asks: asksToShow(data, now, zone)
       .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
     news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,

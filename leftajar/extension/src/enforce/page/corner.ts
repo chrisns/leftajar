@@ -1,10 +1,12 @@
-import type { Act, Say, Strip } from '../messages.ts';
-import { box, button, buttonWords, el, ourNotes, statusLine } from './box.ts';
+import type { Act, Counts, Say, Strip } from '../messages.ts';
+import { box, button, buttonWords, el, ourNotes, statusLine, wordsOn } from './box.ts';
 
 const noteMs = 12_000;
-/** The small strip with the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
+/** The word and the colour say the same thing, so nobody needs to see the colour. */
+const kinds: Record<Counts, [word: string, colour: string]> = { fun: ['Fun time', '#a3400d'], free: ['Free time', '#1d4f91'], homework: ['Homework', '#1f6f63'], nothing: ['Not fun time', '#1f6f63'] };
+/** The small strip with what this time counts as, the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
 export class Corner {
-  #strip: { host: HTMLElement; key: string } | null = null;
+  #strip: { host: HTMLElement; key: string; /** Nothing on it to press. */ see: boolean } | null = null;
   #folded = false;
   #wanted: Strip | null = null;
   readonly #notes = new Map<string, HTMLElement>();
@@ -16,6 +18,14 @@ export class Corner {
       this.#draw(); // a strip in the corner of a full-screen game would only be in the way
       for (const host of this.#notes.values()) { host.hidePopover(); host.showPopover(); } // what goes full screen later is drawn above what came before
     }, { signal });
+    // With nothing to press on it, it lets every press through and fades under the pointer, so homework can be read and pressed beneath it.
+    const near = (event: PointerEvent): void => {
+      const host = this.#strip?.see ? this.#strip.host : null;
+      if (!host) return;
+      const { left, right, top, bottom } = host.getBoundingClientRect();
+      host.style.setProperty('opacity', event.clientX > left - 8 && event.clientX < right + 8 && event.clientY > top - 8 && event.clientY < bottom + 8 ? '0.12' : '1', 'important');
+    };
+    for (const type of ['pointermove', 'pointerdown'] as const) addEventListener(type, near, { capture: true, passive: true, signal });
   }
 
   /** Each once. Takes no keys, taps or focus, so a game carries on under it. */
@@ -45,27 +55,31 @@ export class Corner {
     document.querySelectorAll('leftajar-strip').forEach((old) => { old.remove(); });
     this.#strip = null;
     if (!strip || !document.documentElement) return;
-    const { host, root } = box('leftajar-strip', 'inset:auto 1rem 1rem auto;padding:.4rem .8rem;border-radius:.8rem;background:#fbfaf7;font-size:16px;box-shadow:0 1px 8px #0006;max-width:20rem');
+    const see = strip.buttons.length === 0 && !strip.claim;
+    const { host, root } = box('leftajar-strip', 'inset:auto 1rem .4rem auto;padding:.3rem .5rem;border-radius:.8rem;background:#fbfaf7;font-size:16px;box-shadow:0 1px 8px #0006;max-width:26rem' + (see ? ';pointer-events:none' : ''));
     const status = statusLine();
-    const time = el('button', '', 'all:unset;outline:revert;cursor:pointer;font-weight:600');
-    time.addEventListener('click', () => { this.#folded = !this.#folded; this.#draw(); });
+    const [word, colour] = kinds[strip.counts];
+    const line = see ? el('div') : el('button', '', 'all:unset;outline:revert;cursor:pointer');
+    if (!see) line.addEventListener('click', () => { this.#folded = !this.#folded; this.#draw(); });
+    const time = el('span', '', 'font-weight:600');
+    line.append(el('span', word, `display:inline-block;margin-right:.5rem;padding:0 .5rem;border-radius:.5rem;background:${colour};color:#fff;font-weight:600`), time);
     this.#time = (text) => { time.textContent = text; };
     this.#time(strip.time);
-    root.append(time);
-    if (!this.#folded) {
-      if (strip.buttons.length > 0) root.append(el('div', 'What is this for?', 'margin-top:.2rem'));
-      for (const b of strip.buttons) root.append(button(buttonWords[b], () => this.#act({ what: 'press', button: b }), status));
-      if (strip.claim) root.append(...this.#claimed(strip.claim, status));
+    root.append(line);
+    if (!see && !this.#folded) {
+      if (strip.buttons.length > 0) root.append(el('div', strip.still ? 'Fun ends soon. Still need this page?' : 'What is this for?', 'margin-top:.2rem'));
+      for (const b of strip.buttons) root.append(button(wordsOn(b, strip.still), () => this.#act({ what: 'press', button: b }), status));
+      if (strip.claim) root.append(...this.#claimed(strip.claim, status, strip.still));
       root.append(status);
     }
     document.documentElement.append(host);
     host.showPopover();
-    this.#strip = { host, key };
+    this.#strip = { host, key, see };
   }
   #time: (text: string) => void = () => undefined;
 
-  #claimed({ button: said, words }: NonNullable<Strip['claim']>, status: HTMLElement): HTMLElement[] {
-    const parts: HTMLElement[] = [el('div', buttonWords[said] + (words ? ': ' + words : ''), 'margin-top:.2rem')];
+  #claimed({ button: said, words }: NonNullable<Strip['claim']>, status: HTMLElement, still = false): HTMLElement[] {
+    const parts: HTMLElement[] = [el('div', (still ? 'Carrying on. Your grown-ups can see this.' : buttonWords[said]) + (words ? (still ? ' ' : ': ') + words : ''), 'margin-top:.2rem')];
     if (said === 'for-school' && words === null) {
       const line = el('input', '', 'font:inherit;padding:.3rem;width:11rem;box-sizing:border-box');
       line.placeholder = 'What is it for?';

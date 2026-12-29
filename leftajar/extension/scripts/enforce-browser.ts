@@ -6,7 +6,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { parseArgs } from 'node:util';
-import type { MinuteUpload } from '@leftajar/contract';
+import type { MinuteUpload, RulesDraft } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
@@ -64,10 +64,10 @@ const control = async () => (await alex('control', {})).children[0]!;
 const all = { funOpens: '04:00', laptopOpens: null };
 let version = 0;
 /** All day long, with this many minutes of fun. */
-async function rules(funMinutes: number): Promise<void> {
+async function rules(funMinutes: number, more: Partial<RulesDraft> = {}): Promise<void> {
   const day = { ...all, funMinutes };
   const night = { funCloses: '23:59', laptopCloses: null };
-  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draftOf(exampleRules.juniper), sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draftOf(exampleRules.juniper), ...more, sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
   version += 1;
 }
 let orders = 0;
@@ -151,6 +151,20 @@ try {
   });
   await rules(60);
   await check('rules arrive while the child plays, and the strip shows what is left', () => until('the strip', 45, async () => / fun (left|closes)/.test(await reads(page, 'leftajar-strip'))).then(() => reads(page, 'leftajar-strip')));
+
+  await check('homework has the strip too: no fun time is used, and what lies under it can be pressed and read', async () => {
+    await go(page, doc);
+    const said = await until('the strip', 10, async () => { const all = await reads(page, 'leftajar-strip'); return all.startsWith('Homework') && all.includes('Not using fun time') && all; });
+    await shot(page, 'strip-homework');
+    await page.evaluate(() => { const under = document.createElement('button'); under.id = 'under'; under.textContent = 'Theirs'; under.style.cssText = 'position:fixed;right:0;bottom:0;width:340px;height:60px'; under.onclick = () => { under.textContent = 'Pressed'; }; document.body.append(under); });
+    const { width, height } = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    await page.mouse.click(width - 60, height - 20);
+    equal(await page.evaluate(() => [document.querySelector('#under')!.textContent, Number(getComputedStyle(document.querySelector('leftajar-strip')!).opacity) < 0.5]), ['Pressed', true]);
+    await page.mouse.move(100, 100);
+    equal(await page.evaluate(() => getComputedStyle(document.querySelector('leftajar-strip')!).opacity), '1');
+    return said;
+  });
+  await go(page, cloudgame);
 
   // ---- Counting ----
   await check('the stand-in stream really arrives through WebRTC', () => page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && v.srcObject.getTracks()[0].label !== "" && !v.paused', null, { timeout: 10_000 }).then(() => true));
@@ -253,6 +267,29 @@ try {
     return 'fun ' + near(await costOf(8), 0);
   });
   await check('Finished ends it', async () => { await pressOurs(page, 'leftajar-strip', 'Finished'); await until('the buttons again', 5, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out')); });
+
+  // ---- A site on no list, where the parents have chosen a clock ----
+  await rules(60, { trustMinutes: 45, unlistedAfter: 'uses-fun' });
+  await check('a site on no list says that it is free, and then uses fun time', async () => {
+    await go(page, hamsters);
+    const said = await until('the strip', 45, async () => { const all = await reads(page, 'leftajar-strip'); return all.includes('free left, then it uses fun time') && !all.includes('For school') && all; });
+    await shot(page, 'strip-free');
+    return said;
+  });
+  await check('fun ends: "I still need this page" opens that site and no other', async () => {
+    const id = await stopNow();
+    await until('the cover', 15, async () => (await cover(page)).includes('I still need this page'));
+    await shot(page, 'still-need');
+    await pressOurs(page, 'leftajar-cover', 'I still need this page');
+    await until('it lifts', 5, async () => await cover(page) === '');
+    await until('the strip says so', 5, async () => (await reads(page, 'leftajar-strip')).includes('Carrying on'));
+    const inside = new URL('/another-page', hamsters).href;
+    equal([await go(page, inside), isNotOpen(await go(page, 'https://new.example/'))], [inside, true]);
+    await go(page, hamsters);
+    await takeBack(id);
+  });
+  await rules(60);
+  await until('the two buttons again', 45, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out') || (await reads(page, 'leftajar-strip')).includes('Finished'));
 
   // ---- Words over a full-screen game ----
   await go(page, cloudgame);
@@ -395,7 +432,7 @@ try {
       await until(url, 5, async () => / fun (left|closes)/.test(await reads(trick, 'leftajar-strip')));
     }
     await go(trick, bitesize + 'topics/z%20b');
-    equal(await reads(trick, 'leftajar-strip'), '');
+    await until('the homework strip', 5, async () => (await reads(trick, 'leftajar-strip')).startsWith('Homework'));
   });
   await check('a game framed in a typed data: address: left at once, with fun still to spend', async () => {
     // The second is so long that Chrome would refuse its address after ours.

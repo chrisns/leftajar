@@ -9,7 +9,7 @@ import { picture } from '../pictures.ts';
 import { dayName, minutes, minutesOf } from '../say.ts';
 import { newId, type Step } from '../sender.ts';
 import { chips, well, type Choice, type Sheet } from '../sheet.ts';
-import { answerLines, claimLine, countedLine, freedIn } from '../told.ts';
+import { answerLines, claimLine, countedLine, freedIn, hasClock } from '../told.ts';
 import { siteOf, stopsOf, type MinuteStop } from '../strips.ts';
 import { sitesSheet } from './sites.ts';
 
@@ -95,14 +95,15 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       const notes = session.notes();
       if (!notes) return well('Home has not said what was counted here. Close this and try again in a minute.');
       const zone = host.timeZone();
+      const clock = hasClock(host.child(childId).control);
       const inside = stops().filter((s) => s.from >= from && s.from < to);
       const suggestion = notes.suggestions.find((g) => g.deviceId === deviceId && Date.parse(g.from) < to && Date.parse(g.to) > from);
       const claims = claimsIn(notes, span());
       const nudge = (edge: string, label: string, at: number) => html`<div class="nudge" role="group" aria-label="${label}"><span>${label}</span><button type="button" data-tap="${edge}" data-value="-1" aria-label="${label} one minute earlier">&minus;</button><b>${clockAt(iso(at), zone)}</b><button type="button" data-tap="${edge}" data-value="1" aria-label="${label} one minute later">+</button></div>`;
       const main = inside.map((s) => siteOf(s.main.page.url)).find((site) => { const rule = closest([...builtInSites, ...(newestRules(host.child(childId).control)?.sites ?? [])], 'https://' + site + '/'); return site && rule?.kind !== 'school' && !site.endsWith('google.com'); });
       return html`<div class="film reel" tabindex="-1">${inside.map((s) => html`<button type="button" class="frame" data-key="${s.key}" data-tap="look" data-value="${s.key}" aria-label="${clockAt(iso(s.from), zone)}, ${s.main.page.title}">${picture(s.main.picture.id, s.main.picture.hasSmall ? 'small' : 'full')}<time>${clockAt(iso(s.from), zone)}</time></button>`)}</div>
-        <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone)}</li>`)}${claims.length === 0 && html`<li>${host.child(childId).name} did not mark this.</li>`}
-          <li>${countedLine(countedAs(notes, span()))}</li>${answerLines(notes, span(), zone).map((l) => html`<li>${l}</li>`)}</ul>
+        <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone, clock)}</li>`)}${claims.length === 0 && html`<li>${host.child(childId).name} did not mark this.</li>`}
+          <li>${countedLine(countedAs(notes, span()), clock)}</li>${answerLines(notes, span(), zone).map((l) => html`<li>${l}</li>`)}</ul>
         ${suggestion && suggested(suggestion)}
         ${parts().length > 1 && chips('part', 'Which part?', parts(), `${from}/${to}`)}
         <div class="nudges">${nudge('from', 'From', from)}${nudge('to', 'To', to)}</div>

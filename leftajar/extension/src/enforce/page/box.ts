@@ -39,4 +39,7 @@ export function button(label: string, job: () => Promise<string>, status: HTMLEl
   return made;
 }
 export const statusLine = (): HTMLElement => { const p = el('p', '', 'margin:.4rem 0;min-height:1.5em'); p.setAttribute('role', 'status'); return p; };
+/** Where the parents have chosen a clock, the button asks nothing and proves nothing: a parent sees that it was pressed. */
+export const stillWords = 'I still need this page';
+export const wordsOn = (b: 'for-school' | 'finding-out', still = false): string => (still ? stillWords : buttonWords[b]);
 export const buttonWords = { 'for-school': 'For school', 'finding-out': 'Just finding out' } as const;

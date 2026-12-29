@@ -1,4 +1,4 @@
-import { clockAt, playDay, readable, rulesFor, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
+import { clockAt, costOf, playDay, readable, rulesFor, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
 import { funNow, heldBy, ofKind, type Fun, type Held } from './fun.ts';
 import { html, type Html } from './html.ts';
 import { waitingRules, type ShownChild } from './host.ts';
@@ -35,11 +35,13 @@ export function drawTime(child: ShownChild, at: string, timeZone: string, sender
       <button class="main wide" data-do="limits" data-owner="${childId}">Set limits</button></div>`;
   }
   const { big, small, lines } = funWords(fun, timeZone);
+  const unlisted = control.used?.day === control.day ? Math.floor((costOf(fun.rules, control.used) - control.used.funSeconds) / 60) : 0;
   const heard = control.laptops.filter((l) => l.canObey).map((l) => l.lastCheckIn).filter((t) => t !== null).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
   const stale = heard && Date.parse(at) - Date.parse(heard) > 5 * 60_000;
   // The number already has the press in it, so say here, beside it, that the laptop does not.
   const unheard = rulesUnheard(control) || (control.takenBack ?? []).length > 0 || control.orders.some(({ order, laptops }) => order.what !== null && !('to' in order.what && Date.parse(order.what.to) <= Date.parse(at)) && laptops.some((l) => l.arrival === 'waiting'));
   return html`<div class="time"><p class="big">${big}</p><p class="small">${small}</p>
+    ${unlisted > 0 && html`<p>${minutesOf(unlisted)} of today's fun went on sites on no list. The day below shows which. Was it homework? Give it back there.</p>`}
     ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
     ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
@@ -124,8 +126,8 @@ export function drawRules(control: Pick<Held, 'rules' | 'day'>): Html {
   const tomorrow = tomorrowOf(control.day);
   return html`${rules ? html`<p>${dayWords(rules, control.day).slice(1).join(' ')}</p>` : html`<p>No limits today. Nothing is counted or shut.</p>`}
     ${next && html`<p>${tomorrowWords(rules, rulesFor(control.rules, tomorrow) ?? next, control.day, tomorrow)}</p>`}
-    ${rules && html`<p>${trustWords(rules)}</p><p>${unlistedWords[rules.unlisted]}</p>`}
-    ${next && next !== rules && [trustWords, (r: Rules) => unlistedWords[r.unlisted]].filter((say) => !rules || say(rules) !== say(next)).map((say) => html`<p>From tomorrow: ${say(next)}</p>`)}`;
+    ${rules && html`<p>${trustWords(rules)}</p><p>${unlistedWords(rules)}</p>`}
+    ${next && next !== rules && [trustWords, unlistedWords].filter((say) => !rules || say(rules) !== say(next)).map((say) => html`<p>From tomorrow: ${say(next)}</p>`)}`;
 }
 /** Short when nothing changes overnight, which is most days. */
 function tomorrowWords(rules: Rules | null, next: Rules, day: string, tomorrow: string): string {

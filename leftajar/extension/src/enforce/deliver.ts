@@ -1,46 +1,74 @@
-import { closest, isHelpSite, type WhyShut } from '@leftajar/contract';
-import { stopsAt } from '@leftajar/rules';
+import { closest, costOf, isHelpSite, playDay, type WhyShut } from '@leftajar/contract';
+import { roomForFun, stopsAt } from '@leftajar/rules';
 import { elsewhere } from './address.ts';
-import type { Judge, Judged } from './judge.ts';
+import { stillAt, type Judge, type Judged } from './judge.ts';
 import { inFrames, isBlank, type OpenTab, type Seen } from './look.ts';
-import type { ForPage, Say, Strip } from './messages.ts';
+import type { Counts, ForPage, Say, Strip } from './messages.ts';
 import { notOpen } from './network-name.ts';
 import { within } from './small.ts';
 import type { State } from './state.ts';
 import { coverFor } from './cover-words.ts';
-import { minutes, untilShut, warning } from './words.ts';
+import { behind, minutes, notUsed, thenFun, untilShut, warning } from './words.ts';
 
 export const notOpenPage = (url: string): string => chrome.runtime.getURL(notOpen) + '#' + url;
 
-/** stop: what ends this page first, be it the minutes, the hours or an order. A child must never read 40 minutes with ten to go. */
-export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question }: Judged, stop: { seconds: number; why: WhyShut } | null): Strip | null {
-  if (!question) return null;
-  if (site !== 'either' && site !== 'play' && site !== 'just-play') return null;
-  const left = uses === 'fun' ? funLeft : uses === 'trust' ? trustLeft : 0;
-  const time = stop !== null && stop.seconds < left - 1 ? untilShut(stop.seconds, stop.why)
-    : uses === 'fun' ? minutes(funLeft) + ' of fun left' : uses === 'trust' ? minutes(trustLeft) + ' free left' : 'Free';
+/** What a second on this page is taken from, by the same sum as pot(). */
+export function countsAs({ shut, site, uses, trustLeft, question }: Judged): Counts {
+  if (shut || !uses) return site === 'school' && !shut ? 'homework' : 'nothing';
+  if (uses === 'school') return 'homework';
+  return uses === 'fun' || (trustLeft <= 0 && question?.rules?.unlistedAfter === 'uses-fun') ? 'fun' : 'free';
+}
+/** Whole minutes of today's fun that went on sites on no list. */
+export const unlistedToday = (question: Judged['question']): number => {
+  const { rules, used } = question ?? {};
+  return rules && used?.day === playDay(question!.now, rules.timeZone) ? Math.floor((costOf(rules, used) - used.funSeconds) / 60) : 0;
+};
+const offerSeconds = 180;
+const dearer: Record<Counts, number> = { fun: 2, free: 1, homework: 0, nothing: 0 };
+
+/**
+ * stop: what ends this page first, be it the minutes, the hours or an order. A child must never read 40 minutes with ten to go.
+ * charged: the page that is paying now. A game heard behind homework costs fun, and the homework in front must not say that nothing does.
+ */
+export function strip(judged: Judged, stop: { seconds: number; why: WhyShut } | null, charged: Judged | null = null): Strip | null {
+  const { site, buttons, claim, funLeft, trustLeft, question } = judged;
+  if (!question?.rules) return null;
   const said = claim && buttonsMatter(site, claim.page !== null) ? { button: claim.claim.button, words: claim.claim.words } : null;
-  return { time, buttons: said ? [] : [...buttons], claim: said };
+  const still = stillAt(judged);
+  // That button changes nothing while there are minutes left, so it comes when it is needed: also to a page opened in the last three.
+  const wanted = !still || (stop !== null && stop.seconds <= offerSeconds);
+  const rest = { buttons: said || !wanted ? [] : [...buttons], claim: said, ...(still && { still }) };
+  const counts = countsAs(judged);
+  const other = charged ? countsAs(charged) : 'nothing';
+  const fun = Math.min(funLeft, roomForFun(question));
+  if (dearer[other] > dearer[counts]) return { counts: other, time: behind(other === 'fun' ? fun : trustLeft, other === 'fun'), ...rest };
+  if (dearer[counts] === 0) return { counts, time: notUsed(fun), ...rest };
+  const { unlistedAfter } = question.rules;
+  const endless = counts === 'free' && trustLeft <= 0; // the parents chose that such a page stays free
+  const left = endless ? Infinity : counts === 'fun' ? funLeft : trustLeft;
+  const time = stop !== null && stop.seconds < left - 1 ? untilShut(stop.seconds, stop.why)
+    : endless ? 'Free' : counts === 'fun' ? minutes(funLeft) + ' of fun left' : minutes(trustLeft) + ' free left' + (unlistedAfter === 'uses-fun' && fun > 0 ? thenFun : '');
+  return { counts, time, ...rest };
 }
 const buttonsMatter = (site: Judged['site'], alone: boolean): boolean => site === 'either' || (site === 'play' && alone);
 
 /** What one page is told. graceUntil: it was open and in use, and something far away shut it with no warning. */
-export function forPage(judge: Judge, tab: { shown: string; url: string; showing: boolean }, judged: Judged, now: number, offsetMs: number, say: Say[], graceUntil: number | null): ForPage {
+export function forPage(judge: Judge, tab: { shown: string; url: string; showing: boolean }, judged: Judged, now: number, offsetMs: number, say: Say[], graceUntil: number | null, charged: Judged | null = null): ForPage {
   const until = graceUntil ?? (judged.deadline === null ? null : Date.parse(judged.deadline));
   const why = (judged.shut === 'fault' || judged.shut === 'not-joined' ? null : judged.shut) ?? (judged.question && until !== null && graceUntil === null ? stopsAt(judged.question)?.why : null) ?? 'fun-closed';
   const inMs = until === null ? 0 : Math.max(0, until - now);
   return {
     kind: 'leftajar-page', say,
-    cover: judged.shut && graceUntil === null ? coverFor(judged.shut, judged.buttons, judged.site) : null,
+    cover: judged.shut && graceUntil === null ? coverFor(judged.shut, judged.buttons, judged.site, stillAt(judged)) : null,
     // Only a site the parents themselves put down as a game. One that is merely on no list may hold a drawing.
     game: closest(judge.sites, tab.url)?.kind === 'just-play' && !judge.heldWork(tab.url),
     inside: isBlank(tab.shown) && tab.url !== tab.shown ? tab.url : null,
     stop: until === null ? null : {
-      inMs, at: until - offsetMs, cover: coverFor(why, [], judged.site),
+      inMs, at: until - offsetMs, cover: coverFor(why, [], judged.site, stillAt(judged)),
       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)
-        .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why) })),
+        .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why, false, unlistedToday(judged.question)) })),
     },
-    strip: tab.showing && !judged.shut ? strip(judged, until === null ? null : { seconds: inMs / 1000, why }) : null,
+    strip: tab.showing && !judged.shut ? strip(judged, until === null ? null : { seconds: inMs / 1000, why }, charged) : null,
   };
 }
 

@@ -1,5 +1,5 @@
 import type { Act, Cover } from '../messages.ts';
-import { box, button, buttonWords, el, hardened, ourNotes, statusLine } from './box.ts';
+import { box, button, el, hardened, ourNotes, statusLine, wordsOn } from './box.ts';
 import type { Typed } from './typed.ts';
 
 const name = 'leftajar-cover';
@@ -51,7 +51,7 @@ export class Curtain {
     const status = statusLine();
     const words = this.#typed.words();
     card.append(el('h1', cover.title, 'font-size:1.8rem;line-height:1.2;margin:0 0 .6rem'), el('p', cover.body, 'margin:.4rem 0'), el('p', 'This page is still here underneath, just as you left it.', 'margin:.4rem 0'));
-    for (const b of cover.buttons) card.append(button(buttonWords[b], () => this.#act({ what: 'press', button: b }), status));
+    for (const b of cover.buttons) card.append(button(wordsOn(b, cover.still), () => this.#act({ what: 'press', button: b }), status));
     if (cover.ask) { const what = cover.ask; card.append(button(what === 'time' ? 'Ask for 15 more minutes' : 'Ask for this site', () => this.#act({ what: 'ask', for: what, words: null }), status)); }
     card.append(status);
     if (words) {

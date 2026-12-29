@@ -1,6 +1,6 @@
 import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
 import { usedNow } from '@leftajar/rules';
-import { asYouTube, isAlone, isAtHome, onePage, straightened } from './address.ts';
+import { asYouTube, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
 import type { Claimed, State } from './state.ts';
 import type { Why } from './cover-words.ts';
 
@@ -21,7 +21,7 @@ export type Judge = {
 const strictness = (v: Judged): number => ['help', 'ours', 'school', 'neutral', 'either', 'play', 'just-play', 'ask', 'closed'].indexOf(v.site) + (v.shut ? 100 : 0);
 
 /** A play page is claimed alone. What was said of another page does not speak for it, and is not kept alive by it. */
-const speaksFor = (claim: Claimed, site: Verdict['site']): boolean => site !== 'play' || claim.page !== null;
+const speaksFor = (claim: Claimed, site: Verdict['site']): boolean => (site === 'play' ? claim.page !== null && !isOneSite(claim.page.key) : true);
 
 /** Everything about one moment. Make a new one at each look. */
 export function judgeAt(state: State, now: number, decide: Decide): Judge {
@@ -37,10 +37,10 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
   function claimOn(url: string): Claimed | null {
     if (readAddress(url).kind !== 'web') return null;
     const key = onePage(url);
-    return running.find((c) => c.page?.key === key) ?? running.find((c) => c.page === null) ?? null;
+    return running.find((c) => c.page?.key === key) ?? running.find((c) => c.page?.key === oneSite(url)) ?? running.find((c) => c.page === null) ?? null;
   }
   /** What home may not be told of, the rules here must still know: this claim is for one page. */
-  const asked = ({ claim, page }: Claimed): Claim => (page && !claim.page ? { ...claim, page: { url: page.url, title: '' } } : claim);
+  const asked = ({ claim, page }: Claimed): Claim => (page && !claim.page && !isOneSite(page.key) ? { ...claim, page: { url: page.url, title: '' } } : claim);
   const without = (site: Verdict['site'], shut: Why | null): Judged =>
     ({ site, shut, uses: null, deadline: null, buttons: [], funLeft: 0, trustLeft: 0, askAgainAt: null, question: null, claim: null });
 
@@ -74,3 +74,6 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
     },
   };
 }
+
+/** Is the button on this page the one that says "I still need this page"? */
+export const stillAt = ({ site, question }: Judged): boolean => site === 'either' && question?.rules?.unlistedAfter !== undefined;

@@ -2,8 +2,8 @@ import { Ask, Claim, destination, isHelpSite, readAddress, reportableUrl, type D
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, elsewhere, isAtHome } from './address.ts';
-import { deliver, forPage, type Told } from './deliver.ts';
-import { judgeAt, type Judge, type Judged } from './judge.ts';
+import { deliver, forPage, unlistedToday, type Told } from './deliver.ts';
+import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
 import { askTheTime, sendAsks, sendClaims, talk, type Line } from './link.ts';
 import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
 import type { Act, ForPage, FromOurs, FromPage, Reply, Say, View } from './messages.ts';
@@ -59,6 +59,8 @@ export function startEnforcing(deps: Deps): Enforcer {
   const sure = { now: false };
   let front: { key: string; since: number } = { key: '', since: 0 };
   let last: Seen | null = null;
+  /** The page that time is being taken for, at the last look. */
+  let charged: Judged | null = null;
 
   // ---------- One thing at a time ----------
   let state: Promise<State> | null = null;
@@ -130,7 +132,7 @@ export function startEnforcing(deps: Deps): Enforcer {
       const j = judged.get(tab.id)!;
       const until = noticeFor(data, tab, j, now, passed);
       if (until !== null && until - now > doubtMs) say.set(tab.id, [...(say.get(tab.id) ?? []), { id: 'notice-' + until, text: warning((until - now) / 1000, 'fun-closed') }]);
-      return [tab.id, forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until)] as const;
+      return [tab.id, forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until, charged)] as const;
     }));
     const heard = await deliver(s, seen, wanted(judge, seen, orders), pagesTold);
     // No page in front could show it, such as one still loading: say it at the next look. A hidden page that heard says each only once.
@@ -159,6 +161,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const first = (['fun', 'trust', 'school'] as const).map((as) => used.find(({ j }) => j.uses === as)).find((u) => u !== undefined);
     // A press speaks only for a page that has the button, and never for the homework list.
     const said = first && (first.j.site === 'either' || (first.j.site === 'play' && first.j.claim?.page)) ? first.j.claim : null;
+    charged = first?.j ?? null;
     data.inUse = first ? { as: first.j.uses!, claimId: said?.claim.id ?? null } : null;
     if (judge.rules) {
       const claims = new Set(used.flatMap(({ j }) => (j.claim && (j.site === 'either' || j.site === 'play') ? [j.claim] : [])));
@@ -186,7 +189,7 @@ export function startEnforcing(deps: Deps): Enforcer {
       const point = due && (told?.points[due.why] ?? []).toSorted((a, b) => a - b)[0];
       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
       // "Alex will stop fun at 17:05" is this warning, with a name to it.
-      if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
+      if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened, unlistedToday(soonest.question)) }]);
     }
     // On a covered page as well: "15 more minutes" is good news there.
     for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text }) => ({ id, text }))]);
@@ -278,7 +281,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     switch (what.what) {
       case 'press':
         press(data, { url, title, judged: j, since: front.key === (j.site === 'either' ? 'either' : url) ? front.since : now, frames: tabId === null ? null : await addressesIn(tabId) }, what.button, now);
-        said = what.button === 'for-school' ? 'OK. A grown-up can look at the pictures later.' : 'Enjoy it.';
+        said = stillAt(j) ? 'Carrying on. Your grown-ups can see this.' : what.button === 'for-school' ? 'OK. A grown-up can look at the pictures later.' : 'Enjoy it.';
         break;
       case 'finish': if (j.claim) finish(j.claim, now); said = 'Finished.'; break;
       case 'words': if (j.claim) sayWhatFor(j.claim, what.words); said = 'Thank you.'; break;
@@ -306,7 +309,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const j = judgeTab(judge, { shown, url });
     const { grace } = s.data;
     const kept = grace?.tab === tab.id && grace?.url === url && now < grace.until ? grace.until : null;
-    return forPage(judge, { shown, url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept);
+    return forPage(judge, { shown, url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept, charged);
   }
   async function fromPage(message: FromPage, sender: chrome.runtime.MessageSender): Promise<unknown> {
     const tab = sender.tab?.id === undefined ? null : { ...sender.tab, id: sender.tab.id };

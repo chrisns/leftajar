@@ -1,9 +1,11 @@
 import type { Ask, AskAnswer, Button, Claim, Order, Rules, Used } from '@leftajar/contract';
 
 /** What is drawn over a page that must stop. */
-export type Cover = { title: string; body: string; ask: 'time' | 'site' | null; buttons: Button[]; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
-/** The small strip in the corner of a page that could be either, or that uses fun time. */
-export type Strip = { time: string; buttons: Button[]; claim: { button: Button; words: string | null } | null };
+export type Cover = { title: string; body: string; ask: 'time' | 'site' | null; buttons: Button[]; /** The button says "I still need this page" and not "For school": see stillWords. */ still?: boolean; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
+/** What a second here is taken from. 'homework' and 'nothing' are taken from nothing: the second is a page on no list of homework, such as a search. */
+export type Counts = 'fun' | 'free' | 'homework' | 'nothing';
+/** The small strip at the bottom of every page, so that a child always knows whether time counts, and as what. */
+export type Strip = { counts: Counts; time: string; buttons: Button[]; /** As on a cover. */ still?: boolean; claim: { button: Button; words: string | null } | null };
 export type Say = { id: string; text: string };
 
 /** From the worker to our script in a web page. The whole of it each time, so a lost one mends itself. */
@@ -38,7 +40,7 @@ export type Reply = { ok: true; value: unknown } | { ok: false; message: string 
 export type View = {
   url: string | null; cover: Cover | null; opens: string | null;
   /** Time left today, in words. null before a parent has saved any rules. */
-  fun: string | null; trust: string | null;
+  fun: string | null; trust: string | null; /** The parents have chosen a clock for sites on no list. */ still: boolean;
   asks: { text: string; answer: string | null }[]; news: string[];
   /** Said to a grown-up. Never which page. */
   trouble: string | null;

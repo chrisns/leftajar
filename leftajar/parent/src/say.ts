@@ -19,7 +19,7 @@ export type KindWords = { /** On a button. */ short: string; /** What it means. 
 export const kindWords: Record<SiteKind, KindWords> = {
   school: { short: 'Homework', long: 'Never uses fun time, and fun shutting does not shut it.' },
   neutral: { short: 'Neither', long: 'Like a search page or a library. Free, and its minutes are not noted.' },
-  either: { short: 'Could be either', long: 'Uses fun time until the child says it is for school or for finding out.' },
+  either: { short: 'Could be either', long: 'Treated like a site on no list: the free minutes first, then as the limits say.' },
   play: { short: 'Fun, at times school', long: 'Uses fun time. The child can say one page is for school, such as a video a teacher set.' },
   'just-play': { short: 'Fun', long: 'Always uses fun time. The page can close when fun ends, so work not saved in it may be lost.' },
   ask: { short: 'Ask first', long: 'Shut until one of you says yes.' },
@@ -70,6 +70,9 @@ export function arrivalWords(arrival: Arrival): string {
 
 export const countedWords: Record<Counted['as'] | 'said', string> = { fun: 'fun', trust: 'free as marked', said: 'said to be for school', school: 'homework' };
 
+/** The same, where a clock is chosen for sites on no list. Nobody has said that any of it was homework. */
+export const countedSince: typeof countedWords = { ...countedWords, trust: 'on sites on no list', said: 'carried on after fun ended' };
+
 /** What the rules mean for one day, in whole sentences. The check a parent reads before saving. */
 export function dayWords(rules: RulesDraft, date: string): string[] {
   const plan = planFor(rules, date);
@@ -84,13 +87,20 @@ export const homeworkWords = ({ laptopOpens, laptopCloses }: { laptopOpens: stri
   laptopOpens === null && laptopCloses === null ? 'Homework at any time.'
     : `Homework${laptopOpens === null ? '' : ' from ' + laptopOpens}${laptopCloses === null ? '' : ' until ' + laptopCloses}.`;
 
-export const unlistedWords: Record<RulesDraft['unlisted'], string> = {
-  either: 'A site on no list uses fun time, unless the child says it is for school or for finding out.',
-  'just-play': 'A site on no list uses fun time.',
-  ask: 'A site on no list stays shut until a grown-up says yes.',
-};
+/** What becomes of a site on no list. */
+export function unlistedWords(rules: Pick<RulesDraft, 'unlisted' | 'unlistedAfter' | 'trustMinutes'>): string {
+  if (rules.unlisted === 'just-play') return 'A site on no list uses fun time.';
+  if (rules.unlisted === 'ask') return 'A site on no list stays shut until a grown-up says yes.';
+  if (!rules.unlistedAfter) return 'A site on no list uses fun time, unless the child says it is for school or for finding out.';
+  if (rules.unlistedAfter === 'stays-free') return 'A site on no list is free while fun is open, for as long as it lasts.';
+  return rules.trustMinutes === 0 ? 'A site on no list uses fun time. Either of you can give it back.'
+    : `Sites on no list are free for ${minutesOf(rules.trustMinutes)} a day, all of them together. After that they use fun time, and either of you can give it back.`;
+}
+/** The button where a clock is chosen for sites on no list. The laptop's words are in extension/src/enforce/page/box.ts. */
+export const stillWords = 'I still need this page';
 export const buttonWords = { 'for-school': 'For school', 'finding-out': 'Just finding out' } as const;
 /** What the two buttons cost, for one child. */
-export const trustWords = (rules: RulesDraft): string =>
-  `${minutesOf(rules.trustMinutes)} a day are free for the buttons "For school" and "Just finding out". After that, ${rules.schoolPastTrust === 'stays-free' ? '"For school" stays free and "Just finding out" uses fun time' : 'both use fun time, and a grown-up can give school minutes back'}.`;
+export const trustWords = (rules: RulesDraft): string => rules.unlistedAfter
+  ? `When fun ends, a site on no list is covered. "${stillWords}" opens that one site again and costs nothing. You see that it was pressed.`
+  :   `${minutesOf(rules.trustMinutes)} a day are free for the buttons "For school" and "Just finding out". After that, ${rules.schoolPastTrust === 'stays-free' ? '"For school" stays free and "Just finding out" uses fun time' : 'both use fun time, and a grown-up can give school minutes back'}.`;
 export const tomorrowOf = (day: string): string => addDays(day, 1);

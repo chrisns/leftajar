@@ -51,6 +51,6 @@ export const firstRules = (timeZone: string, day: string): RulesDraft => {
     calendar: { terms: [], daysOff: [], knownUntil: addDays(day, -1), chosen: [] },
     days: { school: plan(60, '15:30'), weekend: plan(120, '08:00'), holiday: plan(120, '08:00') },
     nights: { beforeSchool: { funCloses: '19:00', laptopCloses: null }, other: { funCloses: '20:00', laptopCloses: null } },
-    trustMinutes: 30, schoolPastTrust: 'stays-free', mayTakeMinutes: false, warnAt: [10, 3],
+    trustMinutes: 45, unlistedAfter: 'uses-fun', schoolPastTrust: 'stays-free', mayTakeMinutes: false, warnAt: [10, 3],
   };
 };

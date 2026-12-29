@@ -44,6 +44,16 @@ export function isAlone(url: string): boolean {
   return !/^\/(tv|playlist|feed|gaming|shorts)?(\/|$)/.test(pathname) || /^\/shorts\/[\w-]+$/.test(pathname);
 }
 
+/** What one press of "I still need this page" covers: the site, or on YouTube the one video. It never leaves the laptop, and never opens a page that is listed as fun. */
+export const oneSite = (url: string): string => {
+  const { hostname } = new URL(url.replace(/^blob:/, ''));
+  return still + (/(^|\.)(youtube(-nocookie)?\.com|youtu\.be)\.?$/.test(hostname) ? onePage(url) : hostname.replace(/\.$/, '').replace(/^www\./, ''));
+};
+const still = 'site ';
+/** The site in such a key. null for one video or page of YouTube. */
+export const siteIn = (key: string): string | null => /^site ([^/]+)$/.exec(key)?.[1] ?? null;
+export const isOneSite = (key: string): boolean => key.startsWith(still);
+
 /** Stands for a site on no list. .invalid never resolves. */
 export const elsewhere = 'https://unlisted.invalid/';
 /**

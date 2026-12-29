@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { exampleRules } from '@leftajar/contract/example';
 import type { Order, Rules } from '@leftajar/contract';
 import { drawRules, funWords } from '../src/cards.ts';
+import { firstRules } from '../src/saving.ts';
 import { endOfDay, funNow, momentOf, type Held } from '../src/fun.ts';
 import { minutes, orderWords, trustWords, unlistedWords } from '../src/say.ts';
 
@@ -80,7 +81,18 @@ test('limits saved for tomorrow: today\'s are said as today\'s, and only what di
   const said = (more: Partial<Rules>): string[] => [...drawRules({ day, rules: [today, { ...today, version: 2, startsOn: '2026-12-23', ...more }] }).text.matchAll(/<p>(.*?)<\/p>/gs)].map(([, words]) => words!.replaceAll('&quot;', '"'));
   const usual = said({});
   // Of the hours only: "the same" was once said of a day with other free minutes.
-  expect(usual.slice(1)).toEqual(['Tomorrow, Wednesday 23 December is a holiday, with the same hours.', trustWords(today), unlistedWords.either]);
+  expect(usual.slice(1)).toEqual(['Tomorrow, Wednesday 23 December is a holiday, with the same hours.', trustWords(today), unlistedWords(today)]);
   expect(said({ trustMinutes: 5 })).toEqual([...usual, 'From tomorrow: ' + trustWords({ ...today, trustMinutes: 5 })]);
-  expect(said({ unlisted: 'ask' })).toEqual([...usual, 'From tomorrow: ' + unlistedWords.ask]);
+  expect(said({ unlisted: 'ask' })).toEqual([...usual, 'From tomorrow: ' + unlistedWords({ ...today, unlisted: 'ask' })]);
+});
+
+test('sites on no list, in words, for each way the parents can choose', () => {
+  const rules = { unlisted: 'either' as const, trustMinutes: 45 };
+  expect(unlistedWords({ ...rules, unlistedAfter: 'uses-fun' })).toBe('Sites on no list are free for 45 min a day, all of them together. After that they use fun time, and either of you can give it back.');
+  expect(unlistedWords({ ...rules, unlistedAfter: 'uses-fun', trustMinutes: 0 })).toBe('A site on no list uses fun time. Either of you can give it back.');
+  expect(unlistedWords({ ...rules, unlistedAfter: 'stays-free' })).toContain('free while fun is open');
+  expect(unlistedWords({ ...rules, unlisted: 'ask', unlistedAfter: 'uses-fun' })).toContain('until a grown-up says yes');
+});
+test('a family starts with 45 free minutes, then fun time', () => {
+  expect(firstRules('Europe/London', '2026-12-22')).toMatchObject({ unlisted: 'either', trustMinutes: 45, unlistedAfter: 'uses-fun' });
 });

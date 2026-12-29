@@ -131,7 +131,9 @@ try {
   await check('a game in a blank tab costs fun, even while "For school" runs on the page that opened it', async () => {
     const found = [];
     for (const tab of [blanks.written, blanks.framed, blanks.fromHomework]) { await tab.bringToFront(); found.push(await until('its strip in ' + tab.url(), 10, () => reads(tab, 'leftajar-strip'))); }
-    for (const tab of [blanks.sheet, blanks.help, blanks.empty]) { await tab.bringToFront(); await pause(1500); equal([tab.url(), await reads(tab, 'leftajar-strip')], ['about:blank', '']); }
+    await blanks.sheet.bringToFront();
+    await until('the homework strip', 10, async () => (await reads(blanks.sheet, 'leftajar-strip')).startsWith('Homework'));
+    for (const tab of [blanks.help, blanks.empty]) { await tab.bringToFront(); await pause(1500); equal([tab.url(), await reads(tab, 'leftajar-strip')], ['about:blank', '']); }
     if (!found.every((said) => said.includes('of fun left'))) throw new Error('found ' + JSON.stringify(found));
     return found.join(' / ');
   });

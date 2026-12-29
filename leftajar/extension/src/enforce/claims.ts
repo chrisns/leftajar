@@ -1,5 +1,5 @@
 import { Claim, describePage, playDay, type Button } from '@leftajar/contract';
-import { onePage } from './address.ts';
+import { isOneSite, onePage, oneSite } from './address.ts';
 import type { Judged } from './judge.ts';
 import type { Claimed, Data } from './state.ts';
 
@@ -13,7 +13,7 @@ const running = (data: Data): Claimed[] => data.claims.filter((c) => c.claim.fin
 /**
  * One press. It reaches back up to five minutes for the record, never past when this page came to the front. What was already
  * counted stays counted: only a parent gives minutes back. A 'play' page is claimed alone; any other claim covers every page
- * that could be either.
+ * that could be either. Where the parents have chosen a clock for sites on no list, it covers that one site, and two can be open at once.
  * frames: every address in the tab, null if nobody can say, as when it is pressed on our own page in its place. A page that frames
  * a help site, or may, is claimed all the same, but home is never told which page it was.
  */
@@ -21,13 +21,15 @@ export function press(data: Data, page: { url: string; title: string; judged: Ju
   const { url, title, judged, frames } = page;
   const alone = judged.site === 'play';
   if (!judged.buttons.includes(button) || (alone && !describePage(url, title, []))) throw new Error('That does not go with this page.');
-  for (const c of running(data)) if ((c.page === null) === !alone) finish(c, now);
+  const site = !alone && judged.question?.rules?.unlistedAfter ? oneSite(url) : null;
+  const wide = (c: Claimed): boolean => c.page === null || isOneSite(c.page.key);
+  for (const c of running(data)) if (alone ? !wide(c) : wide(c) && (site === null || c.page === null || c.page.key === site)) finish(c, now);
   const ended = Math.max(0, ...data.claims.map((c) => Date.parse(c.claim.to)));
-  const from = Math.min(now, Math.max(now - reachesBackMs, page.since, ended));
+  const from = Math.min(now, Math.max(now - reachesBackMs, page.since, ended, site === null ? 0 : now));
   const claim = Claim.safeParse({ id: crypto.randomUUID(), button, from: iso(from), to: iso(Math.max(now, from + 1000)), pressedAt: iso(now), finishedAt: null, words: null, page: alone && frames ? describePage(url, title, frames) : null });
   if (!claim.success) throw new Error('That does not go with this page.');
   data.claims.push({
-    claim: claim.data, page: alone ? { key: onePage(url), url } : null, lastUsed: now, funMs: 0, unsent: true,
+    claim: claim.data, page: alone ? { key: onePage(url), url } : site === null ? null : { key: site, url }, lastUsed: now, funMs: 0, unsent: true,
   });
 }
 export function finish(c: Claimed, at: number): void {

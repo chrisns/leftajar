@@ -71,12 +71,13 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
         <div class="pair">${time('closes-beforeSchool', 'Before a school day', beforeSchool.funCloses)}${time('closes-other', 'Any other night', other.funCloses)}</div></div>
         ${chips('homework', 'Homework at night', [{ value: 'open', words: 'Never shuts' }, { value: 'shut', words: 'Shuts at a time' }], beforeSchool.laptopCloses === null && other.laptopCloses === null ? 'open' : 'shut')}
         ${(beforeSchool.laptopCloses !== null || other.laptopCloses !== null) && html`<div class="pair">${time('homework-beforeSchool', 'Before a school day', beforeSchool.laptopCloses ?? '')}${time('homework-other', 'Any other night', other.laptopCloses ?? '')}</div>`}
-        <div class="ask-row"><h3>The child's two buttons</h3><p class="soft">${trustWords(rules)}</p></div>
+        <div class="ask-row"><h3>${rules.unlistedAfter ? 'Sites on no list' : "The child's two buttons"}</h3><p class="soft">${rules.unlistedAfter && rules.unlisted === 'either' ? unlistedWords(rules) + ' ' : ''}${trustWords(rules)}</p></div>
         ${stepper('trust', 'Free minutes a day', minutesOf(rules.trustMinutes), rules.trustMinutes > 0, rules.trustMinutes < 120)}
-        ${chips('past', 'When they are gone, "For school"', [{ value: 'stays-free', words: 'Stays free' }, { value: 'uses-fun', words: 'Uses fun time' }], rules.schoolPastTrust)}
+        ${chips('after', 'When they are gone, a site on no list', [{ value: 'uses-fun', words: 'Uses fun time' }, { value: 'stays-free', words: 'Stays free' }], rules.unlistedAfter ?? '')}
+        ${chips('past', rules.unlistedAfter ? 'And a video marked "For school"' : 'When they are gone, "For school"', [{ value: 'stays-free', words: 'Stays free' }, { value: 'uses-fun', words: 'Uses fun time' }], rules.schoolPastTrust)}
         ${chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: 'Up to half a day' }], rules.mayTakeMinutes ? 'yes' : 'no')}
-        ${chips('unlisted', 'A site on no list', [{ value: 'either', words: 'The child says' }, { value: 'just-play', words: 'Is fun' }, { value: 'ask', words: 'Ask first' }], rules.unlisted)}
-        <p class="soft">${unlistedWords[rules.unlisted]}</p>
+        ${chips('unlisted', 'A site on no list', [{ value: 'either', words: rules.unlistedAfter ? 'Free minutes first' : 'The child says' }, { value: 'just-play', words: 'Is fun' }, { value: 'ask', words: 'Ask first' }], rules.unlisted)}
+        ${!(rules.unlistedAfter && rules.unlisted === 'either') && html`<p class="soft">${unlistedWords(rules)}</p>`}
         ${holidays(rules)}
         ${chips('from', 'Start', [{ value: 'tomorrow', words: 'Tomorrow' }, { value: 'today', words: 'Today' }], from)}
         ${kept.size > 0 && html`<button type="button" class="quiet wide" data-tap="undo">Throw away these changes</button>`}`;
@@ -104,6 +105,7 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
         case 'fun': { const [type, most] = [showing, step(rules.days[showing].funMinutes, value, mostFunMinutes)]; kept.set('fun-' + type, (d) => { d.days[type].funMinutes = most; }); break; }
         case 'trust': { const most = step(rules.trustMinutes, value, 120, 5); kept.set('trust', (d) => { d.trustMinutes = most; }); break; }
         case 'past': kept.set('past', (d) => { d.schoolPastTrust = value as RulesDraft['schoolPastTrust']; }); break;
+        case 'after': kept.set('after', (d) => { d.unlistedAfter = value as NonNullable<RulesDraft['unlistedAfter']>; }); break;
         case 'take': kept.set('take', (d) => { d.mayTakeMinutes = value === 'yes'; }); break;
         case 'unlisted': kept.set('unlisted', (d) => { d.unlisted = value as RulesDraft['unlisted']; }); break;
         case 'homework': for (const night of ['beforeSchool', 'other'] as const) {

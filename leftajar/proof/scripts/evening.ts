@@ -129,7 +129,7 @@ try {
     await homework.keyboard.type('The Severn is the longest river in Bri');
     await nextMinute();
     await until('it arrives', 30, async () => (await today()).laptops.some((l) => l.minutes.length > 0));
-    assert.equal(await reads(homework, 'leftajar-strip'), '', 'homework says nothing of fun');
+    assert.match(await reads(homework, 'leftajar-strip'), /^Homework ?Not using fun time/, 'homework says that no fun time is used');
   });
   let homeworkTo = 0;
 

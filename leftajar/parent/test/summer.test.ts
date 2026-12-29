@@ -40,3 +40,9 @@ test('in summer what a child said is told with the clock at home', () => {
   const claim = { id: 'c', deviceId: 'juniper-laptop', button: 'for-school' as const, from: july('15:08'), to: july('15:16'), pressedAt: july('15:09'), finishedAt: july('15:16'), words: 'volcano poster', page: null };
   expect(claimLine(claim, 'Juniper', zone)).toBe('Juniper said: for school, “volcano poster”. 16:08 to 16:16.');
 });
+test('where a clock is chosen, a press says only that it was pressed', () => {
+  const claim = { id: 'c', deviceId: 'juniper-laptop', button: 'for-school' as const, from: july('15:08'), to: july('15:16'), pressedAt: july('15:08'), finishedAt: july('15:16'), words: 'volcano poster', page: null };
+  expect(claimLine(claim, 'Juniper', zone, true)).toBe('Juniper pressed “I still need this page”, and wrote “volcano poster”. 16:08 to 16:16.');
+  // Said afterwards, it is still the child's own word.
+  expect(claimLine({ ...claim, pressedAt: july('18:00') }, 'Juniper', zone, true)).toContain('Juniper said: for school');
+});

@@ -27,17 +27,18 @@ test('fun runs out: the page is told beforehand, then shut, and only fun', async
 });
 test('over a page nobody has judged, no words say that homework still works: it may be homework that was shut', async () => {
   const stop: Order = { id: 's', by: 'Alex', at: '2026-12-08T16:59:00Z', what: { kind: 'stop-fun', from: '2026-12-08T16:59:00Z', to: '2026-12-08T18:00:00Z' } };
-  for (const [saved, late] of [[{ used: leaving(0) }, 0], [{ orders: [stop] }, 0], [{}, 3 * 3600]] as [object, number][]) {
+  const [usedUp, ended] = ["Today's fun time is used up", 'Fun time has ended'];
+  for (const [saved, late, title] of [[{ used: leaving(0) }, 0, usedUp], [{ orders: [stop] }, 0, ended], [{}, 3 * 3600, ended]] as [object, number, string][]) {
     const laptop = new Laptop({ rules: [juniper], ...saved });
     laptop.time += late * 1000;
     const [unlisted, game] = [laptop.chrome.open(hamsters), laptop.chrome.open(cloudgame)];
     await laptop.boot();
     await laptop.pass(180); // what was open has its two minutes
-    expect(told(unlisted)?.cover).toMatchObject({ title: 'Fun time has ended', body: 'What you were doing is kept here.' });
+    expect(told(unlisted)?.cover).toMatchObject({ title, body: 'What you were doing is kept here.' });
     expect(told(game)?.cover).toMatchObject({ body: expect.stringContaining('Homework sites still work') });
     // Not opened at all, so nothing of it is kept.
     const view = viewOf({ data: laptop.saved } as State, laptop.time, decide, hamsters);
-    expect(view.cover).toMatchObject({ title: 'Fun time has ended', body: 'This site is not on a list yet.' });
+    expect(view.cover).toMatchObject({ title, body: 'That is why this page is not open. It is on no list yet.' });
   }
 });
 test('a paused little box behind homework is warned, shut and put away as fun ends', async () => {

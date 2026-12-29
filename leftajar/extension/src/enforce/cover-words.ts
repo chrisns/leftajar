@@ -5,8 +5,8 @@ import type { Cover } from './messages.ts';
 
 export type Why = WhyShut | 'fault' | 'not-joined';
 const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
-  'no-time-left': ["Today's fun time is used up", 'Homework sites still work, and never use fun time.', 'time'],
-  'fun-closed': ['Fun is closed now', 'Homework sites still work.', 'time'],
+  'no-time-left': ["Today's fun time is used up", 'That is why this page is closed. Homework sites still work, and never use fun time.', 'time'],
+  'fun-closed': ['Fun is closed now', 'That is why this page is closed. Homework sites still work.', 'time'],
   stopped: ['A grown-up has stopped fun for now', 'Homework sites still work. If you are not sure why, go and ask.', null],
   ask: ['This site needs a yes first', 'Nobody has said no. It is not on the list yet.', 'site'],
   closed: ['This site is closed', 'If you need it for school, or it looks like a mistake, you can ask.', 'site'],
@@ -16,7 +16,7 @@ const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
 };
 /** Fun has ended over a page nobody has judged. It may be homework, so there we never say that homework still works. */
 export const mayBeHomework = (why: Why, site: Verdict['site'] | null): boolean => site === 'either' && (why === 'no-time-left' || why === 'fun-closed' || why === 'stopped');
-export function coverFor(why: Why, buttons: Verdict['buttons'] = [], site: Verdict['site'] | null = null): Cover {
-  const [title, body, ask] = mayBeHomework(why, site) ? ['Fun time has ended', 'What you were doing is kept here.', said[why][2]] as const : said[why];
-  return { title, body, ask, buttons: [...buttons], fault: why === 'fault' };
+export function coverFor(why: Why, buttons: Verdict['buttons'] = [], site: Verdict['site'] | null = null, still = false): Cover {
+  const [title, body, ask] = mayBeHomework(why, site) ? [why === 'no-time-left' ? said[why][0] : 'Fun time has ended', (buttons.length > 0 && still ? 'Do you still need this page? ' : '') + 'What you were doing is kept here.', said[why][2]] as const : said[why];
+  return { title, body, ask, buttons: [...buttons], ...(still && { still }), fault: why === 'fault' };
 }

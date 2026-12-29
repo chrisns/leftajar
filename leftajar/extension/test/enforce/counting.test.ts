@@ -211,9 +211,9 @@ test('the buttons: free time first, then fun, and a video is claimed alone', asy
   const laptop = new Laptop();
   const tab = laptop.chrome.open(hamsters);
   await laptop.boot();
-  expect(told(tab)?.strip).toEqual({ time: '1 hr of fun left', buttons: ['for-school', 'finding-out'], claim: null });
+  expect(told(tab)?.strip).toEqual({ counts: 'fun', time: '1 hr of fun left', buttons: ['for-school', 'finding-out'], claim: null });
   await laptop.act({ what: 'press', button: 'finding-out' }, tab);
-  expect(told(tab)?.strip).toEqual({ time: '30 min free left', buttons: [], claim: { button: 'finding-out', words: null } });
+  expect(told(tab)?.strip).toEqual({ counts: 'free', time: '30 min free left', buttons: [], claim: { button: 'finding-out', words: null } });
   await laptop.pass(35 * 60);
   expect(laptop.counted).toEqual({ trust: 1800, fun: 300 });
   expect(laptop.saved.unsent.at(-1)?.claimId).toBe(laptop.saved.claims[0]?.claim.id);
@@ -308,4 +308,97 @@ test('"For school" speaks for the page it is on, never for a document or an unma
   await laptop.look();
   await laptop.pass(3 * 60);
   expect(last()).toEqual({ as: 'fun', claimId: null });
+});
+
+const chosen = { ...juniper, trustMinutes: 45, unlistedAfter: 'uses-fun' as const };
+const spent = (fun: number, trust: number) => [{ day: '2026-12-08', funSeconds: fun * 60, trustSeconds: trust * 60 }];
+test('the strip is on homework too, and says that nothing is being used', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(homework);
+  await laptop.boot();
+  expect(told(tab)?.strip).toEqual({ counts: 'homework', time: 'Not using fun time (1 hr left)', buttons: [], claim: null });
+  // With fun over for the day it promises no more of it.
+  const over = new Laptop({ rules: [juniper], used: leaving(0) });
+  const late = over.chrome.open(homework);
+  await over.boot();
+  expect(told(late)?.strip?.time).toBe('Not using fun time');
+});
+test('a game heard behind homework: the homework page says that something else is using fun time', async () => {
+  const laptop = new Laptop();
+  laptop.chrome.open(cloudgame).audible = true;
+  const tab = laptop.chrome.tab(homework);
+  await laptop.boot();
+  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: 'Something else open is using fun time: 1 hr left' });
+  laptop.chrome.close(laptop.chrome.tabs[0]!);
+  await laptop.look();
+  expect(told(tab)?.strip?.counts).toBe('homework');
+});
+test('a help site has no strip', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(help);
+  await laptop.boot();
+  expect(tab.page.heard).toEqual([]);
+});
+test('a site on no list: free minutes, then fun time, and the button only when it is needed', async () => {
+  const laptop = new Laptop({ rules: [chosen], used: spent(0, 43) });
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  expect(told(tab)?.strip).toEqual({ counts: 'free', time: '2 min free left, then it uses fun time', buttons: [], still: true, claim: null });
+  await laptop.pass(150);
+  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: '1 hr of fun left' });
+  await laptop.pass(10 * 60);
+  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: '50 min of fun left', buttons: [] });
+  await laptop.pass(47 * 60);
+  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', buttons: ['for-school'], still: true });
+  expect(said(tab)).toContain('About 10 min of fun left today. Find a place to stop. 50 min went on sites that are on no list. You can go and ask for that back.');
+});
+test('a site that the parents left free stays free, and says so', async () => {
+  const laptop = new Laptop({ rules: [{ ...chosen, unlistedAfter: 'stays-free' }], used: spent(0, 50) });
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  expect(told(tab)?.strip).toMatchObject({ counts: 'free', time: '2 hr until fun closes', buttons: [] });
+});
+test('fun has gone: one press opens that one site and costs nothing, and no other site', async () => {
+  const laptop = new Laptop({ rules: [chosen], used: spent(60, 45) });
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  expect(told(tab)?.cover).toMatchObject({ title: "Today's fun time is used up", body: 'Do you still need this page? What you were doing is kept here.', buttons: ['for-school'], still: true });
+  expect(await laptop.act({ what: 'press', button: 'for-school' }, tab)).toBe('Carrying on. Your grown-ups can see this.');
+  expect([told(tab)?.cover, told(tab)?.strip?.time]).toEqual([null, 'Not using fun time']);
+  // Home hears that it was pressed, and not on which site.
+  expect(laptop.saved.claims.map((c) => c.claim.page)).toEqual([null]);
+  laptop.chrome.go(tab, 'https://www.hamsters.example/food');
+  await laptop.look();
+  expect([tab.url, told(tab)?.cover]).toEqual(['https://www.hamsters.example/food', null]);
+  for (const shut of ['https://maps.example/', 'https://sub.hamsters.example/', cloudgame]) expect(laptop.chrome.routed(shut), shut).not.toBe(shut);
+  const other = laptop.chrome.tab(homework);
+  laptop.chrome.slip(other, 'https://maps.example/');
+  await laptop.look();
+  expect(told(other)?.cover).toMatchObject({ buttons: ['for-school'] });
+  await laptop.act({ what: 'press', button: 'for-school' }, other);
+  expect([told(tab)?.cover, told(other)?.cover]).toEqual([null, null]);
+  await laptop.pass(60);
+  expect(Object.keys(laptop.counted)).toEqual(['school']);
+  // Ten minutes away from the first ends it, while the second goes on.
+  await laptop.pass(11 * 60);
+  expect([told(tab)?.cover === null, told(other)?.cover === null]).toEqual([false, true]);
+});
+test('one press covers one YouTube video, and never a game on the same site', async () => {
+  const sites = [...chosen.sites.filter((s) => s.domain !== 'youtube.com'), { domain: 'youtube.com', path: null, kind: 'either' as const }, { domain: 'hamsters.example', path: '/races', kind: 'play' as const }];
+  const laptop = new Laptop({ rules: [{ ...chosen, sites }], used: spent(60, 45) });
+  const tab = laptop.chrome.open(video);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  expect(told(tab)?.cover).toBeNull();
+  laptop.chrome.slip(tab, 'https://www.youtube.com/watch?v=next');
+  await laptop.look();
+  expect(told(tab)?.cover).toMatchObject({ buttons: ['for-school'] });
+  const site = laptop.chrome.tab(homework);
+  laptop.chrome.slip(site, hamsters);
+  await laptop.look();
+  await laptop.act({ what: 'press', button: 'for-school' }, site);
+  expect(laptop.chrome.routed('https://hamsters.example/races')).not.toBe('https://hamsters.example/races');
+  laptop.chrome.slip(site, 'https://hamsters.example/races');
+  await laptop.look();
+  expect(told(site)?.cover).not.toBeNull();
 });
