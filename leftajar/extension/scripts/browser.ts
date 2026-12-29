@@ -486,7 +486,7 @@ try {
     // ---- The child's page ----
     const mine = await context.newPage();
     const errors: string[] = [];
-    mine.on('pageerror', (e) => { errors.push(e.message); }).on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    mine.on('pageerror', (e) => { errors.push(e.message); }).on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/api/myNotes')) errors.push(m.text() + ' ' + new URL(m.location().url || 'about:blank').pathname); }); // this home is from before 0.2, and has none
     await mine.setViewportSize({ width: 1100, height: 900 });
     await mine.goto(home + 'day.html');
     await check('the child sees their day: pictures, gaps and the notice', async () => {
