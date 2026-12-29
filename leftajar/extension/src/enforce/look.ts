@@ -31,7 +31,7 @@ export async function look(judge: Judge): Promise<Seen> {
     chrome.storage.session.get('windowOrder').then((s) => (s['windowOrder'] ?? []) as number[]),
   ]);
   const front = new Map(tabs.filter((t) => t.active).map((t) => [t.windowId, t]));
-  const open = await Promise.all(tabs.map((tab) => inside(tab, judge, front.get(tab.windowId))));
+  const open = await Promise.all(tabs.map((tab) => inside(tab, judge, front.get(tab.windowId), state === 'idle')));
   const seen = open.filter((t) => t !== null);
   // A page says it is hidden when it is on another desk or wholly covered.
   const placed = windows.flatMap((w): Placed[] => {
@@ -61,7 +61,7 @@ export async function judgedAs(id: number, shown: string, judge: Judge): Promise
 }
 
 /** null for a tab with no address yet. It is judged when it has one. */
-async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab | undefined): Promise<(Omit<OpenTab, 'showing'> & { inFront: boolean; hidden: boolean; moving: boolean }) | null> {
+async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab | undefined, idle: boolean): Promise<(Omit<OpenTab, 'showing'> & { inFront: boolean; hidden: boolean; moving: boolean }) | null> {
   const { id, url: shown } = tab;
   if (id === undefined || !shown) return null;
   // Split view puts two tabs side by side in one window.
@@ -73,7 +73,9 @@ async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab
   // Looked into only where it can matter: what shows or sounds, and any page that costs time, which may have a video floating.
   const verdict = judgeTab(judge, { shown, url });
   const worth = !discarded && !isHelpSite(url) && (readAddress(url).kind === 'web' || isBlank(shown) || elsewhere !== null) && (inFront || audible || verdict.deadline !== null || verdict.uses !== null);
-  const frames = worth ? await inFrames(id, lookInside) : null;
+  // Searching a whole page is slow on a big one. It only finds a moving video, which only matters on a page in front with nobody
+  // touching the laptop, and not when it can be heard anyway.
+  const frames = worth ? await inFrames(id, lookInside, idle && inFront && !audible) : null;
   const main = frames?.find((f) => f.frameId === 0)?.result;
   return {
     id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
@@ -104,8 +106,8 @@ export const addressesIn = async (tabId: number): Promise<string[] | null> => (a
 const framed = async (tabId: number): Promise<string[]> => (await addressesIn(tabId) ?? []).filter((url) => readAddress(url).kind === 'web');
 
 /** Runs in every frame of a tab, but never in a help site's or in anything framed in one. */
-export async function inFrames<T>(tabId: number, func: () => T): Promise<chrome.scripting.InjectionResult<Awaited<T>>[] | null> {
-  const run = (target: { allFrames: true } | { frameIds: number[] }) => within(chrome.scripting.executeScript({ target: { tabId, ...target }, func, injectImmediately: true }), patienceMs);
+export async function inFrames<T, A extends unknown[]>(tabId: number, func: (...args: A) => T, ...args: A): Promise<chrome.scripting.InjectionResult<Awaited<T>>[] | null> {
+  const run = (target: { allFrames: true } | { frameIds: number[] }) => within(chrome.scripting.executeScript({ target: { tabId, ...target }, func, args, injectImmediately: true }), patienceMs);
   const frames = await framesOf(tabId);
   if (frames && !frames.some((f) => isHelpSite(f.url))) return run({ allFrames: true });
   const isPrivate = (f: { url: string; parentFrameId: number }): boolean => isHelpSite(f.url) || (frames ?? []).some((outer) => outer.frameId === f.parentFrameId && isPrivate(outer));
@@ -125,20 +127,22 @@ export function whoOpenedThis(): string {
 }
 
 /** Runs inside the page, in each frame, on its own. "Playing" means what it does in ../page.ts. */
-function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean } {
+/** deep: look for a video in every part of the page with its own root. */
+function lookInside(deep: boolean): { hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean } {
+  let touched = false;
+  // A page may be forbidden to ask, and then it throws.
+  try { touched = navigator.getGamepads().some((pad) => pad !== null && performance.now() - pad.timestamp < 120_000); } catch { /* no controller here */ }
   let playing = false;
   const roots: (Document | ShadowRoot)[] = [document];
   for (const root of roots) { // grows as shadow roots are found
     // A silent loop is decoration, not something being watched.
     for (const video of root.querySelectorAll('video')) playing ||= !video.paused && !video.ended && video.readyState > 2 && !(video.muted && video.loop);
+    if (!deep || playing || touched) break; // the answer is known
     for (const element of root.querySelectorAll('*')) {
       const inner = element instanceof HTMLElement ? chrome.dom.openOrClosedShadowRoot(element) : null;
       if (inner) roots.push(inner);
     }
   }
-  let touched = false;
-  // A page may be forbidden to ask, and then it throws.
-  try { touched = navigator.getGamepads().some((pad) => pad !== null && performance.now() - pad.timestamp < 120_000); } catch { /* no controller here */ }
   // A moving video in a little box counts with nobody there, like a film. If it is inside a part of the page with its own
   // root, the page names only the part, so we go in after it.
   let small = document.pictureInPictureElement;

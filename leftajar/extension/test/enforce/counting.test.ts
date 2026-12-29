@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, told, video } from './laptop.ts';
 
 const left = { width: 683 };
@@ -401,4 +401,44 @@ test('one press covers one YouTube video, and never a game on the same site', as
   laptop.chrome.slip(site, 'https://hamsters.example/races');
   await laptop.look();
   expect(told(site)?.cover).not.toBeNull();
+});
+test('a whole page is searched for a hidden video only in front, silent, and with nobody touching the laptop', async () => {
+  const laptop = new Laptop();
+  const { chrome } = laptop;
+  const behind = chrome.open(video);
+  const inFront = chrome.tab(cloudgame);
+  const moving = { paused: false, ended: false, readyState: 4, muted: true, loop: false };
+  let plain: object[] = [];
+  let asked: number[] = [];
+  let searched: number[] = [];
+  // The stand-in Chrome only repeats what it is told about a page, so here the extension's own lookInside runs, against a page
+  // with one element, and a silent video moving in the closed part of it.
+  class Part {}
+  Object.assign(chrome.api, { dom: { openOrClosedShadowRoot: () => ({ querySelectorAll: (what: string) => (what === 'video' ? [moving] : []) }) } });
+  const { executeScript } = chrome.api.scripting;
+  chrome.api.scripting.executeScript = async (what) => {
+    if (what.func?.name !== 'lookInside') return executeScript(what);
+    const { func, args = [], target: { tabId } } = what as unknown as { func: (...args: unknown[]) => never; args?: unknown[]; target: { tabId: number } };
+    asked.push(tabId);
+    vi.stubGlobal('HTMLElement', Part);
+    vi.stubGlobal('document', { visibilityState: tabId === inFront.id ? 'visible' : 'hidden', pictureInPictureElement: null, querySelectorAll: (which: string) => {
+      if (which === 'video') return plain;
+      searched.push(tabId);
+      return [new Part()];
+    } });
+    try { return [{ frameId: 0, result: func(...args) }]; } finally { vi.stubGlobal('document', undefined); }
+  };
+  const tenMinutes = async () => { asked = []; searched = []; await laptop.pass(600); return [new Set(asked), new Set(searched), laptop.counted]; };
+  const both = new Set([behind.id, inFront.id]);
+  await laptop.boot();
+  expect(await tenMinutes()).toEqual([both, new Set(), { fun: 600 }]);
+  chrome.idle = 'idle';
+  await laptop.look();
+  expect(await tenMinutes()).toEqual([both, new Set([inFront.id]), { fun: 1200 }]);
+  // The answer is known without searching.
+  plain = [moving];
+  expect(await tenMinutes()).toEqual([both, new Set(), { fun: 1800 }]);
+  plain = [];
+  inFront.audible = true;
+  expect(await tenMinutes()).toEqual([both, new Set(), { fun: 2400 }]);
 });

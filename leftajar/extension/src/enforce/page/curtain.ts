@@ -3,6 +3,8 @@ import { box, button, el, hardened, ourNotes, statusLine, wordsOn } from './box.
 import type { Typed } from './typed.ts';
 
 const name = 'leftajar-cover';
+/** Three seconds of putting it back is an argument with the page. */
+const mostMisses = 12;
 /** Keys, taps and wheels that must not reach a page behind the curtain. A controller cannot be stopped: that is why games are left. */
 const touches = ['keydown', 'keyup', 'keypress', 'beforeinput', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'touchstart', 'touchend', 'wheel', 'paste', 'drop'];
 
@@ -12,11 +14,16 @@ export class Curtain {
   /** A modal dialog of ours holding the box: the page's own dialog would otherwise keep the child from pressing our buttons. */
   #made: { frame: HTMLDialogElement; style: string; host: HTMLElement } | null = null;
   #madeInert = false;
+  /** Looks in a row, a quarter of a second apart, that found it gone or covered. */
+  #misses = 0;
   readonly #typed: Typed;
   readonly #act: (what: Act) => Promise<string>;
-  constructor(typed: Typed, act: (what: Act) => Promise<string>, signal: AbortSignal) {
+  readonly #lost: () => void;
+  /** lost: the page will not let it stay. */
+  constructor(typed: Typed, act: (what: Act) => Promise<string>, lost: () => void, signal: AbortSignal) {
     this.#typed = typed;
     this.#act = act;
+    this.#lost = lost;
     for (const type of touches) addEventListener(type, (event) => {
       if (!this.#cover || (this.#made && event.composedPath().includes(this.#made.host))) return;
       event.stopImmediatePropagation();
@@ -50,7 +57,7 @@ export class Curtain {
     card.setAttribute('aria-label', cover.title);
     const status = statusLine();
     const words = this.#typed.words();
-    card.append(el('h1', cover.title, 'font-size:1.8rem;line-height:1.2;margin:0 0 .6rem'), el('p', cover.body, 'margin:.4rem 0'), el('p', 'This page is still here underneath, just as you left it.', 'margin:.4rem 0'));
+    card.append(el('h1', cover.title, 'font-size:1.8rem;line-height:1.2;margin:0 0 .6rem'), el('p', cover.body, 'margin:.4rem 0'), ...(cover.opens ? [el('p', `It opens again at ${cover.opens}.`, 'margin:.4rem 0;font-weight:600')] : []), el('p', 'This page is still here underneath, just as you left it.', 'margin:.4rem 0'));
     for (const b of cover.buttons) card.append(button(wordsOn(b, cover.still), () => this.#act({ what: 'press', button: b }), status));
     if (cover.ask) { const what = cover.ask; card.append(button(what === 'time' ? 'Ask for 15 more minutes' : 'Ask for this site', () => this.#act({ what: 'ask', for: what, words: null }), status)); }
     card.append(status);
@@ -65,10 +72,12 @@ export class Curtain {
     root.append(card);
     this.#raise();
   }
+  get up(): boolean { return this.#cover !== null; }
   lift(): void {
     if (this.#madeInert && document.body) document.body.inert = false;
     this.#madeInert = false;
     this.#cover = null;
+    this.#misses = 0;
     this.#remove();
   }
 
@@ -91,7 +100,9 @@ export class Curtain {
   }
   #mend(): void {
     this.#hold();
-    if (this.#whole()) return;
+    if (this.#whole()) { this.#misses = 0; return; }
+    // In a hidden or tiny window nothing can be told, so nothing is counted.
+    if (document.visibilityState === 'visible' && innerWidth > 0 && innerHeight > 0 && (this.#misses += 1) >= mostMisses) { this.#misses = 0; this.#lost(); }
     // Tampered with: made again from nothing. Otherwise only something above it.
     const { frame, host, style } = this.#made ?? {};
     if (this.#cover && (!frame || frame.style.cssText + host!.style.cssText !== style)) this.draw(this.#cover); else this.#raise();

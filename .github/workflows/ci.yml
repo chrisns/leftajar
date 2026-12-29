@@ -73,7 +73,7 @@ jobs:
             run: node proof/scripts/all.ts parent/test/browser.ts parent/test/with-server.ts extension/scripts/known-page.ts
             browser: true
           - name: Time limits, in the extension
-            run: node proof/scripts/all.ts extension/scripts/enforce-browser.ts extension/scripts/mended-browser.ts
+            run: node proof/scripts/all.ts extension/scripts/enforce-browser.ts extension/scripts/mended-browser.ts extension/scripts/resist-browser.ts
             browser: true
           - name: Time limits, on the parent page
             run: node proof/scripts/all.ts parent/test/control-browser.ts parent/test/mended-browser.ts

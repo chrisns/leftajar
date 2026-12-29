@@ -1,8 +1,9 @@
 import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
-import { usedNow } from '@leftajar/rules';
+import { opensAt, usedNow } from '@leftajar/rules';
 import { asYouTube, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
 import type { Claimed, State } from './state.ts';
 import type { Why } from './cover-words.ts';
+import { whenAt } from './words.ts';
 
 export type Judged = Omit<Verdict, 'shut'> & { shut: Why | null; /** Asked with this. null when nobody was asked. */ question: Question | null; claim: Claimed | null };
 export type Judge = {
@@ -13,6 +14,8 @@ export type Judge = {
   sites: readonly SiteRule[];
   /** pressed: may what the child said with a button count here? See judgeTab() in look.ts. */
   of: (url: string, pressed?: boolean) => Judged;
+  /** When a shut page opens by itself, in words. null: it does not, or we cannot say. */
+  opens: (judged: Judged) => string | null;
   /** A parent opened it as homework these last days, so it may hold a child's work, whatever the list calls it. */
   heldWork: (url: string) => boolean;
 };
@@ -53,6 +56,13 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
   return {
     rules, broken: state.broken || unjoined, sites,
     heldWork: (url) => data.work.some((site) => covers(site, url)),
+    opens({ shut, question }) {
+      // Tomorrow never comes for a site that is closed.
+      if (!shut || !question || shut === 'closed' || shut === 'ask') return null;
+      // Without the button: it ends by itself long before the page opens again.
+      const then = opensAt({ ...question, claim: null }, data.rules);
+      return then && whenAt(then, at, question.rules?.timeZone ?? 'Europe/London');
+    },
     of(address, pressed = true) {
       const url = asYouTube(destination(address));
       // First, whatever the rules say and whether or not they work.

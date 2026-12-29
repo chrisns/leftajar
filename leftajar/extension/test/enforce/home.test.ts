@@ -127,7 +127,7 @@ test('a yes to a site is one note, also when it is opened for good', async () =>
     await laptop.pass(60);
     heard.push(said(tab));
   }
-  expect(heard).toEqual([['Alex opened hamsters.example until 20:00.'], ['Alex said yes.']]);
+  expect(heard).toEqual([['Alex opened hamsters.example until 20:00.'], ['badgers.example: Alex said yes.']]);
 });
 test("yesterday's answer about time is not said today", async () => {
   const { laptop, home, alex, control } = await joined();
@@ -170,8 +170,8 @@ test('a yes about time is not said the next day; a yes about a site is', async (
   await laptop.sleep(24 * 60);
   await laptop.pass(60);
   const news = laptop.saved.news.map((n) => n.text);
-  expect(news).toContain('Alex said yes. site');
-  expect(news).not.toContain('Alex said yes. time');
+  expect(news).toContainEqual(expect.stringContaining(': Alex said yes. site'));
+  expect(news).not.toContainEqual(expect.stringContaining('Alex said yes. time'));
 });
 test('what was said about homework reaches home, and grows there', async () => {
   const { laptop, alex, place } = await joined();
@@ -415,6 +415,55 @@ test('a yes that comes after the ask has lapsed is still said, and shown', async
   expect(await myAnswers()).toEqual([nobody]);
   await alex('answerAsk', { askId: 'monday', says: 'yes', note: 'Sorry, I was out', minutes: 15, open: null });
   await laptop.pass(60);
-  expect(said(tab)).toContain('Alex said yes. Sorry, I was out');
+  expect(said(tab)).toContainEqual(expect.stringContaining(': Alex said yes. Sorry, I was out'));
   expect(await myAnswers()).toEqual(['Alex said yes. Sorry, I was out']);
+});
+test('an answer waits on the page for a child who has gone to look for somebody, but not over a film', async () => {
+  const { laptop, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  const waits: unknown[] = [];
+  for (const [idle, playing] of [['active', false], ['idle', false], ['idle', true], ['locked', true]] as const) {
+    laptop.chrome.idle = idle;
+    tab.page.playing = playing;
+    await laptop.act({ what: 'ask', for: 'time', words: null }, tab);
+    const { ask } = (await control()).asks.find((a) => a.answer === null)!;
+    await alex('answerAsk', { askId: ask.id, says: 'no', note: 'Tea is ready', minutes: null, open: null });
+    await laptop.pass(60);
+    waits.push(tab.page.heard.flatMap((h) => h.say ?? []).find((s) => s.id === 'ask-' + ask.id)?.wait);
+  }
+  expect(waits).toEqual([undefined, true, undefined, true]);
+});
+test('minutes given and a site opened are waited for too, and news of what was taken is not', async () => {
+  const { laptop, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  laptop.chrome.idle = 'idle';
+  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 15 } });
+  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 30, forMinutes: 30 } });
+  await laptop.pass(60);
+  const heard = tab.page.heard.flatMap((h) => h.say ?? []);
+  expect(['order-give', 'order-stop'].map((id) => heard.find((s) => s.id === id)?.wait)).toEqual([true, undefined]);
+});
+test('a gift taken back is said once; a stop taken back, and a gift whose day is over, say nothing', async () => {
+  const { laptop, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  const lines = (): string[] => laptop.saved.news.map((n) => n.text).filter((t) => t.includes('taken back'));
+  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 15 } });
+  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } });
+  await laptop.pass(60);
+  await alex('takeBack', { childId: 'child-1', orderId: 'stop' });
+  await laptop.pass(60);
+  expect(lines()).toEqual([]);
+  await alex('takeBack', { childId: 'child-1', orderId: 'give' });
+  await laptop.pass(120);
+  const line = '15 minutes of fun you were given have been taken back. Go and ask why.';
+  expect(lines()).toEqual([line]);
+  expect(said(tab).filter((t) => t === line)).toEqual([line]);
+  // The next day the line goes, and yesterday's gift leaving is not a taking back.
+  await alex('press', { childId: 'child-1', id: 'second', press: { kind: 'give', minutes: 20 } });
 });

@@ -19,7 +19,7 @@
     "test": "vitest run",
     "typecheck": "node scripts/typecheck.mjs",
     "check": "npm run typecheck && npm test",
-    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" \"extension/scripts/browser.ts --part offline\" \"extension/scripts/browser.ts --part boxes\" extension/scripts/known-page.ts extension/scripts/enforce-browser.ts extension/scripts/mended-browser.ts parent/test/browser.ts parent/test/control-browser.ts parent/test/mended-browser.ts parent/test/with-server.ts",
+    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" \"extension/scripts/browser.ts --part offline\" \"extension/scripts/browser.ts --part boxes\" extension/scripts/known-page.ts extension/scripts/enforce-browser.ts extension/scripts/mended-browser.ts extension/scripts/resist-browser.ts parent/test/browser.ts parent/test/control-browser.ts parent/test/mended-browser.ts parent/test/with-server.ts",
     "evening": "node proof/scripts/evening.ts",
     "whole": "node proof/scripts/all.ts --together",
     "prove": "npm run check && npm run whole"

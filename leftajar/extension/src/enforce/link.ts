@@ -2,7 +2,7 @@ import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output 
 import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
 import { plain } from './small.ts';
 import type { Data, State } from './state.ts';
-import { news } from './words.ts';
+import { answered as answerWords, asked as askedFor, news } from './words.ts';
 
 export type Line = { call: Call; deviceId: string };
 type Tools = {
@@ -153,7 +153,7 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: s
       if (isTime && playDay(answer.at, zone) !== playDay(iso(serverNow), zone)) continue;
       // The minutes or the site came in the same moment, and that line has the name in it. A site opened for good has no such line.
       if (answer.says === 'yes' && !answer.note && (isTime || reply.orders.some((o) => o.what?.kind === 'open-site' && o.by === answer.by && Math.abs(Date.parse(o.at ?? '') - Date.parse(answer.at)) < 2000))) continue;
-      addNews(data, 'ask-' + answer.askId, serverNow, `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.` + (answer.note ? ' ' + answer.note : ''));
+      addNews(data, 'ask-' + answer.askId, serverNow, `${askedFor(asked.ask)}: ${answerWords(answer)}`);
     }
     return reply.rulesVersion > said.rulesVersion && !(reply.rulesVersion === data.refusedVersion && data.refusedBy === ourVersion());
   });
@@ -183,11 +183,16 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
     data.toAnswer.push({ id: order.id, at, result: order.what ? 'done' : 'cannot' });
     if (order.what) addNews(data, 'order-' + order.id, Date.parse(at), news(order as Order, at, zone));
   }
+  // A promise must not disappear without a word. The laptop is not told who took it back.
+  const sent = new Set(orders.map((o) => o.id));
+  for (const { id, what } of data.orders) {
+    if (what.kind === 'give' && !sent.has(id) && what.day === playDay(at, zone)) addNews(data, 'back-' + id, Date.parse(at), `${what.minutes} minutes of fun you were given have been taken back. Go and ask why.`);
+  }
   data.orders = orders.filter((o) => o.what) as Order[];
   const now = new Set(orders.map((o) => o.id));
   data.answered = data.answered.filter((id) => now.has(id));
   // Taken back or over: no longer true, so no longer shown.
-  data.news = data.news.filter((n) => !n.id.startsWith('order-') || now.has(n.id.slice(6)));
+  data.news = data.news.filter((n) => (n.id.startsWith('back-') ? playDay(iso(n.at), zone) === playDay(at, zone) : !n.id.startsWith('order-') || now.has(n.id.slice(6))));
 }
 
 async function fetchRules(tools: Tools, line: Line, version: number): Promise<void> {

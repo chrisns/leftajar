@@ -2,7 +2,7 @@ import { Ask, Claim, destination, isHelpSite, readAddress, reportableUrl, type D
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, elsewhere, isAtHome } from './address.ts';
-import { deliver, forPage, unlistedToday, type Told } from './deliver.ts';
+import { deliver, forPage, notOpenPage, unlistedToday, type Told } from './deliver.ts';
 import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
 import { askTheTime, sendAsks, sendClaims, talk, type Line } from './link.ts';
 import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
@@ -127,7 +127,8 @@ export function startEnforcing(deps: Deps): Enforcer {
 
     const wrong = await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => 'Chrome would not take the list of sites: ' + plain(error));
     if (wrong !== null) data.trouble = wrong;
-    const say = judge.rules ? warnings(s, judge, seen, judged, now) : new Map<number, Say[]>();
+    const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
+    const say = judge.rules ? warnings(s, judge, seen, judged, now, nobody) : new Map<number, Say[]>();
     const orders = new Map(seen.tabs.map((tab) => {
       const j = judged.get(tab.id)!;
       const until = noticeFor(data, tab, j, now, passed);
@@ -172,7 +173,13 @@ export function startEnforcing(deps: Deps): Enforcer {
     if (key !== front.key) front = { key, since: now };
   }
 
-  function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number): Map<number, Say[]> {
+  /** Fifteen seconds is the least Chrome will measure. It calls a film or a controller idle, and we do not. */
+  async function somebodyThere(seen: Seen): Promise<boolean> {
+    const hands = await chrome.idle.queryState(15);
+    return hands === 'active' || (hands === 'idle' && seen.tabs.some((t) => t.showing && t.busy));
+  }
+  /** nobody: what the child is waiting for stays on the page until somebody moves. */
+  function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number, nobody: boolean): Map<number, Say[]> {
     const showing = seen.tabs.filter((t) => (t.showing || t.busy || t.boxed) && !judged.get(t.id)!.shut);
     const say = new Map<number, Say[]>();
     // Homework, searching and the like have no deadline. What does not touch them waits for another page.
@@ -192,7 +199,7 @@ export function startEnforcing(deps: Deps): Enforcer {
       if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened, unlistedToday(soonest.question)) }]);
     }
     // On a covered page as well: "15 more minutes" is good news there.
-    for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text }) => ({ id, text }))]);
+    for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text, overHomework }) => ({ id, text, ...(nobody && overHomework && { wait: true }) }))]);
     return say;
   }
 
@@ -311,6 +318,13 @@ export function startEnforcing(deps: Deps): Enforcer {
     const kept = grace?.tab === tab.id && grace?.url === url && now < grace.until ? grace.until : null;
     return forPage(judge, { shown, url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept, charged);
   }
+  /** A page can refuse to go when its own window is told to, and cannot refuse Chrome. Judged by where it is now: it may have moved on while we waited our turn, to a help site at that. */
+  async function leave(s: State, id: number): Promise<null> {
+    const tab = await chrome.tabs.get(id).catch(() => null);
+    const order = tab?.url ? await greet(s, { ...tab, id }, tab.url) : null;
+    if (order?.cover) await chrome.tabs.update(id, { url: notOpenPage((order.inside ?? tab!.url!).slice(0, 100_000)) });
+    return null;
+  }
   async function fromPage(message: FromPage, sender: chrome.runtime.MessageSender): Promise<unknown> {
     const tab = sender.tab?.id === undefined ? null : { ...sender.tab, id: sender.tab.id };
     // Moves inside a page change the tab's address and not the sender's. A blank tab written into speaks with the address of whoever wrote it.
@@ -318,6 +332,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     if (!tab || !url) return null;
     switch (message.do.what) {
       case 'hello': { pagesTold.delete(tab.id); const order = await queue((s) => greet(s, tab, url)); lookSoon(); return order; }
+      case 'leave': return queue((s) => leave(s, tab.id));
       case 'here': { pagesTold.delete(tab.id); lookSoon(); talkIfQuiet(); return queue((s) => greet(s, tab, url)); }
       default: { const act_ = message.do; pagesTold.delete(tab.id); return queue((s) => act(s, url, tab.title ?? '', act_, tab.id)); }
     }

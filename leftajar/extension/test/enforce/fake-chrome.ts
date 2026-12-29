@@ -17,7 +17,7 @@ export type FakePage = {
   /** The address of each frame a script of ours was sent into. */
   entered: string[];
   /** Everything our worker told it. */
-  heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { counts?: string; time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
+  heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string; wait?: boolean }[]; strip?: { counts?: string; time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
 };
 export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; autoDiscardable: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
 type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
@@ -43,6 +43,7 @@ class Area {
   writes = 0;
   get = async (key: string | null): Promise<Record<string, unknown>> => copy(key === null ? this.kept : key in this.kept ? { [key]: this.kept[key] } : {});
   set = async (values: Record<string, unknown>): Promise<void> => { this.writes += 1; Object.assign(this.kept, copy(values)); };
+  remove = async (key: string): Promise<void> => { delete this.kept[key]; };
 }
 
 export class FakeChrome {

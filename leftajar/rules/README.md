@@ -29,6 +29,7 @@ Is this page open, what does a second cost, when must it stop. Pure: no clock, s
 - **An order for a site is laid over the list.** The closest fit wins, so opening youtube.com leaves /shorts shut. It never turns homework into play.
 - **fun-until also keeps the laptop open**, so homework is never more shut than fun. Of several, the newest replaces the others, even if it is shorter. It moves only the closing time: pressed in the morning, fun and the laptop still open at their usual times.
 - **Stops and later closings end at 04:00**, whatever they say.
+- **With `unlistedAfter` set, there is one clock for sites on no list**: the free minutes, then fun time or nothing. The buttons are then one, "I still need this page", which matters only once fun is over. Unset, the two buttons work as below.
 - **Just finding out keeps fun's hours and stops.** For school does not, while it is free.
 - **With `uses-fun`, a For school page has a deadline from the start:** its trust time, then fun.
 - **Laptop hours that never open are ignored**, or they would shut homework all day.

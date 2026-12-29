@@ -12,7 +12,7 @@ const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
   closed: ['This site is closed', 'If you need it for school, or it looks like a mistake, you can ask.', 'site'],
   'laptop-closed': ['The laptop is closed for the night', 'What you were doing is kept here.', null],
   'not-joined': ['This laptop is not set up yet', 'Google Docs and Classroom still open. Ask a grown-up to join this laptop.', null],
-  fault: ['Leftajar has gone wrong', 'It is not your fault. Homework sites still work. Please tell a grown-up, and try turning the laptop off and on.', null],
+  fault: ['Leftajar has gone wrong', 'It is not your fault. Homework on the list still works. Please tell a grown-up. If the laptop is nearly full, make room before turning it off.', null],
 };
 /** Fun has ended over a page nobody has judged. It may be homework, so there we never say that homework still works. */
 export const mayBeHomework = (why: Why, site: Verdict['site'] | null): boolean => site === 'either' && (why === 'no-time-left' || why === 'fun-closed' || why === 'stopped');

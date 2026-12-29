@@ -1,6 +1,7 @@
 import { Ask, AskAnswer, Claim, Counted, Id, Instant, Order, OrderAnswer, readable, Rules, SiteRule, Used } from '@leftajar/contract';
 import type { Clock, Note, Told } from '@leftajar/rules';
 import * as z from 'zod';
+import { plain } from './small.ts';
 
 z.config({ jitless: true });
 
@@ -50,6 +51,8 @@ const Shape = z.object({
 });
 export type Data = Omit<z.infer<typeof Shape>, 'told'> & { clock: Clock | null; notes: Note[]; told: Told | null };
 const prefix = 'enforce.';
+/** In session storage, which is memory: what the disk had no room for. It outlives the worker, and goes when Chrome or the extension restarts. */
+const unsaved = prefix + 'unsaved';
 type Raw = Record<string, unknown>;
 
 async function stored(): Promise<Raw> {
@@ -65,25 +68,40 @@ export class State {
   broken: boolean;
   /** What could still be read of the family's list, so homework stays open meanwhile. */
   salvaged: SiteRule[];
+  /** What the disk holds, and never what it refused, or that would not be tried again. */
   #written: Raw;
-  private constructor(raw: Raw) {
+  /** Session storage holds something that the disk does not. */
+  #owed: boolean;
+  private constructor(disk: Raw, owed: Raw | undefined) {
+    const raw = { ...disk, ...owed };
     this.data = parse(raw);
     const held = Array.isArray(raw['rules']) ? raw['rules'] as unknown[] : raw['rules'] === undefined ? [] : [raw['rules']];
     this.broken = held.length > 0 && this.data.rules.length < held.length;
     this.salvaged = this.broken ? held.flatMap((r) => list(SiteRule).parse((r as Raw | null)?.['sites'])) : [];
     // Half of them is worse than none: the other half may be the newer.
     if (this.broken) this.data.rules = [];
-    this.#written = raw;
+    this.#written = disk;
+    this.#owed = owed !== undefined;
   }
-  static load = async (): Promise<State> => new State(await stored());
+  static load = async (): Promise<State> => new State(await stored(), (await chrome.storage.session.get(unsaved))[unsaved] as Raw | undefined);
 
-  /** All that changed, in one write: minutes are never gone from one place before they are in the other. */
+  /**
+   * All that changed, in one write: minutes are never gone from one place before they are in the other.
+   * A full disk must not stop the counting, a parent's "stop" or a page for homework, so then it is kept in memory until there is room.
+   */
   async save(): Promise<void> {
     const changed = Object.entries(this.data).filter(([key, value]) => !(key === 'rules' && this.broken) && JSON.stringify(value) !== JSON.stringify(this.#written[key]));
-    if (changed.length === 0) return;
+    if (changed.length === 0 && !this.#owed) return;
     const copy = structuredClone(Object.fromEntries(changed)) as Raw;
-    await chrome.storage.local.set(Object.fromEntries(Object.entries(copy).map(([key, value]) => [prefix + key, value])));
+    try { await chrome.storage.local.set(Object.fromEntries(Object.entries(copy).map(([key, value]) => [prefix + key, value]))); } catch (error) {
+      this.data.trouble = 'The limits could not be saved. The laptop may be full: ' + plain(error);
+      await chrome.storage.session.set({ [unsaved]: copy });
+      this.#owed = true;
+      return;
+    }
     this.#written = { ...this.#written, ...copy };
+    if (this.#owed) await chrome.storage.session.remove(unsaved);
+    this.#owed = false;
   }
   believe(rules: Rules[]): void { this.data.rules = rules; this.broken = false; this.salvaged = []; }
   /** Another child's laptop now. Nothing of the last one's may be shown, obeyed or sent. The time is nobody's, so it stays. */

@@ -2,6 +2,17 @@ import type { Act, Counts, Say, Strip } from '../messages.ts';
 import { box, button, buttonWords, el, ourNotes, statusLine, wordsOn } from './box.ts';
 
 const noteMs = 12_000;
+const signsOfLife = ['pointermove', 'pointerdown', 'keydown', 'wheel'];
+/** Notes nobody was there to read. */
+const waiting = new Set<() => void>();
+/** Called before the curtain is made: on a covered page it keeps keys and taps from every listener that comes after its own. */
+export function watchForSomebody(signal: AbortSignal): void {
+  for (const type of signsOfLife) addEventListener(type, (event) => {
+    if (!event.isTrusted) return;
+    for (const moved of waiting) moved();
+    waiting.clear();
+  }, { capture: true, passive: true, signal });
+}
 /** The word and the colour say the same thing, so nobody needs to see the colour. */
 const kinds: Record<Counts, [word: string, colour: string]> = { fun: ['Fun time', '#a3400d'], free: ['Free time', '#1d4f91'], homework: ['Homework', '#1f6f63'], nothing: ['Not fun time', '#1f6f63'] };
 /** The small strip with what this time counts as, the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
@@ -29,7 +40,7 @@ export class Corner {
   }
 
   /** Each once. Takes no keys, taps or focus, so a game carries on under it. */
-  say({ id, text }: Say): void {
+  say({ id, text, wait }: Say): void {
     if (this.#said.has(id) || !text) return;
     this.#said.add(id);
     const { host, root } = box('leftajar-note', `inset:${1 + this.#notes.size * 5}rem auto auto 50%;transform:translateX(-50%);max-width:34rem;padding:.8rem 1.4rem;border-radius:.8rem;background:#1f2933;color:#fff;font-size:22px;pointer-events:none;box-shadow:0 2px 12px #0008`);
@@ -40,7 +51,8 @@ export class Corner {
     document.documentElement.append(host);
     host.showPopover();
     this.#notes.set(id, host);
-    setTimeout(() => { host.remove(); this.#notes.delete(id); }, noteMs);
+    const go = (): void => { setTimeout(() => { host.remove(); this.#notes.delete(id); }, noteMs); };
+    if (wait) waiting.add(go); else go();
   }
   /** More time brings a warning back: these are still to come. */
   forget(ids: readonly string[]): void { for (const id of ids) this.#said.delete(id); }

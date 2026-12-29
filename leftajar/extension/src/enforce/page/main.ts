@@ -5,7 +5,7 @@ import { notOpen } from '../network-name.ts';
 import { isOddPath } from '../odd.ts';
 import { keepToOurselves } from './box.ts';
 import { Curtain } from './curtain.ts';
-import { Corner } from './corner.ts';
+import { Corner, watchForSomebody } from './corner.ts';
 import { Typed } from './typed.ts';
 
 // Runs in every web page, before the page does. It reads nothing but whether a box somebody typed in still holds words, and
@@ -35,9 +35,13 @@ function start(typed: Typed, seenOpen: boolean): Copy {
     chrome.runtime.sendMessage<FromPage, Reply | undefined>({ kind: 'leftajar-page', do: what }).then((r) => { if (!r) throw new Error('No answer'); if (!r.ok) throw new Error(r.message); return r.value; }),
     new Promise<never>((_, fail) => { setTimeout(() => { fail(new Error('Leftajar did not answer. Try again in a moment.')); }, ms); }),
   ]);
-  const act = (what: Exclude<FromPage['do'], { what: 'hello' | 'here' }>): Promise<string> => ask(what).then(String);
+  const act = (what: Exclude<FromPage['do'], { what: 'hello' | 'here' | 'leave' }>): Promise<string> => ask(what).then(String);
+  /** One at a time, however often the page comes and goes. */
+  let asking: Promise<ForPage | null> | null = null;
+  const here = (): Promise<ForPage | null> => (asking ??= (ask({ what: 'here' }) as Promise<ForPage | null>).finally(() => { asking = null; }));
   keepToOurselves(signal); // first of all, and before we listen for typing ourselves: words to us are not work on the page
-  const curtain = new Curtain(typed, act, signal);
+  watchForSomebody(signal); // before the curtain, which would keep a key or a tap from us
+  const curtain = new Curtain(typed, act, insist, signal);
   const corner = new Corner(act, signal);
 
   /** False: not done, because the page is still inside its time. The worker then leaves its sound alone. */
@@ -62,8 +66,16 @@ function start(typed: Typed, seenOpen: boolean): Copy {
     curtain.draw(cover);
     if (leaving || typed.holdsWords() || (wasOpen && !game)) return;
     leaving = true;
-    location.replace(away + '#' + (order?.inside ?? location.href));
-    setTimeout(() => { leaving = false; }, 3000); // it did not go: the curtain stays
+    go();
+    setTimeout(() => { leaving = false; if (curtain.up) insist(); }, 3000); // it did not go: the curtain stays
+  }
+  function go(): void { location.replace(away + '#' + (order?.inside ?? location.href)); }
+  /** For a page that fights the curtain or refused to go. Our worker looks whether it is still shut, and moves the tab. */
+  function insist(): void {
+    if (leaving) return;
+    leaving = true;
+    // Not if it was opened again while nobody answered.
+    ask({ what: 'leave' }).catch(() => { if (curtain.up) go(); }).finally(() => { setTimeout(() => { leaving = false; }, 3000); });
   }
   // A game may ask "Leave site?" and be kept by saying no. Ours is the first listener, so only when we leave is it silenced.
   addEventListener('beforeunload', (event) => { if (leaving) event.stopImmediatePropagation(); }, { capture: true, signal });
@@ -77,7 +89,7 @@ function start(typed: Typed, seenOpen: boolean): Copy {
     if (timeLeft() > 0) return;
     checking = true;
     const { stop, game } = order;
-    try { hear(await ask({ what: 'here' }) as ForPage | null); } catch { order = { ...order, cover: stop.cover, stop: null }; shut(stop.cover, game); } finally { checking = false; }
+    try { hear(await here()); } catch { order = { ...order, cover: stop.cover, stop: null }; shut(stop.cover, game); } finally { checking = false; }
   }
 
   const hello = async (tries: number): Promise<void> => {
@@ -93,11 +105,11 @@ function start(typed: Typed, seenOpen: boolean): Copy {
     if (message.kind === 'leftajar-page') reply(hear(message)); else if (message.kind === 'leftajar-typed') reply(typed.holdsWords());
   });
   typed.listen(signal);
-  addEventListener('pageshow', (event) => { if (event.persisted) void hello(2); }, { signal }); // from the back button's memory
-  document.addEventListener('visibilitychange', () => { if (order?.stop) void ask({ what: 'here' }).then((o) => { hear(o as ForPage | null); }, () => undefined); }, { signal });
+  addEventListener('pageshow', (event) => { if (event.isTrusted && event.persisted) void hello(2); }, { signal }); // from the back button's memory
+  document.addEventListener('visibilitychange', (event) => { if (event.isTrusted && order?.stop) void here().then(hear, () => undefined); }, { signal });
   timers.add(setInterval(() => { void check(); }, 500));
   // Keeps the count going without Chrome's alarms, which stop for good if the laptop's clock is put back.
-  timers.add(setInterval(() => { if (order?.stop && !order.cover) ask({ what: 'here' }).then((o) => { hear(o as ForPage | null); }, () => undefined); }, 20_000));
+  timers.add(setInterval(() => { if (order?.stop && !order.cover) here().then(hear, () => undefined); }, 20_000));
   void hello(2);
 
   return { typed, wasOpen: () => wasOpen, stop() { ended.abort(); timers.forEach(clearInterval); curtain.lift(); corner.clear(); } };

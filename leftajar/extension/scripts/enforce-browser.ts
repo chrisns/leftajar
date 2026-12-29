@@ -287,9 +287,11 @@ try {
     equal([await go(page, inside), isNotOpen(await go(page, 'https://new.example/'))], [inside, true]);
     await go(page, hamsters);
     await takeBack(id);
+    await until('Finished', 10, async () => (await reads(page, 'leftajar-strip')).includes('Finished'));
+    await pressOurs(page, 'leftajar-strip', 'Finished');
   });
   await rules(60);
-  await until('the two buttons again', 45, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out') || (await reads(page, 'leftajar-strip')).includes('Finished'));
+  await until('the two buttons again', 45, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out'));
 
   // ---- Words over a full-screen game ----
   await go(page, cloudgame);

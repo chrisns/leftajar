@@ -13,7 +13,7 @@ export function funWords(fun: Fun, timeZone: string): { big: string; small: stri
   const shuts = clockAt(fun.shuts, timeZone);
   if (pot.funSeconds === 0 && fun.now !== 'stopped') return { big: 'None', small: 'of fun today', lines: ['No fun time is allowed today'] };
   switch (fun.now) {
-    case 'stopped': return { big: 'Stopped', small: `until ${stopEnd(stop!.until, timeZone)}, by ${stop!.by}`, lines: [`${left} of fun kept`] };
+    case 'stopped': return { big: 'Stopped', small: `until ${stopEnd(stop!.until, timeZone)}, by ${stop!.by}`, lines: [`${left} of fun ${fun.room > 0 ? 'kept' : 'not used'}`] };
     case 'not-yet': return { big: left, small: 'of fun today', lines: ['Fun opens at ' + clockAt(fun.opens, timeZone)] };
     case 'shut': return { big: 'Shut', small: 'for fun today', lines: [`It shut at ${shuts}`] };
     case 'used-up': return { big: '0 min', small: 'of fun left', lines: ['All used'] };

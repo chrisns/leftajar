@@ -430,7 +430,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 1. On your phone, under **Limits and sites**, press the button to set that child's limits. The numbers you see are only a place to start.
 2. For school days, weekends and holidays, choose how much fun, and when it opens. Then choose when fun shuts, before a school day and on any other night.
 3. Leave **Homework at night** on **Never shuts**, unless you want the laptop to stop for bed. Help sites open whatever you choose.
-4. Choose what a site on no list is: **The child says**, **Is fun**, or **Ask first**.
+4. Choose what a site on no list is: **Free minutes first**, **Is fun**, or **Ask first**. It starts as free minutes first: 45 a day, all such sites together, and after that they use fun time. You can change the minutes, or let them stay free, under **Sites on no list**.
 5. Add days with no school. Until you do, Monday to Friday are school days.
 6. Press **Save**. Limits start tomorrow unless you choose **Today**.
 7. Press **See and change the list**, and add the games your child plays. **A game on the list closes when time is up. One that is not is only covered,** and may still be playable underneath.
@@ -448,7 +448,9 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 
 If the card says "Not on the laptop yet", the laptop has not heard. When it is away from home it goes by the last limits it had.
 
-**What the child sees.** The time left, a warning before it ends, and a page that says why something has closed. They can ask for more time or for a site, and say **For school** or **Just finding out**. You answer on your page: nothing is sent to your phone, so look. Half-typed work is covered and kept, not lost.
+**What the child sees.** A small sign at the bottom right of every page, just above the Chromebook's own bar. It says **Fun time**, **Free time**, **Homework** or **Not fun time**, and how many minutes are left. The bar itself cannot show a number: Google allows only a dot there. The sign is hidden while something fills the whole screen, and is not on a new tab, Chrome's own pages or help sites. Warnings still show over a full-screen game.
+
+When fun ends, the page says that today's fun time is used up, that this is why it is closed, and when it opens again. They can ask for more time or for a site. On a site that is on no list they can press **I still need this page**. That opens that one site again, or one YouTube video, and costs nothing. You see that it was pressed. You answer on your page: nothing is sent to your phone, so look. Half-typed work is covered and kept, not lost.
 
 **What it cannot do.** It works in Chrome only: not in Android apps, guest browsing or another account. Homework with a video inside it counts as homework.
 
@@ -591,7 +593,7 @@ Leftajar does not run there, so a child who can use both has two lots of time. C
 
 Do not rely on **Lock**: it can end overnight.
 
-If there is a separate homework account, copy out what is wanted, then take it off each laptop, unless it owns the laptop. Do not delete it.
+**A separate homework account is no longer needed,** because homework never uses fun time here. Keep it for the first two weeks, in case. Before you let it go, put every homework site it was used for on the list as **Homework**, and open each one on the laptop: the sign should say **Homework**. Then copy out what is wanted, then take it off each laptop, unless it owns the laptop. Do not delete it.
 
 ### The old documents
 
@@ -715,21 +717,21 @@ Do this on the day you save the first limits for a real child, with the child th
    { "serverUrl": { "Value": "https://FAMILY_HOST" }, "mustJoin": { "Value": true } }
    ```
    From then on, a laptop that has not joined shuts fun and says "This laptop is not set up yet". Google's own homework pages, search, sign-in and help sites stay open. **Homework sites on your own list stay shut until you join it**, on the home Wi-Fi. A laptop that has joined does not change. **Unproven** on a Chromebook.
-2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list can be opened with "For school", and then it stays open after fun has shut.
-3. **Look at each one on the laptop.** The strip should say "of fun left", with no "For school" button. If the button is there, the game lives at another address: list that one too.
-4. **Settle the old account.** A child who can use both has two lots of time.
+2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list has the free minutes first, and can be opened again with "I still need this page" after fun has shut.
+3. **Look at each one on the laptop.** The sign should say **Fun time**. If it says **Free time**, the game lives at another address: list that one too.
+4. **Settle the old account, and the homework account if there is one.** A child who can use both has two lots of time. See "The old account".
 
 What the first limits leave open, so that nobody is surprised:
 
 | What | Then |
 |---|---|
-| "For school" on a page you have not listed | After the free minutes it stays free, all evening. **Stop fun** does not shut it. The parent page says "said to be for school", not "homework" |
-| "Just finding out" | The free minutes come on top of fun. 60 of fun and 30 free is up to 90 minutes of games |
+| A page you have not listed | The free minutes come on top of fun. 60 of fun and 45 free is up to 105 minutes of games on sites you have not listed |
+| "I still need this page" | It opens that one site after fun has ended, also after **Stop fun**, for as long as it is used. It cannot open a site you listed as **Fun**. The parent page says that it was pressed |
 | YouTube as **Fun, at times school** | "For school" opens one video at a time. As plain **Fun** it has no button, and you open a teacher's video when asked |
 | Google Docs, Slides and Drive | Always homework, even with a film inside. The pictures show it |
 | Small games inside Google Search | Free, and not counted. The pictures show them |
 
-If "For school" is still used to play after you have talked about it, you can make it use fun time. Open the child's limits and find **When they are gone, "For school"**. Fewer free minutes a day makes the same choice bite sooner. **The price:** real homework on a site you have not listed can then shut when fun runs out, until you list it or give minutes.
+If homework on a site you have not listed has used fun time, the child's card says how many minutes went that way. Press **What was it?** under that part of the day, then **School**, and the minutes come back. Put the site on the list as **Homework** and it never happens again there. If "I still need this page" is used to play after you have talked about it, list that site as **Fun**.
 
 ## Backing out
 

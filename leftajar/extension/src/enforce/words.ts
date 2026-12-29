@@ -1,4 +1,4 @@
-import { clockAt, localDate, type Ask, type Order, type WhyShut } from '@leftajar/contract';
+import { clockAt, localDate, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
 import type { Data } from './state.ts';
 
@@ -65,5 +65,7 @@ export function freshNews({ news: all, orders }: Pick<Data, 'news' | 'orders'>, 
   });
 }
 export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
+/** Follows what was asked for, so that a yes to one thing is not read as a yes to another. */
+export const answered = ({ by, says, note }: AskAnswer): string => `${by} said ${says === 'yes' ? 'yes' : 'not this time'}.${note ? ' ' + note : ''}`;
 /** Silence is never a no, and an ask that never left this laptop was not ignored. Follows "15 more minutes: ". */
 export const lapsedWords = (sent: boolean): string => (sent ? 'nobody answered, and nobody said no.' : 'it did not reach your grown-ups in time.') + ' You can ask again, or go and find them.';
