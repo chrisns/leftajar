@@ -15,6 +15,7 @@ import { sitesSheet } from './sheets/sites.ts';
 import { stopSheet } from './sheets/stop.ts';
 import { drawCallRules } from './calls.ts';
 import { drawLook } from './look.ts';
+import { seenIn } from './strips.ts';
 import { drawTold } from './told.ts';
 
 const minute = 60_000;
@@ -90,7 +91,7 @@ export function createControl(options: ControlOptions) {
     const waiting = children.some((c) => c.control.orders.some((o) => o.laptops.some((l) => l.arrival === 'waiting')));
     if (waiting && performance.now() < until && !signal.aborted) hurrying = setTimeout(() => { void again(false); }, 4000);
   }
-  signal.addEventListener('abort', () => { clearTimeout(hurrying); sheets.remove(); });
+  signal.addEventListener('abort', () => { clearTimeout(hurrying); clearTimeout(marking); sheets.remove(); });
 
   const host: Host = {
     call: (name, input) => call(name, input, signal), sheets, now: at, timeZone: options.timeZone, me: options.me, signedOut: options.signedOut,
@@ -109,6 +110,11 @@ export function createControl(options: ControlOptions) {
     },
   };
   let unread: { error: unknown } | null = null;
+  /** Opened on this page, before home has said so. */
+  const openedHere = new Set<string>();
+  let marking: ReturnType<typeof setTimeout> | undefined;
+  const lookedAt = (known: DayNotes, strip: Strip): boolean => strip.groups.some((g) => g.stops.some((s) => s.kind === 'minute'
+    && seenIn(s.minute).some((w) => openedHere.has(w.picture.id) || known.opened?.includes(w.picture.id))));
   /** What became of a tap whose own place on the page has gone. */
   let notice: string | null = null;
   /** An answer that did nothing takes its question off the page, so it is said at the top. */
@@ -170,7 +176,7 @@ export function createControl(options: ControlOptions) {
       if (!child || !known || known.localDate !== options.day(childId)?.localDate) return false;
       const span = { deviceId, from: iso(whole(strip.from)), to: iso(whole(strip.to)) };
       return drawTold(known, span, child.name, options.timeZone(), child.control.rules.length > 0
-        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`);
+        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`, known.opened && !lookedAt(known, strip) ? ['Not looked at yet.'] : []);
     },
     look(childId: string): Html | false {
       const [day, known] = [options.day(childId), notes.get(childId)];
@@ -178,6 +184,17 @@ export function createControl(options: ControlOptions) {
       if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate) return false;
       return html`${drawLook(day, known, { owner: childId, showRest: restOf.has(childId) })}
 `;
+    },
+    /** A parent's own tap has these on show. It is only a mark, so a fault says nothing and the next look tries again. */
+    opened(pictureIds: string[]): void {
+      if (state === 'old') return;
+      const [first] = pictureIds.filter((id) => !openedHere.has(id));
+      if (first === undefined || pictureIds.some((id) => openedHere.has(id))) return;
+      openedHere.add(first);
+      // Not at every step along a day: the whole page is drawn again.
+      clearTimeout(marking);
+      marking = setTimeout(options.changed, 300);
+      call('openedPicture', { pictureId: first }, signal).catch(() => { openedHere.delete(first); });
     },
     rules: (): Html | false => children.length > 0 && html`<section class="rules" aria-label="Limits and sites"><h2>Limits and sites</h2>
       ${children.map(({ childId, name, control }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}

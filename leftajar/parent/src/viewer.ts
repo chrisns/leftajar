@@ -15,7 +15,7 @@ const restMs = 150;
 export type Care = Record<'keep' | 'lock', (day: DayView, minute: Minute, /** What is on show: one window, or all of them. */ pictureIds: string[]) => void>;
 
 /** One minute at a time, filling the screen. Steps through the gaps too, so none is passed over in silence. */
-export function createViewer(root: HTMLElement, pictures: Pictures, care?: Care) {
+export function createViewer(root: HTMLElement, pictures: Pictures, care?: Care, /** A minute was stopped on, not passed over. */ opened?: (pictureIds: string[]) => void) {
   const dialog = document.createElement('dialog');
   dialog.className = 'viewer';
   dialog.setAttribute('aria-label', 'Pictures, one at a time');
@@ -36,6 +36,8 @@ export function createViewer(root: HTMLElement, pictures: Pictures, care?: Care)
   function fetchHere(): void {
     if (!now) return;
     pictures.fillIn(dialog);
+    const here = current();
+    if (here?.kind === 'minute') opened?.(seenIn(here.minute).map((w) => w.picture.id));
     const near = [now.stops[now.at + 1], now.stops[now.at - 1]];
     pictures.ready(near.flatMap((s) => (s?.kind === 'minute' ? [s.main.picture.id] : [])));
   }

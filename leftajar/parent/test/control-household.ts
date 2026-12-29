@@ -56,7 +56,7 @@ export function pretendHousehold(): Pretend {
   };
   const usedBy = (childId: string): Used => {
     const child = kids[childId]!;
-    return dayUsed(day, counted(childId), timeZone, child);
+    return dayUsed(day, counted(childId), child.rules[0] ?? { timeZone, trustMinutes: 0 }, child);
   };
   const find = (childId: string): Child => { const child = kids[childId]; if (!child) throw new ApiError('not-found', 'No such child'); return child; };
   const control = (childId: string): ChildControl => {
@@ -73,8 +73,9 @@ export function pretendHousehold(): Pretend {
     const localDate = wanted ?? today;
     const on = <T extends { from: string }>(all: T[]): T[] => all.filter((x) => x.from.startsWith(localDate));
     return { localDate, claims: on(claims), answers: on(answers), corrections: on(corrections), suggestions: on(suggestions), counted: counted(childId).filter((m) => m.at.startsWith(localDate)),
-      messages: [], marks: [], flags: [], toLookAt: [], notShown: [], reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words, searches: [], ...(localDate === today ? find(childId).found : {}) };
+      messages: [], marks: [], flags: [], toLookAt: [], notShown: [], reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words, opened: [...opened], searches: [], ...(localDate === today ? find(childId).found : {}) };
   };
+  const opened = new Set<string>();
   let words: DayNotes['words'] = { marked: [], topics: [] };
   const push = (child: Child, order: Order): void => { if (!child.orders.some((o) => o.id === order.id)) child.orders.push(order); };
   const endOfToday = momentOf(addDays(day, 1), dayTurnsAt, timeZone);
@@ -83,7 +84,7 @@ export function pretendHousehold(): Pretend {
   const handlers: AddedHandlers = {
     checkIn: notMade, myRules: notMade, sendCounted: notMade, sendPageWords: notMade, raiseFlag: notMade, saveWords: async (next) => { words = next; return {}; },
     search: async ({ childId, words: asked }, { caller }) => { const { found } = find(childId); found.searches = [...found.searches ?? [], { by: caller.name, at: now, words: asked }]; return { found: [{ pictureId: 'p1', localDate: today, foundIn: 'message', line: 'Linden Example: ' + asked }], more: false, notRead: 3 }; },
-    flagPicture: notMade, sawFlag: notMade,
+    openedPicture: async ({ pictureId }) => { opened.add(pictureId); return {}; }, flagPicture: notMade, sawFlag: notMade,
     control: async () => ({ serverTime: now, children: Object.keys(kids).map(control), maySearch: home.maySearch }),
     notes: async ({ childId, localDate }) => notes(childId, localDate),
     myNotes: async ({ localDate }, { caller }) => notes(caller.childId, localDate),

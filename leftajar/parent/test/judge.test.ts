@@ -44,7 +44,7 @@ test('school gives back at most what it cost, and says the sum first', () => {
 function saysOf(home: Pretend, here: object, at = now): { foot: string; button: string; body: string; steps: () => Promise<unknown>; sent: [string, unknown][] } {
   const notes = { claims: [], answers: [], corrections: [], suggestions: [], counted: home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to), ...here } as unknown as DayNotes;
   const sent: [string, unknown][] = [];
-  const control = { ...home.control('juniper'), used: dayUsed(today, notes.counted, 'Europe/London', notes) };
+  const control = { ...home.control('juniper'), used: dayUsed(today, notes.counted, home.kids['juniper']!.rules[0]!, notes) };
   const host = { child: () => ({ name: 'Juniper', control }), me: () => 'Alex', now: () => at, timeZone: () => 'Europe/London', call: async (name: string, input: unknown) => { sent.push([name, input]); return {}; }, sheets: { draw: () => undefined }, refresh: async () => undefined, signedOut: () => undefined } as unknown as Host;
   const sheet = sessionSheet(host, { childId: 'juniper', deviceId: game.deviceId, from: Date.parse(game.from), to: Date.parse(game.to), day: () => null, notes: () => notes, look: () => {} });
   sheet.tap!('says', 'school');

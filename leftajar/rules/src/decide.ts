@@ -20,12 +20,12 @@ export const decide: Decide = (question) => {
   const state = house.at(now, question.used, said);
   const { funLeft, trustLeft } = state.pot;
   const stop = state.homework ? null : house.nextStop(now, question.used, said);
-  const runsOut = state.spends === 'fun' ? funLeft : state.spends === 'trust' ? trustLeft : Infinity;
+  const runsOut = house.lasts(state);
   return {
     site: state.kind, shut: state.shut, uses: usesOf(url, state),
     deadline: stop && iso(stop.at),
     // On a shut page, only a button that would open it.
-    buttons: buttonsFor(state.kind).filter((button) => !state.shut || house.at(now, question.used, button).shut === null),
+    buttons: buttonsFor(state.kind, question.rules!).filter((button) => !state.shut || house.at(now, question.used, button).shut === null),
     funLeft, trustLeft,
     askAgainAt: iso(Math.min(house.edges(now)[0]!, now + runsOut * 1000)),
   };

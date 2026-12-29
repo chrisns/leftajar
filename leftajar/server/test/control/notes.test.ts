@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { FindInput, PageWords } from '@leftajar/contract';
+import { picturePath, type FindInput, type PageWords } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { notLookedAt } from '../../src/control/notes.ts';
 import { openDatabase } from '../../src/db.ts';
@@ -102,6 +102,30 @@ test('a parent\'s flag stands on the day of its picture, and the child sees it',
   expect((await blue.call('myNotes', { localDate: '2026-12-08' })).flags).toMatchObject([{ id: 'flag-1', raised: { who: 'parent', by: 'Alex', words: 'Lovely castle' }, seen: { by: 'Alex' } }]);
   expect((await blue.call('myNotes', { localDate: null })).flags).toEqual([]);
   expect((await control()).unseenFlags).toEqual([]);
+});
+
+test('a picture counts as looked at once a parent opens it, not when a page fetches it or a child does, and it is never written down who or when', async () => {
+  const { alex, sam, blue, dataDir } = await ready();
+  for (const [i, id] of ['p1', 'p2'].entries()) await blue.call('sendMinute', pictured(start - (i + 1) * minute, 'https://docs.example/castles', 'Castles', id));
+  const opened = async () => (await alex.call('notes', { childId: 'juniper', localDate: null })).opened;
+  expect(await opened()).toEqual([]);
+  // A small picture is missing, so a page fetches the full one by itself.
+  for (const [who, size] of [[alex, 'full'], [alex, 'small'], [blue, 'full']] as const) expect((await who.get(picturePath('p1', size))).status).toBe(200);
+  await expect(blue.call('openedPicture', { pictureId: 'p1' })).rejects.toEqual(failsAs('forbidden'));
+  expect(await opened()).toEqual([]);
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  const lines = () => all(db, 'SELECT * FROM record').length;
+  const before = lines();
+  await alex.call('openedPicture', { pictureId: 'p1' });
+  await sam.call('openedPicture', { pictureId: 'p1' });
+  await expect(alex.call('openedPicture', { pictureId: 'nothing' })).rejects.toEqual(failsAs('not-found'));
+  expect([lines() - before, all(db, 'SELECT * FROM opened')]).toEqual([0, [{ picture_id: 'p1' }]]);
+  expect([await opened(), (await blue.call('myNotes', { localDate: null })).opened]).toEqual([['p1'], ['p1']]);
+  await sam.call('answer', { id: 'a', childId: 'juniper', deviceId: blue.deviceId, from: at('16:50'), to: at('17:00'), says: 'school' });
+  expect(await opened()).toEqual(['p1']); // An answer is not a look.
+  db.prepare("DELETE FROM pictures WHERE id = 'p1'").run();
+  expect(all(db, 'SELECT * FROM opened')).toEqual([]);
+  db.close();
 });
 
 test('after seven days all that was said and counted is hidden at once, then off the disk', async () => {

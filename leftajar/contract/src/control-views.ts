@@ -29,6 +29,8 @@ export const DayNotes = z.object({
   words: FamilyWords,
   /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
   searches: z.array(Searched).optional(),
+  /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
+  opened: z.array(Id).optional(),
 });
 export type DayNotes = z.infer<typeof DayNotes>;
 

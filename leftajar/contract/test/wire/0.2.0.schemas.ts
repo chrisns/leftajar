@@ -357,9 +357,6 @@ var AskAnswerInput = z7.object({
 var AskAnswer = z7.object({ askId: Id, says: z7.enum(["yes", "no"]), note: ShortText.nullable(), by: ShortText, at: Instant });
 
 // src/claims.ts
-import * as z10 from "zod";
-
-// src/rules.ts
 import * as z9 from "zod";
 
 // src/times.ts
@@ -368,32 +365,95 @@ z8.config({ jitless: true });
 var ClockTime2 = z8.string().regex(/^(0[4-9]|1\d|2[0-3]):[0-5]\d$/, "Use a time from 04:00 to 23:59");
 var forwards2 = (s) => Date.parse(s.from) < Date.parse(s.to);
 
+// src/claims.ts
+var Button = z9.enum(["for-school", "finding-out"]);
+var Claim = z9.object({
+  id: Id,
+  button: Button,
+  /** May start up to five minutes before the press. A press after the time it speaks of ("that was for school") changes no count. */
+  from: Instant,
+  to: Instant,
+  pressedAt: Instant,
+  /** null while it goes on: the laptop moves `to` along. */
+  finishedAt: Instant.nullable(),
+  /** The child's own: "volcano poster". */
+  words: ShortText.nullable(),
+  /** For a 'play' site, the one page it covers. null covers every 'either' page. The laptop tells two videos apart itself: the address here has no "?v=". */
+  page: Page.nullable()
+}).refine(forwards2, "Must end after it starts");
+var span2 = { deviceId: Id, from: Instant, to: Instant };
+var AnswerInput = z9.object({ id: Id, childId: Id, ...span2, says: z9.enum(["school", "own-interest", "not-sure"]) }).refine(forwards2, "Must end after it starts");
+var Answer = AnswerInput.safeExtend({ by: ShortText, at: Instant });
+var CorrectionInput = z9.object({
+  id: Id,
+  childId: Id,
+  ...span2,
+  /** That parent's own answer, which this follows. */
+  answerId: Id,
+  way: z9.enum(["give-back", "take"]),
+  minutes: z9.number().int().min(1).max(1440),
+  /** The day of play it changes. */
+  day: LocalDate
+}).refine(forwards2, "Must end after it starts");
+var Correction = CorrectionInput.safeExtend({ by: ShortText, at: Instant });
+
+// src/orders.ts
+import * as z10 from "zod";
+var span3 = { from: Instant, to: Instant };
+var give = z10.object({ kind: z10.literal("give"), day: LocalDate, minutes: z10.number().int().min(1).max(240) });
+var stopFun = z10.object({ kind: z10.literal("stop-fun"), ...span3 });
+var funUntil = z10.object({ kind: z10.literal("fun-until"), ...span3 });
+var openSite = z10.object({ kind: z10.literal("open-site"), site: Site, as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]), ...span3 });
+var Press = z10.discriminatedUnion("kind", [give, stopFun, funUntil, openSite]).refine((p) => p.kind === "give" || forwards2(p), "Must end after it starts");
+var correct = z10.object({ kind: z10.literal("correct"), day: LocalDate, minutes: z10.number().int().min(-1440).max(1440).refine((m) => m !== 0, "Must move something"), correctionId: Id });
+var Known = z10.object({
+  id: Id,
+  by: ShortText,
+  at: Instant,
+  what: z10.union([Press, correct])
+});
+var Order = z10.union([Known, z10.object({ id: Id }).transform(({ id }) => ({ id, by: null, at: null, what: null }))]);
+var OrderAnswer = z10.object({ id: Id, at: Instant, result: z10.enum(["done", "cannot"]) });
+var Arrival = z10.enum([
+  "waiting",
+  "done",
+  "cannot",
+  /** It ended before the laptop heard of it. */
+  "too-late",
+  /** Older than 0.2.0. It will hear nothing until it updates. */
+  "laptop-too-old"
+]);
+
+// src/pot.ts
+import * as z12 from "zod";
+
 // src/rules.ts
-var DayType = z9.enum(["school", "weekend", "holiday"]);
-var Dates = z9.object({ from: LocalDate, to: LocalDate }).refine((d) => d.from <= d.to, "Ends before it starts");
-var Calendar = z9.object({
-  terms: z9.array(Dates).max(20),
+import * as z11 from "zod";
+var DayType = z11.enum(["school", "weekend", "holiday"]);
+var Dates = z11.object({ from: LocalDate, to: LocalDate }).refine((d) => d.from <= d.to, "Ends before it starts");
+var Calendar = z11.object({
+  terms: z11.array(Dates).max(20),
   /** Half terms, bank holidays, training days. */
-  daysOff: z9.array(z9.object({ name: ShortText, dates: Dates })).max(60),
+  daysOff: z11.array(z11.object({ name: ShortText, dates: Dates })).max(60),
   /** After this, Monday to Friday count as school days. Warn the parents 60 days before. */
   knownUntil: LocalDate,
   /** A parent's word for one date, such as a snow day. Beats everything. */
-  chosen: z9.array(z9.object({ date: LocalDate, type: DayType })).max(100)
+  chosen: z11.array(z11.object({ date: LocalDate, type: DayType })).max(100)
 });
-var DayPlan = z9.object({
-  funMinutes: z9.number().int().min(0).max(1440),
+var DayPlan = z11.object({
+  funMinutes: z11.number().int().min(0).max(1440),
   funOpens: ClockTime2,
   /** null: homework may start at any hour. */
   laptopOpens: ClockTime2.nullable()
 });
-var Night = z9.object({
+var Night = z11.object({
   funCloses: ClockTime2,
   /** null: homework never closes. Homework is unlimited, so this is the default until the parents choose a time. */
   laptopCloses: ClockTime2.nullable()
 });
-var minutes = z9.number().int().min(0).max(1440);
-var RulesDraft = z9.object({
-  timeZone: z9.string().refine((timeZone) => {
+var minutes = z11.number().int().min(0).max(1440);
+var RulesDraft = z11.object({
+  timeZone: z11.string().refine((timeZone) => {
     try {
       return Boolean(new Intl.DateTimeFormat("en-GB", { timeZone }));
     } catch {
@@ -401,21 +461,26 @@ var RulesDraft = z9.object({
     }
   }, "Not a time zone"),
   /** The homework list is the ones that say 'school'. builtInSites are in force as well. */
-  sites: z9.array(SiteRule).max(2e3),
+  sites: z11.array(SiteRule).max(2e3),
   /** What a site on no list is. */
   unlisted: SiteKind.extract(["either", "just-play", "ask"]),
   calendar: Calendar,
-  days: z9.object({ school: DayPlan, weekend: DayPlan, holiday: DayPlan }),
+  days: z11.object({ school: DayPlan, weekend: DayPlan, holiday: DayPlan }),
   /** Closing times look at tomorrow: Sunday is a night before school, and Friday is not. */
-  nights: z9.object({ beforeSchool: Night, other: Night }),
+  nights: z11.object({ beforeSchool: Night, other: Night }),
   /** Free minutes a day for the two buttons, shared. */
   trustMinutes: minutes,
   /** For school, once those are gone: still free, or fun time that a parent can give back? Just finding out always becomes fun. */
-  schoolPastTrust: z9.enum(["stays-free", "uses-fun"]),
+  schoolPastTrust: z11.enum(["stays-free", "uses-fun"]),
+  /**
+   * What a page on no list does once the day's free minutes are gone, for whichever way the parents choose. Not there: the two buttons, as
+   * before. No page offers it yet, and nothing may set it until both parents have chosen.
+   */
+  unlistedAfter: z11.enum(["uses-fun", "stays-free"]).optional(),
   /** May a parent's answer take minutes from another day? If not, answers only give back. */
-  mayTakeMinutes: z9.boolean(),
+  mayTakeMinutes: z11.boolean(),
   /** Say how long is left at these many minutes. */
-  warnAt: z9.array(z9.number().int().min(1).max(60)).max(5)
+  warnAt: z11.array(z11.number().int().min(1).max(60)).max(5)
 }).superRefine((draft, ctx) => {
   const wrong = (path, message) => {
     ctx.addIssue({ code: "custom", path, message });
@@ -435,74 +500,14 @@ var RulesDraft = z9.object({
 var Rules = RulesDraft.safeExtend({
   childId: Id,
   /** Goes up with each save. After a restored backup the server must start above the highest any laptop reports. */
-  version: z9.number().int().min(1),
+  version: z11.number().int().min(1),
   /** The day of play it starts. Tomorrow unless a parent says today. */
   startsOn: LocalDate,
   savedBy: ShortText,
   savedAt: Instant
 });
 
-// src/claims.ts
-var Button = z10.enum(["for-school", "finding-out"]);
-var Claim = z10.object({
-  id: Id,
-  button: Button,
-  /** May start up to five minutes before the press. A press after the time it speaks of ("that was for school") changes no count. */
-  from: Instant,
-  to: Instant,
-  pressedAt: Instant,
-  /** null while it goes on: the laptop moves `to` along. */
-  finishedAt: Instant.nullable(),
-  /** The child's own: "volcano poster". */
-  words: ShortText.nullable(),
-  /** For a 'play' site, the one page it covers. null covers every 'either' page. The laptop tells two videos apart itself: the address here has no "?v=". */
-  page: Page.nullable()
-}).refine(forwards2, "Must end after it starts");
-var span2 = { deviceId: Id, from: Instant, to: Instant };
-var AnswerInput = z10.object({ id: Id, childId: Id, ...span2, says: z10.enum(["school", "own-interest", "not-sure"]) }).refine(forwards2, "Must end after it starts");
-var Answer = AnswerInput.safeExtend({ by: ShortText, at: Instant });
-var CorrectionInput = z10.object({
-  id: Id,
-  childId: Id,
-  ...span2,
-  /** That parent's own answer, which this follows. */
-  answerId: Id,
-  way: z10.enum(["give-back", "take"]),
-  minutes: z10.number().int().min(1).max(1440),
-  /** The day of play it changes. */
-  day: LocalDate
-}).refine(forwards2, "Must end after it starts");
-var Correction = CorrectionInput.safeExtend({ by: ShortText, at: Instant });
-
-// src/orders.ts
-import * as z11 from "zod";
-var span3 = { from: Instant, to: Instant };
-var give = z11.object({ kind: z11.literal("give"), day: LocalDate, minutes: z11.number().int().min(1).max(240) });
-var stopFun = z11.object({ kind: z11.literal("stop-fun"), ...span3 });
-var funUntil = z11.object({ kind: z11.literal("fun-until"), ...span3 });
-var openSite = z11.object({ kind: z11.literal("open-site"), site: Site, as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]), ...span3 });
-var Press = z11.discriminatedUnion("kind", [give, stopFun, funUntil, openSite]).refine((p) => p.kind === "give" || forwards2(p), "Must end after it starts");
-var correct = z11.object({ kind: z11.literal("correct"), day: LocalDate, minutes: z11.number().int().min(-1440).max(1440).refine((m) => m !== 0, "Must move something"), correctionId: Id });
-var Known = z11.object({
-  id: Id,
-  by: ShortText,
-  at: Instant,
-  what: z11.union([Press, correct])
-});
-var Order = z11.union([Known, z11.object({ id: Id }).transform(({ id }) => ({ id, by: null, at: null, what: null }))]);
-var OrderAnswer = z11.object({ id: Id, at: Instant, result: z11.enum(["done", "cannot"]) });
-var Arrival = z11.enum([
-  "waiting",
-  "done",
-  "cannot",
-  /** It ended before the laptop heard of it. */
-  "too-late",
-  /** Older than 0.2.0. It will hear nothing until it updates. */
-  "laptop-too-old"
-]);
-
 // src/pot.ts
-import * as z12 from "zod";
 var Counted = z12.object({
   /** On the minute, by the server's clock. */
   at: Instant.refine((at) => Date.parse(at) % 6e4 === 0, "Must be on the minute"),
@@ -636,7 +641,9 @@ var DayNotes = z14.object({
   reading: z14.object({ on: z14.boolean(), notReadYet: Count, couldNotRead: Count }),
   words: FamilyWords,
   /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
-  searches: z14.array(Searched).optional()
+  searches: z14.array(Searched).optional(),
+  /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
+  opened: z14.array(Id).optional()
 });
 var ChildControl = z14.object({
   childId: Id,
@@ -738,6 +745,8 @@ var added = {
   saveWords: route("parent", FamilyWords.extend({ basedOn: FamilyWords.optional() }), Nothing),
   /** Every day still held. 'not-found' unless the household has turned it on. */
   search: route("parent", z15.object({ childId: Id, words: ShortText }), SearchResult),
+  /** A parent tapped it open, or stopped on it. Kept with the picture and gone with it. */
+  openedPicture: route("parent", z15.object({ pictureId: Id }), Nothing),
   flagPicture: route("parent", z15.object({ id: Id, childId: Id, pictureId: Id, words: ShortText }), Nothing),
   sawFlag: route("parent", z15.object({ childId: Id, flagId: Id }), Nothing)
 };

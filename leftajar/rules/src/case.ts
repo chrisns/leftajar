@@ -12,11 +12,11 @@ type Known = { rules: RulesDraft; url: string; orders: readonly Order[] };
 
 const atHome = (kind: SiteKind): boolean => kind === 'school' || kind === 'neutral';
 /** What a child may say about each kind. */
-export const buttonsFor = (kind: SiteKind): Button[] => (kind === 'either' ? ['for-school', 'finding-out'] : kind === 'play' ? ['for-school'] : []);
+export const buttonsFor = (kind: SiteKind, rules: RulesDraft): Button[] => (kind === 'either' ? (rules.unlistedAfter ? ['for-school'] : ['for-school', 'finding-out']) : kind === 'play' ? ['for-school'] : []);
 
 /** The button in force, if it means anything on this kind of page. A video needs a claim for that very video. */
-export function buttonOf(kind: SiteKind, claim: Claim | null, at: number): Button | null {
-  if (!claim || !buttonsFor(kind).includes(claim.button) || (kind === 'play' && claim.page === null)) return null;
+export function buttonOf(kind: SiteKind, claim: Claim | null, at: number, rules: RulesDraft): Button | null {
+  if (!claim || !buttonsFor(kind, rules).includes(claim.button) || (kind === 'play' && claim.page === null)) return null;
   return claim.finishedAt !== null && ms(claim.finishedAt) <= at ? null : claim.button;
 }
 
@@ -65,20 +65,35 @@ export function openCase({ rules, url, orders }: Known) {
     return plan.funOpens <= clock && (clock < plan.funCloses || longer) ? 'open' : 'fun-closed';
   }
 
+  /** THE decision for a page nobody has judged, once the parents have chosen. A press changes no count while minutes are left: it matters only where the page would shut. */
+  function undecided(hours: 'open' | 'stopped' | 'fun-closed', money: Pot, pressed: boolean, say: (shut: WhyShut | null, spends?: Spends) => State): State {
+    if (hours === 'open' && (rules.unlistedAfter === 'stays-free' || money.trustLeft + money.funLeft > 0)) return say(null, 'trust');
+    return pressed ? { ...say(null), homework: true } : say(hours === 'open' ? 'no-time-left' : hours);
+  }
+  /** Seconds until what this page takes from is gone. */
+  function lasts({ spends, pot: money }: State): number {
+    if (spends === 'free') return Infinity;
+    if (spends === 'fun') return money.funLeft;
+    if (money.trustLeft > 0 || !rules.unlistedAfter) return money.trustLeft;
+    return rules.unlistedAfter === 'uses-fun' ? money.funLeft : Infinity;
+  }
+
   function at(moment: number, used: Used | null, said: Button | null): State {
     const kind = kindAt(moment);
     const money = pot(rules, dayAt(moment, timeZone), each, used);
     const hours = hoursAt(moment);
-    const forSchool = said === 'for-school' && buttonsFor(kind).includes(said);
-    const findingOut = said === 'finding-out' && buttonsFor(kind).includes(said);
+    const forSchool = said === 'for-school' && buttonsFor(kind, rules).includes(said);
+    const findingOut = said === 'finding-out' && buttonsFor(kind, rules).includes(said);
     const staysFree = forSchool && rules.schoolPastTrust === 'stays-free';
-    const homework = atHome(kind) || staysFree;
+    const chosen = kind === 'either' && rules.unlistedAfter !== undefined;
+    const homework = atHome(kind) || (staysFree && !chosen);
     const say = (shut: WhyShut | null, spends: Spends = 'free'): State => ({ kind, shut, spends, homework, pot: money });
 
     if (kind === 'closed') return say('closed');
     if (hours === 'laptop-closed') return say(hours);
     if (kind === 'ask') return say('ask');
     if (atHome(kind)) return say(null);
+    if (chosen) return undecided(hours, money, forSchool, say);
     if (forSchool && money.trustLeft > 0) return say(null, 'trust'); // whatever the hours are for fun
     if (staysFree) return say(null);
     if (hours !== 'open') return say(hours);
@@ -109,7 +124,7 @@ export function openCase({ rules, url, orders }: Known) {
     const ahead = edges(from);
     const end = ahead.at(-1)!;
     while (now < end) {
-      const left = state.spends === 'fun' ? state.pot.funLeft : state.spends === 'trust' ? state.pot.trustLeft : Infinity;
+      const left = lasts(state);
       const next = Math.min(ahead.find((m) => m > now)!, now + Math.max(1, Math.round(left * 1000)));
       if (state.spends === 'fun') fun += (next - now) / 1000;
       if (state.spends === 'trust') trust += (next - now) / 1000;
@@ -127,13 +142,13 @@ export function openCase({ rules, url, orders }: Known) {
   /** When trust time runs out and fun time starts to go, on a page that stays open. null: it does not. */
   function trustEnds(from: number, used: Used | null, said: Button | null): number | null {
     const state = at(from, used, said);
-    if (state.spends !== 'trust' || state.homework) return null;
+    if (state.spends !== 'trust' || state.homework || state.pot.trustLeft === 0 || rules.unlistedAfter === 'stays-free') return null;
     const end = from + state.pot.trustLeft * 1000;
     const stop = nextStop(from, used, said);
     return stop && stop.at <= end ? null : end;
   }
 
-  return { at, kindAt, hoursAt, edges, nextStop, trustEnds };
+  return { at, kindAt, hoursAt, edges, nextStop, trustEnds, lasts };
 }
 export type Case = ReturnType<typeof openCase>;
 
@@ -142,5 +157,5 @@ export function caseFor(question: Question): { house: Case; now: number; said: B
   if (!question.rules) return null;
   const now = ms(question.now);
   const house = openCase({ ...question, rules: question.rules });
-  return { house, now, said: buttonOf(house.kindAt(now), question.claim, now) };
+  return { house, now, said: buttonOf(house.kindAt(now), question.claim, now, question.rules) };
 }

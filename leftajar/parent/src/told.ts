@@ -26,9 +26,9 @@ export const answerLines = (notes: DayNotes, span: Span, timeZone: string): stri
 ];
 const guessWords = { school: 'this may be school', 'own-interest': 'this may be own interest', 'changed-part-way': 'this may have changed part way', 'cannot-tell': '' };
 /** Goes under a strip. `who` is "Juniper", or "You" on the child's own page. */
-export function drawTold(notes: DayNotes, span: Span, who: string, timeZone: string, button: Html | false): Html {
+export function drawTold(notes: DayNotes, span: Span, who: string, timeZone: string, button: Html | false, first: readonly string[] = []): Html {
   const guess = notes.suggestions.find((g) => g.deviceId === span.deviceId && Date.parse(g.from) < Date.parse(span.to) && Date.parse(g.to) > Date.parse(span.from) && g.says !== 'cannot-tell');
-  const lines = [...claimsIn(notes, span).map((c) => claimLine(c, who, timeZone)), countedLine(countedAs(notes, span)), ...answerLines(notes, span, timeZone),
+  const lines = [...first, ...claimsIn(notes, span).map((c) => claimLine(c, who, timeZone)), countedLine(countedAs(notes, span)), ...answerLines(notes, span, timeZone),
     ...(guess ? [`Only a guess, from page names: ${guessWords[guess.says]}.`] : [])];
   return html`<div class="told-under"><div>${lines.map((l) => html`<p>${l}</p>`)}</div>${button}</div>`;
 }

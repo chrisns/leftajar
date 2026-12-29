@@ -61,6 +61,11 @@ export function addUp(minutes: readonly (Counted & { deviceId: string })[], time
   return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 }
 
+type FreeRules = Pick<RulesDraft, 'trustMinutes' | 'unlistedAfter'>;
+/** Fun time a day has cost: listed fun, and what went past the free minutes where the parents chose that. */
+export const costOf = (rules: FreeRules, used: Pick<Used, 'funSeconds' | 'trustSeconds'>): number =>
+  used.funSeconds + (rules.unlistedAfter === 'uses-fun' ? Math.max(0, used.trustSeconds - rules.trustMinutes * 60) : 0);
+
 export type Pot = { day: string; funSeconds: number; funLeft: number; trustSeconds: number; trustLeft: number };
 /** The one sum. The laptop, the server and both pages use it, so they cannot tell different stories. */
 export function pot(rules: RulesDraft, day: string, orders: readonly Order[], used: Used | null): Pot {
@@ -70,5 +75,5 @@ export function pot(rules: RulesDraft, day: string, orders: readonly Order[], us
   const funSeconds = Math.max(0, planFor(rules, day).funMinutes + moved) * 60;
   const trustSeconds = rules.trustMinutes * 60;
   const spent = used?.day === day ? used : { funSeconds: 0, trustSeconds: 0 };
-  return { day, funSeconds, funLeft: Math.max(0, funSeconds - spent.funSeconds), trustSeconds, trustLeft: Math.max(0, trustSeconds - spent.trustSeconds) };
+  return { day, funSeconds, funLeft: Math.max(0, funSeconds - costOf(rules, spent)), trustSeconds, trustLeft: Math.max(0, trustSeconds - spent.trustSeconds) };
 }

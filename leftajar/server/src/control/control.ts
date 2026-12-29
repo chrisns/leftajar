@@ -5,6 +5,7 @@ import { checkIn, lastCheckIn } from './check-in.ts';
 import { saveClaims } from './claims.ts';
 import { cleanUpControl } from './clean-up.ts';
 import { saveCounted } from './counted.ts';
+import { openedPicture } from './opened.ts';
 import { flagPicture, raiseFlag, savePageWords, saveWords, sawFlag, unseenFlags } from './flags.ts';
 import { createNews } from './news.ts';
 import { dayNotes } from './notes.ts';
@@ -38,6 +39,7 @@ export const createControl: CreateControl<ControlCore> = (core) => {
     async correct(input, { caller }) { const correction = saveCorrection(core, caller.name, input); news.tell(input.childId); return correction; },
     async saveWords(words, { caller }) { saveWords(core, caller.name, words); return {}; },
     search: async () => { throw new ApiError('not-found', 'Searching is not turned on'); },
+    async openedPicture({ pictureId }) { openedPicture(core, pictureId); return {}; },
     async flagPicture(input, { caller }) { flagPicture(core, caller.name, input); return {}; },
     async sawFlag(input, { caller }) { sawFlag(core, caller.name, input); return {}; },
   };

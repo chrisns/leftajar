@@ -59,6 +59,11 @@ export const RulesDraft = z.object({
   trustMinutes: minutes,
   /** For school, once those are gone: still free, or fun time that a parent can give back? Just finding out always becomes fun. */
   schoolPastTrust: z.enum(['stays-free', 'uses-fun']),
+  /**
+   * What a page on no list does once the day's free minutes are gone, for whichever way the parents choose. Not there: the two buttons, as
+   * before. No page offers it yet, and nothing may set it until both parents have chosen.
+   */
+  unlistedAfter: z.enum(['uses-fun', 'stays-free']).optional(),
   /** May a parent's answer take minutes from another day? If not, answers only give back. */
   mayTakeMinutes: z.boolean(),
   /** Say how long is left at these many minutes. */

@@ -1,5 +1,5 @@
 import {
-  addDays, coversHelp, dayUsed, mostToGiveBack, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
+  addDays, costOf, coversHelp, dayUsed, mostToGiveBack, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
   type Answer, type AnswerInput, type Correction, type Counted, type DayNotes, type RulesDraft,
 } from '@leftajar/contract';
 import { splitLanding, type Split } from '@leftajar/rules';
@@ -46,10 +46,10 @@ export function outcomeOf(options: { says: Says; gives?: boolean; span: Span; no
   const today = held.day;
   const known = { answers, claims: notes.claims, counted: notes.counted, earlier: notes.corrections, rules, today };
   const toDay = (day: string): number => (says === 'school' ? mostToGiveBack({ id: mine.id, ...span, day }, known) : 0);
-  const used = (said: { answers: readonly Answer[]; corrections: readonly Correction[] }) => dayUsed(today, notes.counted, rules.timeZone, said);
+  const used = (said: { answers: readonly Answer[]; corrections: readonly Correction[] }) => dayUsed(today, notes.counted, rules, said);
   const [was, is] = [used(notes), used({ answers, corrections: notes.corrections })];
   // By itself, from today. And from a day that is over, which must be sent.
-  const itself = says === 'school' ? Math.max(0, Math.ceil((was.funSeconds - is.funSeconds) / 60)) : 0;
+  const itself = says === 'school' ? Math.max(0, Math.ceil((costOf(rules, was) - costOf(rules, is)) / 60)) : 0;
   const over = gives ? toDay(today) : 0;
   const back = splitLanding(itself + over, { rules: held.rules, orders: held.orders, used: held.used, now: at }) ?? { today: itself, later: null };
   const sends = [

@@ -3,6 +3,7 @@ import { answersBetween, correctionsBetween } from './answers.ts';
 import { claimsBetween } from './claims.ts';
 import { countedBetween } from './counted.ts';
 import { familyWords, flagsBetween, pageWordsBetween } from './flags.ts';
+import { openedBetween } from './opened.ts';
 import { rulesOn } from './rules.ts';
 import { searchesBetween } from './search.ts';
 import { type ControlCore } from './shared.ts';
@@ -23,7 +24,7 @@ export function dayNotes(core: ControlCore, caller: Caller, childId: string, wan
   const found = core.findInDay?.({
     ...said, day, pages, pictures, reading: core.readPictures !== null, rules: rulesOn(core, childId, day.localDate), before: seenBefore(core, childId, from),
   }) ?? notLookedAt(day);
-  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between) };
+  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between) };
   record(core, { kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId }, 'opened-notes', childId, day.localDate);
   return notes;
 }

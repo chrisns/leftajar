@@ -493,6 +493,23 @@ await check('say a game was school: the minutes come back as promised', {}, asyn
   await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
   await sheet(page).getByRole('button', { name: 'School, and give 2 min back' }).waitFor();
 });
+await check('not looked at yet, until a parent opens a picture in that strip; an answer or a small picture does not count', {}, async (page, home) => {
+  const strips = page.getByRole('region', { name: 'Juniper', exact: true }).locator('.strip');
+  const fresh = strips.getByText('Not looked at yet.');
+  await fresh.first().waitFor();
+  assert.equal(await fresh.count(), await strips.count(), 'fetching small pictures counts for nothing');
+  const all = await fresh.count();
+  await strips.first().locator('.frame[data-stop]').first().click();
+  await page.getByRole('dialog', { name: 'Pictures, one at a time' }).getByRole('button', { name: 'Close' }).click();
+  await strips.first().getByText('Not looked at yet.').waitFor({ state: 'detached' });
+  assert.equal(await fresh.count(), all - 1);
+  assert.equal(said(home, 'openedPicture').length, 1);
+  await shot(page, 'looked-at');
+  await audit(page);
+  await page.reload();
+  await fresh.first().waitFor();
+  assert.equal(await fresh.count(), all - 1, 'home remembers');
+});
 // Three minutes before fun shuts: three can still be played, and the rest waits for tomorrow.
 const nearlyShut = (h: Pretend): void => {
   const rules = h.kids['juniper']!.rules[0]!;

@@ -216,7 +216,7 @@ test('a minute on two laptops at once comes back once, whichever stretches a par
 test('minutes moved to a later day stay spent on their own, and thinking again never pays them twice', () => {
   const counted = Array.from({ length: 20 }, (_, i) => ({ deviceId: 'l1', at: T('16:' + (30 + i)), as: 'fun' as const, seconds: 60, claimId: null }));
   const moved: Correction = { id: 'c', childId: 'child-1', ...span, answerId: 'yes', way: 'give-back', minutes: 8, day: '2026-12-09', by: 'Alex', at: T('18:50') };
-  const fun = (answers: Answer[], corrections: Correction[] = []) => dayUsed(day, counted, juniper.timeZone, { answers, corrections }).funSeconds / 60;
+  const fun = (answers: Answer[], corrections: Correction[] = []) => dayUsed(day, counted, juniper, { answers, corrections }).funSeconds / 60;
   const yes = answer('yes', 'Alex', 'school', T('18:50'));
   expect([fun([]), fun([yes]), fun([yes], [moved]), fun([yes, answer('two', 'Sam', 'school', T('18:55'))], [moved])]).toEqual([20, 0, 8, 8]);
   expect(fun([yes, answer('no', 'Alex', 'own-interest', T('18:55'))], [moved])).toBe(20);

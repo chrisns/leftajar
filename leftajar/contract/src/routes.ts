@@ -86,6 +86,8 @@ export const added = {
   saveWords: route('parent', FamilyWords.extend({ basedOn: FamilyWords.optional() }), Nothing),
   /** Every day still held. 'not-found' unless the household has turned it on. */
   search: route('parent', z.object({ childId: Id, words: ShortText }), SearchResult),
+  /** A parent tapped it open, or stopped on it. Kept with the picture and gone with it. */
+  openedPicture: route('parent', z.object({ pictureId: Id }), Nothing),
   flagPicture: route('parent', z.object({ id: Id, childId: Id, pictureId: Id, words: ShortText }), Nothing),
   sawFlag: route('parent', z.object({ childId: Id, flagId: Id }), Nothing),
 };

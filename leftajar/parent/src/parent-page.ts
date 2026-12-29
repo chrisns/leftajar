@@ -116,7 +116,7 @@ export function startParentPage(options: ParentPage): void {
     const viewer: Viewer = createViewer(root, pictures, {
       keep: (day, minute, [first]) => { care.keep(day, minute.at, first!); },
       lock: (day, minute, ids) => { care.lock(day, minute.at, ids); },
-    });
+    }, (ids) => { state.control?.opened(ids); });
     const state: State = { overview, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: false };
     const ending = new AbortController();
     const { signal } = ending;

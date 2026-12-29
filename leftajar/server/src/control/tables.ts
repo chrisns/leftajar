@@ -60,3 +60,8 @@ export const thirdStep = `
   CREATE TABLE searches (id TEXT PRIMARY KEY, child_id TEXT NOT NULL, by_parent TEXT NOT NULL, at INTEGER NOT NULL, sealed BLOB NOT NULL) STRICT;
   CREATE INDEX searches_by_time ON searches (child_id, at);
 `;
+
+/** The fourth: which pictures any parent has opened. Not who, nor when, and it goes with the picture. */
+export const fourthStep = `
+  CREATE TABLE opened (picture_id TEXT PRIMARY KEY REFERENCES pictures(id) ON DELETE CASCADE) STRICT;
+`;
