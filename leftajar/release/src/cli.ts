@@ -1,20 +1,25 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ask, askQuietly, needsAPerson } from './ask.ts';
 import { createLockedKey, unlockFrom } from './key.ts';
 import { NotStaged, Records, pathOf } from './records.ts';
 import { promote, release, restage, undo, type Made, type Person } from './release.ts';
 import { updateUrl } from './update-xml.ts';
-import { workspace } from './workspace.ts';
+import { fromOnePassword } from './one-password.ts';
+import { testOnce } from './tested.ts';
+import { root, workspace } from './workspace.ts';
 
 const usage = `npm run release -- [patch | minor | major | 0.2.0]   test, build, sign and publish to the first channel
+npm run release -- <the same> --agree <code>         with nobody at the keyboard: sign the changes that a first run showed
 npm run promote -- <channel>                         give a child what the first channel has now
 npm run undo -- <version> [channel ...]              publish an older version's code again, under a new number
 npm run status                                       what each channel has, and the address for its policy
 npm run restage                                      write staged/ again from history.json and kept/, or finish a command that could not
 npm run create-key                                   once, ever
 
-release, undo and create-key ask for the passphrase of the signing key, so a person must run them.`;
+release, undo and create-key ask for the passphrase of the signing key, so a person must run them. With passphraseFrom in
+settings.local.json, release and undo take it from 1Password instead. A release with nobody there stops once, unsigned, to have its
+changes read, and gives the code for --agree.`;
 
 const home = new URL('..', import.meta.url).pathname;
 
@@ -38,20 +43,45 @@ function status(): void {
   }
 }
 
-/** Looks at the key now, so that a missing or unlocked one is refused before the tests, and asks for its passphrase last. */
-function person(): Person {
-  needsAPerson();
+/** The code of the changes that somebody has read. Taken out of what was given. */
+function agreedIn(given: string[]): string | null {
+  const at = given.indexOf('--agree');
+  if (at < 0) return null;
+  const [, code] = given.splice(at, 2);
+  if (!/^[0-9a-f]{32}$/.test(code ?? '')) throw new Error('--agree needs the code that the first run gave');
+  return code!;
+}
+
+/** Looks at the key now, so that a missing or unlocked one is refused before the tests, and gets its passphrase last. */
+function person(wanted: string, agreed: string | null): Person {
+  const settings = new Records(home).settings();
+  const { passphraseFrom } = settings;
+  if (passphraseFrom === undefined) needsAPerson();
+  const unlock = passphraseFrom === undefined ? unlockFrom(pathOf(settings.signingKey), askQuietly) : unlockFrom(pathOf(settings.signingKey), fromOnePassword(passphraseFrom), 1);
   return {
-    unlock: unlockFrom(pathOf(new Records(home).settings().signingKey), askQuietly),
-    agree: async (what) => (await ask(`\n${what}\nIf you cannot explain a change, stop. Sign it? Type yes: `)).trim().toLowerCase() === 'yes',
+    unlock,
+    agree: async (what, { code, diff }) => {
+      if (agreed === null && process.stdin.isTTY === true) return (await ask(`\n${what}\nIf you cannot explain a change, stop. Sign it? Type yes: `)).trim().toLowerCase() === 'yes';
+      if (agreed === code) return true;
+      const changes = join(home, 'changes.diff');
+      writeFileSync(changes, diff());
+      // The folders named in it are gone by the time anybody reads this.
+      console.log(`\n${what.slice(0, what.lastIndexOf('\nTo read it'))}`);
+      throw new Error(`${agreed === null ? 'Nobody has read these changes yet' : 'These are not the changes that code was for'}, so nothing was signed. Read ${changes}. If every change can be explained:\n  npm run release -- ${wanted} --agree ${code}`);
+    },
   };
 }
 
 async function main([command, ...given]: string[]): Promise<void> {
   switch (command) {
-    case 'release': return say(await release(home, workspace, person(), given[0] ?? 'patch'));
+    case 'release': {
+      const agreed = agreedIn(given);
+      const wanted = given[0] ?? 'patch';
+      const test = (): void => { if (testOnce(root, join(home, 'tested.json'), workspace.test, agreed !== null) === 'passed before') console.log('This very code passed every test in the first run, so they are not run again.'); };
+      return say(await release(home, { ...workspace, test }, person(wanted, agreed), wanted));
+    }
     case 'promote': if (!given[0]) throw new Error(usage); return say(promote(home, given[0]));
-    case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person(), given[0], given.slice(1)));
+    case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person('', null), given[0], given.slice(1)));
     case 'status': return status();
     case 'restage': {
       const { failed } = restage(home);

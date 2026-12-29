@@ -591,16 +591,17 @@ test('the check before a release includes the ones in a real browser', () => {
   const { scripts } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { scripts: Record<string, string> };
   expect(scripts['browser']).toContain('extension');
   expect(scripts['browser']).toContain('parent');
-  expect(workspace.test.toString()).toMatch(/run\(.browser.\)/);
+  expect(workspace.test.toString()).toMatch(/run\(.whole.\)/);
   expect(mustBeTested).toContain('parent');
 });
 
 test('npm run prove leaves out nothing that opens a browser', () => {
   const root = new URL('../../', import.meta.url).pathname;
   const { scripts } = JSON.parse(readFileSync(root + 'package.json', 'utf8')) as { scripts: Record<string, string> };
+  expect(scripts['whole']).toBe('node proof/scripts/all.ts --together'); // no names, so all of them
   const runsAll = join(root, 'proof/scripts/all.ts');
-  const proved = scripts['prove'] + (scripts['prove']!.includes('proof/scripts/all.ts') ? readFileSync(runsAll, 'utf8') : '');
-  const inBrowser = scripts['browser']!.match(/\S+\.ts/g)!;
+  const proved = scripts['prove']! + scripts['whole'] + (scripts['prove']!.includes('npm run whole') ? readFileSync(runsAll, 'utf8') : '');
+  const inBrowser = scripts['browser']!.match(/[\w./-]+\.ts/g)!;
   expect(inBrowser).toEqual(expect.arrayContaining(['parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts']));
   for (const script of [...inBrowser, 'proof/scripts/prove.ts']) expect(proved).toContain(script);
 });

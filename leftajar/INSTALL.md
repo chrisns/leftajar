@@ -61,9 +61,9 @@ Prices are from December 2026. The electricity is an estimate: nobody has measur
 4. **Make the first release.** In `leftajar/`:
    ```sh
    cd release
-   npm run prove && npm run release
+   npm run release
    ```
-   Allow about an hour, and leave the computer alone and unlocked. `prove` runs every test, many of them in a real browser, and ends with `Everything passed` or `NOT READY`. The release starts only if everything passed, and runs most of the tests again. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
+   Allow about ten minutes, and leave the computer alone and unlocked. It runs every test, many of them in a real browser, and goes on only after `Everything passed`. `NOT READY` means that something failed. It refuses to begin after 23:40. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
 5. **Put the release on the server.** At home, open `https://leftajar.example.com/health`. If it says `ok`, both servers are already running: **do not put them up again, and never make a new picture key**: go on to the release. If it does not answer, put them up first: `deploy/README.md`, "Once". For the trial, put a made-up child in the household file, whose `updates` is `trial`. Then copy the release over, with the commands under "Each release of the extension" in that README.
    - **Give each parent their own name and passphrase** in the household file, so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the only lock on the pictures.
 6. **Check from your phone, on the home Wi-Fi.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`, or a file that holds them. A sign-in page or an error means Chrome will fail too. Then open `https://leftajar.example.com` and sign in: the name, and where the passphrase is, are under "Sign in" in that README. On mobile data neither should open. That is on purpose, so put the phone back on the home Wi-Fi.
@@ -394,7 +394,7 @@ After midnight your phone moves to the new day and says "No pictures yet today".
 
 Do this before any real child depends on it.
 
-1. In `release/`, run `npm run prove && npm run release`. It makes 0.1.1.
+1. In `release/`, run `npm run release`. It makes 0.1.1.
 2. Copy it to the server again, as before.
 3. Leave the laptop on, open and at home. The server tells it within a minute, and it asks Chrome to look. **Then keep your hands off it for two or three minutes, with the lid open.** The new version goes in once nobody has touched the laptop for a minute, or when the screen is locked. **A busy child can hold an update back for up to an hour.** Then it goes in anyway, in the middle of use. Nothing shows on the screen and nothing needs clicking.
 
@@ -437,7 +437,8 @@ Before real pictures start, **say this to each child, out loud:** "If a page sho
 
 | To | Run, in `release/` |
 |---|---|
-| Send a new version to the trial | `npm run prove && npm run release`, about half an hour, then `yes` and the passphrase |
+| Send a new version to the trial | `npm run release`, about ten minutes, then `yes` and the passphrase |
+| The same with nobody at the keyboard | See "A release with nobody at the keyboard" below |
 | Give it to a child when the trial is happy | `npm run promote -- child-1` |
 | Take a bad one back | `npm run undo -- 0.1.0`, then the passphrase. Not for a stolen key: see below |
 | See who has what | `npm run status` |
@@ -445,6 +446,13 @@ Before real pictures start, **say this to each child, out loud:** "If a page sho
 Then copy what is inside `staged` to the server. **A busy child can hold an update back for up to an hour,** so a laptop still on the old number that evening is probably not a fault. An undo sends the older code out under a new, higher number, because Chrome never goes back.
 
 **Before you type `yes` to a release,** read the list of what changed. A change in `worker.js` that nobody can explain is the alarm: stop. An agent can read it for you with the `diff` command shown, but not the agent that wrote the change.
+
+**A release with nobody at the keyboard.** The passphrase can come from 1Password, by its command line program `op`. In `release/settings.local.json`, which git ignores, add `"passphraseFrom": "op://Vault/Item/password"`. It goes from `op` to the release tool's memory, and is never shown, written down or put in a command. Then it takes two commands:
+
+1. `npm run release` tests and builds, writes every changed line to `release/changes.diff`, and stops with nothing signed. It gives a code.
+2. When somebody has read that file, `npm run release -- patch --agree <code>` builds again and signs. The code fits only those exact files, so any other change stops it. The tests are not run again if not one file has changed since they passed, in the last 12 hours.
+
+**What that gives away:** any program that runs as you, while 1Password is unlocked and `op` is allowed, can get the passphrase, and with the key file it can put code on the laptops. Without this setting only a person can sign. To go back, take the line out.
 
 **After each release,** commit it, then run `git bundle create <file> --all` onto a disk kept offline.
 
@@ -742,7 +750,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
    - For each child: a new Google password. Then Directory > Users > the child > Security > Sign-in cookies > **Reset**, and sign them out of the laptop by hand. In their Google account, remove connected apps and mail forwarding you do not know. New passwords for other sites they used in Chrome.
    - If the computer was infected: the parents' Google passwords, a look through the list of admins, and new logins for the cluster, SSH, Cloudflare and GitHub.
    - Tell the children what happened. It is not their fault.
-4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run prove && npm run release` starts a new history.
+4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run release` starts a new history.
 5. **Clear the old laptops.** On the parent page choose **Cut off this laptop** for each. Take everything out of the releases folder before copying in the new `staged`. New passphrases for the parents. If the picture key may be known too, no command changes it. Either let the stored pictures run out their days with nobody able to reach the server, or clear them all and start with a new picture key.
 6. **Put the new one on.** In Google Admin, a new row with the new ID, as in step 4 of this guide. **Leave the old ID blocked for ever.** Join each laptop again.
 

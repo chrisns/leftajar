@@ -1,4 +1,6 @@
 staged/
 *.tmp
+changes.diff
+tested.json
 !kept/*.crx
 !retired/kept/*.crx

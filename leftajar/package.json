@@ -18,8 +18,9 @@
     "test": "vitest run",
     "typecheck": "node scripts/typecheck.mjs",
     "check": "npm run typecheck && npm test",
-    "browser": "node extension/scripts/browser.ts && node extension/scripts/known-page.ts && node parent/test/browser.ts && node parent/test/with-server.ts",
-    "prove": "npm run check && node proof/scripts/all.ts"
+    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" extension/scripts/known-page.ts parent/test/browser.ts parent/test/with-server.ts",
+    "whole": "node proof/scripts/all.ts --together",
+    "prove": "npm run check && npm run whole"
   },
   "devDependencies": {
     "@types/chrome": "0.3.10",

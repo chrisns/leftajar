@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { manifestUpdateUrl } from './check-package.ts';
 import type { Workspace } from './release.ts';
 
-const root = new URL('../../', import.meta.url).pathname;
+export const root = new URL('../../', import.meta.url).pathname;
 const source = join(root, 'extension/package.json');
 
 /** Without these, a pass would mean nothing. */
@@ -28,8 +28,9 @@ export const workspace: Workspace = {
       if (!hasTests(join(root, name))) throw new Error(`${name}/ has no tests`);
     }
     run('test');
-    // Password boxes, closed frames, the database and what the pages show exist only in a real browser. About ten minutes.
-    run('browser');
+    // Password boxes, closed frames, the database and what the pages show exist only in a real browser. This is all that
+    // npm run prove has, so it need not be run first.
+    run('whole');
   },
 
   build() {
