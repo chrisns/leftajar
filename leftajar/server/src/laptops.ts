@@ -106,13 +106,14 @@ export function heardFrom(core: Core, laptop: Laptop, beat: Input<'heartbeat'>):
   const failing = beat.picturesFailing || stuck(core, laptop, beat.waiting);
   run(core.db, 'UPDATE laptops SET last_heard_at = ?, version = ?, waiting = ?, pictures_failing = ? WHERE id = ?',
     core.now(), beat.version, beat.waiting, failing ? 1 : 0, laptop.deviceId);
+  run(core.db, 'UPDATE laptops SET watches_calls = ? WHERE id = ?', beat.watchesCalls ? 1 : 0, laptop.deviceId);
   if (beat.chrome) run(core.db, 'UPDATE laptops SET chrome = ?, chrome_since = ? WHERE id = ? AND chrome IS NOT ?', beat.chrome, core.now(), laptop.deviceId, beat.chrome);
 }
 
 export type LaptopRow = {
   id: string; child_id: string; name: string; paired_at: number; removed_at: number | null; version: string;
   last_heard_at: number | null; last_picture_at: number | null; waiting: number; pictures_failing: number;
-  chrome: string | null; chrome_since: number | null;
+  chrome: string | null; chrome_since: number | null; watches_calls: number;
 };
 /** Removed ones too, while their pictures last. */
 export const laptopsOf = (core: Core, childId: string): LaptopRow[] =>
@@ -122,6 +123,7 @@ export const laptopViews = (core: Core, childId: string): LaptopView[] =>
   laptopsOf(core, childId).filter((row) => row.removed_at === null).map((row) => ({
     deviceId: row.id, name: row.name, joinedAt: iso(row.paired_at), version: row.version, waiting: row.waiting,
     picturesFailing: row.pictures_failing === 1 || losing(core, row),
+    ...(row.last_heard_at !== null && { watchesCalls: row.watches_calls === 1 }),
     lastHeardAt: row.last_heard_at === null ? null : iso(row.last_heard_at),
     lastPictureAt: row.last_picture_at === null ? null : iso(row.last_picture_at),
     ...(row.chrome !== null && row.chrome_since !== null && { chrome: { version: row.chrome, firstSeen: iso(row.chrome_since) } }),

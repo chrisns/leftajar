@@ -1,4 +1,4 @@
-import type { JoinMessage, JoinReply } from '../src/messages.ts';
+import type { JoinMessage, JoinReply, TellMessage, TellReply } from '../src/messages.ts';
 
 /**
  * A hand-written stand-in for the parts of Chrome the worker uses. It copies documented behaviour that catches people out:
@@ -7,7 +7,7 @@ import type { JoinMessage, JoinReply } from '../src/messages.ts';
  * allowed. Anything not here throws.
  */
 /** inFrames: what is found inside a frame, by its address. Nothing, unless said. onShow: it is in sight, and more than a button. */
-export type FakePage = { frames: string[]; inFrames: Record<string, { password?: boolean; onShow?: boolean }>; password: boolean; playing: boolean; hidden: boolean; ready: boolean; canLook: boolean };
+export type FakePage = { frames: string[]; inFrames: Record<string, { password?: boolean; onShow?: boolean; live?: boolean }>; password: boolean; playing: boolean; /** A camera or a voice, live: a call. */ live?: boolean; hidden: boolean; ready: boolean; canLook: boolean };
 type FakeTab = { id: number; windowId: number; url: string; pendingUrl?: string; title: string; active: boolean; audible: boolean; splitViewId: number; page: FakePage };
 type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
 const home = 'chrome-extension://fake/';
@@ -65,7 +65,7 @@ export class FakeChrome {
 
   readonly events = {
     onAlarm: new Event<[{ name: string }]>(), onStartup: new Event<[]>(), onInstalled: new Event<[{ reason: string }]>(),
-    onUpdateAvailable: new Event<[{ version: string }]>(), onMessage: new Event<[JoinMessage, { id: string; url: string }, (r: JoinReply) => void]>(),
+    onUpdateAvailable: new Event<[{ version: string }]>(), onMessage: new Event<[JoinMessage | TellMessage, { id: string; url: string }, (r: never) => void]>(),
     onStateChanged: new Event<[string]>(), onClicked: new Event<[]>(), onFocusChanged: new Event<[number]>(),
     onCommitted: new Event<[{ tabId: number; frameId: number; url: string }]>(), onHistoryStateUpdated: new Event<[{ tabId: number; frameId: number; url: string }]>(),
     onReferenceFragmentUpdated: new Event<[{ tabId: number; frameId: number; url: string }]>(), onRemoved: new Event<[number]>(),
@@ -110,13 +110,14 @@ export class FakeChrome {
       getAllFrames: async ({ tabId }: { tabId: number }) => { const t = this.#tab(tabId); return [t.url, ...t.page.frames].map((url, frameId) => ({ url, frameId })); },
     },
     scripting: {
-      executeScript: async ({ target: { tabId, allFrames, frameIds } }: { target: { tabId: number; allFrames?: boolean; frameIds?: number[] } }): Promise<{ frameId: number; result: unknown }[]> => {
+      executeScript: async ({ func, target: { tabId, allFrames, frameIds } }: { func: { name: string }; target: { tabId: number; allFrames?: boolean; frameIds?: number[] } }): Promise<{ frameId: number; result: unknown }[]> => {
         const { url, page } = this.#tab(tabId);
         this.looked.push(url);
         if (!page.canLook || !/^https?:/.test(url)) throw new Error('Cannot access contents of url "' + url + '"');
         if (frameIds) return frameIds.map((frameId) => ({ frameId, result: page.inFrames[page.frames[frameId - 1]!]?.onShow ?? false }));
-        const { hidden, ready, playing, password } = page;
-        const inside = [{ url, hidden, ready, playing, secret: password }, ...page.frames.map((frame) => ({ url: frame, hidden, ready: true, playing: false, secret: page.inFrames[frame]?.password ?? false }))];
+        const { hidden, ready, playing, password, live = false } = page;
+        if (func.name === 'liveInside') return [live, ...page.frames.map((frame) => page.inFrames[frame]?.live ?? false)].map((result, frameId) => ({ frameId, result }));
+        const inside = [{ url, hidden, ready, playing, secret: password, live }, ...page.frames.map((frame) => ({ url: frame, hidden, ready: true, playing: false, secret: page.inFrames[frame]?.password ?? false, live: page.inFrames[frame]?.live ?? false }))];
         // Chrome runs it in the main frame alone unless asked for them all.
         return (allFrames ? inside : inside.slice(0, 1)).map((result, frameId) => ({ frameId, result }));
       },
@@ -131,7 +132,7 @@ export class FakeChrome {
         this.tabs.push({ ...this.#newTab(url), windowId: this.windows[0]!.id, active: false });
         this.turnTo(this.tabs.at(-1)!);
       },
-      update: async (id: number, { active }: { active?: boolean }) => { if (active) this.turnTo(this.#tab(id)); },
+      update: async (id: number, { active, url }: { active?: boolean; url?: string }) => { if (active) this.turnTo(this.#tab(id)); if (url) this.go(this.#tab(id), url); },
       captureVisibleTab: async (windowId: number) => {
         // Chrome counts these by a steady clock, so ones from before the clock was put back are long past.
         if (this.captures.filter((c) => Math.abs(this.now() - c.at) < 1000).length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
@@ -169,6 +170,8 @@ export class FakeChrome {
     for (const t of this.tabs) if (t.windowId === tab.windowId) t.active = t === tab;
     this.events.onActivated.emit({ tabId: tab.id, windowId: tab.windowId });
   }
+  /** Somewhere else in the same tab. */
+  go(tab: FakeTab, url: string): void { tab.url = url; tab.page.live = false; this.events.onCommitted.emit({ tabId: tab.id, frameId: 0, url }); }
   fetchUpdate(version: string): void { this.waitingUpdate = version; this.events.onUpdateAvailable.emit({ version }); }
   close(tab: FakeTab): void {
     this.tabs = this.tabs.filter((t) => t !== tab);
@@ -177,8 +180,11 @@ export class FakeChrome {
   async join(message: Partial<JoinMessage> = {}, from = home + 'setup.html'): Promise<JoinReply | 'ignored'> {
     return new Promise((resolve) => {
       const full = { kind: 'join' as const, address: 'home.example', code: 'abcd-2345', laptopName: 'Blue laptop', ...message };
-      if (!this.events.onMessage.emit(full, { id: 'fake', url: from }, resolve).includes(true)) resolve('ignored');
+      if (!this.events.onMessage.emit(full, { id: 'fake', url: from }, resolve as (r: never) => void).includes(true)) resolve('ignored');
     });
+  }
+  async tell(from = home + 'day.html'): Promise<TellReply | 'ignored'> {
+    return new Promise((resolve) => { if (!this.events.onMessage.emit({ kind: 'tell' }, { id: 'fake', url: from }, resolve as (r: never) => void).includes(true)) resolve('ignored'); });
   }
 
   /** Chrome stopping the worker: its memory and listeners go, everything else stays, unless an update was waiting for this. */

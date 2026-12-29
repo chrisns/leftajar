@@ -1,4 +1,5 @@
 import { ApiError, isNewer, localDate, type Call, type DayView, type LaptopView, type Overview } from '@leftajar/contract';
+import { drawCallRules, drawCalls, drawNews } from './calls.ts';
 import { bare, createCare } from './care.ts';
 import { dateBar, drawDay, drawKey } from './day.ts';
 import { html, show, type Html } from './html.ts';
@@ -215,6 +216,8 @@ export function startParentPage(options: ParentPage): void {
           break;
         }
         case 'steps': care.steps(); break;
+        case 'saw': void saw(owner, (pressed.dataset.ids ?? '').split(' ')); break;
+        case 'call-rules': { const child = state.overview.children.find((c) => c.childId === owner); if (child) care.callRules(child); break; }
         case 'picture-again': care.pictureAgain(owner, childName(state.overview, owner), pressed.dataset.address!); break;
         case 'join': void join(owner); break;
         case 'lost': void cutOff(owner); break;
@@ -222,6 +225,15 @@ export function startParentPage(options: ParentPage): void {
       }
     }, { signal });
 
+    async function saw(childId: string, ids: string[]): Promise<void> {
+      try { await call('sawCalls', { childId, ids }, signal); }
+      catch (error) {
+        if (signal.aborted) return;
+        if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }
+        alert('The server at home did not answer, so this is still marked as not seen. Try again.');
+      }
+      void refresh();
+    }
     async function cutOff(deviceId: string): Promise<void> {
       const child = state.overview.children.find((c) => c.laptops.some((l) => l.deviceId === deviceId));
       const laptop = child?.laptops.find((l) => l.deviceId === deviceId);
@@ -285,6 +297,7 @@ export function home(state: State): Html {
   return html`<main>
     ${lost ? html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${asOf}. <button data-do="again">Try again</button></p>`
       : checking && html`<p class="checking" role="status">Checking. This is how things were at ${asOf}.</p>`}
+    ${drawNews(overview.children, now, zone, current)}
     ${overview.homeNearlyFull && html`<p class="alarm">The computer at home is nearly full. Pictures may stop. Whoever looks after it should make room.</p>`}
     ${overview.children.length === 0 && html`<p class="nothing">No children yet. They are added on the server at home.</p>`}
     ${(overview.lockedAway ?? []).map((l) => html`<p class="alarm" data-key="locked-${l.childId}-${l.at}">${count(l.pictures, 'picture')} from ${childName(overview, l.childId)}'s laptop, locked away by ${l.by} on ${longDate(dateOf(Date.parse(l.at), zone))}. The address: ${l.addresses.map(bare).join(', ')}. If nobody has rung the police about it, do it today. <button data-do="steps">What to do</button></p>`)}
@@ -293,11 +306,12 @@ export function home(state: State): Html {
     <div class="now" data-key="now">${overview.children.map((child) => nowCard(child, state, now, zone, current))}</div>
     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
       const day = days.get(childId);
-      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawKept(day, true)}</section>`;
+      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawCalls(day, true)}${day && drawKept(day, true)}</section>`;
     })}</div>${drawKey()}${worried(shown.keptDays)}`}
     <section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
         ${child.laptops.map((laptop) => laptopLine(laptop, offered(child, overview), now, zone, current))}
+        ${drawCallRules(child)}
         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
     </section>
     <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones. They show what was open on a child's account, not who was sitting there. "Keep this", on a picture, holds it for longer. There is no second copy of anything here.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;

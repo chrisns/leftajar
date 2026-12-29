@@ -19,7 +19,7 @@ test('the list holds what a child must be told, and nothing untrue', () => {
   const told = notice(7).join(' ');
   for (const must of [
     /once a minute/, /homework too/, /[Hh]iding our sign does not stop it/, /your friends type/, /your searches/, /name and address/,
-    /So can you: click the Leftajar sign/, /camera or the microphone/, /Meet and Teams calls/, /Zoom calls are in the pictures too/, /Other calls may be pictured, faces too/,
+    /So can you: click the Leftajar sign/, /camera or the microphone/, /leaves out video calls/, /see which call service you opened, and when/, /choose which work, and when/, /If a call upsets you, press the button/,
     /help pages like Childline/, /Other help pages might be pictured/, /banks/, /password/, /Nobody is told which page/, /kept for 7 days/,
     /keep some for longer/, /Pictures miss a lot/, /most searches naming a help service/, /AI chats are pictured/, /tell a grown-up/,
   ]) expect(told).toMatch(must);

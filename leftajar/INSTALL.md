@@ -417,7 +417,9 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 5. **Moving a child to another unit?** Set up the new unit first, with the Leftajar row and its address. Then move the account, and check `chrome://policy` on the laptop the same day. In a unit without the row, Chrome removes Leftajar and any pictures not yet sent.
 6. **Keep the child's old account and its Family Link settings ready for good.** They are the way back, the same evening.
 7. **Tell the people who will be in the pictures.** Tell the parents of friends who share documents with your child: that the laptop takes a picture of the screen each minute, that only your family sees them, when they are deleted, and that what they type in a shared document may be in one. If someone says no, move that chat elsewhere. Ask the school: "We take a picture of our child's screen each minute at home. Only we see them, and they are deleted after a few days. Is that all right on school pages, and in live lessons?"
-8. **Know what happens to video calls.** Google Meet and Teams pages are left out. A call inside another page, or on another service, may still be pictured. **Zoom is pictured**, because it is often used for lessons. If it is used for lessons or clubs, tell the child and whoever runs them first. A real Zoom call on a Chromebook is **unproven**: its video may not show.
+8. **Know what happens to video calls.** They are never pictured: not Meet, Teams, Zoom or any other service we know, and not a live camera or voice in another page. Zoom was pictured up to version 0.1.1. Instead, your page says which service was opened and when. It shows that when you open it: nothing is sent to your phone. **It can miss a call**: an Android app, a service we do not know, or a laptop on an older version. A real call on a Chromebook is **unproven**.
+9. **Choose which calls work, and when.** On your page, under **Laptops**, press **Change calls**. Nothing is limited until you do. It works in Chrome only. Ask the school before you stop Meet or Teams: lessons may use them, and so may a counsellor.
+10. **Show each child the button.** "Something on a call upset me" is at the top of their pictures. It asks nothing, and tells every grown-up who uses your page the time and no more. Agree now what you will do when it is pressed: go to them, listen, and do not ask to be shown anything. You see it only when you open your page, so look often.
 
 ## What to tell the children, and what to know yourselves
 
@@ -779,7 +781,8 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
 - Signing out and in to get an update that Chrome has put off.
 - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
-- Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. When Zoom is pictured, its video may still not show.
+- Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
+- Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.
 - Turning Chat, Gemini and the extra Google services off, and what that does to an ordinary day.

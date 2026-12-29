@@ -1,4 +1,4 @@
-import { describePage, isMoneySite, mayPicture, type Page } from '@leftajar/contract';
+import { describePage, isCallSite, isMoneySite, isStreamedGame, mayPicture, type Page } from '@leftajar/contract';
 import { within } from './small.ts';
 
 /**
@@ -44,11 +44,13 @@ export async function lookAt(tab: chrome.tabs.Tab, now: number, ours: readonly s
   const seen = await ask(chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: lookInside, injectImmediately: true }));
   const main = seen?.find((s) => s.frameId === 0)?.result;
   const look = { hidden: main?.hidden ?? false, playing: seen?.some((s) => s.result?.playing) ?? false, changedAt };
-  // A bank's frame counts only on show: shops carry hidden ones, and small ones that are only a button. If Chrome will not say, it is on show.
-  const banks = (frames ?? []).flatMap((f) => (f.frameId !== 0 && isMoneySite(f.url) ? [f.frameId] : []));
-  const bank = banks.length > 0 && (await ask(chrome.scripting.executeScript({ target: { tabId: id, frameIds: banks }, func: frameOnShow, injectImmediately: true })))?.every((s) => s.result === false) !== true;
-  /** A box for a password or a card number, or a bank. */
-  const secret = bank || (seen?.some((s) => s.result?.secret) ?? false);
+  // A bank's or a call's frame counts only on show: shops and documents carry hidden ones, and small ones that are only a button. If Chrome will not say, it is on show.
+  const others = (frames ?? []).flatMap((f) => (f.frameId !== 0 && (isMoneySite(f.url) || isCallSite(f.url)) ? [f.frameId] : []));
+  const other = others.length > 0 && (await ask(chrome.scripting.executeScript({ target: { tabId: id, frameIds: others }, func: frameOnShow, injectImmediately: true })))?.every((s) => s.result === false) !== true;
+  /** Somebody's camera or voice, live: a call, whatever the site. Unless it is a game played on a far-off computer. */
+  const call = !isStreamedGame(url) && (seen?.some((s) => s.result?.live) ?? false);
+  /** A box for a password or a card number, a bank, or a call. */
+  const secret = other || call || (seen?.some((s) => s.result?.secret) ?? false);
   const looked = frames !== null && main !== undefined && seen?.every((s) => s.result) === true;
   // Again, as a frame may have come or moved since, or Chrome may not have listed them.
   const page = byAddress([...listed, ...(seen ?? []).flatMap((s) => s.result?.url ?? [])]);
@@ -69,7 +71,7 @@ export async function lookAt(tab: chrome.tabs.Tab, now: number, ours: readonly s
   }
 }
 
-/** Runs inside a bank's frame, on its own. Is it in sight, and big enough to be more than a button? */
+/** Runs inside a bank's or a call's frame, on its own. Is it in sight, and big enough to be more than a button? */
 function frameOnShow(): boolean | Promise<boolean> {
   if (innerWidth < 250 || innerHeight < 200) return false; // not drawn at all is 0 by 0
   return new Promise((done) => {
@@ -80,8 +82,9 @@ function frameOnShow(): boolean | Promise<boolean> {
 }
 
 /** Runs inside the page, in each frame, on its own: it cannot use anything outside itself. */
-function lookInside(): { url: string; hidden: boolean; ready: boolean; playing: boolean; secret: boolean } {
+function lookInside(): { url: string; hidden: boolean; ready: boolean; playing: boolean; secret: boolean; live: boolean } {
   let found = false;
+  let live = false;
   // A floating video that is paused is not in use. Inside a closed part of a page this is the part and not the video, and then we take it to be playing.
   const floating = document.pictureInPictureElement as HTMLVideoElement | null;
   let playing = floating !== null && !floating.paused && !floating.ended;
@@ -112,10 +115,11 @@ function lookInside(): { url: string; hidden: boolean; ready: boolean; playing: 
     }
     // A silent loop is decoration, not something being watched.
     for (const video of root.querySelectorAll('video')) playing ||= !video.paused && !video.ended && video.readyState > 2 && !(video.muted && video.loop);
+    for (const { srcObject } of root.querySelectorAll<HTMLMediaElement>('video, audio')) live ||= srcObject instanceof MediaStream && srcObject.getTracks().some((t) => t.readyState === 'live' && !(t instanceof CanvasCaptureMediaStreamTrack)); // one drawn by the page itself is no camera
     for (const element of root.querySelectorAll('*')) {
       const inner = element instanceof HTMLElement ? chrome.dom.openOrClosedShadowRoot(element) : null;
       if (inner) roots.push(inner);
     }
   }
-  return { url: location.href, hidden: document.visibilityState === 'hidden', ready: document.readyState !== 'loading', playing, secret: found };
+  return { url: location.href, hidden: document.visibilityState === 'hidden', ready: document.readyState !== 'loading', playing, secret: found, live };
 }

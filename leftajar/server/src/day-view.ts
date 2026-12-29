@@ -1,4 +1,5 @@
 import { localDate, Minute, type DayView, type GapReason, type ShownGap } from '@leftajar/contract';
+import { callRulesOf, callsBetween, tellsBetween } from './calls.ts';
 import { iso, keptSince, minuteMs, type Core } from './core.ts';
 import { all, get } from './db.ts';
 import { addDays, dayBounds, type Span } from './days.ts';
@@ -31,7 +32,8 @@ export function dayView(core: Core, childId: string, wanted: string | null): Day
     }))
     .filter(({ minutes, gaps, inUse }) => inUse || minutes.length > 0 || gaps.length > 0)
     .map(({ inUse, ...laptop }) => laptop);
-  return { childName: childNamed(core, childId), localDate: date, today, days: daysHeld(core, childId, today), timeZone, keptDays, laptops, kept: keptOf(core, childId), putAway: putAway(core, childId) };
+  return { childName: childNamed(core, childId), localDate: date, today, days: daysHeld(core, childId, today), timeZone, keptDays, laptops, kept: keptOf(core, childId), putAway: putAway(core, childId),
+    calls: callsBetween(core, childId, shown), tells: tellsBetween(core, childId, bounds), callRules: callRulesOf(core, childId) };
 }
 
 function minutesIn(core: Core, laptop: LaptopRow, { from, to }: Span): Minute[] {

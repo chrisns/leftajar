@@ -43,13 +43,10 @@ test('help sites under newer names, and the places they send a child', () => {
   expect(mayPicture('https://school.example/', ['https://age.yoti.com/'])).toBe(true); // an age check inside an ordinary page
   for (const url of ['https://callhandling.co.uk/', 'https://school.tfaforms.net/1', 'https://notsolunaapp.com/', 'https://nottalkgrief.org/', 'https://notiwf.org.uk/']) expect(mayPicture(url, []), url).toBe(true);
 });
-test('a Zoom call is pictured', () => {
-  for (const url of ['https://us02web.zoom.us/wc/123/join', 'https://app.zoom.us/wc/123/start', 'https://zoom.us/test']) expect(mayPicture(url, []), url).toBe(true);
-  for (const url of ['https://zoom.us/signin', 'https://us02web.zoom.us/signup']) expect(mayPicture(url, []), url).toBe(false);
-});
-test('a Meet or Teams call is left out, but not a document with a call hidden in it', () => {
+test('a call is left out, but not a document with a call hidden in it', () => {
   for (const url of [
     'https://meet.google.com/abc-defg-hij', 'https://teams.microsoft.com/v2/', 'https://teams.cloud.microsoft/', 'https://teams.live.com/meet/1',
+    'https://us02web.zoom.us/wc/123/join', 'https://app.zoom.us/wc/123/start', 'https://zoom.us/test', 'https://zoom.com/j/1', 'https://whereby.com/room', 'https://meet.jit.si/Room', 'https://acme.webex.com/meet/sam', 'https://facetime.apple.com/join',
   ]) {
     expect(mayPicture(url, []), url).toBe(false);
     expect(describePage(url, 'A call', []), url).toBeNull();

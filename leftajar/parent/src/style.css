@@ -166,6 +166,9 @@ dialog { color: var(--ink); border: 0; }
 
 /* The child's own page */
 .mine main { max-width: 900px; }
+.tell { background: var(--card); border-radius: 12px; padding: 10px 14px; display: grid; gap: 8px; justify-items: start; }
+.call-rules { margin: 10px 0; display: grid; gap: 6px; justify-items: start; } .call-rules ul, .checking ul { padding-left: 1.2rem; }
+.care fieldset { border: 0; padding: 0; display: grid; gap: 8px; } .care fieldset:not(:has(option[value=between]:checked)) label:has([type=time]) { display: none; } .care select { font: inherit; min-height: 44px; padding: 8px; border-radius: 10px; background: var(--card); color: inherit; } .care legend { font-weight: 700; margin-bottom: 4px; } .care label.tick { display: flex; gap: 10px; align-items: center; font-weight: 400; } .care label.tick input { width: 22px; height: 22px; }
 .hello { display: grid; gap: 6px; padding: 8px 2px 12px; }
 .hello h1 { font-size: 1.625rem; }
 .hello p { max-width: 44rem; }

@@ -56,6 +56,19 @@ const migrations = [`
   ) STRICT;
 `, `
   CREATE TABLE kept_days (one INTEGER PRIMARY KEY CHECK (one = 1), days INTEGER NOT NULL) STRICT;
+`, `
+  ALTER TABLE laptops ADD COLUMN watches_calls INTEGER NOT NULL DEFAULT 0;
+  CREATE TABLE calls (
+    laptop_id TEXT NOT NULL REFERENCES laptops(id), id TEXT NOT NULL, child_id TEXT NOT NULL, from_at INTEGER NOT NULL, to_at INTEGER NOT NULL,
+    service BLOB NOT NULL, seen_by TEXT, seen_at INTEGER, PRIMARY KEY (laptop_id, id)
+  ) STRICT;
+  CREATE INDEX calls_by_time ON calls (child_id, to_at);
+  CREATE TABLE tells (
+    laptop_id TEXT NOT NULL REFERENCES laptops(id), id TEXT NOT NULL, child_id TEXT NOT NULL, at INTEGER NOT NULL,
+    seen_by TEXT, seen_at INTEGER, PRIMARY KEY (laptop_id, id)
+  ) STRICT;
+  CREATE INDEX tells_by_child ON tells (child_id, at);
+  CREATE TABLE call_rules (child_id TEXT PRIMARY KEY, rules TEXT NOT NULL, saved_by TEXT NOT NULL, saved_at INTEGER NOT NULL) STRICT;
 `];
 
 export function openDatabase(path: string): Db {

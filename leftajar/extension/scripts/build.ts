@@ -32,7 +32,7 @@ export async function buildExtension({ out, updateUrl, version: asked }: Options
   for (const size of [16, 32]) writeFileSync(join(out, `icons/off-${size}.png`), icon(size, 'off'));
   for (const size of [16, 32, 48, 128]) writeFileSync(join(out, `icons/on-${size}.png`), icon(size, 'on'));
   await build({
-    absWorkingDir: here, entryPoints: { worker: 'src/index.ts', setup: 'src/setup.ts', day: 'src/day.ts' },
+    absWorkingDir: here, entryPoints: { worker: 'src/index.ts', setup: 'src/setup.ts', day: 'src/day.ts', 'no-calls': 'src/no-calls.ts' },
     outdir: out, bundle: true, format: 'iife', platform: 'browser', target: 'chrome' + minimumChrome, charset: 'utf8', legalComments: 'none', logLevel: 'warning',
   });
   return { directory: out, version, minimumChrome };

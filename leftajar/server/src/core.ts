@@ -20,7 +20,7 @@ export const iso = (milliseconds: number): string => new Date(milliseconds).toIS
 export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
 
 export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'removed-laptop' | 'forgot-pictures' | 'opened-day'
-  | 'kept' | 'kept-longer' | 'let-go' | 'locked' | 'pictured-again' | 'deleted-locked';
+  | 'kept' | 'kept-longer' | 'let-go' | 'locked' | 'pictured-again' | 'deleted-locked' | 'set-calls';
 /** 'server' is somebody at the server itself, whose name we cannot know. */
 export type Who = { kind: 'parent' | 'laptop' | 'server'; name: string };
 /** Who did what. Never put a site or a title in it: it outlives the pictures. */

@@ -1,7 +1,7 @@
 ---
 nav: What it pictures
 title: What it pictures, and what it *leaves out*
-lede: The Chrome windows on show, once a minute, while the laptop is in use. Some pages are never pictured, and nobody is told which.
+lede: The Chrome windows on show, once a minute, while the laptop is in use. Some pages are never pictured, and a gap never says which.
 ---
 ## What the child is told
 
@@ -13,7 +13,9 @@ These are the words on the laptop, before it joins and under the child’s pictu
 
 ## Pages that are left out
 
-Help sites, banks, sign-in and password pages, Google Meet and Teams are never pictured. Nor are new tabs, blank tabs, pages still loading, and most searches that name a help service. In every case the parent sees the same two words, “Not pictured”. The laptop does not record which page it was, in a message, a note or a log.
+Help sites, banks, sign-in and password pages and video calls are never pictured. Nor are new tabs, blank tabs, pages still loading, and most searches that name a help service. In every case the parent sees the same two words, “Not pictured”. The laptop does not record which page it was, in a message, a note or a log.
+
+Video calls are the one exception. A parent and the child both see which call service was opened, and when. They never see who was on it or what was said. Some calls can be missed, such as one in an Android app.
 
 @@shots struck
 

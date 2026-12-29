@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ApiError, localDate, type Input, type Kept, type Output, type Parent } from '@leftajar/contract';
+import { ApiError, isCallSite, localDate, type Input, type Kept, type Minute, type Output, type Parent } from '@leftajar/contract';
 import { iso, keptSince, minuteMs, record, type Core } from './core.ts';
 import { addDays, dayBounds } from './days.ts';
 import { all, get, run, transaction, type Db } from './db.ts';
+import { aboutMinute } from './minutes.ts';
 
 /** "Keep this". A comment without what came before it is easy to dispute. */
 const before = 10 * minuteMs;
@@ -43,6 +44,7 @@ export function keepPicture(core: Core, { name }: Parent, { keepId, pictureId, n
       if (!first) throw new ApiError('bad-request', 'That number was used for something else');
       return first;
     }
+    if (isCallSite(pageOf(core, pictureId))) throw new ApiError('forbidden', 'Pictures of a call are not kept');
     const oldest = keptSince(core);
     // Held already. A new stretch could take in neighbours that have had their days.
     if (picture.at <= oldest) throw new ApiError('conflict', 'That picture is kept already. Keep it for longer instead');
@@ -54,6 +56,14 @@ export function keepPicture(core: Core, { name }: Parent, { keepId, pictureId, n
     record(core, { kind: 'parent', name }, 'kept', picture.child_id, keepId);
     return keptOf(core, picture.child_id).find((k) => k.keepId === keepId)!;
   });
+}
+
+/** Version 0.1.0 pictured Zoom. Those go when their days are up, and nobody can hold one for longer. */
+function pageOf(core: Core, pictureId: string): string {
+  const row = get<{ laptop_id: string; id: string; sealed: Uint8Array }>(core.db,
+    'SELECT minutes.laptop_id, minutes.id, sealed FROM pictures JOIN minutes ON minutes.laptop_id = pictures.laptop_id AND minutes.id = minute_id WHERE pictures.id = ?', pictureId);
+  const { windows } = row ? JSON.parse(core.seal.open(row.sealed, aboutMinute(row.laptop_id, row.id)).toString()) as Pick<Minute, 'windows'> : { windows: [] };
+  return windows.flatMap((w) => (w.pictured && w.picture.id === pictureId ? [w.page.url] : []))[0] ?? '';
 }
 
 export function keepLonger(core: Core, { name }: Parent, { keepId, reviewOn }: Input<'keepLonger'>): Kept {
