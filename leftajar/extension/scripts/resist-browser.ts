@@ -7,7 +7,7 @@ import { join as path } from 'node:path';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type Page } from 'playwright';
-import { draftOf, openHome } from '../test/enforce/home.ts';
+import { draftOf, noonZone, openHome } from '../test/enforce/home.ts';
 import { buildExtension } from './build.ts';
 import { openSites, reads } from './made-up.ts';
 import { join, pause, until, worker } from './rig.ts';
@@ -25,7 +25,7 @@ const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(fo
 const tears = '<h1>Karts</h1><textarea id=t></textarea><script>fight=false;torn=0;const tear=()=>{if(fight)for(const e of document.querySelectorAll("html>dialog,leftajar-cover")){e.remove();torn++}};new MutationObserver(tear).observe(document,{childList:true,subtree:true});onbeforeunload=e=>e.preventDefault()</script>';
 const stays = '<h1>Race</h1><script>refused=0;navigation.addEventListener("navigate",e=>{if(e.cancelable){e.preventDefault();refused++}})</script>';
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? stays : tears));
-const home = await openHome(Date.now);
+const home = await openHome(Date.now, { timeZone: noonZone(Date.now()) });
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: home.family.fetch });
 await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
 const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;

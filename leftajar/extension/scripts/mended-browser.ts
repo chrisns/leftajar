@@ -8,7 +8,7 @@ import { join as path } from 'node:path';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type Page } from 'playwright';
-import { draftOf, openHome } from '../test/enforce/home.ts';
+import { draftOf, noonZone, openHome } from '../test/enforce/home.ts';
 import { buildExtension } from './build.ts';
 import { openSites, pressOurs, reads } from './made-up.ts';
 import { join, minuteNow, pause, until, worker } from './rig.ts';
@@ -25,7 +25,7 @@ const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(fo
 /** Listens as early and as widely as a page can. */
 const nosy = '<script>heard=[];for(const t of ["keydown","keypress","keyup","beforeinput","textInput","input","compositionend","paste"])for(const c of [true,false])addEventListener(t,e=>{heard.push(e.key??e.data??t)},c)</script><h1>Hamsters</h1><textarea id=t></textarea>';
 const sites = await openSites(work, () => nosy);
-const home = await openHome(Date.now);
+const home = await openHome(Date.now, { timeZone: noonZone(Date.now()) });
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: home.family.fetch });
 await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
 const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;

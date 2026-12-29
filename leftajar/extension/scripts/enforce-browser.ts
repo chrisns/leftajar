@@ -10,7 +10,7 @@ import type { MinuteUpload, RulesDraft } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
-import { draftOf, openHome } from '../test/enforce/home.ts';
+import { draftOf, noonZone, openHome } from '../test/enforce/home.ts';
 import { buildExtension } from './build.ts';
 import { highOurs, cloudgamePage, openSites, pressOurs, reads } from './made-up.ts';
 
@@ -42,7 +42,7 @@ const small = '<style>html{font-size:62.5%}</style>';
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : small + (host.endsWith('youtube.com') ? plain : essay)));
 
 // ---- Home ----
-const home = await openHome(Date.now);
+const home = await openHome(Date.now, { timeZone: noonZone(Date.now()) });
 /** Every minute home took: when its picture was begun, and which pages are in it. */
 const minutes: { at: number; pages: string[] }[] = [];
 /** Everything the laptop sent, as it came. Pictures are left out: in base64 they could spell anything. */
