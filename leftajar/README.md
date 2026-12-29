@@ -92,12 +92,12 @@ npm ci                            # install what the lock file says
 npm run check                     # types, then tests
 npm run typecheck -- extension    # one package
 npx vitest run server             # one package
-npm run browser                   # the parts that only exist in a real browser, about ten minutes
-npm run prove                     # all of it, on a computer left alone and unlocked: allow twenty minutes
+npm run browser                   # the parts that only exist in a real browser, about seven minutes
+npm run prove                     # all of it, on a computer left alone and unlocked, about ten minutes
 node proof/scripts/prove.ts       # only the parts together, about ten minutes
 ```
 
-`npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. To release, run `npm run prove && npm run release` in `release/`: `npm run release` by itself repeats all of it but `prove.ts` and `fresh-install.ts`. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
+`npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. The parts run side by side (`--together`), so it takes as long as the slowest. `npm run release`, in `release/`, runs all of it first. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
 
 GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `node proof/scripts/all.ts --list` names the parts, and a part that no job runs fails the first job. `prove.ts` refuses to start after 23:40 London time, so a run that late fails and is run again after midnight.
 

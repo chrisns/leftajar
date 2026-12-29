@@ -2,7 +2,10 @@ import { Instant, Release, Version, isNewer } from '@leftajar/contract';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, join, relative } from 'node:path';
+import { isReference } from './one-password.ts';
+
+const project = new URL('../../..', import.meta.url).pathname;
 
 /** What git holds in place of our server's address. */
 const standIn = 'https://leftajar.example.com';
@@ -16,10 +19,14 @@ export type Settings = {
   signingKey: string;
   /** A file of names that must not be in the package. Kept outside the project, as it holds the names. */
   neverShip: string;
+  /** Where 1Password has the passphrase of the signing key, as op://vault/item/field or op-environment://<its ID>/NAME. Only from settings.local.json. Without it, a person types it. */
+  passphraseFrom?: string;
+  /** For development only: a file outside the project that keeps the passphrase, so 1Password is asked once. Only from settings.local.json. */
+  passphraseCache?: string;
 };
 
 function readSettings(given: Partial<Record<keyof Settings, unknown>>): Settings {
-  const { baseAddress, channels, extensionId, signingKey, neverShip } = given;
+  const { baseAddress, channels, extensionId, signingKey, neverShip, passphraseFrom, passphraseCache } = given;
   const need = (ok: boolean, what: string): void => { if (!ok) throw new Error('settings.json: ' + what); };
   const url = typeof baseAddress === 'string' ? URL.parse(baseAddress) : null;
   need(url?.protocol === 'https:' && url.origin === baseAddress, 'baseAddress must be like https://name.example, with nothing after it');
@@ -27,7 +34,9 @@ function readSettings(given: Partial<Record<keyof Settings, unknown>>): Settings
   need(Array.isArray(channels) && channels.length > 1 && new Set(channels).size === channels.length && channels.every((c) => typeof c === 'string' && /^[a-z0-9-]{1,20}$/.test(c)), 'channels must list two or more, such as trial and child-1');
   need(Release.shape.extensionId.safeParse(extensionId).success, 'extensionId is not set. It comes from create-key.');
   need(typeof signingKey === 'string' && typeof neverShip === 'string', 'signingKey and neverShip must be paths');
-  return { baseAddress, channels, extensionId, signingKey, neverShip } as Settings;
+  need(passphraseFrom === undefined || isReference(passphraseFrom), 'passphraseFrom must be like op://vault/item/password or op-environment://<its ID>/NAME');
+  need(passphraseCache === undefined || (passphraseFrom !== undefined && typeof passphraseCache === 'string' && isAbsolute(pathOf(passphraseCache)) && relative(project, pathOf(passphraseCache)).startsWith('..')), 'passphraseCache needs passphraseFrom, and must be a whole path outside this project');
+  return { baseAddress, channels, extensionId, signingKey, neverShip, ...(passphraseFrom === undefined ? {} : { passphraseFrom }), ...(passphraseCache === undefined ? {} : { passphraseCache }) } as Settings;
 }
 
 const Past = Release.extend({ at: Instant, /** Set by an undo: the version whose code this is. */ codeOf: Version.nullable() });
@@ -64,9 +73,15 @@ export class Records {
 
   settings(): Settings {
     const given = JSON.parse(readFileSync(join(this.home, 'settings.json'), 'utf8')) as Partial<Settings>;
-    // The real address is kept out of git, in a file beside it.
+    if (given.passphraseFrom !== undefined || given.passphraseCache !== undefined) throw new Error('settings.json is public. Put passphraseFrom and passphraseCache in settings.local.json');
+    // The real address, and where the passphrase is, are kept out of git, in a file beside it.
     const own = join(this.home, 'settings.local.json');
-    if (existsSync(own)) given.baseAddress = (JSON.parse(readFileSync(own, 'utf8')) as Settings).baseAddress;
+    if (existsSync(own)) {
+      const { baseAddress, passphraseFrom, passphraseCache } = JSON.parse(readFileSync(own, 'utf8')) as Partial<Settings>;
+      if (baseAddress !== undefined) given.baseAddress = baseAddress;
+      if (passphraseFrom !== undefined) given.passphraseFrom = passphraseFrom;
+      if (passphraseCache !== undefined) given.passphraseCache = passphraseCache;
+    }
     if (given.baseAddress === standIn) throw new Error(`baseAddress is still the stand-in, and it is fixed at the first release. Put the real one in settings.local.json, as in settings.local.example.json`);
     return readSettings(given);
   }

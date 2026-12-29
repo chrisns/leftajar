@@ -24,11 +24,11 @@ For the parent who runs the Google Admin console. Do the steps in order, and sto
 - **Unproven** marks what nobody has yet seen on a real Chromebook. The full list is at the end.
 - **After step 4 is the best place to stop.** Google says a new account or a changed policy can take up to 24 hours, so let the night do the waiting.
 
-Menu names were checked against Google's own help pages on 22 December 2026, and nobody has yet followed them in the real console. If there is no **Devices > Chrome**, look for **Chrome browser** in the main menu: some accounts have it there. The names in `code` are Google's fixed policy names: if a menu has moved, search the settings page and trust `chrome://policy` on the laptop.
+Menu names were checked against Google's own help pages on 22 December 2026. Step 4 was followed in the real console on 29 December 2026, with everything on `Leftajar` and no unit inside it. If there is no **Devices > Chrome**, look for **Chrome browser** in the main menu: some accounts have it there. The names in `code` are Google's fixed policy names: if a menu has moved, search the settings page and trust `chrome://policy` on the laptop.
 
 | | |
 |---|---|
-| Extension ID | `ofkeiennfipdnckpebcdbkpaenmepclm`, until you make the new key in "Before you start", 2 |
+| Extension ID | `pepipnkffpjpldfipghmhfbdanhlomlk`, until you make a key of your own in "Before you start", 2 |
 | Trial update address | `https://leftajar.example.com/update/trial/update.xml` |
 | First child's | `https://leftajar.example.com/update/child-1/update.xml` |
 | Any other child's | The same, with their own folder in place of `child-1`, such as `child-2` |
@@ -61,9 +61,9 @@ Prices are from December 2026. The electricity is an estimate: nobody has measur
 4. **Make the first release.** In `leftajar/`:
    ```sh
    cd release
-   npm run prove && npm run release
+   npm run release
    ```
-   Allow about an hour, and leave the computer alone and unlocked. `prove` runs every test, many of them in a real browser, and ends with `Everything passed` or `NOT READY`. The release starts only if everything passed, and runs most of the tests again. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
+   Allow about ten minutes, and leave the computer alone and unlocked. It runs every test, many of them in a real browser, and goes on only after `Everything passed`. `NOT READY` means that something failed. It refuses to begin after 23:40. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
 5. **Put the release on the server.** At home, open `https://leftajar.example.com/health`. If it says `ok`, both servers are already running: **do not put them up again, and never make a new picture key**: go on to the release. If it does not answer, put them up first: `deploy/README.md`, "Once". For the trial, put a made-up child in the household file, whose `updates` is `trial`. Then copy the release over, with the commands under "Each release of the extension" in that README.
    - **Give each parent their own name and passphrase** in the household file, so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the only lock on the pictures.
 6. **Check from your phone, on the home Wi-Fi.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`, or a file that holds them. A sign-in page or an error means Chrome will fail too. Then open `https://leftajar.example.com` and sign in: the name, and where the passphrase is, are under "Sign in" in that README. On mobile data neither should open. That is on purpose, so put the phone back on the home Wi-Fi.
@@ -138,21 +138,21 @@ First look at two things. Beside your domain, probably under **Account > Domains
 3. Choose the new row. In the panel on the right:
    - **Installation policy**: **Force install + pin to browser toolbar**. The pin is the sign the child sees. It is one choice, not two. Not plain "Force install", which has no pin, and not the one ending "allow users to disable".
    - **Deployment settings > Installation URL**: the trial update address again. If it is already there, leave it.
-   - **Deployment settings > Update URL**: **Installation URL (see above)**. **With the other choice it installs once and never updates.**
+   - **Deployment settings > Update URL**: **Installation URL (see above)**. The console starts on the other choice, so look, even if you have changed nothing. **With the other choice it installs once and never updates.**
    - **Minimum version required**: leave it at **No restriction**. **Version pinning**, if it is shown: **Not pinned**.
    - **Policy for extensions**: paste this.
      ```json
      { "serverUrl": { "Value": "https://leftajar.example.com" } }
      ```
      Keep the `"Value"` part. Without it Chrome refuses the settings, and if it had good ones before, it quietly goes on using those. Save, open another row, then come back and check that the text is still there. If the box is missing, carry on: you will type the address at joining.
-   - **Permissions and URL access**: block the permissions in the second table below. A forced extension gets any new permission with no question on the screen. This makes Chrome refuse a Leftajar that asks for one of these, whoever signed it. It must be on Leftajar's own row: the same setting for all extensions does not reach it. **Unproven**: the console may not offer this for an extension from a custom address. If so, leave it out and go on.
+   - **Permissions and URL access**: block the permissions in the second table below. A forced extension gets any new permission with no question on the screen. This makes Chrome refuse a Leftajar that asks for one of these, whoever signed it. It must be on Leftajar's own row: the same setting for all extensions does not reach it. The real console did offer this for an extension from a custom address, on 29 December 2026.
 4. **Save**. The button may say **Override** instead: that is right on a unit below the top. It is the same for every setting below.
 
 What the laptop must end up with, for comparing in step 6:
 
 | Policy | Value |
 |---|---|
-| `ExtensionSettings` | `{"ofkeiennfipdnckpebcdbkpaenmepclm": {"installation_mode": "force_installed", "update_url": "https://leftajar.example.com/update/trial/update.xml", "override_update_url": true, "toolbar_pin": "force_pinned"}}` |
+| `ExtensionSettings` | `{"pepipnkffpjpldfipghmhfbdanhlomlk": {"installation_mode": "force_installed", "update_url": "https://leftajar.example.com/update/trial/update.xml", "override_update_url": true, "toolbar_pin": "force_pinned"}}` |
 | Leftajar's own `serverUrl` | `https://leftajar.example.com` |
 | `ExtensionInstallBlocklist` | `["*"]`, once the next part is done. Or a `"*"` entry inside `ExtensionSettings` with `installation_mode` `blocked` |
 
@@ -199,7 +199,7 @@ Once a real child is using Leftajar, a change here reaches them too. Try it on `
 | Linux virtual machines (BETA) | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` | Linux apps are not pictured |
 | Developer tools | Never allow use of built-in developer tools. Leave the allowed and blocked address lists there empty | `DeveloperToolsAvailability` | `2` | With them a child can change any page so that it is not pictured |
 | Disabled system features | Crosh | `SystemFeaturesDisableList` | `["crosh"]` | A command window that can change the clock |
-| URL blocking, **Blocked URLs** | Each one on its own line, without quotes or commas | `URLBlocklist` | `["file://*", "data:*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals", "chrome://net-export"]` | A game saved as a file is not pictured. The others can stop or confuse Leftajar, and Chrome's network log may show the secret this laptop uses to reach your server |
+| URL blocking, **Blocked URLs** | Each one on its own line, without quotes or commas | `URLBlocklist` | `["file://*", "data://*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals", "chrome://net-export"]` | A game saved as a file is not pictured. The others can stop or confuse Leftajar, and Chrome's network log may show the secret this laptop uses to reach your server |
 | User management of installed CA certificates | Disallow users from managing certificates | `CACertificateManagementAllowed` | `2` | Nobody can make the laptop trust a false family server |
 | Managed account as secondary account | Block addition of a managed account as secondary account (in-session) | none on the laptop | | Keeps one child's account out of the other's session. **Unproven** |
 | SafeSites URL filter | Filter sites for adult content | `SafeSitesFilterBehavior` | `1` | Off unless set. Google is sent the address of each page, to check it |
@@ -323,7 +323,7 @@ If something is missing, choose **Reload policies** on `chrome://policy`, then l
 
 **Restart the laptop twice,** and look at `chrome://extensions` after each. Leftajar should be there and on, both times. A fault seen elsewhere turned such extensions off on every other start.
 
-Then try the ways round, as a child would, and that homework still opens. **Unproven**, all of it, with Leftajar on a real Chromebook.
+Then try the ways round, as a child would, and that homework still opens. On 29 December 2026 a real Chromebook refused the first two rows, a private window, `chrome://net-export` and `chrome://dino`. The other rows are **unproven**.
 
 | Try | You should see |
 |---|---|
@@ -331,7 +331,7 @@ Then try the ways round, as a child would, and that homework still opens. **Unpr
 | Ctrl+Shift+I on a web page, then Ctrl+Alt+T, then `chrome://set-time` | Refused each time |
 | Save a web page as a file and open it from Files | Refused |
 | Open a worksheet saved as a PDF, and a saved picture, from Files | **Both open.** If not, take `file://*` out of Blocked URLs |
-| Open three or four sites the school uses | No empty boxes. If there are, take `data:*` out |
+| Open three or four sites the school uses | No empty boxes. If there are, take `data://*` out |
 | Wi-Fi off, open a Google document you made available offline | It opens, and you can type. If not, add **Google Docs Offline** from the Chrome Web Store beside Leftajar, as **Allow install**, and try again |
 | `chrome://dino` | No game. If it opens, set `AllowDinosaurEasterEgg` to `false`, or leave it as a kindness. It is never pictured |
 | Settings > Privacy and security > Lock screen and sign-in: type the password, then make a PIN. Restart | A box for the PIN. On some Chromebooks a restart still wants the password. Note which |
@@ -396,7 +396,7 @@ After midnight your phone moves to the new day and says "No pictures yet today".
 
 Do this before any real child depends on it.
 
-1. In `release/`, run `npm run prove && npm run release`. It makes 0.1.1.
+1. In `release/`, run `npm run release`. It makes 0.1.1.
 2. Copy it to the server again, as before.
 3. Leave the laptop on, open and at home. The server tells it within a minute, and it asks Chrome to look. **Then keep your hands off it for two or three minutes, with the lid open.** The new version goes in once nobody has touched the laptop for a minute, or when the screen is locked. **A busy child can hold an update back for up to an hour.** Then it goes in anyway, in the middle of use. Nothing shows on the screen and nothing needs clicking.
 
@@ -469,7 +469,8 @@ Before real pictures start, **say this to each child, out loud:** "If a page sho
 
 | To | Run, in `release/` |
 |---|---|
-| Send a new version to the trial | `npm run prove && npm run release`, about half an hour, then `yes` and the passphrase |
+| Send a new version to the trial | `npm run release`, about ten minutes, then `yes` and the passphrase |
+| The same with nobody at the keyboard | See "A release with nobody at the keyboard" below |
 | Give it to a child when the trial is happy | `npm run promote -- child-1` |
 | Take a bad one back | `npm run undo -- 0.1.0`, then the passphrase. Not for a stolen key: see below |
 | See who has what | `npm run status` |
@@ -477,6 +478,17 @@ Before real pictures start, **say this to each child, out loud:** "If a page sho
 Then copy what is inside `staged` to the server. **A busy child can hold an update back for up to an hour,** so a laptop still on the old number that evening is probably not a fault. An undo sends the older code out under a new, higher number, because Chrome never goes back.
 
 **Before you type `yes` to a release,** read the list of what changed. A change in `worker.js` that nobody can explain is the alarm: stop. An agent can read it for you with the `diff` command shown, but not the agent that wrote the change.
+
+**To release in seconds,** run `npm run prove` beforehand, while you do something else. It notes which code passed. A release of that very code within 12 hours does not test it again: one changed file, and it does. The tests cannot themselves take under a minute, because the longest waits for eight real ones.
+
+**A release with nobody at the keyboard.** The passphrase can come from 1Password, by its command line program `op`. In `release/settings.local.json`, which git ignores, add `"passphraseFrom": "op://Vault/Item/password"`, or `"op-environment://<its ID>/NAME"` for a secret in a 1Password Environment, which needs `op` 2.43 or later. It goes from `op` to the release tool's memory, and is never shown, written down or put in a command. Then it takes two commands:
+
+1. `npm run release` tests and builds, writes every changed line to `release/changes.diff`, and stops with nothing signed. It gives a code.
+2. When somebody has read that file, a person or an agent but not the agent that wrote the change, `npm run release -- patch --agree <code>` builds again and signs. The code fits only those exact files, so any other change stops it.
+
+**What that gives away:** any program that runs as you, while 1Password is unlocked and `op` is allowed, can get the passphrase, and with the key file it can put code on the laptops. 1Password may ask for your fingerprint when it is time to sign: after two minutes with no answer nothing is signed, and the second command can be run again. Without this setting only a person can sign. To go back, take the line out.
+
+**While Leftajar is still being made, and no child has it,** `"passphraseCache": "~/Library/Caches/leftajar/passphrase"` in the same file keeps the passphrase there after 1Password has given it once, so no build waits for you. Any program that runs as you can then read it and sign. **Before the first child's laptop,** delete that file and the line, and change both the passphrase and the key. A new key is a new extension ID, so every test laptop starts again.
 
 **After each release,** commit it, then run `git bundle create <file> --all` onto a disk kept offline.
 
@@ -799,7 +811,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
    - For each child: a new Google password. Then Directory > Users > the child > Security > Sign-in cookies > **Reset**, and sign them out of the laptop by hand. In their Google account, remove connected apps and mail forwarding you do not know. New passwords for other sites they used in Chrome.
    - If the computer was infected: the parents' Google passwords, a look through the list of admins, and new logins for the cluster, SSH, Cloudflare and GitHub.
    - Tell the children what happened. It is not their fault.
-4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run prove && npm run release` starts a new history.
+4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run release` starts a new history.
 5. **Clear the old laptops.** On the parent page choose **Cut off this laptop** for each. Take everything out of the releases folder before copying in the new `staged`. New passphrases for the parents. If the picture key may be known too, no command changes it. Either let the stored pictures run out their days with nobody able to reach the server, or clear them all and start with a new picture key.
 6. **Put the new one on.** In Google Admin, a new row with the new ID, as in step 4 of this guide. **Leave the old ID blocked for ever.** Join each laptop again.
 
@@ -822,12 +834,18 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - The server killed for three minutes, then nothing missing. A help site left "Not pictured" and no other trace.
 - Version 0.1.1 carrying on from 0.1.0, still joined. The files were swapped by hand there: only a laptop with the policy can show Chrome doing it.
 
+**Seen working on a real Chromebook** (a Family Link child's laptop, ChromeOS 158, a free managed account, 29 December 2026, one sitting of about a quarter of an hour):
+
+- The managed account was added with a parent's code and **For work**, with no wipe and no offer to enrol.
+- The Admin console sent the values in step 4. Leftajar 0.1.0 installed by itself, pinned, with its address. Its switch would not move and there was no Remove button.
+- Joining with a code, then readable pictures, two windows side by side among them. Childline was left "Not pictured", with no name. **Keep this** worked, and the child's page said so.
+- **Lock this away**, on a harmless picture: neither parent nor child could open it again, and asking the server for it directly was refused. The child's page said only that some pictures are put away. The same page, open again for two minutes, was left "Not pictured". Deleting it with `delete-locked` was not tried.
+- Refused: another extension from the Chrome Web Store, a private window, developer tools, crosh, `chrome://set-time`, `chrome://net-export`, a `data:` page and the dinosaur game. **End task** was grey for Leftajar.
+
 **Unproven on a real Chromebook:**
 
-- Leftajar on ChromeOS 158, which Chromebooks were getting on 22 December 2026. Our test machine was on 160.
-- Everything to do with real Google accounts: the Admin console sending exactly these values, and the exact names of its buttons for a custom address.
+- The rest of the Admin console: steps 1 to 3 in full, and "Before a real child has an account".
 - Everything in "If Google shuts an account": what the laptop and the console show, and whether files can be moved out of an account that Google itself suspended.
-- Adding a managed account to a laptop owned by a Family Link child, and whether the parent code screen lets it through. This is the first thing to find out.
 - Google Docs on a free account: whether it has any storage, and still has it a week and 15 days later.
 - Settings on `Leftajar` reaching a child's unit, together with the extension's own row there. And the ten minutes: nobody has timed it.
 - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
@@ -835,14 +853,14 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - A real power cut at the server. Only the program was killed in the test above, which is gentler.
 - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
 - Signing out and in to get an update that Chrome has put off.
-- The licensing steps, the **Override**, and what **Choose your setup** does with this account.
+- The licensing steps and the **Override**.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - Time limits, on a real Chromebook: that fun is counted, warned of and closed, that a request reaches a parent, and what a controller or a real streamed game does.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.
 - Turning Chat, Gemini and the extra Google services off, and what that does to an ordinary day.
-- The settings that shut other extensions, saved files, developer tools, crosh and the `chrome://` pages, all with Leftajar beside them. The test machine showed developer tools, crosh and most of the `chrome://` pages shut, without Leftajar. Nobody has seen the extension block, `file://*`, `data:*`, `javascript://*`, `view-source:*` or `chrome://net-export` at work, or knows whether that last page would really show the secret.
+- The settings for saved files (`file://*`), `javascript://*` and `view-source:*`, with Leftajar beside them, and whether `data://*` leaves holes in school pages. Nobody knows whether `chrome://net-export`, which is refused, would really have shown the secret.
 - The clock page that Settings opens in its own small window. Only the one in a tab was seen to be blocked.
 - The PIN: at the sign-in screen after a restart, how often the laptop still asks for the password, and that weak ones are refused.
 - The lock when the lid shuts or the laptop sleeps, and one child's managed account being refused inside the other's. Google says a shut lid does not lock a laptop that is using an outside screen.
