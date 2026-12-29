@@ -71,7 +71,6 @@ export function startParentPage(options: ParentPage): void {
     stop();
     page.replaceChildren();
     show(page, html`${bannerLine}<p class="loading">One moment</p>`);
-    localStorage.removeItem(nameKey);
     try { await call('signOut', {}, AbortSignal.timeout(20_000)); }
     catch (error) {
       if (!(error instanceof ApiError && error.code === 'unauthorised')) {
@@ -82,6 +81,7 @@ export function startParentPage(options: ParentPage): void {
         return;
       }
     }
+    localStorage.removeItem(nameKey); // not before: still signed in without it, their own answers would look like the other parent's
     signIn();
   }
 
@@ -157,6 +157,9 @@ export function startParentPage(options: ParentPage): void {
     async function refresh(first = false): Promise<void> {
       const mine = ++turn;
       const { date } = state;
+      const redraw = (): void => { if (mine === turn && !signal.aborted) draw(); };
+      // A child may be waiting for an answer. That waits for no picture, and a day that cannot be read does not hide it.
+      const asked = control.refresh().then(redraw);
       const slow = setTimeout(() => {
         if (mine !== turn || signal.aborted || state.lost || Date.now() - state.fetched < oldMs) return;
         state.checking = true;
@@ -191,7 +194,7 @@ export function startParentPage(options: ParentPage): void {
         if (!first) state.fetched = Date.now();
         for (const day of [...days.values(), ...(todays?.values() ?? [])]) viewer.refresh(day);
         // The pictures are shown first, and do not wait for this.
-        void control.refresh().then(() => { state.settled = true; if (mine === turn) draw(); });
+        void asked.then(() => control.readNotes()).then(() => { state.settled = true; redraw(); });
       } catch (error) {
         if (mine !== turn || signal.aborted) return;
         if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }

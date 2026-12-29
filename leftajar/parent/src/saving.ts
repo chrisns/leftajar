@@ -31,11 +31,21 @@ export const setSite = (site: { domain: string; path: string | null }, kind: Sit
   if (kind) draft.sites.push({ domain: site.domain, path: site.path, kind });
 };
 
+/**
+ * Fun from the first save, so that "For school" does not open the games we know of all evening. The limits sheet names them
+ * before they are saved. "play": one YouTube video at a time may still be claimed for school. It covers youtube-nocookie.com
+ * too, which must not get a line of its own: that line would keep it open when a parent shuts YouTube.
+ */
+const firstSites: RulesDraft['sites'] = [
+  { domain: 'luna.amazon.co.uk', path: null, kind: 'just-play' }, { domain: 'luna.amazon.com', path: null, kind: 'just-play' },
+  { domain: 'amazon.co.uk', path: '/luna', kind: 'just-play' }, { domain: 'amazon.com', path: '/luna', kind: 'just-play' },
+  { domain: 'playluna.tv', path: null, kind: 'just-play' }, { domain: 'youtube.com', path: null, kind: 'play' },
+];
 /** Where a family starts. Placeholders, shown to a parent and never saved without them. */
 export const firstRules = (timeZone: string, day: string): RulesDraft => {
   const plan = (funMinutes: number, funOpens: string) => ({ funMinutes, funOpens, laptopOpens: null });
   return {
-    timeZone, sites: [], unlisted: 'either',
+    timeZone, sites: structuredClone(firstSites), unlisted: 'either',
     // No term dates: past knownUntil, Monday to Friday are school days, and holidays are still taken off. So it
     // is yesterday, or limits that start today would call a school day a holiday.
     calendar: { terms: [], daysOff: [], knownUntil: addDays(day, -1), chosen: [] },

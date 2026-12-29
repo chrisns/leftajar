@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { decide } from '@leftajar/rules';
-import { addDays, ApiError, covers, isHelpSite, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
+import { addDays, ApiError, covers, isHelpSite, playDay, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
 import { addNew, ordersNow } from './orders.ts';
 import { addSite, mustBeOpenable, noRules, rulesOn } from './rules.ts';
 import { close, dayNow, endOfDay, open, parent, type ControlCore } from './shared.ts';
@@ -84,14 +84,15 @@ function sayYes(core: ControlCore, by: string, childId: string, ask: Ask, { minu
 export const recentAnswers = (core: ControlCore, childId: string): AskAnswer[] =>
   all<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE child_id = ? AND at > ? ORDER BY at, rowid', childId, core.now() - answerDays * dayMs).map((r) => answerFrom(core, r).answer);
 
-/** For a parent: every one still waiting, oldest first, then today's answered ones. */
+/** For a parent: every one still waiting, oldest first, then today's answered ones. One about time is only for its own day, as on the laptop. */
 export function asksToShow(core: ControlCore, childId: string): ChildControl['asks'] {
   const dayBegan = endOfDay(addDays(dayNow(core), -1), core.household.timeZone);
   const answers = new Map(all<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE child_id = ?', childId).map((r) => [r.ask_id, r]));
   const asks = all<Row>(core.db, 'SELECT * FROM asks WHERE child_id = ? AND at > ? ORDER BY at, rowid', childId, keptSince(core))
     .map((row) => ({ row, ask: askFrom(core, row), answered: answers.get(row.id) })).filter(({ ask, answered }) => !isForHelp(ask) && (!answered || answered.at >= dayBegan));
   return [...asks.filter((a) => !a.answered), ...asks.filter((a) => a.answered)]
-    .map(({ row, ask, answered }) => ({ ask, deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }));
+    .map(({ row, ask, answered }) => ({ ask, deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }))
+    .filter(({ ask, answer }) => answer !== null || ask.kind !== 'time' || playDay(ask.at, core.household.timeZone) >= dayNow(core));
 }
 
 /** Any answer stays its week: it names no site. */

@@ -57,6 +57,8 @@ async function show(): Promise<void> {
   if (key === drawn || (document.activeElement instanceof HTMLInputElement && document.activeElement.value !== '')) return;
   drawn = key;
 
+  const title = v.cover?.title ?? (!wanted ? 'My time' : mayGo ? 'This page should be open now' : 'This page cannot open just now');
+  document.title = title;
   const status = statusLine();
   const wants = v.cover?.ask ?? (wanted ? null : 'time');
   const why = document.createElement('input');
@@ -70,7 +72,7 @@ async function show(): Promise<void> {
   childline.append(link);
   const parts: (HTMLElement | null | false)[] = [
     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
-    p(v.cover?.title ?? (!wanted ? 'My time' : mayGo ? 'This page should be open now' : 'This page cannot open just now'), 'h1'),
+    p(title, 'h1'),
     v.cover ? p(v.cover.body) : null, v.opens ? p('It opens at ' + v.opens + '.') : null,
     v.fun === null ? p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for finding out: ${v.trust}.`),
     ...(v.cover?.buttons ?? []).map((b) => button(buttonWords[b], async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
@@ -79,7 +81,7 @@ async function show(): Promise<void> {
     status,
     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
-    alone ? p('Leftajar is not answering, so nothing new can open. Homework still works. Please tell a grown-up: turning the laptop off and on may mend it.', 'p', 'soft') : null,
+    alone ? p('Leftajar is not answering, so nothing new can open. Homework sites still work. Please tell a grown-up: turning the laptop off and on may mend it.', 'p', 'soft') : null,
     childline,
     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
   ];
@@ -92,7 +94,7 @@ function triesLeft(): boolean {
   sessionStorage.setItem('tries', JSON.stringify([...tries, Date.now()]));
   return true;
 }
-const again = (): void => { show().catch((error: unknown) => { main.replaceChildren(p('This page is not open', 'h1'), p('Homework still works. Please tell a grown-up. (' + String(error) + ')')); }); };
+const again = (): void => { show().catch((error: unknown) => { main.replaceChildren(p('This page is not open', 'h1'), p('Homework sites still work. Please tell a grown-up. (' + String(error) + ')')); }); };
 // Any site may put this page in a frame with an address of its choosing, so in a frame it does nothing.
 if (top === self) {
   again();

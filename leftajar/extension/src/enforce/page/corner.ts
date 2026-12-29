@@ -1,5 +1,5 @@
 import type { Act, Say, Strip } from '../messages.ts';
-import { box, button, buttonWords, el, statusLine } from './box.ts';
+import { box, button, buttonWords, el, ourNotes, statusLine } from './box.ts';
 
 const noteMs = 12_000;
 /** The small strip with the time left and the buttons, and the notes that pop up above everything, a full-screen game included. */
@@ -26,6 +26,7 @@ export class Corner {
     const line = el('div', text);
     line.setAttribute('role', 'status');
     root.append(line);
+    ourNotes.add(host);
     document.documentElement.append(host);
     host.showPopover();
     this.#notes.set(id, host);
@@ -46,7 +47,7 @@ export class Corner {
     if (!strip || !document.documentElement) return;
     const { host, root } = box('leftajar-strip', 'inset:auto 1rem 1rem auto;padding:.4rem .8rem;border-radius:.8rem;background:#fbfaf7;font-size:16px;box-shadow:0 1px 8px #0006;max-width:20rem');
     const status = statusLine();
-    const time = el('button', '', 'all:unset;cursor:pointer;font-weight:600');
+    const time = el('button', '', 'all:unset;outline:revert;cursor:pointer;font-weight:600');
     time.addEventListener('click', () => { this.#folded = !this.#folded; this.#draw(); });
     this.#time = (text) => { time.textContent = text; };
     this.#time(strip.time);

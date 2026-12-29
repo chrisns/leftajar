@@ -1,4 +1,4 @@
-import { closest, isHelpSite } from '@leftajar/contract';
+import { closest, isHelpSite, type WhyShut } from '@leftajar/contract';
 import { stopsAt } from '@leftajar/rules';
 import { elsewhere } from './address.ts';
 import type { Judge, Judged } from './judge.ts';
@@ -8,14 +8,17 @@ import { notOpen } from './network-name.ts';
 import { within } from './small.ts';
 import type { State } from './state.ts';
 import { coverFor } from './cover-words.ts';
-import { minutes, warning } from './words.ts';
+import { minutes, untilShut, warning } from './words.ts';
 
 export const notOpenPage = (url: string): string => chrome.runtime.getURL(notOpen) + '#' + url;
 
-export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question }: Judged): Strip | null {
+/** stop: what ends this page first, be it the minutes, the hours or an order. A child must never read 40 minutes with ten to go. */
+export function strip({ site, uses, buttons, claim, funLeft, trustLeft, question }: Judged, stop: { seconds: number; why: WhyShut } | null): Strip | null {
   if (!question) return null;
   if (site !== 'either' && site !== 'play' && site !== 'just-play') return null;
-  const time = uses === 'fun' ? minutes(funLeft) + ' of fun left' : uses === 'trust' ? minutes(trustLeft) + ' free left' : 'Free';
+  const left = uses === 'fun' ? funLeft : uses === 'trust' ? trustLeft : 0;
+  const time = stop !== null && stop.seconds < left - 1 ? untilShut(stop.seconds, stop.why)
+    : uses === 'fun' ? minutes(funLeft) + ' of fun left' : uses === 'trust' ? minutes(trustLeft) + ' free left' : 'Free';
   const said = claim && buttonsMatter(site, claim.page !== null) ? { button: claim.claim.button, words: claim.claim.words } : null;
   return { time, buttons: said ? [] : [...buttons], claim: said };
 }
@@ -37,7 +40,7 @@ export function forPage(judge: Judge, tab: { shown: string; url: string; showing
       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)
         .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why) })),
     },
-    strip: tab.showing && !judged.shut ? strip(judged) : null,
+    strip: tab.showing && !judged.shut ? strip(judged, until === null ? null : { seconds: inMs / 1000, why }) : null,
   };
 }
 
@@ -105,8 +108,8 @@ async function silence(state: State, tab: OpenTab): Promise<void> {
     // Writing takes a moment, and the child may have gone to a help site in it.
     if (!await stillThere(tab)) { if (!ours) state.data.muted = state.data.muted.filter((id) => id !== tab.id); return; }
     await chrome.tabs.update(tab.id, { muted: true, autoDiscardable: false }).catch(() => undefined);
-  }
-  if (tab.busy) await inFrames(tab.id, hold);
+  } else await chrome.tabs.update(tab.id, { autoDiscardable: false }).catch(() => undefined); // muted by the child: it may still hold a drawing
+  if (tab.busy || tab.boxed) await inFrames(tab.id, hold);
 }
 async function giveSoundBack(state: State, tab: OpenTab): Promise<void> {
   if (!state.data.muted.includes(tab.id)) return;

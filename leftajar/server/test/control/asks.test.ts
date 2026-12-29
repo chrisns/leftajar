@@ -27,6 +27,18 @@ test('a child asks, a parent gives some of it, and the laptop hears both at once
   expect((await control()).asks).toEqual([{ ask: time, deviceId: blue.deviceId, answer: answered }]);
 });
 
+test('a question about time is for its own day, which turns at 04:00. One about a site waits', async () => {
+  const { blue, clock, control } = await ready();
+  clock.now = Date.parse(at('23:51'));
+  await blue.call('ask', { ...time, at: at('23:50') });
+  await blue.call('ask', { ...site, at: at('23:50') });
+  const kinds = async () => (await control()).asks.map((a) => a.ask.kind);
+  clock.now = Date.parse(at('23:51')) + 4 * 3_600_000; // 03:51
+  expect(await kinds()).toEqual(['time', 'site']);
+  clock.now += 10 * 60_000; // 04:01
+  expect(await kinds()).toEqual(['site']);
+});
+
 test('two parents answer at once: one wins, whole', async () => {
   const { alex, sam, blue } = await ready();
   await blue.call('ask', time);

@@ -1,5 +1,5 @@
 import type { Decide } from '@leftajar/contract';
-import { opensAt } from '@leftajar/rules';
+import { opensAt, roomForFun } from '@leftajar/rules';
 import { judgeAt } from './judge.ts';
 import { asksToShow } from './my-time.ts';
 import type { View } from './messages.ts';
@@ -20,7 +20,8 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
   const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
   return {
     url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
-    fun: pot?.question ? minutes(pot.funLeft) : null, trust: pot?.question ? minutes(pot.trustLeft) : null,
+    // Finding out stops with fun, so neither may say more than the hours left.
+    fun: pot?.question ? minutes(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? minutes(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
     asks: asksToShow(data, now, zone)
       .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
     news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,

@@ -14,7 +14,7 @@ const hour = 3_600_000;
 
 /** Open a site for a while or for always. With an ask, this is the answer to it. */
 export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { kind: 'site' }> | null = null): Sheet {
-  const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? 'This has been answered already. Nothing was changed.' : 'The rules were changed a moment ago. Look again, then press once more.'));
+  const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? `${e.message}. Nothing was changed.` : 'The rules were changed a moment ago. Look again, then press once more.'));
   // One page asked for is not a wish for the whole site, so start with the narrowest.
   const picker = createPicker(ask?.url ?? '', true);
   let as: OpenAs | null = null;
@@ -69,7 +69,7 @@ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { k
 
 /** A no, with a line for the child if there is one to give. */
 export function sayNoSheet(host: Host, childId: string, ask: Ask): Sheet {
-  const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null));
+  const sender = senderFor(host, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was changed.` : null));
   let note = '';
   const quick = ['Not today', 'After tea', 'Come and talk to me'];
   return {

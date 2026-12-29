@@ -267,17 +267,66 @@ await check('more fun than fits says so, and can move the closing time', { befor
   await card(page, 'Juniper').getByText('Only 17 min of it fits').waitFor();
   await button(page, 'Give Juniper another amount').click();
   await sheet(page).getByText(/Only 17 min of it fits before fun shuts/).waitFor();
-  await sheet(page).getByRole('button', { name: /Move it to 18:35/ }).click();
+  await sheet(page).getByRole('button', { name: /Move it to 17:15/ }).click();
   await shot(page, 'give-tight');
-  await sheet(page).getByRole('button', { name: 'Give 15 min, until 18:35' }).click();
+  await sheet(page).getByRole('button', { name: 'Give 15 min, until 17:15' }).click();
   await gone(page);
-  await card(page, 'Juniper').getByText('Fun shuts at 18:35').waitFor();
+  await card(page, 'Juniper').getByText('Fun shuts at 17:15').waitFor();
   assert.deepEqual(said(home, 'press').map((p) => (p['press'] as { kind: string }).kind), ['give', 'fun-until']);
+});
+// T15.1. Rowan has a question about time open.
+await check('T15 minutes from the card answer the question on show', {}, async (page, home) => {
+  await button(page, 'Give Rowan 15 min').click();
+  await page.getByText('I am nearly at the end').waitFor({ state: 'detached' });
+  assert.deepEqual([said(home, 'answerAsk').length, said(home, 'press').length], [1, 0]);
+  assert.equal(home.kids['rowan']!.asks[0]!.answer?.by, 'Alex');
+});
+await check('T15 minutes from the sheet answer it too', {}, async (page, home) => {
+  await button(page, 'Give Rowan another amount').click();
+  await sheet(page).getByRole('button', { name: '30 min' }).click();
+  await sheet(page).getByRole('button', { name: 'Give 30 min' }).click();
+  await gone(page);
+  assert.deepEqual([said(home, 'answerAsk').length, said(home, 'press').length], [1, 0]);
+});
+await check('T15 the other parent\'s no is on show, and on the next card', {}, async (page, home) => {
+  const kid = home.kids['rowan']!;
+  kid.asks[0]!.answer = { askId: 'ask-time', says: 'no', note: 'After tea', by: 'Sam', at: '2026-12-22T16:42:00Z' };
+  kid.asks.push({ ask: { id: 'again', at: '2026-12-22T16:43:00Z', kind: 'time', minutes: 15, words: null }, deviceId: 'rowan-laptop', answer: null });
+  await aMinuteLater(page);
+  await page.getByRole('region', { name: 'Answered today' }).getByText('Sam said no').waitFor();
+  await page.getByRole('region', { name: 'Asked for' }).getByText('Sam said no at 16:42.').waitFor();
+  await audit(page);
+});
+await check('T15 a sheet that is too late says who answered', { expect: /409/ }, async (page, home) => {
+  await button(page, 'Say no to Rowan').first().click();
+  home.kids['rowan']!.asks[0]!.answer = { askId: 'ask-time', says: 'yes', note: null, by: 'Sam', at: '2026-12-22T16:42:00Z' };
+  await sheet(page).getByRole('button', { name: 'Say no', exact: true }).click();
+  await sheet(page).getByText('Sam has already said yes. Nothing was changed.').waitFor();
+});
+await check('T15 after fun has shut, the later time is chosen already', { before: (h) => { h.kids['juniper']!.rules[0]!.nights.other.funCloses = '16:30'; } }, async (page, home) => {
+  await button(page, 'Give Juniper 15 min').click();
+  await sheet(page).waitFor();
+  assert.equal(said(home, 'press').length, 0);
+  await sheet(page).getByRole('button', { name: 'Give 15 min, until 17:00' }).click();
+  await gone(page);
+  assert.deepEqual(said(home, 'press').map((p) => (p['press'] as { kind: string }).kind), ['give', 'fun-until']);
+});
+await check('T15 the question waits for no day and no note', { expect: /502/ }, async (page) => {
+  await page.route('**/api/day', (route) => route.fulfill({ status: 502, body: '' }));
+  await page.reload();
+  await page.getByRole('region', { name: 'Asked for' }).getByText('I am nearly at the end').waitFor();
+});
+await check('T15 on waking, the question does not queue behind the overview', {}, async (page, home) => {
+  await page.route('**/api/overview', () => undefined);
+  home.kids['rowan']!.asks[0]!.ask.words = 'new words';
+  await aMinuteLater(page);
+  await page.getByText('new words').waitFor();
 });
 await check('stop fun, then start it again', {}, async (page, home) => {
   await button(page, 'Stop fun for Juniper').click();
-  await sheet(page).getByText('Homework and help stay open.').waitFor();
+  await sheet(page).getByText('Homework sites and help stay open.').waitFor();
   await sheet(page).getByRole('button', { name: 'Now' }).click();
+  await sheet(page).getByText('A game that is open can close at once').waitFor();
   await sheet(page).getByRole('button', { name: 'Rest of today' }).click();
   await sheet(page).getByRole('button', { name: 'Stop fun now' }).click();
   await gone(page);
@@ -310,7 +359,7 @@ await check('say no with a word, and lose politely to the other parent', { expec
   await sheet(page).getByRole('button', { name: 'After tea' }).click();
   home.kids['rowan']!.asks[0]!.answer = { askId: 'ask-time', says: 'yes', note: null, by: 'Sam', at: '2026-12-22T16:42:00Z' };
   await sheet(page).getByRole('button', { name: 'Say no', exact: true }).click();
-  await sheet(page).getByText('This has been answered already. Nothing was changed.').waitFor();
+  await sheet(page).getByText('Sam has already said yes. Nothing was changed.').waitFor();
   assert.equal(home.kids['rowan']!.asks[0]!.answer.by, 'Sam');
   await sheet(page).getByRole('button', { name: 'Close' }).click();
   await button(page, 'Say no to Rowan').click();
@@ -538,10 +587,13 @@ await check('no limits yet: nothing is timed, and the first ones can be set', { 
   await audit(page);
   await button(page, 'Set limits').click();
   await sheet(page).getByText(/These numbers are only a place to start/).waitFor();
+  await sheet(page).getByText(/These sites start as fun: luna\.amazon\.co\.uk,.* youtube\.com\./).waitFor();
   await shot(page, 'first-limits');
+  await audit(page);
   await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
   await gone(page);
   assert.equal(home.kids['juniper']!.rules[0]!.version, 1);
+  assert.ok(home.kids['juniper']!.rules[0]!.sites.some((s) => s.domain === 'luna.amazon.co.uk'));
   await card(page, 'Juniper').getByText('Alex set some. They start tomorrow.').waitFor();
 });
 await check('a laptop too old to obey is never called waiting', { before: (h) => { h.overview.children[1]!.laptops[0]!.version = '0.1.0'; } }, async (page) => {

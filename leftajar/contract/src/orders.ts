@@ -6,7 +6,7 @@ import { isNewer } from './version.ts';
 
 const span = { from: Instant, to: Instant };
 const give = z.object({ kind: z.literal('give'), day: LocalDate, minutes: z.number().int().min(1).max(240) });
-/** Fun only, at once or from a moment a few minutes off. At most until 04:00. Homework and help stay open, and no page is closed with work in it. */
+/** Fun only, at once or from a moment a few minutes off. At most until 04:00. Homework and help stay open. A listed game is left, so what is not saved in it may be lost. */
 const stopFun = z.object({ kind: z.literal('stop-fun'), ...span });
 /** Fun may stay open later tonight. Adds no minutes. The newest one wins. */
 const funUntil = z.object({ kind: z.literal('fun-until'), ...span });

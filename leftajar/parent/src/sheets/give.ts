@@ -11,7 +11,7 @@ const minute = 60_000;
 
 /** More fun today. If it will not fit before fun shuts, says so and offers to move that too. */
 export function giveSheet(host: Host, childId: string, given: { minutes?: number; /** Answers this ask instead of pressing. */ askId?: string } = {}): Sheet {
-  const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'This has been answered already. Nothing was added.' : null));
+  const sender = senderFor(host, (e) => (e.code === 'conflict' ? `${e.message}. Nothing was added.` : null));
   let chosen = given.minutes ?? 15;
   let later = false;
   let checking = false;
@@ -23,13 +23,18 @@ export function giveSheet(host: Host, childId: string, given: { minutes?: number
     if (!fun) return null;
     const willBe = withMore(heldOf(host, childId), fun, through ? 0 : chosen, at); // once through, home's numbers have it
     const tight = willBe > fun.room;
-    // What does not fit goes on after fun shuts: up to the next five minutes, and never past the end of the day of play.
+    // What does not fit goes on after fun shuts, but no more than is given now: fun left over from the day is no reason to shut later.
+    // Up to the next five minutes, and never past the end of the day of play.
     const from = Math.max(Date.parse(at), Date.parse(fun.shuts));
-    const needed = Math.min(Math.ceil((from + (willBe - fun.room) * 1000) / (5 * minute)) * 5 * minute, Date.parse(endOfDay(fun.pot.day, host.timeZone())));
+    const needed = Math.min(Math.ceil((from + Math.min(willBe - fun.room, chosen * 60) * 1000) / (5 * minute)) * 5 * minute, Date.parse(endOfDay(fun.pot.day, host.timeZone())));
     // Later is no help while a stop goes on longer than fun would.
     const mayMove = tight && !(fun.stop && Date.parse(fun.stop.until) >= from);
-    return { fun, at, willBe, tight, mayMove, needed: new Date(needed).toISOString(), fits: fun.room };
+    const fits = fun.room + (later && mayMove ? (needed - from) / 1000 : 0);
+    return { fun, at, willBe, tight, mayMove, needed: new Date(needed).toISOString(), fits };
   };
+  // Minutes that open nothing are a broken promise, so then the later time is chosen already. The button says it.
+  const first = look();
+  later = first !== null && first.mayMove && first.fits < 60;
   return {
     title: () => `More fun for ${host.child(childId).name}`,
     body: () => {
@@ -44,9 +49,9 @@ export function giveSheet(host: Host, childId: string, given: { minutes?: number
         ${!through && chips('minutes', 'How much more?', [...new Set([...amounts, chosen])].sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) })), String(chosen))}
         ${mayMove && chips('later', `Fun shuts at ${clockAt(fun.shuts, zone)}`, [{ value: '', words: 'Leave it at ' + clockAt(fun.shuts, zone) }, { value: 'yes', words: 'Move it to ' + clockAt(needed, zone) }], later ? 'yes' : '')}
         ${well(`${name} will have ${minutes(willBe)} left today.`,
-          tight && !(later && mayMove) && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
+          willBe - fits >= 60 && fun.now !== 'stopped' && (fits < 60 ? 'None of it can be used, because fun has shut.' : `Only ${minutes(fits)} of it fits before fun shuts.`),
           fun.now === 'stopped' && `Fun is stopped until ${clockAt(fun.stop!.until, zone)}. This does not start it again.`)}
-        <p class="soft">Only for today. Homework never uses it.</p>
+        <p class="soft">Only for today. Homework sites never use it.</p>
         ${control.laptops.some((l) => !l.canObey) && html`<p class="soft">A laptop that is too old will not hear this.</p>`}`;
     },
     main: () => {

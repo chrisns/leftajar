@@ -1,5 +1,5 @@
 import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
-import { askOf, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
+import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
 import type { Strip } from './day.ts';
 import { funNow, heldBy, ofKind, withMore } from './fun.ts';
 import { html, type Html } from './html.ts';
@@ -44,7 +44,7 @@ export function createControl(options: ControlOptions) {
   const at = (): string => iso(options.now());
   const senderOf = (id: string): Sender => {
     let sender = senders.get(id);
-    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null)));
+    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? `${e.message}. Nothing was changed.` : null)));
     return sender;
   };
   const sheets = createSheets(options.root, options.fillIn);
@@ -60,8 +60,9 @@ export function createControl(options: ControlOptions) {
     });
     state = 'on';
   }
-  const again = async (): Promise<void> => {
-    try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); }
+  const again = async (withNotes = true): Promise<void> => {
+    // Drawn before the notes, which are slow, or an answered card would stay.
+    try { await refreshControl(); options.changed(); if (withNotes) await refreshNotes(); } catch (error) { failed(error); }
     options.changed();
     sheets.draw();
     hurry();
@@ -87,7 +88,7 @@ export function createControl(options: ControlOptions) {
   function hurry(): void {
     clearTimeout(hurrying);
     const waiting = children.some((c) => c.control.orders.some((o) => o.laptops.some((l) => l.arrival === 'waiting')));
-    if (waiting && performance.now() < until && !signal.aborted) hurrying = setTimeout(() => { void again(); }, 4000);
+    if (waiting && performance.now() < until && !signal.aborted) hurrying = setTimeout(() => { void again(false); }, 4000);
   }
   signal.addEventListener('abort', () => { clearTimeout(hurrying); sheets.remove(); });
 
@@ -110,10 +111,10 @@ export function createControl(options: ControlOptions) {
   /** What became of a tap whose own place on the page has gone. */
   let notice: string | null = null;
   /** An answer that did nothing takes its question off the page, so it is said at the top. */
-  async function settle(id: string, missed = false): Promise<void> {
+  async function settle(id: string, missed = false, askId = id): Promise<void> {
     await host.refresh();
     const sender = senderOf(id);
-    const asked = askOf(children, id);
+    const asked = askOf(children, askId);
     if ((sender.state !== 'refused' && !missed) || !asked?.answer) return;
     notice = `${asked.answer.by} had already said ${asked.answer.says} to ${asked.child.name}. Your tap changed nothing.`;
     options.changed();
@@ -132,20 +133,30 @@ export function createControl(options: ControlOptions) {
     void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) { await step(); host.gave(childId, orderId, minutes); } }]).then(async (done) => {
       const waits = !askId || askOf(children, askId)?.answer === null;
       if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
-      await settle(id, look && !waits);
+      await settle(id, look && !waits, askId);
     });
   }
+  /** A question about time this page is showing. Minutes given now are its answer, or the other parent's yes would add a second lot. */
+  const timeAsked = (childId: string): string | undefined => host.child(childId).control.asks.findLast((a) => a.answer === null && a.ask.kind === 'time')?.ask.id;
 
   return {
     /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
-    async refresh(): Promise<void> { try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); } sheets.draw(); },
+    async refresh(): Promise<void> { try { await refreshControl(); } catch (error) { failed(error); } sheets.draw(); },
+    /** Once the days are here. It is the slow part, and no question waits for it. */
+    async readNotes(): Promise<void> {
+      // The laptops may be newer than when refresh() ran.
+      const newest = options.overview().children;
+      children = children.map((c) => ({ ...c, laptops: newest.find((n) => n.childId === c.childId)?.laptops ?? c.laptops }));
+      try { await refreshNotes(); } catch (error) { failed(error); }
+      sheets.draw();
+    },
     asks: (): Html | false => state !== 'old' && html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
     time(childId: string): Html | false {
       if (state === 'old' || state === 'asking') return false;
       const child = children.find((c) => c.childId === childId);
       return html`${state === 'lost' && html`<p class="alarm">Time left could not be read just now.</p>`}${child && drawTime(child, at(), options.timeZone(), senders.get(childId))}`;
     },
-    orders: (): Html | false => drawOrders(children, at(), options.timeZone(), senders),
+    orders: (): Html | false => html`${drawAnswered(children, options.timeZone())}${drawOrders(children, at(), options.timeZone(), senders)}`,
     under: (childId: string) => (strip: Strip, deviceId: string): Html | false => {
       const child = children.find((c) => c.childId === childId);
       const known = notes.get(childId);
@@ -174,8 +185,14 @@ export function createControl(options: ControlOptions) {
       if (notice !== null) { notice = null; options.changed(); }
       switch (pressed.dataset.do) {
         case 'seen': return true;
-        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, id, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
-        case 'give': sheets.open(giveSheet(host, owner)); return true;
+        case 'give-15': {
+          const [id, question] = [newId(), timeAsked(owner)];
+          give(owner, owner, 15, question, question ?? id, question
+            ? () => host.call('answerAsk', { askId: question, says: 'yes', note: null, minutes: 15, open: null })
+            : () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } }));
+          return true;
+        }
+        case 'give': { const question = timeAsked(owner); sheets.open(giveSheet(host, owner, question ? { askId: question } : {})); return true; }
         case 'stop': sheets.open(stopSheet(host, owner)); return true;
         case 'start': {
           // Every stop still to come or running, or one would be left behind.

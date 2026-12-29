@@ -26,7 +26,7 @@ test('a youtu.be link held on its way through Google is asked for as YouTube, an
   const tab = l.chrome.open('https://www.google.com/url?q=' + encodeURIComponent(short));
   await l.look();
   expect(told(tab)?.cover).toMatchObject({ ask: 'site' });
-  expect(await l.act({ what: 'ask', for: 'site', words: null }, tab)).toMatch(/^Asked/);
+  expect(await l.act({ what: 'ask', for: 'site', words: null }, tab)).toMatch(/^Saved for your grown-ups/);
   await l.pass(60);
   expect((await asks())[0]!.ask).toMatchObject({ kind: 'site', url: 'https://www.youtube.com/watch' }); // the video's name stays on the laptop
   await yes();

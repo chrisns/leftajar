@@ -12,7 +12,7 @@ import { apply, compile } from './network.ts';
 import { notOpen } from './network-name.ts';
 import { plain, within } from './small.ts';
 import { State } from './state.ts';
-import { warning } from './words.ts';
+import { freshNews, warning } from './words.ts';
 import { viewOf } from './view.ts';
 
 export type Deps = {
@@ -50,7 +50,7 @@ export function startEnforcing(deps: Deps): Enforcer {
   const read = (): Reading => ({ wall: (deps.now ?? Date.now)(), steady: (deps.steady ?? (() => performance.now()))(), run });
   const run = crypto.randomUUID();
   /** When each open page was to stop, at the last look. Memory only: a worker stopped just before fun ends far away costs that page its two minutes, and no words. */
-  const stopAt = new Map<number, number>();
+  const stopAt = new Map<number, { url: string; at: number }>();
   const pagesTold: Told = new Map();
   /** By the steady clock. Until then the time is in doubt. */
   let doubtUntil = 0;
@@ -117,6 +117,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const judged = new Map(seen.tabs.map((tab) => [tab.id, judgeTab(judge, tab)]));
     count(s, judge, seen, judged, now, passed);
     await s.save(); // before anything that waits for a page
+    const toldBefore = data.told;
 
     const wrong = await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => 'Chrome would not take the list of sites: ' + plain(error));
     if (wrong !== null) data.trouble = wrong;
@@ -128,9 +129,12 @@ export function startEnforcing(deps: Deps): Enforcer {
       return [tab.id, forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until)] as const;
     }));
     const heard = await deliver(s, seen, wanted(judge, seen, orders), pagesTold);
+    // No page in front could show it, such as one still loading: say it at the next look. A hidden page that heard says each only once.
+    const warned = seen.tabs.filter((t) => t.showing && say.get(t.id)?.some((x) => x.id.startsWith('warn-')));
+    if (warned.length > 0 && !warned.some((t) => heard.has(t.id))) data.told = toldBefore;
     for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) n.said = true;
     stopAt.clear();
-    for (const [id, order] of orders) if (order.stop && !order.cover) stopAt.set(id, now + order.stop.inMs);
+    for (const { id, url } of seen.tabs) { const order = orders.get(id); if (order?.stop && !order.cover) stopAt.set(id, { url, at: now + order.stop.inMs }); }
     await comeBack(judge, [...judged.values()], now, data.clock!.offsetMs, data.grace?.until ?? null);
   }
   /** An order goes when it is over. That the page may hold work does not. */
@@ -149,7 +153,9 @@ export function startEnforcing(deps: Deps): Enforcer {
   function count({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number, passed: number): void {
     const used = seen.tabs.filter((tab) => isUsed(seen, tab)).map((tab) => ({ tab, j: judged.get(tab.id)! })).filter(({ j }) => j.shut === null);
     const first = (['fun', 'trust', 'school'] as const).map((as) => used.find(({ j }) => j.uses === as)).find((u) => u !== undefined);
-    data.inUse = first ? { as: first.j.uses!, claimId: first.j.claim?.claim.id ?? null } : null;
+    // A press speaks only for a page that has the button, and never for the homework list.
+    const said = first && (first.j.site === 'either' || (first.j.site === 'play' && first.j.claim?.page)) ? first.j.claim : null;
+    data.inUse = first ? { as: first.j.uses!, claimId: said?.claim.id ?? null } : null;
     if (judge.rules) {
       const claims = new Set(used.flatMap(({ j }) => (j.claim && (j.site === 'either' || j.site === 'play') ? [j.claim] : [])));
       moveAlong(data, now, Math.min(passed, minute), claims, first?.j.uses === 'fun', judge.rules.timeZone);
@@ -160,8 +166,12 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
 
   function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number): Map<number, Say[]> {
-    const showing = seen.tabs.filter((t) => (t.showing || t.busy) && !judged.get(t.id)!.shut);
+    const showing = seen.tabs.filter((t) => (t.showing || t.busy || t.boxed) && !judged.get(t.id)!.shut);
     const say = new Map<number, Say[]>();
+    // Homework, searching and the like have no deadline. What does not touch them waits for another page.
+    const calm = (t: OpenTab): boolean => { const j = judged.get(t.id)!; return j.shut === null && j.deadline === null; };
+    const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London');
+    const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
     // The one that stops soonest speaks for all: what is left is shared.
     const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)
       .toSorted((a, b) => Date.parse(a.deadline ?? '9999-01-01') - Date.parse(b.deadline ?? '9999-01-01'))[0];
@@ -171,11 +181,11 @@ export function startEnforcing(deps: Deps): Enforcer {
       // The page may have said it already, by its own clock. It knows by the id.
       const point = due && (told?.points[due.why] ?? []).toSorted((a, b) => a - b)[0];
       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
-      if (due) for (const t of showing) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
+      // "Alex will stop fun at 17:05" is this warning, with a name to it.
+      if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened) }]);
     }
-    const fresh = data.news.filter((n) => !n.said).map(({ id, text }) => ({ id, text }));
     // On a covered page as well: "15 more minutes" is good news there.
-    for (const t of seen.tabs.filter((one) => one.showing)) if (fresh.length > 0) say.set(t.id, [...(say.get(t.id) ?? []), ...fresh]);
+    for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text }) => ({ id, text }))]);
     return say;
   }
 
@@ -185,8 +195,10 @@ export function startEnforcing(deps: Deps): Enforcer {
   function noticeFor(data: State['data'], tab: OpenTab, j: Judged, now: number, passed: number): number | null {
     // Over, open again, or put there by a clock that ran ahead.
     if (data.grace && (now >= data.grace.until || data.grace.until > now + graceMs || (data.grace.tab === tab.id && j.shut === null))) data.grace = null;
-    const had = stopAt.get(tab.id);
-    if (!data.grace && (j.shut === 'no-time-left' || j.shut === 'fun-closed') && had !== undefined && (tab.showing || tab.busy)) {
+    // For that very page: a video for school that moves on by itself must not buy two minutes of the next.
+    const before = stopAt.get(tab.id);
+    const had = before?.url === tab.url ? before.at : undefined;
+    if (!data.grace && (j.shut === 'no-time-left' || j.shut === 'fun-closed') && had !== undefined && (tab.showing || tab.busy || tab.boxed)) {
       const doubt = doubtUntil - read().steady;
       if (doubt > 0) data.grace = { tab: tab.id, url: tab.url, until: now + doubt };
       else if (had - now > graceMs && passed < graceMs) data.grace = { tab: tab.id, url: tab.url, until: now + graceMs };
@@ -266,7 +278,7 @@ export function startEnforcing(deps: Deps): Enforcer {
         break;
       case 'finish': if (j.claim) finish(j.claim, now); said = 'Finished.'; break;
       case 'words': if (j.claim) sayWhatFor(j.claim, what.words); said = 'Thank you.'; break;
-      case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Asked. The answer will pop up here.'; break;
+      case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.'; break;
     }
     await review(s);
     return said;
@@ -331,7 +343,8 @@ export function startEnforcing(deps: Deps): Enforcer {
   chrome.webNavigation.onCommitted.addListener(({ tabId, frameId }) => { if (frameId === 0) { pagesTold.delete(tabId); lookSoon(); } });
   chrome.webNavigation.onHistoryStateUpdated.addListener(({ frameId }) => { if (frameId === 0) lookSoon(); });
   chrome.webNavigation.onReferenceFragmentUpdated.addListener(({ frameId }) => { if (frameId === 0) lookSoon(); });
-  chrome.idle.onStateChanged.addListener(lookSoon);
+  // Somebody is back. An answer may have come while they were away, so ask now and not at the next tick.
+  chrome.idle.onStateChanged.addListener((idle) => { lookSoon(); if (idle === 'active') talkSoon(); });
   const begin = (): void => { lookSoon(); talkSoon(); };
   chrome.runtime.onStartup.addListener(begin);
   chrome.runtime.onInstalled.addListener(begin);

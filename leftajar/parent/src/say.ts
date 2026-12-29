@@ -21,7 +21,7 @@ export const kindWords: Record<SiteKind, KindWords> = {
   neutral: { short: 'Neither', long: 'Like a search page or a library. Free, and its minutes are not noted.' },
   either: { short: 'Could be either', long: 'Uses fun time until the child says it is for school or for finding out.' },
   play: { short: 'Fun, at times school', long: 'Uses fun time. The child can say one page is for school, such as a video a teacher set.' },
-  'just-play': { short: 'Fun', long: 'Always uses fun time.' },
+  'just-play': { short: 'Fun', long: 'Always uses fun time. The page can close when fun ends, so work not saved in it may be lost.' },
   ask: { short: 'Ask first', long: 'Shut until one of you says yes.' },
   closed: { short: 'Shut', long: 'Shut, however much time is left.' },
 };
@@ -65,7 +65,7 @@ export function arrivalWords(arrival: Arrival): string {
   }
 }
 
-export const countedWords: Record<Counted['as'], string> = { fun: 'fun', trust: 'free as marked', school: 'homework' };
+export const countedWords: Record<Counted['as'] | 'said', string> = { fun: 'fun', trust: 'free as marked', said: 'said to be for school', school: 'homework' };
 
 /** What the rules mean for one day, in whole sentences. The check a parent reads before saving. */
 export function dayWords(rules: RulesDraft, date: string): string[] {

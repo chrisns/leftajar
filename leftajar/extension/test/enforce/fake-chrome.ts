@@ -5,7 +5,7 @@
  */
 type Rule = chrome.declarativeNetRequest.Rule;
 export type FakePage = {
-  hidden: boolean; playing: boolean; floating: boolean; touched: boolean;
+  hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean;
   /** Who opened a blank tab, and what is framed in it. */
   opener: string; frames: string[];
   /** Can hold our script, and has it. */
@@ -19,7 +19,7 @@ export type FakePage = {
   /** Everything our worker told it. */
   heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
 };
-export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
+export type FakeTab = { id: number; windowId: number; url: string; title: string; active: boolean; audible: boolean; discarded: boolean; autoDiscardable: boolean; splitViewId: number; mutedInfo: { muted: boolean }; page: FakePage };
 type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
 export const home = 'chrome-extension://fake/';
 /** Does an address fit one of Chrome's match patterns? */
@@ -126,11 +126,11 @@ export class FakeChrome {
         page.entered.push(...(frameIds?.map((id) => { if (all[id] === undefined) throw new Error('No frame with id ' + id + ' in tab ' + tabId); return all[id]; }) ?? (allFrames ? all : [url])));
         if (frameIds && !frameIds.includes(0)) return frameIds.map((frameId) => ({ frameId, result: null }));
         if (files) { page.script = true; return [{ frameId: 0, result: null }]; }
-        const { hidden, playing, floating, touched } = page;
+        const { hidden, playing, floating, boxed, touched } = page;
         switch (func?.name) {
-          case 'lookInside': return [{ frameId: 0, result: { hidden, playing, floating, touched } }];
+          case 'lookInside': return [{ frameId: 0, result: { hidden, playing, floating, boxed, touched } }];
           case 'whoOpenedThis': return [{ frameId: 0, result: page.opener }];
-          case 'hold': page.playing = page.floating = false; return [];
+          case 'hold': page.playing = page.floating = page.boxed = false; return [];
           default: throw new Error('Not known here: ' + func?.name);
         }
       },
@@ -138,10 +138,11 @@ export class FakeChrome {
     tabs: {
       onRemoved: this.events.onRemoved, onActivated: this.events.onActivated, onUpdated: this.events.onUpdated,
       get: async (id: number) => copy(this.#tab(id)), query: async () => copy(this.tabs),
-      update: async (id: number, { url, muted }: { url?: string; muted?: boolean }) => {
+      update: async (id: number, { url, muted, autoDiscardable }: { url?: string; muted?: boolean; autoDiscardable?: boolean }) => {
         const tab = this.#tab(id);
         if (url !== undefined) tab.url = url;
         if (muted !== undefined) tab.mutedInfo.muted = muted;
+        if (autoDiscardable !== undefined) tab.autoDiscardable = autoDiscardable;
       },
       sendMessage: async (id: number, message: FakePage['heard'][number]) => {
         const { page } = this.#tab(id);
@@ -166,8 +167,8 @@ export class FakeChrome {
   /** A new tab in a window, in front of the others there. */
   tab(url: string, page: Partial<FakePage> = {}, windowId = this.windows[0]!.id): FakeTab {
     this.tabs.filter((t) => t.windowId === windowId).forEach((t) => { t.active = false; t.page.hidden = true; });
-    const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, splitViewId: -1, mutedInfo: { muted: false },
-      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, entered: [], until: 0, stuck: false, heard: [], ...page } };
+    const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, autoDiscardable: true, splitViewId: -1, mutedInfo: { muted: false },
+      page: { hidden: false, playing: false, floating: false, boxed: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, entered: [], until: 0, stuck: false, heard: [], ...page } };
     this.tabs.push(tab);
     this.go(tab, url);
     return tab;

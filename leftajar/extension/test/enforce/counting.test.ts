@@ -30,6 +30,11 @@ test('a video in a hidden tab costs only if it is heard or floats', async () => 
   expect(await minutes(behind((l) => { l.chrome.tabs[0]!.audible = true; l.chrome.tabs[0]!.mutedInfo.muted = true; }))).toEqual({ fun: 600 });
   expect(await minutes(behind((l) => { l.chrome.tabs[0]!.page.floating = true; }))).toEqual({ fun: 600 });
 });
+test('a paused video in its little box costs like a still page: only while somebody is there', async () => {
+  const paused = (idle: boolean) => (l: Laptop): void => { if (idle) l.chrome.idle = 'idle'; l.chrome.open(video, { boxed: true }); l.chrome.tab(homework); };
+  expect(await minutes(paused(false))).toEqual({ fun: 600 });
+  expect(await minutes(paused(true))).toEqual({});
+});
 test('two windows: a muted video beside homework is fun, once', async () => {
   expect(await minutes((l) => { l.chrome.open(video, { playing: true }, left); l.chrome.open(homework, {}, right); })).toEqual({ fun: 600 });
   expect(await minutes((l) => { l.chrome.open(video, {}, left); l.chrome.open(cloudgame, {}, right); })).toEqual({ fun: 600 });
@@ -269,4 +274,22 @@ test('free time running out is said before it becomes fun time', async () => {
   await laptop.act({ what: 'press', button: 'finding-out' }, tab);
   await laptop.pass(21 * 60);
   expect(said(tab)).toEqual(['About 10 min of free time left. After that this page uses fun time.']);
+});
+test('"For school" speaks for the page it is on, never for a document or an unmarked video beside it', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  await laptop.pass(35 * 60);
+  const { id } = laptop.saved.claims[0]!.claim;
+  const last = () => { const { as, claimId } = laptop.saved.unsent.at(-1)!; return { as, claimId }; };
+  expect(last()).toEqual({ as: 'school', claimId: id }); // past the free minutes, and only the child has called it school
+  laptop.chrome.go(tab, homework);
+  await laptop.look();
+  await laptop.pass(5 * 60);
+  expect(last()).toEqual({ as: 'school', claimId: null });
+  laptop.chrome.go(tab, video);
+  await laptop.look();
+  await laptop.pass(3 * 60);
+  expect(last()).toEqual({ as: 'fun', claimId: null });
 });

@@ -132,7 +132,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
       if (!fun) return false; // no parent has set limits, so there is nothing to tell
       const { big, small, lines } = funWords(fun, zone());
       return html`<section class="card my-time" aria-label="My time"><div><p class="big">${big}</p><p class="small">${small}</p></div>
-        <div>${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)} It never uses your fun time.</p></div>
+        <div>${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)} Homework sites never use your fun time.</p></div>
         <div class="buttons"><button class="main" data-do="ask-time">Ask for more time</button><button data-do="ask-site">Ask for a site</button></div>
         ${told(now, at(), zone())}</section>`;
     },

@@ -36,6 +36,15 @@ async function ours(page: Page, name: string): Promise<Node | null> {
   try { return find((await session.send('DOM.getDocument', { depth: -1, pierce: true })).root as Node, (n) => n.nodeName === name.toUpperCase()); } finally { await session.detach(); }
 }
 export const reads = async (page: Page, name: string): Promise<string> => { const n = await ours(page, name).catch(() => null); return n ? text(n) : ''; };
+/** How high one of our buttons or lines is, edge to edge. */
+export async function highOurs(page: Page, name: string, starts: string): Promise<number> {
+  const found = find((await ours(page, name))!, (n) => ['BUTTON', 'P'].includes(n.nodeName) && text(n).startsWith(starts));
+  if (!found) throw new Error('Nothing starts with ' + starts);
+  const session = await page.context().newCDPSession(page);
+  const { model } = await session.send('DOM.getBoxModel', { backendNodeId: found.backendNodeId });
+  await session.detach();
+  return model.border[5]! - model.border[1]!;
+}
 /** A real press of the mouse in the middle of one of our buttons, or of a box to type in, by what it asks. */
 export async function pressOurs(page: Page, name: string, label: string): Promise<void> {
   const button = find((await ours(page, name))!, (n) => (n.nodeName === 'BUTTON' && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));

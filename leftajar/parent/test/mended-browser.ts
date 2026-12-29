@@ -214,6 +214,9 @@ await check('O Give 15 after fun has shut', () => home('2026-12-22T20:10:00Z'), 
   const p = await h.open('Alex'); say('before:', await time(p)); await btn(p, 'Give Juniper 15 min').click(); await p.waitForTimeout(800); await h.hear(); await refresh(p);
   const t = await time(p); say('after:', t, '| sheet open:', await sheet(p).isVisible());
   assert.equal((await h.control()).orders.length, 0);
+  // The later time is chosen already (T15.1), and the button says it. Leaving it says what that costs.
+  await sheet(p).getByRole('button', { name: /Give 15 min, until/ }).waitFor();
+  await sheet(p).getByRole('button', { name: /Leave it at/ }).click();
   await sheet(p).getByText(/None of it can be used/).waitFor();
 });
 await check("P tomorrow's free minutes said as today's", () => home(eve), async (h) => {
@@ -298,7 +301,7 @@ await check('Z two parents say yes and no at once in a sheet', () => home(eve), 
   const askId = await askTime(h); const p = await h.open('Alex');
   await p.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: /Another amount/ }).click();
   await h.sam('answerAsk', { askId, says: 'no', note: null, minutes: null, open: null });
-  await sheet(p).locator('button[type=submit]').click(); await sheet(p).getByText(/answered already/).waitFor();
+  await sheet(p).locator('button[type=submit]').click(); await sheet(p).getByText(/Sam has already said no/).waitFor();
   assert.equal((await h.control()).orders.length, 0);
 });
 await browser.close();

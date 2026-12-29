@@ -5,13 +5,13 @@ import type { Cover } from './messages.ts';
 
 export type Why = WhyShut | 'fault';
 const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
-  'no-time-left': ["Today's fun time is used up", 'Homework still works, and never uses fun time.', 'time'],
-  'fun-closed': ['Fun is closed now', 'Homework still works.', 'time'],
-  stopped: ['A grown-up has stopped fun for now', 'Homework still works. If you are not sure why, go and ask.', null],
+  'no-time-left': ["Today's fun time is used up", 'Homework sites still work, and never use fun time.', 'time'],
+  'fun-closed': ['Fun is closed now', 'Homework sites still work.', 'time'],
+  stopped: ['A grown-up has stopped fun for now', 'Homework sites still work. If you are not sure why, go and ask.', null],
   ask: ['This site needs a yes first', 'Nobody has said no. It is not on the list yet.', 'site'],
   closed: ['This site is closed', 'If you need it for school, or it looks like a mistake, you can ask.', 'site'],
   'laptop-closed': ['The laptop is closed for the night', 'What you were doing is kept here.', null],
-  fault: ['Leftajar has gone wrong', 'It is not your fault. Homework still works. Please tell a grown-up, and try turning the laptop off and on.', null],
+  fault: ['Leftajar has gone wrong', 'It is not your fault. Homework sites still work. Please tell a grown-up, and try turning the laptop off and on.', null],
 };
 export function coverFor(why: Why, buttons: Verdict['buttons'] = []): Cover {
   const [title, body, ask] = said[why];

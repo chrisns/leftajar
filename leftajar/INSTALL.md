@@ -691,6 +691,26 @@ Homework goes on working, and pictures wait on the laptop for up to 7 days. **Mo
 
 Take Leftajar off in Google Admin ("Backing out", 1) only if all of that fails. Pictures still waiting on the laptop go with it, and it must join again.
 
+## The day the limits start
+
+Do this on the day you save the first limits for a real child, with the child there.
+
+1. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list can be opened with "For school", and then it stays open after fun has shut.
+2. **Look at each one on the laptop.** The strip should say "of fun left", with no "For school" button. If the button is there, the game lives at another address: list that one too.
+3. **Settle the old account.** A child who can use both has two lots of time.
+
+What the first limits leave open, so that nobody is surprised:
+
+| What | Then |
+|---|---|
+| "For school" on a page you have not listed | After the free minutes it stays free, all evening. **Stop fun** does not shut it. The parent page says "said to be for school", not "homework" |
+| "Just finding out" | The free minutes come on top of fun. 60 of fun and 30 free is up to 90 minutes of games |
+| YouTube as **Fun, at times school** | "For school" opens one video at a time. As plain **Fun** it has no button, and you open a teacher's video when asked |
+| Google Docs, Slides and Drive | Always homework, even with a film inside. The pictures show it |
+| Small games inside Google Search | Free, and not counted. The pictures show them |
+
+If "For school" is still used to play after you have talked about it, you can make it use fun time. Open the child's limits and find **When they are gone, "For school"**. Fewer free minutes a day makes the same choice bite sooner. **The price:** real homework on a site you have not listed can then shut when fun runs out, until you list it or give minutes.
+
 ## Backing out
 
 Stop at whichever is enough.

@@ -9,8 +9,8 @@ export function claimLine(c: DayNotes['claims'][number], who: string, timeZone: 
   const late = Date.parse(c.pressedAt) > Date.parse(c.to);
   return `${who} said: ${buttonWords[c.button].toLowerCase()}${c.words ? `, “${c.words}”` : ''}. ${clockAt(c.from, timeZone)} to ${clockAt(c.to, timeZone)}${late ? ', said afterwards' : ''}.`;
 }
-export function countedLine(sum: Record<Counted['as'], number>): string {
-  const parts = (['fun', 'trust', 'school'] as const).filter((as) => sum[as] > 0).map((as) => `${minutes(sum[as])} ${countedWords[as]}`);
+export function countedLine(sum: Record<Counted['as'] | 'said', number>): string {
+  const parts = (['fun', 'trust', 'said', 'school'] as const).filter((as) => sum[as] > 0).map((as) => `${minutes(sum[as])} ${countedWords[as]}`);
   return parts.length > 0 ? 'Counted: ' + parts.join(', ') + '.' : 'Nothing was counted.';
 }
 export const answerLines = (notes: DayNotes, span: Span, timeZone: string): string[] => [

@@ -1,4 +1,5 @@
 import { helpSites, type Order } from '@leftajar/contract';
+import { decide } from '@leftajar/rules';
 import { expect, test } from 'vitest';
 import { matches } from './fake-chrome.ts';
 import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, rowan, said, start, told, video } from './laptop.ts';
@@ -14,13 +15,33 @@ test('fun runs out: the page is told beforehand, then shut, and only fun', async
   // It holds its own deadline, so it stops with our worker dead.
   expect(told(tab)?.stop?.inMs).toBe(12 * 60_000);
   await laptop.pass(11.5 * 60);
-  expect(said(tab)).toEqual(['About 10 min of fun left today.', 'About 3 min of fun left today.']);
+  expect(said(tab)).toEqual(['About 10 min of fun left today. Find a place to stop.', 'About 3 min of fun left today. Save now.']);
   await laptop.pass(31);
   expect(told(tab)).toMatchObject({ cover: { title: "Today's fun time is used up", ask: 'time' }, game: true });
   expect(tab.mutedInfo.muted).toBe(true);
   expect(doc.page.heard.some((h) => h.cover ?? h.stop)).toBe(false);
   for (const url of [homework, drive, 'https://www.bbc.co.uk/bitesize/x', 'https://www.google.com/search?q=a', ...helpSites.map((d) => `https://${d}/`)]) expect(laptop.chrome.routed(url), url).toBe(url);
   for (const url of [cloudgame, video, 'https://games.example/']) expect(laptop.chrome.routed(url), url).toBe(notOpen(url));
+});
+test('a paused little box behind homework is warned, shut and put away as fun ends', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(12) });
+  const box = laptop.chrome.open(video, { boxed: true });
+  laptop.chrome.tab(homework);
+  await laptop.boot();
+  await laptop.pass(11.5 * 60);
+  expect(said(box)).toEqual(['About 10 min of fun left today. Find a place to stop.', 'About 3 min of fun left today. Save now.']);
+  await laptop.pass(31);
+  expect([told(box)?.cover?.title, box.mutedInfo.muted, box.page.boxed]).toEqual(["Today's fun time is used up", true, false]);
+});
+test('a paused little box whose fun is ended from afar gets the same two minutes as a page on show', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(12) });
+  const box = laptop.chrome.open(video, { boxed: true });
+  laptop.chrome.tab(homework);
+  await laptop.boot();
+  await laptop.pass(60);
+  laptop.decide = (question) => decide({ ...question, used: leaving(0)[0]! }); // another laptop used the rest
+  await laptop.look();
+  expect([told(box)?.cover ?? null, told(box)?.stop?.inMs]).toEqual([null, 120_000]);
 });
 test('more time: the curtain lifts and the sound comes back, but not to a tab the child had silenced', async () => {
   const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
@@ -71,7 +92,7 @@ test('fun closes for the night, and homework has no closing time', async () => {
   const tab = laptop.chrome.open(hamsters);
   laptop.time = Date.parse('2026-12-08T18:55:00Z');
   await laptop.boot();
-  expect(said(tab)).toEqual(['About 5 min until fun closes.']);
+  expect(said(tab)).toEqual(['About 5 min until fun closes. Save now.']);
   await laptop.act({ what: 'press', button: 'for-school' }, tab);
   expect(told(tab)).toMatchObject({ cover: null, stop: null });
   await laptop.pass(600);
@@ -79,6 +100,73 @@ test('fun closes for the night, and homework has no closing time', async () => {
   await laptop.act({ what: 'finish' }, tab);
   // Not a game on the parents' list: it may hold a drawing, so it is covered and never left.
   expect(told(tab)).toMatchObject({ cover: { title: 'Fun is closed now', buttons: ['for-school'] }, game: false });
+});
+test('a warning that no page could show is said at the next look, and once', async () => {
+  const night = { funCloses: '17:05', laptopCloses: '17:08' };
+  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
+  const doc = laptop.chrome.open(homework, { canHold: false });
+  await laptop.boot();
+  expect(said(doc)).toEqual([]);
+  doc.page.canHold = true;
+  await laptop.look();
+  expect(said(doc)).toEqual(['About 8 min until the laptop closes. Finish what you are writing.']);
+  await laptop.look();
+  expect(doc.page.heard.filter((h) => h.say?.length)).toHaveLength(1);
+});
+test('a hidden tab with music on hearing the warning does not use it up', async () => {
+  const night = { funCloses: '17:05', laptopCloses: '17:08' };
+  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
+  const music = laptop.chrome.open(homework);
+  music.audible = true;
+  const doc = laptop.chrome.tab(homework, { canHold: false });
+  await laptop.boot();
+  expect([said(music).length, said(doc)]).toEqual([1, []]);
+  doc.page.canHold = true;
+  await laptop.look();
+  expect(said(doc)).toEqual(['About 8 min until the laptop closes. Finish what you are writing.']);
+});
+test('a covered tab the child had muted is still not thrown away, and stays muted', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+  const tab = laptop.chrome.open(video);
+  tab.mutedInfo.muted = true;
+  await laptop.boot();
+  expect(told(tab)?.cover).toBeTruthy();
+  expect([tab.autoDiscardable, tab.mutedInfo.muted]).toEqual([false, true]);
+});
+test('the strip and My time count down to whatever comes first', async () => {
+  const laptop = new Laptop();
+  laptop.time = Date.parse('2026-12-08T18:55:00Z');
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  expect(told(tab)?.strip?.time).toBe('5 min until fun closes');
+  const view = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } });
+  expect(view).toMatchObject({ value: { fun: '5 min', trust: '5 min' } });
+});
+test('free time for finding out counts to closing time too, and ordinary minutes read as before', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'finding-out' }, tab);
+  expect(told(tab)?.strip?.time).toBe('30 min free left');
+  await laptop.act({ what: 'finish' }, tab);
+  laptop.time = Date.parse('2026-12-08T18:55:00Z');
+  await laptop.act({ what: 'press', button: 'finding-out' }, tab);
+  expect(told(tab)?.strip?.time).toBe('5 min until fun closes');
+});
+test('a stop in five minutes shows on the strip, and the minutes are kept', async () => {
+  const laptop = new Laptop({ rules: [juniper], orders: [{ id: 'o', by: 'Alex', at: '2026-12-08T17:00:00Z', what: { kind: 'stop-fun', from: '2026-12-08T17:05:00Z', to: '2026-12-08T18:00:00Z' } }] });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  expect(told(tab)?.strip?.time).toBe('5 min until fun closes');
+  const view = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } });
+  expect(view).toMatchObject({ value: { fun: '1 hr' } });
+});
+test('a site opened for a while says when it closes', async () => {
+  const site = { domain: 'race.example', path: null };
+  const laptop = new Laptop({ rules: [{ ...juniper, unlisted: 'ask' }], orders: [{ id: 'o', by: 'Alex', at: '2026-12-08T16:58:00Z', what: { kind: 'open-site', site, as: 'just-play', from: '2026-12-08T16:58:00Z', to: '2026-12-08T17:08:00Z' } }] });
+  const tab = laptop.chrome.open('https://race.example/');
+  await laptop.boot();
+  expect(told(tab)?.strip?.time).toBe('8 min until this site closes');
 });
 test('what the network rules cannot see is still shut', async () => {
   const laptop = new Laptop();
@@ -280,7 +368,7 @@ test('another laptop used it all: two minutes to finish, once, and they are not 
   await laptop.pass(30);
   await spent();
   expect(told(tab)?.cover).toBeNull();
-  expect(said(tab).at(-1)).toBe('About 2 min until fun closes.');
+  expect(said(tab).at(-1)).toBe('About 2 min until fun closes. Save now.');
   expect(laptop.chrome.routed('https://games.example/')).toBe(notOpen('https://games.example/')); // nothing new opens
   await laptop.pass(130);
   expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
@@ -355,7 +443,7 @@ test('the buttons on a covered blank tab speak of the site inside it', async () 
   const tab = laptop.chrome.open('about:blank', { opener: 'https://new.example/x' });
   await laptop.boot();
   expect(told(tab)?.cover?.ask).toBe('site');
-  expect(await laptop.act({ what: 'ask', for: 'site', words: null }, tab)).toContain('Asked');
+  expect(await laptop.act({ what: 'ask', for: 'site', words: null }, tab)).toContain('Saved for your grown-ups');
   expect(laptop.saved.asks[0]?.ask).toMatchObject({ kind: 'site', url: 'https://new.example/x' });
   expect(await laptop.act({ what: 'ask', for: 'site', words: null }, laptop.chrome.open('file:///home/chronos/karts.html'))).toContain('cannot be asked for');
 });

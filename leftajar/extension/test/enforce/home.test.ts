@@ -1,6 +1,6 @@
 import { ApiError } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
-import { expect, onTestFinished, test } from 'vitest';
+import { expect, onTestFinished, test, vi } from 'vitest';
 import { draftOf, openHome } from './home.ts';
 import { hamsters, homework, Laptop, cloudgame, said, told } from './laptop.ts';
 
@@ -83,6 +83,83 @@ test('the child asks, a parent answers, and the page opens', async () => {
   expect(await view()).toMatchObject({ cover: null, asks: [{ answer: 'Alex said yes. Have fun' }] });
   laptop.chrome.go(tab, hamsters);
   expect(tab.url).toBe(hamsters);
+});
+test('one decision is one note, and news of fun waits for the homework to end', async () => {
+  const { laptop, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const game = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.act({ what: 'ask', for: 'time', words: null }, game);
+  await alex('answerAsk', { askId: (await control()).asks[0]!.ask.id, says: 'yes', note: null, minutes: 15, open: null });
+  await laptop.pass(60);
+  expect(said(game)).toEqual(['Alex gave you 15 more minutes of fun.']);
+  const doc = laptop.chrome.open(homework);
+  await alex('press', { childId: 'child-1', id: 'stop', press: { kind: 'stop-fun', inMinutes: 5, forMinutes: 30 } });
+  await alex('press', { childId: 'child-1', id: 'five', press: { kind: 'give', minutes: 5 } });
+  await laptop.pass(60);
+  expect(said(doc)).toEqual(['Alex gave you 5 more minutes of fun.']);
+  laptop.chrome.go(doc, cloudgame);
+  await laptop.look();
+  expect(said(doc)).toEqual(['Alex gave you 5 more minutes of fun.', 'Alex will stop fun at 17:06. Save before then.']);
+});
+test('a yes to a site is one note, also when it is opened for good', async () => {
+  const { laptop, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  await laptop.boot();
+  const heard: string[][] = [];
+  for (const [domain, until] of [['hamsters.example', '2026-12-08T20:00:00Z'], ['badgers.example', null]] as const) {
+    const tab = laptop.chrome.open(`https://${domain}/care`);
+    await laptop.act({ what: 'ask', for: 'site', words: null }, tab);
+    const { ask } = (await control()).asks.find((a) => a.answer === null)!;
+    await alex('answerAsk', { askId: ask.id, says: 'yes', note: null, minutes: null, open: { site: { domain, path: null }, as: 'neutral', until } });
+    await laptop.pass(60);
+    heard.push(said(tab));
+  }
+  expect(heard).toEqual([['Alex opened hamsters.example until 20:00.'], ['Alex said yes.']]);
+});
+test("yesterday's answer about time is not said today", async () => {
+  const { laptop, home, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.act({ what: 'ask', for: 'time', words: null }, tab);
+  home.net.online = false;
+  await alex('answerAsk', { askId: (await control()).asks[0]!.ask.id, says: 'no', note: null, minutes: null, open: null });
+  await laptop.sleep(24 * 60);
+  home.net.online = true;
+  await laptop.pass(90);
+  expect(laptop.saved.asks[0]?.answer?.says).toBe('no');
+  expect(said(tab).filter((s) => s.includes('Alex said'))).toEqual([]);
+});
+test('somebody back at the laptop: it asks home at once, not at the next tick', async () => {
+  const { laptop, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  laptop.chrome.idle = 'idle';
+  await alex('press', { childId: 'child-1', id: 'give', press: { kind: 'give', minutes: 15 } });
+  laptop.chrome.idle = 'active';
+  laptop.chrome.events.onStateChanged.emit('active');
+  await laptop.enforcer.settled();
+  await vi.waitFor(() => expect(said(tab)).toContain('Alex gave you 15 more minutes of fun.'), { timeout: 2000 });
+});
+test('a yes about time is not said the next day; a yes about a site is', async () => {
+  const { laptop, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, unlisted: 'ask' } });
+  await laptop.boot();
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.look();
+  const ask = async (what: object): Promise<void> => { await laptop.chrome.send({ kind: 'leftajar-ours', url: hamsters, do: { what: 'ask', ...what } }); await laptop.enforcer.settled(); };
+  await ask({ for: 'site', words: null });
+  await ask({ for: 'time', words: null });
+  for (const { ask: a } of (await control()).asks) {
+    await alex('answerAsk', { askId: a.id, says: 'yes', note: a.kind, minutes: a.kind === 'time' ? 15 : null, open: a.kind === 'time' ? null : { site: { domain: 'hamsters.example', path: null }, as: 'neutral', until: null } });
+  }
+  await laptop.sleep(24 * 60);
+  await laptop.pass(60);
+  const news = laptop.saved.news.map((n) => n.text);
+  expect(news).toContain('Alex said yes. site');
+  expect(news).not.toContain('Alex said yes. time');
 });
 test('what was said about homework reaches home, and grows there', async () => {
   const { laptop, alex, place } = await joined();

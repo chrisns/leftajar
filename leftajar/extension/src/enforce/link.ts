@@ -147,6 +147,12 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: s
       const asked = data.asks.find((a) => a.ask.id === answer.askId);
       if (!asked || asked.answer) continue;
       asked.answer = answer;
+      const zone = data.rules[0]?.timeZone ?? 'Europe/London';
+      const isTime = asked.ask.kind === 'time';
+      // Yesterday's answer about time changes nothing today.
+      if (isTime && playDay(answer.at, zone) !== playDay(iso(serverNow), zone)) continue;
+      // The minutes or the site came in the same moment, and that line has the name in it. A site opened for good has no such line.
+      if (answer.says === 'yes' && !answer.note && (isTime || reply.orders.some((o) => o.what?.kind === 'open-site' && o.by === answer.by && Math.abs(Date.parse(o.at ?? '') - Date.parse(answer.at)) < 2000))) continue;
       addNews(data, 'ask-' + answer.askId, serverNow, `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.` + (answer.note ? ' ' + answer.note : ''));
     }
     return reply.rulesVersion > said.rulesVersion && !(reply.rulesVersion === data.refusedVersion && data.refusedBy === ourVersion());

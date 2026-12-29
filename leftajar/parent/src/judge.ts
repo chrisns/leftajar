@@ -16,10 +16,10 @@ export const answersIn = (notes: Notes, span: Span): Answer[] => notes.answers.f
 export const correctionsIn = (notes: Notes, span: Span): Correction[] => notes.corrections.filter((c) => overlaps(c, span));
 const countedIn = (notes: Notes, span: Span): DayNotes['counted'] => notes.counted.filter((m) => m.deviceId === span.deviceId && within(span, m.at));
 
-/** Seconds of each kind. */
-export function countedAs(notes: Notes, span: Span): Record<Counted['as'], number> {
-  const sum = { fun: 0, trust: 0, school: 0 };
-  for (const m of countedIn(notes, span)) sum[m.as] += m.seconds;
+/** Seconds of each kind. said: past the free minutes, on a page that only the child has called school. */
+export function countedAs(notes: Notes, span: Span): Record<Counted['as'] | 'said', number> {
+  const sum = { fun: 0, trust: 0, said: 0, school: 0 };
+  for (const m of countedIn(notes, span)) sum[m.as === 'school' && m.claimId !== null ? 'said' : m.as] += m.seconds;
   return sum;
 }
 

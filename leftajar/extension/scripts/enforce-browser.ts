@@ -12,7 +12,7 @@ import { createHttpServer } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
 import { draftOf, openHome } from '../test/enforce/home.ts';
 import { buildExtension } from './build.ts';
-import { cloudgamePage, openSites, pressOurs, reads } from './made-up.ts';
+import { highOurs, cloudgamePage, openSites, pressOurs, reads } from './made-up.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
 if (keep) mkdirSync(keep, { recursive: true });
@@ -37,7 +37,9 @@ const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(fo
 // ---- The sites ----
 const plain = `<video id=v muted autoplay playsinline width=320></video><script>const c=document.createElement('canvas'),d=c.getContext('2d');let n=0;setInterval(()=>{d.fillStyle='hsl('+(n++%360)+' 70% 45%)';d.fillRect(0,0,300,150)},40);v.srcObject=c.captureStream(25);v.play()</script>`;
 const essay = '<h1>My work</h1><textarea id=t rows=6 cols=60></textarea>';
-const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : host.endsWith('youtube.com') ? plain : essay));
+// 10 pixels to the rem, as on YouTube: our boxes must not take their size from it.
+const small = '<style>html{font-size:62.5%}</style>';
+const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : small + (host.endsWith('youtube.com') ? plain : essay)));
 
 // ---- Home ----
 const home = await openHome(Date.now);
@@ -148,7 +150,7 @@ try {
     equal([await go(page, cloudgame), await reads(page, 'leftajar-strip')], [cloudgame, '']);
   });
   await rules(60);
-  await check('rules arrive while the child plays, and the strip shows what is left', () => until('the strip', 45, async () => (await reads(page, 'leftajar-strip')).includes('of fun left')).then(() => reads(page, 'leftajar-strip')));
+  await check('rules arrive while the child plays, and the strip shows what is left', () => until('the strip', 45, async () => / fun (left|closes)/.test(await reads(page, 'leftajar-strip'))).then(() => reads(page, 'leftajar-strip')));
 
   // ---- Counting ----
   await check('the stand-in stream really arrives through WebRTC', () => page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && v.srcObject.getTracks()[0].label !== "" && !v.paused', null, { timeout: 10_000 }).then(() => true));
@@ -167,8 +169,24 @@ try {
     await second.bringToFront();
     return near(await costOf(10), 10);
   });
+  await check('the same paused, with somebody there: counted, as a still page on show is', async () => {
+    await page.evaluate('v.pause()');
+    return near(await costOf(10), 10);
+  });
+  await somebodyThere('idle');
+  await check('paused in its little box with nobody there: not counted', async () => near(await costOf(10), 0));
+  // Many players keep their video in a part of the page with its own root, where the page names only the part.
+  await page.bringToFront();
+  await page.evaluate("{ const inside = v; const part = document.createElement('div'); document.body.append(part); part.attachShadow({ mode: 'closed' }).append(inside); globalThis.inside = inside; void inside.play(); }");
+  await page.evaluate('inside.requestPictureInPicture()');
+  await second.bringToFront();
+  await check('floating from inside a closed part of a page, with nobody there: counted', async () => near(await costOf(10), 10));
+  await page.evaluate('inside.pause()');
+  await check('the same paused: not counted', async () => near(await costOf(10), 0));
+  await somebodyThere('active');
   await page.bringToFront();
   await page.evaluate('document.exitPictureInPicture()').catch(() => undefined);
+  await go(page, tube);
   await second.close();
   await check('two windows side by side, a muted video in one and homework in the other: fun, once', async () => {
     const [other] = await Promise.all([context.waitForEvent('page'), (await worker()).evaluate(async (url) => {
@@ -220,6 +238,12 @@ try {
 
   // ---- The child's buttons ----
   await go(page, hamsters);
+  await check('our strip keeps its size on a site with small sizes of its own', async () => {
+    await until('the buttons', 10, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out'));
+    const high = await highOurs(page, 'leftajar-strip', 'For school');
+    if (high < 43.5) throw new Error('the button is ' + high + ' high');
+    return high + ' high';
+  });
   await check('For school: free from the press on', async () => {
     await until('the buttons', 10, async () => (await reads(page, 'leftajar-strip')).includes('Just finding out'));
     await shot(page, 'strip');
@@ -243,7 +267,7 @@ try {
   });
   await check('and so does a warning', async () => {
     const id = await press({ kind: 'stop-fun', inMinutes: 5, forMinutes: 30 });
-    const said = await until('the warning', 15, async () => { const all = await reads(page, 'leftajar-note'); return all.includes('until fun closes') && all; });
+    const said = await until('the warning', 15, async () => { const all = await reads(page, 'leftajar-note'); return all.includes('will stop fun at') && all; });
     await takeBack(id);
     return said;
   });
@@ -276,6 +300,27 @@ try {
     await typing.mouse.click(60, 100);
     await typing.keyboard.type('XX');
     equal([await typing.locator('#t').inputValue(), words.includes('Your words are safe'), await cover(homework), await homework.locator('#t').inputValue()], ['Hamsters sleep all day', true, '', 'The keep had four floors']);
+  });
+  await check('a note can be read on a covered page', async () => {
+    const top = { x: 340, y: 0, width: 680, height: 200 };
+    await until('older notes to go', 20, async () => await reads(typing, 'leftajar-note') === '');
+    const bare = await typing.screenshot({ clip: top });
+    const id = await press({ kind: 'give', minutes: 5 });
+    const said = await until('the note', 10, () => reads(typing, 'leftajar-note'));
+    await pause(700); // longer than the cover takes to climb back on top
+    const under = [bare.equals(await typing.screenshot({ clip: top }))];
+    // The page opens something of its own: the cover climbs over that, and the note must come with it.
+    await typing.evaluate(() => { const theirs = document.createElement('div'); theirs.popover = 'manual'; document.documentElement.append(theirs); theirs.showPopover(); setTimeout(() => { theirs.remove(); }, 300); });
+    await pause(700);
+    under.push(bare.equals(await typing.screenshot({ clip: top })));
+    await takeBack(id);
+    if (under.includes(true)) throw new Error('It is there, but under the cover: ' + under.join());
+    return said;
+  });
+  await check('and Childline on the cover is as big as the rest', async () => {
+    const high = await highOurs(typing, 'leftajar-cover', 'Childline');
+    if (high < 26.5) throw new Error('the line is ' + high + ' high');
+    return high + ' high';
   });
   await check('a page that tears the cover down gets it back', async () => {
     await typing.evaluate(() => { document.querySelector('leftajar-cover')!.remove(); document.body.inert = false; });
@@ -318,6 +363,8 @@ try {
   await check('My time: the child asks from it, with a reason, and reads the answer there', async () => {
     const mine = await context.newPage();
     await mine.goto(base + 'not-open.html');
+    await mine.getByRole('heading', { name: 'My time' }).waitFor();
+    equal(await mine.getByLabel('Say why, if you like').evaluate((e) => getComputedStyle(e, '::placeholder').color), 'rgb(82, 96, 109)');
     await mine.getByLabel('Say why, if you like').fill('one more race');
     await mine.getByRole('button', { name: 'Ask for 15 more minutes' }).click();
     const ask = await until('it reaches home', 10, async () => (await control()).asks[0]?.ask);
@@ -345,7 +392,7 @@ try {
   await check('dressed up as homework, it costs fun like anything else', async () => {
     for (const url of ['https://www.bbc.co.uk/bitesize/..%2Fgames', 'https://docs.google.com.games.example/document/d/a', 'https://docs.google.com@new.example/document/d/a', 'https://new.example/?x=https://docs.google.com/document/d/a']) {
       await go(trick, url);
-      await until(url, 5, async () => (await reads(trick, 'leftajar-strip')).includes('of fun left'));
+      await until(url, 5, async () => / fun (left|closes)/.test(await reads(trick, 'leftajar-strip')));
     }
     await go(trick, bitesize + 'topics/z%20b');
     equal(await reads(trick, 'leftajar-strip'), '');
@@ -417,6 +464,7 @@ try {
     equal(found, [true, true, true, false, false, false, false]);
     await go(more, cloudgame);
     await more.getByText('Leftajar is not answering').waitFor({ timeout: 10_000 });
+    equal(await more.title(), await more.locator('h1').textContent()); // the tab says what the page says, never the site
     await shot(more, 'not-open-no-worker');
   });
   await check('nothing went wrong at home, and no help page was ever sent', async () => {

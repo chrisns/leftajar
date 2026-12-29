@@ -1,12 +1,14 @@
 import { expect, test } from 'vitest';
-import { whatIsWrongWith, type Call, type DayNotes, type Input } from '@leftajar/contract';
+import { whatIsWrongWith, type Call, type DayNotes, type DayView, type Input } from '@leftajar/contract';
 import { arrivalWords, kindWords } from '../src/say.ts';
 import { heldBy } from '../src/fun.ts';
 import { countedAs, outcomeOf, type Says } from '../src/judge.ts';
 import type { Host } from '../src/host.ts';
+import type { Sheet } from '../src/sheet.ts';
 import { sessionSheet } from '../src/sheets/session.ts';
 import { edited, firstRules, setSite, siteSaves } from '../src/saving.ts';
 import { limitsSheet } from '../src/sheets/limits.ts';
+import { stopSheet } from '../src/sheets/stop.ts';
 import { drawTold, countedLine } from '../src/told.ts';
 import { readSite } from '../src/typed-site.ts';
 import { notice } from '../src/words.ts';
@@ -21,6 +23,16 @@ function outcome(home: Pretend, says: Says, where: typeof game, move = 0, by: st
   const control = home.control('juniper');
   return outcomeOf({ says, move, span: where, held: heldBy(control), rules: control.rules[0]!, by, at: now,
     notes: { claims: kid.claims, answers: kid.answers, corrections: kid.corrections, counted: home.counted('juniper') } });
+}
+/** A page with no browser: enough to read a sheet's words and tap it. */
+function hostOf(home: Pretend): { host: Host; opened: Sheet[] } {
+  const opened: Sheet[] = [];
+  const child = (childId: string) => ({ childId, name: { juniper: 'Juniper', rowan: 'Rowan' }[childId]!, laptops: [], control: home.control(childId) });
+  const never = (): never => { throw new Error('Nothing is sent by looking'); };
+  return { opened, host: {
+    call: never as unknown as Call, sheets: { open: (s: Sheet) => { opened.push(s); }, draw: () => undefined } as unknown as Host['sheets'],
+    now: () => now, timeZone: () => 'Europe/London', me: () => 'Alex', children: () => [child('juniper'), child('rowan')], child, refresh: async () => undefined, gave: () => undefined, signedOut: () => undefined,
+  } };
 }
 const mins = ({ funLeft, trustLeft }: { funLeft: number; trustLeft: number }): number[] => [funLeft / 60, trustLeft / 60];
 
@@ -71,7 +83,39 @@ test('a minute on the edge belongs to one side only', () => {
   const notes = { claims: [], answers: [], corrections: [], counted: pretendHousehold().counted('juniper') };
   expect([countedAs(notes, span('16:33', '16:37')).fun, countedAs(notes, span('16:37', '16:42')).fun]).toEqual([240, 300]);
 });
-test('nothing counted never hints at a help page', () => { expect(countedLine({ fun: 0, trust: 0, school: 0 })).toBe('Nothing was counted.'); });
+test('nothing counted never hints at a help page', () => { expect(countedLine({ fun: 0, trust: 0, said: 0, school: 0 })).toBe('Nothing was counted.'); });
+test('time only the child has called school is not called homework', () => {
+  const at = (minute: number): string => new Date(Date.parse(game.from) + minute * 60_000).toISOString();
+  const counted = [...Array(9).keys()].map((n) => ({ deviceId: game.deviceId, at: at(n), as: 'school' as const, seconds: 60, claimId: n < 6 ? 'claim-1' : null }));
+  const sum = countedAs({ claims: [], answers: [], corrections: [], counted }, game);
+  expect(countedLine(sum)).toBe('Counted: 6 min said to be for school, 3 min homework.');
+});
+test('the stop sheet owns up to what it leaves open', () => {
+  const words = stopSheet(hostOf(pretendHousehold()).host, 'juniper').body().text;
+  expect(words).toContain('Homework sites and help stay open.');
+  expect(words).toContain('So does a page Juniper marks "For school"');
+});
+test('"own interest" leads to the list, as fun and for this child, and saves nothing by itself', () => {
+  const home = pretendHousehold();
+  const { host, opened } = hostOf(home);
+  const from = Date.parse(game.from);
+  const page = { pictured: true as const, page: { url: 'https://www.newgame.example/play', title: 'New game' }, source: { front: true }, picture: { id: 'p', hasSmall: true } };
+  const day = { laptops: [{ deviceId: game.deviceId, name: 'Blue', gaps: [], minutes: [{ id: 'm', at: game.from, windows: [page] }] }] } as unknown as DayView;
+  const notes = { claims: [], answers: [], corrections: [], counted: home.counted('juniper'), suggestions: [] } as unknown as DayNotes;
+  const sheet = sessionSheet(host, { childId: 'juniper', deviceId: game.deviceId, from, to: Date.parse(game.to), day: () => day, notes: () => notes, look: () => undefined });
+  expect(sheet.body().text).not.toContain('newgame.example is from now on');
+  sheet.tap!('says', 'own-interest');
+  expect(sheet.body().text).toContain('Choose what newgame.example is from now on');
+  sheet.tap!('list-fun', 'newgame.example');
+  const list = opened.at(-1)!;
+  const pressed = [...list.body().text.matchAll(/data-tap="(kind|who|from)" data-value="([^"]*)" aria-pressed="true"/g)].map(([, what, value]) => what + ' ' + value);
+  expect(pressed).toEqual(['kind just-play', 'who juniper', 'from today']);
+  expect(list.main()).toEqual({ words: 'Save, from today', off: false });
+  expect(home.said).toEqual([]);
+  // School still starts as homework.
+  sheet.tap!('list', 'newgame.example');
+  expect(opened.at(-1)!.body().text).toContain('data-value="school" aria-pressed="true"');
+});
 test('a child\'s words are escaped', () => {
   const home = pretendHousehold();
   home.kids['juniper']!.claims[0]!.words = '<img src=x onerror=alert(1)>';
@@ -100,7 +144,7 @@ test('always one save, with tomorrow\'s in it if something waits', async () => {
   expect(await saves(home, 'today'), 'first limits, starting tomorrow, are not started today').toEqual([['tomorrow', 2, 5, true]]);
 });
 test('a site is replaced, not listed twice, and the first rules may be saved', () => {
-  const first = firstRules('Europe/London', today);
+  const first = { ...firstRules('Europe/London', today), sites: [] };
   expect(whatIsWrongWith(first)).toBeNull();
   const twice = edited(first, [setSite({ domain: 'a.example', path: null }, 'school'), setSite({ domain: 'a.example', path: null }, 'just-play')]);
   expect(twice.sites).toEqual([{ domain: 'a.example', path: null, kind: 'just-play' }]);

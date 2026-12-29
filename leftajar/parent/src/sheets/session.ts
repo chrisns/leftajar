@@ -102,7 +102,8 @@ export function sessionSheet(host: Host, session: Session): Sheet {
         <div class="nudges">${nudge('from', 'From', from)}${nudge('to', 'To', to)}</div>
         ${chips('says', 'You say it was', [{ value: 'school', words: 'School' }, { value: 'own-interest', words: 'Own interest' }, { value: 'not-sure', words: 'Not sure' }], says)}
         ${effect(notes).choices}
-        ${says === 'school' && main && html`<button type="button" class="quiet wide" data-tap="list" data-value="${main}">Put ${main} on the homework list</button>`}`;
+        ${says === 'school' && main && html`<button type="button" class="quiet wide" data-tap="list" data-value="${main}">Put ${main} on the homework list</button>`}
+        ${says === 'own-interest' && main && html`<button type="button" class="quiet wide" data-tap="list-fun" data-value="${main}">Choose what ${main} is from now on</button>`}`;
     },
     foot: () => { const notes = session.notes(); return notes ? effect(notes).result : html``; },
     main: () => {
@@ -122,6 +123,7 @@ export function sessionSheet(host: Host, session: Session): Sheet {
         case 'moves': moves = value === 'yes'; break;
         case 'take': take = Number(value); break;
         case 'list': host.sheets.open(sitesSheet(host, { url: value })); break;
+        case 'list-fun': host.sheets.open(sitesSheet(host, { url: value, childId, kind: 'just-play' })); break;
       }
     },
     press() {

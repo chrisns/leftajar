@@ -3,7 +3,7 @@ import { html, type Html } from '../html.ts';
 import { newestRules, senderFor, waitingRules, type Host } from '../host.ts';
 import { problemWith } from '../judge.ts';
 import { edited, firstRules, type Edit } from '../saving.ts';
-import { dayWords, minutesOf, tomorrowOf, trustWords, unlistedWords } from '../say.ts';
+import { dayWords, minutesOf, siteWords, tomorrowOf, trustWords, unlistedWords } from '../say.ts';
 import { longDate } from '../times.ts';
 import { chips, field, stepper, well, type Sheet } from '../sheet.ts';
 
@@ -61,7 +61,8 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
       const plan = rules.days[showing];
       const { beforeSchool, other } = rules.nights;
       const waiting = waitingRules(control());
-      return html`${first && html`<p class="heads-up">${name} has no limits yet: nothing is counted or shut. These numbers are only a place to start.</p>`}
+      return html`${first && html`<p class="heads-up">${name} has no limits yet: nothing is counted or shut. These numbers are only a place to start.</p>
+          <p class="soft">These sites start as fun: ${rules.sites.map(siteWords).join(', ')}. After saving, add other games and the sites school sets.</p>`}
         ${waiting && html`<p class="heads-up">${waiting.savedBy} has changed these, starting tomorrow. You are looking at tomorrow's.</p>`}
         ${chips('showing', 'Which days?', (Object.keys(dayNames) as DayType[]).map((d) => ({ value: d, words: dayNames[d] })), showing)}
         ${stepper('fun', `${at(showing)}, fun for`, minutesOf(plan.funMinutes), plan.funMinutes > 0, plan.funMinutes < mostFunMinutes)}

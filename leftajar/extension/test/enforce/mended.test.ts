@@ -326,12 +326,12 @@ test('a question nobody answered does not stop the child asking next week', asyn
   const tab = l.chrome.open(cloudgame);
   await l.look();
   const ask = () => l.act({ what: 'ask', for: 'time', words: null }, tab);
-  expect(await ask()).toContain('Asked');
+  expect(await ask()).toContain('Saved for your grown-ups');
   expect(await ask()).toContain('already');
   await l.sleep(8 * 24 * 60);
   await l.pass(60);
   await home.family.cleanUp();
-  expect(await ask()).toContain('Asked');
+  expect(await ask()).toContain('Saved for your grown-ups');
 });
 test.each([['ask', false], ['ask', true], ['press', false], ['press', true]] as const)('a crafted address in one %s does not keep a stop away (worker killed: %s)', async (how, kill) => {
   const { l, alex, control } = await online(undefined, { ...draftOf(exampleRules.juniper), unlisted: 'ask' });
@@ -452,4 +452,16 @@ test('what the first check-in brings is acted on at once, not when the held one 
   expect(told(tab)?.strip).toBeTruthy();
   l.line = async () => null;
   await l.enforcer.settled();
+});
+test('a video for school that moves on by itself buys no minutes for the next one', async () => {
+  const l = new Laptop({ rules: [{ ...juniper, schoolPastTrust: 'uses-fun' }], used: leaving(0) });
+  const tab = l.chrome.open(video);
+  l.chrome.slip(tab, video);
+  await l.boot();
+  await l.act({ what: 'press', button: 'for-school' }, tab);
+  expect(told(tab)?.cover).toBeNull();
+  await l.pass(60);
+  l.chrome.slip(tab, 'https://www.youtube.com/watch?v=next');
+  await l.look();
+  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
 });

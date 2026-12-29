@@ -51,7 +51,7 @@ export function pretendHousehold(): Pretend {
       const kind = closest([...builtInSites, ...(child.rules[0]?.sites ?? [])], page.page.url)?.kind ?? 'either';
       const claim = child.claims.find((c) => c.deviceId === deviceId && Date.parse(c.pressedAt) <= Date.parse(c.to) && Date.parse(c.from) <= Date.parse(start) && Date.parse(start) < Date.parse(c.to));
       const as: Counted['as'] = kind === 'school' ? 'school' : claim && kind === 'either' ? 'trust' : 'fun';
-      return [{ deviceId, at: start, as, seconds: 60, claimId: claim?.id ?? null }];
+      return [{ deviceId, at: start, as, seconds: 60, claimId: kind === 'school' ? null : claim?.id ?? null }];
     }));
   };
   const usedBy = (childId: string): Used => {
@@ -105,7 +105,7 @@ export function pretendHousehold(): Pretend {
       const child = Object.values(kids).find((k) => k.asks.some((a) => a.ask.id === askId));
       const asked = child?.asks.find((a) => a.ask.id === askId);
       if (!child || !asked) throw new ApiError('not-found', 'No such ask');
-      if (asked.answer) throw new ApiError('conflict', 'Already answered');
+      if (asked.answer) throw new ApiError('conflict', `${asked.answer.by} has already said ${asked.answer.says}`);
       const by = { by: caller.name, at: now };
       if (given) push(child, { id: 'for-' + askId, ...by, what: { kind: 'give', day, minutes: given } });
       if (open?.until) push(child, { id: 'for-' + askId, ...by, what: { kind: 'open-site', site: open.site, as: open.as, from: now, to: open.until } });

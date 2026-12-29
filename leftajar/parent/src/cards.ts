@@ -94,13 +94,23 @@ export function drawAsks(children: readonly ShownChild[], at: string, timeZone: 
   return waiting.length > 0 && html`<section class="asks" aria-label="Asked for">${waiting.map(({ child, ask }) => {
     const sender = senders.get(ask.id);
     const busy = sender?.state === 'busy' && 'disabled';
-    const what = ask.kind === 'time' ? askWhat(ask.minutes) : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null });
+    const no = child.control.asks.findLast(({ ask: a, answer }) => answer?.says === 'no' && (a.kind === 'time' ? ask.kind === 'time' : ask.kind === 'site' && a.url === ask.url))?.answer;
+    const what = askedFor(ask);
     const yes = ask.kind === 'time' ? html`<button class="main" data-do="yes" data-ask="${ask.id}" ${busy}>${busy ? 'Sending' : 'Give ' + minutesOf(ask.minutes)}</button><button data-do="yes-but" data-ask="${ask.id}" aria-label="Another amount for ${child.name}" ${busy}>Other</button>`
       : html`<button class="main" data-do="yes-but" data-ask="${ask.id}">Look and answer</button>`;
     return html`<div class="asking" data-key="${ask.id}"><p><b>${child.name}</b> asks for <b>${what}</b> <small>${sayWhen(ask.at, Date.parse(at), timeZone)}</small></p>
-      ${ask.words && html`<p class="quote">“${ask.words}”</p>`}<div class="buttons">${yes}<button class="quiet" data-do="no" data-ask="${ask.id}" aria-label="Say no to ${child.name}" ${busy}>No</button></div>
+      ${ask.words && html`<p class="quote">“${ask.words}”</p>`}${no && html`<p class="soft">${no.by} said no at ${clockAt(no.at, timeZone)}.</p>`}<div class="buttons">${yes}<button class="quiet" data-do="no" data-ask="${ask.id}" aria-label="Say no to ${child.name}" ${busy}>No</button></div>
       ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="ask-again" data-ask="${ask.id}">Try again</button>`}</p>`}</div>`;
   })}</section>`;
+}
+const askedFor = (ask: Ask): string => (ask.kind === 'time' ? askWhat(ask.minutes) : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null }));
+/** Today's answers, whoever gave them. A no is shown nowhere else on a parent's page. */
+export function drawAnswered(children: readonly ShownChild[], timeZone: string): Html | false {
+  const rows = children.flatMap((child) => child.control.asks.flatMap(({ ask, answer }) => (answer ? [{ child, ask, answer }] : [])))
+    .sort((a, b) => Date.parse(b.answer.at) - Date.parse(a.answer.at));
+  return rows.length > 0 && html`<section class="changed" aria-label="Answered today"><h2>Answered today</h2><ul>${rows.map(({ child, ask, answer }) => html`<li data-key="${ask.id}"><div>
+    <p>${child.name} asked for ${askedFor(ask)}: <b>${answer.by} said ${answer.says}</b>, ${clockAt(answer.at, timeZone)}</p>
+    ${answer.note && html`<p class="quote">“${answer.note}”</p>`}</div></li>`)}</ul></section>`;
 }
 export const askOf = (children: readonly ShownChild[], askId: string): { child: ShownChild; ask: Ask; answer: AskAnswer | null } | null => {
   for (const child of children) for (const { ask, answer } of child.control.asks) if (ask.id === askId) return { child, ask, answer };

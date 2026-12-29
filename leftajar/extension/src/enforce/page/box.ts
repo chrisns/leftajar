@@ -1,5 +1,9 @@
-export const hardened = (css: string): string => ('all:initial;' + css).replaceAll(';', '!important;') + '!important';
+/** A rem is the site's, not ours: 10 pixels on YouTube, 18 on some. Ours is always 16. */
+const px = (css: string): string => css.replace(/([\d.]+)rem/g, (_, n: string) => Number(n) * 16 + 'px');
+export const hardened = (css: string): string => ('all:initial;' + px(css)).replaceAll(';', '!important;') + '!important';
 const ours = new WeakSet<EventTarget>();
+/** Our own notes. The curtain lets these lie on top of it, and nothing else. */
+export const ourNotes = new WeakSet<EventTarget>();
 /**
  * What a child types into a box of ours is not for the page to hear. Called before the page has run, so ours is the first listener on the
  * window and nothing after it is told. The typing itself still happens. On a page that was open before we were, its own may come first.
@@ -20,12 +24,12 @@ export function box(name: string, css: string): { host: HTMLElement; root: Shado
 export function el<K extends keyof HTMLElementTagNameMap>(name: K, text = '', css = ''): HTMLElementTagNameMap[K] {
   const made = document.createElement(name);
   made.textContent = text;
-  made.style.cssText = css;
+  made.style.cssText = px(css);
   return made;
 }
 /** Only a real press: a page must not press for the child. It says what happened, and never leaves a failure unspoken. */
 export function button(label: string, job: () => Promise<string>, status: HTMLElement): HTMLButtonElement {
-  const made = el('button', label, 'font:inherit;padding:.5rem 1rem;margin:.2rem;border:0;border-radius:.6rem;background:#1f6f63;color:#fff;cursor:pointer');
+  const made = el('button', label, 'font:inherit;padding:.625rem 1rem;margin:.2rem;border:0;border-radius:.6rem;background:#1f6f63;color:#fff;cursor:pointer');
   made.addEventListener('click', (event) => {
     if (!event.isTrusted) return;
     made.disabled = true;

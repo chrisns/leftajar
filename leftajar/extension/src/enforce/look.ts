@@ -11,6 +11,8 @@ export type OpenTab = {
   showing: boolean;
   /** Sound, a moving video or a floating one, muted or not; or a controller touched just now. Chrome calls all of these idle. */
   busy: boolean; audible: boolean; muted: boolean; discarded: boolean;
+  /** Something of it is in a small box above the rest, moving or not. Paused, it is like a still page on show. */
+  boxed: boolean;
 };
 export type Seen = { state: 'active' | 'idle' | 'locked'; tabs: OpenTab[] };
 
@@ -18,8 +20,8 @@ export type Seen = { state: 'active' | 'idle' | 'locked'; tabs: OpenTab[] };
 export const idleSeconds = 120;
 const patienceMs = 2000;
 
-/** Is somebody using this page now? One in the background counts only if it can be heard or floats above the rest. */
-export const isUsed = (seen: Seen, tab: OpenTab): boolean => seen.state !== 'locked' && (tab.busy || (tab.showing && seen.state === 'active'));
+/** Is somebody using this page now? One in the background counts only if it can be heard or floats above the rest. A paused little box needs somebody there. */
+export const isUsed = (seen: Seen, tab: OpenTab): boolean => seen.state !== 'locked' && (tab.busy || ((tab.showing || tab.boxed) && seen.state === 'active'));
 
 export async function look(judge: Judge): Promise<Seen> {
   const [state, tabs, windows, order] = await Promise.all([
@@ -77,6 +79,7 @@ async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab
     id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
     audible, muted: tab.mutedInfo?.muted === true,
     busy: audible || (frames?.some((f) => f.result?.floating) ?? false), moving: frames?.some((f) => f.result?.playing || f.result?.touched) ?? false,
+    boxed: frames?.some((f) => f.result?.boxed) ?? false,
   };
 }
 
@@ -122,7 +125,7 @@ export function whoOpenedThis(): string {
 }
 
 /** Runs inside the page, in each frame, on its own. "Playing" means what it does in ../page.ts. */
-function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; touched: boolean } {
+function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean } {
   let playing = false;
   const roots: (Document | ShadowRoot)[] = [document];
   for (const root of roots) { // grows as shadow roots are found
@@ -136,7 +139,11 @@ function lookInside(): { hidden: boolean; playing: boolean; floating: boolean; t
   let touched = false;
   // A page may be forbidden to ask, and then it throws.
   try { touched = navigator.getGamepads().some((pad) => pad !== null && performance.now() - pad.timestamp < 120_000); } catch { /* no controller here */ }
-  const floating = document.pictureInPictureElement !== null
-    || (globalThis as { documentPictureInPicture?: { window: Window | null } }).documentPictureInPicture?.window != null;
-  return { hidden: document.visibilityState === 'hidden', playing, floating, touched };
+  // A moving video in a little box counts with nobody there, like a film. If it is inside a part of the page with its own
+  // root, the page names only the part, so we go in after it.
+  let small = document.pictureInPictureElement;
+  while (small && !(small instanceof HTMLVideoElement)) small = chrome.dom.openOrClosedShadowRoot(small as HTMLElement)?.pictureInPictureElement ?? null;
+  const floating = small !== null && !small.paused && !small.ended;
+  const boxed = document.pictureInPictureElement !== null || (globalThis as { documentPictureInPicture?: { window: Window | null } }).documentPictureInPicture?.window != null;
+  return { hidden: document.visibilityState === 'hidden', playing, floating, boxed, touched };
 }

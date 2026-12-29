@@ -164,7 +164,7 @@ try {
   await go(page, cloudgame);
   await step('a game plays, through WebRTC like Cloudgame', async () => {
     await page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && !v.paused', null, { timeout: 15_000 });
-    return until('the strip', 15, async () => { const said = await reads(page, 'leftajar-strip'); return said.includes('fun left') && said; });
+    return until('the strip', 15, async () => { const said = await reads(page, 'leftajar-strip'); return / fun (left|closes)/.test(said) && said; });
   });
   await step('its time runs out: it shuts by itself, with no "Leave site?"', async () => {
     await until('it shuts', 150, () => isShut(page));

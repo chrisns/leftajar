@@ -1,5 +1,5 @@
 import type { Act, Cover } from '../messages.ts';
-import { box, button, buttonWords, el, hardened, statusLine } from './box.ts';
+import { box, button, buttonWords, el, hardened, ourNotes, statusLine } from './box.ts';
 import type { Typed } from './typed.ts';
 
 const name = 'leftajar-cover';
@@ -26,7 +26,7 @@ export class Curtain {
     document.addEventListener('enterpictureinpicture', () => { if (this.#cover) this.#hold(); }, { capture: true, signal });
     document.addEventListener('fullscreenchange', () => { if (this.#cover) { this.#hold(); this.#raise(); } }, { signal });
     // Whatever the page opens above it, it goes above that. A page that takes it away or hides it gets it back within a quarter of a second.
-    document.addEventListener('toggle', (event) => { if (this.#cover && event.target !== this.#made?.frame && (event as ToggleEvent).newState === 'open') this.#raise(); }, { capture: true, signal });
+    document.addEventListener('toggle', (event) => { if (this.#cover && event.target !== this.#made?.frame && !(event.target && ourNotes.has(event.target)) && (event as ToggleEvent).newState === 'open') this.#raise(); }, { capture: true, signal });
     const mend = setInterval(() => { if (this.#cover) this.#mend(); }, 250);
     signal.addEventListener('abort', () => { clearInterval(mend); });
   }
@@ -59,9 +59,9 @@ export class Curtain {
       area.value = words;
       area.readOnly = true;
       area.setAttribute('aria-label', 'What you typed');
-      card.append(el('p', 'Your words are safe. You can copy them from here:', 'margin:1rem 0 .3rem'), area);
+      card.append(el('p', 'Your words are safe while this page stays open. To keep them, copy them into a document:', 'margin:1rem 0 .3rem'), area);
     }
-    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0;font-size:.9rem'));
+    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0'));
     root.append(card);
     this.#raise();
   }
@@ -80,6 +80,8 @@ export class Curtain {
     if (!frame.isConnected) document.documentElement.append(frame);
     frame.close();
     frame.showModal();
+    // A note that was up already is still to be read.
+    document.querySelectorAll<HTMLElement>('leftajar-note').forEach((note) => { if (ourNotes.has(note)) { note.hidePopover(); note.showPopover(); } });
   }
   #whole(): boolean {
     if (!this.#made) return false;
