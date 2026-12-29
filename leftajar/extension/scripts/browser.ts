@@ -1,5 +1,6 @@
 // Usage: node scripts/browser.ts [--keep directory]     About twelve minutes: some of it is real minutes passing.
-// --part clock is what waits for real minutes, restarts and the database. --part pages is what may be pictured. Without it, both.
+// --part clock is what waits for real minutes, --part offline is no server, restarts and the database, --part pages is what may be
+// pictured, and --part boxes is every kind of box for a password. Without it, all four.
 // --keep writes what this version leaves on a laptop, for test/stored/, and pictures of our own pages.
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,9 @@ import { buildExtension } from './build.ts';
 import { bankFrames, boxes, everythingKept, join, minuteNow, openBrowser, pages, pause, Receiver, someoneThere, until, worker } from './rig.ts';
 
 const { keep, part } = parseArgs({ options: { keep: { type: 'string' }, part: { type: 'string' } } }).values;
-if (part !== undefined && part !== 'clock' && part !== 'pages') throw new Error('--part is clock or pages');
+const parts = ['clock', 'pages', 'boxes', 'offline'];
+if (part !== undefined && !parts.includes(part)) throw new Error('--part is one of: ' + parts.join(', '));
+const wants = (name: string): boolean => part === undefined || part === name;
 if (keep) mkdirSync(keep, { recursive: true });
 const here = new URL('..', import.meta.url).pathname;
 const work = mkdtempSync(path(tmpdir(), 'leftajar-browser-'));
@@ -59,7 +62,7 @@ try {
     equal([saved, server.problems.map(String)], [[], []]);
   });
   await check('joins through the setup page', () => join(context, receiver));
-  if (part !== 'pages') {
+  if (wants('clock')) {
     await check('doing what the setup page then says, for two minutes, finds a picture', async () => {
       const setup = await context.newPage();
       await setup.goto(home + 'setup.html');
@@ -80,7 +83,7 @@ try {
   const page = context.pages()[0]!;
   await page.goto('https://docs.example/castles?name=secret#top');
 
-  if (part !== 'pages') {
+  if (wants('clock')) {
     // ---- Real time, the worker stopped before every minute ----
     server.minutes = [];
     let stopped = 0;
@@ -116,7 +119,7 @@ try {
     });
   }
 
-  if (part !== 'clock') {
+  if (wants('pages')) {
     // ---- Many windows at once ----
     const kinds = ['https://game.example/', 'https://secret.example/', 'https://shadow.example/', 'https://framed.example/', 'https://www.childline.org.uk/', 'chrome://settings/'];
     await check('with seven windows on show, only the two that may be are pictured', async () => {
@@ -225,19 +228,6 @@ try {
       equal(gap!.reason, 'not-pictured');
       if ((await everythingKept(context)).includes('childline')) throw new Error('it was saved on the laptop');
     });
-    await check('a box for a password or a card, or a bank on show, keeps the page out, and what only looks like one does not', async () => {
-      const wrong: string[] = [];
-      const all = [...boxes.map((box, i) => ['box-' + i, box] as const), ...bankFrames.map((box, i) => ['frames-' + i, box] as const)];
-      for (const [host, [what, , out]] of all) {
-        await page.goto('https://' + host + '.example/');
-        await pause(1800);
-        // The sign and the camera ask the same question, and the sign answers at once.
-        const title = await (await worker(context)).evaluate(async () => chrome.action.getTitle({ tabId: (await chrome.tabs.query({ active: true }))[0]!.id! }));
-        if (title !== (out ? 'No pictures of this page.' : 'Pictures are on. Click to see them.')) wrong.push(what + (out ? ' would be pictured' : ' would be left out'));
-      }
-      equal(wrong, []);
-      return all.length + ' pages';
-    });
     await check('Chrome tells us when a page moves without loading another, and only by the two events we listen for', async () => {
       await page.goto('https://docs.example/castles');
       const w = await worker(context);
@@ -318,10 +308,25 @@ try {
       await pause(3000);
       return 'tried ' + flicks + ' times, kept neither';
     });
-    if (part === 'pages') await noTrouble();
   }
+  if (wants('boxes')) {
+    await check('a box for a password or a card, or a bank on show, keeps the page out, and what only looks like one does not', async () => {
+      const wrong: string[] = [];
+      const all = [...boxes.map((box, i) => ['box-' + i, box] as const), ...bankFrames.map((box, i) => ['frames-' + i, box] as const)];
+      for (const [host, [what, , out]] of all) {
+        await page.goto('https://' + host + '.example/');
+        await pause(1800);
+        // The sign and the camera ask the same question, and the sign answers at once.
+        const title = await (await worker(context)).evaluate(async () => chrome.action.getTitle({ tabId: (await chrome.tabs.query({ active: true }))[0]!.id! }));
+        if (title !== (out ? 'No pictures of this page.' : 'Pictures are on. Click to see them.')) wrong.push(what + (out ? ' would be pictured' : ' would be left out'));
+      }
+      equal(wrong, []);
+      return all.length + ' pages';
+    });
+  }
+  if (part !== undefined && part !== 'offline') await noTrouble(); // offline has its own, before the laptop is forgotten
 
-  if (part !== 'pages') {
+  if (wants('offline')) {
     // ---- Offline, a restart and a new version, one after the other ----
     await page.goto('https://news.example/');
     const place = structuredClone(server.places);

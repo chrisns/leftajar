@@ -66,6 +66,9 @@ jobs:
           - name: Extension, what is pictured
             run: node proof/scripts/all.ts "extension/scripts/browser.ts --part pages"
             browser: true
+          - name: Extension, offline and password boxes
+            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part offline" "extension/scripts/browser.ts --part boxes"
+            browser: true
           - name: Parent page, real server and known picture
             run: node proof/scripts/all.ts parent/test/browser.ts parent/test/with-server.ts extension/scripts/known-page.ts
             browser: true
