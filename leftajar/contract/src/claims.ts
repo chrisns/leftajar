@@ -1,6 +1,4 @@
 import * as z from 'zod';
-import type { Counted } from './pot.ts';
-import { planFor, type RulesDraft } from './rules.ts';
 import { forwards, within } from './times.ts';
 import { Id, Instant, LocalDate, ShortText } from './primitives.ts';
 import { Page } from './address.ts';
@@ -53,7 +51,10 @@ export function standing(claims: readonly (Claim & { deviceId: string })[], answ
   return claim ? { says: claim.button === 'for-school' ? 'school' : 'own-interest', by: null } : null;
 }
 
-/** What a parent presses under "Change the minutes". A line of its own: what was first counted is never rewritten. */
+/**
+ * Minutes a parent moves to another day of play. A line of its own: what was first counted is never rewritten. Fun time called
+ * school on the day it was played needs none, because the day is added up again without it.
+ */
 export const CorrectionInput = z.object({
   id: Id, childId: Id, ...span,
   /** That parent's own answer, which this follows. */
@@ -65,48 +66,3 @@ export const CorrectionInput = z.object({
 export type CorrectionInput = z.infer<typeof CorrectionInput>;
 export const Correction = CorrectionInput.safeExtend({ by: ShortText, at: Instant });
 export type Correction = z.infer<typeof Correction>;
-
-/** null if it may be done, or what to tell the parent. */
-export function whatIsWrongWithCorrection(c: CorrectionInput, by: string, known: {
-  answers: readonly Answer[]; claims: readonly (Claim & { deviceId: string })[];
-  /** On every laptop, and outside this stretch as well: it shows which minutes an earlier gift was for. */
-  counted: readonly (Counted & { deviceId: string })[];
-  /** In the order they were made. */
-  earlier: readonly Correction[]; rules: RulesDraft; today: string;
-}): string | null {
-  const answer = known.answers.find((a) => a.id === c.answerId);
-  if (!answer || answer.childId !== c.childId || answer.by !== by) return 'First say what it was';
-  if (answer.deviceId !== c.deviceId || Date.parse(c.from) < Date.parse(answer.from) || Date.parse(c.to) > Date.parse(answer.to)) return 'Outside the time you answered for';
-  if (c.day < known.today) return 'That day is over';
-  const here = known.counted.filter((m) => m.deviceId === c.deviceId && within(c, m.at));
-  const minutesOf = (list: typeof here): number => Math.ceil(list.reduce((sum, m) => sum + m.seconds, 0) / 60);
-  const before = known.earlier.filter((e) => e.way === c.way && e.id !== c.id);
-  if (c.way === 'give-back') {
-    if (answer.says !== 'school') return 'Only time for school is given back';
-    // One real minute cost at most 60 seconds over every laptop, so it is given back once over every laptop too.
-    const fun = known.counted.filter((m) => m.as === 'fun');
-    const left = new Map<string, number>();
-    for (const m of fun) left.set(m.at, Math.min(60, (left.get(m.at) ?? 0) + m.seconds));
-    /** Takes up to this many seconds of what is left of that laptop's minutes, and says how many there were. */
-    const takeOut = (e: CorrectionInput, most: number): number => {
-      let taken = 0;
-      for (const m of fun) if (m.deviceId === e.deviceId && within(e, m.at)) {
-        const seconds = Math.min(m.seconds, left.get(m.at)!, most - taken);
-        left.set(m.at, left.get(m.at)! - seconds);
-        taken += seconds;
-      }
-      return taken;
-    };
-    for (const e of before) takeOut(e, e.minutes * 60);
-    return c.minutes <= Math.ceil(takeOut(c, Infinity) / 60) ? null : 'More than was used';
-  }
-  const same = before.filter((e) => e.deviceId === c.deviceId && Date.parse(e.from) < Date.parse(c.to) && Date.parse(c.from) < Date.parse(e.to));
-  const already = same.reduce((sum, e) => sum + e.minutes, 0);
-  if (!known.rules.mayTakeMinutes) return 'You chose never to take minutes';
-  if (answer.says !== 'own-interest') return 'Only their own interest can cost minutes';
-  // Honesty is never charged for: "just finding out" and the homework list cannot be taken.
-  const school = new Set(known.claims.filter((k) => k.deviceId === c.deviceId && k.button === 'for-school').map((k) => k.id));
-  if (c.minutes + already > minutesOf(here.filter((m) => m.as === 'trust' && m.claimId !== null && school.has(m.claimId)))) return 'More than was called school';
-  const thatDay = before.filter((e) => e.day === c.day).reduce((sum, e) => sum + e.minutes, 0);
-  return c.minutes + thatDay <= Math.floor(planFor(known.rules, c.day).funMinutes / 2) ? null : 'Never more than half of a day';
-}

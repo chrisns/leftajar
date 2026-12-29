@@ -95,7 +95,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
     };
   }
   const send = (sending: ReturnType<typeof sender>, ask: Ask): Promise<boolean> => sending.start([() => controls.ask(ask)]);
-  /** After the time it speaks of, so it changes no count. A grown-up may give minutes back because of it. */
+  /** After the time it speaks of, so it changes no count. If a grown-up then says school, the minutes come back. */
   function sayWhat(deviceId: string, first: number, last: number): Sheet {
     const sending = sender();
     let button: Claim['button'] | null = null;
@@ -109,7 +109,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
       body: () => html`${parts().length > 1 && chips('part', 'Which part?', parts(), part)}
         ${chips('button', 'It was', (['for-school', 'finding-out'] as const).map((b) => ({ value: b, words: buttonWords[b] })), button)}
         ${button === 'for-school' && field('words', 'What for?', words, { hint: 'Volcano poster' })}
-        <p class="soft">Your grown-ups will see this. If they say it was school, they can give you the fun time back. You never lose minutes for saying it.</p>`,
+        <p class="soft">Your grown-ups will see this. If they say it was school, you get the fun time back. You never lose minutes for saying it.</p>`,
       main: () => ({ words: 'Tell them', off: button === null }),
       tap: (what, value) => { if (what === 'part') part = value; else button = value as Claim['button']; },
       typed: (_, value) => { words = value; },

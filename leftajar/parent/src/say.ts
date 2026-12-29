@@ -34,10 +34,13 @@ export const alwaysHomework: readonly string[] = neverShut.filter((s) => s.kind 
 
 export const askWhat = (minutesAsked: number): string => minutesOf(minutesAsked) + ' more';
 
+/** "tomorrow", or "on Saturday 12 December" when there is no play before then. */
+export const dayName = (day: string, today: string): string => (day === today ? 'today' : day === addDays(today, 1) ? 'tomorrow' : 'on ' + longDate(day));
+
 /** What one order did, without who. */
 export function orderWords({ what }: Order, timeZone: string, at: string): string {
   // A correction made today may be for tomorrow. One for a day that is over is not on show.
-  const when = 'day' in what && what.day !== playDay(at, timeZone) ? ' tomorrow' : '';
+  const when = 'day' in what && what.day !== playDay(at, timeZone) ? ' ' + dayName(what.day, playDay(at, timeZone)) : '';
   switch (what.kind) {
     case 'give': return minutesOf(what.minutes) + ' more fun' + when;
     case 'correct': return what.minutes > 0 ? minutesOf(what.minutes) + ' given back' + when : minutesOf(-what.minutes) + ' taken off' + when;

@@ -1,15 +1,15 @@
 import {
   addDays, builtInSites, clockAt, closest, playDay, rulesFor, within, type Answer, type DayNotes, type DayView, type Suggestion,
 } from '@leftajar/contract';
-import { funNow } from '../fun.ts';
+import type { Split } from '@leftajar/rules';
 import { html, type Html } from '../html.ts';
 import { heldOf, newestRules, senderFor, type Host } from '../host.ts';
-import { answersIn, claimsIn, correctionsIn, countedAs, outcomeOf, type Says, type Span } from '../judge.ts';
+import { answersIn, claimsIn, correctionsIn, countedAs, outcomeOf, type Change, type Says, type Span } from '../judge.ts';
 import { picture } from '../pictures.ts';
-import { minutes, minutesOf } from '../say.ts';
+import { dayName, minutes, minutesOf } from '../say.ts';
 import { newId, type Step } from '../sender.ts';
 import { chips, well, type Choice, type Sheet } from '../sheet.ts';
-import { answerLines, claimLine, countedLine } from '../told.ts';
+import { answerLines, claimLine, countedLine, freedIn } from '../told.ts';
 import { siteOf, stopsOf, type MinuteStop } from '../strips.ts';
 import { sitesSheet } from './sites.ts';
 
@@ -39,9 +39,9 @@ export function sessionSheet(host: Host, session: Session): Sheet {
     const held = heldOf(host, childId);
     const rules = rulesFor(held.rules, held.day);
     if (!rules || !says) return null;
-    const most = outcomeOf({ says, move: 0, span: span(), notes, held, rules, by: host.me(), at: host.now() });
-    const move = moves ? most.canGive : 0;
-    return { ...outcomeOf({ says, move, span: span(), notes, held, rules, by: host.me(), at: host.now() }), canGive: most.canGive, canTake: most.canTake, move, rules, held };
+    const about = { says, span: span(), notes, held, rules, by: host.me(), at: host.now() };
+    // Only what must be sent can be left: what was played today comes back by the answer alone.
+    return { ...outcomeOf({ ...about, gives: moves }), most: outcomeOf(about), held };
   };
   /** The other parent says school of some minute here, and the kinder answer stands. Only the last thing they said of it counts. */
   const kinder = (notes: DayNotes): Answer | undefined => {
@@ -58,28 +58,34 @@ export function sessionSheet(host: Host, session: Session): Sheet {
     const { name } = host.child(childId);
     const now = look(notes);
     if (!now) return { choices: html``, result: html`` };
-    const { before, after, canGive, canTake, move, held } = now;
+    const { before, after, back, canTake, held, most } = now;
+    const day = (date: string): string => dayName(date, held.day);
+    const over = playDay(iso(from), host.timeZone()) !== held.day;
     const told = correctionsIn(notes, span()).filter((c) => c.way === 'give-back');
-    const today = playDay(iso(from), host.timeZone()) === held.day;
     const lines: (string | false)[] = [];
     if (says === 'school') {
-      if (move > 0) lines.push(`${name} gets ${minutesOf(move)} back.${today ? '' : ' They are for today, because that day is over.'}`);
-      if (canGive > 0) lines.push(before.funLeft === after.funLeft ? `Fun left today stays at ${minutes(after.funLeft)}.` : `Fun left today: ${minutes(before.funLeft)} now, ${minutes(after.funLeft)} after.`);
-      if (before.trustLeft !== after.trustLeft) lines.push(`Free minutes left for the buttons: ${minutes(before.trustLeft)} now, ${minutes(after.trustLeft)} after.`);
-      if (canGive === 0) lines.push(countedAs(notes, span()).fun > 0 ? 'What it cost has been given back already.' : 'It cost no fun time.');
-      const fun = funNow(held, host.now());
-      if (move > 0 && fun?.now === 'shut') lines.push('Fun has shut for today, so they can only be used if you also let it go on later.');
-      else if (move > 0 && fun && after.funLeft > fun.room + 59) lines.push(`Only ${minutes(fun.room)} of that fits before fun shuts at ${clockAt(fun.shuts, host.timeZone())}.`);
+      const total = totalOf(back);
+      if (total > 0) lines.push(`${name} gets ${minutesOf(total)} back${back.later ? (back.today > 0 ? `: ${splitWords(back, day)}` : ` ${day(back.later.day)}`) : ''}.`);
+      if (back.later) lines.push(back.today > 0 ? 'The rest does not fit into today.' : 'It does not fit into today.');
+      if (totalOf(most.back) === 0) lines.push(countedAs(notes, span()).fun === 0 ? 'It cost no fun time.' : freedIn(notes, span()) > 0 ? 'What it cost has been given back already.' : 'Another laptop was used for fun in the same minutes, so they still count.');
+      else lines.push(funLine(before, after));
+      if (before.trustLeft !== after.trustLeft) lines.push(freeLine(before, after));
     } else if (says === 'own-interest') {
       const first = kinder(notes);
       if (first) lines.push(`${first.by} said school, and the kinder answer stands. Nothing moves unless ${first.by} changes it.`);
       else {
-        lines.push(take > 0 ? `${minutesOf(take)} come off ${name}'s fun tomorrow.` : 'No minutes move. Following an interest is fine.');
-        if (before.trustLeft !== after.trustLeft) lines.push(`Free minutes left for the buttons: ${minutes(before.trustLeft)} now, ${minutes(after.trustLeft)} after.`);
+        // Thinking again takes back what one's own "school" had given.
+        const same = before.funLeft === after.funLeft;
+        lines.push(take > 0 ? `${minutesOf(take)} come off ${name}'s fun tomorrow.` : same ? 'No minutes move. Following an interest is fine.' : funLine(before, after));
+        if (take > 0 && !same) lines.push(funLine(before, after));
+        if (before.trustLeft !== after.trustLeft) lines.push(freeLine(before, after));
         if (told.length > 0) lines.push('What was given back before stays given.');
       }
-    } else lines.push(`No minutes move. What ${name} said stands.`);
-    return { result: well(...lines), choices: html`${says === 'school' && canGive > 0 && chips('moves', 'The fun time it used', [{ value: 'yes', words: `Give ${minutesOf(canGive)} back` }, { value: '', words: 'Leave it' }], moves ? 'yes' : '')}
+    } else {
+      lines.push(before.funLeft === after.funLeft ? `No minutes move. What ${name} said stands.` : funLine(before, after));
+      if (before.trustLeft !== after.trustLeft) lines.push(freeLine(before, after));
+    }
+    return { result: well(...lines), choices: html`${says === 'school' && over && totalOf(most.back) > 0 && chips('moves', 'The fun time it used', [{ value: 'yes', words: `Give ${minutesOf(totalOf(most.back))} back` }, { value: '', words: 'Leave it' }], moves ? 'yes' : '')}
       ${says === 'own-interest' && canTake > 0 && !kinder(notes) && chips('take', 'Take minutes off tomorrow?', [{ value: '0', words: 'No' }, ...[...new Set([5, 10, 15, canTake])].filter((m) => m <= canTake).sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) }))], String(take))}` };
   }
 
@@ -111,7 +117,7 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       if (!notes) return null;
       const now = look(notes);
       if (!says || !now) return { words: 'Say what it was first', off: true };
-      return { words: says === 'school' ? (now.move > 0 ? `School, and give ${minutesOf(now.move)} back` : 'It was school') : says === 'own-interest' ? (take > 0 ? `Own interest, and take ${minutesOf(take)}` : 'It was own interest') : 'I am not sure' };
+      return { words: says === 'school' ? giveWords(now.back, (date) => dayName(date, now.held.day)) : says === 'own-interest' ? (take > 0 ? `Own interest, and take ${minutesOf(take)}` : 'It was own interest') : 'I am not sure' };
     },
     tap: (what, value) => {
       switch (what) {
@@ -129,10 +135,13 @@ export function sessionSheet(host: Host, session: Session): Sheet {
     press() {
       const now = look(session.notes()!);
       if (!now || !says) return undefined;
-      const [answerId, correctionId, where, answer, off] = [newId(), newId(), span(), says, kinder(session.notes()!) ? 0 : take];
+      const [answerId, where, answer, off] = [newId(), span(), says, kinder(session.notes()!) ? 0 : take];
       const steps: Step[] = [() => host.call('answer', { id: answerId, childId, ...where, says: answer })];
-      const correct = (way: 'give-back' | 'take', amount: number, day: string): Step => () => host.call('correct', { id: correctionId, childId, ...where, answerId, way, minutes: amount, day });
-      if (answer === 'school' && now.move > 0) steps.push(correct('give-back', now.move, now.held.day));
+      const correct = (way: 'give-back' | 'take', amount: number, day: string): Step => {
+        const id = newId(); // Kept, so that trying again never moves them twice.
+        return () => host.call('correct', { id, childId, ...where, answerId, way, minutes: amount, day });
+      };
+      if (answer === 'school') steps.push(...now.sends.map((s) => correct('give-back', s.minutes, s.day)));
       if (answer === 'own-interest' && off > 0) steps.push(correct('take', off, addDays(now.held.day, 1)));
       return sender.start(steps);
     },
@@ -140,6 +149,18 @@ export function sessionSheet(host: Host, session: Session): Sheet {
     sender,
   };
 }
+const totalOf = (back: Split): number => back.today + (back.later?.minutes ?? 0);
+const funLine = (before: Change, after: Change): string =>
+  (before.funLeft === after.funLeft ? `Fun left today stays at ${minutes(after.funLeft)}.` : `Fun left today: ${minutes(before.funLeft)} now, ${minutes(after.funLeft)} after.`);
+const freeLine = (before: Change, after: Change): string => `Free minutes left for the buttons: ${minutes(before.trustLeft)} now, ${minutes(after.trustLeft)} after.`;
+const splitWords = (back: Split, day: (date: string) => string): string => `${back.today} today, ${back.later!.minutes} ${day(back.later!.day)}`;
+/** The button names the day, so that a gift for tomorrow is never pressed as one for today. */
+function giveWords(back: Split, day: (date: string) => string): string {
+  if (totalOf(back) === 0) return 'It was school';
+  if (!back.later) return `School, and give ${minutesOf(back.today)} back`;
+  return back.today > 0 ? `School, and give ${totalOf(back)} back: ${splitWords(back, day)}` : `School, and give ${minutesOf(back.later.minutes)} back ${day(back.later.day)}`;
+}
+
 /** The whole of it, each site in turn, and what the child marked. A value is "from/to", on the minute. */
 export function partsOf(stops: readonly MinuteStop[], claims: DayNotes['claims'], first: number, last: number, zone: string): Choice[] {
   const say = (a: number, b: number, what: string): Choice => ({ value: `${a}/${b}`, words: `${what}, ${clockAt(iso(a), zone)} to ${clockAt(iso(b), zone)}` });

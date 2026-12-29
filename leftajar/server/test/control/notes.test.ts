@@ -113,7 +113,7 @@ test('after seven days all that was said and counted is hidden at once, then off
   await blue.call('ask', { kind: 'site', id: 'ask-1', at: at('16:30'), words: null, url: 'https://new.example/', title: 'New' });
   const span = { childId: 'juniper', deviceId: blue.deviceId, from: at('16:00'), to: at('16:20') };
   await alex.call('answer', { id: 'a', ...span, says: 'school' });
-  await alex.call('correct', { id: 'c', ...span, answerId: 'a', way: 'give-back', minutes: 5, day: '2026-12-08' });
+  await alex.call('correct', { id: 'c', ...span, answerId: 'a', way: 'give-back', minutes: 5, day: '2026-12-09' });
   await alex.call('flagPicture', { id: 'f', childId: 'juniper', pictureId: 'p1', words: 'Lovely' });
   const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
   const tables = ['counted', 'claims', 'answers', 'corrections', 'orders', 'asks', 'flags', 'page_words'];
@@ -123,7 +123,7 @@ test('after seven days all that was said and counted is hidden at once, then off
   expect(sealed.map((bytes) => everything(dataDir).includes(bytes))).toEqual([true, true, true, true]);
   clock.now = start + 7 * day;
   expect(await blue.call('myNotes', { localDate: '2026-12-08' })).toMatchObject({ claims: [], answers: [], corrections: [], counted: [], flags: [], messages: [] });
-  clock.now = Date.parse(at('04:00', '2026-12-16')); // The order belonged to a day that ended at 04:00.
+  clock.now = Date.parse(at('04:00', '2026-12-17')); // The order was for the 9th, a day that ended at 04:00 on the 10th.
   await family.cleanUp();
   expect(rows()).toEqual(tables.map(() => 0));
   expect(sealed.map((bytes) => everything(dataDir).includes(bytes))).toEqual([false, false, false, false]);

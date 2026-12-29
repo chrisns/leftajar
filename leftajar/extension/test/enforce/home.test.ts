@@ -48,6 +48,18 @@ test('away from home it carries on alone, and tells all when it is back', async 
   expect((await control()).used.funSeconds).toBeGreaterThan(3590);
   expect(laptop.saved.unsent).toEqual([]);
 });
+test('a parent calls a shut hour school: the cover lifts by the next word from home, with no order at all', async () => {
+  const { laptop, alex, place } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.pass(63 * 60);
+  expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
+  await alex('answer', { id: 'yes', childId: 'child-1', deviceId: place.deviceId, from: '2026-12-08T17:00:00.000Z', to: '2026-12-08T17:30:00.000Z', says: 'school' });
+  await laptop.pass(60);
+  expect([told(tab)?.cover, laptop.saved.orders]).toEqual([null, []]);
+  expect(told(tab)?.strip?.time).toMatch(/^(29|30) min of fun left$/);
+});
 test('a parent gives, stops and takes back; the child is told by name, and each order is answered', async () => {
   const { laptop, alex, control } = await joined();
   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });

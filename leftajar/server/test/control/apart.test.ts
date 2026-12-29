@@ -17,7 +17,7 @@ test('whatever one child\'s laptop sends, and a parent says of it, nothing chang
   const { alex, blue, laptop } = await ready();
   const red = await laptop('rowan', '0.3.0');
   // The first child has some of their own, so that "unchanged" is not two empty lists.
-  await blue.call('sendCounted', { minutes: counts(at('16:00'), 10, 'fun', { claimId: 'claim-1' }) });
+  await blue.call('sendCounted', { minutes: [...counts(at('16:00'), 10, 'fun', { claimId: 'claim-1' }), ...counts(at('16:30'), 10, 'fun')] });
   await blue.call('sendClaims', { claims: [claim()] });
   await alex.call('answer', { id: 'junipers', ...says('juniper', blue), says: 'school' });
   await alex.call('press', { childId: 'juniper', id: 'junipers', press: give(15) });
@@ -37,7 +37,7 @@ test('whatever one child\'s laptop sends, and a parent says of it, nothing chang
   await red.call('ask', { kind: 'time', id: 'rowans', at: at('16:30'), words: 'Rowan asks', minutes: 20 });
   await alex.call('answerAsk', { askId: 'rowans', says: 'yes', note: 'only for Rowan', minutes: 5, open: null });
   await alex.call('answer', { id: 'rowans', ...span, says: 'school' });
-  await alex.call('correct', { id: 'rowans', ...span, answerId: 'rowans', way: 'give-back', minutes: 2, day: '2026-12-08' });
+  await alex.call('correct', { id: 'rowans', ...span, answerId: 'rowans', way: 'give-back', minutes: 2, day: '2026-12-09' });
   await alex.call('press', { childId: 'rowan', id: 'rowans', press: give(25) });
   await alex.call('takeBack', { childId: 'rowan', orderId: 'rowans' });
 
@@ -47,7 +47,7 @@ test('whatever one child\'s laptop sends, and a parent says of it, nothing chang
   // All of it did arrive, and Rowan is told of Rowan's alone.
   const { deviceId } = red;
   expect(rowan.checkIn).toMatchObject({ rulesVersion: 2, orders: [{ what: { minutes: 5 } }, { what: { kind: 'correct', minutes: 2 } }], askAnswers: [{ askId: 'rowans', note: 'only for Rowan' }] });
-  expect(rowan.checkIn.used.at(-1)).toEqual({ day: '2026-12-08', funSeconds: 420, trustSeconds: 180 });
+  expect(rowan.checkIn.used.at(-1)).toEqual({ day: '2026-12-08', funSeconds: 120, trustSeconds: 180 });
   expect(rowan.rules.map((r) => [r.childId, r.version])).toEqual([['rowan', 1], ['rowan', 2]]);
   expect(rowan.myDay).toMatchObject({ childName: 'Rowan', days: ['2026-12-08', '2026-12-07'], laptops: [{ deviceId }] });
   expect(rowan.notes).toEqual(rowan.parentNotes);
@@ -55,7 +55,7 @@ test('whatever one child\'s laptop sends, and a parent says of it, nothing chang
     claims: [{ deviceId, words: 'private to Rowan' }], answers: [{ id: 'rowans', deviceId }], corrections: [{ id: 'rowans', deviceId }],
     counted: Array.from({ length: 10 }, () => ({ deviceId })), flags: [{ id: 'rowans', deviceId }], searches: [],
   });
-  expect(rowan.control).toMatchObject({ used: { funSeconds: 420 }, orders: [{}, {}], asks: [{ ask: { id: 'rowans' }, deviceId }], unseenFlags: [{ id: 'rowans' }], laptops: [{ deviceId }] });
+  expect(rowan.control).toMatchObject({ used: { funSeconds: 120 }, orders: [{}, {}], asks: [{ ask: { id: 'rowans' }, deviceId }], unseenFlags: [{ id: 'rowans' }], laptops: [{ deviceId }] });
   expect(rowan.control.takenBack).toMatchObject([{ order: { id: 'rowans' }, waiting: [deviceId] }]);
 });
 

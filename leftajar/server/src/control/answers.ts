@@ -15,7 +15,7 @@ const span = (r: { child_id: string; laptop_id: string; from_at: number; to_at: 
 const asAnswer = (r: AnswerRow): Answer => ({ id: r.id, ...span(r), says: r.says });
 const asCorrection = (r: CorrectionRow): Correction => ({ id: r.id, ...span(r), answerId: r.answer_id, way: r.way, minutes: r.minutes, day: r.day });
 
-/** A new answer is a new one, and an old one stays. It moves no minutes, but trust time called school is free again. */
+/** A new answer is a new one, and an old one stays. The day is added up again: time called school costs nothing. */
 export function saveAnswer(core: ControlCore, by: string, input: AnswerInput): Answer {
   mustKnow(core, input);
   return transaction(core.db, () => {
@@ -31,7 +31,7 @@ export function saveAnswer(core: ControlCore, by: string, input: AnswerInput): A
   });
 }
 
-/** The only thing that moves minutes back or forth, and only a parent reaches it. The laptop hears of it as an order. */
+/** The only thing that moves minutes to another day, and only a parent reaches it. The laptop hears of it as an order. */
 export function saveCorrection(core: ControlCore, by: string, input: CorrectionInput): Correction {
   mustKnow(core, input);
   return transaction(core.db, () => {
@@ -43,7 +43,7 @@ export function saveCorrection(core: ControlCore, by: string, input: CorrectionI
     const [from, to] = [Date.parse(input.from), Date.parse(input.to)];
     const wrong = whatIsWrongWithCorrection(input, by, {
       rules, today: dayNow(core), claims: claimsBetween(core, input.childId, from, to), counted: countedBetween(core, input.childId, 0, Number.MAX_SAFE_INTEGER),
-      answers: all<AnswerRow>(core.db, 'SELECT * FROM answers WHERE id = ?', input.answerId).map(asAnswer),
+      answers: all<AnswerRow>(core.db, 'SELECT * FROM answers WHERE child_id = ? ORDER BY at, rowid', input.childId).map(asAnswer),
       earlier: all<CorrectionRow>(core.db, 'SELECT * FROM corrections WHERE child_id = ? ORDER BY at, rowid', input.childId).map(asCorrection),
     });
     if (wrong) throw new ApiError('bad-request', wrong);

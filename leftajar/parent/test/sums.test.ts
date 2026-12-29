@@ -10,11 +10,13 @@ type Minute = [laptop: 'blue' | 'green', clock: string, as: Counted['as'], secon
 /** A parent says school for green's minute at 16:00. Seconds of fun and free time used, before and after. */
 const cases: { name: string; minutes: Minute[]; before: [number, number]; after: [number, number] }[] = [
   { name: 'one laptop on free time', minutes: [['green', '16:00', 'trust', 60], ['green', '16:10', 'trust', 60]], before: [0, 120], after: [0, 60] },
-  { name: 'play, then free time, in one minute of one laptop', minutes: [['green', '16:00', 'fun', 40], ['green', '16:00', 'trust', 20]], before: [40, 20], after: [40, 0] },
+  { name: 'play, then free time, in one minute of one laptop', minutes: [['green', '16:00', 'fun', 40], ['green', '16:00', 'trust', 20]], before: [40, 20], after: [0, 0] },
   {
     name: 'one laptop playing and another on free time in one minute',
     minutes: [['blue', '16:00', 'fun', 40], ['green', '16:00', 'trust', 40], ['green', '16:10', 'trust', 60]], before: [40, 80], after: [40, 60],
   },
+  { name: 'one laptop on fun time', minutes: [['green', '16:00', 'fun', 60], ['green', '16:10', 'fun', 60]], before: [120, 0], after: [60, 0] },
+  { name: 'two laptops on fun time in one minute', minutes: [['blue', '16:00', 'fun', 60], ['green', '16:00', 'fun', 60]], before: [60, 0], after: [60, 0] },
   { name: 'two laptops on free time in one minute', minutes: [['blue', '16:00', 'trust', 60], ['green', '16:00', 'trust', 60]], before: [0, 60], after: [0, 60] },
 ];
 
@@ -33,7 +35,7 @@ test.each(cases)('$name: the server, the preview and the laptop agree', async ({
   const child = await control();
   const rules = child.rules[0]!;
   const notes = await alex.call('notes', { childId: 'juniper', localDate: null });
-  const preview = outcomeOf({ says: 'school', move: 0, span, notes, held: heldBy(child), rules, by: 'Alex', at: new Date(start).toISOString() });
+  const preview = outcomeOf({ says: 'school', span, notes, held: heldBy(child), rules, by: 'Alex', at: new Date(start).toISOString() });
   await alex.call('answer', { id: 'answer-1', childId: 'juniper', ...span, says: 'school' });
   const said = await serverSays();
   expect(said).toEqual(sums(...after));

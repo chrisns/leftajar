@@ -104,7 +104,7 @@ test('a correction wakes a waiting laptop too', async () => {
   const waiting = blue.call('checkIn', checking({ waitSeconds: 25 })).finally(() => { answered = true; });
   await pause(200);
   expect(answered).toBe(false);
-  await alex.call('correct', { ...span, id: 'correction', answerId: 'answer', way: 'give-back', minutes: 10, day: '2026-12-08' });
+  await alex.call('correct', { ...span, id: 'correction', answerId: 'answer', way: 'give-back', minutes: 10, day: '2026-12-09' });
   expect((await soon(waiting)).orders).toMatchObject([{ what: { kind: 'correct', minutes: 10, correctionId: 'correction' } }]);
 });
 

@@ -11,6 +11,7 @@ export * from './rules.ts';
 export * from './orders.ts';
 export * from './pot.ts';
 export * from './claims.ts';
+export * from './corrections.ts';
 export * from './asks.ts';
 export * from './words.ts';
 export * from './views.ts';

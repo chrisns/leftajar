@@ -1,7 +1,8 @@
 import {
-  addDays, addUp, coversHelp, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
-  type Answer, type AnswerInput, type Correction, type CorrectionInput, type Counted, type DayNotes, type RulesDraft,
+  addDays, coversHelp, dayUsed, mostToGiveBack, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
+  type Answer, type AnswerInput, type Correction, type Counted, type DayNotes, type RulesDraft,
 } from '@leftajar/contract';
+import { splitLanding, type Split } from '@leftajar/rules';
 import type { Held } from './fun.ts';
 
 // What a parent's answer about a stretch of time would do to the minutes, worked out before they tap. Pure.
@@ -23,48 +24,56 @@ export function countedAs(notes: Notes, span: Span): Record<Counted['as'] | 'sai
   return sum;
 }
 
-/** Free minutes come back if a parent has called them school. One real minute counts once, however many laptops. */
-function trustSeconds(notes: Notes, answers: readonly Answer[], day: string, timeZone: string): number {
-  return addUp(notes.counted, timeZone, answers).find((u) => u.day === day)?.trustSeconds ?? 0;
-}
-
 export type Change = { funLeft: number; trustLeft: number };
 export type Outcome = {
   before: Change; after: Change;
-  /** The most that may still be given back for this stretch, in minutes. */
-  canGive: number;
+  /** What comes back, in minutes, and on which day. `today` can still be played today. */
+  back: Split;
+  /** The part of it that a correction must send. The rest, played today, comes back by the answer alone, so nobody can choose to leave it. */
+  sends: { day: string; minutes: number }[];
   /** The most that may be taken from tomorrow. 0 unless the rules allow taking. */
   canTake: number;
 };
 /**
  * `by` is this parent, or null if the page does not know who is signed in. Then an earlier answer of their own is taken
- * for the other parent's, and the kinder of the two is shown.
+ * for the other parent's, and the kinder of the two is shown. `gives` is false for "Leave it".
  */
-export function outcomeOf(options: { says: Says; move: number; span: Span; notes: Notes; held: Held; rules: RulesDraft; by: string | null; at: string }): Outcome {
-  const { says, move, span, notes, held, rules, at } = options;
+export function outcomeOf(options: { says: Says; gives?: boolean; span: Span; notes: Notes; held: Held; rules: RulesDraft; by: string | null; at: string }): Outcome {
+  const { says, gives = true, span, notes, held, rules, at } = options;
   const by = options.by ?? 'you, not yet known';
   const mine: Answer = { id: 'not-sent-yet', childId: 'not-sent-yet', ...span, says, by, at };
   const answers = [...notes.answers, mine];
-  const now = pot(rules, held.day, held.orders, held.used);
-  const freed = trustSeconds(notes, notes.answers, held.day, rules.timeZone) - trustSeconds(notes, answers, held.day, rules.timeZone);
-  const known = { answers, claims: notes.claims, counted: notes.counted, earlier: notes.corrections, rules, today: held.day };
+  const today = held.day;
+  const known = { answers, claims: notes.claims, counted: notes.counted, earlier: notes.corrections, rules, today };
+  const toDay = (day: string): number => (says === 'school' ? mostToGiveBack({ id: mine.id, ...span, day }, known) : 0);
+  const used = (said: { answers: readonly Answer[]; corrections: readonly Correction[] }) => dayUsed(today, notes.counted, rules.timeZone, said);
+  const [was, is] = [used(notes), used({ answers, corrections: notes.corrections })];
+  // By itself, from today. And from a day that is over, which must be sent.
+  const itself = says === 'school' ? Math.max(0, Math.ceil((was.funSeconds - is.funSeconds) / 60)) : 0;
+  const over = gives ? toDay(today) : 0;
+  const back = splitLanding(itself + over, { rules: held.rules, orders: held.orders, used: held.used, now: at }) ?? { today: itself, later: null };
+  const sends = [
+    { day: today, minutes: Math.min(over, Math.max(0, back.today - itself)) },
+    ...(back.later ? [{ day: back.later.day, minutes: Math.min(back.later.minutes, toDay(back.later.day)) }] : []),
+  ].filter((s) => s.minutes > 0);
+
+  const corrections = [...notes.corrections, ...sends.map((s): Correction => ({ ...s, id: 'not-sent-yet', childId: mine.childId, ...span, answerId: mine.id, way: 'give-back', by, at }))];
+  const then = used({ answers, corrections });
+  const spent = held.used?.day === today ? held.used : { day: today, funSeconds: 0, trustSeconds: 0 };
+  // What home last said, changed by as much as this changes it: home may have heard of minutes that these notes have not.
+  const after = pot(rules, today, [...held.orders, ...sends.map(({ day, minutes }, i) => ({ id: 'not-sent-yet-' + i, by, at, what: { kind: 'correct' as const, day, minutes, correctionId: 'not-sent-yet' } }))],
+    { day: today, funSeconds: Math.max(0, spent.funSeconds + then.funSeconds - was.funSeconds), trustSeconds: Math.max(0, spent.trustSeconds + then.trustSeconds - was.trustSeconds) });
+  const now = pot(rules, today, held.orders, held.used);
   /** The rule is the contract's. This only looks for the biggest number it allows. */
-  const most = (way: CorrectionInput['way'], day: string): number => {
+  const canTake = (): number => {
     let found = 0;
     for (let minutes = 1; minutes <= 1440; minutes += 1) {
-      if (whatIsWrongWithCorrection({ id: 'trying', childId: mine.childId, ...span, answerId: mine.id, way, minutes, day }, by, known)) break;
+      if (whatIsWrongWithCorrection({ id: 'trying', childId: mine.childId, ...span, answerId: mine.id, way: 'take', minutes, day: addDays(today, 1) }, by, known)) break;
       found = minutes;
     }
     return found;
   };
-  const given = says === 'school' ? move : 0;
-  const spent = held.used?.day === held.day ? held.used : { day: held.day, funSeconds: 0, trustSeconds: 0 };
-  const extra = given > 0 ? [{ id: 'not-sent-yet', by, at, what: { kind: 'correct' as const, day: held.day, minutes: given, correctionId: 'not-sent-yet' } }] : [];
-  const after = pot(rules, held.day, [...held.orders, ...extra], { ...spent, trustSeconds: Math.max(0, spent.trustSeconds - freed) });
-  return {
-    before: { funLeft: now.funLeft, trustLeft: now.trustLeft }, after: { funLeft: after.funLeft, trustLeft: after.trustLeft },
-    canGive: most('give-back', held.day), canTake: most('take', addDays(held.day, 1)),
-  };
+  return { before: { funLeft: now.funLeft, trustLeft: now.trustLeft }, after: { funLeft: after.funLeft, trustLeft: after.trustLeft }, back, sends, canTake: canTake() };
 }
 
 /** null if these rules may be saved, or what to tell the parent. The same test as the server's and the laptop's. */

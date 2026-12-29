@@ -2,7 +2,7 @@ import { addUp, Counted, Order, playDay, type Answer, type Claim, type Rules, ty
 import { exampleRules } from '@leftajar/contract/example';
 import { describe, expect, test } from 'vitest';
 import {
-  decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
+  decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, splitLanding, whereItLands, type Clock, type Note, type Reading, type Told,
 } from '../src/index.ts';
 import { randomFrom } from './random.ts';
 
@@ -256,6 +256,18 @@ describe('corrections', () => {
     // Unless a parent has given some today: then it is a day with play.
     const given = [order('g', { kind: 'give', day: D, minutes: 30 })];
     expect(whereItLands('give-back', 20, { ...now, rules: [quiet], orders: given, used: used(30) })?.day).toBe(D);
+  });
+  test('split over today and the next day, so that a parent can read both before they press', () => {
+    const split = (time: string, usedMinutes = 60, more = {}) => splitLanding(20, { ...now, used: used(usedMinutes), now: T(time), ...more });
+    const next = (minutes: number) => ({ day: '2026-12-09', minutes });
+    expect(split('17:35')).toEqual({ today: 20, later: null });
+    expect(split('18:50')).toEqual({ today: 10, later: next(10) });
+    expect(split('19:05')).toEqual({ today: 0, later: next(20) });
+    expect(split('18:50', 55)).toEqual({ today: 5, later: next(15) });
+    expect(split('17:35', 80)).toEqual({ today: 0, later: next(20) }); // an overspend would swallow it
+    const none: Rules = { ...juniper, days: { school: { ...juniper.days.school, funMinutes: 0 }, weekend: { ...juniper.days.weekend, funMinutes: 0 }, holiday: { ...juniper.days.holiday, funMinutes: 0 } } };
+    expect(split('17:35', 0, { rules: [none] })).toEqual({ today: 20, later: null }); // no day to put it on
+    expect(splitLanding(20, { ...now, rules: [] })).toBeNull();
   });
   const may: Rules = { ...juniper, mayTakeMinutes: true };
   test('taking is off unless the parents chose it', () => expect(whereItLands('take', 9, now)).toBeNull());

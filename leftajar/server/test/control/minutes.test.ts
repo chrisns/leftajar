@@ -125,42 +125,69 @@ test('a parent\'s "for school" makes trust time free again, wakes the laptop, an
   expect(await blue.call('checkIn', checking())).toMatchObject({ orders: [], used: [{}, used(5, 20)] });
 });
 
-test('only a parent\'s correction moves minutes, and the laptop hears of it as an order', async () => {
+test('calling fun school gives it back at once, once, and nothing is left to move', async () => {
   const { alex, sam, blue, control } = await ready();
-  await blue.call('sendClaims', { claims: [claim()] });
-  await blue.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun', { claimId: 'claim-1' }) });
+  await blue.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun') });
+  const funLeft = async () => { const c = await control(); return pot(c.rules[0]!, c.day, readable(c.orders.map((o) => o.order)), c.used).funLeft / 60; };
+  expect(await funLeft()).toBe(40);
   await expect(alex.call('correct', correction(blue))).rejects.toEqual(failsAs('bad-request', 'First say'));
+  expect((await blue.call('checkIn', checking())).used.at(-1)).toEqual(used(20));
+  const waiting = blue.call('checkIn', checking({ waitSeconds: 25 }));
+  await new Promise((resolve) => { setTimeout(resolve, 100); });
   await alex.call('answer', answer(blue));
-  await expect(sam.call('correct', correction(blue))).rejects.toEqual(failsAs('bad-request', 'First say'));
-  await expect(alex.call('correct', correction(blue, { minutes: 21 }))).rejects.toEqual(failsAs('bad-request', 'More than was used'));
-  const done = await Promise.all([alex.call('correct', correction(blue)), alex.call('correct', correction(blue))]);
-  expect(done[0]).toEqual({ ...correction(blue), by: 'Alex', at: at('17:00') });
-  await expect(alex.call('correct', correction(blue, { minutes: 9 }))).rejects.toEqual(failsAs('conflict'));
-  await expect(alex.call('correct', correction(blue, { id: 'again', minutes: 11 }))).rejects.toEqual(failsAs('bad-request', 'More than was used'));
+  expect(await waiting).toMatchObject({ orders: [], used: [{}, used(0)] }); // The laptop hears at once, and needs no order.
+  await expect(alex.call('correct', correction(blue))).rejects.toEqual(failsAs('bad-request', 'already'));
+  await sam.call('answer', answer(blue, { id: 'answer-2' }));
+  await expect(sam.call('correct', correction(blue, { answerId: 'answer-2' }))).rejects.toEqual(failsAs('bad-request', 'already'));
+  expect(await funLeft()).toBe(60);
+  // Alex thinks again. Sam's kinder word stands, until Sam does too.
+  await alex.call('answer', answer(blue, { id: 'answer-3', says: 'own-interest' }));
+  expect(await funLeft()).toBe(60);
+  await sam.call('answer', answer(blue, { id: 'answer-4', says: 'not-sure' }));
+  expect(await funLeft()).toBe(40);
+});
+
+test('what no longer fits today is moved to tomorrow, and stays spent today', async () => {
+  const { alex, sam, blue, clock, control } = await ready();
+  await blue.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun') });
+  await alex.call('answer', answer(blue));
+  const tomorrow = correction(blue, { day: '2026-12-09' });
+  await expect(sam.call('correct', tomorrow)).rejects.toEqual(failsAs('bad-request', 'First say'));
+  await expect(alex.call('correct', { ...tomorrow, minutes: 21 })).rejects.toEqual(failsAs('bad-request', 'More than was used'));
+  const done = await Promise.all([alex.call('correct', tomorrow), alex.call('correct', tomorrow)]);
+  expect(done[0]).toEqual({ ...tomorrow, by: 'Alex', at: at('17:00') });
+  await expect(alex.call('correct', { ...tomorrow, minutes: 9 })).rejects.toEqual(failsAs('conflict'));
+  await expect(alex.call('correct', { ...tomorrow, id: 'again', minutes: 11 })).rejects.toEqual(failsAs('bad-request', 'More than was used'));
 
   const { orders, used: now } = await blue.call('checkIn', checking());
   expect(orders).toHaveLength(1);
-  expect(orders[0]).toMatchObject({ by: 'Alex', what: { kind: 'correct', day: '2026-12-08', minutes: 10, correctionId: 'correction-1' } });
-  expect(now.at(-1)).toEqual(used(20)); // What was counted is never rewritten.
-  const child = await control();
-  expect(pot(child.rules[0]!, child.day, readable(child.orders.map((o) => o.order)), child.used).funLeft).toBe((60 - 20 + 10) * 60);
+  expect(orders[0]).toMatchObject({ by: 'Alex', what: { kind: 'correct', day: '2026-12-09', minutes: 10, correctionId: 'correction-1' } });
+  expect(now.at(-1)).toEqual(used(10));
   await expect(alex.call('takeBack', { childId: 'juniper', orderId: orders[0]!.id })).rejects.toEqual(failsAs('conflict'));
   const notes = await blue.call('myNotes', { localDate: null });
   expect([notes.answers, notes.corrections]).toEqual([[{ ...answer(blue), by: 'Alex', at: at('17:00') }], [done[0]]]);
+  clock.now = Date.parse(at('10:00', '2026-12-09'));
+  const child = await control();
+  expect(pot(child.rules[0]!, child.day, readable(child.orders.map((o) => o.order)), child.used).funLeft).toBe(70 * 60);
+  // Asked for again the next morning, by either: it was all given back on the evening itself.
+  await sam.call('answer', answer(blue, { id: 'answer-2' }));
+  await expect(sam.call('correct', { ...tomorrow, id: 'sam', answerId: 'answer-2', minutes: 1 })).rejects.toEqual(failsAs('bad-request', 'More than was used'));
 });
 
-test('a gift on one laptop counts on the other, by the very minutes it was for', async () => {
-  const { alex, blue, laptop } = await ready();
+test('a day that is over is given back on a later one, once over both laptops and both parents', async () => {
+  const { alex, sam, blue, clock, laptop } = await ready();
   const green = await laptop('juniper');
   for (const one of [blue, green]) await one.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun') });
+  clock.now = Date.parse(at('10:00', '2026-12-09'));
+  const today = { day: '2026-12-09' };
   await alex.call('answer', answer(blue));
-  await alex.call('answer', answer(green, { id: 'answer-2', from: at('16:10') }));
-  const onGreen = (id: string, minutes: number) => alex.call('correct', correction(green, { id, answerId: 'answer-2', from: at('16:10'), minutes }));
-  // Ten of blue's twenty: its first ten, which are before green's stretch.
-  await alex.call('correct', correction(blue));
-  await onGreen('green-1', 10);
-  await expect(onGreen('green-2', 1)).rejects.toEqual(failsAs('bad-request', 'More than was used'));
-  await expect(alex.call('correct', correction(blue, { id: 'blue-2', minutes: 1 }))).rejects.toEqual(failsAs('bad-request', 'More than was used'));
+  await expect(alex.call('correct', correction(blue, { ...today, minutes: 1 }))).rejects.toEqual(failsAs('bad-request', 'More than was used')); // The other laptop played on.
+  await sam.call('answer', answer(green, { id: 'answer-2', from: at('16:10') }));
+  const onGreen = (id: string, minutes: number) => sam.call('correct', correction(green, { ...today, id, answerId: 'answer-2', from: at('16:10'), minutes }));
+  await expect(onGreen('green-1', 11)).rejects.toEqual(failsAs('bad-request', 'More than was used'));
+  await onGreen('green-1', 6);
+  await alex.call('correct', correction(blue, { ...today, id: 'blue-1', minutes: 4 }));
+  await expect(alex.call('correct', correction(blue, { ...today, id: 'blue-2', minutes: 1 }))).rejects.toEqual(failsAs('bad-request', 'More than was used'));
 });
 
 test('minutes are taken only if the rules allow it, only from what was called school, and never more than half a day', async () => {

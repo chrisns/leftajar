@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { whatIsWrongWith, type Call, type DayNotes, type DayView, type Input } from '@leftajar/contract';
+import { dayUsed, whatIsWrongWith, type Call, type DayNotes, type DayView, type Input } from '@leftajar/contract';
 import { arrivalWords, kindWords } from '../src/say.ts';
 import { heldBy } from '../src/fun.ts';
 import { countedAs, outcomeOf, type Says } from '../src/judge.ts';
@@ -18,10 +18,10 @@ import { addDays, planFor } from '@leftajar/contract';
 const span = (from: string, to: string) => ({ deviceId: 'juniper-laptop', from: `${today}T${from}:00Z`, to: `${today}T${to}:00Z` });
 const game = span('16:33', '16:42');
 const marked = span('16:08', '16:16');
-function outcome(home: Pretend, says: Says, where: typeof game, move = 0, by: string | null = 'Alex') {
+function outcome(home: Pretend, says: Says, where: typeof game, by: string | null = 'Alex') {
   const kid = home.kids['juniper']!;
   const control = home.control('juniper');
-  return outcomeOf({ says, move, span: where, held: heldBy(control), rules: control.rules[0]!, by, at: now,
+  return outcomeOf({ says, span: where, held: heldBy(control), rules: control.rules[0]!, by, at: now,
     notes: { claims: kid.claims, answers: kid.answers, corrections: kid.corrections, counted: home.counted('juniper') } });
 }
 /** A page with no browser: enough to read a sheet's words and tap it. */
@@ -37,41 +37,74 @@ function hostOf(home: Pretend): { host: Host; opened: Sheet[] } {
 const mins = ({ funLeft, trustLeft }: { funLeft: number; trustLeft: number }): number[] => [funLeft / 60, trustLeft / 60];
 
 test('school gives back at most what it cost, and says the sum first', () => {
-  const o = outcome(pretendHousehold(), 'school', game, 9);
-  expect([mins(o.before), mins(o.after), o.canGive, o.canTake]).toEqual([[97, 24], [106, 24], 9, 0]);
+  const o = outcome(pretendHousehold(), 'school', game);
+  expect([mins(o.before), mins(o.after), o.back, o.sends, o.canTake]).toEqual([[97, 24], [106, 24], { today: 9, later: null }, [], 0]);
 });
-test('what the other laptop was given back is not offered again, and the page says which it was', () => {
+/** What the sheet says once School is tapped. */
+function saysOf(home: Pretend, here: object, at = now): { foot: string; button: string; body: string; steps: () => Promise<unknown>; sent: [string, unknown][] } {
+  const notes = { claims: [], answers: [], corrections: [], suggestions: [], counted: home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to), ...here } as unknown as DayNotes;
+  const sent: [string, unknown][] = [];
+  const control = { ...home.control('juniper'), used: dayUsed(today, notes.counted, 'Europe/London', notes) };
+  const host = { child: () => ({ name: 'Juniper', control }), me: () => 'Alex', now: () => at, timeZone: () => 'Europe/London', call: async (name: string, input: unknown) => { sent.push([name, input]); return {}; }, sheets: { draw: () => undefined }, refresh: async () => undefined, signedOut: () => undefined } as unknown as Host;
+  const sheet = sessionSheet(host, { childId: 'juniper', deviceId: game.deviceId, from: Date.parse(game.from), to: Date.parse(game.to), day: () => null, notes: () => notes, look: () => {} });
+  sheet.tap!('says', 'school');
+  return { foot: sheet.foot!().text, button: sheet.main()!.words, body: sheet.body().text, steps: async () => sheet.press!(), sent };
+}
+test('a minute another laptop spent on fun as well comes back once both are called school, and the page says which it was', () => {
   const home = pretendHousehold();
-  const counted = home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to);
-  const notes = { claims: [], answers: [], suggestions: [], counted: [...counted, ...counted.map((m) => ({ ...m, deviceId: 'other-laptop' }))],
-    corrections: [{ id: 'c', childId: 'juniper', ...game, deviceId: 'other-laptop', answerId: 'a', way: 'give-back' as const, minutes: 9, day: today, by: 'Alex', at: now }] };
-  const host = { child: () => ({ name: 'Juniper', control: home.control('juniper') }), me: () => 'Alex', now: () => now, timeZone: () => 'Europe/London' } as unknown as Host;
-  const says = (here: object): string => {
-    const sheet = sessionSheet(host, { childId: 'juniper', deviceId: game.deviceId, from: Date.parse(game.from), to: Date.parse(game.to), day: () => null, notes: () => ({ ...notes, ...here }) as unknown as DayNotes, look: () => {} });
-    sheet.tap!('says', 'school');
-    return sheet.foot!().text;
-  };
-  expect(says({ corrections: [] })).toContain('Juniper gets 9 min back');
-  expect(says({})).toContain('has been given back already');
-  expect(says({ counted: notes.counted.filter((m) => m.deviceId === 'other-laptop') })).toContain('It cost no fun time');
+  const here = home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to);
+  const counted = [...here, ...here.map((m) => ({ ...m, deviceId: 'other-laptop' }))];
+  const school = (deviceId: string) => ({ id: deviceId, childId: 'juniper', ...game, deviceId, says: 'school', by: 'Alex', at: now });
+  expect(saysOf(home, {}).foot).toContain('Juniper gets 9 min back');
+  expect(saysOf(home, { counted }).foot).toContain('Another laptop was used for fun in the same minutes');
+  expect(saysOf(home, { counted, answers: [school('other-laptop')] }).foot).toContain('Juniper gets 9 min back');
+  expect(saysOf(home, { counted, answers: [school('other-laptop'), school(game.deviceId)] }).foot).toContain('has been given back already');
+  expect(saysOf(home, { counted: counted.filter((m) => m.deviceId === 'other-laptop') }).foot).toContain('It cost no fun time');
+});
+test('the button names the day, and only the part for a later day is sent', async () => {
+  const home = pretendHousehold();
+  home.kids['juniper']!.rules[0]!.days.holiday.funMinutes = 9; // All of it used by these nine.
+  const at = (clock: string): string => `${today}T${clock}:00Z`;
+  const shuts = planFor(home.kids['juniper']!.rules[0]!, today).funCloses;
+  const before = (minutes: number): string => new Date(Date.parse(at(shuts)) - minutes * 60_000).toISOString();
+  const early = saysOf(home, {}, before(60));
+  expect([early.button, early.body.includes('Leave it')]).toEqual(['School, and give 9 min back', false]);
+  await early.steps();
+  expect(early.sent.map(([name]) => name)).toEqual(['answer']);
+  const split = saysOf(home, {}, before(4));
+  expect(split.button).toBe('School, and give 9 back: 4 today, 5 tomorrow');
+  expect(split.foot).toContain('Fun left today: 0 min now, 4 min after.');
+  await split.steps();
+  expect(split.sent.slice(1)).toMatchObject([['correct', { way: 'give-back', minutes: 5, day: addDays(today, 1) }]]);
+  const shut = saysOf(home, {}, before(-5));
+  expect([shut.button, shut.foot.includes('Fun left today stays at 0 min.')]).toEqual(['School, and give 9 min back tomorrow', true]);
+});
+test('minutes from a day that is over are sent, and may be left', async () => {
+  const home = pretendHousehold();
+  const early = home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to);
+  const next = { ...home.control('juniper'), day: addDays(today, 1) };
+  const o = outcomeOf({ says: 'school', span: game, held: { ...heldBy(next), used: null }, rules: next.rules[0]!, by: 'Alex', at: `${addDays(today, 1)}T12:00:00Z`, notes: { claims: [], answers: [], corrections: [], counted: early } });
+  expect([o.back, o.sends, (o.after.funLeft - o.before.funLeft) / 60]).toEqual([{ today: 9, later: null }, [{ day: addDays(today, 1), minutes: 9 }], 9]);
+  const left = outcomeOf({ says: 'school', gives: false, span: game, held: { ...heldBy(next), used: null }, rules: next.rules[0]!, by: 'Alex', at: `${addDays(today, 1)}T12:00:00Z`, notes: { claims: [], answers: [], corrections: [], counted: early } });
+  expect([left.sends, left.after]).toEqual([[], left.before]);
 });
 test('school for marked time tops the free minutes up', () => {
   const o = outcome(pretendHousehold(), 'school', marked);
-  expect([mins(o.before), mins(o.after), o.canGive]).toEqual([[97, 24], [97, 30], 0]);
+  expect([mins(o.before), mins(o.after), o.back]).toEqual([[97, 24], [97, 30], { today: 0, later: null }]);
 });
 test('own interest and not sure move nothing', () => {
   for (const says of ['own-interest', 'not-sure'] as const) for (const where of [game, marked]) {
     const o = outcome(pretendHousehold(), says, where);
     expect(mins(o.after)).toEqual(mins(o.before));
-    expect([o.canGive, o.canTake]).toEqual([0, 0]);
+    expect([o.back.today, o.sends, o.canTake]).toEqual([0, [], 0]);
   }
 });
 test('changing one\'s own mind takes the top-up away, and the other parent\'s kinder word stays', () => {
   const home = pretendHousehold();
   home.kids['juniper']!.answers.push({ id: 'a', childId: 'juniper', ...marked, says: 'school', by: 'Alex', at: '2026-12-22T16:20:00Z' });
-  expect(mins(outcome(home, 'own-interest', marked, 0, 'Alex').after)).toEqual([97, 24]);
-  expect(mins(outcome(home, 'own-interest', marked, 0, 'Sam').after)).toEqual([97, 30]);
-  expect(mins(outcome(home, 'own-interest', marked, 0, null).after)).toEqual([97, 30]);
+  expect(mins(outcome(home, 'own-interest', marked, 'Alex').after)).toEqual([97, 24]);
+  expect(mins(outcome(home, 'own-interest', marked, 'Sam').after)).toEqual([97, 30]);
+  expect(mins(outcome(home, 'own-interest', marked, null).after)).toEqual([97, 30]);
 });
 test('taking only where the rules allow it, and only from what was called school', () => {
   const home = pretendHousehold();

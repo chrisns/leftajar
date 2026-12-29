@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   arrival, Ask, AskAnswerInput, AnswerInput, builtInSites, Claim, clockAt, closest, Correction, Counted, covers, dayType, helpSites, Order, Panel, planFor, playDay,
-  pot, readable, rulesFor, RulesDraft, standing, Suggestion, whatIsWrongWith, whatIsWrongWithCorrection, type Answer, type SiteRule,
+  addUp, dayUsed, mostToGiveBack, pot, readable, rulesFor, RulesDraft, standing, Suggestion, whatIsWrongWith, whatIsWrongWithCorrection, type Answer, type SiteRule,
 } from '../src/index.ts';
 import { exampleRules } from '../src/example.ts';
 
@@ -149,16 +149,22 @@ test('whose word stands', () => {
 });
 test('only a parent moves minutes, no more than were used, and taking is off unless they chose it', () => {
   const minutes = (n: number, as: Counted['as'], first = 30) => Array.from({ length: n }, (_, i) => ({ deviceId: 'l1', at: T('16:' + (first + i)), as, seconds: 60, claimId: 'k' }));
-  const known = { answers: [answer('yes', 'Alex', 'school'), answer('no', 'Alex', 'own-interest')], claims: [claim], counted: [...minutes(10, 'fun'), ...minutes(15, 'trust', 40)], earlier: [], rules: juniper, today: day };
+  const next = '2026-12-09';
+  const after = next + 'T08:00:00Z';
+  const known = { answers: [answer('no', 'Alex', 'own-interest', after), answer('yes', 'Alex', 'school', after)], claims: [claim], counted: [...minutes(10, 'fun'), ...minutes(15, 'trust', 40)], earlier: [], rules: juniper, today: next };
+  // Said the day after, so that calling it school gave nothing back by itself.
   const ask = (more: object, by = 'Alex', state: object = {}) =>
-    whatIsWrongWithCorrection({ id: 'c', childId: 'child-1', ...span, answerId: 'yes', way: 'give-back', minutes: 10, day, ...more }, by, { ...known, ...state });
+    whatIsWrongWithCorrection({ id: 'c', childId: 'child-1', ...span, answerId: 'yes', way: 'give-back', minutes: 10, day: next, ...more }, by, { ...known, ...state });
   expect(ask({})).toBeNull();
+  expect(ask({ day }, 'Alex', { today: day })).toBe('Calling it school has given that back already');
+  expect(ask({}, 'Alex', { today: day })).toBeNull(); // to tomorrow, when it no longer fits
+  expect(ask({}, 'Alex', { answers: [{ ...answer('yes', 'Alex', 'school'), at: T('18:00') }] })).toBe('More than was used'); // it was given back that evening
   expect(ask({ minutes: 11 })).toBe('More than was used');
   expect(ask({}, 'Sam')).toBe('First say what it was');
   expect(ask({ answerId: 'no' })).toContain('for school');
   expect(ask({ to: T('17:30') })).toContain('Outside');
   expect(ask({ day: '2026-12-07' })).toContain('over');
-  const before: Correction = { id: 'earlier', childId: 'child-1', ...span, answerId: 'yes', way: 'give-back', minutes: 6, day, by: 'Alex', at: T('18:00') };
+  const before: Correction = { id: 'earlier', childId: 'child-1', ...span, answerId: 'yes', way: 'give-back', minutes: 6, day: next, by: 'Alex', at: T('18:00') };
   expect(ask({}, 'Alex', { earlier: [before] })).toBe('More than was used');
   expect(ask({ id: 'earlier' }, 'Alex', { earlier: [before] })).toBeNull(); // the same one again
   const take = { answerId: 'no', way: 'take', minutes: 9, day: '2026-12-09' };
@@ -170,39 +176,57 @@ test('only a parent moves minutes, no more than were used, and taking is off unl
   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true } })).toBeNull();
   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true, days: { ...rowan.days, school: { ...rowan.days.school, funMinutes: 20 } } } })).toContain('half');
 });
-test('a minute on two laptops at once is given back once, whichever stretches a parent picks', () => {
+test('a minute on two laptops at once comes back once, whichever stretches a parent picks', () => {
   type Stretch = [device: string, from: number, to: number];
+  const next = '2026-12-09';
   const T2 = (m: number) => T('16:' + m);
   const fun = (...all: Stretch[]) => all.flatMap(([deviceId, from, to]) => Array.from({ length: to - from }, (_, i) => ({ deviceId, at: T2(from + i), as: 'fun' as Counted['as'], seconds: 60, claimId: null })));
-  /** The most that may be given for the last stretch, after each of the others was given all it could have, or the minutes said. */
-  const most = (counted: ReturnType<typeof fun>, ...stretches: [...Stretch, minutes?: number][]): number => {
-    const earlier: Correction[] = [];
-    let found = 0;
-    for (const [i, [deviceId, from, to, minutes]] of stretches.entries()) {
-      const where = { id: 'c' + i, childId: 'child-1', deviceId, from: T2(from), to: T2(to) };
-      const may = (n: number) => whatIsWrongWithCorrection({ ...where, answerId: 'a', way: 'give-back', minutes: n, day }, 'Alex',
-        { answers: [{ ...where, id: 'a', says: 'school', by: 'Alex', at: T('18:00') }], claims: [], counted, earlier, rules: juniper, today: day }) === null;
-      for (found = 0; may(found + 1);) found += 1;
-      if (found > 0) earlier.push({ ...where, answerId: 'a', way: 'give-back', minutes: minutes ?? found, day, by: 'Alex', at: T('18:00') });
-    }
-    return found;
+  /** What may be given for each stretch in turn, the day after, when each before it was called school and given all it could have, or the minutes said. */
+  const gifts = (counted: ReturnType<typeof fun>, ...stretches: [...Stretch, minutes?: number][]): number[] => {
+    const [answers, earlier]: [Answer[], Correction[]] = [[], []];
+    return stretches.map(([deviceId, from, to, minutes], i) => {
+      const where = { childId: 'child-1', deviceId, from: T2(from), to: T2(to) };
+      answers.push({ ...where, id: 'a' + i, says: 'school', by: 'Alex', at: next + 'T08:00:00Z' });
+      const may = (n: number) => whatIsWrongWithCorrection({ ...where, id: 'c' + i, answerId: 'a' + i, way: 'give-back', minutes: n, day: next }, 'Alex',
+        { answers, claims: [], counted, earlier, rules: juniper, today: next }) === null;
+      let found = 0;
+      while (may(found + 1)) found += 1;
+      if (found > 0) earlier.push({ ...where, id: 'c' + i, answerId: 'a' + i, way: 'give-back', minutes: minutes ?? found, day: next, by: 'Alex', at: next + 'T08:00:00Z' });
+      // By the same sum, what a day costs at once when it is all said while the day lasts.
+      expect(earlier.reduce((sum, e) => sum + e.minutes, 0)).toBeLessThanOrEqual((addUp(counted, juniper.timeZone)[0]!.funSeconds - (addUp(counted, juniper.timeZone, answers)[0]?.funSeconds ?? 0)) / 60);
+      return minutes ?? found;
+    });
   };
   const both = fun(['l1', 30, 40], ['l2', 30, 40]);
-  expect(most(both, ['l2', 30, 40])).toBe(10);
-  expect(most(both, ['l1', 30, 40], ['l2', 30, 40])).toBe(0);
-  expect(most(fun(['l1', 30, 40], ['l2', 35, 45]), ['l1', 30, 40], ['l2', 30, 50])).toBe(5);
+  // One laptop did homework while the other played, so the minute was fun all the same. Both were homework: ten come back, not twenty.
+  expect(gifts(both, ['l2', 30, 40])).toEqual([0]);
+  expect(gifts(both, ['l1', 30, 40], ['l2', 30, 40])).toEqual([0, 10]);
+  expect(gifts(both, ['l1', 30, 40], ['l2', 30, 40], ['l1', 30, 40], ['l2', 30, 40])).toEqual([0, 10, 0, 0]);
+  expect(gifts(fun(['l1', 30, 40], ['l2', 35, 45]), ['l1', 30, 40], ['l2', 30, 50])).toEqual([5, 10]);
   // The first laptop's other minutes were not called school, so they are not given in place of the shared ones.
-  expect(most(fun(['l1', 10, 30], ['l2', 10, 20]), ['l1', 10, 20], ['l2', 10, 40])).toBe(0);
-  // Nor by way of a third stretch.
-  expect(most(fun(['l1', 30, 50], ['l2', 30, 50]), ['l2', 40, 50], ['l1', 30, 50], ['l2', 30, 40])).toBe(0);
+  expect(gifts(fun(['l1', 10, 30], ['l2', 10, 20]), ['l1', 10, 20], ['l2', 10, 40])).toEqual([0, 10]);
   // Stretches that overlap, but not one minute of use in both: each is given in full.
-  expect(most(fun(['l1', 10, 20], ['l2', 30, 40]), ['l1', 10, 35], ['l2', 15, 50])).toBe(10);
-  // Part was given. The rest can still be, on either laptop.
-  expect(most(both, ['l1', 30, 40, 4], ['l2', 30, 40])).toBe(6);
+  expect(gifts(fun(['l1', 10, 20], ['l2', 30, 40]), ['l1', 10, 35], ['l2', 15, 50])).toEqual([10, 10]);
+  // Part was given. The rest still can be.
+  expect(gifts(fun(['l1', 30, 40]), ['l1', 30, 40, 4], ['l1', 30, 40])).toEqual([4, 6]);
   // Half a minute on each is one minute, and homework beside it costs nothing.
-  const halves = both.map((m) => ({ ...m, seconds: 30 }));
-  expect(most(halves, ['l1', 30, 40], ['l2', 30, 40])).toBe(5);
-  expect(most([...fun(['l2', 30, 40]), ...both.map((m) => ({ ...m, as: 'school' as const }))], ['l2', 30, 40], ['l1', 30, 40])).toBe(0);
+  expect(gifts(both.map((m) => ({ ...m, seconds: 30 })), ['l1', 30, 40], ['l2', 30, 40])).toEqual([5, 5]);
+  expect(gifts([...fun(['l2', 30, 40]), ...both.map((m) => ({ ...m, as: 'school' as const }))], ['l2', 30, 40], ['l1', 30, 40])).toEqual([10, 0]);
+});
+test('minutes moved to a later day stay spent on their own, and thinking again never pays them twice', () => {
+  const counted = Array.from({ length: 20 }, (_, i) => ({ deviceId: 'l1', at: T('16:' + (30 + i)), as: 'fun' as const, seconds: 60, claimId: null }));
+  const moved: Correction = { id: 'c', childId: 'child-1', ...span, answerId: 'yes', way: 'give-back', minutes: 8, day: '2026-12-09', by: 'Alex', at: T('18:50') };
+  const fun = (answers: Answer[], corrections: Correction[] = []) => dayUsed(day, counted, juniper.timeZone, { answers, corrections }).funSeconds / 60;
+  const yes = answer('yes', 'Alex', 'school', T('18:50'));
+  expect([fun([]), fun([yes]), fun([yes], [moved]), fun([yes, answer('two', 'Sam', 'school', T('18:55'))], [moved])]).toEqual([20, 0, 8, 8]);
+  expect(fun([yes, answer('no', 'Alex', 'own-interest', T('18:55'))], [moved])).toBe(20);
+  // The morning after: school, but not then; own interest; school again. It was all given back on the evening itself.
+  const morning = '2026-12-09T08:00:00Z';
+  const most = (answers: Answer[], corrections: Correction[]) => mostToGiveBack({ id: 'new', ...span, day: '2026-12-09' }, { answers, claims: [], counted, earlier: corrections, rules: juniper, today: '2026-12-09' });
+  expect(most([yes, answer('no', 'Alex', 'own-interest', morning), answer('again', 'Alex', 'school', morning)], [moved])).toBe(0);
+  const late = answer('late', 'Alex', 'school', morning);
+  const paid = { ...moved, minutes: 20, at: morning };
+  expect([most([late], []), most([late], [paid]), most([late, answer('no', 'Alex', 'own-interest', morning), answer('again', 'Alex', 'school', morning)], [paid])]).toEqual([20, 0, 0]);
 });
 test('software cannot make an answer, and its guess can hold no minutes', () => {
   const guess = { ...span, says: 'cannot-tell', changedAt: null, pictures: 2, reasons: [], because: 'Too few pictures' };

@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
 import { buildPage, buildPages } from '../scripts/build.ts';
-import { funLeft, pretendHousehold, today, type Pretend } from './control-household.ts';
+import { clockAt } from '@leftajar/contract';
+import { funLeft, now, pretendHousehold, today, type Pretend } from './control-household.ts';
 import { minutes } from './household.ts';
 import { withLaptop } from './control-laptop.ts';
 import { serve } from './serve.ts';
@@ -485,20 +486,35 @@ await check('say a game was school: the minutes come back as promised', {}, asyn
   await gone(page);
   assert.equal(funLeft(home, 'juniper'), before + 7);
   await card(page, 'Juniper').getByText('1 h 44 min', { exact: true }).waitFor();
-  await page.getByText('Alex gave 7 min back.').waitFor();
-  // Again: only what is left of it may be given.
+  assert.deepEqual(said(home, 'correct'), [], 'the answer alone gives them back');
+  await page.getByText('7 min no longer count as fun.').waitFor();
+  // Again: only what is left of it comes back.
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).first().click();
   await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
   await sheet(page).getByRole('button', { name: 'School, and give 2 min back' }).waitFor();
 });
-await check('an answer whose correction is lost does not give twice', { before: (h) => { h.loses.push('correct'); }, expect: /502/ }, async (page, home) => {
+// Three minutes before fun shuts: three can still be played, and the rest waits for tomorrow.
+const nearlyShut = (h: Pretend): void => {
+  const rules = h.kids['juniper']!.rules[0]!;
+  const used = rules.days.holiday.funMinutes - funLeft(h, 'juniper'); // all of it
+  for (const day of Object.values(rules.days)) day.funMinutes = used;
+  for (const night of Object.values(rules.nights)) night.funCloses = clockAt(new Date(Date.parse(now) + 4 * 60_000).toISOString(), rules.timeZone);
+};
+await check('too late for today: the button names both days, and a lost correction does not give twice', { before: (h) => { nearlyShut(h); h.loses.push('correct'); }, expect: /502/ }, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).first().click();
   await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
-  await sheet(page).getByRole('button', { name: 'School, and give 9 min back' }).click();
+  const press = sheet(page).getByRole('button', { name: /^School, and give 9 back: \d today, \d tomorrow$/ });
+  await press.waitFor();
+  await shot(page, 'session-split');
+  await audit(page);
+  const [, today, tomorrow] = /: (\d) today, (\d)/.exec((await press.textContent())!)!.map(Number);
+  assert.equal(today! + tomorrow!, 9);
+  await press.click();
   await sheet(page).getByRole('button', { name: 'Try again' }).click();
   await gone(page);
   assert.equal(home.kids['juniper']!.answers.length, 1);
-  assert.equal(funLeft(home, 'juniper'), 106);
+  assert.deepEqual(home.kids['juniper']!.corrections.map((c) => [c.day, c.minutes]), [['2026-12-23', tomorrow]]);
+  await page.getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
 });
 await check('say the marked part was school: free minutes top up, and the guess sits under the pictures', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();

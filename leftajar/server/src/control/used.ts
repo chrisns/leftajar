@@ -1,5 +1,5 @@
-import { addDays, addUp, playDay, type Counted, type Used } from '@leftajar/contract';
-import { answersBetween } from './answers.ts';
+import { addDays, dayUsed, playDay, type Counted, type Used } from '@leftajar/contract';
+import { answersBetween, correctionsBetween } from './answers.ts';
 import { countedBetween } from './counted.ts';
 import { endOfDay, type ControlCore } from './shared.ts';
 
@@ -11,5 +11,6 @@ export const usedOnDaysOf = (core: ControlCore, childId: string, minutes: readon
 export function usedOn(core: ControlCore, childId: string, day: string): Used {
   const { timeZone } = core.household;
   const [from, to] = [endOfDay(addDays(day, -1), timeZone), endOfDay(day, timeZone)];
-  return addUp(countedBetween(core, childId, from, to), timeZone, answersBetween(core, childId, from, to)).find((u) => u.day === day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+  return dayUsed(day, countedBetween(core, childId, from, to), timeZone,
+    { answers: answersBetween(core, childId, from, to), corrections: correctionsBetween(core, childId, from, to) });
 }

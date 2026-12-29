@@ -26,7 +26,7 @@ export type Counted = z.infer<typeof Counted>;
 
 /**
  * What the server has for one day of play, over every laptop: one real minute costs at most 60 seconds, however many
- * laptops or pages. Trust time that a parent has called school is left out, so a yes tops it up.
+ * laptops or pages. Time that a parent has called school is left out, so a yes gives it back. dayUsed() makes it.
  * A laptop adds the minutes it has not yet sent. It drops one only when a `Used` that includes it is saved.
  */
 export const Used = z.object({ day: LocalDate, funSeconds: z.number().int().min(0), trustSeconds: z.number().int().min(0) });
@@ -35,7 +35,7 @@ export type Used = z.infer<typeof Used>;
 /**
  * The one sum of time used: what the server answers as `Used`, from every laptop's minutes. The server, the parent's preview and a
  * laptop's own unsent minutes all come through here. The same minute heard again counts once. One real minute costs at most
- * 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out; the
+ * 60 seconds, however many laptops and pages, and fun is counted first. Any minute a parent has called school is left out; the
  * child's own word never does that, so only a parent's answers are taken.
  */
 export function addUp(minutes: readonly (Counted & { deviceId: string })[], timeZone: string, answers: readonly Answer[] = []): Used[] {
@@ -46,7 +46,7 @@ export function addUp(minutes: readonly (Counted & { deviceId: string })[], time
   }
   const byMinute = new Map<number, { fun: number; trust: number }>();
   for (const m of once.values()) {
-    if (m.as === 'school' || (m.as === 'trust' && standing([], answers, m.deviceId, m.at)?.says === 'school')) continue;
+    if (m.as === 'school' || standing([], answers, m.deviceId, m.at)?.says === 'school') continue;
     const sum = byMinute.get(Date.parse(m.at)) ?? { fun: 0, trust: 0 };
     sum[m.as] += m.seconds;
     byMinute.set(Date.parse(m.at), sum);
