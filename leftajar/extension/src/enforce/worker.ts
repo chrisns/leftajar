@@ -196,7 +196,7 @@ export function startEnforcing(deps: Deps): Enforcer {
       const point = due && (told?.points[due.why] ?? []).toSorted((a, b) => a - b)[0];
       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
       // "Alex will stop fun at 17:05" is this warning, with a name to it.
-      if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened, unlistedToday(soonest.question)) }]);
+      if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened, unlistedToday(soonest.question), soonest.funLeft <= 0) }]);
     }
     // On a covered page as well: "15 more minutes" is good news there.
     for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text, overHomework }) => ({ id, text, ...(nobody && overHomework && { wait: true }) }))]);

@@ -3,23 +3,26 @@ import type { WarnedOf } from '@leftajar/rules';
 import type { Data } from './state.ts';
 
 /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
-export const minutes = (seconds: number): string => {
-  const all = Math.ceil(seconds / 60);
+export const minutes = (seconds: number): string => hoursAnd(Math.ceil(seconds / 60));
+/** What is left, rounded down as "My pictures" and the parents' page do, so that a child who looks at both reads one number. */
+export const leftOf = (seconds: number): string => seconds > 0 && seconds < 60 ? 'under 1 min' : hoursAnd(Math.floor(seconds / 60));
+const hoursAnd = (all: number): string => {
   const [h, m] = [Math.floor(all / 60), all % 60];
   return [h > 0 ? h + ' hr' : '', m > 0 || h === 0 ? m + ' min' : ''].filter(Boolean).join(' ');
 };
 /**
  * opened: homework only because a parent opened it for a while.
  * unlisted: whole minutes of fun that went on sites on no list today, which a grown-up may give back.
+ * funGone: only the free minutes for sites on no list are left.
  * A listed game is left when it shuts, so what is not saved in it is lost. Said at 10 minutes, "save" would lose what came after.
  */
-export function warning(secondsLeft: number, why: WarnedOf, opened = false, unlisted = 0): string {
+export function warning(secondsLeft: number, why: WarnedOf, opened = false, unlisted = 0, funGone = false): string {
   const left = 'About ' + minutes(secondsLeft);
   if (opened && why !== 'laptop-closed') return left + ' until this page stops being open as homework. Finish what you are doing.';
   const soon = secondsLeft <= 6 * 60;
   const next = soon ? ' Save now.' : ' Find a place to stop.';
   switch (why) {
-    case 'no-time-left': return left + ' of fun left today.' + next + (unlisted > 0 && !soon ? ` ${minutes(unlisted * 60)} went on sites that are on no list. You can go and ask for that back.` : '');
+    case 'no-time-left': return funGone ? left + ' until this page closes.' + next : left + ' of fun left today.' + next + (unlisted > 0 && !soon ? ` ${minutes(unlisted * 60)} went on sites that are on no list. You can go and ask for that back.` : '');
     case 'trust-ends': return left + ' of free time left. After that this page uses fun time.';
     case 'laptop-closed': return left + ' until the laptop closes. ' + (soon ? 'Finish and save now.' : 'Finish what you are writing.');
     case 'fun-closed': case 'stopped': return left + ' until fun closes.' + next;
@@ -28,11 +31,11 @@ export function warning(secondsLeft: number, why: WarnedOf, opened = false, unli
 }
 /** For the strip. It ends as warning() does, so the two agree. */
 export const untilShut = (seconds: number, why: WhyShut): string =>
-  minutes(seconds) + (why === 'laptop-closed' ? ' until the laptop closes' : why === 'ask' || why === 'closed' ? ' until this site closes' : ' until fun closes');
+  leftOf(seconds) + (why === 'laptop-closed' ? ' until the laptop closes' : why === 'ask' || why === 'closed' ? ' until this site closes' : ' until fun closes');
 /** The strip on homework and on searching. The number is there so that a child can plan, and see that it stands still. */
-export const notUsed = (funLeft: number): string => 'Not using fun time' + (funLeft > 0 ? ` (${minutes(funLeft)} left)` : '');
+export const notUsed = (funLeft: number): string => 'Not using fun time' + (funLeft > 0 ? ` (${leftOf(funLeft)} left)` : '');
 /** Something behind this page is paying: a game that is heard, or a film in a little box. */
-export const behind = (left: number, fun: boolean): string => `Something else open is using ${fun ? 'fun' : 'free'} time: ${minutes(left)} left`;
+export const behind = (left: number, fun: boolean): string => `Something else open is using ${fun ? 'fun' : 'free'} time: ${leftOf(left)} left`;
 export const thenFun = ', then it uses fun time';
 /** "16:00", "16:00 tomorrow", "09:00 on Saturday". The time at home, not the laptop's. */
 export function whenAt(instant: string, now: string, timeZone: string): string {

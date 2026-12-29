@@ -28,7 +28,7 @@ export function stopSheet(host: Host, childId: string): Sheet {
         ${well(`Fun stops ${wait === '0' ? 'at once' : 'at ' + clockAt(new Date(from).toISOString(), zone)}${until === last ? ' and stays off for the rest of today.' : ` and may start again at ${clockAt(new Date(until).toISOString(), zone)}.`}`,
           fun && fun.pot.funLeft > 0 && until < Date.parse(fun.shuts) && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
         ${wait === '0' && html`<p class="heads-up">A game that is open can close at once, saved or not. "In 5 min" gives time to save.</p>`}
-        <p class="soft">Homework sites and help stay open. So does a page ${name} ${hasClock(host.child(childId).control) ? `opens again with "${stillWords}"` : 'marks "For school"'}: to shut that one, put its site on the list as Fun, from today. If the laptop is shut or away, fun stops when it next hears from home.</p>`;
+        <p class="soft">Homework sites and help stay open. So does a page ${name} ${hasClock(host.child(childId).control) ? html`opens again with "${stillWords}"` : html`marks "For school"`}: to shut that one, put its site on the list as Fun, from today. If the laptop is shut or away, fun stops when it next hears from home.</p>`;
     },
     main: () => ({ words: `Stop fun ${wait === '0' ? 'now' : 'in ' + minutesOf(Number(wait))}` }),
     tap: (what, value) => { if (what === 'wait') wait = value; else length = value; },

@@ -5,7 +5,7 @@ import { asksToShow } from './my-time.ts';
 import type { View } from './messages.ts';
 import type { State } from './state.ts';
 import { coverFor, mayBeHomework } from './cover-words.ts';
-import { answered, asked, lapsedWords, minutes } from './words.ts';
+import { answered, asked, lapsedWords, leftOf } from './words.ts';
 
 /** What our own page shows. It works this out alone, from what is saved, when our worker does not answer. */
 export function viewOf(state: State, now: number, decide: Decide, url: string | null): View {
@@ -22,7 +22,7 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
   return {
     url, cover: cover ?? (url === null && data.unjoined ? coverFor('not-joined') : null), opens: about && judge.opens(about),
     // Finding out stops with fun, so neither may say more than the hours left.
-    fun: pot?.question ? minutes(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? minutes(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
+    fun: pot?.question ? leftOf(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? leftOf(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
     still: judge.rules?.unlistedAfter !== undefined,
     asks: asksToShow(data, now, zone)
       .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && answered(answer) })),

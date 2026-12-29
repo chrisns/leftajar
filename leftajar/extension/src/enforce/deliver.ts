@@ -8,7 +8,7 @@ import { notOpen } from './network-name.ts';
 import { within } from './small.ts';
 import type { State } from './state.ts';
 import { coverFor } from './cover-words.ts';
-import { behind, minutes, notUsed, thenFun, untilShut, warning } from './words.ts';
+import { behind, leftOf, notUsed, thenFun, untilShut, warning } from './words.ts';
 
 const withTime = (cover: Cover, opens: string | null): Cover => (opens ? { ...cover, opens } : cover);
 export const notOpenPage = (url: string): string => chrome.runtime.getURL(notOpen) + '#' + url;
@@ -25,6 +25,7 @@ export const unlistedToday = (question: Judged['question']): number => {
   return rules && used?.day === playDay(question!.now, rules.timeZone) ? Math.floor((costOf(rules, used) - used.funSeconds) / 60) : 0;
 };
 const offerSeconds = 180;
+const closingSeconds = 600;
 const dearer: Record<Counts, number> = { fun: 2, free: 1, homework: 0, nothing: 0 };
 
 /**
@@ -43,12 +44,17 @@ export function strip(judged: Judged, stop: { seconds: number; why: WhyShut } | 
   const other = charged ? countsAs(charged) : 'nothing';
   const fun = Math.min(funLeft, roomForFun(question));
   if (dearer[other] > dearer[counts]) return { counts: other, time: behind(other === 'fun' ? fun : trustLeft, other === 'fun'), ...rest };
-  if (dearer[counts] === 0) return { counts, time: notUsed(fun), ...rest };
+  // Near bedtime that is what matters, and "1 min left" of fun would be read as the laptop's last minute.
+  if (dearer[counts] === 0) {
+    const night = stopsAt(question); // homework has no deadline of its own in the verdict
+    const seconds = night?.why === 'laptop-closed' ? (Date.parse(night.at) - Date.parse(question.now)) / 1000 : Infinity;
+    return { counts, time: seconds <= closingSeconds ? untilShut(seconds, 'laptop-closed') : notUsed(fun), ...rest };
+  }
   const { unlistedAfter } = question.rules;
   const endless = counts === 'free' && trustLeft <= 0; // the parents chose that such a page stays free
   const left = endless ? Infinity : counts === 'fun' ? funLeft : trustLeft;
   const time = stop !== null && stop.seconds < left - 1 ? untilShut(stop.seconds, stop.why)
-    : endless ? 'Free' : counts === 'fun' ? minutes(funLeft) + ' of fun left' : minutes(trustLeft) + ' free left' + (unlistedAfter === 'uses-fun' && fun > 0 ? thenFun : '');
+    : endless ? 'Free' : counts === 'fun' ? leftOf(funLeft) + ' of fun left' : leftOf(trustLeft) + ' free left' + (unlistedAfter === 'uses-fun' && fun > 0 ? thenFun : '');
   return { counts, time, ...rest };
 }
 const buttonsMatter = (site: Judged['site'], alone: boolean): boolean => site === 'either' || (site === 'play' && alone);
@@ -67,7 +73,7 @@ export function forPage(judge: Judge, tab: { shown: string; url: string; showing
     stop: until === null ? null : {
       inMs, at: until - offsetMs, cover: coverFor(why, [], judged.site, stillAt(judged)),
       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)
-        .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why, false, unlistedToday(judged.question)) })),
+        .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why, false, unlistedToday(judged.question), judged.funLeft <= 0) })),
     },
     strip: tab.showing && !judged.shut ? strip(judged, until === null ? null : { seconds: inMs / 1000, why }, charged) : null,
   };

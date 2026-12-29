@@ -345,9 +345,9 @@ test('a site on no list: free minutes, then fun time, and the button only when i
   await laptop.boot();
   expect(told(tab)?.strip).toEqual({ counts: 'free', time: '2 min free left, then it uses fun time', buttons: [], still: true, claim: null });
   await laptop.pass(150);
-  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: '1 hr of fun left' });
+  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: '59 min of fun left' });
   await laptop.pass(10 * 60);
-  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: '50 min of fun left', buttons: [] });
+  expect(told(tab)?.strip).toMatchObject({ counts: 'fun', time: '49 min of fun left', buttons: [] });
   await laptop.pass(47 * 60);
   expect(told(tab)?.strip).toMatchObject({ counts: 'fun', buttons: ['for-school'], still: true });
   expect(said(tab)).toContain('About 10 min of fun left today. Find a place to stop. 50 min went on sites that are on no list. You can go and ask for that back.');
@@ -441,4 +441,12 @@ test('a whole page is searched for a hidden video only in front, silent, and wit
   plain = [];
   inFront.audible = true;
   expect(await tenMinutes()).toEqual([both, new Set(), { fun: 2400 }]);
+});
+test('fun has gone and free minutes are left: the warning does not call them fun', async () => {
+  const laptop = new Laptop({ rules: [{ ...juniper, trustMinutes: 4, unlistedAfter: 'uses-fun' }], used: leaving(0) });
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.pass(150);
+  expect(said(tab)).toContain('About 3 min until this page closes. Save now.');
+  expect(said(tab).join()).not.toContain('of fun left');
 });

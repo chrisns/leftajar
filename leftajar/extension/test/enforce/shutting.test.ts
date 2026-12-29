@@ -119,6 +119,13 @@ test('fun closes for the night, and homework has no closing time', async () => {
   // Not a game on the parents' list: it may hold a drawing, so it is covered and never left.
   expect(told(tab)).toMatchObject({ cover: { title: 'Fun time has ended', buttons: ['for-school'] }, game: false });
 });
+test('near bedtime the sign on homework says when the laptop closes, not how much fun is left', async () => {
+  const night = { funCloses: '17:05', laptopCloses: '17:08' };
+  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
+  const doc = laptop.chrome.open(homework);
+  await laptop.boot();
+  expect(told(doc)?.strip).toMatchObject({ counts: 'homework', time: '8 min until the laptop closes' });
+});
 test('a warning that no page could show is said at the next look, and once', async () => {
   const night = { funCloses: '17:05', laptopCloses: '17:08' };
   const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: night, other: night } }] });
