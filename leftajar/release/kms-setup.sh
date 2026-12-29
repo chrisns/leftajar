@@ -37,7 +37,6 @@ gh api "repos/$repo/environments/release/deployment-branch-policies" --jq '.bran
 key=projects/$project/locations/$place/keyRings/leftajar/cryptoKeys/signing
 gh variable set GOOGLE_PROJECT --body "$project"
 gh variable set GOOGLE_IDENTITY_PROVIDER --body "projects/$number/locations/global/workloadIdentityPools/leftajar-github/providers/leftajar"
-gh variable set LEFTAJAR_KMS_KEY --body "$key/cryptoKeyVersions/1"
 
 echo "Ready. To copy the key, in release/:"
 echo "  LEFTAJAR_KMS_TOKEN=\$(gcloud auth print-access-token) npm run copy-key-to-kms -- $key projects/$project/locations/$place/keyRings/leftajar/importJobs/$job"

@@ -133,7 +133,8 @@ async function main([command, ...given]: string[]): Promise<void> {
       if (settings.passphraseFrom === undefined) needsAPerson();
       const key = await keyHere(settings)();
       if (extensionIdOf(key) !== settings.extensionId) throw new Error('The signing key does not give the extension ID in settings.json');
-      console.log(`Google has a copy, as ${await importToKms(key, given[0], given[1], token)}`);
+      const name = await importToKms(key, given[0], given[1], token);
+      console.log(`Google has the key, and can sign with it. Now tell GitHub:\n  gh variable set LEFTAJAR_KMS_KEY --body ${name}`);
       return;
     }
     // For .github/workflows/release.yml, which has no history and no names. What it makes is checked again by the release that asked for it.

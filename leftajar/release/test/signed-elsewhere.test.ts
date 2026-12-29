@@ -45,14 +45,23 @@ describe('Google Cloud KMS', () => {
   test('is given the key locked, so that only its import job can open it', async () => {
     const job = generateKeyPairSync('rsa', { modulusLength: 3072 });
     let sent: { wrappedKey: string; algorithm: string } | undefined;
-    const ask = (state: string): typeof fetch => async (_url, init) => {
+    let looks = 0;
+    const ask = (state: string, after = 'ENABLED', held = publicKey): typeof fetch => async (url, init) => {
+      if (String(url).endsWith('/publicKey')) return answer({ pem: held.export({ type: 'spki', format: 'pem' }) });
+      if (String(url).endsWith(name)) { looks += 1; return answer(looks === 1 ? { state: 'PENDING_IMPORT' } : { state: after, importFailureReason: 'made up' }); }
       if (!init?.body) return answer({ state, importMethod: 'RSA_OAEP_3072_SHA256_AES_256', publicKey: { pem: job.publicKey.export({ type: 'spki', format: 'pem' }) } });
       sent = JSON.parse(String(init.body)) as typeof sent;
       return answer({ name });
     };
     await expect(importToKms(privateKey, 'key', 'job', 't', ask('EXPIRED'))).rejects.toThrow('EXPIRED');
     expect(sent).toBeUndefined();
-    expect(await importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE'))).toBe(name);
+    const soon = async (): Promise<void> => undefined;
+    await expect(importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE', 'IMPORT_FAILED'), soon)).rejects.toThrow('made up');
+    looks = 0;
+    await expect(importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE', 'ENABLED', job.publicKey), soon)).rejects.toThrow('not the same key');
+    looks = 0;
+    expect(await importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE'), soon)).toBe(name);
+    expect(looks).toBe(2);
     const wrapped = Buffer.from(sent!.wrappedKey, 'base64');
     const once = privateDecrypt({ key: job.privateKey, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, wrapped.subarray(0, 384));
     const open = createDecipheriv('id-aes256-wrap-pad', once, Buffer.from('a65959a6', 'hex'));

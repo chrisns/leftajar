@@ -8,7 +8,7 @@ Chrome takes an update only if Leftajar's own key signed it, so GitHub cannot si
 
 1. `gcloud auth login`, as the owner of the project.
 2. `bash kms-setup.sh <project id>`. About 6 US cents a month.
-3. Run the `copy-key-to-kms` command that it prints. It locks the key in memory for Google alone, and never writes it down unlocked. The extension's ID stays the same.
+3. Run the `copy-key-to-kms` command that it prints. It locks the key in memory for Google alone, and never writes it down unlocked. The extension's ID stays the same. Then run the `gh variable set` command that it prints.
 4. Put `"signOn": "github"` in `settings.json`, and merge it.
 
 Keep the key file, its passphrase and their offline copy. **An undo is still signed on this computer,** so it works when GitHub or Google does not.
