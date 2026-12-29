@@ -5,7 +5,7 @@
     "child-1",
     "child-2"
   ],
-  "extensionId": "ofkeiennfipdnckpebcdbkpaenmepclm",
-  "signingKey": "~/.config/leftajar/signing.pem",
+  "extensionId": "pepipnkffpjpldfipghmhfbdanhlomlk",
+  "signingKey": "~/.config/leftajar/signing-2.pem",
   "neverShip": "~/.config/leftajar/never-ship.txt"
 }

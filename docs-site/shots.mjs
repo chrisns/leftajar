@@ -2,6 +2,8 @@
 // A picture nobody has taken yet has `needed` (what it must show) in place of `file`. It is drawn as an empty frame and listed on shots.html.
 // To fill one in: put the picture in images/, then swap `needed` for `file`, `alt` and `at`.
 const vm28 = 'ChromeOS test machine, 28 December 2026';
+const real = 'Real Chromebook, 29 December 2026';
+const desk = 'Admin console, 29 December 2026';
 const vm22 = 'ChromeOS test machine, 22 December 2026';
 const page = 'The real page, with a pretend family';
 const tried = 'The real page, fed by the test machine, 28 December 2026';
@@ -49,25 +51,25 @@ export const shots = {
   aUnits: { needed: '**Directory > Organizational units**, with `Leftajar` open and `Trial`, `Child 1` and `Child 2` inside it.', where: 'Admin console' },
   aUser: { needed: '**Add new user**, with **Manage user’s password, organizational unit, and profile photo** open and `Trial` chosen.', where: 'Admin console' },
   aUserLicence: { needed: 'The pretend child’s **Licenses**, showing only Cloud Identity Free.', where: 'Admin console' },
-  aExtAdd: { needed: '**Add Chrome app or extension by ID**, with **From a custom URL** chosen.', where: 'Admin console' },
-  aExtPanel: { needed: 'The panel on the right for Leftajar: **Installation policy**, **Deployment settings** and **Policy for extensions**, all filled in.', where: 'Admin console' },
-  aBlockAll: { needed: '**Allow/block mode** on the unit `Leftajar`, with **Block all apps, admin manages allowlist** chosen.', where: 'Admin console' },
-  aSettings: { needed: '**Devices > Chrome > Settings** on `Leftajar`, with one setting found by name and saved.', where: 'Admin console' },
-  aUrls: { needed: '**URL blocking**, with the blocked list and the help sites filled in.', where: 'Admin console' },
+  aExtAdd: { file: 'console-add-by-id.webp', at: desk, alt: 'A box called Add the Chrome app or extension by ID. The extension ID is typed in, From a custom URL is chosen, and the URL is still empty.', caption: '**From a custom URL** is chosen, so a box for the address appears. The trial update address goes there.' },
+  aExtPanel: { file: 'console-panel.webp', at: desk, alt: 'The lower part of Leftajar’s panel: Policy for extensions, with the serverUrl text, then Deployment settings, with the Installation URL. Update URL says Installation URL, see above.', caption: 'The lower part of the panel. The grey bars hide a real address. **Update URL** starts on the other choice: change it to **Installation URL (see above)**.' },
+  aBlockAll: { file: 'console-block-all.webp', at: desk, alt: 'A box called Edit Allow/block mode setting. Play Store and Chrome Web Store both say Block all apps, admin manages allowlist.', caption: 'Both stores set to **Block all apps, admin manages allowlist**.' },
+  aSettings: { file: 'console-setting.webp', at: desk, alt: 'The setting Incognito mode, with the unit Leftajar chosen on the left. It says Locally applied, Disallow Incognito mode, and Update saved.', caption: 'One setting, saved on `Leftajar`. **Locally applied** means that it was set here. Look at the unit on the left before every save.' },
+  aUrls: { file: 'console-urls.webp', at: desk, alt: 'URL blocking, just saved. Two boxes, Blocked URLs and Blocked URL exceptions, each showing the last line typed.', caption: '**URL blocking**, just saved. Each box shows one line at a time and scrolls: here, the last of the blocked pages and the last of the help sites.' },
   aInherit: { needed: 'The same settings seen from `Trial`, each saying **Inherited**.', where: 'Admin console' },
-  aRemove: { needed: 'The Leftajar row with **Block, uninstall from Chrome** chosen.', where: 'Admin console' },
-  aPassword: { needed: '**Directory > Users**, the child, with **Reset password**, **Suspend** and **Security > Sign-in cookies**.', where: 'Admin console' },
+  aRemove: { file: 'console-remove.webp', at: desk, alt: 'The list of installation policies for the Leftajar row. The last one is Block, uninstall from Chrome.', caption: 'The list under **Installation policy**. **Block, uninstall from Chrome** is the last one.' },
+  aPassword: { file: 'console-user.webp', at: desk, alt: 'The pretend child’s page in the console, with a list that includes Reset password and Suspend user.', caption: 'The list on the left of the child’s page: **Reset password** and **Suspend user**. The **Security** tab, for sign-in cookies, is beside it and not shown. Do not press **Delete user**.' },
   cOwner: { needed: 'The box that the small arrow by a name opens, with **(owner)** in it. Hide the address.', where: 'Real Chromebook' },
-  cStorage: { needed: '**Settings > System preferences > Storage management**.', where: 'Real Chromebook' },
-  cUpdate: { needed: '**Settings > About ChromeOS**, with the version and **Check for updates**.', where: 'Real Chromebook' },
+  cStorage: { file: 'storage.webp', at: real, alt: 'Storage management: 62.2 GB in use and 65.8 GB available.', caption: '**Storage management**. **Available** is the number to look at.' },
+  cUpdate: { file: 'about-chromeos.webp', at: real, alt: 'About ChromeOS, with version 158.0.8127.135 and a button, Check for updates.', caption: '**About ChromeOS**, with the version and **Check for updates**.' },
   cPeople: { needed: '**Manage other people**, with guest browsing off and **Limit who can sign in** on. Hide the names.', where: 'Real Chromebook' },
-  cParentCode: { needed: 'The **Enter parent code** box, empty.', where: 'Real Chromebook owned by a Family Link child' },
+  cParentCode: { file: 'parent-code.webp', at: real, alt: 'A box: Enter parental code. To add a person, enter your Family Link parental access code. Six empty places.', caption: 'The laptop belongs to a Family Link child, so it asks for a parent’s code first.' },
   cFamilyLink: { needed: 'Family Link, on the parent’s phone, at **Parent access code**. Hide the six digits.', where: 'Parent’s phone' },
-  cSetup: { needed: '**Choose your setup**, with **For work** chosen.', where: 'Real Chromebook' },
-  cGoogle: { needed: 'Google’s sign-in page, before anything is typed.', where: 'Real Chromebook' },
+  cSetup: { file: 'choose-setup.webp', at: real, alt: 'Choose your setup, with For work chosen. For a child is above it.', caption: '**For work** is below the others: scroll down to it.' },
+  cGoogle: { file: 'google-sign-in.webp', at: real, alt: 'Google’s page, Sign in to your Chromebook, with an empty box for an email address.', caption: 'Google’s sign-in page. Type the pretend child’s whole address.' },
   cManaged: { needed: 'The message that the account is managed.', where: 'Real Chromebook' },
-  cExtSettings: { needed: '`chrome://policy` with **Show more** pressed on `ExtensionSettings`, so that `override_update_url` can be read.', where: 'Real Chromebook' },
-  cBlocked: { needed: '`chrome://net-export`, refused.', where: 'Real Chromebook' },
+  cExtSettings: { file: 'policy-extension-settings.webp', at: real, alt: 'chrome://policy filtered to extensionsettings. The end of the value says override_update_url true and toolbar_pin force_pinned.', caption: 'The end of `ExtensionSettings`, after **Show more**: `override_update_url` is `true`, and `toolbar_pin` is `force_pinned`.' },
+  cBlocked: { file: 'net-export-blocked.webp', at: real, alt: 'chrome://net-export says: This page is blocked. Your organisation doesn’t allow you to view this site.', caption: '`chrome://net-export`, refused.' },
   cPin: { needed: '**Settings > Privacy and security > Lock screen and sign-in**, with the PIN box.', where: 'Real Chromebook' },
   cPolicyRemoved: { needed: 'The box that asks twice before **Remove account**. Stop there, and press the arrow to close it.', where: 'Real Chromebook' },
 };
