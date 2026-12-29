@@ -1,7 +1,8 @@
-import { ApiError, createClient, PairingCode, tidyCode, type GapReason } from '@leftajar/contract';
+import { ApiError, callService, createClient, PairingCode, tidyCode, type GapReason } from '@leftajar/contract';
 import { managedSettings, tidyOrigin } from './address.ts';
+import { noteTell, refileCalls, sendCalls, watchCalls } from './calls.ts';
 import { addGap, explain, shelveGaps, signOfLife } from './gaps.ts';
-import type { JoinMessage, JoinReply } from './messages.ts';
+import type { JoinMessage, JoinReply, TellMessage, TellReply } from './messages.ts';
 import { takeMinute, type Outcome } from './minute.ts';
 import { pageChanged, pageMoved, tabGone, tabTurned } from './page.ts';
 import { clockOffset, heartbeat, sendWaiting, type Link } from './send.ts';
@@ -63,6 +64,18 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
   /** In turn: two events can come at once, and each change to what we remember starts from the last. */
   let ordering = Promise.resolve();
   const inTurn = (job: () => Promise<void>): Promise<void> => (ordering = ordering.then(job, job));
+
+  /** In turn as well: a page that opens during a minute must not start the same call twice. */
+  let watching = Promise.resolve();
+  const watchTheCalls = (worker: Worker): Promise<void> => {
+    const job = (): Promise<void> => watchCalls(worker).catch((error: unknown) => { worker.problem('Looking for calls: ' + words(error)); });
+    return (watching = watching.then(job));
+  };
+  /** A call has just opened. Home is told now and not at the end of the minute. */
+  async function callOpened(worker: Worker): Promise<void> {
+    await watchTheCalls(worker);
+    await sendCalls(worker).catch(() => undefined); // the next minute tries again
+  }
 
   /** Nothing fails unseen: a job that throws leaves a note for a grown-up. */
   const run = (what: string, job: (worker: Worker) => Promise<void>): void => {
@@ -173,14 +186,20 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
       } finally { if (current()) { picturing = null; silent = 0; } }
     }
     await sign(state);
+    await watchTheCalls(worker);
     try {
+      const rules = JSON.stringify(state.data.callRules);
       const newest = await heartbeat(worker);
+      if (JSON.stringify(state.data.callRules) !== rules) await watchTheCalls(worker);
       await dropOld(worker); // we may only now know the date, and what waited too long is not sent
       await askForUpdate(newest, deps.now(), worker.problem);
+      // By itself: slow or failing, it must never hold up the pictures.
+      const calls = sendCalls(worker).catch(() => undefined);
       if (!sending) {
         sending = true;
         try { await within(sendWaiting(worker), sendingMs); } finally { sending = false; }
       }
+      await calls;
     } catch (error) {
       // Being offline is ordinary and would fill the notes. Anything else is worth one.
       const offline = error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError');
@@ -313,9 +332,10 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
       const offset = reply.serverTime ? clockOffset(reply.serverTime, asked, deps.now()) : null;
       if (offset !== null) d.homeOffsetMs = d.clockOffsetMs = Math.abs(offset) > 2000 ? Math.round(offset) : 0;
       Object.assign(d, { jumps: [], doubts: [] });
+      if (!samePlace) refileCalls(d, reply.deviceId, old?.childId !== undefined && old.childId === reply.childId);
       if (!samePlace) Object.assign(d, { lastMinute: null, openGap: null, gapsToShelve: [] });
     });
-    if (!samePlace) await remember({ minute: null });
+    if (!samePlace) await remember({ minute: null, callTabs: {} });
     // A different place may mean a different child. What the last one did is never sent as this one's: it goes by place.
     // Our server gives the same laptop and child the same place every time, even when rebuilt (placeOf), so refile is only
     // for one that does not.
@@ -329,6 +349,14 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     await sign(state);
     run('First minute', everyMinute);
     if (state.stuck) throw new Error('This laptop has joined and is taking pictures, but Chrome could not save that. Free some space, restart it, and see if it still knows.');
+  }
+
+  /** "Something on a call upset me". Saved first, then sent. The page says which of the two has happened, and only that. */
+  async function tellHome(worker: Worker): Promise<TellReply> {
+    await noteTell(worker);
+    await within(sendCalls(worker), 15_000).catch(() => undefined);
+    const { stuck, data } = worker.state;
+    return data.tells.length === 0 ? { ok: true, reached: 'home' } : stuck ? { ok: false } : { ok: true, reached: 'waiting' };
   }
 
   async function windowUsed(id: number): Promise<void> {
@@ -356,16 +384,22 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
   chrome.idle.onStateChanged.addListener((now) => { if (now !== 'active') run('Quiet', restartIfQuiet); });
   chrome.action.onClicked.addListener(() => { run('Opening', openOurPage); });
   chrome.windows.onFocusChanged.addListener((id) => { run('Window', () => inTurn(() => windowUsed(id))); });
-  chrome.webNavigation.onCommitted.addListener(({ tabId, frameId, url }) => { if (frameId === 0) pageChanged(tabId, deps.now(), url); });
+  const mayBeCall = (url: string): void => { if (callService(url)?.joining) run('Call', callOpened); };
+  chrome.webNavigation.onCommitted.addListener(({ tabId, frameId, url }) => { if (frameId !== 0) return; pageChanged(tabId, deps.now(), url); mayBeCall(url); });
   for (const moved of [chrome.webNavigation.onHistoryStateUpdated, chrome.webNavigation.onReferenceFragmentUpdated]) {
-    moved.addListener(({ tabId, frameId, url }) => { if (frameId === 0) pageMoved(tabId, deps.now(), url); });
+    moved.addListener(({ tabId, frameId, url }) => { if (frameId !== 0) return; pageMoved(tabId, deps.now(), url); mayBeCall(url); });
   }
   chrome.tabs.onRemoved.addListener(tabGone);
   chrome.tabs.onActivated.addListener(({ tabId, windowId }) => { tabTurned(windowId); run('Sign', ({ state }) => showTab(tabId, deps.now(), ours(state.data), state)); });
   chrome.tabs.onUpdated.addListener((tabId, change) => { if (change.status || change.url) run('Sign', ({ state }) => showTab(tabId, deps.now(), ours(state.data), state)); });
-  chrome.runtime.onMessage.addListener((message: JoinMessage, sender, reply: (answer: JoinReply) => void) => {
+  chrome.runtime.onMessage.addListener((message: JoinMessage | TellMessage, sender, reply: (answer: JoinReply | TellReply) => void) => {
     // Only our own pages. A page on the web has no way in, and no script of ours in a web page sends anything.
-    if (sender.id !== chrome.runtime.id || !sender.url?.startsWith(chrome.runtime.getURL('')) || message.kind !== 'join') return false;
+    if (sender.id !== chrome.runtime.id || !sender.url?.startsWith(chrome.runtime.getURL(''))) return false;
+    if (message.kind === 'tell') {
+      ready.then(tellHome).then(reply, () => { reply({ ok: false }); });
+      return true;
+    }
+    if (message.kind !== 'join') return false;
     ready.then((worker) => join(worker, message)).then(() => { reply({ ok: true }); }, (error: unknown) => { reply({ ok: false, message: plain(error) }); });
     return true;
   });

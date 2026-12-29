@@ -2,7 +2,7 @@ import type * as z from 'zod';
 
 /** Tried at every string and number. Those a schema takes are used, so one that is made looser is found out. Two moments, because a gap must end after it starts. */
 const strings = [
-  '2026-12-08T17:00:00Z', '2026-12-08T17:05:00Z', '2026-12-08', '0.1.0', 'castles_1-A', 'https://docs.example/document/d/castles/edit',
+  '2026-12-08T17:00:00Z', '2026-12-08T17:05:00Z', '2026-12-08', '0.1.0', 'castles_1-A', '16:00', '18:00', 'https://docs.example/document/d/castles/edit',
   '', ' ', 'two words', 'Zoë 🏰', 'x'.repeat(31), 'x'.repeat(32), 'x'.repeat(64), 'x'.repeat(65), 'x'.repeat(300), 'x'.repeat(301),
   '2026-12-08T17:00:00+01:00', '2026-12-08T17:00', '0', '1.2.3.4', '1.2.3.4.5', '70000', '1.0-beta', 'data:text/plain,x', 'https://docs.example/find?q=castles',
 ];
@@ -24,6 +24,7 @@ export function everyShape(schema: z.ZodType): unknown[] {
       case 'literal': return [...def.values];
       case 'enum': return Object.values(def.entries);
       case 'nullable': return [...inside(def.innerType), null];
+      case 'catch': return inside(def.innerType);
       case 'optional': return [...inside(def.innerType), undefined];
       case 'union': return def.options.flatMap(inside);
       case 'array': {

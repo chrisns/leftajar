@@ -3,7 +3,6 @@
 // The set-up, the shots and the audit are browser.ts's.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
-import { findInDay, suggestedWords } from '@leftajar/find';
 import { chromium, type Page } from 'playwright';
 import { buildPage, buildPages } from '../scripts/build.ts';
 import { funLeft, pretendHousehold, today, type Pretend } from './control-household.ts';
@@ -495,63 +494,7 @@ await check('the child\'s page before any limits is 0.1\'s', { child: true, befo
   assert.equal(await page.getByText('Ask for more time').count(), 0);
 });
 await check('the child\'s page on a small screen', { child: true, size: small }, async (page) => { await page.getByRole('region', { name: 'My time' }).waitFor(); await shot(page, 'child-small', true); await audit(page); });
-/** What the real find/ says of Juniper's pretend day, with an unkind comment on the document. */
-function withMessages(home: Pretend): void {
-  const laptops = home.days['juniper']![today]!;
-  const inDoc = laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured && w.page.title.startsWith('Rivers') ? [w.picture.id] : []));
-  const posted = (author: string, text: string) => ({ kind: 'comment' as const, author, timeShown: '3:58 PM Today', text });
-  const child = home.kids['juniper']!;
-  child.found = findInDay({
-    day: { childName: 'Juniper', localDate: today, today, days: [today], timeZone: 'Europe/London', keptDays: 7, laptops }, claims: child.claims, answers: [], flags: [], rules: child.rules[0]!, before: null,
-    pages: inDoc.slice(1).map((pictureId) => ({ pictureId, comments: { state: 'read', cutShort: false, messages: [posted('Linden Example', 'your part is rubbish, go away'), posted('Nell Example', '<b>that is not kind</b>')] }, chat: { state: 'shut' } })),
-    pictures: new Map(), reading: true, words: { marked: ['go away'], topics: [] },
-  });
-}
-for (const childs of [false, true]) await check(childs ? 'the child is shown the same messages and rows' : 'messages come first, whole and with who wrote them, and what was not read is said', { child: childs, before: (h) => { withMessages(h); } }, async (page, home) => {
-  const look = page.getByRole('region', { name: 'To look at' });
-  await look.getByText('your part is rubbish, go away', { exact: true }).waitFor();
-  assert.match(await look.locator('li').first().innerText(), /^Messages[^]*2 messages on “Rivers project”/);
-  await look.getByText('<b>that is not kind</b>', { exact: true }).waitFor(); // as text
-  await look.getByText("On the family's list: go away").waitFor();
-  await look.getByText(/Not read in 1 picture, so there may be more/).waitFor();
-  await look.getByText(/pictures not read yet/).waitFor();
-  assert.equal(await look.locator('[data-kind=the-rest]').count(), 0);
-  await shot(page, childs ? 'child-messages' : 'messages', true);
-  await audit(page);
-  if (await look.getByRole('button', { name: /more page/ }).count() > 0) { await look.getByRole('button', { name: /more page/ }).click(); await look.locator('[data-kind=the-rest]').first().waitFor(); }
-  await look.getByRole('button', { name: /See the picture from/ }).first().click();
-  await page.locator('dialog.viewer[open], dialog[open]').getByText('Rivers project - Google Docs').first().waitFor();
-  assert.deepEqual(home.said.filter((s) => s.name === 'saveWords' || s.name === 'search'), []);
-});
 await check('search is not offered until it is turned on', {}, async (page) => { assert.equal(await page.getByRole('button', { name: /^Search/ }).count(), 0); });
-await check('a parent searches, is told the child will see it, and it is there', { before: (h) => { h.maySearch = true; } }, async (page, home) => {
-  await button(page, "Search Juniper's days").click();
-  await sheet(page).getByText('Juniper will see that you looked, and for what.').waitFor();
-  assert.ok(await sheet(page).getByRole('button', { name: 'Search', exact: true }).isDisabled());
-  await sheet(page).getByLabel('Look for').fill('moat');
-  await sheet(page).getByRole('button', { name: 'Search', exact: true }).click();
-  await sheet(page).getByText('Linden Example: moat').waitFor();
-  await sheet(page).getByText('3 pictures not read, so it may still be there.').waitFor();
-  await shot(page, 'search');
-  await audit(page);
-  await sheet(page).getByRole('button', { name: 'Close' }).click();
-  await page.getByText(/Alex searched for “moat” at/).waitFor();
-  assert.deepEqual(said(home, 'search'), [{ childId: 'juniper', words: 'moat' }]);
-});
-await check('the family\'s words: start from the list, add one, take one off', {}, async (page, home) => {
-  await button(page, 'See and change the words').click();
-  await sheet(page).getByRole('button', { name: /Start with our list/ }).click();
-  await sheet(page).getByRole('button', { name: 'Remove stupid' }).waitFor();
-  await sheet(page).getByLabel('A word, or a few').fill('smelly socks');
-  await sheet(page).getByRole('button', { name: 'Add', exact: true }).click();
-  await sheet(page).getByRole('button', { name: 'Remove smelly socks' }).waitFor();
-  await sheet(page).getByRole('button', { name: 'Remove stupid' }).click();
-  await sheet(page).getByRole('button', { name: 'Remove stupid' }).waitFor({ state: 'detached' });
-  await shot(page, 'words');
-  await audit(page);
-  const last = said(home, 'saveWords').at(-1) as { marked: string[] };
-  assert.ok(last.marked.includes('smelly socks') && !last.marked.includes('stupid') && last.marked.length === suggestedWords.length);
-});
 await browser.close();
 console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');
 process.exit(failures === 0 ? 0 : 1);

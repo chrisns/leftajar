@@ -16,7 +16,6 @@ import { buildExtension } from '@leftajar/extension/build';
 import { cloudgamePage, openSites, pressOurs, reads } from '@leftajar/extension/made-up';
 import { join, pause, until, worker } from '@leftajar/extension/rig';
 import { chromium, type BrowserContext, type Page } from 'playwright';
-import { docsPages } from '../../find/test/docs-pages.ts';
 import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
@@ -37,7 +36,7 @@ async function step(what: string, job: () => unknown): Promise<void> {
 
 const [cloudgame, doc, story, volcano, childline] = ['https://cloudgame.example/game/race', 'https://docs.google.com/document/d/rivers/edit', 'https://stories.example/mine', 'https://volcanoes.example/inside', 'https://www.childline.org.uk/'];
 const typing = '<h2>My work</h2><textarea id=t rows=5 cols=60></textarea>';
-const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : host === 'docs.google.com' ? docsPages['comments']! + typing
+const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : host === 'docs.google.com' ? '<h1>Rivers project</h1><p>The river starts in the hills and runs to the sea.</p>' + typing
   : host === 'volcanoes.example' ? '<h1>Inside a volcano</h1><p>Magma gathers under the ground until the pressure is too great.</p>' : typing));
 
 console.log('Building the servers, the pages and the extension');

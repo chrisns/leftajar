@@ -236,6 +236,51 @@ await check('the child is told what is kept, and nothing alarming about what is 
   await audit(page);
   await shot(page, 'child-kept', true);
 });
+const withCalls = (home: Pretend): void => {
+  const [juniper, rowan] = home.overview.children;
+  Object.assign(juniper!, { callRules: null, calls: [{ callId: 'c1', service: 'Google Meet', from: '2026-12-22T16:02:00Z', to: '2026-12-22T16:30:00Z', seen: null }], tells: [{ tellId: 't1', at: '2026-12-22T16:31:00Z', seen: null }] });
+  Object.assign(rowan!, { callRules: { allowed: ['meet'], weekdays: { from: '16:00', to: '18:00' }, weekend: 'none' } });
+};
+await check('a call and a child who spoke up, seen and put away, and calls limited', { size: small, before: withCalls }, async (page, home) => {
+  await page.getByText('Juniper says something on a call upset them').waitFor();
+  await page.getByText('Google Meet, opened 40 min ago').waitFor();
+  await audit(page);
+  await shot(page, 'calls-news');
+  await button(page, 'I have seen this').click();
+  await page.getByText('Juniper says something on a call upset them').waitFor({ state: 'hidden' });
+  await button(page, 'Seen').click();
+  await page.getByText('Google Meet, opened 40 min ago').waitFor({ state: 'hidden' });
+  await button(page, 'Change calls').first().click();
+  const form = page.getByRole('dialog');
+  await form.getByLabel('Zoom').uncheck();
+  const weekdays = form.getByRole('group', { name: 'Monday to Friday' });
+  await weekdays.getByLabel('When').selectOption('between');
+  await weekdays.getByLabel('To').fill('15:00');
+  await shot(page, 'calls-form');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await form.getByText('Those times will not do.').waitFor();
+  await weekdays.getByLabel('To').fill('18:30');
+  await form.getByRole('button', { name: 'Save' }).click();
+  await form.getByRole('heading', { name: 'Saved' }).waitFor();
+  assert.deepEqual(home.overview.children[0]!.callRules, { allowed: ['meet', 'teams', 'other'], weekdays: { from: '16:00', to: '18:30' }, weekend: 'any' });
+  await form.getByRole('button', { name: 'Done' }).click();
+  await page.getByText('Monday to Friday: 16:00 to 18:30.').waitFor();
+});
+await check('a child says a call upset them: asked once, told what happens, and never asked what it was', { child: true, size: small, expect: /practice: not saved/ }, async (page) => {
+  await button(page, 'Something on a call upset me').click();
+  await button(page, 'Not now').click();
+  await button(page, 'Something on a call upset me').click();
+  await audit(page);
+  await shot(page, 'child-tell');
+  await button(page, 'Yes, tell them').click();
+  await page.getByText('That did not work.').waitFor();
+  await page.evaluate(() => { (window as { practiceTell?: string }).practiceTell = 'waiting'; });
+  await button(page, 'Try again').click();
+  await page.getByText('your grown-ups cannot see it yet').waitFor();
+  assert.equal(await page.locator('main input, main textarea').count(), 0);
+  await audit(page);
+  await shot(page, 'child-tell-waiting');
+});
 await check('both children on the first screen, then the whole day', {}, async (page) => {
   for (const child of ['Juniper', 'Rowan']) {
     const box = await page.getByRole('region', { name: child + ' now' }).boundingBox();
@@ -409,7 +454,7 @@ await check('stepping into a gap keeps the slider and the focus', {}, async (pag
   await button(page, /^16:08, Inside a volcano/).click();
   const slider = await viewer(page).getByRole('slider').elementHandle();
   await button(page, 'Earlier').click(); // 16:07, a gap
-  await viewer(page).getByText(/Nobody is told which it was/).waitFor();
+  await viewer(page).getByText(/A gap never says which it was/).waitFor();
   assert.ok(await slider!.evaluate((s) => s.isConnected), 'the slider was replaced');
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Earlier');
 });
@@ -489,7 +534,7 @@ await check('a picture on a desktop and on a phone turned sideways', { size: des
 });
 await check('a gap says the same thing for every page left out', {}, async (page) => {
   await button(page, '16:07, Not pictured').click();
-  await viewer(page).getByText(/Nobody is told which it was/).waitFor();
+  await viewer(page).getByText(/A gap never says which it was/).waitFor();
   await audit(page);
   await shot(page, 'gap-phone');
   await button(page, 'Close').click();
@@ -502,7 +547,7 @@ await check('a drag goes on across gaps, and the keyboard is still there', {}, a
   const slider = viewer(page).getByRole('slider');
   const same = await slider.elementHandle();
   await button(page, 'Earlier').click(); // 16:07, a gap
-  await viewer(page).getByText(/Nobody is told which it was/).waitFor();
+  await viewer(page).getByText(/A gap never says which it was/).waitFor();
   assert.ok(await same!.evaluate((s) => s.isConnected), 'the slider was replaced');
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Earlier');
   await page.keyboard.press('ArrowRight');
@@ -525,7 +570,7 @@ await check('the arrow keys go on when the button that was pressed has gone', {}
   await button(page, 'Make it bigger').click();
   await button(page, 'Fit the screen').click(); // the keyboard is on the picture, and a gap has none
   await page.keyboard.press('ArrowLeft');
-  await viewer(page).getByText(/Nobody is told which it was/).waitFor();
+  await viewer(page).getByText(/A gap never says which it was/).waitFor();
   await page.keyboard.press('ArrowRight');
   await viewer(page).locator('header').getByText('16:08').waitFor();
   await viewer(page).getByRole('slider').fill('1');

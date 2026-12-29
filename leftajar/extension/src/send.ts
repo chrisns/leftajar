@@ -18,13 +18,13 @@ export const blindAfter = 30;
 export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter || data.blindMinutes >= blindAfter;
 
 /** null when not joined. */
-async function caller({ state, fetch }: Link): Promise<{ call: Call; deviceId: string } | null> {
+export async function caller({ state, fetch }: Link): Promise<{ call: Call; deviceId: string } | null> {
   const to = await connection(state.data);
   if (to) await state.change((d) => { d.lastOrigin = to.origin; });
   return to && state.data.joined ? { call: createClient({ ...to, fetch }), deviceId: state.data.joined.deviceId } : null;
 }
 /** Notes whether the server still knows us, whichever call finds out. */
-async function noting<T>({ state }: Link, job: Promise<T>): Promise<T> {
+export async function noting<T>({ state }: Link, job: Promise<T>): Promise<T> {
   try {
     const answer = await job;
     await state.change((d) => { d.refused = false; });
@@ -54,7 +54,7 @@ export async function heartbeat(link: Link): Promise<string | null> {
   const began = now();
   const reply = await noting(link, to.call('heartbeat', {
     sentAt: stamp(began), version: chrome.runtime.getManifest().version, waiting, picturesFailing: failing(state),
-    chrome: /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1],
+    watchesCalls: true, chrome: /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1],
   }, AbortSignal.timeout(20_000)));
   const offset = clockOffset(reply.serverTime, began, now());
   if (offset === null) throw new DOMException('Home answered, but too long ago', 'TimeoutError'); // as if it had not. The next minute asks again
@@ -64,6 +64,7 @@ export async function heartbeat(link: Link): Promise<string | null> {
     Object.assign(d, { homeOffsetMs: d.clockOffsetMs, jumps: [], doubts: [] });
     d.keptDays = reply.keptDays;
     if (reply.timeZone) d.timeZone = reply.timeZone;
+    if (reply.callRules !== undefined) d.callRules = reply.callRules;
   });
   await answered(true);
   await remember({ heardHome: true }).catch(() => undefined);
@@ -100,7 +101,7 @@ export async function sendWaiting(link: Link): Promise<void> {
   } finally { clearInterval(awake); }
 }
 /** Nothing else would get through now either: no connection, too much for home today, or home does not know us. */
-const homeIsOut = (error: unknown): boolean => error instanceof TypeError || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'));
+export const homeIsOut = (error: unknown): boolean => error instanceof TypeError || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'));
 
 async function sendMinutes(link: Link, to: { call: Call; deviceId: string }, stopAt: number, neverWas: (time: string) => boolean): Promise<void> {
   const { shelf, now, problem } = link;

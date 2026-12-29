@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+import { callSites, createClient, DayView, mayPicture, type DayView as Day, type ShownGap } from '@leftajar/contract';
 import { dateBar, drawDay, drawKey } from '../src/day.ts';
 import { home as drawHome, laptopLine } from '../src/parent-page.ts';
 import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
@@ -114,9 +114,9 @@ test('the words are true of what a Chromebook really does', () => {
   // Seen on ChromeOS: Files and Settings come to us as Chrome windows, so with one in front this is not what is said.
   expect(gapWords('other-app').long).not.toMatch(/Files|Settings/);
   expect(gapWords('no-room').long).toMatch(/too long|no room/);
-  expect(gapWords('not-pictured').long).toMatch(/Meet and Teams calls/);
-  // Read as text, so that the words cannot say one thing while the rule does another.
-  expect(readFileSync(new URL('../src/words.ts', import.meta.url), 'utf8')).toContain('Zoom calls are in the pictures too');
+  expect(gapWords('not-pictured').long).toMatch(/video calls/);
+  // The words cannot say one thing while the rule does another.
+  for (const site of callSites) expect(mayPicture(`https://${site}/`, []), site).toBe(false);
   const told = notice(7).join(' ');
   expect(told).toMatch(/most searches naming a help service/i); // Not all: what is typed inside a chat cannot be told.
   expect(told).toMatch(/other searches/i);

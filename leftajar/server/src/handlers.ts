@@ -1,5 +1,6 @@
 import { statfs } from 'node:fs/promises';
 import { ApiError, localDate, type AddedHandlers, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
+import { callRulesOf, callsUnseen, saveCallRules, saveCalls, saveTell, sawCalls, tellsUnseen } from './calls.ts';
 import { iso, recordLook, type Core } from './core.ts';
 import { dayView } from './day-view.ts';
 import { get } from './db.ts';
@@ -18,10 +19,12 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
 
     async heartbeat(beat, { caller }) {
       heardFrom(core, caller, beat);
-      return { serverTime: iso(core.now()), newestVersion: await newestVersion(caller.childId), keptDays: core.household.keptDays, timeZone: core.household.timeZone };
+      return { serverTime: iso(core.now()), newestVersion: await newestVersion(caller.childId), keptDays: core.household.keptDays, timeZone: core.household.timeZone, callRules: callRulesOf(core, caller.childId) };
     },
     async sendMinute(minute, { caller, request }) { await saveMinute(core, caller, minute, new URL(request.url).origin); return {}; },
     async sendGaps({ gaps }, { caller }) { saveGaps(core, caller, gaps); return {}; },
+    async sendCalls({ calls }, { caller }) { saveCalls(core, caller, calls); return {}; },
+    async tell(tell, { caller }) { saveTell(core, caller, tell); return {}; },
     async myDay({ localDate }, { caller }) {
       return dayView(core, caller.childId, localDate); // Nothing is written down: see recordLook.
     },
@@ -29,7 +32,7 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
     overview: async () => ({
       serverTime: iso(core.now()), newestVersion: await newestVersion(null),
       children: await Promise.all(core.household.children.map(async ({ childId, name }) =>
-        ({ childId, name, newestVersion: await newestVersion(childId), laptops: laptopViews(core, childId) }))),
+        ({ childId, name, newestVersion: await newestVersion(childId), laptops: laptopViews(core, childId), calls: callsUnseen(core, childId), tells: tellsUnseen(core, childId), callRules: callRulesOf(core, childId) }))),
       ...locksForParents(core),
       homeNearlyFull: await nearlyFull(core),
     }),
@@ -47,6 +50,8 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
     lockPictures: async ({ pictureIds }, { caller }) => lockPictures(core, caller, pictureIds),
     lockOthers: async (input, { caller }) => lockOthers(core, caller, input),
     async pictureAgain(input, { caller }) { pictureAgain(core, caller, input); return {}; },
+    async saveCallRules(input, { caller }) { childNamed(core, input.childId); saveCallRules(core, caller, input); return {}; },
+    async sawCalls(input, { caller }) { childNamed(core, input.childId); sawCalls(core, caller, input); return {}; },
     async signOut(_, { request, replyHeaders }) { signIn.end(request, replyHeaders); return {}; },
   };
 }

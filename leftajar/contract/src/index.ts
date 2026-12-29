@@ -1,6 +1,7 @@
 export * from './primitives.ts';
 export * from './version.ts';
 export * from './address.ts';
+export * from './calls.ts';
 export * from './private.ts';
 export * from './laptop.ts';
 export * from './times.ts';

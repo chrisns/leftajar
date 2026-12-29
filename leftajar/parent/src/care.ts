@@ -1,4 +1,5 @@
-import { ApiError, type Call, type DayView, type Kept, type Output } from '@leftajar/contract';
+import { ApiError, CallRules, type Call, type DayView, type Kept, type Output, type Overview } from '@leftajar/contract';
+import { readRules, rulesForm } from './calls.ts';
 import { html, show, type Html } from './html.ts';
 import { clock, longDate } from './times.ts';
 import { count } from './words.ts';
@@ -74,7 +75,7 @@ export function createCare(root: HTMLElement, { call, signal, hide, refresh, sig
       onSend(mine, async (typed) => {
         const kept = await call('keepPicture', { keepId, pictureId, note: String(typed.get('note')).trim() || null, reviewOn: String(typed.get('reviewOn')) }, signal);
         return html`<h2>${count(kept.pictures, 'picture')} kept</h2>${Date.parse(kept.from) > Date.parse(at) - 10 * 60_000 && html`<p>Any from before ${clock(kept.from, day.timeZone)} had already been deleted.</p>`}<p>Look again by ${longDate(kept.reviewOn)}. If nobody does, they are deleted on ${longDate(kept.goesOn)}.</p><p>Tell ${day.childName} yourself, before they find it on their page.</p>${done}`;
-      }, (code) => (code === 'not-found' ? 'That picture has already been deleted, so nothing was kept. It cannot be brought back.' : code === 'conflict' ? 'That one is kept already. Look under "Kept for longer".'
+      }, (code) => (code === 'not-found' ? 'That picture has already been deleted, so nothing was kept. It cannot be brought back.' : code === 'conflict' ? 'That one is kept already. Look under "Kept for longer".' : code === 'forbidden' ? 'That is a picture of a call. Pictures of calls are not kept for longer.'
         : code === 'bad-request' ? wrongDate : noAnswer));
     },
     longer(day: DayView, kept: Kept): void {
@@ -150,6 +151,17 @@ export function createCare(root: HTMLElement, { call, signal, hide, refresh, sig
         <form><p class="alarm" role="alert" hidden></p><button class="main wide">Picture it again</button></form><button class="wide" type="button" data-done>Cancel</button>`);
       onSend(mine, async () => { await call('pictureAgain', { childId, address }, signal); return html`<h2>It will be pictured again</h2>${done}`; },
         (code) => (code === 'not-found' ? 'That page is pictured again already.' : noAnswer));
+    },
+    callRules({ childId, name, callRules }: Overview['children'][number]): void {
+      const mine = ask(html`<h2>Calls ${name} can make</h2><p>${name} can see what you choose. A call that is not allowed closes by itself. One already going when the time ends gets 10 minutes to say goodbye.</p>
+        <p>This works in Chrome only, for the services we know. It cannot stop Android apps. Check with school before you stop Meet or Teams.</p>
+        <form>${rulesForm(callRules ?? null)}<p class="alarm" role="alert" hidden></p><button class="main wide">Save</button></form><button class="wide" type="button" data-done>Cancel</button>`);
+      onSend(mine, async (typed) => {
+        const rules = readRules(typed);
+        if (!CallRules.nullable().safeParse(rules).success) throw new ApiError('bad-request', 'Those times will not do');
+        await call('saveCallRules', { childId, rules }, signal);
+        return html`<h2>Saved</h2><p>${name}'s laptop hears of it within about a minute, if it is on and can reach home. Tell ${name} yourself.</p>${done}`;
+      }, (code) => (code === 'bad-request' ? 'Those times will not do. Each must end after it starts, on the same day.' : noAnswer));
     },
     /** For whoever comes back to it later. */
     steps(): void { ask(steps('Pictures locked away')); },

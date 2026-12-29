@@ -1,4 +1,5 @@
 import type { Minute } from '@leftajar/contract';
+import { dropOldCalls } from './calls.ts';
 import { dayMs, keptSince, type Core } from './core.ts';
 import { all, emptyLog, get, logNotEmptied, run, transaction } from './db.ts';
 import { dropEndedKeeps, heldNow, isHeld, noticeReviews } from './keeps.ts';
@@ -43,6 +44,7 @@ export async function cleanUp(core: Core, strayAgeMs: number, onProblem: (messag
       dropEndedLocks(core, oldest);
       run(db, 'DELETE FROM minutes WHERE at <= ? AND NOT EXISTS (SELECT 1 FROM pictures WHERE laptop_id = minutes.laptop_id AND minute_id = minutes.id)', oldest);
       run(db, 'DELETE FROM gaps WHERE to_at <= ?', oldest);
+      dropOldCalls(core, oldest);
       run(db, 'DELETE FROM codes WHERE expires_at <= ?', core.now());
       run(db, 'DELETE FROM sessions WHERE expires_at <= ?', core.now());
       run(db, `DELETE FROM record WHERE at <= ? AND (at <= ? OR did NOT IN ${longRecords})`, core.now() - recordDays * dayMs, core.now() - longRecordDays * dayMs);

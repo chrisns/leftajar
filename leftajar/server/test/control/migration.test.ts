@@ -49,7 +49,7 @@ test('a full 0.1 database opens as 0.2 with every row as it was, and everybody c
 
   const now = await setUp({ dataDir: old.dataDir, key: old.key, at: old.at });
   const db = openDatabase(join(old.dataDir, 'leftajar.sqlite'));
-  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 6 });
+  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 7 });
   expect([get(db, 'PRAGMA integrity_check'), all(db, 'PRAGMA foreign_key_check')]).toEqual([{ integrity_check: 'ok' }, []]);
   // Both ways of opening it must promise the same.
   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
@@ -113,9 +113,9 @@ test('there is no way back: 0.1 refuses a changed database, and so do we one fro
   const directory = temporary();
   const path = join(directory, 'leftajar.sqlite');
   openDatabase(path).close(); // A new one, from nothing.
-  expect(() => openOldDatabase(path)).toThrow('version 6');
+  expect(() => openOldDatabase(path)).toThrow('version 7');
   const db = new DatabaseSync(path);
-  db.exec('PRAGMA user_version = 7');
+  db.exec('PRAGMA user_version = 8');
   db.close();
-  expect(() => openDatabase(path)).toThrow('version 7');
+  expect(() => openDatabase(path)).toThrow('version 8');
 });
