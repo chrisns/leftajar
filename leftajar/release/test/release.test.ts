@@ -605,7 +605,9 @@ test('npm run prove leaves out nothing that opens a browser', () => {
   expect(inBrowser).toEqual(expect.arrayContaining(['parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts']));
   // The extension's checks are in parts. A new one must be in both lists.
   const parts = /const parts = \[(.*?)\]/.exec(readFileSync(join(root, 'extension/scripts/browser.ts'), 'utf8'))![1]!.match(/\w+/g)!;
-  expect(parts.length).toBeGreaterThan(3);
+  const stories = /const parts = \[(.*?)\]/.exec(readFileSync(join(root, 'proof/scripts/prove.ts'), 'utf8'))![1]!.match(/\w+/g)!;
+  expect([parts.length, stories.length]).toEqual([5, 2]);
+  for (const part of stories) expect(proved).toContain('proof/scripts/prove.ts --part ' + part);
   for (const part of parts) for (const list of [proved, scripts['browser']!]) expect(list).toContain('extension/scripts/browser.ts --part ' + part);
   for (const script of [...inBrowser, 'proof/scripts/prove.ts']) expect(proved).toContain(script);
 });

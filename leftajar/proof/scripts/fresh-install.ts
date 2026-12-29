@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+delete process.env['LEFTAJAR_BUILT']; // nothing is built in the copy
 const root = new URL('../../', import.meta.url).pathname;
 const copy = mkdtempSync(join(tmpdir(), 'leftajar-fresh-'));
 

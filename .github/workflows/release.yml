@@ -1,0 +1,72 @@
+# Builds one commit of the extension and signs it, with the key in Google Cloud KMS. There is no secret here: Google trusts a short
+# pass from GitHub that says which repository and environment is asking. `npm run release` starts it, then checks what comes back
+# against its own build of the same code. It publishes nothing.
+#
+# Set up once: leftajar/release/KMS.md. The environment `release` must take the main branch only.
+name: Sign a release
+run-name: Sign ${{ inputs.version }} for ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit: { description: The whole commit, required: true, type: string }
+      version: { description: The new version, required: true, type: string }
+      code: { description: The code of the files that were agreed to, required: true, type: string }
+      request: { description: A word to find this run by, required: true, type: string }
+
+permissions: {}
+
+jobs:
+  sign:
+    name: Build and sign
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: read
+      checks: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: leftajar
+    env:
+      COMMIT: ${{ inputs.commit }}
+      VERSION: ${{ inputs.version }}
+      CODE: ${{ inputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: It is on main, and every check has passed on it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$CODE" =~ ^[0-9a-f]{32}$ ]]
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          git merge-base --is-ancestor "$COMMIT" "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs?check_name=CI%20passed" \
+            --jq '.check_runs[] | select(.conclusion == "success" and .app.slug == "github-actions") | .id' | grep -q .
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - run: npm ci
+      # Only now, so that nothing before this could sign.
+      - id: google
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.GOOGLE_IDENTITY_PROVIDER }}
+          project_id: ${{ vars.GOOGLE_PROJECT }}
+          create_credentials_file: false
+      - run: node release/src/cli.ts sign-here "$VERSION" "$CODE" "$RUNNER_TEMP/leftajar.crx"
+        env:
+          LEFTAJAR_KMS_KEY: ${{ vars.LEFTAJAR_KMS_KEY }}
+          LEFTAJAR_KMS_TOKEN: ${{ steps.google.outputs.auth_token }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: ${{ runner.temp }}/leftajar.crx
+          retention-days: 1
+          if-no-files-found: error

@@ -10,6 +10,8 @@ const { PATH = '', HOME = '' } = process.env;
 
 /** The same three files and the same page that go in the image. */
 export function buildServers(): void {
+  // Set by all.ts, which has just built them: one part must not write a program that another is about to start.
+  if (process.env['LEFTAJAR_BUILT'] === 'yes') return;
   for (const [command, ...args] of [['npm', 'run', '--silent', 'build', '-w', '@leftajar/server'], [process.execPath, 'parent/scripts/build.ts']] as [string, ...string[]][]) {
     const done = spawnSync(command, args, { cwd: root, encoding: 'utf8' });
     if (done.status !== 0) throw new Error('Building failed: ' + done.stdout + done.stderr);

@@ -456,6 +456,8 @@ Then copy what is inside `staged` to the server. **A busy child can hold an upda
 
 **What that gives away:** any program that runs as you, while 1Password is unlocked and `op` is allowed, can get the passphrase, and with the key file it can put code on the laptops. 1Password may ask for your fingerprint when it is time to sign: after two minutes with no answer nothing is signed, and the second command can be run again. Without this setting only a person can sign. To go back, take the line out.
 
+**To sign on GitHub, with no key or fingerprint needed here,** see `release/KMS.md`.
+
 **After each release,** commit it, then run `git bundle create <file> --all` onto a disk kept offline.
 
 **After a release that mends a security fault,** wait until every laptop has it, and has Chrome 158.0.8127.100 or newer: before that, this setting can crash some 2026 versions of Chrome as they start. Then set the least version allowed for Leftajar (`minimum_version_required`, in its own entry) to that one, and Chrome switches off anything older. Set it too early and it switches Leftajar off. **Unproven** in the console.

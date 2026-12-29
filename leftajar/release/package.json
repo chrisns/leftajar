@@ -12,7 +12,8 @@
     "undo": "node src/cli.ts undo",
     "status": "node src/cli.ts status",
     "restage": "node src/cli.ts restage",
-    "create-key": "node src/cli.ts create-key"
+    "create-key": "node src/cli.ts create-key",
+    "copy-key-to-kms": "node src/cli.ts copy-key-to-kms"
   },
   "dependencies": {
     "@leftajar/contract": "0.0.0"

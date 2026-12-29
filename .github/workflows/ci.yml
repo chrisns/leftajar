@@ -46,6 +46,8 @@ jobs:
       - run: kubectl version --client
       - run: npm run typecheck
       - run: npm test
+      # A release is refused if GitHub builds other files than the computer that asks for it. `node release/src/cli.ts code 0.0.1` there must say the same.
+      - run: node release/src/cli.ts code 0.0.1
 
   # Each on a computer of its own, because they share server/dist and parent/dist, and because most of the time is real minutes passing.
   # A job is charged by the whole minute, so the three short ones share.
@@ -57,8 +59,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Whole system
-            run: node proof/scripts/all.ts proof/scripts/prove.ts
+          - name: Whole system, the server gone
+            run: node proof/scripts/all.ts "proof/scripts/prove.ts --part away"
+            browser: true
+          - name: Whole system, a new version
+            run: node proof/scripts/all.ts "proof/scripts/prove.ts --part update"
             browser: true
           - name: Extension, real minutes
             run: node proof/scripts/all.ts "extension/scripts/browser.ts --part clock"
@@ -66,8 +71,11 @@ jobs:
           - name: Extension, what is pictured
             run: node proof/scripts/all.ts "extension/scripts/browser.ts --part pages"
             browser: true
-          - name: Extension, offline and password boxes
-            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part offline" "extension/scripts/browser.ts --part boxes"
+          - name: Extension, pages that hide, and password boxes
+            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part hiding" "extension/scripts/browser.ts --part boxes"
+            browser: true
+          - name: Extension, offline
+            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part offline"
             browser: true
           - name: Parent page, real server and known picture
             run: node proof/scripts/all.ts parent/test/browser.ts parent/test/with-server.ts extension/scripts/known-page.ts

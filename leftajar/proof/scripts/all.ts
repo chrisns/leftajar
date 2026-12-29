@@ -4,12 +4,13 @@
 // Real minutes pass, so leave this computer alone and unlocked. It carries on after a failure, so one run says all that is wrong.
 import { spawn } from 'node:child_process';
 import { beginTests } from '@leftajar/release';
+import { buildServers } from './servers.ts';
 
 const root = new URL('../../', import.meta.url).pathname;
 // A Mac left alone would sleep, and a sleeping one pictures nothing. This ends when we do.
 if (process.platform === 'darwin' && process.argv[2] !== '--list') spawn('caffeinate', ['-di', '-w', String(process.pid)], { stdio: 'ignore' }).unref();
-/** Only prove.ts writes server/dist and parent/dist, and the two in parent/ write different shots, so they can run together. */
-const known = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts --part clock', 'extension/scripts/browser.ts --part pages', 'extension/scripts/browser.ts --part offline', 'extension/scripts/browser.ts --part boxes', 'extension/scripts/known-page.ts', 'proof/scripts/fresh-install.ts'];
+/** They share server/dist and parent/dist, built once before they start. The two in parent/ write different shots. */
+const known = ['proof/scripts/prove.ts --part away', 'proof/scripts/prove.ts --part update', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts --part clock', 'extension/scripts/browser.ts --part pages', 'extension/scripts/browser.ts --part hiding', 'extension/scripts/browser.ts --part offline', 'extension/scripts/browser.ts --part boxes', 'extension/scripts/known-page.ts', 'proof/scripts/fresh-install.ts'];
 
 if (process.argv[2] === '--list') { console.log(known.join('\n')); process.exit(); }
 const together = process.argv.includes('--together');
@@ -26,7 +27,7 @@ const run = (script: string): Promise<Result> => new Promise((done) => {
   const child = spawn(process.execPath, [root + script.split(' ')[0]!, ...script.split(' ').slice(1)], {
     cwd: root, stdio: together ? ['ignore', 'pipe', 'pipe'] : 'inherit', timeout: 20 * 60_000,
     // Unit tests run inside one of these. They must not take the computer from the ones where real minutes pass.
-    env: together ? { ...process.env, VITEST_MAX_WORKERS: '2' } : process.env,
+    env: together ? { ...process.env, VITEST_MAX_WORKERS: '2', LEFTAJAR_BUILT: 'yes' } : process.env,
   });
   const said: Buffer[] = [];
   for (const stream of [child.stdout, child.stderr]) stream?.on('data', (part: Buffer) => said.push(part));
@@ -42,6 +43,7 @@ const run = (script: string): Promise<Result> => new Promise((done) => {
 });
 // All of them, unit tests too: fresh-install.ts runs those. So a pass is noted, and a release of this code need not test it again.
 const noteThePass = wanted.length === 0 ? beginTests(root) : null;
+if (together) buildServers();
 const results: Result[] = [];
 if (together) results.push(...await Promise.all(scripts.map(run)));
 else for (const script of scripts) results.push(await run(script));

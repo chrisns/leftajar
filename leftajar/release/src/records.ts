@@ -17,12 +17,14 @@ export type Settings = {
   signingKey: string;
   /** A file of names that must not be in the package. Kept outside the project, as it holds the names. */
   neverShip: string;
+  /** 'github': a release is built and signed there, with the key in Google Cloud KMS. Without it, signingKey signs here. An undo always does. */
+  signOn?: 'github';
   /** Where 1Password has the passphrase of the signing key, as op://vault/item/field or op-environment://<its ID>/NAME. Only from settings.local.json. Without it, a person types it. */
   passphraseFrom?: string;
 };
 
 function readSettings(given: Partial<Record<keyof Settings, unknown>>): Settings {
-  const { baseAddress, channels, extensionId, signingKey, neverShip, passphraseFrom } = given;
+  const { baseAddress, channels, extensionId, signingKey, neverShip, passphraseFrom, signOn } = given;
   const need = (ok: boolean, what: string): void => { if (!ok) throw new Error('settings.json: ' + what); };
   const url = typeof baseAddress === 'string' ? URL.parse(baseAddress) : null;
   need(url?.protocol === 'https:' && url.origin === baseAddress, 'baseAddress must be like https://name.example, with nothing after it');
@@ -31,7 +33,8 @@ function readSettings(given: Partial<Record<keyof Settings, unknown>>): Settings
   need(Release.shape.extensionId.safeParse(extensionId).success, 'extensionId is not set. It comes from create-key.');
   need(typeof signingKey === 'string' && typeof neverShip === 'string', 'signingKey and neverShip must be paths');
   need(passphraseFrom === undefined || isReference(passphraseFrom), 'passphraseFrom must be like op://vault/item/password or op-environment://<its ID>/NAME');
-  return { baseAddress, channels, extensionId, signingKey, neverShip, ...(passphraseFrom === undefined ? {} : { passphraseFrom }) } as Settings;
+  need(signOn === undefined || signOn === 'github', 'signOn can only be github');
+  return { baseAddress, channels, extensionId, signingKey, neverShip, ...(signOn === undefined ? {} : { signOn }), ...(passphraseFrom === undefined ? {} : { passphraseFrom }) } as Settings;
 }
 
 const Past = Release.extend({ at: Instant, /** Set by an undo: the version whose code this is. */ codeOf: Version.nullable() });

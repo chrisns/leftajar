@@ -1,6 +1,6 @@
 // Usage: node scripts/browser.ts [--keep directory]     About twelve minutes: some of it is real minutes passing.
 // --part clock is what waits for real minutes, --part offline is no server, restarts and the database, --part pages is what may be
-// pictured, and --part boxes is every kind of box for a password. Without it, all four.
+// pictured, --part hiding is many windows and pages that hide, and --part boxes is every kind of box for a password. Without it, all.
 // --keep writes what this version leaves on a laptop, for test/stored/, and pictures of our own pages.
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,7 +12,7 @@ import { buildExtension } from './build.ts';
 import { bankFrames, boxes, everythingKept, join, minuteNow, openBrowser, pages, pause, Receiver, someoneThere, until, worker } from './rig.ts';
 
 const { keep, part } = parseArgs({ options: { keep: { type: 'string' }, part: { type: 'string' } } }).values;
-const parts = ['clock', 'pages', 'boxes', 'offline'];
+const parts = ['clock', 'pages', 'hiding', 'boxes', 'offline'];
 if (part !== undefined && !parts.includes(part)) throw new Error('--part is one of: ' + parts.join(', '));
 const wants = (name: string): boolean => part === undefined || part === name;
 if (keep) mkdirSync(keep, { recursive: true });
@@ -119,7 +119,7 @@ try {
     });
   }
 
-  if (wants('pages')) {
+  if (wants('hiding')) {
     // ---- Many windows at once ----
     const kinds = ['https://game.example/', 'https://secret.example/', 'https://shadow.example/', 'https://framed.example/', 'https://www.childline.org.uk/', 'chrome://settings/'];
     await check('with seven windows on show, only the two that may be are pictured', async () => {
@@ -190,6 +190,8 @@ try {
     });
     for (const extra of context.pages()) if (extra !== page) await extra.close();
     await (await worker(context)).evaluate(async () => { await chrome.windows.update((await chrome.windows.getAll())[0]!.id!, { left: 0, top: 0, width: 1366, height: 768 }); });
+  }
+  if (wants('pages')) {
     await check('a page with a password box on show in a frame from another site is not pictured', async () => {
       await page.goto('https://club.example/');
       await page.frameLocator('iframe').getByLabel('Password').waitFor();
