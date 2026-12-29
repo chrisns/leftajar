@@ -31,12 +31,12 @@ export function forPage(judge: Judge, tab: { shown: string; url: string; showing
   const inMs = until === null ? 0 : Math.max(0, until - now);
   return {
     kind: 'leftajar-page', say,
-    cover: judged.shut && graceUntil === null ? coverFor(judged.shut, judged.buttons) : null,
+    cover: judged.shut && graceUntil === null ? coverFor(judged.shut, judged.buttons, judged.site) : null,
     // Only a site the parents themselves put down as a game. One that is merely on no list may hold a drawing.
     game: closest(judge.sites, tab.url)?.kind === 'just-play' && !judge.heldWork(tab.url),
     inside: isBlank(tab.shown) && tab.url !== tab.shown ? tab.url : null,
     stop: until === null ? null : {
-      inMs, at: until - offsetMs, cover: coverFor(why, []),
+      inMs, at: until - offsetMs, cover: coverFor(why, [], judged.site),
       warnings: (judge.rules?.warnAt ?? []).filter((m) => m * 60_000 < inMs)
         .map((m) => ({ id: `warn-${m}-${why}`, inMs: inMs - m * 60_000, text: warning(m * 60, why) })),
     },

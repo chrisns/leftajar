@@ -59,6 +59,22 @@ test('a help page is never spoken to, looked into or saved', async () => {
   expect([looked, tab.page.heard]).toEqual([[], []]);
   expect(JSON.stringify([laptop.chrome.local.kept, laptop.chrome.session.kept])).not.toContain('childline');
 });
+test('a lesson beside its call is homework only when both sites are listed, whichever window was used last', async () => {
+  const lesson = async (listed: string[], callInFront: boolean, beside = 'https://call.example/room/1'): Promise<Record<string, number>> => {
+    const sites = [...juniper.sites, ...listed.map((name) => ({ domain: name + '.example', path: null, kind: 'school' as const }))];
+    const laptop = new Laptop({ rules: [{ ...juniper, sites }] });
+    const open = [() => laptop.chrome.open('https://lesson.example/room', {}, left), () => laptop.chrome.open(beside, { playing: true }, right)];
+    for (const one of callInFront ? open : open.reverse()) one();
+    await laptop.boot();
+    await laptop.pass(45 * 60);
+    return laptop.counted;
+  };
+  for (const callInFront of [true, false]) {
+    expect(await lesson(['lesson', 'call'], callInFront)).toEqual({ school: 2700 });
+    expect(await lesson(['lesson'], callInFront)).toEqual({ fun: 2700 }); // why INSTALL.md says to list both
+    expect((await lesson(['lesson', 'call'], callInFront, cloudgame))['fun']).toBe(2700);
+  }
+});
 test('a help site framed in another page is never looked into, nor is what is framed in it, and the rest is', async () => {
   const [game, chat] = ['https://games.example/play', 'https://chat.example/room'];
   const laptop = new Laptop({ rules: [juniper], used: leaving(1) });

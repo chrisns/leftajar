@@ -1,6 +1,8 @@
 import { helpSites, type Order } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
 import { expect, test } from 'vitest';
+import type { State } from '../../src/enforce/state.ts';
+import { viewOf } from '../../src/enforce/view.ts';
 import { matches } from './fake-chrome.ts';
 import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, rowan, said, start, told, video } from './laptop.ts';
 
@@ -22,6 +24,21 @@ test('fun runs out: the page is told beforehand, then shut, and only fun', async
   expect(doc.page.heard.some((h) => h.cover ?? h.stop)).toBe(false);
   for (const url of [homework, drive, 'https://www.bbc.co.uk/bitesize/x', 'https://www.google.com/search?q=a', ...helpSites.map((d) => `https://${d}/`)]) expect(laptop.chrome.routed(url), url).toBe(url);
   for (const url of [cloudgame, video, 'https://games.example/']) expect(laptop.chrome.routed(url), url).toBe(notOpen(url));
+});
+test('over a page nobody has judged, no words say that homework still works: it may be homework that was shut', async () => {
+  const stop: Order = { id: 's', by: 'Alex', at: '2026-12-08T16:59:00Z', what: { kind: 'stop-fun', from: '2026-12-08T16:59:00Z', to: '2026-12-08T18:00:00Z' } };
+  for (const [saved, late] of [[{ used: leaving(0) }, 0], [{ orders: [stop] }, 0], [{}, 3 * 3600]] as [object, number][]) {
+    const laptop = new Laptop({ rules: [juniper], ...saved });
+    laptop.time += late * 1000;
+    const [unlisted, game] = [laptop.chrome.open(hamsters), laptop.chrome.open(cloudgame)];
+    await laptop.boot();
+    await laptop.pass(180); // what was open has its two minutes
+    expect(told(unlisted)?.cover).toMatchObject({ title: 'Fun time has ended', body: 'What you were doing is kept here.' });
+    expect(told(game)?.cover).toMatchObject({ body: expect.stringContaining('Homework sites still work') });
+    // Not opened at all, so nothing of it is kept.
+    const view = viewOf({ data: laptop.saved } as State, laptop.time, decide, hamsters);
+    expect(view.cover).toMatchObject({ title: 'Fun time has ended', body: 'This site is not on a list yet.' });
+  }
 });
 test('a paused little box behind homework is warned, shut and put away as fun ends', async () => {
   const laptop = new Laptop({ rules: [juniper], used: leaving(12) });
@@ -99,7 +116,7 @@ test('fun closes for the night, and homework has no closing time', async () => {
   expect(told(tab)?.cover).toBeNull();
   await laptop.act({ what: 'finish' }, tab);
   // Not a game on the parents' list: it may hold a drawing, so it is covered and never left.
-  expect(told(tab)).toMatchObject({ cover: { title: 'Fun is closed now', buttons: ['for-school'] }, game: false });
+  expect(told(tab)).toMatchObject({ cover: { title: 'Fun time has ended', buttons: ['for-school'] }, game: false });
 });
 test('a warning that no page could show is said at the next look, and once', async () => {
   const night = { funCloses: '17:05', laptopCloses: '17:08' };
@@ -482,7 +499,7 @@ test.each([
   laptop.chrome.killWorker();
   laptop.chrome.local.kept['enforce.orders'] = [{ id: 'stop', by: 'Alex', at: new Date(laptop.time).toISOString(), what: { kind: 'stop-fun', from: new Date(laptop.time).toISOString(), to: '2026-12-08T19:00:00Z' } }];
   await laptop.boot();
-  if (url === 'about:blank') expect(told(tab)?.cover).toMatchObject({ title: 'A grown-up has stopped fun for now', buttons: [] });
+  if (url === 'about:blank') expect(told(tab)?.cover).toMatchObject({ title: 'Fun time has ended', buttons: [] });
   else expect(tab.url).toContain('/not-open.html#');
   // The page itself is pictured, so a grown-up can judge it. What was said there stands.
   expect(told(own)?.cover ?? null).toBeNull();

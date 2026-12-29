@@ -14,7 +14,9 @@ const said: Record<Why, [title: string, body: string, ask: Cover['ask']]> = {
   'not-joined': ['This laptop is not set up yet', 'Google Docs and Classroom still open. Ask a grown-up to join this laptop.', null],
   fault: ['Leftajar has gone wrong', 'It is not your fault. Homework sites still work. Please tell a grown-up, and try turning the laptop off and on.', null],
 };
-export function coverFor(why: Why, buttons: Verdict['buttons'] = []): Cover {
-  const [title, body, ask] = said[why];
+/** Fun has ended over a page nobody has judged. It may be homework, so there we never say that homework still works. */
+export const mayBeHomework = (why: Why, site: Verdict['site'] | null): boolean => site === 'either' && (why === 'no-time-left' || why === 'fun-closed' || why === 'stopped');
+export function coverFor(why: Why, buttons: Verdict['buttons'] = [], site: Verdict['site'] | null = null): Cover {
+  const [title, body, ask] = mayBeHomework(why, site) ? ['Fun time has ended', 'What you were doing is kept here.', said[why][2]] as const : said[why];
   return { title, body, ask, buttons: [...buttons], fault: why === 'fault' };
 }

@@ -4,7 +4,7 @@ import { judgeAt } from './judge.ts';
 import { asksToShow } from './my-time.ts';
 import type { View } from './messages.ts';
 import type { State } from './state.ts';
-import { coverFor } from './cover-words.ts';
+import { coverFor, mayBeHomework } from './cover-words.ts';
 import { asked, lapsedWords, minutes, whenAt } from './words.ts';
 
 /** What our own page shows. It works this out alone, from what is saved, when our worker does not answer. */
@@ -18,8 +18,11 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
   const zone = judge.rules?.timeZone ?? 'Europe/London';
   // Tomorrow never comes for a site that is closed.
   const opens = about?.shut && about.question && about.shut !== 'closed' && about.shut !== 'ask' ? opensAt(about.question, data.rules) : null;
+  const cover = about?.shut ? coverFor(about.shut, about.buttons, about.site) : null;
+  // Here the page never opened, so there is nothing of it to keep.
+  if (cover && mayBeHomework(about!.shut!, about!.site)) cover.body = 'This site is not on a list yet.';
   return {
-    url, cover: about?.shut ? coverFor(about.shut, about.buttons) : url === null && data.unjoined ? coverFor('not-joined') : null, opens: opens && whenAt(opens, at, zone),
+    url, cover: cover ?? (url === null && data.unjoined ? coverFor('not-joined') : null), opens: opens && whenAt(opens, at, zone),
     // Finding out stops with fun, so neither may say more than the hours left.
     fun: pot?.question ? minutes(Math.min(pot.funLeft, roomForFun(pot.question))) : null, trust: pot?.question ? minutes(Math.min(pot.trustLeft, roomForFun(pot.question))) : null,
     asks: asksToShow(data, now, zone)
