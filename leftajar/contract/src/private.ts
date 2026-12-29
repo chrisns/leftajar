@@ -145,13 +145,17 @@ export const isMoneySite = (url: string): boolean => layers(url).some((u) => isO
  * - The answer is yes or no and never why. Do not log or send which rule applied.
  */
 export function mayPicture(url: string, frames: readonly string[]): boolean {
+  // A call shows other people's children in their homes. The page's own address only: a document may carry a hidden call frame.
+  return mayLookForCall(url) && !frames.some(leadsToHelp) && !layers(url).some((u) => isOnSite(u, callSites));
+}
+/** Nothing but a call could keep this page or frame out of the pictures. We run nothing in one that is out for another reason. */
+export function mayLookForCall(url: string): boolean {
   if (readAddress(url).kind !== 'web') return false;
-  return !leadsToHelp(url) && !frames.some(leadsToHelp) && layers(url).every((u) => {
+  return !leadsToHelp(url) && layers(url).every((u) => {
     const address = readAddress(u);
     if (address.kind !== 'web') return true; // a copy of nothing we can read
     const hash = /^#!?(\/[^?]*)/.exec(new URL(u.replace(/^blob:/, '')).hash)?.[1] ?? '';
-    // A call shows other people's children in their homes. The page's own address only: a document may carry a hidden call frame.
-    return !isOnSite(u, moneySites) && !isOnSite(u, signInSites) && !isOnSite(u, callSites)
+    return !isOnSite(u, moneySites) && !isOnSite(u, signInSites)
       && !signInPath.test(address.path) && !signInPath.test(hash) && !signInHost.test(address.host);
   });
 }

@@ -83,6 +83,29 @@ it('never runs in a help page to look for a call', async () => {
   expect(l.chrome.looked).toEqual([]);
 });
 
+it('nor in a sign-in page of a call service, nor in a sign-in or a bank inside a call', async () => {
+  const l = await new Laptop().joined();
+  const tab = l.chrome.open('https://us02web.zoom.us/signin', { live: true });
+  await l.pass(2);
+  expect(l.chrome.looked).toEqual([]);
+  tab.page.frames = ['https://accounts.google.com/x', 'https://www.barclays.co.uk/x', 'https://room.meet.google.com/x'];
+  l.chrome.go(tab, meet);
+  await l.pass(2);
+  expect(new Set(l.chrome.looked)).toEqual(new Set([meet, 'https://room.meet.google.com/x']));
+});
+
+it('sending word of a call never holds up the pictures', async () => {
+  const l = await new Laptop().joined();
+  const tab = l.chrome.open(homework);
+  const { fetch } = l.server;
+  Object.assign(l.server, { fetch: async (request: Request) => (/sendCalls|tell/.test(request.url) ? new Response('<h1>Bad gateway</h1>', { status: 502 }) : fetch(request)) });
+  l.chrome.go(l.chrome.behind(tab, homework), meet);
+  void l.chrome.tell();
+  await l.pass(4);
+  expect(l.server.minutes.length).toBeGreaterThanOrEqual(4);
+  expect(l.saved.tells).toHaveLength(1);
+});
+
 it('leaves out a call on show in another page, but not a document with a hidden one, nor a streamed game', async () => {
   for (const [url, page, pictured] of [
     ['https://school.example/lesson', { frames: [meet], inFrames: { [meet]: { onShow: true } } }, false],

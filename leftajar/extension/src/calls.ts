@@ -1,4 +1,4 @@
-import { ApiError, callService, goodbyeMs, isForHelp, mayCall, type CallKind } from '@leftajar/contract';
+import { ApiError, callService, goodbyeMs, isForHelp, mayCall, mayLookForCall, type CallKind } from '@leftajar/contract';
 import { caller, homeIsOut, noting, type Link } from './send.ts';
 import { newId, within } from './small.ts';
 import { recall, remember, type Saved } from './state.ts';
@@ -49,13 +49,14 @@ async function callTabs(): Promise<Tab[]> {
   const after: typeof before = {};
   const found = await Promise.all((await chrome.tabs.query({})).map(async ({ id, url = '', discarded }): Promise<Tab[]> => {
     const at = callService(url);
-    if (!at || id === undefined || discarded || isForHelp(url)) return [];
+    if (!at || id === undefined || discarded || !mayLookForCall(url)) return [];
     const frames = await within(chrome.webNavigation.getAllFrames({ tabId: id }), 4000).catch(() => null);
     if (frames?.some((f) => isForHelp(f.url))) return [];
     const place = await printOf(url.replace(/[?#].*$/s, ''));
     const same = before[id]?.place === place;
-    // Not when the frames cannot be listed: one of them might be there to help.
-    const live = frames !== null && await within(chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: liveInside, injectImmediately: true }), 4000)
+    // Never in a sign-in or a bank inside the page, nor when the frames cannot be listed: one of them might be there to help.
+    const frameIds = (frames ?? []).filter((f) => f.frameId === 0 || mayLookForCall(f.url)).map((f) => f.frameId);
+    const live = frameIds.length > 0 && await within(chrome.scripting.executeScript({ target: { tabId: id, frameIds }, func: liveInside, injectImmediately: true }), 4000)
       .then((all) => all.some((s) => s.result === true), () => false);
     const was = same && before[id]!.live;
     after[id] = { place, live: live || was };

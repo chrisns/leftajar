@@ -189,11 +189,13 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
       if (JSON.stringify(state.data.callRules) !== rules) await watchTheCalls(worker);
       await dropOld(worker); // we may only now know the date, and what waited too long is not sent
       await askForUpdate(newest, deps.now(), worker.problem);
-      await sendCalls(worker);
+      // By itself: slow or failing, it must never hold up the pictures.
+      const calls = sendCalls(worker).catch(() => undefined);
       if (!sending) {
         sending = true;
         try { await within(sendWaiting(worker), sendingMs); } finally { sending = false; }
       }
+      await calls;
     } catch (error) {
       // Being offline is ordinary and would fill the notes. Anything else is worth one.
       const offline = error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError');

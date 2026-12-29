@@ -114,9 +114,9 @@ export class FakeChrome {
         const { url, page } = this.#tab(tabId);
         this.looked.push(url);
         if (!page.canLook || !/^https?:/.test(url)) throw new Error('Cannot access contents of url "' + url + '"');
-        if (frameIds) return frameIds.map((frameId) => ({ frameId, result: page.inFrames[page.frames[frameId - 1]!]?.onShow ?? false }));
+        if (frameIds && func.name !== 'liveInside') return frameIds.map((frameId) => ({ frameId, result: page.inFrames[page.frames[frameId - 1]!]?.onShow ?? false }));
         const { hidden, ready, playing, password, live = false } = page;
-        if (func.name === 'liveInside') return [live, ...page.frames.map((frame) => page.inFrames[frame]?.live ?? false)].map((result, frameId) => ({ frameId, result }));
+        if (func.name === 'liveInside') return (frameIds ?? []).map((frameId) => { if (frameId > 0) this.looked.push(page.frames[frameId - 1]!); return { frameId, result: frameId === 0 ? live : page.inFrames[page.frames[frameId - 1]!]?.live ?? false }; });
         const inside = [{ url, hidden, ready, playing, secret: password, live }, ...page.frames.map((frame) => ({ url: frame, hidden, ready: true, playing: false, secret: page.inFrames[frame]?.password ?? false, live: page.inFrames[frame]?.live ?? false }))];
         // Chrome runs it in the main frame alone unless asked for them all.
         return (allFrames ? inside : inside.slice(0, 1)).map((result, frameId) => ({ frameId, result }));
