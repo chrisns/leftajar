@@ -76,3 +76,10 @@ test.each(versions)('$file: that version can read every reply today\'s server ma
     }
   }
 });
+
+test('no laptop call can say whose it is, and no parent call can say who pressed', () => {
+  const keys = (name: string): string[] => Object.keys((known(name).input as unknown as { shape?: object }).shape ?? {});
+  for (const [name, { caller }] of Object.entries(routes)) {
+    expect({ name, bad: keys(name).filter((k) => (caller === 'laptop' ? ['childId', 'deviceId', 'by'] : ['by']).includes(k)) }).toEqual({ name, bad: [] });
+  }
+});

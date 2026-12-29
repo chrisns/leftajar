@@ -1,5 +1,7 @@
-import { ApiError, createFetchHandler, mayPicture, type DayView, type Gap, type Handlers, type Input, type MinuteUpload } from '@leftajar/contract';
+import { added, ApiError, createFetchHandler, mayPicture, type AddedHandlers, type DayView, type Gap, type Handlers, type Input, type MinuteUpload, type PageWords } from '@leftajar/contract';
 
+/** What 0.2 added is tested against the real server, in enforce/. This one answers it as a 0.1 server does. */
+const unknown = Object.fromEntries(Object.keys(added).map((name) => [name, async () => { throw new ApiError('not-found', 'No such call'); }])) as unknown as AddedHandlers;
 const nobody = async (): Promise<never> => { throw new Error('A laptop never calls this'); };
 
 /** Just enough of a server, over the real contract. In process for the fake Chrome, on a local port for the real one. */
@@ -13,6 +15,11 @@ export class TestServer {
   heartbeats: Input<'heartbeat'>[] = [];
   minutes: (MinuteUpload & { deviceId: string; arrived: number })[] = [];
   gaps = new Map<string, Gap & { deviceId: string }>();
+  /** false is a 0.1 server. */
+  takesWords = false;
+  words: PageWords[] = [];
+  batches: number[] = [];
+  refuseWords: (pages: PageWords[]) => ApiError | null = () => null;
   problems: unknown[] = [];
   /** Every body that left the laptop, as text. */
   sent: string[] = [];
@@ -74,7 +81,7 @@ export class TestServer {
           }],
         };
       },
-      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody,
+      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody, ...unknown,
     } satisfies Handlers,
   });
 }

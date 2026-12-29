@@ -1,7 +1,7 @@
 // A pretend household behind the real contract. No real person, page or picture.
 import { readFileSync } from 'node:fs';
 import {
-  ApiError, createFetchHandler, localDate, type Caller, type DayView, type FetchHandler, type Kept, type Minute, type Overview, type ShownGap,
+  added, ApiError, createFetchHandler, localDate, type AddedHandlers, type Caller, type DayView, type FetchHandler, type Kept, type Minute, type Overview, type ShownGap,
 } from '@leftajar/contract';
 
 export const timeZone = 'Europe/London';
@@ -114,6 +114,8 @@ export function pretendHousehold(): Pretend {
   const elsewhere = (url: string) => Object.entries(home.days).flatMap(([childId, dates]) => Object.entries(dates).flatMap(([date, laptops]) => laptops.filter((l) => showing(l, url).length > 0).map((laptop) => ({ childId, date, laptop }))));
   let pressed = '';
   const notHere = async (): Promise<never> => { throw new Error('The pages never make this call'); };
+  // A server from before 0.2. control-household.ts answers these.
+  const unknown = Object.fromEntries(Object.keys(added).map((name) => [name, async () => { throw new ApiError('not-found', 'No such call'); }])) as unknown as AddedHandlers;
   const api = createFetchHandler({
     handlers: {
       signIn: async ({ name, passphrase }, { replyHeaders }) => {
@@ -165,7 +167,7 @@ export function pretendHousehold(): Pretend {
         child.laptops = child.laptops.filter((l) => l.deviceId !== deviceId);
         return {};
       },
-      pair: notHere, heartbeat: notHere, sendMinute: notHere, sendGaps: notHere,
+      pair: notHere, heartbeat: notHere, sendMinute: notHere, sendGaps: notHere, ...unknown,
     },
     identify: async ({ headers }): Promise<Caller | null> => (headers.get('authorization') === 'Bearer ' + laptopToken ? { kind: 'laptop', deviceId: 'juniper-laptop', childId: 'juniper' }
       : home.signedIn && headers.get('cookie')?.includes(cookie) ? { kind: 'parent', name: 'Alex' } : null),

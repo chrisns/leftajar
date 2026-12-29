@@ -1,0 +1,7 @@
+/** The seam. Everything else here helps those who ask it. All pure: no clock, storage, network or browser. */
+export { decide } from './decide.ts';
+export { opensAt, roomForFun, stopsAt } from './outlook.ts';
+export { warn, type Told, type WarnedOf, type Warning } from './warn.ts';
+export { heard, look, timeOf, type Clock, type Reading } from './clock.ts';
+export { addUp, finished, longestGapMs, notAfter, note, usedNow, type Note } from './minutes.ts';
+export { orderFrom, whereItLands, type Landing } from './correct.ts';

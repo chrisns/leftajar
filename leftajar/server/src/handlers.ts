@@ -1,5 +1,5 @@
 import { statfs } from 'node:fs/promises';
-import { ApiError, localDate, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
+import { ApiError, localDate, type AddedHandlers, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
 import { iso, recordLook, type Core } from './core.ts';
 import { dayView } from './day-view.ts';
 import { get } from './db.ts';
@@ -10,7 +10,7 @@ import { saveGaps, saveMinute } from './minutes.ts';
 import { readPicture } from './picture-files.ts';
 import { createSignIn } from './sign-in.ts';
 
-export function createHandlers(core: Core, newestVersion: (childId: string | null) => Promise<string | null>): Handlers {
+export function createHandlers(core: Core, newestVersion: (childId: string | null) => Promise<string | null>): Omit<Handlers, keyof AddedHandlers> {
   const signIn = createSignIn(core);
   return {
     pair: async (input) => pair(core, input),

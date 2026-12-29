@@ -1,0 +1,197 @@
+import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
+import { askOf, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
+import type { Strip } from './day.ts';
+import { funNow, heldBy, ofKind, withMore } from './fun.ts';
+import { html, type Html } from './html.ts';
+import type { Host, ShownChild } from './host.ts';
+import type { Edit } from './saving.ts';
+import { createSender, newId, type Sender, type Step } from './sender.ts';
+import { createSheets } from './sheet.ts';
+import { giveSheet } from './sheets/give.ts';
+import { limitsSheet } from './sheets/limits.ts';
+import { openSiteSheet, sayNoSheet } from './sheets/open-site.ts';
+import { sessionSheet } from './sheets/session.ts';
+import { sitesSheet } from './sheets/sites.ts';
+import { stopSheet } from './sheets/stop.ts';
+import { drawLook } from './look.ts';
+import { drawTold } from './told.ts';
+
+const minute = 60_000;
+const whole = (ms: number): number => Math.floor(ms / minute) * minute;
+const iso = (ms: number): string => new Date(ms).toISOString();
+export type ControlOptions = {
+  root: HTMLElement; call: Call; signal: AbortSignal;
+  overview: () => Overview; now: () => number; timeZone: () => string; me: () => string | null;
+  day: (childId: string) => DayView | undefined;
+  look: (day: DayView, deviceId: string, stopKey: string) => void;
+  /** Put pictures into what was just drawn. */
+  fillIn: (drawn: HTMLElement) => void;
+  changed: () => void; signedOut: () => void;
+};
+
+/** What 0.2 adds to a parent's page. The page asks this for pieces to draw, and hands it the taps it does not know. */
+export function createControl(options: ControlOptions) {
+  const { call, signal } = options;
+  let children: ShownChild[] = [];
+  /** 'old' is a server with none of this. Then the page is 0.1's. */
+  let state: 'asking' | 'on' | 'old' | 'lost' = 'asking';
+  let notes = new Map<string, DayNotes>();
+  /** Whose last rows are open. */
+  const restOf = new Set<string>();
+  const senders = new Map<string, Sender>();
+  const edits = new Map<string, Map<string, Edit>>();
+  const at = (): string => iso(options.now());
+  const senderOf = (id: string): Sender => {
+    let sender = senders.get(id);
+    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e: ApiError) => (e.code === 'conflict' ? 'This has been answered already. Nothing was changed.' : null)));
+    return sender;
+  };
+  const sheets = createSheets(options.root, options.fillIn);
+  let turn = 0;
+
+  async function refreshControl(): Promise<void> {
+    const mine = ++turn;
+    const reply = await call('control', {}, signal);
+    if (mine !== turn) return;
+    children = options.overview().children.flatMap(({ childId, name, laptops }) => {
+      const control = reply.children.find((c) => c.childId === childId);
+      return control ? [{ childId, name, laptops, control }] : [];
+    });
+    state = 'on';
+  }
+  const again = async (): Promise<void> => {
+    try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); }
+    options.changed();
+    sheets.draw();
+    hurry();
+  };
+  function failed(error: unknown): void {
+    if (signal.aborted) return;
+    const code = (error as Partial<ApiError>).code;
+    if (code === 'unauthorised') { options.signedOut(); return; }
+    console.warn(error);
+    state = code === 'not-found' ? 'old' : 'lost';
+  }
+  async function refreshNotes(): Promise<void> {
+    if (state !== 'on') return;
+    const read = await Promise.all(children.map(async ({ childId }) => {
+      const day = options.day(childId);
+      return day ? [childId, await call('notes', { childId, localDate: day.localDate }, signal)] as const : null;
+    }));
+    notes = new Map(read.filter((r) => r !== null));
+  }
+  /** A press is on its way to a laptop: look again soon, for two minutes. */
+  let hurrying: ReturnType<typeof setTimeout> | undefined;
+  let until = 0;
+  function hurry(): void {
+    clearTimeout(hurrying);
+    const waiting = children.some((c) => c.control.orders.some((o) => o.laptops.some((l) => l.arrival === 'waiting')));
+    if (waiting && performance.now() < until && !signal.aborted) hurrying = setTimeout(() => { void again(); }, 4000);
+  }
+  signal.addEventListener('abort', () => { clearTimeout(hurrying); sheets.remove(); });
+
+  const host: Host = {
+    call: (name, input) => call(name, input, signal), sheets, now: at, timeZone: options.timeZone, me: options.me, signedOut: options.signedOut,
+    children: () => children,
+    child: (childId) => { const child = children.find((c) => c.childId === childId); if (!child) throw new Error('No such child'); return child; },
+    refresh: async () => { until = performance.now() + 2 * minute; await again(); },
+  };
+  /** What became of a tap whose own place on the page has gone. */
+  let notice: string | null = null;
+  /** An answer that did nothing takes its question off the page, so it is said at the top. */
+  async function settle(id: string, missed = false): Promise<void> {
+    await host.refresh();
+    const sender = senderOf(id);
+    const asked = askOf(children, id);
+    if ((sender.state !== 'refused' && !missed) || !asked?.answer) return;
+    notice = `${asked.answer.by} had already said ${asked.answer.says} to ${asked.child.name}. Your tap changed nothing.`;
+    options.changed();
+  }
+  const quick = (id: string, step: Step): void => { void senderOf(id).start([step]).then(() => settle(id)); };
+  /** One tap is for when there is nothing to think about: nobody has just given any, and all of it can be used. */
+  function needsALook(childId: string, minutes: number): boolean {
+    const child = host.child(childId);
+    const [held, time] = [heldBy(child.control), at()];
+    const fun = funNow(held, time);
+    return fun !== null && (justGiven(child.control, time) || fun.now === 'stopped' || withMore(held, fun, minutes, time) > fun.room);
+  }
+  /** Asks home first how things are: the other parent may have tapped a moment ago. */
+  function give(id: string, childId: string, minutes: number, askId: string | undefined, step: Step): void {
+    let look = false;
+    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }]).then(async (done) => {
+      const waits = !askId || askOf(children, askId)?.answer === null;
+      if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
+      await settle(id, look && !waits);
+    });
+  }
+
+  return {
+    /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
+    async refresh(): Promise<void> { try { await refreshControl(); await refreshNotes(); } catch (error) { failed(error); } sheets.draw(); },
+    asks: (): Html | false => state !== 'old' && html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
+    time(childId: string): Html | false {
+      if (state === 'old' || state === 'asking') return false;
+      const child = children.find((c) => c.childId === childId);
+      return html`${state === 'lost' && html`<p class="alarm">Time left could not be read just now.</p>`}${child && drawTime(child, at(), options.timeZone(), senders.get(childId))}`;
+    },
+    orders: (): Html | false => drawOrders(children, at(), options.timeZone(), senders),
+    under: (childId: string) => (strip: Strip, deviceId: string): Html | false => {
+      const child = children.find((c) => c.childId === childId);
+      const known = notes.get(childId);
+      if (!child || !known || known.localDate !== options.day(childId)?.localDate) return false;
+      const span = { deviceId, from: iso(whole(strip.from)), to: iso(whole(strip.to)) };
+      return drawTold(known, span, child.name, options.timeZone(), child.control.rules.length > 0
+        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`);
+    },
+    look(childId: string): Html | false {
+      const [day, known] = [options.day(childId), notes.get(childId)];
+      const child = children.find((c) => c.childId === childId);
+      if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate) return false;
+      return html`${drawLook(day, known, { owner: childId, showRest: restOf.has(childId) })}
+`;
+    },
+    rules: (): Html | false => children.length > 0 && html`<section class="rules" aria-label="Limits and sites"><h2>Limits and sites</h2>
+      ${children.map(({ childId, name, control }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
+        <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button></div>`)}
+      <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div>
+</section>`,
+    /** true if the tap was one of ours. */
+    press(pressed: HTMLElement): boolean {
+      const { owner = '', ask: askId = '', order = '', laptop = '', from = '', to = '' } = pressed.dataset;
+      const asked = askOf(children, askId);
+      if (notice !== null) { notice = null; options.changed(); }
+      switch (pressed.dataset.do) {
+        case 'seen': return true;
+        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
+        case 'give': sheets.open(giveSheet(host, owner)); return true;
+        case 'stop': sheets.open(stopSheet(host, owner)); return true;
+        case 'start': {
+          // Every stop still to come or running, or one would be left behind.
+          const stops = ofKind(heldBy(host.child(owner).control).orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > options.now());
+          void senderOf(owner).start(stops.map((o) => () => host.call('takeBack', { childId: owner, orderId: o.id }))).then(() => host.refresh());
+          return true;
+        }
+        case 'take-back': quick(owner, () => host.call('takeBack', { childId: owner, orderId: order })); return true;
+        case 'press-again': void senderOf(owner).again().then(() => host.refresh()); return true;
+        case 'open-site': sheets.open(openSiteSheet(host, owner)); return true;
+        case 'yes': {
+          if (asked?.ask.kind !== 'time') return true;
+          const { minutes } = asked.ask;
+          give(askId, asked.child.childId, minutes, askId, () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes, open: null }));
+          return true;
+        }
+        case 'yes-but': if (asked) sheets.open(asked.ask.kind === 'time' ? giveSheet(host, asked.child.childId, { minutes: asked.ask.minutes, askId }) : openSiteSheet(host, asked.child.childId, asked.ask)); return true;
+        case 'no': if (asked) sheets.open(sayNoSheet(host, asked.child.childId, asked.ask)); return true;
+        case 'ask-again': void senderOf(askId).again().then(() => settle(askId)); return true;
+        case 'limits': { const mine = edits.get(owner) ?? new Map<string, Edit>(); edits.set(owner, mine); sheets.open(limitsSheet(host, owner, mine)); return true; }
+        case 'sites': sheets.open(sitesSheet(host)); return true;
+        case 'look-rest': restOf.add(owner); options.changed(); return true;
+        case 'what': sheets.open(sessionSheet(host, { childId: owner, deviceId: laptop, from: Date.parse(from), to: Date.parse(to),
+          day: () => options.day(owner) ?? null, notes: () => notes.get(owner) ?? null,
+          look: (key) => { const day = options.day(owner); if (day) options.look(day, laptop, key); } })); return true;
+        default: return false;
+      }
+    },
+  };
+}
+export type Control = ReturnType<typeof createControl>;

@@ -17,6 +17,10 @@ export type Deps = {
   wait: (ms: number) => Promise<void>;
   shelf: Shelf;
   shrink: (base64: string) => Promise<string | null>;
+  /** May we restart? Not under half-typed work or a running game. */
+  quiet: () => Promise<boolean>;
+  /** The laptop belongs to this place from now on. What the limits held for another child goes. */
+  becomes: (deviceId: string) => Promise<void>;
 };
 const timer = 'minute';
 /** Chrome fires a late alarm late, never early, so half a period tells a repeat from the next one. */
@@ -211,7 +215,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
   }
 
   async function restartIfQuiet({ state }: Worker): Promise<void> {
-    if (!busy()) await applyUpdate(state, deps.now());
+    if (!busy()) await applyUpdate(state, deps.now(), deps.quiet);
   }
 
   async function oneMinute(worker: Worker, at: number, current: () => boolean, homeAnswered: boolean): Promise<void> {
@@ -320,6 +324,8 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
       if (old && !samePlace && sameChild) await within(deps.shelf.refile(old.deviceId, reply.deviceId), 10_000);
       await within(deps.shelf.forgetOthers(reply.deviceId), 10_000);
     } catch (error) { problem('Clearing what was waiting before: ' + words(error)); }
+    // Joining goes on without it: the limits find out for themselves within half a minute.
+    await within(deps.becomes(reply.deviceId), 5000).catch((error: unknown) => { problem('Clearing the last limits: ' + words(error)); });
     await sign(state);
     run('First minute', everyMinute);
     if (state.stuck) throw new Error('This laptop has joined and is taking pictures, but Chrome could not save that. Free some space, restart it, and see if it still knows.');

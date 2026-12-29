@@ -2,6 +2,7 @@ import { createClient, fetchPicture, localDate, type Call, type DayView, type Mi
 import { startChildPage } from '@leftajar/parent';
 import { connection } from './address.ts';
 import { DatabaseShelf } from './shelf-database.ts';
+import { myControls } from './my-controls.ts';
 import { ourFetch } from './small.ts';
 import { readSaved } from './state.ts';
 
@@ -40,7 +41,7 @@ async function start(): Promise<void> {
   }
 
   startChildPage({
-    root: document.getElementById('app')!, call, whenAway,
+    root: document.getElementById('app')!, call, whenAway, controls: myControls(deviceId),
     loadPicture: async (id, size) => {
       const kept = here.get(id)?.[size];
       return kept ? new Blob([Uint8Array.from(atob(kept), (c) => c.charCodeAt(0))], { type: 'image/jpeg' }) : fetchPicture(link, id, size, AbortSignal.timeout(20_000));

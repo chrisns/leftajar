@@ -1,6 +1,7 @@
 import * as z from 'zod';
 import { ApiError, PictureSize, routes, statuses, type Input, type Output, type RouteName, type Routes } from './api.ts';
 import { Id } from './primitives.ts';
+import type { AddedName } from './routes.ts';
 
 export type Laptop = { kind: 'laptop'; deviceId: string; childId: string };
 export type Parent = { kind: 'parent'; name: string };
@@ -11,7 +12,10 @@ export type Context<R extends RouteName> = {
   /** Added to the reply. signIn and signOut set the cookie here. */
   replyHeaders: Headers;
 };
-export type Handlers = { [R in RouteName]: (input: Input<R>, context: Context<R>) => Promise<Output<R>> };
+export type HandlersFor<Name extends RouteName> = { [R in Name]: (input: Input<R>, context: Context<R>) => Promise<Output<R>> };
+export type Handlers = HandlersFor<RouteName>;
+/** Those that server/src/control answers. */
+export type AddedHandlers = HandlersFor<AddedName>;
 export type FetchHandler = (request: Request) => Promise<Response>;
 
 const picturePattern = /^\/api\/picture\/([^/]+)\/([^/]+)$/;

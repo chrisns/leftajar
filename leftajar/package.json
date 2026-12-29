@@ -8,6 +8,7 @@
   },
   "workspaces": [
     "contract",
+    "rules",
     "extension",
     "server",
     "parent",
@@ -18,7 +19,8 @@
     "test": "vitest run",
     "typecheck": "node scripts/typecheck.mjs",
     "check": "npm run typecheck && npm test",
-    "browser": "node extension/scripts/browser.ts && node extension/scripts/known-page.ts && node parent/test/browser.ts && node parent/test/with-server.ts",
+    "browser": "node extension/scripts/browser.ts && node extension/scripts/known-page.ts && node extension/scripts/enforce-browser.ts && node extension/scripts/mended-browser.ts && node parent/test/browser.ts && node parent/test/control-browser.ts && node parent/test/mended-browser.ts && node parent/test/with-server.ts",
+    "evening": "node proof/scripts/evening.ts",
     "prove": "npm run check && node proof/scripts/all.ts"
   },
   "devDependencies": {

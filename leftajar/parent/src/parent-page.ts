@@ -1,5 +1,6 @@
 import { ApiError, isNewer, localDate, type Call, type DayView, type LaptopView, type Overview } from '@leftajar/contract';
 import { bare, createCare } from './care.ts';
+import { createControl, type Control } from './control.ts';
 import { dateBar, drawDay, drawKey } from './day.ts';
 import { html, show, type Html } from './html.ts';
 import { drawKept, dueSoon } from './kept.ts';
@@ -16,7 +17,8 @@ type State = {
   /** null follows today, past midnight as well. */
   date: string | null;
   days: Map<string, DayView>; todays: Map<string, DayView>;
-  showAll: Set<string>; lost: boolean; checking: boolean; moving: boolean;
+  showAll: Set<string>; lost: boolean; checking: boolean; moving: boolean; control: Control | null;
+  /** The limits have been asked for once. What sits below them waits, or it would jump from under a thumb. */ settled: boolean;
   /** Children with a day that could not be read this time. */ unread: Set<string>;
 };
 const everyMinute = 60_000;
@@ -27,6 +29,9 @@ const freshMs = 150_000;
 const twoDaysMs = 48 * 3_600_000;
 /** Never "none" for a day that has not been read. */
 const notLoaded = 'Pictures not loaded yet';
+
+/** Only to tell this parent's own answers from the other's. */
+const nameKey = 'leftajar-name';
 
 export function startParentPage(options: ParentPage): void {
   const { root, call, banner } = options;
@@ -65,6 +70,7 @@ export function startParentPage(options: ParentPage): void {
     stop();
     page.replaceChildren();
     show(page, html`${bannerLine}<p class="loading">One moment</p>`);
+    localStorage.removeItem(nameKey);
     try { await call('signOut', {}, AbortSignal.timeout(20_000)); }
     catch (error) {
       if (!(error instanceof ApiError && error.code === 'unauthorised')) {
@@ -95,7 +101,7 @@ export function startParentPage(options: ParentPage): void {
       event.preventDefault();
       const typed = new FormData(form);
       button.disabled = true;
-      call('signIn', { name: String(typed.get('name')), passphrase: String(typed.get('passphrase')) }).then(begin).catch((error: unknown) => {
+      call('signIn', { name: String(typed.get('name')), passphrase: String(typed.get('passphrase')) }).then(({ name }) => { localStorage.setItem(nameKey, name); return begin(); }).catch((error: unknown) => {
         button.disabled = false;
         const code = error instanceof ApiError ? error.code : null;
         say(code === 'unauthorised' || code === 'bad-request' ? 'That name or passphrase is not right.'
@@ -110,7 +116,7 @@ export function startParentPage(options: ParentPage): void {
       keep: (day, minute, [first]) => { care.keep(day, minute.at, first!); },
       lock: (day, minute, ids) => { care.lock(day, minute.at, ids); },
     });
-    const state: State = { overview, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() };
+    const state: State = { overview, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: false };
     const ending = new AbortController();
     const { signal } = ending;
     let turn = 0;
@@ -124,6 +130,11 @@ export function startParentPage(options: ParentPage): void {
         pictures.forget();
         draw();
       },
+    });
+    const control = state.control = createControl({
+      root, call, signal, overview: () => state.overview, now: () => nowOf(state), timeZone: () => zoneOf(state), me: () => localStorage.getItem(nameKey),
+      day: (childId) => state.days.get(childId), look: (day, laptopId, key) => { viewer.open(day, laptopId, key); },
+      fillIn: (drawn) => { pictures.fillIn(drawn); }, changed: () => { draw(); }, signedOut: () => { signIn('You have been signed out. Sign in again.'); },
     });
     stop = () => { ending.abort(); care.remove(); clearInterval(timer); viewer.remove(); pictures.forget(); if (joining.open) joining.close(); stop = () => undefined; };
 
@@ -177,11 +188,13 @@ export function startParentPage(options: ParentPage): void {
         Object.assign(state, { overview: latest, lost: false, checking: false, moving: false, unread, days: fill(days, state.days, came?.localDate), todays: fill(todays ?? days, state.todays, came?.today) });
         if (!first) state.fetched = Date.now();
         for (const day of [...days.values(), ...(todays?.values() ?? [])]) viewer.refresh(day);
+        // The pictures are shown first, and do not wait for this.
+        void control.refresh().then(() => { state.settled = true; if (mine === turn) draw(); });
       } catch (error) {
         if (mine !== turn || signal.aborted) return;
         if (error instanceof ApiError && error.code === 'unauthorised') { signIn('You have been signed out. Sign in again.'); return; }
         console.error(error);
-        Object.assign(state, { lost: true, checking: false, moving: false });
+        Object.assign(state, { lost: true, checking: false, moving: false, settled: true });
       } finally { clearTimeout(slow); }
       draw();
     }
@@ -196,7 +209,7 @@ export function startParentPage(options: ParentPage): void {
 
     page.addEventListener('click', (event) => {
       const pressed = (event.target as Element).closest<HTMLElement>('[data-do]');
-      if (!pressed) return;
+      if (!pressed || control.press(pressed)) return;
       const { owner = '', where = '', stop: key = '', date } = pressed.dataset;
       switch (pressed.dataset.do) {
         case 'open': {
@@ -274,7 +287,7 @@ const childName = ({ children }: Overview, childId: string): string => children.
 
 /** The whole page once signed in. Exported for its test. */
 export function home(state: State): Html {
-  const { overview, days, lost, checking, moving } = state;
+  const { overview, days, lost, checking, moving, control, settled } = state;
   const now = nowOf(state);
   const zone = zoneOf(state);
   const views = [...days.values()];
@@ -290,16 +303,19 @@ export function home(state: State): Html {
     ${(overview.lockedAway ?? []).map((l) => html`<p class="alarm" data-key="locked-${l.childId}-${l.at}">${count(l.pictures, 'picture')} from ${childName(overview, l.childId)}'s laptop, locked away by ${l.by} on ${longDate(dateOf(Date.parse(l.at), zone))}. The address: ${l.addresses.map(bare).join(', ')}. If nobody has rung the police about it, do it today. <button data-do="steps">What to do</button></p>`)}
     ${(overview.notPictured ?? []).map((n) => html`<p class="checking" data-key="refused-${n.childId}-${n.address}">No pictures of ${bare(n.address)} are being kept for ${childName(overview, n.childId)}, since it was locked away. <button data-do="picture-again" data-owner="${n.childId}" data-address="${n.address}">Picture it again</button></p>`)}
     ${views.flatMap((day) => dueSoon(day).map((k) => html`<p class="alarm" data-key="due-${k.keepId}">${day.childName}'s kept pictures: look again by ${longDate(k.reviewOn)}, or they are deleted on ${longDate(k.goesOn)}. See "Kept for longer", below.</p>`))}
+    ${control?.asks()}
     <div class="now" data-key="now">${overview.children.map((child) => nowCard(child, state, now, zone, current))}</div>
+    ${control?.orders()}
     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
       const day = days.get(childId);
-      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawKept(day, true)}</section>`;
+      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${control?.look(childId)}${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId), ...(control ? { under: control.under(childId) } : {}) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawKept(day, true)}</section>`;
     })}</div>${drawKey()}${worried(shown.keptDays)}`}
-    <section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
+    ${control?.rules()}
+    ${settled && html`<section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
         ${child.laptops.map((laptop) => laptopLine(laptop, offered(child, overview), now, zone, current))}
         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
-    </section>
+    </section>`}
     <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones. They show what was open on a child's account, not who was sitting there. "Keep this", on a picture, holds it for longer. There is no second copy of anything here.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;
 }
 
@@ -307,7 +323,7 @@ export function home(state: State): Html {
  * The first thing seen: every child, side by side, as they are now. It never says that all is well: a picture a minute
  * cannot know. And it never remarks that a laptop is awake with no new picture: that is how a visit to a help site looks.
  */
-function nowCard(child: Child, { overview, todays, unread }: State, now: number, zone: string, current: boolean): Html {
+function nowCard(child: Child, { overview, todays, unread, control }: State, now: number, zone: string, current: boolean): Html {
   const day = todays.get(child.childId);
   const last = day && latestMinute(day);
   const taken = last && clockAndDay(last.minute.at, day.today, zone);
@@ -329,7 +345,7 @@ function nowCard(child: Child, { overview, todays, unread }: State, now: number,
     ${last && laptopId
       ? html`<button class="latest" data-key="latest" data-do="open" data-today data-where="${child.childId}/${laptopId}" data-stop="${last.key}" aria-label="${child.name}'s latest picture, ${taken}${other && '. ' + elseInFront}">
           ${picture(last.main.picture.id, 'full')}<span><time>Taken ${taken}</time><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small>${other && html`<small>${elseInFront}</small>`}</span></button>`
-      : html`<p class="none">${day && day.localDate === day.today ? 'No pictures yet today' : notLoaded}</p>`}</section>`;
+      : html`<p class="none">${day && day.localDate === day.today ? 'No pictures yet today' : notLoaded}</p>`}${control?.time(child.childId)}</section>`;
 }
 
 /** The one place that says what to do next. Always the same words, so it never points at a picture or a child. */

@@ -86,7 +86,9 @@ try {
   await page.getByRole('button', { name: '16:34, Not pictured' }).waitFor();
   await page.getByRole('button', { name: '16:35, Types of volcano' }).click();
   await page.getByText('1 other window: not pictured.').waitFor();
-  assert.doesNotMatch(await page.content(), /childline|Private words/i);
+  // Without the script, which has the list of help sites in it.
+  const drawn = await page.evaluate(() => { const all = document.documentElement.cloneNode(true) as HTMLElement; all.querySelectorAll('script').forEach((s) => { s.remove(); }); return all.outerHTML; });
+  assert.doesNotMatch(drawn, /childline|Private words/i);
   await page.goBack();
   console.log('ok    a help site an older laptop pictured is only "Not pictured", alone or beside another window');
 

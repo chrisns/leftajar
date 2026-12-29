@@ -1,8 +1,10 @@
 import { chmodSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ApiError, createFetchHandler, ErrorBody, isNewer, limits, statuses } from '@leftajar/contract';
+import { addedBodyLimits, ApiError, createFetchHandler, ErrorBody, isNewer, limits, statuses } from '@leftajar/contract';
 import { cleanUp } from './clean-up.ts';
-import type { Core } from './core.ts';
+import { createControl } from './control/control.ts';
+import { keepReading, wordsRead, type Reader } from './control/reading.ts';
+import type { ControlCore } from './control/shared.ts';
 import { databaseFile, get, openDatabase, run } from './db.ts';
 import { createHandlers, openPicture } from './handlers.ts';
 import type { Household } from './household.ts';
@@ -37,20 +39,36 @@ export async function openFamily(options: {
   onInternalError: (error: unknown) => void;
   onProblem: (message: string) => void;
   now?: () => number;
+  /** find/ and the program that reads pictures, when there are any. */
+  findInDay?: ControlCore['findInDay'];
+  readPictures?: ControlCore['readPictures'];
+  /** Or the program itself. Then every picture is read in its own time, and the words are kept with it. */
+  reader?: Reader | null;
+  /** Off unless the parents have settled that they may. */
+  maySearch?: boolean;
 }): Promise<Family> {
   const { dataDir, household, onInternalError, onProblem } = options;
   const pictureDir = join(dataDir, 'pictures');
   mkdirSync(pictureDir, { recursive: true, mode: 0o700 });
   const db = openDatabase(join(dataDir, databaseFile));
-  const core: Core = { db, household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now, looks: new Map(), going: new Set() };
+  const stopping = new AbortController();
+  const core: ControlCore = {
+    db, household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now, looks: new Map(), going: new Set(),
+    stopping: stopping.signal, findInDay: options.findInDay ?? null, readPictures: options.readPictures ?? null, maySearch: options.maySearch ?? false,
+  };
+  const { reader } = options;
+  if (reader) core.readPictures = (ids) => wordsRead(core, ids);
+  const control = createControl(core);
+  // In this order: the second ends by emptying the write-ahead log.
+  const cleanAll = async (as: ControlCore, ageMs: number): Promise<unknown> => { control.cleanUp(as); return cleanUp(as, ageMs, onProblem); };
   try {
     chmodSync(join(dataDir, databaseFile), 0o600);
     checkKey(db, core.seal);
     dropEndedSignIns(core);
     // The children were told the old number. If it went up while we were off, what is past the old one must not come back.
     const last = get<{ days: number }>(db, 'SELECT days FROM kept_days')?.days;
-    const asTold: Core = { ...core, household: { ...household, keptDays: Math.min(last ?? household.keptDays, household.keptDays) } };
-    if (await cleanUp(asTold, strayAgeAtStartMs, onProblem) !== null) {
+    const asTold: ControlCore = { ...core, household: { ...household, keptDays: Math.min(last ?? household.keptDays, household.keptDays) } };
+    if (await cleanAll(asTold, strayAgeAtStartMs) !== null) {
       // One bad file must not shut the pages. A folder that nothing can be deleted from must: we would take in pictures that never go.
       const trial = join(pictureDir, 'can-this-go');
       writeFileSync(trial, '');
@@ -73,7 +91,7 @@ export async function openFamily(options: {
     return ready.reduce<string | null>((top, r) => (r && (top === null || isNewer(r.release.version, top)) ? r.release.version : top), null);
   }
   const api = createFetchHandler({
-    handlers: createHandlers(core, newestVersion),
+    handlers: { ...createHandlers(core, newestVersion), ...control.handlers },
     identify: async (request) => (request.headers.has('authorization') ? identifyLaptop(core, request) : identifyParent(core, request)),
     picture: (id, size, caller) => openPicture(core, id, size, caller),
     onInternalError,
@@ -96,10 +114,12 @@ export async function openFamily(options: {
     work.then(forget, forget);
     return work;
   }
+  if (reader) void track(keepReading(core, reader, onInternalError));
   return {
     fetch: (request) => track(answer(request)),
-    cleanUp: () => track(cleanUp(core, strayAgeMs, onProblem).then((fault) => { if (fault !== null) throw fault; })),
+    cleanUp: () => track(cleanAll(core, strayAgeMs).then((fault) => { if (fault !== null) throw fault; })),
     async close() {
+      stopping.abort(); // Or we would wait for every held check-in.
       await Promise.allSettled(running);
       db.close();
     },
@@ -107,7 +127,7 @@ export async function openFamily(options: {
 }
 
 /** Five hundred gaps are about 80 kB. Everything not listed is a few words. */
-const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000 };
+const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000, ...addedBodyLimits };
 
 /** 'bad-request': it would be just as big next time. */
 const tooBig = (): Response => Response.json(ErrorBody.parse({ error: { code: 'bad-request', message: 'Too big' } }),
@@ -125,5 +145,5 @@ function cutOff(request: Request, limit: number): Request {
     },
   }));
   // Node needs duplex for a streamed body; the DOM types do not know it.
-  return new Request(request.url, { method: request.method, headers: request.headers, body, duplex: 'half' } as RequestInit);
+  return new Request(request.url, { method: request.method, headers: request.headers, body, duplex: 'half', signal: request.signal } as RequestInit);
 }

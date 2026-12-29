@@ -1,0 +1,91 @@
+import { Ask, AskAnswer, Claim, Counted, Id, Instant, Order, OrderAnswer, readable, Rules, SiteRule, Used } from '@leftajar/contract';
+import type { Clock, Note, Told } from '@leftajar/rules';
+import * as z from 'zod';
+
+z.config({ jitless: true });
+
+/** A button that has been pressed. What is not in `claim` stays on the laptop. */
+export const Claimed = z.object({
+  claim: Claim,
+  /** null covers every page that could be either. */
+  page: z.object({ key: z.string(), url: z.string() }).nullable(),
+  lastUsed: z.number(), funMs: z.number(), unsent: z.boolean(),
+});
+export type Claimed = z.infer<typeof Claimed>;
+const Asked = z.object({ ask: Ask, unsent: z.boolean(), answer: AskAnswer.nullable() });
+export type Asked = z.infer<typeof Asked>;
+const News = z.object({ id: z.string(), at: z.number(), text: z.string(), said: z.boolean() });
+
+/** One bad item costs itself and not the list. */
+const list = <T extends z.ZodType>(item: T) => z.array(z.unknown()).catch([]).transform((all) => all.flatMap((one): z.output<T>[] => { const p = item.safeParse(one); return p.success ? [p.data] : []; }));
+const Millis = z.number().finite();
+const Shape = z.object({
+  /** Whose laptop this is. Everything below belongs to it. */
+  deviceId: Id.nullable().catch(null),
+  rules: list(Rules),
+  rulesRefused: z.string().nullable().catch(null),
+  /** So bad rules are not fetched again every minute. */
+  refusedVersion: Millis.catch(0),
+  orders: list(Order).transform(readable),
+  toAnswer: list(OrderAnswer), answered: list(z.string()),
+  used: list(Used), notes: list(z.object({ at: Instant, as: Counted.shape.as, ms: Millis, claimId: Id.nullable() })),
+  unsent: list(Counted),
+  clock: z.object({ wall: Millis, steady: Millis, run: z.string(), offsetMs: Millis }).nullable().catch(null),
+  /** What the time since the last look goes to. */
+  inUse: z.object({ as: Counted.shape.as, claimId: Id.nullable() }).nullable().catch(null),
+  told: z.object({ day: z.string(), points: z.record(z.string(), z.array(z.number())) }).nullable().catch(null),
+  claims: list(Claimed), asks: list(Asked), news: list(News),
+  /** Tabs we made silent, so that we give their sound back and nobody else's. */
+  muted: list(z.number()),
+  /** A page that may finish though its time has gone, and until when. Kept, so that the worker stopping does not take it away. */
+  grace: z.object({ tab: z.number(), url: z.string(), until: Millis }).nullable().catch(null),
+  /** Sites a parent opened as something other than play. An order goes when it is over, and the child's work may still be there. */
+  work: list(z.object({ id: Id, domain: z.string(), path: z.string().nullable(), until: Millis })),
+  /** For a grown-up mending this. Never says which page. */
+  trouble: z.string().nullable().catch(null),
+});
+export type Data = Omit<z.infer<typeof Shape>, 'told'> & { clock: Clock | null; notes: Note[]; told: Told | null };
+const prefix = 'enforce.';
+type Raw = Record<string, unknown>;
+
+async function stored(): Promise<Raw> {
+  const all: Raw = await chrome.storage.local.get(null);
+  return Object.fromEntries(Object.entries(all).filter(([key]) => key.startsWith(prefix)).map(([key, value]) => [key.slice(prefix.length), value]));
+}
+const parse = (raw: Raw): Data => Shape.parse(Object.fromEntries(Object.keys(Shape.shape).map((key) => [key, raw[key]])));
+
+/** Beside ../state.ts and never in its way: every key begins "enforce.". Our own pages load one too, and must never save it. */
+export class State {
+  data: Data;
+  /** There are rules and we cannot read them. Not the same as having none: fun shuts. */
+  broken: boolean;
+  /** What could still be read of the family's list, so homework stays open meanwhile. */
+  salvaged: SiteRule[];
+  #written: Raw;
+  private constructor(raw: Raw) {
+    this.data = parse(raw);
+    const held = Array.isArray(raw['rules']) ? raw['rules'] as unknown[] : raw['rules'] === undefined ? [] : [raw['rules']];
+    this.broken = held.length > 0 && this.data.rules.length < held.length;
+    this.salvaged = this.broken ? held.flatMap((r) => list(SiteRule).parse((r as Raw | null)?.['sites'])) : [];
+    // Half of them is worse than none: the other half may be the newer.
+    if (this.broken) this.data.rules = [];
+    this.#written = raw;
+  }
+  static load = async (): Promise<State> => new State(await stored());
+
+  /** All that changed, in one write: minutes are never gone from one place before they are in the other. */
+  async save(): Promise<void> {
+    const changed = Object.entries(this.data).filter(([key, value]) => !(key === 'rules' && this.broken) && JSON.stringify(value) !== JSON.stringify(this.#written[key]));
+    if (changed.length === 0) return;
+    const copy = structuredClone(Object.fromEntries(changed)) as Raw;
+    await chrome.storage.local.set(Object.fromEntries(Object.entries(copy).map(([key, value]) => [prefix + key, value])));
+    this.#written = { ...this.#written, ...copy };
+  }
+  believe(rules: Rules[]): void { this.data.rules = rules; this.broken = false; this.salvaged = []; }
+  /** Another child's laptop now. Nothing of the last one's may be shown, obeyed or sent. The time is nobody's, so it stays. */
+  forget(deviceId: string | null): void {
+    this.data = { ...parse({}), deviceId, clock: this.data.clock };
+    this.broken = false;
+    this.salvaged = [];
+  }
+}

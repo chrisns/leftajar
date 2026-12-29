@@ -1,6 +1,7 @@
 import * as z from 'zod';
 import * as l from './laptop.ts';
 import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
+import { added } from './routes.ts';
 import { DayView, Kept, Overview } from './views.ts';
 
 const Nothing = z.object({});
@@ -61,6 +62,9 @@ export const routes = {
   /** After a lock home keeps no new picture of that page for that child, until this. Only for what is taken from now on. */
   pictureAgain: route('parent', z.object({ childId: Id, address: z.string().max(2000) }), Nothing),
   signOut: route('parent', Nothing, Nothing),
+
+  /** Everything from 0.2 on is in routes.ts, under the same rules. */
+  ...added,
 };
 export type Routes = typeof routes;
 export type RouteName = keyof Routes;

@@ -1,0 +1,27 @@
+import { clockAt, type Counted, type DayNotes } from '@leftajar/contract';
+import { html, type Html } from './html.ts';
+import { answersIn, claimsIn, correctionsIn, countedAs, type Span } from './judge.ts';
+import { buttonWords, countedWords, minutes, minutesOf } from './say.ts';
+
+// What was said and counted about a stretch, in the same words for a parent and a child.
+
+export function claimLine(c: DayNotes['claims'][number], who: string, timeZone: string): string {
+  const late = Date.parse(c.pressedAt) > Date.parse(c.to);
+  return `${who} said: ${buttonWords[c.button].toLowerCase()}${c.words ? `, “${c.words}”` : ''}. ${clockAt(c.from, timeZone)} to ${clockAt(c.to, timeZone)}${late ? ', said afterwards' : ''}.`;
+}
+export function countedLine(sum: Record<Counted['as'], number>): string {
+  const parts = (['fun', 'trust', 'school'] as const).filter((as) => sum[as] > 0).map((as) => `${minutes(sum[as])} ${countedWords[as]}`);
+  return parts.length > 0 ? 'Counted: ' + parts.join(', ') + '.' : 'Nothing was counted.';
+}
+export const answerLines = (notes: DayNotes, span: Span, timeZone: string): string[] => [
+  ...answersIn(notes, span).map((a) => `${a.by} said ${{ school: 'school', 'own-interest': 'own interest', 'not-sure': 'not sure' }[a.says]} at ${clockAt(a.at, timeZone)}, for ${clockAt(a.from, timeZone)} to ${clockAt(a.to, timeZone)}.`),
+  ...correctionsIn(notes, span).map((c) => (c.way === 'give-back' ? `${c.by} gave ${minutesOf(c.minutes)} back.` : `${c.by} took ${minutesOf(c.minutes)} off.`)),
+];
+const guessWords = { school: 'this may be school', 'own-interest': 'this may be own interest', 'changed-part-way': 'this may have changed part way', 'cannot-tell': '' };
+/** Goes under a strip. `who` is "Juniper", or "You" on the child's own page. */
+export function drawTold(notes: DayNotes, span: Span, who: string, timeZone: string, button: Html | false): Html {
+  const guess = notes.suggestions.find((g) => g.deviceId === span.deviceId && Date.parse(g.from) < Date.parse(span.to) && Date.parse(g.to) > Date.parse(span.from) && g.says !== 'cannot-tell');
+  const lines = [...claimsIn(notes, span).map((c) => claimLine(c, who, timeZone)), countedLine(countedAs(notes, span)), ...answerLines(notes, span, timeZone),
+    ...(guess ? [`Only a guess, from page names: ${guessWords[guess.says]}.`] : [])];
+  return html`<div class="told-under"><div>${lines.map((l) => html`<p>${l}</p>`)}</div>${button}</div>`;
+}

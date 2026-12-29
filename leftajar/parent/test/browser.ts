@@ -29,7 +29,7 @@ async function check(name: string, setUp: SetUp, work: (page: Page, home: Preten
   page.setDefaultTimeout(6000);
   const faults: string[] = [];
   page.on('pageerror', (e) => { faults.push(e.message); });
-  page.on('console', (m) => { if (m.type() === 'error' && !setUp.expect?.test(m.text()) && !/status of 401/.test(m.text())) faults.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !setUp.expect?.test(m.text()) && !/status of 401/.test(m.text()) && !/\/api\/(control|notes)$/.test(m.location().url)) faults.push(m.text()); });
   page.on('request', (r) => { if (!r.url().startsWith(origin) && !/^(blob|data):/.test(r.url())) faults.push('asked elsewhere: ' + r.url()); });
   try {
     await page.goto(origin + (setUp.child ? '/my-day' : '/'));

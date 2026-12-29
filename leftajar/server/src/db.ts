@@ -1,4 +1,5 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import { secondStep, thirdStep } from './control/tables.ts';
 
 export type Db = DatabaseSync;
 export const databaseFile = 'leftajar.sqlite';
@@ -56,7 +57,7 @@ const migrations = [`
   ) STRICT;
 `, `
   CREATE TABLE kept_days (one INTEGER PRIMARY KEY CHECK (one = 1), days INTEGER NOT NULL) STRICT;
-`];
+`, secondStep, thirdStep];
 
 export function openDatabase(path: string): Db {
   const db = new DatabaseSync(path, { timeout: 5000 });
