@@ -65,7 +65,8 @@ describe('the passphrase from 1Password', () => {
     write('settings.json', { ...shared, passphraseFrom: reference });
     expect(() => new Records(home).settings()).toThrow('settings.json is public');
   });
-  test('git ignores the private settings, the changes and the note of the tests', () => {
+  // The copy that proof/scripts/fresh-install.ts makes is not in git.
+  test.runIf(spawnSync('git', ['rev-parse', '--git-dir'], { cwd: import.meta.dirname }).status === 0)('git ignores the private settings, the changes and the note of the tests', () => {
     const root = new URL('..', import.meta.url).pathname;
     const { stdout } = spawnSync('git', ['check-ignore', 'settings.local.json', 'changes.diff', 'tested.json'], { cwd: root, encoding: 'utf8' });
     expect(stdout.trim().split('\n')).toEqual(['settings.local.json', 'changes.diff', 'tested.json']);
