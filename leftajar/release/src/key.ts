@@ -31,12 +31,12 @@ export function readKey(path: string, passphrase?: string): KeyObject {
 /**
  * What the commands sign with. The file is looked at now, so a missing or unlocked key is refused before the tests run.
  * The passphrase is asked for only when the answer is called, just before signing. Three tries: the tests take a quarter
- * of an hour. Mode 600 keeps out other people, not other programs, so an unlocked key is as good as given away.
+ * of an hour. A password manager gives the same answer each time, so it gets one. Mode 600 keeps out other people, not other programs, so an unlocked key is as good as given away.
  */
-export function unlockFrom(path: string, ask: Ask): () => Promise<KeyObject> {
+export function unlockFrom(path: string, ask: Ask, tries = 3): () => Promise<KeyObject> {
   if (!isLocked(readPem(path))) throw new Error(`${path} is not locked with a passphrase, so any program on this computer can copy it. Make a locked one: INSTALL.md, "Before you start", 2.`);
   return async () => {
-    for (let left = 2; ; left -= 1) {
+    for (let left = tries - 1; ; left -= 1) {
       const passphrase = await ask('Passphrase of the signing key: ');
       try { return readKey(path, passphrase); } catch (error) {
         if (left === 0) throw error;

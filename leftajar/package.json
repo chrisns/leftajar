@@ -19,9 +19,10 @@
     "test": "vitest run",
     "typecheck": "node scripts/typecheck.mjs",
     "check": "npm run typecheck && npm test",
-    "browser": "node extension/scripts/browser.ts && node extension/scripts/known-page.ts && node extension/scripts/enforce-browser.ts && node extension/scripts/mended-browser.ts && node parent/test/browser.ts && node parent/test/control-browser.ts && node parent/test/mended-browser.ts && node parent/test/with-server.ts",
+    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" \"extension/scripts/browser.ts --part offline\" \"extension/scripts/browser.ts --part boxes\" extension/scripts/known-page.ts extension/scripts/enforce-browser.ts extension/scripts/mended-browser.ts parent/test/browser.ts parent/test/control-browser.ts parent/test/mended-browser.ts parent/test/with-server.ts",
     "evening": "node proof/scripts/evening.ts",
-    "prove": "npm run check && node proof/scripts/all.ts"
+    "whole": "node proof/scripts/all.ts --together",
+    "prove": "npm run check && npm run whole"
   },
   "devDependencies": {
     "@types/chrome": "0.3.10",

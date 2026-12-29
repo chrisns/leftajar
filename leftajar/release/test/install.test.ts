@@ -13,12 +13,12 @@ test('the ways round Leftajar that need no skill are shut by a setting', () => {
     DeveloperToolsAvailability: '2', SystemFeaturesDisableList: '["crosh"]', QuickUnlockModeAllowlist: '["PIN"]',
   });
   // Bookmarks that run code, saved games, and the clock page.
-  expect(list('URLBlocklist')).toEqual(expect.arrayContaining(['javascript://*', 'file://*', 'data:*', 'chrome://set-time']));
+  expect(list('URLBlocklist')).toEqual(expect.arrayContaining(['javascript://*', 'file://*', 'data://*', 'chrome://set-time']));
 });
 
 test('no page the parent is told to open is blocked, and nothing on the web is', () => {
   const blocked = list('URLBlocklist');
   expect(blocked).not.toHaveLength(0);
   for (const page of ['chrome://policy', 'chrome://extensions', 'chrome://*', '*']) expect(blocked).not.toContain(page);
-  for (const entry of blocked) expect(entry).toMatch(/^(javascript:\/\/\*|file:\/\/\*|data:\*|view-source:\*|chrome:\/\/[a-z-]+)$/);
+  for (const entry of blocked) expect(entry).toMatch(/^(javascript:\/\/\*|file:\/\/\*|data:\/\/\*|view-source:\*|chrome:\/\/[a-z-]+)$/);
 });
