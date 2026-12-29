@@ -1,7 +1,7 @@
 import { helpSites, type Order } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { matches } from './fake-chrome.ts';
-import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, rowan, said, told, video } from './laptop.ts';
+import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, rowan, said, start, told, video } from './laptop.ts';
 
 const notOpen = (url: string): string => 'chrome-extension://fake/not-open.html#' + url;
 const drive = 'https://drive.google.com/drive/my-drive';
@@ -36,6 +36,35 @@ test('more time: the curtain lifts and the sound comes back, but not to a tab th
   laptop.chrome.local.kept['enforce.orders'] = [{ id: 'o', by: 'Alex', at: '2026-12-08T17:00:00Z', what: { kind: 'give', day: '2026-12-08', minutes: 15 } }];
   await laptop.boot();
   expect([told(tab)?.cover, tab.mutedInfo.muted, quiet.mutedInfo.muted]).toEqual([null, false, true]);
+});
+test('homework covered because the laptop is closed: a child unmutes it, it is silent again at the next look, and is heard once it opens', async () => {
+  const early = { funCloses: '16:00', laptopCloses: '16:30' };
+  const laptop = new Laptop({ rules: [{ ...juniper, nights: { beforeSchool: early, other: early } }] });
+  const tab = laptop.chrome.open(homework);
+  await laptop.boot();
+  await laptop.look();
+  expect([told(tab)?.cover?.title, tab.mutedInfo.muted]).toEqual([expect.any(String), true]);
+  const heard = tab.page.heard.length;
+  tab.mutedInfo.muted = false; // from the tab's own menu
+  tab.audible = tab.page.playing = true;
+  await laptop.look();
+  // Nothing new was said: that is why it used to be left alone.
+  expect([tab.mutedInfo.muted, tab.page.playing, tab.page.heard.length - heard]).toEqual([true, false, 0]);
+  laptop.chrome.killWorker();
+  laptop.chrome.local.kept['enforce.rules'] = [structuredClone(juniper)];
+  await laptop.boot();
+  expect([told(tab)?.cover, tab.mutedInfo.muted]).toEqual([null, false]);
+});
+test('a fault of ours does not mute a tab at every look: the page may still be inside its time', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  laptop.decide = () => { throw new Error('broken'); };
+  await laptop.look();
+  expect(told(tab)?.cover?.fault).toBe(true);
+  tab.mutedInfo.muted = false;
+  await laptop.look();
+  expect(tab.mutedInfo.muted).toBe(false);
 });
 test('fun closes for the night, and homework has no closing time', async () => {
   const laptop = new Laptop();
@@ -73,6 +102,18 @@ test('a page open since before we were installed is given our script; one that c
   await laptop.boot();
   expect(told(tab)?.cover).toBeTruthy();
   expect(odd.url).toBe(notOpen('data:text/html,game'));
+});
+test('NR4: a typed data: page is moved off while there is still fun left', async () => {
+  const laptop = new Laptop();
+  laptop.chrome.open(homework);
+  await laptop.boot();
+  const odd = laptop.chrome.tab('data:text/html,<iframe src="https://games.example/"></iframe>', { canHold: false });
+  await laptop.look();
+  expect(odd.url).toBe(notOpen('data:text/html,<iframe src="https://games.example/"></iframe>'));
+  // Chrome refuses an address over 2 MB, and then the page would stay.
+  const long = laptop.chrome.tab('data:text/html,' + ' '.repeat(2_000_000), { canHold: false });
+  await laptop.look();
+  expect([long.url.startsWith(notOpen('data:')), long.url.length < 200_000]).toEqual([true, true]);
 });
 test('the browser restarts and our worker never does: fun is shut, homework is not', async () => {
   const laptop = new Laptop();
@@ -114,6 +155,36 @@ test('the rules engine breaks: homework and help carry on, an open game keeps it
   expect([laptop.chrome.routed(hamsters), laptop.chrome.routed(homework), laptop.chrome.routed('https://sums.example/'), laptop.chrome.routed(help)]).toEqual([notOpen(hamsters), homework, 'https://sums.example/', help]);
   expect(laptop.saved.trouble).toContain('(address)');
 });
+test('the rules engine breaks: an open game keeps its sound until its own deadline, and is silenced then', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(50) });
+  const tab = laptop.chrome.open(cloudgame, { playing: true });
+  await laptop.boot();
+  laptop.decide = () => { throw new Error('broken'); };
+  const state = (): unknown => [tab.mutedInfo.muted, tab.page.playing];
+  for (let minutes = 7; minutes < 50; minutes += 7) { await laptop.pass(7 * 60); expect(state(), minutes + ' min').toEqual([false, true]); }
+  await laptop.pass(2 * 60);
+  expect(state()).toEqual([true, false]);
+});
+test('news is kept while a page ignores our fault, and is not taken for said', async () => {
+  const laptop = new Laptop({ rules: [juniper], news: [{ id: 'n', at: start, text: 'Alex said yes', said: false }] });
+  laptop.chrome.open(cloudgame).page.until = start + 60_000;
+  laptop.decide = () => { throw new Error('broken'); };
+  await laptop.boot();
+  expect(laptop.saved.news[0]?.said).toBe(false);
+  await laptop.pass(90);
+  expect(laptop.saved.news[0]?.said).toBe(true);
+});
+test('a page that answers nothing is silenced when its time is up, and not for a fault of ours', async () => {
+  for (const [fault, muted] of [[true, false], [false, true]] as const) {
+    const laptop = new Laptop();
+    const tab = laptop.chrome.open(cloudgame, { playing: true });
+    await laptop.boot();
+    tab.page.stuck = true;
+    if (fault) { laptop.decide = () => { throw new Error('broken'); }; await laptop.look(); }
+    else { laptop.chrome.killWorker(); laptop.chrome.local.kept['enforce.used'] = leaving(0); await laptop.boot(); }
+    expect([tab.mutedInfo.muted, tab.page.playing], fault ? 'a fault' : 'no time left').toEqual([muted, !muted]);
+  }
+}, 40_000);
 test('saved rules that cannot be read are not the same as none', async () => {
   const laptop = new Laptop({ rules: [{ ...juniper, trustMinutes: 'lots' } as never] });
   const doc = laptop.chrome.open('https://sums.example/7');
@@ -131,6 +202,26 @@ test('one video for school opens, and only that one', async () => {
   expect(laptop.chrome.routed(video)).toBe(video);
   expect(laptop.chrome.routed('https://m.youtube.com/watch?t=4&v=abc')).toBe('https://m.youtube.com/watch?t=4&v=abc');
   for (const url of ['https://www.youtube.com/watch?v=abcd', 'https://www.youtube.com/watch?v=x&w=abc', 'https://www.youtube.com/', 'https://evil.example/watch?v=abc']) expect(laptop.chrome.routed(url), url).toBe(notOpen(url));
+});
+test.each(['first on the list', 'opened for a while by a parent'])('the front page of a play site for school opens that page and no other play: a site %s', async (how) => {
+  const site = { domain: 'levels.example', path: null };
+  const page = 'https://levels.example/';
+  const span = { from: '2026-12-08T16:00:00Z', to: '2026-12-08T18:00:00Z' };
+  const laptop = new Laptop({ used: leaving(0), ...(how === 'first on the list' ? { rules: [{ ...juniper, sites: [{ ...site, kind: 'play' }, ...juniper.sites] }] }
+    : { rules: [juniper], orders: [{ id: 'o', by: 'Alex', at: span.from, what: { kind: 'open-site', site, as: 'play', ...span } }] }) });
+  await laptop.boot();
+  const press = async (url: string): Promise<void> => {
+    await laptop.chrome.send({ kind: 'leftajar-ours', url, do: { what: 'press', button: 'for-school' } });
+    await laptop.enforcer.settled();
+  };
+  const others = ['https://www.youtube.com/', video, page + 'other', page + '?a'];
+  await press(page);
+  expect(laptop.chrome.routed(page)).toBe(page);
+  for (const url of others) expect.soft(laptop.chrome.routed(url), url).toBe(notOpen(url));
+  // What is said of a page that could be either is for all of those, and still opens them.
+  await press(hamsters);
+  expect(laptop.chrome.routed('https://vikings.example/')).toBe('https://vikings.example/');
+  for (const url of [...others, cloudgame]) expect.soft(laptop.chrome.routed(url), url).toBe(notOpen(url));
 });
 test('another laptop used it all: two minutes to finish, once, and they are not charged', async () => {
   const laptop = new Laptop();
@@ -157,12 +248,36 @@ test('no restart under a running game or half-typed work', async () => {
   tab.page.typed = true;
   expect(await laptop.enforcer.quiet()).toBe(false);
 });
+test('the two minutes to finish are not charged, and are not given again', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await laptop.pass(60);
+  let sent = 0; // dropped here once home has it
+  laptop.line = async () => ({ deviceId: 'one', call: (async (_: string, { minutes = [] }: { minutes?: { seconds: number }[] }) => {
+    for (const m of minutes) sent += m.seconds;
+    return { serverTime: new Date(laptop.time).toISOString(), rulesVersion: 1, orders: [], used: leaving(0), askAnswers: [] };
+  }) as never });
+  const seen = () => ({ covered: Boolean(told(tab)?.cover), notices: said(tab).length, seconds: Object.values(laptop.counted).reduce((sum, n) => sum + n, sent) });
+  await laptop.pass(30);
+  expect(said(tab).at(-1)).toContain('About 2 min');
+  expect(seen()).toEqual({ covered: false, notices: 1, seconds: 90 });
+  await laptop.pass(130);
+  for (let minute = 0; minute <= 5; minute++) {
+    expect(seen(), minute + ' min after').toEqual({ covered: true, notices: 1, seconds: 90 });
+    await laptop.pass(60);
+  }
+});
 test('a web page cannot speak as our own page, nor another extension as us', async () => {
   const laptop = new Laptop();
   const tab = laptop.chrome.open(cloudgame);
   await laptop.boot();
   expect(await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }, tab)).toBe('ignored');
   expect(await laptop.chrome.send({ kind: 'join' })).toBe('ignored'); // 0.1's own, for its own listener
+  // Another extension: everything else about the message is right, so only its id can stop it.
+  expect(await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: { what: 'view' } }, undefined, 'another')).toBe('ignored');
+  expect(await laptop.chrome.send({ kind: 'leftajar-page', do: { what: 'here' } }, tab, 'another')).toBe('ignored');
+  expect(await laptop.chrome.send({ kind: 'leftajar-page', do: { what: 'here' } }, tab)).toMatchObject({ ok: true }); // the same from us is heard
 });
 const stopped: Order = { id: 'stop', by: 'Alex', at: '2026-12-08T16:59:00Z', what: { kind: 'stop-fun', from: '2026-12-08T16:59:00Z', to: '2026-12-08T19:00:00Z' } };
 test('a game in a blank tab: counted, then shut, and it stays shut when the page asks for itself', async () => {

@@ -76,7 +76,9 @@ export const added = {
   takeBack: route('parent', z.object({ childId: Id, orderId: Id }), Nothing),
   answerAsk: route('parent', AskAnswerInput, AskAnswer),
   /** 'conflict' if somebody has saved since `basedOn`. From tomorrow unless a parent says today. */
-  saveRules: route('parent', z.object({ childId: Id, basedOn: Count, from: z.enum(['today', 'tomorrow']), draft: RulesDraft }), Rules),
+  saveRules: route('parent', z.object({ childId: Id, basedOn: Count, from: z.enum(['today', 'tomorrow']), draft: RulesDraft,
+    /** Only with a draft for today, while others wait for tomorrow: what is to wait in their place. Both are saved or neither, and the reply is this one. */
+    tomorrow: RulesDraft.optional() }), Rules),
   notes: route('parent', z.object({ childId: Id, localDate: LocalDate.nullable() }), DayNotes),
   answer: route('parent', AnswerInput, Answer),
   correct: route('parent', CorrectionInput, Correction),
@@ -93,6 +95,6 @@ export type AddedName = keyof Added;
 /** For bodyLimits in 0.1's server/src/family.ts. The rest fit in its 20 kB. */
 export const addedBodyLimits: Record<string, number> = {
   '/api/checkIn': 60_000, '/api/sendCounted': 200_000, '/api/sendClaims': 400_000, '/api/sendPageWords': mostWordsBytes,
-  '/api/saveRules': 2_000_000, '/api/saveWords': 2_000_000,
+  '/api/saveRules': 4_000_000, '/api/saveWords': 2_000_000,
 };
 if (Object.values(addedBodyLimits).some((most) => most > limits.bodyBytes)) throw new Error('Bigger than the proxy in front lets through');

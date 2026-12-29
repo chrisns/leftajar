@@ -9,12 +9,13 @@ import { chips, createSheets, field, type Sheet } from './sheet.ts';
 import { createPicker } from './sheets/pick-site.ts';
 import { partsOf } from './sheets/session.ts';
 import { stopsOf, type MinuteStop } from './strips.ts';
+import { sayWhen } from './times.ts';
 import { drawLook } from './look.ts';
 import { drawTold } from './told.ts';
 import { readSite } from './typed-site.ts';
 
 /** What this laptop holds, so the child can see it with home out of reach. `used` includes minutes not sent yet. */
-export type ChildNow = Held & { /** By the server's clock. */ at: string; asks: readonly { ask: Ask; /** Has home got it? */ sent: boolean; answer: AskAnswer | null }[] };
+export type ChildNow = Held & { /** By the server's clock. */ at: string; asks: readonly { ask: Ask; /** Has home got it? */ sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed?: boolean }[] };
 /** enforce/ hands these over. The page never calls checkIn: only the laptop's worker may say which rules it holds. */
 export type MyControls = {
   /** Only this laptop's own time can be spoken of here: a claim does not say which laptop. */
@@ -29,24 +30,6 @@ const minute = 60_000;
 const iso = (ms: number): string => new Date(ms).toISOString();
 const whole = (ms: number): number => Math.floor(ms / minute) * minute;
 
-/** Words half typed outlive a closed sheet, a reload and an update of ours. Never an address of a help site. */
-const store = 'leftajar-half-typed';
-type Half = { /** Whose: a laptop that joins for another child gets another id. */ deviceId: string; words: string; site: string };
-/** What another child left half typed is removed, never shown. */
-function readHalf(deviceId: string): Half {
-  const none = { deviceId, words: '', site: '' };
-  let kept: Partial<Half>;
-  try { kept = JSON.parse(localStorage.getItem(store) ?? '{}') as Partial<Half>; } catch { return none; }
-  // Kept by a version before 0.3, which did not say whose: this child was the one here then.
-  if (kept.deviceId === undefined || kept.deviceId === deviceId) return { ...none, ...kept, deviceId };
-  localStorage.removeItem(store);
-  return none;
-}
-function keepHalf(half: Half): void {
-  const typed = readSite(half.site);
-  localStorage.setItem(store, JSON.stringify({ ...half, site: 'help' in typed ? '' : half.site }));
-}
-
 export function createChildNow({ root, controls, call, day, date, changed }: Options) {
   const sheets = createSheets(root);
   let now: ChildNow | null = null;
@@ -55,8 +38,9 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
   let notes: DayNotes | null = null;
   let turn = 0;
   let showRest = false;
-  // Said whose at once, or the next child here would be given it.
-  if (localStorage.getItem(store) !== null) keepHalf(readHalf(controls.deviceId));
+  /** Outlives a closed sheet, but not this page. Nothing half typed is ever stored: the start of a help site's name cannot be told from any other word. */
+  let whyMoreTime = '';
+  localStorage.removeItem('leftajar-half-typed'); // earlier versions did store it
   const at = (): string => iso(Date.parse(now!.at) + performance.now() - got);
   const zone = (): string => day()?.timeZone ?? now?.rules[0]?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
   const sender = () => createSender(() => { sheets.draw(); }, () => undefined, () => 'That did not work. It is not your fault. Go and ask a grown-up.');
@@ -75,42 +59,42 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
 
   function askTime(): Sheet {
     const sending = sender();
-    const half = readHalf(controls.deviceId);
-    let chosen = 15;
+    let [chosen, words] = [15, whyMoreTime];
     return {
       title: () => 'Ask for more time',
       body: () => html`${chips('minutes', 'How much?', [5, 10, 15, 30].map((m) => ({ value: String(m), words: m + ' min' })), String(chosen))}
-        ${field('words', 'Why? You can leave this empty', half.words, { hint: 'I am nearly at the end' })}`,
+        ${field('words', 'Why? You can leave this empty', words, { hint: 'I am nearly at the end' })}`,
       main: () => ({ words: 'Ask for ' + chosen + ' min' }),
       tap: (_, value) => { chosen = Number(value); },
-      typed: (_, value) => { half.words = value; keepHalf(half); },
-      press: () => send(sending, { id: newId(), at: at(), words: half.words.trim() || null, kind: 'time', minutes: chosen }),
-      after: asked,
+      typed: (_, value) => { words = whyMoreTime = value; },
+      press: () => send(sending, { id: newId(), at: at(), words: words.trim() || null, kind: 'time', minutes: chosen }),
+      // Unless it was shut on the way and opened again for the next one.
+      after: (done) => { if (done && whyMoreTime === words) whyMoreTime = ''; return refresh(); },
       sender: sending,
     };
   }
+  /** All that is typed here goes when it shuts, the reason too: either may name a help site. */
   function askSite(): Sheet {
     const sending = sender();
-    const half = readHalf(controls.deviceId);
-    const picker = createPicker(half.site, true);
-    const help = (): boolean => 'help' in readSite(half.site);
+    let [address, words] = ['', ''];
+    const picker = createPicker('', true);
+    const help = (): boolean => 'help' in readSite(address);
     return {
       title: () => 'Ask for a site',
-      body: () => html`${help() ? html`${field('site', 'Address', half.site, { mode: 'url', max: 2000 })}<p class="heads-up">You do not need to ask. That one is always open, and it is not noted.</p>` : picker.draw(false)}
-        ${field('words', 'Why? You can leave this empty', half.words, { hint: 'It is for my poster' })}`,
+      body: () => html`${help() ? html`${field('site', 'Address', address, { mode: 'url', max: 2000 })}<p class="heads-up">You do not need to ask. That one is always open, and it is not noted.</p>` : picker.draw(false)}
+        ${field('words', 'Why? You can leave this empty', words, { hint: 'It is for my poster' })}`,
       main: () => ({ words: 'Ask', off: help() || picker.chosen() === null }),
       tap: (_, value) => { picker.tap(value); },
-      typed: (name, value) => { if (name === 'site') { half.site = value; picker.typed(value); } else half.words = value; keepHalf(half); },
+      typed: (name, value) => { if (name === 'site') { address = value; picker.typed(value); } else words = value; },
       press() {
         const site = picker.chosen()!;
-        return send(sending, { id: newId(), at: at(), words: half.words.trim() || null, kind: 'site', title: '', url: reportableUrl('https://' + siteWords(site))! });
+        return send(sending, { id: newId(), at: at(), words: words.trim() || null, kind: 'site', title: '', url: reportableUrl('https://' + siteWords(site))! });
       },
-      after: asked,
+      after: () => refresh(),
       sender: sending,
     };
   }
   const send = (sending: ReturnType<typeof sender>, ask: Ask): Promise<boolean> => sending.start([() => controls.ask(ask)]);
-  const asked = async (done: boolean): Promise<void> => { if (done) localStorage.removeItem(store); await refresh(); };
   /** After the time it speaks of, so it changes no count. A grown-up may give minutes back because of it. */
   function sayWhat(deviceId: string, first: number, last: number): Sheet {
     const sending = sender();
@@ -176,11 +160,12 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
 
 /** What a grown-up decided and what is still being asked, by name, because a person decided it. */
 function told(now: ChildNow, at: string, timeZone: string): Html | false {
-  const asks = now.asks.map(({ ask, sent, answer }) => {
+  const asks = now.asks.map(({ ask, sent, answer, lapsed }) => {
     const what = ask.kind === 'time' ? askWhat(ask.minutes) : new URL(ask.url).hostname.replace(/^www\./, '');
-    const said = !answer ? (sent ? 'Your grown-ups have it. No answer yet? Go and ask them.' : 'Not sent yet. It goes when this laptop is back in touch with home. You can go and ask.')
+    const said = lapsed ? (sent ? 'Nobody answered, and nobody said no.' : 'It did not reach your grown-ups in time.') + ' You can ask again, or go and find them.'
+      : !answer ? (sent ? 'Your grown-ups have it. No answer yet? Go and ask them.' : 'Not sent yet. It goes when this laptop is back in touch with home. You can go and ask.')
       : `${answer.by} said ${answer.says}.${answer.note ? ` “${answer.note}”` : ''}`;
-    return html`<li data-key="${ask.id}"><p><b>You asked for ${what}</b> <small>${clockAt(ask.at, timeZone)}</small></p><p>${said}</p></li>`;
+    return html`<li data-key="${ask.id}"><p><b>You asked for ${what}</b> <small>${lapsed ? sayWhen(ask.at, Date.parse(at), timeZone) : clockAt(ask.at, timeZone)}</small></p><p>${said}</p></li>`;
   });
   const orders = [...now.orders].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map((o) => html`<li data-key="${o.id}"><p><b>${orderWords(o, timeZone, at)}</b> <small>${o.by}, ${clockAt(o.at, timeZone)}</small></p></li>`);
   return asks.length + orders.length > 0 && html`<ul class="orders">${asks}${orders}</ul>`;

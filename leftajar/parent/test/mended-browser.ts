@@ -258,6 +258,17 @@ await check('V minutes taken from tomorrow', () => home(eve, (d) => { d.mayTakeM
   const t = (await p.getByRole('region', { name: 'Changed today' }).innerText()).replace(/\n+/g, ' | '); say(await time(p), '||', t);
   assert.match(t, /tomorrow/i);
 });
+await check('W a site for today, cut off, while the other parent\'s limits wait for tomorrow', () => home(eve), async (h) => {
+  await h.sam('saveRules', { childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: { ...structuredClone(draft), trustMinutes: 5 } });
+  const p = await h.open('Alex'); let calls = 0;
+  await p.route('**/api/saveRules', (r) => { calls += 1; return calls === 1 ? r.continue() : r.abort(); }); // the signal goes after the first
+  await btn(p, 'See and change the list').click(); await sheet(p).getByLabel('Address').fill('https://new.example/');
+  await sheet(p).getByRole('button', { name: 'Homework', exact: true }).click(); await sheet(p).getByRole('button', { name: 'Rowan', exact: true }).click();
+  await sheet(p).getByRole('button', { name: 'Save, from today' }).click(); await p.waitForTimeout(1000);
+  await sheet(p).getByRole('button', { name: 'Close' }).click();
+  const now = (await h.control()).rules.map((r) => [r.startsOn, r.trustMinutes, r.sites.some((s) => s.domain === 'new.example')]); say('calls:', calls, '| held:', now);
+  assert.deepEqual(now, [['2026-12-22', 30, true], ['2026-12-23', 5, true]], "Sam's limits for tomorrow are gone");
+});
 await check('X given back with five minutes to go', () => home('2026-12-22T19:55:00Z', (d) => { d.days.holiday.funMinutes = 10; }), async (h) => {
   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z')); await h.plays('2026-12-22T16:00:00Z', 10);
   const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'School', exact: true }).click();

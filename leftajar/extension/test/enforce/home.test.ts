@@ -1,3 +1,4 @@
+import { ApiError } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { expect, onTestFinished, test } from 'vitest';
 import { draftOf, openHome } from './home.ts';
@@ -94,6 +95,31 @@ test('what was said about homework reaches home, and grows there', async () => {
   expect(claim).toMatchObject({ button: 'for-school', finishedAt: null, deviceId: place.deviceId });
   expect(Date.parse(claim!.to) - Date.parse(claim!.from)).toBeGreaterThan(200_000);
 });
+test('homework that home would not take: a note says so after that talk, while away too, until a talk goes well', async () => {
+  const { laptop, home, alex, place } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  let refusing = true;
+  laptop.line = async () => ({ ...place, call: (async (name: string, ...rest: unknown[]) => {
+    if (name === 'sendClaims' && refusing) throw new ApiError('bad-request', 'No.');
+    return (place.call as (...all: unknown[]) => Promise<unknown>)(name, ...rest);
+  }) as never });
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  const before = home.sent.length;
+  await laptop.pass(30);
+  expect(home.sent.slice(before).map((s) => s.name)).toContain('checkIn'); // the talk went on to its end
+  expect(laptop.saved.claims[0]?.unsent).toBe(false);
+  const note = 'The server would not take what was said about homework.';
+  expect(laptop.saved.trouble).toBe(note);
+  home.net.online = false;
+  await laptop.pass(60);
+  expect(laptop.saved.trouble).toBe(note);
+  home.net.online = true;
+  refusing = false;
+  await laptop.pass(120);
+  expect(laptop.saved.trouble).toBeNull();
+});
 test('a server from before 0.2: nothing changes, and it is not pestered', async () => {
   const { laptop, home } = await joined({ old: true });
   const tab = laptop.chrome.open(cloudgame);
@@ -121,6 +147,39 @@ test('rules that cannot be right are refused, said so, and the old ones kept', a
   // An order from the future is answered, and spoils nothing.
   expect(said_.flatMap((s) => (s as { done: { id: string; result: string }[] }).done)).toEqual([expect.objectContaining({ id: 'odd', result: 'cannot' })]);
 });
+test('a laptop that was away while home was put back from an old copy takes the rules saved since', async () => {
+  const { laptop, alex, place } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, trustMinutes: 5 } });
+  await laptop.chrome.api.storage.local.set({ 'enforce.deviceId': place.deviceId, 'enforce.rules': [{ ...exampleRules.juniper, childId: 'child-1', version: 9, trustMinutes: 30 }] });
+  await laptop.boot();
+  await laptop.pass(60);
+  expect(laptop.saved.rules.map((r) => [r.version, r.trustMinutes])).toEqual([[1, 5]]);
+  await alex('saveRules', { childId: 'child-1', basedOn: 1, from: 'today', draft: { ...juniper, trustMinutes: 6 } });
+  await laptop.pass(60);
+  expect(laptop.saved.rules.map((r) => r.trustMinutes)).toEqual([6]);
+});
+test('rules this version could not read are fetched once more by the next version, and not again until there is another', async () => {
+  const { laptop, place } = await joined();
+  laptop.chrome.local.kept['enforce.rules'] = [exampleRules.juniper];
+  let fetched = 0;
+  const told_: unknown[] = [];
+  laptop.line = async () => ({ deviceId: place.deviceId, call: (async (name: string, input: unknown) => {
+    if (name === 'myRules') { fetched += 1; if (laptop.chrome.version !== '0.4.0') throw new Error('Unreadable'); return { rules: [{ ...exampleRules.juniper, version: 7 }] }; }
+    if (name === 'checkIn') { told_.push(input); return { serverTime: new Date(laptop.time).toISOString(), rulesVersion: 7, orders: [], used: [], askAnswers: [] }; }
+    return { used: [] };
+  }) as never });
+  const startAgain = async (version: string): Promise<void> => { laptop.chrome.killWorker(); laptop.chrome.version = version; await laptop.boot(); await laptop.pass(180); };
+  laptop.chrome.open(homework);
+  await laptop.boot();
+  await laptop.pass(180);
+  await startAgain('0.2.0');
+  expect([fetched, laptop.saved.rules[0]?.version]).toEqual([1, 1]);
+  await startAgain('0.3.0'); // An update that does not help.
+  expect([fetched, laptop.saved.rules[0]?.version]).toEqual([2, 1]);
+  await startAgain('0.4.0');
+  expect([fetched, laptop.saved.rules[0]?.version]).toEqual([3, 7]);
+  expect(told_.at(-1)).toMatchObject({ rulesVersion: 7, rulesRefused: null });
+});
 test('joining for another child takes everything of the last child with it, out of Chrome too', async () => {
   const { laptop, home, alex, place } = await joined();
   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
@@ -139,4 +198,134 @@ test('joining for another child takes everything of the last child with it, out 
   expect([laptop.chrome.floor, laptop.chrome.now, laptop.chrome.marks]).toEqual([[], [], []]);
   expect(told(tab)?.cover).toBeNull();
   expect(home.sent.filter((s) => s.name !== 'checkIn')).toEqual([]);
+});
+/** Asked for, or said afterwards, on a page of ours. Kept at once, and sent without waiting. */
+const keep = (laptop: Laptop, what: 'keep-ask' | 'keep-claim', id: string): Promise<unknown> => laptop.chrome.send({
+  kind: 'leftajar-ours', url: null, do: what === 'keep-ask'
+    ? { what, ask: { kind: 'site', id, at: '2026-12-08T17:00:00Z', url: `https://${id}.example/`, title: id, words: null } }
+    : { what, claim: { id, button: 'for-school', from: '2026-12-08T16:00:00Z', to: '2026-12-08T16:10:00Z', pressedAt: '2026-12-08T17:00:00Z', finishedAt: '2026-12-08T16:10:00Z', words: null, page: null } },
+});
+test.each(['keep-ask', 'keep-claim'] as const)('%s: what one child left unsent never goes as the next one\'s, even before it is cleared away', async (what) => {
+  const { laptop, home, place } = await joined();
+  await laptop.boot();
+  home.net.online = false;
+  expect(await keep(laptop, what, 'first')).toMatchObject({ ok: true });
+  await laptop.enforcer.settled();
+  home.net.online = true;
+  const next = await home.join('child-2', place.installId);
+  // Joined for child-2, and clearing the last limits failed: see join() in ../../src/worker.ts.
+  laptop.line = async () => next;
+  expect(await keep(laptop, what, 'second')).toMatchObject({ ok: true });
+  await laptop.enforcer.settled();
+  await laptop.pass(30);
+  expect(home.sent.filter((s) => s.body.includes('"first"'))).toEqual([]);
+});
+test.each(['keep-ask', 'keep-claim'] as const)('%s: nor does the next one\'s go as the last one\'s, when the way home was slow to find', async (what) => {
+  const { laptop, home, place } = await joined();
+  await laptop.boot();
+  const next = await home.join('child-2', place.installId);
+  let found = (): void => undefined;
+  laptop.line = () => new Promise((done) => { found = () => { done(place); }; });
+  await keep(laptop, what, 'first');
+  await laptop.enforcer.becomes(next.deviceId);
+  laptop.line = async () => { throw new TypeError('Failed to fetch'); };
+  await keep(laptop, what, 'second');
+  found();
+  await laptop.enforcer.settled();
+  const second = () => home.sent.filter((s) => s.body.includes('"second"'));
+  expect(second()).toEqual([]);
+  // Held, not lost.
+  laptop.line = async () => next;
+  await laptop.pass(30);
+  expect(second()).toHaveLength(1);
+});
+/** The child's two pages, as they speak to the worker. */
+function childPages(laptop: Laptop) {
+  const send = async (what: object): Promise<{ ok: boolean; value?: unknown; message?: string }> => {
+    const reply = await laptop.chrome.send({ kind: 'leftajar-ours', url: null, do: what } as never);
+    await laptop.enforcer.settled();
+    return reply as { ok: boolean; value?: unknown; message?: string };
+  };
+  const ask = (id: string, url?: string) => send({ what: 'keep-ask', ask: { id, at: new Date(laptop.time).toISOString(), words: null, ...(url ? { kind: 'site', url, title: '' } : { kind: 'time', minutes: 15 }) } });
+  return {
+    ask,
+    myTime: async () => ((await send({ what: 'my-time' })).value as { asks: { ask: { id: string }; lapsed: boolean; answer: object | null }[] }).asks,
+    myAnswers: async () => ((await send({ what: 'view' })).value as { asks: { answer: string | null }[] }).asks.map((a) => a.answer),
+  };
+}
+const day = 24 * 60;
+const nobody = 'nobody answered, and nobody said no. You can ask again, or go and find them.';
+test('nobody answers: the next day the child may ask again, and reads that nobody answered', async () => {
+  const { laptop, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  await laptop.boot();
+  const { ask, myTime, myAnswers } = childPages(laptop);
+  expect((await ask('monday')).ok).toBe(true);
+  expect(await myAnswers()).toEqual([null]);
+  await laptop.sleep(day);
+  expect((await ask('tuesday')).ok).toBe(true);
+  expect(await myTime()).toMatchObject([{ ask: { id: 'monday' }, lapsed: true, answer: null }, { ask: { id: 'tuesday' }, lapsed: false }]);
+  expect(await myAnswers()).toEqual([nobody, null]);
+  await laptop.sleep(2 * day); // not for ever: it would only say again and again that nobody came
+  expect((await myTime()).map((a) => a.ask.id)).toEqual(['tuesday']);
+});
+test('an ask that never left the laptop does not say that nobody answered it', async () => {
+  const { laptop, home, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  await laptop.boot();
+  const { ask, myAnswers } = childPages(laptop);
+  home.net.online = false;
+  await ask('away');
+  await laptop.sleep(day);
+  expect((await ask('again')).ok).toBe(true);
+  expect(await myAnswers()).toEqual(['it did not reach your grown-ups in time. You can ask again, or go and find them.', null]);
+});
+test('the day turns at 04:00, so asking again after midnight is still the same ask', async () => {
+  const { laptop, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  laptop.time = Date.parse('2026-12-08T23:50:00Z');
+  await laptop.boot();
+  const { ask } = childPages(laptop);
+  await ask('late');
+  await laptop.sleep(20);
+  expect(await ask('later')).toMatchObject({ ok: false, message: 'You have asked already. It is waiting for an answer.' });
+  await laptop.sleep(4 * 60);
+  expect((await ask('morning')).ok).toBe(true);
+});
+test('sites wait a week, five at a time, and never stop the child asking for more time', async () => {
+  const { laptop, home, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  await laptop.boot();
+  const { ask, myTime } = childPages(laptop);
+  const site = (n: number): string => `https://site${n}.example/`;
+  for (let n = 1; n <= 5; n += 1) expect((await ask('site' + n, site(n))).ok).toBe(true);
+  expect(await ask('time0')).toMatchObject({ ok: true });
+  expect((await myTime()).map((a) => a.ask.id)).toEqual(['site1', 'site2', 'site3', 'site4', 'site5', 'time0']);
+  await laptop.sleep(6 * day);
+  expect(await ask('site6', site(6))).toMatchObject({ ok: false, message: 'A lot of questions are waiting already.' });
+  expect(await ask('same', site(1))).toMatchObject({ ok: false, message: 'You have asked already. It is waiting for an answer.' });
+  expect((await ask('time6')).ok).toBe(true);
+  await laptop.sleep(2 * day);
+  await home.family.cleanUp();
+  expect((await ask('site8', site(6))).ok).toBe(true);
+  expect((await ask('same8', site(1))).ok).toBe(true);
+  expect((await ask('time8')).ok).toBe(true);
+  // What has lapsed never pushes out what is still waiting.
+  expect((await myTime()).filter((a) => !a.lapsed).map((a) => a.ask.id)).toEqual(['site8', 'same8', 'time8']);
+  expect((await myTime()).filter((a) => a.lapsed).map((a) => a.ask.id)).toEqual(expect.arrayContaining(['site5', 'time6']));
+});
+test('a yes that comes after the ask has lapsed is still said, and shown', async () => {
+  const { laptop, alex, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
+  const tab = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  const { ask, myAnswers } = childPages(laptop);
+  await ask('monday');
+  expect((await control()).asks[0]?.ask.id).toBe('monday');
+  await laptop.sleep(day);
+  expect(await myAnswers()).toEqual([nobody]);
+  await alex('answerAsk', { askId: 'monday', says: 'yes', note: 'Sorry, I was out', minutes: 15, open: null });
+  await laptop.pass(60);
+  expect(said(tab)).toContain('Alex said yes. Sorry, I was out');
+  expect(await myAnswers()).toEqual(['Alex said yes. Sorry, I was out']);
 });

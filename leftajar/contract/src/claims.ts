@@ -68,7 +68,10 @@ export type Correction = z.infer<typeof Correction>;
 
 /** null if it may be done, or what to tell the parent. */
 export function whatIsWrongWithCorrection(c: CorrectionInput, by: string, known: {
-  answers: readonly Answer[]; claims: readonly (Claim & { deviceId: string })[]; counted: readonly (Counted & { deviceId: string })[];
+  answers: readonly Answer[]; claims: readonly (Claim & { deviceId: string })[];
+  /** On every laptop, and outside this stretch as well: it shows which minutes an earlier gift was for. */
+  counted: readonly (Counted & { deviceId: string })[];
+  /** In the order they were made. */
   earlier: readonly Correction[]; rules: RulesDraft; today: string;
 }): string | null {
   const answer = known.answers.find((a) => a.id === c.answerId);
@@ -78,12 +81,27 @@ export function whatIsWrongWithCorrection(c: CorrectionInput, by: string, known:
   const here = known.counted.filter((m) => m.deviceId === c.deviceId && within(c, m.at));
   const minutesOf = (list: typeof here): number => Math.ceil(list.reduce((sum, m) => sum + m.seconds, 0) / 60);
   const before = known.earlier.filter((e) => e.way === c.way && e.id !== c.id);
-  const same = before.filter((e) => e.deviceId === c.deviceId && Date.parse(e.from) < Date.parse(c.to) && Date.parse(c.from) < Date.parse(e.to));
-  const already = same.reduce((sum, e) => sum + e.minutes, 0);
   if (c.way === 'give-back') {
     if (answer.says !== 'school') return 'Only time for school is given back';
-    return c.minutes + already <= minutesOf(here.filter((m) => m.as === 'fun')) ? null : 'More than was used';
+    // One real minute cost at most 60 seconds over every laptop, so it is given back once over every laptop too.
+    const fun = known.counted.filter((m) => m.as === 'fun');
+    const left = new Map<string, number>();
+    for (const m of fun) left.set(m.at, Math.min(60, (left.get(m.at) ?? 0) + m.seconds));
+    /** Takes up to this many seconds of what is left of that laptop's minutes, and says how many there were. */
+    const takeOut = (e: CorrectionInput, most: number): number => {
+      let taken = 0;
+      for (const m of fun) if (m.deviceId === e.deviceId && within(e, m.at)) {
+        const seconds = Math.min(m.seconds, left.get(m.at)!, most - taken);
+        left.set(m.at, left.get(m.at)! - seconds);
+        taken += seconds;
+      }
+      return taken;
+    };
+    for (const e of before) takeOut(e, e.minutes * 60);
+    return c.minutes <= Math.ceil(takeOut(c, Infinity) / 60) ? null : 'More than was used';
   }
+  const same = before.filter((e) => e.deviceId === c.deviceId && Date.parse(e.from) < Date.parse(c.to) && Date.parse(c.from) < Date.parse(e.to));
+  const already = same.reduce((sum, e) => sum + e.minutes, 0);
   if (!known.rules.mayTakeMinutes) return 'You chose never to take minutes';
   if (answer.says !== 'own-interest') return 'Only their own interest can cost minutes';
   // Honesty is never charged for: "just finding out" and the homework list cannot be taken.

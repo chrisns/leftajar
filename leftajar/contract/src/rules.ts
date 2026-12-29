@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { builtInSites, closest, coversHelp, neverShut, SiteKind, SiteRule } from './sites.ts';
+import { builtInSites, closest, coversHelp, neverShut, plain, SiteKind, SiteRule } from './sites.ts';
 import { addDays, ClockTime } from './times.ts';
 import { Id, Instant, LocalDate, ShortText } from './primitives.ts';
 
@@ -104,12 +104,17 @@ export const mostFunMinutes = 240;
 export function whatIsWrongWith(rules: RulesDraft): string | null {
   const help = rules.sites.find(coversHelp);
   if (help) return 'A help site can have no rule. It is always open and never recorded.';
-  for (const { domain, path } of neverShut) {
-    // And an ordinary document, which sits under /d/. One document by its own address may still be shut.
-    const addresses = [path ?? '/', ...(domain === 'docs.google.com' ? [path + '/d/any-document/edit'] : [])];
-    const kinds = addresses.map((address) => closest([...builtInSites, ...rules.sites], 'https://' + domain + address)!.kind);
-    if (kinds.some((now) => now !== 'school' && now !== 'neutral')) return `This would shut or charge for homework: ${domain}${path ?? ''}`;
-  }
+  // One document by its own id may be shut. "/d/e" is not one: it is every published page or form.
+  const oneDocument = /^(docs\.google\.com\/(document|spreadsheets|presentation|forms)|drive\.google\.com\/file)(\/u\/\d+)?\/d\/(?!e$)./;
+  const homework = rules.sites.find(({ domain, path, kind }) => {
+    // Small letters, because Chrome's own rules for what is shut do not tell /Document from /document.
+    const start = plain(path ?? '/').toLowerCase();
+    if (kind === 'school' || kind === 'neutral' || oneDocument.test(domain + start)) return false;
+    const under = closest(builtInSites, 'https://' + domain + start);
+    // "/a/school.example" holds all of a school's own documents.
+    return (under !== null && neverShut.includes(under)) || (domain === 'docs.google.com' && /^\/a(\/|$)/.test(start));
+  });
+  if (homework) return `This would shut or charge for homework: ${homework.domain}${homework.path ?? ''}`;
   if (DayType.options.some((type) => rules.days[type].funMinutes > mostFunMinutes)) return `More than ${mostFunMinutes / 60} hours of fun in a day`;
   return null;
 }

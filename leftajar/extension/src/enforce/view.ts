@@ -1,11 +1,11 @@
-import { playDay, type Decide } from '@leftajar/contract';
+import type { Decide } from '@leftajar/contract';
 import { opensAt } from '@leftajar/rules';
 import { judgeAt } from './judge.ts';
-import { isWaiting } from './my-time.ts';
+import { asksToShow } from './my-time.ts';
 import type { View } from './messages.ts';
 import type { State } from './state.ts';
 import { coverFor } from './cover-words.ts';
-import { asked, minutes, whenAt } from './words.ts';
+import { asked, lapsedWords, minutes, whenAt } from './words.ts';
 
 /** What our own page shows. It works this out alone, from what is saved, when our worker does not answer. */
 export function viewOf(state: State, now: number, decide: Decide, url: string | null): View {
@@ -21,8 +21,8 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
   return {
     url, cover: about?.shut ? coverFor(about.shut, about.buttons) : null, opens: opens && whenAt(opens, at, zone),
     fun: pot?.question ? minutes(pot.funLeft) : null, trust: pot?.question ? minutes(pot.trustLeft) : null,
-    asks: data.asks.filter((a) => (a.answer ? playDay(a.answer.at, zone) === playDay(at, zone) : isWaiting(a, now, zone))).slice(-5)
-      .map(({ ask, answer }) => ({ text: asked(ask), answer: answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
+    asks: asksToShow(data, now, zone)
+      .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.${answer.note ? ' ' + answer.note : ''}` })),
     news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,
   };
 }

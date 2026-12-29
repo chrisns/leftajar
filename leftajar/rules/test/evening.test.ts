@@ -48,6 +48,28 @@ describe('warnings', () => {
       .toEqual(['16:05: 10 no-time-left', '16:12: 3 no-time-left', '16:20: 10 no-time-left', '16:27: 3 no-time-left']));
   test('stop in five minutes: one at once, one at 3 (E89)', () =>
     expect(evening('16:30', '16:40', () => game, 30, { orders: () => [order('s', { kind: 'stop-fun', from: T('16:35'), to: T('20:00') })] })).toEqual(['16:30: 5 stopped', '16:32: 3 stopped']));
+  test('a stop taken back, then another: its own countdown (NR9)', () => {
+    const stop = (id: string, from: string): Order[] => [order(id, { kind: 'stop-fun', from: T(from), to: T('20:00') })];
+    expect(evening('16:30', '16:50', () => game, 30, { orders: (t) => (t < '16:33' ? stop('a', '16:35') : t < '16:40' ? [] : stop('b', '16:45')) }))
+      .toEqual(['16:30: 5 stopped', '16:32: 3 stopped', '16:40: 5 stopped', '16:42: 3 stopped']);
+  });
+  test('homework while a stop is coming: not said again (NR9)', () =>
+    expect(evening('16:30', '16:40', (t) => (t === '16:31' ? doc : game), 30, { orders: () => [order('s', { kind: 'stop-fun', from: T('16:35'), to: T('20:00') })] }))
+      .toEqual(['16:30: 5 stopped', '16:32: 3 stopped']));
+  test('a page that merely has longer brings nothing back (NR9)', () =>
+    expect(evening('16:00', '16:04', (t) => (t === '16:01' ? 'https://vikings.example/' : game), 52, { button: 'finding-out' }))
+      .toEqual(['16:00: 8 no-time-left']));
+  test('fun used up, then trust time: that page has its own countdown', () =>
+    expect(evening('16:00', '16:45', (t) => (t < '16:12' ? game : 'https://vikings.example/'), 50, { button: 'finding-out' }))
+      .toEqual(['16:00: 10 no-time-left', '16:07: 3 no-time-left', '16:32: 10 no-time-left', '16:39: 3 no-time-left']));
+  test('a little fun left, then trust time: told again before it shuts', () =>
+    expect(evening('16:00', '16:45', (t) => (t < '16:08' ? game : 'https://vikings.example/'), 50, { button: 'finding-out' }))
+      .toEqual(['16:00: 10 no-time-left', '16:07: 3 no-time-left', '16:28: 10 trust-ends', '16:30: 10 no-time-left', '16:35: 3 trust-ends', '16:37: 3 no-time-left']));
+  test('the laptop is closing: said on a trust page, not again on homework', () => {
+    const night = { funCloses: '19:00', laptopCloses: '19:00' };
+    expect(evening('18:49', '19:05', (t) => (t < '18:52' ? 'https://vikings.example/' : doc), 0, { button: 'finding-out', rules: { ...juniper, nights: { beforeSchool: night, other: night } } }))
+      .toEqual(['18:50: 10 laptop-closed', '18:57: 3 laptop-closed']);
+  });
   test('no false alarm when closing has been moved (E90)', () =>
     expect(evening('18:45', '19:30', () => game, 0, { orders: () => [order('u', { kind: 'fun-until', from: T('18:40'), to: T('21:00') })] })).toEqual([]));
   test('homework is warned before the laptop closes, or half-typed work is lost (E81)', () => {
@@ -90,6 +112,22 @@ describe('the clock', () => {
   test('started in 1970: carries on from what it knew (E55)', () => {
     const c = look(look(null, start), { wall: 0, steady: 5, run: 'b' });
     expect(iso(timeOf(c))).toBe(iso(start.wall));
+  });
+  test('put right again after being put back: the true time (NR5)', () => {
+    expect(time(start, after(1, -59), after(5, 5))).toBe('19:00');
+    expect(time(start, after(1, -59), after(2, -28), after(5, 5))).toBe('19:00'); // in two steps
+    expect(time(start, after(1, -59), after(5, 35))).toBe('19:30'); // half an hour too far: believed, as ever
+  });
+  test('started in 1970, then given the right time: no time in the future (NR5)', () => {
+    const boot = look(look(null, start), { wall: 0, steady: 5, run: 'b' });
+    const right = look(saved(boot), { wall: at('19:25'), steady: 60_005, run: 'b' }); // off for half an hour
+    expect(iso(timeOf(right))).toBe(iso(at('19:25')));
+  });
+  test('an unseen jump takes off no more than itself, and leaves a clock that ran ahead alone (NR5)', () => {
+    const behind = heard(start, at('21:55'));
+    expect(iso(timeOf(look(behind, after(1, 61))))).toBe(iso(at('21:56'))); // three hours slow, asleep for one: only the minute awake counts
+    expect(iso(timeOf(look(behind, after(1, 1.025))))).toBe('2026-12-08T21:56:01.500Z'); // a nudge from the network takes nothing off
+    expect(iso(timeOf(look(heard(start, at('17:55')), after(1, 61))))).toBe(iso(at('18:56')));
   });
   test('the server\'s word moves it either way', () => {
     const wrong = look(look(null, start), after(1, 24 * 60 + 1));

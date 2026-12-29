@@ -1,11 +1,12 @@
 import { join } from 'node:path';
 import { readable } from '@leftajar/contract';
+import { decide } from '@leftajar/rules';
 import { expect, test } from 'vitest';
 import { openDatabase } from '../../src/db.ts';
 import type { ControlCore } from '../../src/control/shared.ts';
 import { createNews } from '../../src/control/news.ts';
 import { all } from '../../src/db.ts';
-import { at, beat, checking, day, drafts, failsAs, give, minute, pause, ready, setUp, start } from './helpers.ts';
+import { at, beat, checking, claim, counts, day, drafts, failsAs, give, minute, pause, ready, setUp, start } from './helpers.ts';
 
 const soon = async <T>(work: Promise<T>, ms = 1500): Promise<T> => Promise.race([work, pause(ms).then(() => { throw new Error('Took too long'); })]);
 
@@ -42,6 +43,20 @@ test('every kind of order goes out readable, by our clock', async () => {
   ]);
 });
 
+test('a timed stop never runs past 04:00, by the day that it starts in', async () => {
+  const stopped = async (pressedAt: string, inMinutes: number, forMinutes: number | null) => {
+    const { alex, blue } = await ready({ at: Date.parse(pressedAt) });
+    await alex.call('press', { childId: 'juniper', id: 'stop', press: { kind: 'stop-fun', inMinutes, forMinutes } });
+    return readable((await blue.call('checkIn', checking())).orders).map((o) => o.what);
+  };
+  const stop = (from: string, to: string) => [{ kind: 'stop-fun', from, to }];
+  expect(await stopped(at('17:00'), 0, 1440)).toEqual(stop(at('17:00'), at('04:00', '2026-12-09')));
+  expect(await stopped(at('03:30', '2026-12-09'), 0, 60)).toEqual(stop(at('03:30', '2026-12-09'), at('04:00', '2026-12-09')));
+  // Pressed before 04:00 and starting after it: the new day's 04:00 is the one that counts.
+  expect(await stopped(at('03:30', '2026-12-09'), 60, 60)).toEqual(stop(at('04:30', '2026-12-09'), at('05:30', '2026-12-09')));
+  expect(await stopped(at('03:30', '2026-12-09'), 60, 1440)).toEqual(stop(at('04:30', '2026-12-09'), at('04:00', '2026-12-10')));
+});
+
 test('a double tap is one order, a used id is refused, and one taken back never returns', async () => {
   const { alex, sam, blue } = await ready();
   const tap = { childId: 'juniper', id: 'order-1', press: give(15) };
@@ -67,6 +82,32 @@ test('taking back wakes a waiting laptop too', async () => {
   expect((await soon(waiting)).orders).toEqual([]);
 });
 
+test('saving rules wakes a waiting laptop too', async () => {
+  const { alex, blue } = await ready();
+  await blue.call('checkIn', checking());
+  let answered = false;
+  const waiting = blue.call('checkIn', checking({ waitSeconds: 25 })).finally(() => { answered = true; });
+  await pause(200);
+  expect(answered).toBe(false);
+  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, trustMinutes: 5 } });
+  expect((await soon(waiting)).rulesVersion).toBe(2);
+});
+
+test('a correction wakes a waiting laptop too', async () => {
+  const { alex, blue } = await ready();
+  const span = { childId: 'juniper', deviceId: blue.deviceId, from: at('16:00'), to: at('16:20') };
+  await blue.call('sendClaims', { claims: [claim()] });
+  await blue.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun', { claimId: 'claim-1' }) });
+  await alex.call('answer', { ...span, id: 'answer', says: 'school' });
+  await blue.call('checkIn', checking()); // It has heard the answer, so only the correction can wake it.
+  let answered = false;
+  const waiting = blue.call('checkIn', checking({ waitSeconds: 25 })).finally(() => { answered = true; });
+  await pause(200);
+  expect(answered).toBe(false);
+  await alex.call('correct', { ...span, id: 'correction', answerId: 'answer', way: 'give-back', minutes: 10, day: '2026-12-08' });
+  expect((await soon(waiting)).orders).toMatchObject([{ what: { kind: 'correct', minutes: 10, correctionId: 'correction' } }]);
+});
+
 test('presses that make no sense, or would shut homework or touch a help site, are refused', async () => {
   const { alex, blue } = await ready();
   const press = (pressed: Parameters<typeof alex.call<'press'>>[1]['press'], childId = 'juniper') => alex.call('press', { childId, id: 'x', press: pressed });
@@ -77,6 +118,35 @@ test('presses that make no sense, or would shut homework or touch a help site, a
   await expect(press(give(15), 'nobody')).rejects.toEqual(failsAs('not-found'));
   // With no rules nothing is timed, so "15 more" would be a button that does nothing.
   await expect(press(give(15), 'rowan')).rejects.toEqual(failsAs('conflict', 'no rules'));
+  expect((await blue.call('checkIn', checking())).orders).toEqual([]);
+});
+
+test('a shorter "fun until" that is over still stands in the place of the longer one', async () => {
+  const { alex, sam, blue, control, clock } = await ready();
+  const press = (by: typeof alex, id: string, to: string) => by.call('press', { childId: 'juniper', id, press: { kind: 'fun-until', to: at(to) } });
+  await press(alex, 'longer', '21:00');
+  clock.now = start + minute;
+  await press(sam, 'shorter', '19:30');
+  clock.now = Date.parse(at('19:40'));
+  const orders = readable((await blue.call('checkIn', checking())).orders);
+  const [rules] = (await control()).rules;
+  const game = decide({ url: 'https://play.invalid/', now: at('19:40'), rules: { ...rules!, unlisted: 'just-play' }, orders, used: null, claim: null });
+  expect(game.shut).toBe('fun-closed');
+  expect(orders.map((o) => o.id)).toEqual(['longer', 'shorter']);
+  // Once the longer one would be over too, neither is needed.
+  clock.now = Date.parse(at('21:00'));
+  expect((await blue.call('checkIn', checking())).orders).toEqual([]);
+});
+
+test('a "fun until" that a longer one replaced goes when it is over, and neither comes back the next day', async () => {
+  const { alex, blue, clock } = await ready();
+  const press = (id: string, to: string) => alex.call('press', { childId: 'juniper', id, press: { kind: 'fun-until', to: at(to) } });
+  await press('shorter', '19:30');
+  clock.now = start + minute;
+  await press('longer', '21:00');
+  clock.now = Date.parse(at('19:40'));
+  expect((await blue.call('checkIn', checking())).orders.map((o) => o.id)).toEqual(['longer']);
+  clock.now = Date.parse(at('17:00', '2026-12-09'));
   expect((await blue.call('checkIn', checking())).orders).toEqual([]);
 });
 
@@ -175,7 +245,7 @@ test('only this child\'s laptops wake, a laptop waits once, and closing lets it 
 });
 
 test('a laptop handed to another child while it waits is told nothing more about the first', async () => {
-  const { alex, blue, laptop } = await ready();
+  const { alex, blue, laptop, dataDir } = await ready();
   await blue.call('checkIn', checking());
   const waiting = blue.call('checkIn', checking({ waitSeconds: 25 }));
   const refused = expect(waiting).rejects.toEqual(failsAs('unauthorised'));
@@ -186,6 +256,11 @@ test('a laptop handed to another child while it waits is told nothing more about
   expect(await handed.call('checkIn', checking({ rulesVersion: 0 }))).toMatchObject({ rulesVersion: 0, orders: [] });
   // One laptop's "done" cannot speak for the other child's order.
   await handed.call('checkIn', checking({ done: [{ id: 'gift', at: at('17:00'), result: 'done' }] }));
+  // Read from the table: the parent's page lists only the first child's laptops, and this one has left them.
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  const answers = all(db, 'SELECT * FROM order_answers');
+  db.close();
+  expect(answers).toEqual([]);
   expect((await alex.call('control', {})).children[0]!.orders[0]!.laptops).toEqual([]);
 });
 

@@ -123,9 +123,14 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
     press() {
       const rules = draft();
       const [basedOn, when] = [newestRules(control())?.version ?? 0, from];
-      return sender.start([() => host.call('saveRules', { childId, basedOn, from: when, draft: rules })]);
+      const sent = [...kept];
+      return sender.start([async () => {
+        await host.call('saveRules', { childId, basedOn, from: when, draft: rules });
+        // Only what went is done with. More may have been changed since, in this sheet opened again.
+        for (const [key, edit] of sent) if (kept.get(key) === edit) kept.delete(key);
+      }]);
     },
-    after: async (done) => { if (done) kept.clear(); await host.refresh(); },
+    after: () => host.refresh(),
     sender,
   };
 }

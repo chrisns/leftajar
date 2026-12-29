@@ -2,7 +2,7 @@ import { addDays, ApiError, type ChildControl, type Input, type Laptop, type Out
 import { recentAnswers } from './asks.ts';
 import type { News } from './news.ts';
 import { allConfirmed, heardBack, ordersNow } from './orders.ts';
-import { newestVersion } from './rules.ts';
+import { versionToTell } from './rules.ts';
 import { close, dayNow, open, type ControlCore } from './shared.ts';
 import { usedOn } from './used.ts';
 import { get, run, transaction } from '../db.ts';
@@ -24,13 +24,13 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
       ON CONFLICT DO UPDATE SET at = excluded.at, rules_version = excluded.rules_version, refused = excluded.refused`,
     laptop.deviceId, core.now(), said.rulesVersion, said.rulesRefused === null ? null : close(core, said.rulesRefused, about(laptop.deviceId)));
   });
-  const settled = allConfirmed(core, laptop) && (said.rulesRefused !== null || newestVersion(core, laptop.childId) <= said.rulesVersion);
+  const settled = allConfirmed(core, laptop) && (said.rulesRefused !== null || versionToTell(core, laptop.childId, said.rulesVersion) <= said.rulesVersion);
   await news.wait(laptop, settled ? said.waitSeconds * 1000 : Math.min(said.waitSeconds * 1000, shortWaitMs), gone);
   // Removed, or handed to another child, while it waited.
   if (tokenOf(core, laptop) !== token) throw new ApiError('unauthorised', 'Unknown or missing sign-in');
   const today = dayNow(core);
   const reply = {
-    serverTime: iso(core.now()), rulesVersion: newestVersion(core, laptop.childId), orders: ordersNow(core, laptop.childId),
+    serverTime: iso(core.now()), rulesVersion: versionToTell(core, laptop.childId, said.rulesVersion), orders: ordersNow(core, laptop.childId),
     used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId),
   };
   news.told(laptop, gone);

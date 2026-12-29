@@ -23,7 +23,7 @@ async function check(what: string, job: () => unknown): Promise<void> {
 const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(found) !== JSON.stringify(wanted)) throw new Error('found ' + JSON.stringify(found) + ', wanted ' + JSON.stringify(wanted)); };
 
 /** Listens as early and as widely as a page can. */
-const nosy = '<script>heard=[];for(const t of ["keydown","keypress","keyup","beforeinput","input","compositionend","paste"])for(const c of [true,false])addEventListener(t,e=>{heard.push(e.key??e.data??t)},c)</script><h1>Hamsters</h1><textarea id=t></textarea>';
+const nosy = '<script>heard=[];for(const t of ["keydown","keypress","keyup","beforeinput","textInput","input","compositionend","paste"])for(const c of [true,false])addEventListener(t,e=>{heard.push(e.key??e.data??t)},c)</script><h1>Hamsters</h1><textarea id=t></textarea>';
 const sites = await openSites(work, () => nosy);
 const home = await openHome(Date.now);
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: home.family.fetch });
@@ -35,12 +35,16 @@ const night = { funCloses: '23:59', laptopCloses: null };
 await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
 
 await buildExtension({ out, updateUrl: null });
+const built = readFileSync(path(out, 'worker.js'), 'utf8');
+/** The same worker, with a way for this script to break the rules under it. */
+const breakable = built.replace(/if \((\w+)\.broken\) throw/, 'if ($1.broken || globalThis.testBroken) throw');
+if (breakable === built) throw new Error('The worker has changed: no place found to break the rules');
 writeFileSync(path(out, 'worker.js'), [
   'chrome.idle.queryState = async () => (await chrome.storage.session.get("testIdle")).testIdle ?? "active";',
   // Told apart from a real one, which would end this check.
   'chrome.runtime.reload = () => { void chrome.storage.local.get("testReloads").then((s) => chrome.storage.local.set({ testReloads: (s.testReloads ?? 0) + 1 })); };',
   'chrome.storage.local.get("testDead").then((s) => { if (s.testDead) for (;;); });',
-  readFileSync(path(out, 'worker.js'), 'utf8')].join('\n'));
+  breakable].join('\n'));
 const context = await chromium.launchPersistentContext(path(work, 'profile'), {
   channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
   args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
@@ -76,6 +80,28 @@ try {
     equal(await heard(), []);
     await pressOurs(page, 'leftajar-strip', 'Save');
     return until('the words are kept', 10, async () => { const said = await reads(page, 'leftajar-strip'); return said.includes('For school: worried about Mu') && said; });
+  });
+
+  await check('the rules break: a page inside its time keeps playing with its sound on', async () => {
+    const playing = await context.newPage();
+    await go(playing, 'https://games.example/');
+    await until('its strip', 20, () => reads(playing, 'leftajar-strip'));
+    await playing.evaluate(() => { const [c, v] = [document.createElement('canvas'), document.createElement('video')]; const d = c.getContext('2d')!; let n = 0; setInterval(() => { d.fillStyle = 'hsl(' + n++ + ' 70% 45%)'; d.fillRect(0, 0, 300, 150); }, 40); v.id = 'v'; v.muted = true; v.srcObject = c.captureStream(25); document.body.append(v); return v.play(); });
+    const how = async (): Promise<unknown> => [await (await worker(context)).evaluate(async () => (await chrome.tabs.query({ url: 'https://games.example/*' }))[0]?.mutedInfo?.muted), await playing.evaluate('v.paused'), await reads(playing, 'leftajar-cover')];
+    await (await worker(context)).evaluate(() => { (globalThis as { testBroken?: boolean }).testBroken = true; });
+    try {
+      await until('the fault is noticed', 40, async () => String(await saved('enforce.trouble')).includes('could not be used'));
+      await pause(25_000);
+      equal(await how(), [false, false, '']);
+      // One that opens now was given no time, so it is shut.
+      const late = await context.newPage();
+      await go(late, 'https://hamsters.example/care');
+      await until('a new page is shut', 20, async () => isNotOpen(late.url()) || await reads(late, 'leftajar-cover'));
+      await late.close();
+    } finally { await (await worker(context)).evaluate(() => { (globalThis as { testBroken?: boolean }).testBroken = false; }); }
+    await playing.close();
+    await page.bringToFront();
+    await until('the strip is back', 40, () => reads(page, 'leftajar-strip'));
   });
 
   await check('a new version waits while a page holds half-typed words, and goes in once it does not', async () => {

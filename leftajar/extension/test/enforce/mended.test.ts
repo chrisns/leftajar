@@ -66,7 +66,11 @@ test('a saved game or another extension is not one of our own pages; a saved wor
   expect(await after('file:///home/chronos/karts.html')).toEqual({ fun: 600 });
   expect(await after('file:///home/chronos/x.html', ['https://games.example/'])).toEqual({ fun: 600 });
   expect(await after('chrome-extension://abcdefghijklmnop/game.html')).toEqual({ fun: 600 });
-  for (const url of ['file:///home/chronos/worksheet.pdf', 'file:///home/chronos/scan.png', 'chrome-extension://fake/day.html', 'chrome://settings/']) expect(await after(url), url).toEqual({});
+  // The other endings Chrome opens as a page, an ending in code, and another extension's blob.
+  for (const end of ['htm', 'shtml', 'shtm', 'ehtml', 'xhtml', 'xhtm', 'xht', 'svg', 'svgz', 'mht', 'mhtml', 'eml', 'xml', 'rss', 'xsl', 'xslt', 'xbl', 'HTML', 'htm%6C', 'html?a#b']) expect.soft(await after('file:///home/chronos/karts.' + end), end).toEqual({ fun: 600 });
+  expect.soft(await after('file:///home/chronos/karts%2Ehtml'), 'dot').toEqual({ fun: 600 });
+  expect.soft(await after('blob:chrome-extension://abcdefghijklmnop/1b2c'), 'blob').toEqual({ fun: 600 });
+  for (const url of ['blob:chrome-extension://fake/1b2c', 'file:///home/chronos/worksheet.pdf', 'file:///home/chronos/worksheet.pdf#a.html', 'file:///home/chronos/50%25%E9.pdf', 'file:///home/chronos/scan.png', 'chrome-extension://fake/day.html', 'chrome://settings/']) expect.soft(await after(url), url).toEqual({});
   const l = new Laptop({ rules: [juniper], used: leaving(0) });
   const tab = l.chrome.open('file:///home/chronos/x.html', { frames: ['https://www.youtube.com/shorts/a'], canHold: false });
   await l.boot();
@@ -113,9 +117,33 @@ test('Childline is never silent in a tab we had made silent', async () => {
   l.chrome.slip(tab, cloudgame);
   await l.look();
   expect(tab.mutedInfo.muted).toBe(true);
+  const message = vi.spyOn(l.chrome.api.tabs, 'sendMessage');
+  const script = vi.spyOn(l.chrome.api.scripting, 'executeScript');
   l.chrome.go(tab, childline);
   await l.look();
   expect(tab.mutedInfo.muted).toBe(false);
+  // Only Chrome was spoken to, never the page.
+  expect(message).not.toHaveBeenCalled();
+  expect(script).not.toHaveBeenCalled();
+});
+test.each([['the game', cloudgame], ['Childline', childline]])('the laptop becomes another child\'s: a tab we made silent, now on %s, is heard again, and one the child had silenced is not', async (_, url) => {
+  const l = new Laptop({ deviceId: 'laptop-1', rules: [juniper], used: leaving(0) });
+  await l.boot();
+  const tab = l.chrome.open(cloudgame);
+  l.chrome.slip(tab, cloudgame);
+  const quiet = l.chrome.tab(video);
+  l.chrome.slip(quiet, video);
+  quiet.mutedInfo.muted = true;
+  await l.look();
+  expect([tab.mutedInfo.muted, quiet.mutedInfo.muted]).toEqual([true, true]);
+  // The join comes first in the queue, before any look at the new page.
+  const joined = l.enforcer.becomes('laptop-2');
+  l.chrome.go(tab, url);
+  await joined;
+  await l.enforcer.settled();
+  expect(l.saved.deviceId).toBe('laptop-2');
+  expect([tab.mutedInfo.muted, quiet.mutedInfo.muted]).toEqual([false, true]);
+  expect(l.saved.muted).toEqual([]);
 });
 test('our own fault does not shut what a parent opened as homework', async () => {
   const l = new Laptop({ rules: [juniper], orders: [{ id: 'o', by: 'Alex', at: '2026-12-08T16:59:00Z', what: { kind: 'open-site', site: { domain: 'hamsters.example', path: null }, as: 'school', from: '2026-12-08T16:59:00Z', to: '2026-12-08T20:00:00Z' } }] as never });
@@ -243,11 +271,11 @@ test('the worker killed while it silences a game: the sound still comes back', a
   await l.boot();
   expect([told(tab)?.cover ?? null, tab.mutedInfo.muted]).toEqual([null, false]);
 });
-test.each([true, false])('a slow clock put right while in use: home is asked before a game is shut (home there: %s)', { timeout: 40_000 }, async (there) => {
-  const { l, home } = await online((one) => { one.wrongBy = -3 * hour; });
+test.each([true, false])('a clock that jumps forward while in use: home is asked before a game is shut (home there: %s)', { timeout: 40_000 }, async (there) => {
+  const { l, home } = await online();
   const tab = l.chrome.open(cloudgame, { playing: true });
   await l.pass(120);
-  l.wrongBy = 0;
+  l.wrongBy = 3 * hour;
   const { line } = l;
   l.line = async () => { await real(200); return line(); };
   home.net.online = there;
@@ -256,6 +284,16 @@ test.each([true, false])('a slow clock put right while in use: home is asked bef
   l.line = line;
   await l.pass(60);
   if (there) expect(told(tab)?.cover ?? null).toBeNull(); else expect(told(tab)?.cover).toBeTruthy();
+});
+test('a slow clock put right while in use, home away: home time is not left ahead (NR5)', { timeout: 40_000 }, async () => {
+  const { l, home } = await online((one) => { one.wrongBy = -3 * hour; });
+  const tab = l.chrome.open(cloudgame, { playing: true });
+  await l.pass(120);
+  home.net.online = false;
+  l.wrongBy = 0;
+  await l.look();
+  await l.pass(60);
+  expect(told(tab)?.cover ?? null).toBeNull();
 });
 test('the two minutes to finish outlive the worker', async () => {
   const { l, home } = await online();
@@ -344,6 +382,20 @@ test.each([['no fun left', juniper, 0, 17], ['unlisted sites need a yes', rowan,
   for (const url of ['https://docs.google.com/a/school.example/document/d/e/2PACX/pub', 'https://photos.google.com/search/_tv_Videos']) if (rules === juniper) expect.soft(l.chrome.routed(url), url).not.toBe(url);
   expect(JSON.stringify(l.chrome.local.kept)).not.toContain('childline');
 });
+// A finished minute waiting to go and one still being noted, after the clock was put right: they must not share a minute.
+test.each([['both dated wrong', '17:59'], ['only the note dated wrong', '16:59']])('one unsent minute and one note, %s: both reach home', async (_, unsentAt) => {
+  const { l, home, control } = await online();
+  home.net.online = false;
+  l.chrome.killWorker();
+  l.chrome.local.kept['enforce.unsent'] = [{ at: '2026-12-08T' + unsentAt + ':00.000Z', as: 'fun', seconds: 60, claimId: null }];
+  l.chrome.local.kept['enforce.notes'] = [{ at: '2026-12-08T18:00:00.000Z', as: 'fun', ms: 60_000, claimId: null }];
+  l.chrome.local.kept['enforce.clock'] = { wall: l.time, steady: 0, run: 'before', offsetMs: hour }; // the laptop was an hour ahead, until home says
+  home.net.online = true;
+  await l.boot();
+  await l.pass(120);
+  expect((await control()).used.funSeconds).toBe(120);
+  expect([l.saved.unsent, l.saved.notes]).toEqual([[], []]);
+});
 test('a link to a help site can be neither asked about nor called school, and one to a game opens no game', async () => {
   const l = new Laptop({ rules: [juniper], used: leaving(0) });
   await l.boot();
@@ -363,6 +415,32 @@ test('a site with a tilde in its address opens in Chrome too, however it is writ
     await l.boot();
     for (const url of ['https://school.example/%7Esmith/sums', 'https://school.example/~smith/sums']) expect(l.chrome.routed(url), path + ' ' + url).toBe(url);
   }
+});
+test('a closed path with @ in it is shut in Chrome too, however it is written, and an open one opens', async () => {
+  for (const path of ['/@name', '/%40name', '/(caf%C3%A9)']) {
+    const other = path.includes('caf') ? '/%28caf%c3%a9%29' : path === '/@name' ? '/%40name' : '/@name';
+    for (const kind of ['closed', 'school'] as const) {
+      // With no fun left a closed page only shows as closed inside a site that is otherwise open.
+      const rest = kind === 'closed' ? [{ domain: 'video.example', path: null, kind: 'school' as const }] : [];
+      const l = new Laptop({ rules: [{ ...juniper, sites: [...rest, { domain: 'video.example', path, kind }] }], used: leaving(0) });
+      await l.boot();
+      if (kind === 'closed') expect(l.chrome.routed('https://video.example/other')).toBe('https://video.example/other');
+      for (const url of ['https://video.example' + path, 'https://video.example' + other + '/more']) {
+        if (kind === 'school') expect(l.chrome.routed(url), path + ' ' + url).toBe(url);
+        else expect(l.chrome.routed(url), path + ' ' + url).not.toBe(url);
+      }
+    }
+  }
+});
+test('a sign in a long path does not make the pattern too large for Chrome, and a star in code is not any page', async () => {
+  const long = '/(sums),' + 'b'.repeat(72);
+  const l = new Laptop({ rules: [{ ...juniper, sites: [{ domain: 'school.example', path: long, kind: 'school' }, { domain: 'star.example', path: '/%2A', kind: 'school' }] }], used: leaving(0) });
+  await l.boot();
+  expect(l.chrome.routed('https://school.example' + long)).toBe('https://school.example' + long);
+  // Chromium 151 took 89 letters, and a sign that may be in code is as large as five.
+  expect(l.chrome.now.map((r) => r.condition.regexFilter ?? '').filter((p) => p.includes('sums') && p.includes('%28'))).toEqual([]);
+  expect(l.chrome.routed('https://star.example/game')).not.toBe('https://star.example/game');
+  expect(JSON.stringify(l.chrome.marks)).not.toContain('star.example');
 });
 test('what the first check-in brings is acted on at once, not when the held one after it ends', { timeout: 20_000 }, async () => {
   const { l, place } = await online((one) => { one.hold = 6; one.line = async () => null; });

@@ -26,6 +26,8 @@ const Shape = z.object({
   rulesRefused: z.string().nullable().catch(null),
   /** So bad rules are not fetched again every minute. */
   refusedVersion: Millis.catch(0),
+  /** The version of us that refused them. The next one may well read them, so it tries once for itself. */
+  refusedBy: z.string().catch(''),
   orders: list(Order).transform(readable),
   toAnswer: list(OrderAnswer), answered: list(z.string()),
   used: list(Used), notes: list(z.object({ at: Instant, as: Counted.shape.as, ms: Millis, claimId: Id.nullable() })),
@@ -84,7 +86,8 @@ export class State {
   believe(rules: Rules[]): void { this.data.rules = rules; this.broken = false; this.salvaged = []; }
   /** Another child's laptop now. Nothing of the last one's may be shown, obeyed or sent. The time is nobody's, so it stays. */
   forget(deviceId: string | null): void {
-    this.data = { ...parse({}), deviceId, clock: this.data.clock };
+    // So does the list of tabs we made silent, or they would stay silent for the next child.
+    this.data = { ...parse({}), deviceId, clock: this.data.clock, muted: this.data.muted };
     this.broken = false;
     this.salvaged = [];
   }

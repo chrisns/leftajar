@@ -36,18 +36,20 @@ function start(typed: Typed, seenOpen: boolean): Copy {
   const curtain = new Curtain(typed, act, signal);
   const corner = new Corner(act, signal);
 
-  function hear(next: ForPage | null): void {
-    if (signal.aborted) return;
-    if (next === null) { order = null; wasOpen = true; curtain.lift(); corner.clear(); return; }
+  /** False: not done, because the page is still inside its time. The worker then leaves its sound alone. */
+  function hear(next: ForPage | null): boolean {
+    if (signal.aborted) return false;
+    if (next === null) { order = null; wasOpen = true; curtain.lift(); corner.clear(); return true; }
     // Our own fault must not end the time this page was given.
     const running = order?.stop && timeLeft() > 0 && !order.cover;
-    if (next.cover?.fault && running) return;
+    if (next.cover?.fault && running) return false;
     order = next;
     heardAt = performance.now();
     if (next.cover) shut(next.cover, next.game); else { wasOpen = true; curtain.lift(); }
     corner.show(next.cover ? null : next.strip);
     corner.forget(next.stop?.warnings.map((w) => w.id) ?? []);
     for (const say of next.say) corner.say(say);
+    return true;
   }
 
   /** Nothing a child made is ever thrown away: a page is left only if it was never open, or is on the parents' list of games and holds no typed words. */
@@ -84,7 +86,7 @@ function start(typed: Typed, seenOpen: boolean): Copy {
 
   chrome.runtime.onMessage.addListener((message: ForPage | { kind: 'leftajar-typed' }, _sender, reply: (r: boolean) => void) => {
     if (signal.aborted) return;
-    if (message.kind === 'leftajar-page') { hear(message); reply(true); } else if (message.kind === 'leftajar-typed') reply(typed.holdsWords());
+    if (message.kind === 'leftajar-page') reply(hear(message)); else if (message.kind === 'leftajar-typed') reply(typed.holdsWords());
   });
   typed.listen(signal);
   addEventListener('pageshow', (event) => { if (event.persisted) void hello(2); }, { signal }); // from the back button's memory

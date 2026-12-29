@@ -27,7 +27,7 @@ Is this page open, what does a second cost, when must it stop. Pure: no clock, s
 
 - **A stop beats every gift**, also a later one. The other parent takes the stop back.
 - **An order for a site is laid over the list.** The closest fit wins, so opening youtube.com leaves /shorts shut. It never turns homework into play.
-- **fun-until also keeps the laptop open**, so homework is never more shut than fun. Of several, the newest replaces the others, even if it is shorter. Pressed in the morning, it opens fun before its usual time too.
+- **fun-until also keeps the laptop open**, so homework is never more shut than fun. Of several, the newest replaces the others, even if it is shorter. It moves only the closing time: pressed in the morning, fun and the laptop still open at their usual times.
 - **Stops and later closings end at 04:00**, whatever they say.
 - **Just finding out keeps fun's hours and stops.** For school does not, while it is free.
 - **With `uses-fun`, a For school page has a deadline from the start:** its trust time, then fun.

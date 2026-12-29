@@ -62,10 +62,13 @@ export const builtInSites: readonly BuiltIn[] = [...homeworkItself, ...frontDoor
 /** What no rules may shut. The front doors are not in it: rules that were good before them must stay good, or a laptop would refuse them. */
 export const neverShut: readonly SiteRule[] = homeworkItself.filter((s) => s.kind !== 'either');
 
-/** /%67ames is /games to a web server, so it must be to us. */
+/**
+ * /%67ames and /%40name are /games and /@name to a web server, so they must be to us. A code is read where its sign may stand
+ * bare in a path. The rest, such as %2F and %3B, would change which page it is: they stay, in capitals.
+ */
 export const plain = (path: string): string => path.replace(/%[0-9a-f]{2}/gi, (code) => {
   const char = String.fromCharCode(parseInt(code.slice(1), 16));
-  return /[A-Za-z0-9._~-]/.test(char) ? char : code;
+  return /[A-Za-z0-9._~!$&'()*+,=:@-]/.test(char) ? char : code.toUpperCase();
 });
 /** The same videos under another name. */
 const oneName = (host: string): string => host.replace(/(^|\.)youtube-nocookie\.com$/, '$1youtube.com');
@@ -84,7 +87,7 @@ export function covers(site: Site & Pick<BuiltIn, 'alone'>, url: string): boolea
 }
 /** The closest fit: longest domain, then longest path. Of two the same, the later. null if none fits. */
 export function closest<T extends Site>(sites: readonly T[], url: string): T | null {
-  const rank = (s: Site): number => s.domain.length * 1000 + (s.path?.length ?? 0);
+  const rank = (s: Site): number => s.domain.length * 1000 + plain(s.path ?? '').length;
   return sites.filter((s) => covers(s, url)).reduce<T | null>((best, s) => (best && rank(best) > rank(s) ? best : s), null);
 }
 /** No rule may name a help site, a part of one, or something as wide as "org.uk". The one list is 0.1's. Never start a second. */

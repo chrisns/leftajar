@@ -35,7 +35,8 @@ async function view(): Promise<{ view: View; alone: boolean; mayGo: boolean }> {
   const judge = judgeAt(state, now, decide);
   // Fun that would be open stays shut: with nobody awake, nobody would count it.
   const mayGo = wanted !== null && !found.cover && judge.of(wanted).deadline === null;
-  if (mayGo) await apply(compile(state.data, judge, now, chrome.runtime.getURL(notOpen)));
+  const wrong = mayGo ? await apply(compile(state.data, judge, now, chrome.runtime.getURL(notOpen))) : null;
+  if (wrong !== null) found.trouble = wrong;
   return { view: found, alone: true, mayGo };
 }
 

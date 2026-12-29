@@ -1,5 +1,5 @@
 import {
-  builtInSites, closest, planFor, pot, within,
+  builtInSites, closest, planFor, pot, readAddress, within,
   type Button, type Claim, type Order, type Pot, type Question, type RulesDraft, type SiteKind, type SiteRule, type Used, type WhyShut,
 } from '@leftajar/contract';
 import { dayAt, endOfDay, iso, momentsIn, ms, playClock } from './moments.ts';
@@ -29,12 +29,16 @@ export function openCase({ rules, url, orders }: Known) {
   const each = [...new Map(orders.map((o) => [o.id, o])).values()].sort((a, b) => ms(a.at) - ms(b.at));
   const usual = closest<SiteRule>([...builtInSites, ...rules.sites], url);
   const usualKind = usual?.kind ?? rules.unlisted;
+  // data: and the like can be neither pictured nor counted, so a game in one would be free. The source of a page runs nothing, and a
+  // file on a phone or in an Android app may be homework: those two are judged as before.
+  const uncountable = readAddress(url).kind === 'opaque' && !/^(view-source|externalfile):/i.test(url);
 
   /**
    * An order for a while is laid over the list, so the closest fit still wins and of two the same the newer. Opening a whole
    * domain therefore does not open a part that is shut, and can never turn homework into play.
    */
   function kindAt(at: number): SiteKind {
+    if (uncountable) return 'closed';
     const now = iso(at);
     const opened = each.flatMap(({ what }) => (what.kind === 'open-site' && within(what, now) ? [{ ...what.site, kind: what.as }] : []));
     const kind = closest<SiteRule>([...(usual ? [usual] : []), ...opened], url)?.kind ?? usualKind;
@@ -51,13 +55,14 @@ export function openCase({ rules, url, orders }: Known) {
     const until = each.map((o) => o.what).findLast((w) => w.kind === 'fun-until' && ofToday(w, at));
     const longer = until?.kind === 'fun-until' && within(until, now);
     const { laptopOpens, laptopCloses } = plan;
+    // Below, longer stands in for the two closing times and never for an opening time.
     // Hours that never open would shut homework all day. That is a slip and not a wish.
     const nonsense = laptopOpens !== null && laptopCloses !== null && laptopCloses <= laptopOpens;
-    const laptop = nonsense || ((laptopOpens === null || laptopOpens <= clock) && (laptopCloses === null || clock < laptopCloses));
+    const laptop = nonsense || ((laptopOpens === null || laptopOpens <= clock) && (laptopCloses === null || clock < laptopCloses || longer));
     // Homework is never more shut than fun.
-    if (!laptop && !longer) return 'laptop-closed';
+    if (!laptop) return 'laptop-closed';
     if (each.some(({ what }) => what.kind === 'stop-fun' && ofToday(what, at) && within(what, now))) return 'stopped';
-    return longer || (plan.funOpens <= clock && clock < plan.funCloses) ? 'open' : 'fun-closed';
+    return plan.funOpens <= clock && (clock < plan.funCloses || longer) ? 'open' : 'fun-closed';
   }
 
   function at(moment: number, used: Used | null, said: Button | null): State {

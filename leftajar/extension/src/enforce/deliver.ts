@@ -44,7 +44,7 @@ export function forPage(judge: Judge, tab: { shown: string; url: string; showing
 /** The last thing each tab was told, so that a page with nothing new is left alone. In memory: after a restart all are told again. */
 export type Told = Map<number, string>;
 
-/** Gives every tab its orders at once. Safe to repeat. True for a page that heard. */
+/** Gives every tab its orders at once. Safe to repeat. Returns the pages that heard and did as they were told. */
 export async function deliver(state: State, seen: Seen, orders: ReadonlyMap<number, ForPage>, lastTold: Told): Promise<ReadonlySet<number>> {
   const heard = new Set<number>();
   await Promise.all(seen.tabs.map(async (tab) => {
@@ -53,10 +53,14 @@ export async function deliver(state: State, seen: Seen, orders: ReadonlyMap<numb
     // A help site is never spoken to, but it must not stay silent because of what the tab held before.
     if (!order) return giveSoundBack(state, tab);
     const key = tab.shown + JSON.stringify({ ...order, stop: order.stop?.cover.title });
+    // At every look: a child can unmute a covered tab. Not for our own fault, when the page may still be inside its time.
+    if (order.cover && !order.cover.fault) await silence(state, tab);
     if (order.stop === null && order.say.length === 0 && lastTold.get(tab.id) === key) return;
-    if (order.cover) await silence(state, tab);
-    if (await tell(tab, order)) { heard.add(tab.id); lastTold.set(tab.id, key); }
-    if (!order.cover) await giveSoundBack(state, tab);
+    const took = await tell(tab, order);
+    if (took) { heard.add(tab.id); lastTold.set(tab.id, key); }
+    // Our own fault silences only a page that says it is covered. One still inside its time plays on, and is told again at the next look.
+    if (order.cover?.fault && took) await silence(state, tab);
+    if (!order.cover || took === false) await giveSoundBack(state, tab);
   }));
   const open = new Set(seen.tabs.map((t) => t.id));
   state.data.muted = state.data.muted.filter((id) => open.has(id));
@@ -64,17 +68,21 @@ export async function deliver(state: State, seen: Seen, orders: ReadonlyMap<numb
   return heard;
 }
 
-async function tell(tab: OpenTab, order: ForPage): Promise<boolean> {
-  const send = async (): Promise<true> => { await chrome.tabs.sendMessage(tab.id, order, { frameId: 0 }); return true; };
-  if (await within(send(), 2000)) return true;
+/** false: it heard, and carries on inside the time it had. null: no answer. */
+async function tell(tab: OpenTab, order: ForPage): Promise<boolean | null> {
+  const send = async (): Promise<boolean> => await chrome.tabs.sendMessage<ForPage, boolean>(tab.id, order, { frameId: 0 }) !== false;
+  const first = await within(send(), 2000);
+  if (first !== null) return first;
   // Open since before we were installed or updated, so it has no script of ours, or an old one that hears nothing.
   const put = await within(chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['page.js'], injectImmediately: true }), 2000);
-  if (put && await within(send(), 2000)) return true;
-  if (!order.cover) return false;
+  const second = put && await within(send(), 2000);
+  if (second !== null) return second;
+  if (!order.cover) return null;
   // A page that cannot hold our script, such as data:, cannot be typed in through us either. Moved off, unless it has gone by itself.
+  // Cut short: Chrome refuses an address over 2 MB, and a data: page may be nearly that long by itself.
   const current = await chrome.tabs.get(tab.id).catch(() => null);
-  if (put === null && current?.url === tab.shown && !/^https?:/.test(tab.shown)) await chrome.tabs.update(tab.id, { url: notOpenPage(tab.url === elsewhere ? tab.shown : tab.url) }).catch(() => undefined);
-  return false;
+  if (put === null && current?.url === tab.shown && !/^https?:/.test(tab.shown)) await chrome.tabs.update(tab.id, { url: notOpenPage((tab.url === elsewhere ? tab.shown : tab.url).slice(0, 100_000)) }).catch(() => undefined);
+  return null;
 }
 
 /** A cover hides a page and does not quieten it. Frames keep their own videos, and a floating one would stay above everything. */

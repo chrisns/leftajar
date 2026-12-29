@@ -9,19 +9,21 @@ const about = (laptopId: string, id: string): string => `claim:${laptopId}:${id}
 type Row = { laptop_id: string; id: string; from_at: number; to_at: number; finished_at: number | null; sealed: Uint8Array };
 type Words = Omit<Claim, 'id' | 'to' | 'finishedAt'>;
 
-/** The same claim comes again as it grows. What was pressed, and when, stays as it was first said. */
+/** The same claim comes again as it grows. What was pressed, and when, stays as it was first said, unless the clock was wrong. */
 export function saveClaims(core: ControlCore, laptop: Laptop, claims: readonly Claim[]): void {
   transaction(core.db, () => {
     for (const { id, to: ends, finishedAt, ...said } of claims) {
       const [from, to] = [Date.parse(said.from), Math.min(Date.parse(ends), core.now() + clockSlackMs)];
       if (to <= from || to <= keptSince(core)) continue;
       const before = get<Row>(core.db, 'SELECT * FROM claims WHERE laptop_id = ? AND id = ?', laptop.deviceId, id);
+      // A finish that ends sooner is from a clock since put right, so its times are the true ones.
+      const putRight = !!before && to < before.to_at && before.finished_at === null && finishedAt !== null;
       // An old copy that arrives late must not shorten it or set it going again.
-      if (before && (to < before.to_at || (before.finished_at !== null && finishedAt === null))) continue;
+      if (before && !putRight && (to < before.to_at || (before.finished_at !== null && finishedAt === null))) continue;
       const first = before && open<Words>(core, before.sealed, about(laptop.deviceId, id));
-      const kept: Words = first ? { ...first, words: said.words, page: said.page } : said;
+      const kept: Words = first ? { ...first, words: said.words, page: said.page, ...(putRight && { from: said.from, pressedAt: said.pressedAt }) } : said;
       run(core.db, `INSERT INTO claims (laptop_id, id, child_id, from_at, to_at, finished_at, sealed) VALUES (?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT DO UPDATE SET to_at = excluded.to_at, finished_at = excluded.finished_at, sealed = excluded.sealed`,
+        ON CONFLICT DO UPDATE SET from_at = excluded.from_at, to_at = excluded.to_at, finished_at = excluded.finished_at, sealed = excluded.sealed`,
       laptop.deviceId, id, laptop.childId, Date.parse(kept.from), to, finishedAt === null ? null : Date.parse(finishedAt), close(core, kept, about(laptop.deviceId, id)));
     }
   });

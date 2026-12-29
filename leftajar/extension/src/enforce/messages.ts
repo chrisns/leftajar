@@ -32,7 +32,7 @@ export type FromOurs = { kind: 'leftajar-ours'; url: string | null; do: { what: 
 /** From the child's own page of pictures. Its asks and claims come with their ids, so either may be sent again. */
 export type Mine = { what: 'my-time' } | { what: 'keep-ask'; ask: Ask } | { what: 'keep-claim'; claim: Claim };
 /** What this laptop holds. `used` has the minutes not sent yet. */
-export type MyTime = { at: string; day: string; rules: Rules[]; orders: Order[]; used: Used | null; asks: { ask: Ask; sent: boolean; answer: AskAnswer | null }[] };
+export type MyTime = { at: string; day: string; rules: Rules[]; orders: Order[]; used: Used | null; asks: { ask: Ask; sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed: boolean }[] };
 export type Reply = { ok: true; value: unknown } | { ok: false; message: string };
 
 export type View = {

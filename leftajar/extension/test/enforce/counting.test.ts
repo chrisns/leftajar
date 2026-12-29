@@ -77,14 +77,20 @@ test('a worker killed at every tick loses and doubles nothing', async () => {
   await laptop.pass(1200, { kill: true });
   expect(laptop.counted).toEqual({ fun: 1200 });
 });
-test('the clock put back an hour gains nothing', async () => {
+test('the clock put back an hour gains nothing, with only the page in use left to wake us', async () => {
   const laptop = new Laptop();
-  laptop.chrome.open(cloudgame);
+  const tab = laptop.chrome.open(cloudgame);
   await laptop.boot();
   await laptop.pass(600);
   laptop.wrongBy = -3_600_000;
-  await laptop.look();
-  for (let i = 0; i < 20; i += 1) { laptop.time += 30_000; await laptop.look(); } // alarms may have stopped for good
+  const alarmIn = () => laptop.chrome.alarms.get('enforce')!.scheduledTime - laptop.now();
+  expect(alarmIn()).toBeGreaterThan(59 * 60_000);
+  // No alarm fires from here on, and nothing else happens: on a real Chromebook even a new alarm may never come.
+  const here = async () => { laptop.time += 20_000; await laptop.act({ what: 'here' }, tab); };
+  await here();
+  expect.soft(alarmIn()).toBeGreaterThan(0);
+  expect.soft(alarmIn()).toBeLessThanOrEqual(60_000);
+  for (let i = 1; i < 30; i += 1) await here();
   expect(laptop.counted).toEqual({ fun: 1200 });
   expect(new Date(laptop.saved.clock!.wall + laptop.saved.clock!.offsetMs).toISOString()).toBe('2026-12-08T17:20:00.000Z');
 });
@@ -168,6 +174,37 @@ test('a claim reaches back only as far as the page, and ends when it is left', a
   await laptop.look();
   await laptop.pass(11 * 60);
   expect(laptop.saved.claims[0]!.claim.finishedAt).toBe('2026-12-08T17:03:00.000Z');
+});
+test('YouTube does not keep alive what was said of another page, and a video for school still speaks for itself', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  await laptop.pass(5 * 60);
+  laptop.chrome.go(tab, video);
+  await laptop.look();
+  await laptop.pass(20 * 60);
+  const [hamster] = laptop.saved.claims;
+  const spent = laptop.saved.unsent.filter((m) => m.as === 'fun');
+  expect.soft(hamster!.claim.finishedAt).toBe('2026-12-08T17:05:00.000Z'); // when it was left
+  expect.soft(spent.length).toBeGreaterThan(18);
+  expect.soft(spent.filter((m) => m.claimId !== null)).toEqual([]);
+
+  // A second claim on hamsters is still running when the video is claimed by itself.
+  laptop.chrome.go(tab, hamsters);
+  await laptop.look();
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  await laptop.pass(60);
+  laptop.chrome.go(tab, video);
+  await laptop.look();
+  await laptop.act({ what: 'press', button: 'for-school' }, tab);
+  await laptop.pass(20 * 60);
+  const [, again, own] = laptop.saved.claims;
+  expect(again!.claim.finishedAt).toBe('2026-12-08T17:26:00.000Z');
+  expect(own!.claim).toMatchObject({ finishedAt: null, page: { url: 'https://www.youtube.com/watch' } });
+  expect(own!.claim.to > '2026-12-08T17:45').toBe(true); // it moves along once a minute
+  expect(laptop.saved.unsent.at(-1)?.claimId).toBe(own!.claim.id);
+  expect(laptop.saved.unsent.filter((m) => m.as === 'fun')).toHaveLength(spent.length);
 });
 test('free time running out is said before it becomes fun time', async () => {
   const laptop = new Laptop();

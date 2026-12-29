@@ -42,9 +42,9 @@ export function saveCorrection(core: ControlCore, by: string, input: CorrectionI
     if (!rules) throw noRules();
     const [from, to] = [Date.parse(input.from), Date.parse(input.to)];
     const wrong = whatIsWrongWithCorrection(input, by, {
-      rules, today: dayNow(core), claims: claimsBetween(core, input.childId, from, to), counted: countedBetween(core, input.childId, from, to),
+      rules, today: dayNow(core), claims: claimsBetween(core, input.childId, from, to), counted: countedBetween(core, input.childId, 0, Number.MAX_SAFE_INTEGER),
       answers: all<AnswerRow>(core.db, 'SELECT * FROM answers WHERE id = ?', input.answerId).map(asAnswer),
-      earlier: all<CorrectionRow>(core.db, 'SELECT * FROM corrections WHERE child_id = ?', input.childId).map(asCorrection),
+      earlier: all<CorrectionRow>(core.db, 'SELECT * FROM corrections WHERE child_id = ? ORDER BY at, rowid', input.childId).map(asCorrection),
     });
     if (wrong) throw new ApiError('bad-request', wrong);
     run(core.db, 'INSERT INTO corrections (id, child_id, laptop_id, from_at, to_at, answer_id, way, minutes, day, by_parent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',

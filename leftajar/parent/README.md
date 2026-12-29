@@ -32,7 +32,7 @@ When home does not answer it shows `whenAway()` instead, which is what the lapto
 - Nothing is called done before the laptop says so. Too old is never "waiting".
 - After a lost reply nothing can be changed, only sent again under the same id.
 - What was typed lives in the sheet, not only in the box: the page redraws each minute.
-- Half-typed words of a child are kept for that child alone.
+- Nothing a child half types is stored. A reason for more time outlives a closed sheet, not the page. All that is typed in "Ask for a site" goes when it shuts.
 - What may be given or opened is asked of `rules/`, as the laptop does, so a button never offers what a laptop would refuse.
 - A change to the limits is kept as a change, so it goes on top of what the other parent has just saved.
 - The minutes come from `pot()` and what may be given back from `whatIsWrongWithCorrection()`. No second sum.

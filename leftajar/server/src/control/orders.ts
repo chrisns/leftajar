@@ -74,8 +74,20 @@ export function takeBack(core: ControlCore, by: string, { childId, orderId }: In
   });
 }
 
-/** Everything that still matters, oldest first. */
-export const ordersNow = (core: ControlCore, childId: string): Order[] => read(core, childId, core.now()).map(({ order }) => order);
+/**
+ * Everything that still matters, oldest first. A "fun until" that is over still matters while one it replaced would be running:
+ * a laptop goes by the newest it is given, so without it the older, longer one would come back. That older one ends by 04:00, so a day back is enough.
+ */
+export function ordersNow(core: ControlCore, childId: string): Order[] {
+  const now = core.now();
+  let olderRuns = false;
+  return read(core, childId, now - dayMs).filter(({ order: { what }, row }) => {
+    const runs = row.ends_at > now;
+    if (what.kind !== 'fun-until') return runs;
+    olderRuns ||= runs;
+    return olderRuns;
+  }).map(({ order }) => order);
+}
 function read(core: ControlCore, childId: string, endingAfter: number): { order: Order; row: Row }[] {
   return all<Row>(core.db, 'SELECT * FROM orders WHERE child_id = ? AND ends_at > ? AND taken_back_at IS NULL ORDER BY at, rowid', childId, endingAfter)
     .map((row) => ({ row, order: { id: row.id, by: row.by_parent, at: iso(row.at), what: open<Kept>(core, row.sealed, about(childId, row.id)).what } }));

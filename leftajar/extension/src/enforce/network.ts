@@ -1,5 +1,6 @@
 import { builtInSites, helpSites, plain, readAddress, within, type BuiltIn, type Site, type SiteRule } from '@leftajar/contract';
 import type { Judge } from './judge.ts';
+import { plain as inWords } from './small.ts';
 import type { Data } from './state.ts';
 
 type Rule = chrome.declarativeNetRequest.Rule;
@@ -22,16 +23,32 @@ const escaped = (text: string): string => text.replace(/[.*+?^${}()|[\]\\/-]/g, 
 /** A site by each name it goes by, as in the contract's covers(). */
 const names = (domain: string): string[] => (/(^|\.)youtube\.com$/.test(domain) ? [domain, domain.replace(/youtube\.com$/, 'youtube-nocookie.com')] : [domain]);
 const isDocs = ({ domain }: Site): boolean => domain === 'docs.google.com';
-/** The same pages as covers(), for a site with a path. A tilde may be written in code. */
+/** A code in a pattern, its letters in either case: a list of what is open minds the difference. */
+const inCode = (code: string): string => code.replace(/[A-F]/g, (hex) => `[${hex}${hex.toLowerCase()}]`);
+/**
+ * A path as plain() leaves it. A sign may still be written in code, as in covers(). To Chrome that is as large as five letters, and it
+ * refuses the whole list for one pattern that is too large (89 letters here): in a long path the sign is left as it is.
+ */
+function eitherWay(path: string): string {
+  const signs = /[~!$&'()*+,=:@]/g;
+  const fits = path.length + 4 * (path.match(signs)?.length ?? 0) <= 85;
+  return path.replace(/%[0-9A-F]{2}|[^]/g, (part) => {
+    if (part.length === 3) return inCode(part);
+    return fits && part.search(signs) === 0 ? `(?:${escaped(part)}|${inCode('%' + part.charCodeAt(0).toString(16).toUpperCase())})` : escaped(part);
+  });
+}
+/** The same pages as covers(), for a site with a path. */
 function pattern(site: BuiltIn): string {
   const host = site.alone ? '(?:www\\.)?' + escaped(site.domain) : '[^/]+';
-  const path = site.path === '/' ? '\\/(?:u\\/\\d+\\/?)?' : (isDocs(site) ? '(?:\\/a\\/[^/]+)?' : '') + escaped(plain(site.path!)).replaceAll('~', '(?:~|%7[Ee])') + '(?:\\/.*)?';
+  const path = site.path === '/' ? '\\/(?:u\\/\\d+\\/?)?' : (isDocs(site) ? '(?:\\/a\\/[^/]+)?' : '') + eitherWay(plain(site.path!)) + '(?:\\/.*)?';
   return `^https?://${host}${path}(?:\\?.*)?$`;
 }
 
 /** A longer domain beats a shorter, then a longer path, as in the contract's closest(): only sites inside one another ever meet. */
 const rank = ({ domain, path }: Site): number => domain.split('.').length * 1000 + (path?.split('/').length ?? 0);
 const sample = ({ domain, path }: Site): string => `https://${domain}${path ?? '/'}`;
+/** A page of the site that nobody has been to. What a child said of one page, even its front page, must not answer for the rest. */
+const anyPage = ({ domain, path }: Site): string => `https://${domain}${path ?? ''}/${crypto.randomUUID()}`;
 
 export function compile(data: Data, judge: Judge, now: number, ourPage: string): Net {
   if (!judge.rules && !judge.broken) return { floor: [], now: [], marks: [] };
@@ -65,8 +82,8 @@ export function compile(data: Data, judge: Judge, now: number, ourPage: string):
   // Every listed site of one kind has one answer. Only what a parent opened for a while is asked about by itself.
   const kinds = new Map<string, boolean>();
   const isOpenNow = (s: SiteRule): boolean => {
-    if (opened.includes(s as (typeof opened)[number])) return openNow(sample(s));
-    if (!kinds.has(s.kind)) kinds.set(s.kind, openNow(sample(s)));
+    if (opened.includes(s as (typeof opened)[number])) return openNow(anyPage(s));
+    if (!kinds.has(s.kind)) kinds.set(s.kind, openNow(anyPage(s)));
     return kinds.get(s.kind)!;
   };
   const nowRules = layer(sites, 200_000, isOpenNow, openNow(unlisted));
@@ -75,8 +92,10 @@ export function compile(data: Data, judge: Judge, now: number, ourPage: string):
     if (!page || claim.finishedAt !== null || !openNow(page.url)) continue;
     const video = /^youtube\.com\/watch\?v=([\w-]+)$/.exec(page.key)?.[1];
     const { host, pathname, search } = new URL(page.url);
-    nowRules.push({ id: nowRules.length + 1, priority: 400_000, action: { type: 'allow' }, condition: { resourceTypes: ['main_frame'], isUrlFilterCaseSensitive: true,
-      regexFilter: video ? `^https?://([a-z]+\\.)?youtube(-nocookie)?\\.com/(watch\\?(.*&)?v=${video}(&.*)?|embed/${video}(\\?.*)?)$` : `^https?://${escaped(host + pathname + search)}$` } });
+    // A pattern holding a whole address is too large for Chrome from about 114 characters. A plain filter is not. In one, "*" would be anything and "^" is any one sign.
+    const only: Rule['condition'][] = video ? [{ regexFilter: `^https?://([a-z]+\\.)?youtube(-nocookie)?\\.com/(watch\\?(.*&)?v=${video}(&.*)?|embed/${video}(\\?.*)?)$` }]
+      : ['http', 'https'].map((scheme) => ({ urlFilter: `|${scheme}://${(host + pathname + search).replaceAll('*', '^')}|` }));
+    for (const condition of only) nowRules.push({ id: nowRules.length + 1, priority: 400_000, action: { type: 'allow' }, condition: { ...condition, resourceTypes: ['main_frame'], isUrlFilterCaseSensitive: true } });
   }
   return { floor: layer(usual, 0, isHomework, false), now: nowRules, marks: marks(usual.filter(isHomework), usual.filter((s) => !isHomework(s))) };
 }
@@ -85,9 +104,9 @@ const patterns = (site: Site & Pick<BuiltIn, 'alone'>): string[] => {
   const { domain, path } = site;
   const hosts = site.alone ? [domain, 'www.' + domain] : names(domain).map((name) => '*.' + name);
   if (path === null) return hosts.map((host) => `*://${host}/*`);
-  if (path.includes('*')) return [];
   const start = plain(path);
-  const paths = path === '/' ? ['/', ...[0, 1, 2, 3].map((n) => `/u/${n}/`)] : [...new Set([start, start.replaceAll('~', '%7E'), ...(isDocs(site) ? ['/a/*' + start] : [])])];
+  if (start.includes('*')) return []; // in one of these, "*" is anything
+  const paths = path === '/' ? ['/', ...[0, 1, 2, 3].map((n) => `/u/${n}/`)] : [...new Set([start, path, start.replaceAll('~', '%7E'), ...(isDocs(site) ? ['/a/*' + start] : [])])];
   return hosts.flatMap((host) => paths.flatMap((p) => [p, ...(path === '/' ? [] : [p + '/*']), p + '?*']).map((p) => `*://${host}${p}`));
 };
 function marks(homework: BuiltIn[], others: BuiltIn[]): Script[] {
@@ -110,19 +129,46 @@ function marks(homework: BuiltIn[], others: BuiltIn[]): Script[] {
   ];
 }
 
-/** Told to Chrome only when it changed. Session storage goes with the browser, just as the session rules do. */
-export async function apply(net: Net): Promise<void> {
-  const told = ((await chrome.storage.session.get('enforce.net'))['enforce.net'] ?? {}) as Record<string, string>;
-  const print = { floor: hash(net.floor), now: hash(net.now), marks: hash(net.marks) };
+/**
+ * Chrome takes a list whole or not at all. When it refuses one, each pattern is asked about, and those it cannot take are left to the
+ * check of every tab. It refuses any letter outside ASCII too, and does not say so when asked. Gives back how many.
+ */
+async function put(rules: Rule[], update: (addRules: Rule[]) => Promise<void>): Promise<number> {
+  try { await update(rules); return 0; } catch (error) {
+    const fits = await Promise.all(rules.map(async ({ action, condition: { regexFilter: regex, isUrlFilterCaseSensitive: isCaseSensitive = false } }) =>
+      regex === undefined || (/^[ -~]*$/.test(regex) && (await chrome.declarativeNetRequest.isRegexSupported({ regex, isCaseSensitive, requireCapturing: action.type === 'redirect' })).isSupported)));
+    const left = fits.filter((fit) => !fit).length;
+    if (left === 0) throw error;
+    await update(rules.filter((_rule, i) => fits[i]));
+    return left;
+  }
+}
+/**
+ * Told to Chrome only when it changed. Session storage goes with the browser, just as the session rules do. One list that fails
+ * does not hold up the other two, and is tried again at the next look. Gives back what went wrong, for a grown-up.
+ */
+export async function apply(net: Net): Promise<string | null> {
+  const before = ((await chrome.storage.session.get('enforce.net'))['enforce.net'] ?? {}) as Partial<Record<keyof Net, { print: string; left: number }>>;
+  const told = { ...before };
   const { declarativeNetRequest: dnr, scripting } = chrome;
-  if (told['now'] !== print.now) await dnr.updateSessionRules({ removeRuleIds: (await dnr.getSessionRules()).map((r) => r.id), addRules: net.now });
-  if (told['floor'] !== print.floor) await dnr.updateDynamicRules({ removeRuleIds: (await dnr.getDynamicRules()).map((r) => r.id), addRules: net.floor });
-  if (told['marks'] !== print.marks) {
+  let wrong: string | null = null;
+  const tell = async (name: keyof Net, job: () => Promise<number>): Promise<void> => {
+    const print = hash(net[name]);
+    if (told[name]?.print === print) return;
+    delete told[name];
+    try { told[name] = { print, left: await job() }; } catch (error) { wrong = 'Chrome would not take the list of sites: ' + inWords(error); }
+  };
+  await tell('now', () => put(net.now, async (addRules) => dnr.updateSessionRules({ removeRuleIds: (await dnr.getSessionRules()).map((r) => r.id), addRules })));
+  await tell('floor', () => put(net.floor, async (addRules) => dnr.updateDynamicRules({ removeRuleIds: (await dnr.getDynamicRules()).map((r) => r.id), addRules })));
+  await tell('marks', async () => {
     const old = (await scripting.getRegisteredContentScripts()).map((s) => s.id).filter((id) => id.startsWith('leftajar-mark'));
     if (old.length > 0) await scripting.unregisterContentScripts({ ids: old });
     if (net.marks.length > 0) await scripting.registerContentScripts(net.marks);
-  }
-  if (JSON.stringify(told) !== JSON.stringify(print)) await chrome.storage.session.set({ 'enforce.net': print });
+    return 0;
+  });
+  if (JSON.stringify(told) !== JSON.stringify(before)) await chrome.storage.session.set({ 'enforce.net': told });
+  const left = Math.max(told.now?.left ?? 0, told.floor?.left ?? 0);
+  return wrong ?? (left > 0 ? `Chrome could not take ${left} of the pages on the list: an address is too long, or has unusual letters.` : null);
 }
 function hash(value: unknown): string {
   let h = 5381n;

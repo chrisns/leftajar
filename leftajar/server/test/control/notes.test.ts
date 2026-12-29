@@ -79,6 +79,17 @@ test('a child\'s flag reaches both parents until one opens it, even after its pi
   expect((await control()).unseenFlags).toEqual([]);
 });
 
+test('a child\'s flag about yesterday\'s picture stands on the day of the picture only', async () => {
+  const { alex, blue, clock } = await ready();
+  await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
+  clock.now = start + day;
+  const flag = { id: 'flag-1', at: at('16:30', '2026-12-09'), pictureId: 'p1', what: 'someone-was-horrible' as const };
+  await blue.call('raiseFlag', flag);
+  const flagsOn = async (localDate: string) => (await alex.call('notes', { childId: 'juniper', localDate })).flags;
+  expect(await flagsOn('2026-12-08')).toMatchObject([{ id: 'flag-1', at: flag.at, pictureId: 'p1', raised: { who: 'child' } }]);
+  expect(await flagsOn('2026-12-09')).toEqual([]);
+});
+
 test('a parent\'s flag stands on the day of its picture, and the child sees it', async () => {
   const { alex, blue, control, clock, sam } = await ready();
   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));

@@ -64,9 +64,11 @@ always('while For school is free, only laptop hours shut it', 2000, (q) => {
   if (!v.shut) expect(v.uses).toBe(v.trustLeft > 0 ? 'trust' : 'school');
 });
 
-always('open play always has a deadline, still to come and within the day', 3000, (q) => {
+always('fun and button time have a deadline unless homework stays free, still to come and within the day', 3000, (q) => {
   const v = decide(q);
-  if (v.uses !== 'fun') return;
+  if (v.uses !== 'fun' && v.uses !== 'trust') return;
+  const staysFree = v.uses === 'trust' && q.claim?.button === 'for-school' && q.rules.schoolPastTrust === 'stays-free';
+  if (staysFree) return expect(v.deadline).toBeNull();
   expect(v.deadline).not.toBeNull();
   expect(ms(v.deadline!)).toBeGreaterThan(ms(q.now));
   expect(ms(v.deadline!) - ms(q.now)).toBeLessThanOrEqual((v.funLeft + v.trustLeft) * 1000);

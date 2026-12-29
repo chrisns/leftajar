@@ -1,8 +1,10 @@
 import { expect, test } from 'vitest';
-import { whatIsWrongWith, type Call, type Input } from '@leftajar/contract';
+import { whatIsWrongWith, type Call, type DayNotes, type Input } from '@leftajar/contract';
 import { arrivalWords, kindWords } from '../src/say.ts';
 import { heldBy } from '../src/fun.ts';
 import { countedAs, outcomeOf, type Says } from '../src/judge.ts';
+import type { Host } from '../src/host.ts';
+import { sessionSheet } from '../src/sheets/session.ts';
 import { edited, firstRules, setSite, siteSaves } from '../src/saving.ts';
 import { drawTold, countedLine } from '../src/told.ts';
 import { readSite } from '../src/typed-site.ts';
@@ -24,6 +26,21 @@ const mins = ({ funLeft, trustLeft }: { funLeft: number; trustLeft: number }): n
 test('school gives back at most what it cost, and says the sum first', () => {
   const o = outcome(pretendHousehold(), 'school', game, 9);
   expect([mins(o.before), mins(o.after), o.canGive, o.canTake]).toEqual([[97, 24], [106, 24], 9, 0]);
+});
+test('what the other laptop was given back is not offered again, and the page says which it was', () => {
+  const home = pretendHousehold();
+  const counted = home.counted('juniper').filter((m) => m.at >= game.from && m.at < game.to);
+  const notes = { claims: [], answers: [], suggestions: [], counted: [...counted, ...counted.map((m) => ({ ...m, deviceId: 'other-laptop' }))],
+    corrections: [{ id: 'c', childId: 'juniper', ...game, deviceId: 'other-laptop', answerId: 'a', way: 'give-back' as const, minutes: 9, day: today, by: 'Alex', at: now }] };
+  const host = { child: () => ({ name: 'Juniper', control: home.control('juniper') }), me: () => 'Alex', now: () => now, timeZone: () => 'Europe/London' } as unknown as Host;
+  const says = (here: object): string => {
+    const sheet = sessionSheet(host, { childId: 'juniper', deviceId: game.deviceId, from: Date.parse(game.from), to: Date.parse(game.to), day: () => null, notes: () => ({ ...notes, ...here }) as unknown as DayNotes, look: () => {} });
+    sheet.tap!('says', 'school');
+    return sheet.foot!().text;
+  };
+  expect(says({ corrections: [] })).toContain('Juniper gets 9 min back');
+  expect(says({})).toContain('has been given back already');
+  expect(says({ counted: notes.counted.filter((m) => m.deviceId === 'other-laptop') })).toContain('It cost no fun time');
 });
 test('school for marked time tops the free minutes up', () => {
   const o = outcome(pretendHousehold(), 'school', marked);
@@ -68,14 +85,15 @@ const saves = async (home: Pretend, from: 'today' | 'tomorrow') => {
   const sent: Input<'saveRules'>[] = [];
   const call = (async (_: string, input: Input<'saveRules'>) => { sent.push(input); return { ...input.draft, version: input.basedOn + 1 }; }) as unknown as Call;
   for (const step of siteSaves(call, home.control('juniper'), [setSite({ domain: 'new.example', path: null }, 'school')], from)) await step();
-  return sent.map((s) => [s.from, s.basedOn, s.draft.trustMinutes, s.draft.sites.some((x) => x.domain === 'new.example')]);
+  const has = (d: Input<'saveRules'>['draft']) => [d.trustMinutes, d.sites.some((x) => x.domain === 'new.example')];
+  return sent.map((s) => [s.from, s.basedOn, ...has(s.draft), ...(s.tomorrow ? ['and tomorrow', ...has(s.tomorrow)] : [])]);
 };
-test('one save if nothing waits for tomorrow, two if something does', async () => {
+test('always one save, with tomorrow\'s in it if something waits', async () => {
   const home = pretendHousehold();
   expect(await saves(home, 'today')).toEqual([['today', 1, 30, true]]);
   const [first] = home.kids['juniper']!.rules;
   home.kids['juniper']!.rules.push({ ...first!, version: 2, startsOn: '2026-12-23', trustMinutes: 5 });
-  expect(await saves(home, 'today')).toEqual([['today', 2, 30, true], ['tomorrow', 3, 5, true]]);
+  expect(await saves(home, 'today')).toEqual([['today', 2, 30, true, 'and tomorrow', 5, true]]);
   expect(await saves(home, 'tomorrow')).toEqual([['tomorrow', 2, 5, true]]);
   home.kids['juniper']!.rules.shift();
   expect(await saves(home, 'today'), 'first limits, starting tomorrow, are not started today').toEqual([['tomorrow', 2, 5, true]]);
@@ -105,6 +123,12 @@ test('typed addresses', () => {
   expect(words('youtube.com/shorts')).toEqual(['youtube.com', 'youtube.com/shorts']);
   for (const bad of ['volcanoes', 'http://192.168.0.1/', 'javascript:alert(1)', 'chrome://settings', 'a b.com', 'file:///etc']) expect(words(bad), bad).toBe('no');
   for (const help of ['childline.org.uk', 'https://www.childline.org.uk/get-support']) expect(words(help), help).toBe('help');
+});
+// The setup page reads this list out before anybody can know of limits, so it must be true with and without them.
+test('the child is told that fun is counted and shut only if there are limits', () => {
+  const lines = notice(7).filter((line) => /\bfun\b/i.test(line));
+  expect(lines).toHaveLength(2);
+  for (const line of lines) expect(line).toMatch(/^If there are limits, /);
 });
 test('words: no dashes, no locks, and too old is never waiting', () => {
   const dashes = [0x2013, 0x2014].map((c) => String.fromCharCode(c));

@@ -11,18 +11,19 @@ export const edited = (rules: RulesDraft, edits: Iterable<Edit>): RulesDraft => 
 };
 
 /**
- * The saves one change to the sites needs. The newest rules always win, so a change for today, made while others wait for
- * tomorrow, needs two: today's rules with it, then tomorrow's with it. One save would bring tomorrow's forward, or lose them.
+ * The save one change to the sites needs. The newest rules always win, so a change for today, made while others wait for
+ * tomorrow, sends both: today's rules with it, and tomorrow's with it. In one call, so that tomorrow's cannot be lost half way.
  */
 export function siteSaves(call: Call, control: ChildControl, edits: readonly Edit[], from: 'today' | 'tomorrow'): Step[] {
   const { childId, day } = control;
-  let basedOn = newestRules(control)?.version ?? 0;
-  const save = (rules: RulesDraft, when: 'today' | 'tomorrow'): Step => async () => { basedOn = (await call('saveRules', { childId, basedOn, from: when, draft: edited(rules, edits) })).version; };
+  const basedOn = newestRules(control)?.version ?? 0;
+  const save = (rules: RulesDraft, when: 'today' | 'tomorrow', next?: RulesDraft): Step => () =>
+    call('saveRules', { childId, basedOn, from: when, draft: edited(rules, edits), ...(next && { tomorrow: edited(next, edits) }) });
   const [today, waiting] = [rulesFor(control.rules, day), waitingRules(control)];
   if (!today && !waiting) throw new Error('Nothing is saved yet, so there is no list to change');
   if (!waiting) return [save(today!, from)];
   // With none in force today everything is open already, and a save for today would start tomorrow's limits early.
-  return from === 'today' && today ? [save(today, 'today'), save(waiting, 'tomorrow')] : [save(waiting, 'tomorrow')];
+  return from === 'today' && today ? [save(today, 'today', waiting)] : [save(waiting, 'tomorrow')];
 }
 
 export const setSite = (site: { domain: string; path: string | null }, kind: SiteKind | null): Edit => (draft) => {

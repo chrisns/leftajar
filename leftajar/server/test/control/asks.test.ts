@@ -1,5 +1,8 @@
 import { closest, type AskAnswerInput } from '@leftajar/contract';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
+import { all, openDatabase, run } from '../../src/db.ts';
+import { createSeal } from '../../src/seal.ts';
 import { at, checking, day, drafts, everything, failsAs, ready, start } from './helpers.ts';
 
 const time = { kind: 'time' as const, id: 'ask-1', at: at('16:59'), words: 'nearly at the end', minutes: 20 };
@@ -89,4 +92,24 @@ test('one laptop cannot use another\'s ask', async () => {
   const red = await laptop('rowan');
   await blue.call('ask', time);
   await expect(red.call('ask', time)).rejects.toEqual(failsAs('bad-request'));
+});
+
+test('an ask kept from before its site was put on the help list is not shown, not answered and soon gone', async () => {
+  const { alex, blue, control, dataDir, family, key } = await ready();
+  for (const id of ['ask-2', 'ask-3']) await blue.call('ask', { ...site, id });
+  await blue.call('ask', time);
+  const no = await alex.call('answerAsk', yes({ askId: 'ask-3', says: 'no' }));
+  // As an older version kept them: it did not know the site was one of these.
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  for (const id of ['ask-2', 'ask-3']) run(db, 'UPDATE asks SET sealed = ? WHERE id = ?', createSeal(key).close(Buffer.from(JSON.stringify({ ...site, id, url: 'https://www.childline.org.uk/get-support/' })), 'ask:' + id), id);
+  const kept = () => all<{ id: string }>(db, 'SELECT id FROM asks ORDER BY id').map((r) => r.id);
+
+  expect((await control()).asks).toEqual([{ ask: time, deviceId: blue.deviceId, answer: null }]);
+  await expect(alex.call('answerAsk', yes({ askId: 'ask-2', says: 'no' }))).rejects.toEqual(failsAs('not-found'));
+  expect(kept()).toEqual(['ask-1', 'ask-2', 'ask-3']);
+  await family.cleanUp();
+  expect(kept()).toEqual(['ask-1']);
+  db.close();
+  expect((await control()).asks).toHaveLength(1);
+  expect((await blue.call('checkIn', checking())).askAnswers).toEqual([no]); // It names no site, and the child was promised an answer.
 });

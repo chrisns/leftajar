@@ -38,3 +38,5 @@ export function news({ by, what }: Order, now: string, timeZone: string): string
   }
 }
 export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
+/** Silence is never a no, and an ask that never left this laptop was not ignored. Follows "15 more minutes: ". */
+export const lapsedWords = (sent: boolean): string => (sent ? 'nobody answered, and nobody said no.' : 'it did not reach your grown-ups in time.') + ' You can ask again, or go and find them.';

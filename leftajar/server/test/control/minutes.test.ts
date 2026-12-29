@@ -49,6 +49,29 @@ test('a claim grows, and an old copy that comes late neither shortens it nor set
   expect(await mine()).toEqual([{ ...claim(), from: at('16:00'), to: at('16:40'), finishedAt: at('16:40'), words: 'volcano model', deviceId: blue.deviceId }]);
 });
 
+test('a claim first sent by a clock that ran ahead still takes its finish and its words', async () => {
+  const { blue, clock } = await ready();
+  const send = (more: Parameters<typeof claim>[0]) => blue.call('sendClaims', { claims: [claim(more)] });
+  const mine = async () => (await blue.call('myNotes', { localDate: null })).claims;
+  // At 17:00 even the start is still to come. The end is cut to 17:10.
+  const early = { from: at('17:05'), pressedAt: at('17:06'), to: at('18:00'), words: null };
+  await send(early);
+  expect(await mine()).toMatchObject([{ from: at('17:05'), to: at('17:10'), finishedAt: null, words: null }]);
+  clock.now = Date.parse(at('17:03'));
+  const done = { from: at('16:57'), pressedAt: at('16:58'), to: at('17:03'), finishedAt: at('17:03') };
+  await send({ ...done, button: 'finding-out' });
+  const kept = [{ ...claim(done), deviceId: blue.deviceId }]; // the button stays as it was first said
+  expect(await mine()).toEqual(kept);
+  // The old, unfinished copy comes late, and later still. It undoes nothing.
+  await send(early);
+  await send({ ...done, to: at('17:02'), finishedAt: null, words: null });
+  clock.now = Date.parse(at('17:30'));
+  await send(early);
+  // Nor does an older finish that ends sooner.
+  await send({ ...done, to: at('17:01'), finishedAt: at('17:01'), words: 'old' });
+  expect(await mine()).toEqual(kept);
+});
+
 test('a parent\'s "for school" makes trust time free again, wakes the laptop, and moves no fun', async () => {
   const { alex, sam, blue } = await ready();
   await blue.call('sendClaims', { claims: [claim()] });
@@ -93,6 +116,20 @@ test('only a parent\'s correction moves minutes, and the laptop hears of it as a
   expect([notes.answers, notes.corrections]).toEqual([[{ ...answer(blue), by: 'Alex', at: at('17:00') }], [done[0]]]);
 });
 
+test('a gift on one laptop counts on the other, by the very minutes it was for', async () => {
+  const { alex, blue, laptop } = await ready();
+  const green = await laptop('juniper');
+  for (const one of [blue, green]) await one.call('sendCounted', { minutes: counts(at('16:00'), 20, 'fun') });
+  await alex.call('answer', answer(blue));
+  await alex.call('answer', answer(green, { id: 'answer-2', from: at('16:10') }));
+  const onGreen = (id: string, minutes: number) => alex.call('correct', correction(green, { id, answerId: 'answer-2', from: at('16:10'), minutes }));
+  // Ten of blue's twenty: its first ten, which are before green's stretch.
+  await alex.call('correct', correction(blue));
+  await onGreen('green-1', 10);
+  await expect(onGreen('green-2', 1)).rejects.toEqual(failsAs('bad-request', 'More than was used'));
+  await expect(alex.call('correct', correction(blue, { id: 'blue-2', minutes: 1 }))).rejects.toEqual(failsAs('bad-request', 'More than was used'));
+});
+
 test('minutes are taken only if the rules allow it, only from what was called school, and never more than half a day', async () => {
   const { alex, blue } = await ready();
   await blue.call('sendClaims', { claims: [claim({ to: at('16:50') })] });
@@ -104,6 +141,25 @@ test('minutes are taken only if the rules allow it, only from what was called sc
   await expect(alex.call('correct', { ...take, minutes: 31 })).rejects.toEqual(failsAs('bad-request', 'half'));
   await alex.call('correct', { ...take, minutes: 30 });
   expect((await blue.call('checkIn', checking())).orders[0]).toMatchObject({ what: { minutes: -30, day: '2026-12-09' } });
+});
+
+test('what was taken from a day to come counts towards half of it until that day ends, whatever has been cleaned up', async () => {
+  const { alex, blue, clock, family } = await ready();
+  const saturday = '2026-12-19'; // 120 minutes of fun, so 60 at the most may be taken.
+  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, mayTakeMinutes: true } });
+  const calledSchool = async (id: string, date: string) => {
+    const span = { from: at('16:00', date), to: at('16:50', date) };
+    await blue.call('sendClaims', { claims: [claim({ id, ...span, pressedAt: span.from })] });
+    await blue.call('sendCounted', { minutes: counts(span.from, 50, 'trust', { claimId: id }) });
+    await alex.call('answer', answer(blue, { id, ...span, says: 'own-interest' }));
+    return correction(blue, { id, ...span, answerId: id, way: 'take', day: saturday });
+  };
+  await alex.call('correct', { ...await calledSchool('first', '2026-12-08'), minutes: 40 });
+  clock.now = Date.parse(at('03:59', '2026-12-20')); // The last minute of Saturday, as a day turns at 04:00. The 8th is long past its days.
+  await family.cleanUp();
+  const second = await calledSchool('second', '2026-12-15');
+  await expect(alex.call('correct', { ...second, minutes: 21 })).rejects.toEqual(failsAs('bad-request', 'half'));
+  await alex.call('correct', { ...second, minutes: 20 });
 });
 
 test('nobody can answer for the future, for another child\'s laptop, or for days that have gone', async () => {

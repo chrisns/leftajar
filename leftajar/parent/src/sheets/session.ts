@@ -66,7 +66,7 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       if (move > 0) lines.push(`${name} gets ${minutesOf(move)} back.${today ? '' : ' They are for today, because that day is over.'}`);
       if (canGive > 0) lines.push(before.funLeft === after.funLeft ? `Fun left today stays at ${minutes(after.funLeft)}.` : `Fun left today: ${minutes(before.funLeft)} now, ${minutes(after.funLeft)} after.`);
       if (before.trustLeft !== after.trustLeft) lines.push(`Free minutes left for the buttons: ${minutes(before.trustLeft)} now, ${minutes(after.trustLeft)} after.`);
-      if (canGive === 0) lines.push(told.length > 0 ? 'What it cost has been given back already.' : 'It cost no fun time.');
+      if (canGive === 0) lines.push(countedAs(notes, span()).fun > 0 ? 'What it cost has been given back already.' : 'It cost no fun time.');
       const fun = funNow(held, host.now());
       if (move > 0 && fun?.now === 'shut') lines.push('Fun has shut for today, so they can only be used if you also let it go on later.');
       else if (move > 0 && fun && after.funLeft > fun.room + 59) lines.push(`Only ${minutes(fun.room)} of that fits before fun shuts at ${clockAt(fun.shuts, host.timeZone())}.`);

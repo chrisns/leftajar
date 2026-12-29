@@ -112,16 +112,17 @@ export function pretendHousehold(): Pretend {
       if (open && !open.until) child.rules = [{ ...child.rules.at(-1)!, version: child.rules.at(-1)!.version + 1, sites: [...child.rules.at(-1)!.sites, { ...open.site, kind: open.as }] }];
       return asked.answer = { askId, says, note, ...by };
     },
-    saveRules: async ({ childId, basedOn, from, draft }, { caller }) => {
+    saveRules: async ({ childId, basedOn, from, draft, tomorrow }, { caller }) => {
       const child = find(childId);
       const newest = Math.max(0, ...child.rules.map((r) => r.version));
       if (basedOn !== newest) throw new ApiError('conflict', 'Saved by somebody else');
-      const wrong = whatIsWrongWith(draft);
+      const wrong = whatIsWrongWith(draft) ?? (tomorrow ? whatIsWrongWith(tomorrow) : null);
       if (wrong) throw new ApiError('bad-request', wrong);
       const next = Rules.parse({ ...RulesDraft.parse(draft), childId, version: newest + 1, startsOn: from === 'today' ? day : addDays(day, 1), savedBy: caller.name, savedAt: now });
       const inForce = child.rules.filter((r) => r.startsOn <= day).at(-1);
       child.rules = from === 'today' || !inForce ? [next] : [inForce, next];
-      return next;
+      if (tomorrow) child.rules.push(Rules.parse({ ...next, ...RulesDraft.parse(tomorrow), version: next.version + 1, startsOn: addDays(day, 1) }));
+      return child.rules.at(-1)!;
     },
     answer: async (input, { caller }) => {
       const child = find(input.childId);

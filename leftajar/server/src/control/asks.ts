@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { decide } from '@leftajar/rules';
-import { addDays, ApiError, covers, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
+import { addDays, ApiError, covers, isHelpSite, type Ask, type AskAnswer, type AskAnswerInput, type ChildControl, type Laptop } from '@leftajar/contract';
 import { addNew, ordersNow } from './orders.ts';
 import { addSite, mustBeOpenable, noRules, rulesOn } from './rules.ts';
 import { close, dayNow, endOfDay, open, parent, type ControlCore } from './shared.ts';
@@ -12,6 +12,9 @@ type AnswerRow = { ask_id: string; child_id: string; by_parent: string; at: numb
 /** What an answer is kept for, whatever the days of the pictures. So it holds no address: only a print of the whole, to know the same answer again. */
 export const answerDays = 7;
 const aboutAsk = (id: string): string => `ask:${id}`;
+const askFrom = (core: ControlCore, row: Row): Ask => open<Ask>(core, row.sealed, aboutAsk(row.id));
+/** Kept before its site was put on the help list. Nobody is shown it, and one such row would make the whole reply to the parents fail. */
+const isForHelp = (ask: Ask): boolean => ask.kind === 'site' && isHelpSite(ask.url);
 const aboutAnswer = (id: string): string => `ask-answer:${id}`;
 type KeptAnswer = Pick<AskAnswerInput, 'says' | 'note'> & { /** Not there in a row from before 0.3, which has the whole answer. */ print?: string };
 const printOf = (input: AskAnswerInput): string => createHash('sha256').update(JSON.stringify(input)).digest('hex');
@@ -34,14 +37,15 @@ export function saveAsk(core: ControlCore, laptop: Laptop, ask: Ask): void {
 export function answerAsk(core: ControlCore, by: string, input: AskAnswerInput): { childId: string; answer: AskAnswer } {
   return transaction(core.db, () => {
     const row = get<Row>(core.db, 'SELECT * FROM asks WHERE id = ? AND at > ?', input.askId, keptSince(core));
-    if (!row) throw new ApiError('not-found', 'No such question');
+    const ask = row && askFrom(core, row);
+    if (!ask || isForHelp(ask)) throw new ApiError('not-found', 'No such question');
     const before = get<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE ask_id = ?', input.askId);
     if (before) {
       const first = answerFrom(core, before);
       if (before.by_parent === by && first.print === printOf(input)) return { childId: row.child_id, answer: first.answer };
       throw new ApiError('conflict', `${before.by_parent} has already said ${first.answer.says}`);
     }
-    if (input.says === 'yes') sayYes(core, by, row.child_id, open<Ask>(core, row.sealed, aboutAsk(row.id)), input);
+    if (input.says === 'yes') sayYes(core, by, row.child_id, ask, input);
     const answer: AnswerRow = { ask_id: row.id, child_id: row.child_id, by_parent: by, at: core.now(), sealed: close(core, { says: input.says, note: input.note, print: printOf(input) } satisfies KeptAnswer, aboutAnswer(row.id)) };
     run(core.db, 'INSERT INTO ask_answers (ask_id, child_id, by_parent, at, sealed) VALUES (?, ?, ?, ?, ?)', answer.ask_id, answer.child_id, by, answer.at, answer.sealed);
     const gave = [...(input.minutes === null ? [] : [`${input.minutes} minutes`]), ...(input.open === null ? [] : [`a site as ${input.open.as}, ${input.open.until === null ? 'always' : 'until ' + input.open.until}`])];
@@ -85,7 +89,13 @@ export function asksToShow(core: ControlCore, childId: string): ChildControl['as
   const dayBegan = endOfDay(addDays(dayNow(core), -1), core.household.timeZone);
   const answers = new Map(all<AnswerRow>(core.db, 'SELECT * FROM ask_answers WHERE child_id = ?', childId).map((r) => [r.ask_id, r]));
   const asks = all<Row>(core.db, 'SELECT * FROM asks WHERE child_id = ? AND at > ? ORDER BY at, rowid', childId, keptSince(core))
-    .map((row) => ({ row, answered: answers.get(row.id) })).filter(({ answered }) => !answered || answered.at >= dayBegan);
+    .map((row) => ({ row, ask: askFrom(core, row), answered: answers.get(row.id) })).filter(({ ask, answered }) => !isForHelp(ask) && (!answered || answered.at >= dayBegan));
   return [...asks.filter((a) => !a.answered), ...asks.filter((a) => a.answered)]
-    .map(({ row, answered }) => ({ ask: open<Ask>(core, row.sealed, aboutAsk(row.id)), deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }));
+    .map(({ row, ask, answered }) => ({ ask, deviceId: row.laptop_id, answer: answered ? answerFrom(core, answered).answer : null }));
+}
+
+/** Any answer stays its week: it names no site. */
+export function cleanAsks(core: ControlCore, oldest: number): void {
+  run(core.db, 'DELETE FROM asks WHERE at <= ?', oldest);
+  for (const row of all<Row>(core.db, 'SELECT * FROM asks')) if (isForHelp(askFrom(core, row))) run(core.db, 'DELETE FROM asks WHERE id = ?', row.id);
 }

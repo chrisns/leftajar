@@ -96,6 +96,16 @@ export function createControl(options: ControlOptions) {
     children: () => children,
     child: (childId) => { const child = children.find((c) => c.childId === childId); if (!child) throw new Error('No such child'); return child; },
     refresh: async () => { until = performance.now() + 2 * minute; await again(); },
+    gave(childId, id, minutes) {
+      turn += 1; // a reading asked for before the gift does not have it in
+      // Unless a reading that came back meanwhile has it already. The gift behind a yes has an id of home's own there.
+      const has = ({ orders, asks }: ShownChild['control']): boolean => orders.some(({ order }) => order.id === id) || asks.some(({ ask, answer }) => ask.id === id && answer !== null);
+      children = children.map((c) => (c.childId !== childId || has(c.control) ? c : { ...c, control: { ...c.control, orders: [...c.control.orders, {
+        order: { id, by: options.me() ?? 'You', at: at(), what: { kind: 'give', day: c.control.day, minutes } },
+        laptops: c.control.laptops.map((l) => ({ deviceId: l.deviceId, arrival: l.canObey ? 'waiting' : 'laptop-too-old' })),
+      }] } }));
+      options.changed();
+    },
   };
   /** What became of a tap whose own place on the page has gone. */
   let notice: string | null = null;
@@ -117,9 +127,9 @@ export function createControl(options: ControlOptions) {
     return fun !== null && (justGiven(child.control, time) || fun.now === 'stopped' || withMore(held, fun, minutes, time) > fun.room);
   }
   /** Asks home first how things are: the other parent may have tapped a moment ago. */
-  function give(id: string, childId: string, minutes: number, askId: string | undefined, step: Step): void {
+  function give(id: string, childId: string, minutes: number, askId: string | undefined, orderId: string, step: Step): void {
     let look = false;
-    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) await step(); }]).then(async (done) => {
+    void senderOf(id).start([async () => { await again(); look = needsALook(childId, minutes); }, async () => { if (!look) { await step(); host.gave(childId, orderId, minutes); } }]).then(async (done) => {
       const waits = !askId || askOf(children, askId)?.answer === null;
       if (done && look && waits) sheets.open(giveSheet(host, childId, { minutes, ...(askId ? { askId } : {}) }));
       await settle(id, look && !waits);
@@ -164,7 +174,7 @@ export function createControl(options: ControlOptions) {
       if (notice !== null) { notice = null; options.changed(); }
       switch (pressed.dataset.do) {
         case 'seen': return true;
-        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
+        case 'give-15': { const id = newId(); give(owner, owner, 15, undefined, id, () => host.call('press', { childId: owner, id, press: { kind: 'give', minutes: 15 } })); return true; }
         case 'give': sheets.open(giveSheet(host, owner)); return true;
         case 'stop': sheets.open(stopSheet(host, owner)); return true;
         case 'start': {
@@ -179,7 +189,7 @@ export function createControl(options: ControlOptions) {
         case 'yes': {
           if (asked?.ask.kind !== 'time') return true;
           const { minutes } = asked.ask;
-          give(askId, asked.child.childId, minutes, askId, () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes, open: null }));
+          give(askId, asked.child.childId, minutes, askId, askId, () => host.call('answerAsk', { askId, says: 'yes', note: null, minutes, open: null }));
           return true;
         }
         case 'yes-but': if (asked) sheets.open(asked.ask.kind === 'time' ? giveSheet(host, asked.child.childId, { minutes: asked.ask.minutes, askId }) : openSiteSheet(host, asked.child.childId, asked.ask)); return true;

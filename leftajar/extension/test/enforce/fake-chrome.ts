@@ -10,6 +10,10 @@ export type FakePage = {
   opener: string; frames: string[];
   /** Can hold our script, and has it. */
   canHold: boolean; script: boolean; typed: boolean;
+  /** Until when it was last told it may stay open. As page/main.ts does, it ignores a fault of ours until then. */
+  until: number;
+  /** Shows an alert, so it answers nothing. */
+  stuck: boolean;
   /** Everything our worker told it. */
   heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
 };
@@ -42,6 +46,8 @@ class Area {
 export class FakeChrome {
   windows: FakeWindow[] = [];
   tabs: FakeTab[] = [];
+  /** Of our extension. */
+  version = '0.2.0';
   idle: 'active' | 'idle' | 'locked' = 'active';
   alarms = new Map<string, { scheduledTime: number; periodInMinutes?: number }>();
   local = new Area();
@@ -49,6 +55,8 @@ export class FakeChrome {
   floor: Rule[] = [];
   now: Rule[] = [];
   marks: chrome.scripting.RegisteredContentScript[] = [];
+  /** How often Chrome was asked whether it can take one pattern. */
+  asked = 0;
   #next = 1;
   readonly clock: () => number;
   constructor(clock: () => number) { this.clock = clock; }
@@ -66,16 +74,24 @@ export class FakeChrome {
     if (!tab) throw new Error('No tab with id: ' + id);
     return tab;
   }
+  /** Chrome's limit is 2 KB once compiled. Chromium 151 refused our pattern for any address over 114 characters. */
+  static #fits = (pattern: string): boolean => { new RegExp(pattern); return pattern.length <= 150; };
+  /** A plain filter with an address in it: "|" holds an end, "*" is anything, "^" is anything but a letter, a digit or one of _-.% */
+  static #plain(filter: string, url: string, exactCase: boolean): boolean {
+    const middle = filter.replace(/^\|/, '').replace(/\|$/, '').replace(/[.+?${}()|[\]\\]/g, '\\$&').replaceAll('*', '.*').replaceAll('^', '[^\\w.%-]');
+    return new RegExp((filter.startsWith('|') ? '^' : '') + middle + (filter.endsWith('|') ? '$' : ''), exactCase ? '' : 'i').test(url);
+  }
+  /** All of a change or none of it, as in Chrome. */
   static #update(rules: Rule[], { removeRuleIds, addRules }: { removeRuleIds: number[]; addRules: Rule[] }): Rule[] {
     const left = rules.filter((r) => !removeRuleIds.includes(r.id));
     if (new Set([...left, ...addRules].map((r) => r.id)).size !== left.length + addRules.length) throw new Error('Rule ids must be unique');
-    for (const { condition } of addRules) if (condition.regexFilter) new RegExp(condition.regexFilter);
+    for (const { id, condition } of addRules) if (condition.regexFilter && !(/^[ -~]*$/.test(condition.regexFilter) && FakeChrome.#fits(condition.regexFilter))) throw new Error(`Rule with id ${id} was skipped because of its "regexFilter".`);
     return [...left, ...copy(addRules)];
   }
 
   readonly api = {
     runtime: {
-      id: 'fake', getURL: (path: string) => home + path,
+      id: 'fake', getURL: (path: string) => home + path, getManifest: () => ({ version: this.version }),
       onStartup: this.events.onStartup, onInstalled: this.events.onInstalled, onMessage: this.events.onMessage,
     },
     storage: { local: this.local, session: this.session },
@@ -92,6 +108,7 @@ export class FakeChrome {
       getAllFrames: async ({ tabId }: { tabId: number }) => { const t = this.#tab(tabId); return [t.url, ...t.page.frames].map((url, frameId) => ({ url, frameId })); },
     },
     declarativeNetRequest: {
+      isRegexSupported: async ({ regex }: { regex: string }) => { this.asked += 1; return FakeChrome.#fits(regex) ? { isSupported: true } : { isSupported: false, reason: 'memoryLimitExceeded' }; },
       getSessionRules: async () => copy(this.now), getDynamicRules: async () => copy(this.floor),
       updateSessionRules: async (change: { removeRuleIds: number[]; addRules: Rule[] }) => { this.now = FakeChrome.#update(this.now, change); },
       updateDynamicRules: async (change: { removeRuleIds: number[]; addRules: Rule[] }) => { this.floor = FakeChrome.#update(this.floor, change); },
@@ -125,7 +142,10 @@ export class FakeChrome {
         const { page } = this.#tab(id);
         if (!page.script || !page.canHold) throw new Error('Could not establish connection. Receiving end does not exist.');
         if (message.kind === 'leftajar-typed') return page.typed;
+        if (page.stuck) return new Promise<never>(() => undefined);
         page.heard.push(copy(message));
+        if (message.cover?.fault && page.until > this.clock()) return false;
+        page.until = message.cover ? 0 : this.clock() + (message.stop?.inMs ?? 0);
         return true;
       },
     },
@@ -142,7 +162,7 @@ export class FakeChrome {
   tab(url: string, page: Partial<FakePage> = {}, windowId = this.windows[0]!.id): FakeTab {
     this.tabs.filter((t) => t.windowId === windowId).forEach((t) => { t.active = false; t.page.hidden = true; });
     const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, splitViewId: -1, mutedInfo: { muted: false },
-      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, heard: [], ...page } };
+      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, until: 0, stuck: false, heard: [], ...page } };
     this.tabs.push(tab);
     this.go(tab, url);
     return tab;
@@ -156,12 +176,13 @@ export class FakeChrome {
     const { hostname } = new URL(url.startsWith('blob:') ? 'about:blank' : url);
     const fits = [...this.floor, ...this.now].filter(({ condition: c }) =>
       (!c.requestDomains || c.requestDomains.some((d) => hostname === d || hostname.endsWith('.' + d)))
+      && (!c.urlFilter || FakeChrome.#plain(c.urlFilter, url, c.isUrlFilterCaseSensitive ?? false))
       && (!c.regexFilter || (/^https?:/.test(url) && new RegExp(c.regexFilter, c.isUrlFilterCaseSensitive ? '' : 'i').test(url))));
     const best = fits.sort((a, b) => b.priority! - a.priority! || Number(b.action.type === 'allow') - Number(a.action.type === 'allow'))[0];
     return best?.action.type === 'redirect' ? best.action.redirect!.regexSubstitution!.replace('\\0', () => url) : url;
   }
   /** An ordinary navigation. */
-  go(tab: FakeTab, url: string): void { this.slip(tab, this.routed(url)); }
+  go(tab: FakeTab, url: string): void { tab.page.until = 0; this.slip(tab, this.routed(url)); }
   /** One that Chrome's rules never see: a move inside a page, or a page served from the site's own store. */
   slip(tab: FakeTab, url: string): void {
     tab.url = url;
@@ -173,10 +194,10 @@ export class FakeChrome {
     if (!this.tabs.some((t) => t.windowId === tab.windowId)) this.windows = this.windows.filter((w) => w.id !== tab.windowId);
     this.events.onRemoved.emit(tab.id);
   }
-  /** From a page's script, or with no tab from our own page. */
-  send(message: unknown, tab?: FakeTab): Promise<{ ok: boolean; value?: unknown; message?: string } | 'ignored'> {
+  /** From a page's script, or with no tab from our own page. `id` is which extension Chrome says is speaking. */
+  send(message: unknown, tab?: FakeTab, id = 'fake'): Promise<{ ok: boolean; value?: unknown; message?: string } | 'ignored'> {
     return new Promise((resolve) => {
-      const sender = { id: 'fake', url: tab ? tab.url : home + 'not-open.html', ...(tab ? { tab: copy(tab) } : {}) };
+      const sender = { id, url: tab ? tab.url : home + 'not-open.html', ...(tab ? { tab: copy(tab) } : {}) };
       if (!this.events.onMessage.emit(message, sender, resolve as (r: never) => void).includes(true)) resolve('ignored');
     });
   }

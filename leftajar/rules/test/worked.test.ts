@@ -74,6 +74,8 @@ const rows: Row[] = [
   ['when it closes', juniper, T('19:00'), game, 0, 'fun-closed', null, { opens: T('15:30', '2026-12-09') }],
   ['Friday: school-day minutes, late closing', juniper, T('19:30', '2026-12-11'), game, 0, 'open', 'fun', { left: 60, stops: T('20:00', '2026-12-11') }],
   ['Friday night opens on Saturday at 08:00', juniper, T('20:00', '2026-12-11'), game, 0, 'fun-closed', null, { opens: T('08:00', '2026-12-12') }],
+  ['no fun on school days: Monday waits for Saturday', { ...juniper, days: { ...juniper.days, school: { ...juniper.days.school, funMinutes: 0 } } }, T('17:00', '2026-12-07'), game, 0, 'no-time-left', null, { opens: T('08:00', '2026-12-12') }],
+  ['fun in the holidays only: Monday waits 14 days, the furthest it looks', { ...juniper, days: { ...juniper.days, school: { ...juniper.days.school, funMinutes: 0 }, weekend: { ...juniper.days.weekend, funMinutes: 0 } } }, T('17:00', '2026-12-07'), game, 0, 'no-time-left', null, { opens: T('08:00', '2026-12-21') }],
   ['Sunday: weekend minutes, early closing', juniper, T('18:30', '2026-12-13'), game, 0, 'open', 'fun', { left: 120, stops: T('19:00', '2026-12-13') }],
   ['the last night of the holiday closes early', juniper, T('19:00', '2027-01-04'), game, 0, 'fun-closed', null],
   ['a snow day, once a parent says so (E42)', { ...juniper, calendar: { ...juniper.calendar, chosen: [{ date: D, type: 'holiday' }] } }, T('09:00'), game, 0, 'open', 'fun', { left: 120 }],
@@ -140,7 +142,10 @@ const rows: Row[] = [
   ['after closing, minutes alone open nothing', juniper, T('19:10'), game, 60, 'fun-closed', null, { orders: [give(15)] }],
   ['yesterday\'s gift is gone', juniper, T('17:00'), game, 60, 'no-time-left', null, { orders: [give(15, '2026-12-07')] }],
   ['the newest closing time wins, though shorter', juniper, T('19:40'), game, 0, 'fun-closed', null, { orders: [until(T('18:00'), T('21:00')), until(T('18:30'), T('19:30'))] }],
-  ['fun until noon, pressed at ten on a day at home, opens it now', juniper, T('10:00'), game, 0, 'open', 'fun', { orders: [until(T('10:00'), T('12:00'))], stops: T('11:00') }],
+  // Fun until moves only the closing time, whenever it is pressed.
+  ['closing moved at eight in the morning opens nothing before school', juniper, T('08:10'), game, 0, 'fun-closed', null, { orders: [until(T('08:00'), T('20:00'))], opens: T('15:30') }],
+  ['and that same order still keeps fun open past its usual 19:00', juniper, T('19:30'), game, 0, 'open', 'fun', { orders: [until(T('08:00'), T('20:00'))], stops: T('20:00') }],
+  ['nor does it open the laptop early', strictHours, T('06:00'), doc, 0, 'laptop-closed', null, { orders: [until(T('05:00'), T('20:00'))], opens: T('07:00') }],
   ['homework is never more shut than fun', strictHours, T('19:45'), doc, 0, 'open', 'school', { orders: [until(T('19:00'), T('20:00'))], stops: T('20:00') }],
 
   // ----- Stop (E10, E11, E85, E89)
@@ -162,7 +167,11 @@ describe('worked cases', () => {
     const v = decide(question);
     expect([v.shut ?? 'open', v.uses]).toEqual([answer, uses]);
     const at = (moment: string | null | undefined) => moment && Date.parse(moment);
-    if (more.stops !== undefined) expect(at(stopsAt(question)?.at ?? null)).toBe(at(more.stops));
+    if (more.stops !== undefined) {
+      expect(at(stopsAt(question)?.at ?? null)).toBe(at(more.stops));
+      // The page stops itself by this one, which homework does not have.
+      expect(at(v.deadline)).toBe(uses === 'school' ? null : at(more.stops));
+    }
     if (more.opens !== undefined) expect(at(opensAt(question))).toBe(at(more.opens));
     if (more.left !== undefined) expect(v.funLeft).toBe(more.left * 60);
     if (more.trust !== undefined) expect(v.trustLeft).toBe(more.trust * 60);
@@ -181,6 +190,17 @@ test('the "not open" page knows tomorrow\'s new rules', () => {
 test('no fun at all this fortnight says so', () => {
   const never: Rules = { ...juniper, days: { school: { ...juniper.days.school, funMinutes: 0 }, weekend: { ...juniper.days.weekend, funMinutes: 0 }, holiday: { ...juniper.days.holiday, funMinutes: 0 } } };
   expect(opensAt({ rules: never, now: T('16:00'), url: game, orders: [], claim: null, used: null })).toBeNull();
+});
+test('NR4: a page with no web address cannot be pictured or counted, so it is shut, with no buttons', () => {
+  const at = { rules: juniper, now: T('16:00'), orders: [], claim: null, used: null };
+  for (const url of ['data:text/html,<iframe src="https://games.example/play"></iframe>', 'filesystem:https://games.example/temporary/play', 'blob:null/1b2c', 'no address']) {
+    const v = decide({ ...at, url });
+    expect([v.site, v.shut, v.uses, v.buttons], url).toEqual(['closed', 'closed', null, []]);
+    expect(stopsAt({ ...at, url })?.why, url).toBe('closed');
+  }
+  // These stay open: help, Chrome's own, a page's source, and a file on a phone.
+  for (const url of [childline, 'chrome://settings/', 'about:blank', 'view-source:' + childline, 'view-source:' + doc, 'externalfile:mtp/worksheet.pdf']) expect(decide({ ...at, url }).shut, url).toBeNull();
+  expect(decide({ ...at, rules: null, url: 'data:text/html,game' }).shut).toBeNull();
 });
 test('nonsense is refused, not guessed', () => {
   const question = { rules: juniper, now: T('16:00'), url: game, orders: [], claim: null, used: null };

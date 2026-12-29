@@ -1,4 +1,4 @@
-import { answerDays } from './asks.ts';
+import { answerDays, cleanAsks } from './asks.ts';
 import { cleanRules } from './rules.ts';
 import { dayNow, type ControlCore } from './shared.ts';
 import { dayMs, keptSince } from '../core.ts';
@@ -19,7 +19,7 @@ export function cleanUpControl(core: ControlCore): void {
     // One for a day still to come counts towards the most that may be taken from it.
     run(db, 'DELETE FROM corrections WHERE to_at <= ? AND day < ?', oldest, dayNow(core));
     run(db, 'DELETE FROM orders WHERE ends_at <= ?', oldest);
-    run(db, 'DELETE FROM asks WHERE at <= ?', oldest);
+    cleanAsks(core, oldest);
     run(db, 'DELETE FROM ask_answers WHERE at <= ?', now - answerDays * dayMs);
     run(db, 'DELETE FROM searches WHERE at <= ?', oldest);
     // Never one that no parent has opened.

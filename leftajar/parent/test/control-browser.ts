@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
 import { buildPage, buildPages } from '../scripts/build.ts';
 import { funLeft, pretendHousehold, today, type Pretend } from './control-household.ts';
+import { minutes } from './household.ts';
 import { withLaptop } from './control-laptop.ts';
 import { serve } from './serve.ts';
 
@@ -16,7 +17,7 @@ const pages = [...await buildPages(), await buildPage(import.meta.dirname + '/co
 const phone = { width: 390, height: 844 };
 const desktop = { width: 1280, height: 900 };
 const small = { width: 320, height: 640 };
-type SetUp = { size?: typeof phone; dark?: boolean; bigText?: boolean; child?: boolean; before?: (home: Pretend) => void; /** Console errors this job is meant to cause. */ expect?: RegExp };
+type SetUp = { size?: typeof phone; dark?: boolean; bigText?: boolean; child?: boolean; before?: (home: Pretend) => void; /** Console errors this job is meant to cause. */ expect?: RegExp; /** The device's own zone, if not the Mac's. */ deviceZone?: string };
 
 const browser = await chromium.launch();
 let failures = 0;
@@ -25,7 +26,7 @@ async function check(name: string, setUp: SetUp, work: (page: Page, home: Preten
   const home = pretendHousehold();
   setUp.before?.(home);
   const { origin, close } = await serve(pages, withLaptop(home));
-  const context = await browser.newContext({ viewport: setUp.size ?? phone, colorScheme: setUp.dark ? 'dark' : 'light', deviceScaleFactor: 2, hasTouch: true, reducedMotion: 'reduce', locale: 'en-GB' });
+  const context = await browser.newContext({ viewport: setUp.size ?? phone, colorScheme: setUp.dark ? 'dark' : 'light', deviceScaleFactor: 2, hasTouch: true, reducedMotion: 'reduce', locale: 'en-GB', ...(setUp.deviceZone ? { timezoneId: setUp.deviceZone } : {}) });
   const page = await context.newPage();
   page.setDefaultTimeout(6000);
   const faults: string[] = [];
@@ -109,6 +110,7 @@ async function audit(page: Page): Promise<void> {
 
 await check('look: home', {}, async (page) => { await shot(page, 'home-phone'); await shot(page, 'home-phone-full', true); await audit(page); });
 await check('look: sheets', {}, async (page) => {
+  const bad: string[] = [];
   for (const [name, open] of [
     ['give', () => button(page, 'Give Juniper another amount').click()],
     ['stop', () => button(page, 'Stop fun for Juniper').click()],
@@ -124,9 +126,10 @@ await check('look: sheets', {}, async (page) => {
     if (name === 'open-site') { await sheet(page).getByLabel('Address').fill('https://www.bbc.co.uk/teach/class?x=1'); await sheet(page).getByRole('button', { name: 'Homework' }).click(); await sheet(page).getByRole('button', { name: 'Always' }).click(); }
     if (name === 'session') await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
     await shot(page, 'sheet-' + name);
-    await audit(page).catch((e: Error) => { console.log(name, e.message); });
+    await audit(page).catch((e: Error) => { console.log(name, e.message); bad.push(name); }); // all eight are looked at first
     await sheet(page).getByRole('button', { name: 'Close' }).click();
   }
+  assert.deepEqual(bad, [], 'faults, printed above, on: ' + bad.join(', '));
 });
 await check('look: child', { child: true, size: desktop }, async (page) => { await page.getByRole('region', { name: 'My time' }).waitFor(); await shot(page, 'child-laptop'); await audit(page); });
 await check('give 15 is one tap, and says when the laptop has it', { before: (h) => { h.hears = false; } }, async (page, home) => {
@@ -150,6 +153,13 @@ await check('give 15 is one tap, and says when the laptop has it', { before: (h)
   await button(page, 'Take back: 15 min more fun').click();
   await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).waitFor();
 });
+await check('a device set to another zone still shows the clock at home', { deviceZone: 'Pacific/Auckland' }, async (page) => {
+  assert.equal(await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone), 'Pacific/Auckland');
+  await button(page, 'Give Juniper 15 min').click();
+  await card(page, 'Juniper').getByText('1 h 52 min', { exact: true }).waitFor();
+  await button(page, 'Give Juniper 15 min').click();
+  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor(); // 05:42 tomorrow where the device thinks it is
+});
 await check('a gift whose reply is lost is tried again under the same id, and counts once', { before: (h) => { h.loses.push('press'); }, expect: /502/ }, async (page, home) => {
   await button(page, 'Give Juniper 15 min').click();
   await card(page, 'Juniper').getByText('This may not have got through.').waitFor();
@@ -163,6 +173,71 @@ await check('a gift whose reply is lost is tried again under the same id, and co
   assert.equal(said(home, 'press').length, 2);
   assert.equal(first!['id'], second!['id']);
   assert.equal(funLeft(home, 'juniper'), 112);
+});
+/** From now on each of these calls waits for `release`, and then fails or goes through. */
+function slow(home: Pretend, names: readonly string[], fails = false): () => void {
+  const { fetch } = home;
+  let release = (): void => undefined;
+  const held = new Promise<void>((done) => { release = done; });
+  home.fetch = async (request) => {
+    if (!names.some((n) => request.url.endsWith('/api/' + n))) return fetch(request);
+    await held;
+    return fails ? new Response('<h1>Bad gateway</h1>', { status: 502 }) : fetch(request);
+  };
+  return release;
+}
+const onceGiven = async (page: Page, home: Pretend, times = 1): Promise<void> => { while (said(home, 'press').length < times) await page.waitForTimeout(20); await page.waitForTimeout(200); };
+await check('a second tap while the page is read again after a gift is not a second gift', {}, async (page, home) => {
+  let release = (): void => undefined;
+  const { fetch } = home;
+  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/press')) release = slow(home, ['control', 'notes']); return reply; };
+  await button(page, 'Give Juniper 15 min').click();
+  await onceGiven(page, home);
+  await button(page, 'Give Juniper 15 min').click();
+  release();
+  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor();
+  assert.equal(said(home, 'press').length, 1);
+});
+await check('a second tap when the page could not be read again after a gift asks first', { expect: /502/ }, async (page, home) => {
+  const { fetch } = home;
+  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/press')) slow(home, ['control'], true)(); return reply; };
+  await button(page, 'Give Juniper 15 min').click();
+  await onceGiven(page, home);
+  await button(page, 'Give Juniper 15 min').click();
+  await page.waitForTimeout(500);
+  assert.equal(said(home, 'press').length, 1);
+  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor();
+});
+await check('a second gift, after a yes, when the page could not be read again asks first', { expect: /502/ }, async (page, home) => {
+  const { fetch } = home;
+  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/answerAsk')) slow(home, ['control'], true)(); return reply; };
+  await page.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
+  while (said(home, 'answerAsk').length < 1) await page.waitForTimeout(20);
+  await changed(page).getByText('15 min more fun').waitFor();
+  assert.equal(await changed(page).getByRole('button', { name: /Take back/ }).count(), 0, 'home has another id for it');
+  await button(page, 'Give Rowan 15 min').click();
+  await page.waitForTimeout(500);
+  assert.equal(said(home, 'press').length, 0);
+  await sheet(page).getByText('Alex gave 15 min at 16:42. This would be on top.').waitFor();
+});
+for (const names of [['control'], ['notes']]) await check('a second tap in the sheet while ' + names[0] + ' is read again is not a second gift', {}, async (page, home) => {
+  let release = (): void => undefined;
+  const { fetch } = home;
+  home.fetch = async (request) => { const reply = await fetch(request); if (request.url.endsWith('/api/press')) release = slow(home, names); return reply; };
+  await button(page, 'Give Juniper another amount').click();
+  await sheet(page).getByRole('button', { name: '30 min' }).click();
+  await sheet(page).getByRole('button', { name: 'Give 30 min' }).click();
+  await onceGiven(page, home);
+  // The very same place on the glass, whatever is there by now.
+  await page.evaluate(() => { document.querySelector<HTMLButtonElement>('dialog.sheet button[type=submit]')?.click(); });
+  await page.waitForTimeout(200);
+  const shown = await card(page, 'Juniper').innerText();
+  release();
+  await page.waitForTimeout(500);
+  assert.deepEqual(said(home, 'press').map((p) => (p['press'] as { minutes: number }).minutes), [30]);
+  assert.match(shown, /2 h 7 min/, 'counted before home was read');
+  await gone(page);
+  await card(page, 'Juniper').getByText('2 h 7 min', { exact: true }).waitFor();
 });
 await check('what was changed today, one waiting and one done', {}, async (page, home) => {
   await button(page, 'Give Juniper 15 min').click();
@@ -215,7 +290,7 @@ await check('stop fun, then start it again', {}, async (page, home) => {
   await button(page, 'Start fun again').click();
   await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).waitFor();
 });
-await check('answer both asks, and the child reads the answers', {}, async (page, home) => {
+await check('answer both asks, and both answers are saved', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
   await page.getByText('I am nearly at the end').waitFor({ state: 'detached' });
   await button(page, 'Look and answer').click();
@@ -290,6 +365,33 @@ await check('change limits, keep them through a closed sheet and another parent\
   const saved = home.kids['juniper']!.rules.at(-1)!;
   assert.deepEqual([saved.version, saved.startsOn, saved.days.school.funMinutes, saved.days.school.funOpens, saved.nights.beforeSchool.funCloses, saved.trustMinutes], [3, '2026-12-23', 75, '16:00', '18:45', 45]);
 });
+await check('a save that lands late leaves the sheet opened since, and what was changed in it', {}, async (page, home) => {
+  let release = (): void => undefined;
+  const held = new Promise<void>((done) => { release = done; });
+  await page.route('**/api/saveRules', async (route) => { await held; await route.continue(); }, { times: 1 });
+  const open = async (): Promise<void> => { await button(page, "Change Juniper's limits").click(); await sheet(page).getByRole('button', { name: 'School days' }).click(); };
+  await open();
+  await button(page, 'More: On school days, fun for').click();
+  await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
+  await sheet(page).getByRole('button', { name: 'Sending' }).waitFor();
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await open();
+  await button(page, 'More: On school days, fun for').click(); // the same thing again, further
+  await sheet(page).getByLabel('On school days, fun opens at').fill('16:00');
+  const askedAgain = page.waitForResponse('**/api/notes');
+  release();
+  await askedAgain;
+  await page.waitForTimeout(400);
+  assert.ok(await sheet(page).isVisible(), 'the sheet opened since is still open');
+  await sheet(page).getByText('1 h 30 min', { exact: true }).waitFor();
+  assert.equal(await sheet(page).getByLabel('On school days, fun opens at').inputValue(), '16:00');
+  await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
+  await gone(page);
+  const saved = home.kids['juniper']!.rules.at(-1)!;
+  assert.deepEqual([saved.days.school.funMinutes, saved.days.school.funOpens, said(home, 'saveRules').length], [90, '16:00', 2]);
+  await open(); // and nothing that went is still waiting to be saved
+  assert.ok(await sheet(page).getByRole('button', { name: 'Nothing changed yet' }).isDisabled());
+});
 await check('a snow day', {}, async (page, home) => {
   await button(page, "Change Juniper's limits").click();
   await sheet(page).getByLabel('What is it?').fill('Snow day');
@@ -317,6 +419,7 @@ await check('put a site on the homework list for both, today, without bringing t
   // The pretend server keeps one for today and one for tomorrow, as the contract says.
   assert.deepEqual(home.kids['juniper']!.rules.map((r) => [r.startsOn, r.trustMinutes, has(r)]), [['2026-12-22', 30, true], ['2026-12-23', 5, true]]);
   assert.ok(has(home.kids['rowan']!.rules[0]!));
+  assert.equal(said(home, 'saveRules').length, 2, 'one save for each child, never two');
   await button(page, 'Remove timestables.example').click();
   await button(page, 'Yes, remove').click();
   await sheet(page).getByText('timestables.example', { exact: true }).waitFor({ state: 'detached' });
@@ -366,6 +469,32 @@ await check('say the marked part was school: free minutes top up, and the guess 
   await gone(page);
   assert.equal(home.kids['juniper']!.orders.length, 0);
 });
+const openMarked = (page: Page): Promise<void> => page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
+const mayTake = (h: Pretend): void => { h.kids['juniper']!.rules[0]!.mayTakeMinutes = true; };
+const samSaysSchool = (h: Pretend): void => { h.kids['juniper']!.answers.push({ id: 'sam-1', childId: 'juniper', deviceId: 'juniper-laptop', from: '2026-12-22T16:08:00Z', to: '2026-12-22T16:16:00Z', says: 'school', by: 'Sam', at: '2026-12-22T16:42:10Z' }); };
+await check('never past the kinder answer: the other parent said school first, so no minutes are offered or taken', { before: (h) => { mayTake(h); samSaysSchool(h); } }, async (page, home) => {
+  await openMarked(page);
+  await sheet(page).getByRole('button', { name: 'Own interest' }).click();
+  await sheet(page).getByText(/Sam said school, and the kinder answer stands/).waitFor();
+  assert.equal(await sheet(page).getByText('Take minutes off tomorrow?').count(), 0, 'no button to take');
+  await sheet(page).getByRole('button', { name: 'It was own interest' }).click();
+  await gone(page);
+  assert.equal(home.kids['juniper']!.answers.length, 2, 'the answer itself is kept');
+  assert.deepEqual(said(home, 'correct'), [], 'nothing is asked to be taken');
+});
+await check('never past the kinder answer: the other parent says school after the minutes were chosen, and none are taken', { before: mayTake }, async (page, home) => {
+  await openMarked(page);
+  await sheet(page).getByRole('button', { name: 'Own interest' }).click();
+  await sheet(page).getByRole('button', { name: '6 min', exact: true }).click();
+  samSaysSchool(home);
+  await aMinuteLater(page);
+  await sheet(page).getByText(/Sam said school, and the kinder answer stands/).waitFor();
+  // The button may still name the minutes. What matters is what is sent.
+  await sheet(page).getByRole('button', { name: /^(Own interest, and take|It was own interest)/ }).click();
+  await gone(page);
+  assert.equal(home.kids['juniper']!.answers.length, 2, 'the answer itself is kept');
+  assert.deepEqual(said(home, 'correct'), [], 'nothing is asked to be taken');
+});
 await check('taking, only where the parents have allowed it, and never past the kinder answer', { before: (h) => { h.kids['juniper']!.rules[0]!.mayTakeMinutes = true; } }, async (page, home) => {
   const open = () => page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
   await open();
@@ -414,6 +543,43 @@ await check('home goes away: the last numbers stay, and it says so', { expect: /
   home.down = true;
   await aMinuteLater(page);
   await page.getByText(/Cannot reach home/).waitFor();
+  assert.equal(await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).count(), 1);
+});
+await check('only the time cannot be read: the last numbers stay, and it says so', { expect: /502/ }, async (page, home) => {
+  await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).waitFor();
+  home.loses.push('control');
+  await aMinuteLater(page);
+  await card(page, 'Juniper').getByText('Time left could not be read just now.').waitFor();
+  assert.equal(await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).count(), 1);
+  assert.equal(await page.getByText(/Cannot reach home/).count(), 0);
+});
+/** Long enough for a late reply to draw: still the form, and nobody's name or page. */
+async function onlyTheForm(page: Page): Promise<void> {
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('main.sign-in').count(), 1, 'the form is still there');
+  assert.doesNotMatch(await page.locator('body').innerText(), /Juniper|Rowan|Rivers|Lava/);
+}
+await check('signed out while a call is on its way: only the form stays, and what is typed in it', {}, async (page, home) => {
+  const { fetch } = home;
+  const [asked, held] = [Promise.withResolvers<void>(), Promise.withResolvers<void>()];
+  home.fetch = async (request) => { if (request.url.endsWith('/api/control')) { asked.resolve(); await held.promise; } return fetch(request); };
+  await aMinuteLater(page);
+  await asked.promise;
+  await button(page, 'Sign out').click();
+  await onlyTheForm(page);
+  await page.getByLabel('Your name').fill('Sam');
+  held.resolve();
+  await onlyTheForm(page);
+  assert.equal(await page.getByLabel('Your name').inputValue(), 'Sam');
+});
+await check('a gift after the session has ended: the form, and why', {}, async (page, home) => {
+  home.signedIn = false;
+  await button(page, 'Give Juniper 15 min').click();
+  await onlyTheForm(page);
+  await page.getByText('You have been signed out. Sign in again.').waitFor();
+  await signIn(page);
+  await card(page, 'Juniper').getByText('1 h 37 min', { exact: true }).waitFor();
+  assert.equal(said(home, 'press').length, 0, 'the gift was not made');
 });
 await check('dark, small and big text', { dark: true }, async (page) => { await shot(page, 'home-dark'); await audit(page); await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click(); await shot(page, 'session-dark'); await audit(page); });
 await check('small phone', { size: small }, async (page) => {
@@ -433,7 +599,8 @@ await check('the child asks, half typed words are kept, and the answer is by nam
   await sheet(page).getByRole('button', { name: '10 min' }).click();
   await sheet(page).getByLabel(/Why/).fill('One more lev');
   await aMinuteLater(page);
-  await page.reload();
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await gone(page);
   await button(page, 'Ask for more time').click();
   assert.equal(await sheet(page).getByLabel(/Why/).inputValue(), 'One more lev');
   await sheet(page).getByLabel(/Why/).fill('One more level');
@@ -452,15 +619,86 @@ await check('the child asks, half typed words are kept, and the answer is by nam
   await shot(page, 'child-told');
   await audit(page);
 });
-await check('what another child left half typed here is removed, and never shown', { child: true, size: desktop }, async (page) => {
-  const typed = async (): Promise<string> => { await page.reload(); await button(page, 'Ask for more time').click(); return sheet(page).getByLabel(/Why/).inputValue(); };
-  await page.evaluate(() => { localStorage.setItem('leftajar-half-typed', JSON.stringify({ deviceId: 'rowan-laptop', words: 'Juniper was horrid to me', site: '' })); });
-  assert.equal(await typed(), '');
-  assert.doesNotMatch(await page.evaluate(() => JSON.stringify({ ...localStorage })), /horrid/);
-  // From before 0.3, with no name on it: this child's own, and marked as theirs from now on.
-  await page.evaluate(() => { localStorage.setItem('leftajar-half-typed', JSON.stringify({ words: 'nearly done', site: '' })); });
-  assert.equal(await typed(), 'nearly done');
-  assert.match(await page.evaluate(() => localStorage.getItem('leftajar-half-typed')!), /"deviceId":"juniper-laptop"/);
+await check('an ask nobody answered says so, with its day, and never says no', {
+  child: true, size: desktop, before: (h) => {
+    const held = h.childNow();
+    const time = (id: string, at: string) => ({ id, at, kind: 'time' as const, minutes: 15, words: null });
+    h.childNow = () => ({ ...held, asks: [{ ask: time('old', '2026-12-21T17:01:00Z'), sent: true, answer: null, lapsed: true }, { ask: time('away', '2026-12-21T17:02:00Z'), sent: false, answer: null, lapsed: true }, { ask: time('new', held.at), sent: true, answer: null, lapsed: false }] });
+  },
+}, async (page) => {
+  const asks = page.getByRole('region', { name: 'My time' }).locator('.orders li');
+  await asks.first().waitFor();
+  const [old, away, fresh] = await asks.allInnerTexts();
+  assert.match(old!, /yesterday at 17:01[^]*Nobody answered, and nobody said no\. You can ask again, or go and find them\./i);
+  assert.match(away!, /It did not reach your grown-ups in time\. You can ask again, or go and find them\./);
+  assert.match(fresh!, /Your grown-ups have it\. No answer yet\?/);
+  await shot(page, 'child-nobody-answered');
+  await audit(page);
+});
+await check('what an earlier version kept half typed here is removed, and never shown', { child: true, size: desktop }, async (page) => {
+  for (const deviceId of ['rowan-laptop', 'juniper-laptop', undefined]) {
+    await page.evaluate((whose) => { localStorage.setItem('leftajar-half-typed', JSON.stringify({ deviceId: whose, words: 'Juniper was horrid to me', site: 'childline' })); }, deviceId);
+    await page.reload();
+    await button(page, 'Ask for a site').click();
+    assert.equal(await sheet(page).getByLabel('Address').inputValue(), '');
+    assert.equal(await sheet(page).getByLabel(/Why/).inputValue(), '');
+    assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage })), '{}');
+  }
+});
+await check('a help name typed key by key, or searched for, is never kept or shown again', { child: true, size: desktop }, async (page) => {
+  const address = sheet(page).getByLabel('Address');
+  const stored = (): Promise<string> => page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
+  for (const typed of ['childline', 'www.childline.org', 'www.childline.org.uk', 'https://www.google.com/search?q=childline']) {
+    await button(page, 'Ask for a site').click();
+    if (typed.includes('?')) await address.fill(typed); // pasted
+    else for (const key of typed) { await address.press(key); assert.equal(await stored(), '[{},{}]', 'kept while typing ' + typed); }
+    await sheet(page).getByLabel(/Why/).fill('to talk to childline');
+    assert.equal(await stored(), '[{},{}]', 'kept after ' + typed);
+    await sheet(page).getByRole('button', { name: 'Close' }).click();
+    await gone(page);
+    await button(page, 'Ask for a site').click();
+    assert.equal(await address.inputValue(), '', 'shown again: ' + typed);
+    assert.equal(await sheet(page).getByLabel(/Why/).inputValue(), '', 'the reason shown again: ' + typed);
+    await sheet(page).getByRole('button', { name: 'Close' }).click();
+    await gone(page);
+  }
+});
+await check('a reason typed for one ask stays out of the other, and outlives it', { child: true, size: desktop }, async (page) => {
+  const why = sheet(page).getByLabel(/Why/);
+  await button(page, 'Ask for more time').click();
+  await why.fill('One more level');
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await button(page, 'Ask for a site').click();
+  assert.equal(await why.inputValue(), '');
+  await sheet(page).getByLabel('Address').fill('museum.example/learn');
+  await sheet(page).getByRole('button', { name: 'Ask', exact: true }).click();
+  await gone(page);
+  await button(page, 'Ask for more time').click();
+  assert.equal(await why.inputValue(), 'One more level');
+  await sheet(page).getByRole('button', { name: 'Ask for 15 min' }).click();
+  await gone(page);
+  await button(page, 'Ask for more time').click();
+  assert.equal(await why.inputValue(), '', 'sent, so done with');
+});
+await check('a new reason typed while the last ask is still going is not wiped', { child: true, size: desktop }, async (page) => {
+  const why = sheet(page).getByLabel(/Why/);
+  let [arrived, letGo] = [(): void => undefined, (): void => undefined];
+  const asking = new Promise<void>((resolve) => { arrived = resolve; });
+  const held = new Promise<void>((resolve) => { letGo = resolve; });
+  await page.route('**/api/ask', async (route) => { arrived(); await held; await route.continue(); });
+  await button(page, 'Ask for more time').click();
+  await why.fill('One more level');
+  await sheet(page).getByRole('button', { name: 'Ask for 15 min' }).click();
+  await asking;
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await button(page, 'Ask for more time').click();
+  await why.fill('My friend is here');
+  letGo();
+  await page.getByText(/No answer yet\? Go and ask them/).waitFor();
+  assert.equal(await why.inputValue(), 'My friend is here');
+  await sheet(page).getByRole('button', { name: 'Close' }).click();
+  await button(page, 'Ask for more time').click();
+  assert.equal(await why.inputValue(), 'My friend is here');
 });
 await check('the child asks for a site, and a help site is never asked for or kept', { child: true, size: desktop }, async (page, home) => {
   await button(page, 'Ask for a site').click();
@@ -486,6 +724,12 @@ await check('the child says a stretch was for school afterwards, and no count ch
   await gone(page);
   await page.getByText(/You said: for school, “Making a castle for history”.*said afterwards/).waitFor();
   assert.equal(funLeft(home, 'juniper'), before);
+});
+await check('a child with two laptops can only speak of this laptop\'s time', { child: true, size: desktop, before: (h) => { h.days['juniper']![today]!.push({ deviceId: 'juniper-old', name: 'Old laptop', minutes: minutes('07:00', 3, ['game']), gaps: [] }); } }, async (page) => {
+  // The other laptop's strip says what was counted, but has no button: a claim does not say which laptop.
+  await page.locator('section.strip[aria-label="From 07:00"] .told-under').waitFor();
+  const laptops = await page.getByRole('button', { name: /Say what this was/ }).evaluateAll((all) => all.map((b) => b.dataset['laptop']));
+  assert.deepEqual([...new Set(laptops)], ['juniper-laptop']);
 });
 await check('the child\'s page with home out of reach still shows the time this laptop knows', { child: true, size: desktop, before: (h) => { h.down = true; }, expect: /502/ }, async (page) => {
   await page.getByRole('region', { name: 'My time' }).getByText('1 h 37 min').waitFor();

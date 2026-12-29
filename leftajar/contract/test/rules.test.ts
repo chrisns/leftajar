@@ -29,6 +29,9 @@ test('rules saved for tomorrow wait, and of two for today the later save wins', 
   expect(rulesFor([next, juniper], '2026-12-08')?.version).toBe(1);
   expect(rulesFor([next, juniper], '2026-12-09')?.version).toBe(2);
   expect(rulesFor([], '2026-12-08')).toBeNull();
+  // Saved last, for today: it still beats the one that was waiting for tomorrow.
+  const last = { ...juniper, version: 3, startsOn: '2026-12-08' };
+  expect(rulesFor([next, last], '2026-12-09')?.version).toBe(3);
 });
 
 test('the closest site wins, and tricks with the address do not work', () => {
@@ -40,6 +43,19 @@ test('the closest site wins, and tricks with the address do not work', () => {
   expect(kind('https://m.youtube.com/%73horts/abc')).toBe('closed');
   expect(kind('https://games.example.evil.example/')).toBeNull();
   expect(covers({ domain: 'primary.example', path: '/primary' }, 'https://primary.example/primary%2Dgames')).toBe(false);
+});
+test('a sign written in code in a path is the same page', () => {
+  const fits = (path: string, address: string) => covers({ domain: 'school.example', path }, 'https://school.example' + address);
+  for (const [bare, coded] of [['/@name', '/%40name'], ['/(x)', '/%28x%29'], ["/a!$&'*+,=:b", '/a%21%24%26%27%2a%2B%2c%3D%3ab'], ['/caf%C3%A9', '/caf%c3%a9']] as const) {
+    for (const path of [bare, coded]) for (const address of [bare, coded]) expect(fits(path, address), path + ' ' + address).toBe(true);
+  }
+  // These would change which page it is.
+  for (const [bare, coded] of [['/a/b', '/a%2Fb'], ['/a;b', '/a%3Bb'], ['/a?b', '/a%3Fb'], ['/a#b', '/a%23b'], ['/a%b', '/a%25b'], ['/a\\b', '/a%5Cb']] as const) {
+    expect(fits(bare, coded), bare + ' ' + coded).toBe(false);
+  }
+  // A code is no longer than its sign when two rules meet: the page inside wins, whichever was written first.
+  const inside = { domain: 'school.example', path: '/@n/a' };
+  expect(closest([inside, { domain: 'school.example', path: '/%40n' }], 'https://school.example/@n/a')).toBe(inside);
 });
 test('no rules can shut or charge for homework or help', () => {
   const adding = (...sites: SiteRule[]) => whatIsWrongWith({ ...juniper, sites });
@@ -55,6 +71,27 @@ test('no rules can shut or charge for homework or help', () => {
   expect(adding({ domain: 'org.uk', path: null, kind: 'closed' })).toContain('help site');
   expect(adding({ domain: 'docs.google.com', path: '/document/d', kind: 'closed' })).toContain('homework');
   expect(whatIsWrongWith({ ...juniper, days: { ...juniper.days, weekend: { ...juniper.days.weekend, funMinutes: 900 } } })).toContain('hours of fun');
+});
+test('no rule can shut any part of Drive, class pages, Forms or sign-in, but one document may be shut', () => {
+  const adding = (address: string, kind: SiteRule['kind'] = 'closed') => {
+    const { host, pathname } = new URL('https://' + address);
+    return whatIsWrongWith({ ...juniper, sites: [{ domain: host, path: pathname === '/' ? null : pathname, kind }] });
+  };
+  for (const part of [
+    'drive.google.com/drive', 'drive.google.com/drive/folders/abc', 'drive.google.com/file/d', 'classroom.google.com/c', 'classroom.google.com/c/NjA', 'accounts.google.com/v3', 'google.com/search/a',
+    'docs.google.com/document/u', 'docs.google.com/document/u/0', 'docs.google.com/document/u/0/d', 'docs.google.com/forms/d', 'docs.google.com/forms/d/e', 'docs.google.com/forms/u/0/d/e',
+    // Chrome shuts these as if they were in small letters.
+    'docs.google.com/Document/d', 'docs.google.com/forms/d/%45',
+    // All of a school's own documents.
+    'docs.google.com/a', 'docs.google.com/a/school.example',
+  ]) for (const kind of ['closed', 'just-play'] as const) expect(adding(part, kind), part).toContain('homework');
+  for (const one of [
+    'docs.google.com/document/d/1aB_-x', 'docs.google.com/document/d/1aB_-x/edit', 'docs.google.com/spreadsheets/u/1/d/1aB_-x', 'docs.google.com/presentation/d/eB_-x', 'docs.google.com/forms/d/e/1FAIpQL_x/viewform',
+    'drive.google.com/file/d/1aB_-x/view', 'drive.google.com/file/u/0/d/1aB_-x',
+  ]) expect(adding(one), one).toBeNull();
+  // Not homework (published to the web), or only a front door: such rules were good before and must stay good.
+  for (const other of ['docs.google.com/document/d/e', 'docs.google.com/open', 'forms.gle']) expect(adding(other), other).toBeNull();
+  expect(adding('drive.google.com/drive', 'school')).toBeNull();
 });
 test('rules that make no sense are not saved', () => {
   const ok = (more: object) => RulesDraft.safeParse({ ...juniper, ...more }).success;
@@ -123,6 +160,40 @@ test('only a parent moves minutes, no more than were used, and taking is off unl
   expect(ask(take, 'Alex', { ...may, claims: [{ ...claim, button: 'finding-out' }] })).toBe('More than was called school');
   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true } })).toBeNull();
   expect(ask({ ...take, minutes: 15 }, 'Alex', { rules: { ...rowan, mayTakeMinutes: true, days: { ...rowan.days, school: { ...rowan.days.school, funMinutes: 20 } } } })).toContain('half');
+});
+test('a minute on two laptops at once is given back once, whichever stretches a parent picks', () => {
+  type Stretch = [device: string, from: number, to: number];
+  const T2 = (m: number) => T('16:' + m);
+  const fun = (...all: Stretch[]) => all.flatMap(([deviceId, from, to]) => Array.from({ length: to - from }, (_, i) => ({ deviceId, at: T2(from + i), as: 'fun' as Counted['as'], seconds: 60, claimId: null })));
+  /** The most that may be given for the last stretch, after each of the others was given all it could have, or the minutes said. */
+  const most = (counted: ReturnType<typeof fun>, ...stretches: [...Stretch, minutes?: number][]): number => {
+    const earlier: Correction[] = [];
+    let found = 0;
+    for (const [i, [deviceId, from, to, minutes]] of stretches.entries()) {
+      const where = { id: 'c' + i, childId: 'child-1', deviceId, from: T2(from), to: T2(to) };
+      const may = (n: number) => whatIsWrongWithCorrection({ ...where, answerId: 'a', way: 'give-back', minutes: n, day }, 'Alex',
+        { answers: [{ ...where, id: 'a', says: 'school', by: 'Alex', at: T('18:00') }], claims: [], counted, earlier, rules: juniper, today: day }) === null;
+      for (found = 0; may(found + 1);) found += 1;
+      if (found > 0) earlier.push({ ...where, answerId: 'a', way: 'give-back', minutes: minutes ?? found, day, by: 'Alex', at: T('18:00') });
+    }
+    return found;
+  };
+  const both = fun(['l1', 30, 40], ['l2', 30, 40]);
+  expect(most(both, ['l2', 30, 40])).toBe(10);
+  expect(most(both, ['l1', 30, 40], ['l2', 30, 40])).toBe(0);
+  expect(most(fun(['l1', 30, 40], ['l2', 35, 45]), ['l1', 30, 40], ['l2', 30, 50])).toBe(5);
+  // The first laptop's other minutes were not called school, so they are not given in place of the shared ones.
+  expect(most(fun(['l1', 10, 30], ['l2', 10, 20]), ['l1', 10, 20], ['l2', 10, 40])).toBe(0);
+  // Nor by way of a third stretch.
+  expect(most(fun(['l1', 30, 50], ['l2', 30, 50]), ['l2', 40, 50], ['l1', 30, 50], ['l2', 30, 40])).toBe(0);
+  // Stretches that overlap, but not one minute of use in both: each is given in full.
+  expect(most(fun(['l1', 10, 20], ['l2', 30, 40]), ['l1', 10, 35], ['l2', 15, 50])).toBe(10);
+  // Part was given. The rest can still be, on either laptop.
+  expect(most(both, ['l1', 30, 40, 4], ['l2', 30, 40])).toBe(6);
+  // Half a minute on each is one minute, and homework beside it costs nothing.
+  const halves = both.map((m) => ({ ...m, seconds: 30 }));
+  expect(most(halves, ['l1', 30, 40], ['l2', 30, 40])).toBe(5);
+  expect(most([...fun(['l2', 30, 40]), ...both.map((m) => ({ ...m, as: 'school' as const }))], ['l2', 30, 40], ['l1', 30, 40])).toBe(0);
 });
 test('software cannot make an answer, and its guess can hold no minutes', () => {
   const guess = { ...span, says: 'cannot-tell', changedAt: null, pictures: 2, reasons: [], because: 'Too few pictures' };

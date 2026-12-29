@@ -1,4 +1,4 @@
-// Usage: node scripts/enforce-browser.ts [--keep directory]     About six minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
+// Usage: node scripts/enforce-browser.ts [--keep directory]     About seven minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
 // The joined extension in Playwright's Chromium, with the real family server and made-up sites, all on this computer.
 // --keep writes pictures of what a child sees.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -6,6 +6,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { parseArgs } from 'node:util';
+import type { MinuteUpload } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
@@ -40,13 +41,19 @@ const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? c
 
 // ---- Home ----
 const home = await openHome(Date.now);
-const heard: { name: string; at: number }[] = [];
+/** Every minute home took: when its picture was begun, and which pages are in it. */
+const minutes: { at: number; pages: string[] }[] = [];
 /** Everything the laptop sent, as it came. Pictures are left out: in base64 they could spell anything. */
 const bodies: string[] = [];
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: async (request) => {
-  heard.push({ name: new URL(request.url).pathname.slice(5), at: Date.now() });
-  bodies.push(decodeURIComponent(request.url) + ' ' + (await request.clone().text()).replace(/"(full|small)":"[^"]*"/g, ''));
-  return home.family.fetch(request);
+  const body = await request.clone().text();
+  bodies.push(decodeURIComponent(request.url) + ' ' + body.replace(/"(full|small)":"[^"]*"/g, ''));
+  const reply = await home.family.fetch(request);
+  if (reply.ok && request.url.endsWith('/api/sendMinute')) {
+    const { at, windows } = JSON.parse(body) as MinuteUpload;
+    minutes.push({ at: Date.parse(at), pages: windows.flatMap((w) => (w.pictured ? [w.page.url] : [])) });
+  }
+  return reply;
 } });
 await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
 const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;
@@ -72,10 +79,12 @@ const open = async (): Promise<BrowserContext> => {
     args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768',
       `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
   });
-  context.on('page', (page) => { page.on('dialog', (dialog) => { asked += 1; void dialog.dismiss().catch(() => undefined); }); });
+  context.on('page', saysNo); // not told of the tab that is there from the start
   return context;
 };
 let asked = 0;
+/** Says no to "Leave site?", as a child could, and counts it. On a tab without this, Playwright says yes by itself and nobody hears of it. */
+const saysNo = (page: Page): void => { page.on('dialog', (dialog) => { asked += 1; void dialog.dismiss().catch(() => undefined); }); };
 async function worker(): Promise<Worker> {
   return until('the worker', 15, async () => {
     for (const found of context.serviceWorkers().toReversed()) if (await Promise.race([found.evaluate(() => typeof chrome.alarms).catch(() => ''), pause(500)]) === 'object') return found;
@@ -85,12 +94,15 @@ async function worker(): Promise<Worker> {
 const saved = async <T>(key: string): Promise<T> => (await worker()).evaluate(async (k) => (await chrome.storage.local.get(k))[k], 'enforce.' + key) as Promise<T>;
 /** Chrome would call a child with a controller idle, so the script says which. */
 const somebodyThere = async (state: 'active' | 'idle'): Promise<void> => (await worker()).evaluate((s) => chrome.storage.session.set({ testIdle: s }), state);
-/** Fun seconds so far: those home knows and those still here. */
-async function fun(as: 'fun' | 'school' = 'fun'): Promise<number> {
-  const [used, unsent, notes] = [await saved<{ funSeconds: number }[]>('used'), await saved<{ as: string; seconds: number }[]>('unsent'), await saved<{ as: string; ms: number }[]>('notes')];
+/** Fun seconds so far, those home knows and those still here, and the moment they were counted up to. Read in one go, or a minute on its way home is missed or seen twice. */
+async function counted(as: 'fun' | 'school' = 'fun'): Promise<{ seconds: number; at: number }> {
+  type Kept = { 'enforce.used'?: { funSeconds: number }[]; 'enforce.unsent'?: { as: string; seconds: number }[]; 'enforce.notes'?: { as: string; ms: number }[]; 'enforce.clock': { wall: number } };
+  const { 'enforce.used': used, 'enforce.unsent': unsent, 'enforce.notes': notes, 'enforce.clock': clock } =
+    await (await worker()).evaluate(() => chrome.storage.local.get(['enforce.used', 'enforce.unsent', 'enforce.notes', 'enforce.clock'])) as Kept;
   const here = (unsent ?? []).filter((m) => m.as === as).reduce((s, m) => s + m.seconds, 0) + (notes ?? []).filter((m) => m.as === as).reduce((s, m) => s + m.ms / 1000, 0);
-  return here + (as === 'fun' ? used?.at(-1)?.funSeconds ?? 0 : 0);
+  return { seconds: here + (as === 'fun' ? used?.at(-1)?.funSeconds ?? 0 : 0), at: clock.wall };
 }
+const fun = async (as: 'fun' | 'school' = 'fun'): Promise<number> => (await counted(as)).seconds;
 /** What was added in this many seconds, looking at both ends. */
 async function costOf(seconds: number, as: 'fun' | 'school' = 'fun'): Promise<number> {
   const look = async (): Promise<void> => { await (await worker()).evaluate(() => chrome.alarms.create('enforce-next', { when: Date.now() + 50 })); await pause(2000); };
@@ -105,6 +117,11 @@ const near = (found: number, wanted: number): string => { if (Math.abs(found - w
 const cover = (page: Page): Promise<string> => reads(page, 'leftajar-cover');
 const shot = async (page: Page, name: string): Promise<void> => { if (keep) await page.screenshot({ path: path(keep, name + '.png') }); };
 const go = async (page: Page, url: string): Promise<string> => { await page.goto(url).catch(() => undefined); await pause(700); return page.url(); };
+/** A picture of this page, begun after now and taken by home. One from earlier in the run, or already on its way, proves nothing. */
+async function newPicture(url: string): Promise<void> {
+  const from = Date.now();
+  await until('a new picture of ' + url, 75, () => minutes.some((m) => m.at > from && m.pages.includes(url)));
+}
 const isNotOpen = (url: string): boolean => url.includes('/not-open.html#');
 
 const [cloudgame, doc, hamsters, tube, bitesize, childline] = ['https://cloudgame.now.gg/game/race', 'https://docs.google.com/document/d/castles/edit', 'https://hamsters.example/care', 'https://www.youtube.com/', 'https://www.bbc.co.uk/bitesize/', 'https://www.childline.org.uk/'];
@@ -166,6 +183,41 @@ try {
     return near(cost, 10);
   });
 
+  // ---- Blank tabs that somebody else filled ----
+  const games = 'https://games.example/play'; // on no list, and silent: it costs only while in front
+  const written = '<canvas></canvas><h1>Karts</h1>';
+  const framed = '<iframe src="' + games + '" style="width:90vw;height:80vh"></iframe>';
+  /** A tab this page opens and writes into, as games sites do. Its address stays about:blank. */
+  const blankFrom = async (from: Page, inside: string): Promise<Page> => {
+    const [tab] = await Promise.all([context.waitForEvent('page'), from.evaluate((html) => { window.open('about:blank')!.document.body.innerHTML = html; }, inside)]);
+    return tab;
+  };
+  /** Eight seconds in front. Whether it costs fun, not how much: that is timed above. */
+  const costs = async (tab: Page, wanted: 'fun' | 'no fun'): Promise<string> => {
+    await tab.bringToFront();
+    const cost = await costOf(8);
+    equal(tab.url(), 'about:blank'); // or it was not that kind of tab we timed
+    if ((cost >= 5) !== (wanted === 'fun')) throw new Error(`${cost} s of fun, wanted ${wanted}`);
+    return cost + ' s';
+  };
+  const opener = await context.newPage();
+  await go(opener, games);
+  const blank = await blankFrom(opener, written);
+  await check('a blank tab with a game written into it by a games page: fun', () => costs(blank, 'fun'));
+  const next = await blankFrom(blank, written);
+  await check('a blank tab opened from that one: fun', () => costs(next, 'fun'));
+  await go(opener, bitesize);
+  await check('the first one, once the games page has gone on to homework: still fun', () => costs(blank, 'fun'));
+  // Bitesize, because only its whole address says that it is homework.
+  const [sheet, game] = [await blankFrom(opener, '<h1>To print</h1>'), await blankFrom(opener, framed)];
+  await check('a blank tab opened by homework, as a sheet to print: no fun', () => costs(sheet, 'no fun'));
+  await check('the same with a game framed in it: fun', () => costs(game, 'fun'));
+  await go(opener, childline);
+  const chat = await blankFrom(opener, framed);
+  await check('a blank tab opened by a help site, whatever is in it: no fun', () => costs(chat, 'no fun'));
+  for (const tab of [blank, next, sheet, game, chat, opener]) await tab.close();
+  await page.bringToFront();
+
   // ---- The child's buttons ----
   await go(page, hamsters);
   await check('For school: free from the press on', async () => {
@@ -206,14 +258,15 @@ try {
   await homework.locator('#t').click();
   await homework.keyboard.type('The keep had four floors');
   await page.bringToFront();
+  saysNo(page); // the game's tab. Not sooner: above, this script itself leaves the game, and it may ask then
   let stop = '';
   await check('Stop fun now: the game is left within seconds, with no "Leave site?" to say no to', async () => {
     const at = Date.now();
     stop = await stopNow();
-    await until('it goes', 10, () => isNotOpen(page.url()));
+    await until('it goes', 10, () => asked > 0 || isNotOpen(page.url()));
+    if (asked > 0) throw new Error('Chrome asked ' + asked + ' times');
     await page.getByText('A grown-up has stopped fun for now').waitFor({ timeout: 5000 });
     await shot(page, 'not-open');
-    if (asked > 0) throw new Error('Chrome asked ' + asked + ' times');
     return ((Date.now() - at) / 1000).toFixed(1) + ' s';
   });
   await check('half-typed words are covered, kept and shown; homework is untouched', async () => {
@@ -233,6 +286,10 @@ try {
     equal(await typing.evaluate(() => document.elementFromPoint(300, 300)?.localName), 'leftajar-cover');
     await typing.evaluate(() => { document.querySelector('#theirs')!.remove(); });
   });
+  await check('a covered page is still pictured, with fun stopped', async () => {
+    await newPicture(hamsters);
+    if (await cover(typing) === '') throw new Error('it was not covered');
+  });
   await check('nothing new opens, and homework and help do', async () => {
     const more = await context.newPage();
     const found = [];
@@ -240,6 +297,12 @@ try {
     const spoken = await more.evaluate(() => document.querySelectorAll('leftajar-strip,leftajar-cover,leftajar-note').length);
     await more.close();
     equal([found, spoken], [[true, true, true, false, false, false], 0]);
+  });
+  await check('nor does a game in a data: address', async () => {
+    const more = await context.newPage();
+    await go(more, 'data:text/html,' + written);
+    await until('it goes', 10, () => isNotOpen(more.url()));
+    await more.close();
   });
   await takeBack(stop);
   await check('taken back: the cover lifts, the words are there and can be added to; the game comes back by itself', async () => {
@@ -287,22 +350,28 @@ try {
     await go(trick, bitesize + 'topics/z%20b');
     equal(await reads(trick, 'leftajar-strip'), '');
   });
+  await check('a game framed in a typed data: address: left at once, with fun still to spend', async () => {
+    // The second is so long that Chrome would refuse its address after ours.
+    for (const more of ['', '<!--' + '" <'.repeat(400_000) + '-->']) {
+      await go(trick, 'data:text/html,<iframe src="' + hamsters + '"></iframe>' + more);
+      await until('it goes', 10, () => isNotOpen(trick.url()));
+    }
+  });
   await trick.close();
 
   // ---- Our worker dead ----
   await page.bringToFront();
   await go(page, cloudgame);
-  await check('0.1 still takes its pictures beside us', async () => {
-    const from = Date.now();
-    await until('a minute at home', 75, () => heard.some((h) => h.name === 'sendMinute' && h.at > from));
-  });
+  await check('0.1 still takes its pictures beside us, with fun open', () => newPicture(cloudgame));
   // The next whole minute of fun after about 45 seconds from now. Alex has given five of them.
   const left = Math.max(0, Math.ceil((await fun() + 45) / 60) * 60 - 5 * 60);
   await rules(left / 60);
   const stops = await until('new rules', 45, async () => {
     const held = await saved<{ version: number }[]>('rules');
     return held.some((r) => r.version === version) && held;
-  }).then(async () => Date.now() + ((left + 5 * 60) - await fun()) * 1000);
+  }).then(() => counted()).then(({ seconds, at }) => at + (left + 5 * 60 - seconds) * 1000);
+  let went = 0;
+  page.on('framenavigated', (frame) => { if (frame === page.mainFrame() && isNotOpen(frame.url())) went ||= Date.now(); });
   await pause(2500);
   await (await worker()).evaluate(() => chrome.storage.local.set({ testDead: true }));
   void (await worker()).evaluate(() => { for (;;); }).catch(() => undefined);
@@ -321,12 +390,14 @@ try {
   });
   await check('the game keeps its own deadline', async () => {
     await page.bringToFront();
-    if (page.url() !== cloudgame) throw new Error('it went too early');
-    await until('it goes', Math.max(0, stops - Date.now()) / 1000 + 45, () => isNotOpen(page.url()));
+    // It asks us once more and gives us four seconds to answer. The rest is for a slow computer.
+    await until('it goes', Math.max(0, stops - Date.now()) / 1000 + 15, () => went > 0);
+    const late = (went - stops) / 1000;
+    if (late < -3 || late > 15) throw new Error(late.toFixed(1) + ' s from its time');
     await page.getByText('Childline').waitFor({ timeout: 10_000 });
     await pause(1000);
     await shot(page, 'not-open-worker-dead');
-    return ((Date.now() - stops) / 1000).toFixed(0) + ' s from the moment worked out here';
+    return late.toFixed(1) + ' s from the moment worked out here';
   });
   await check('and the half-typed page is covered with its words kept', async () => {
     await until('the cover', 45, () => cover(typing));

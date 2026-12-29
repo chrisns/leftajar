@@ -80,9 +80,12 @@ export function drawOrders(children: readonly ShownChild[], at: string, timeZone
     return html`<li data-key="${order.id}"><div><p>${child.name}: <b>${words}</b></p>
       ${laptops.length === 0 && html`<p class="where not-yet">No laptop has joined yet</p>`}${laptops.map((l) => html`<p class="where${l.arrival === 'done' ? '' : ' not-yet'}">${laptops.length > 1 && nameOf(child, l.deviceId) + ': '}${arrivalWords(l.arrival)}</p>`)}
       <p>${order.by}, ${clockAt(order.at, timeZone)}</p></div>
-      ${!over && order.what.kind !== 'correct' && html`<button class="quiet" data-do="take-back" data-owner="${child.childId}" data-order="${order.id}" aria-label="Take back: ${words}" ${held(senders.get(child.childId))}>Take back</button>`}</li>`;
+      ${!over && order.what.kind !== 'correct' && !answers(child, order.id) && html`<button class="quiet" data-do="take-back" data-owner="${child.childId}" data-order="${order.id}" aria-label="Take back: ${words}" ${held(senders.get(child.childId))}>Take back</button>`}</li>`;
   })}</ul></section>`;
 }
+
+/** A yes this page has counted, but not read back yet. Home knows the gift by another id, so it cannot be taken back from here until then. */
+const answers = (child: ShownChild, orderId: string): boolean => child.control.asks.some(({ ask }) => ask.id === orderId);
 
 /** What the children are waiting to hear, before anything else on the page. */
 export function drawAsks(children: readonly ShownChild[], at: string, timeZone: string, senders: ReadonlyMap<string, Sender>): Html | false {
@@ -118,5 +121,5 @@ export function drawRules(control: Pick<Held, 'rules' | 'day'>): Html {
 function tomorrowWords(rules: Rules | null, next: Rules, day: string, tomorrow: string): string {
   const [type, ...then] = dayWords(next, tomorrow);
   const same = rules && dayWords(rules, day).slice(1).join() === then.join();
-  return same ? `Tomorrow, ${type!.replace(/\.$/, '')}, and the same.` : `Tomorrow, ${[type, ...then].join(' ')}`;
+  return same ? `Tomorrow, ${type!.replace(/\.$/, '')}, with the same hours.` : `Tomorrow, ${[type, ...then].join(' ')}`;
 }

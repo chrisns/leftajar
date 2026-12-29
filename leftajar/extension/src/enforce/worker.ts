@@ -118,7 +118,8 @@ export function startEnforcing(deps: Deps): Enforcer {
     count(s, judge, seen, judged, now, passed);
     await s.save(); // before anything that waits for a page
 
-    await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => { data.trouble = 'Chrome would not take the list of sites: ' + plain(error); });
+    const wrong = await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => 'Chrome would not take the list of sites: ' + plain(error));
+    if (wrong !== null) data.trouble = wrong;
     const say = judge.rules ? warnings(s, judge, seen, judged, now) : new Map<number, Say[]>();
     const orders = new Map(seen.tabs.map((tab) => {
       const j = judged.get(tab.id)!;

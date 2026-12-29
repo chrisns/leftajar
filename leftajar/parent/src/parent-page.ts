@@ -140,6 +140,7 @@ export function startParentPage(options: ParentPage): void {
     stop = () => { ending.abort(); care.remove(); clearInterval(timer); viewer.remove(); pictures.forget(); if (joining.open) joining.close(); stop = () => undefined; };
 
     const draw = (): void => {
+      if (signal.aborted) return; // signed out: a late reply must not cover the form
       try { turnTheDay(); show(page, html`${bannerLine}${home(state)}`); pictures.fillIn(page); }
       catch (error) { console.error(error); show(page, html`<main><p class="alarm" role="alert">${pageBroke}</p></main>`); }
     };

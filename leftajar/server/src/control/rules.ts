@@ -1,10 +1,10 @@
 import {
-  addDays, ApiError, builtInSites, closest, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
+  addDays, ApiError, builtInSites, closest, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
 } from '@leftajar/contract';
 import { close, dayNow, isSame, open, parent, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
 import { childNamed } from '../laptops.ts';
-import { iso, record } from '../core.ts';
+import { iso, keptSince, record } from '../core.ts';
 
 type Row = { child_id: string; version: number; based_on: number; starts_on: string; saved_by: string; saved_at: number; sealed: Uint8Array };
 /** No parent will save a thousand million times. A fault that reports more must not use up the numbers. */
@@ -22,6 +22,15 @@ const rowOn = (core: ControlCore, childId: string, day: string): Row | undefined
 
 /** Does not open them, so rules that cannot be read never stop an order. 0 for none. */
 export const newestVersion = (core: ControlCore, childId: string): number => newestRow(core, childId)?.version ?? 0;
+/**
+ * The number to tell a laptop that holds `held`. It fetches only what is higher. If it holds more than our newest, this server
+ * was put back from an old copy: then any higher number makes it fetch, and it goes on with ours. Nothing is renumbered, so a faulty
+ * laptop cannot use the numbers up. The next save is held + 1, and must not be the number of rules it has just refused.
+ */
+export function versionToTell(core: ControlCore, childId: string, held: number): number {
+  const newest = newestVersion(core, childId);
+  return newest > 0 && held > newest && held < highestBelieved ? held + newest + 1 : newest;
+}
 /** null: none had started by then, and then nothing is timed or stopped. */
 export function rulesOn(core: ControlCore, childId: string, day: string): Rules | null {
   const row = rowOn(core, childId, day);
@@ -33,19 +42,30 @@ export function rulesToHold(core: ControlCore, childId: string): Rules[] {
   return rows.filter((r, i) => rows.findIndex((other) => other.version === r.version) === i).map((r) => readRow(core, r));
 }
 
-export function saveRules(core: ControlCore, by: string, { childId, basedOn, from, draft }: Input<'saveRules'>): Rules {
+export function saveRules(core: ControlCore, by: string, { childId, basedOn, from, draft, tomorrow }: Input<'saveRules'>): Rules {
   childNamed(core, childId);
   mustBeRight(core, draft);
+  if (tomorrow) mustBeRight(core, tomorrow);
+  if (tomorrow && from !== 'today') throw new ApiError('bad-request', 'Two sets of rules are only for today and tomorrow');
   return transaction(core.db, () => {
-    const startsOn = from === 'today' ? dayNow(core) : addDays(dayNow(core), 1);
+    const [today, next] = [dayNow(core), addDays(dayNow(core), 1)];
+    const startsOn = from === 'today' ? today : next;
+    const inForce = tomorrow && rowOn(core, childId, today);
     const newest = newestRow(core, childId);
     if ((newest?.version ?? 0) !== basedOn) {
       // The first reply may have been lost on its way to the phone.
-      const again = newest?.saved_by === by && newest.based_on === basedOn && newest.starts_on === startsOn && isSame(draftOf(core, newest), draft);
-      if (again) return readRow(core, newest);
+      const isMine = (row: Row | undefined, on: string, saved: RulesDraft): boolean =>
+        row?.saved_by === by && row.based_on === basedOn && row.starts_on === on && isSame(draftOf(core, row), saved);
+      const again = tomorrow ? isMine(inForce, today, draft) && isMine(newest, next, tomorrow) : isMine(newest, startsOn, draft);
+      if (newest && again) return readRow(core, newest);
       throw new ApiError('conflict', 'Somebody has changed the rules since you opened them');
     }
-    return add(core, by, childId, basedOn, startsOn, draft, newest && draftOf(core, newest));
+    const before = newest && draftOf(core, newest);
+    if (!tomorrow) return add(core, by, childId, basedOn, startsOn, draft, before);
+    // A page left open while the day turned: what waited has begun, and its "today" is yesterday's.
+    if (!inForce || inForce.version === newest?.version) throw new ApiError('conflict', 'Nothing waits for tomorrow any more');
+    add(core, by, childId, basedOn, today, draft, draftOf(core, inForce));
+    return add(core, by, childId, basedOn, next, tomorrow, before);
   });
 }
 
@@ -111,10 +131,10 @@ function leaves(value: object, path = ''): [string, string][] {
     (typeof inner === 'object' && inner !== null && !Array.isArray(inner) ? leaves(inner, path + key + '.') : [[path + key, String(inner)]]));
 }
 
-/** Versions in the record's days, and any a laptop should still hold. */
+/** Keeps the versions in the record's days, the one in force on the oldest day still held, and all later ones: a laptop's are among them. */
 export function cleanRules(core: ControlCore, savedBefore: number): void {
   for (const { child_id: childId } of all<{ child_id: string }>(core.db, 'SELECT DISTINCT child_id FROM rules')) {
-    const [today, newest] = [rowOn(core, childId, dayNow(core)), newestRow(core, childId)];
-    run(core.db, 'DELETE FROM rules WHERE child_id = ? AND saved_at <= ? AND version NOT IN (?, ?)', childId, savedBefore, today?.version ?? 0, newest?.version ?? 0);
+    const oldest = rowOn(core, childId, playDay(iso(keptSince(core)), core.household.timeZone));
+    run(core.db, 'DELETE FROM rules WHERE child_id = ? AND saved_at <= ? AND version < ?', childId, savedBefore, oldest?.version ?? 0);
   }
 }

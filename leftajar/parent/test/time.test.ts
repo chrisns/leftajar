@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { exampleRules } from '@leftajar/contract/example';
 import type { Order, Rules } from '@leftajar/contract';
-import { funWords } from '../src/cards.ts';
+import { drawRules, funWords } from '../src/cards.ts';
 import { endOfDay, funNow, momentOf, type Held } from '../src/fun.ts';
-import { minutes, orderWords } from '../src/say.ts';
+import { minutes, orderWords, trustWords, unlistedWords } from '../src/say.ts';
 
 const zone = 'Europe/London';
 const day = '2026-12-22'; // a holiday: 2 h, 08:00 to 20:00
@@ -73,4 +73,14 @@ test('every order has words, and an unknown one fails loudly', () => {
   expect(orderWords(order({ kind: 'correct', day, minutes: -5, correctionId: 'c' }), zone, at)).toBe('5 min taken off');
   expect(orderWords(order({ kind: 'correct', day: '2026-12-23', minutes: -5, correctionId: 'c' }), zone, at)).toBe('5 min taken off tomorrow');
   expect(() => orderWords(order({ kind: 'sing' } as never), zone, at)).toThrow();
+});
+test('limits saved for tomorrow: today\'s are said as today\'s, and only what differs is said again', () => {
+  const today = exampleRules.juniper;
+  /** Each paragraph, as a parent and a child read them. */
+  const said = (more: Partial<Rules>): string[] => [...drawRules({ day, rules: [today, { ...today, version: 2, startsOn: '2026-12-23', ...more }] }).text.matchAll(/<p>(.*?)<\/p>/gs)].map(([, words]) => words!.replaceAll('&quot;', '"'));
+  const usual = said({});
+  // Of the hours only: "the same" was once said of a day with other free minutes.
+  expect(usual.slice(1)).toEqual(['Tomorrow, Wednesday 23 December is a holiday, with the same hours.', trustWords(today), unlistedWords.either]);
+  expect(said({ trustMinutes: 5 })).toEqual([...usual, 'From tomorrow: ' + trustWords({ ...today, trustMinutes: 5 })]);
+  expect(said({ unlisted: 'ask' })).toEqual([...usual, 'From tomorrow: ' + unlistedWords.ask]);
 });

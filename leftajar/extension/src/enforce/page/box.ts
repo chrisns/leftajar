@@ -5,7 +5,7 @@ const ours = new WeakSet<EventTarget>();
  * window and nothing after it is told. The typing itself still happens. On a page that was open before we were, its own may come first.
  */
 export function keepToOurselves(signal: AbortSignal): void {
-  const typing = ['keydown', 'keypress', 'keyup', 'beforeinput', 'input', 'compositionstart', 'compositionupdate', 'compositionend', 'paste', 'copy', 'cut', 'drop'] as const;
+  const typing = ['keydown', 'keypress', 'keyup', 'beforeinput', 'textInput', 'input', 'compositionstart', 'compositionupdate', 'compositionend', 'paste', 'copy', 'cut', 'drop'] as const;
   // Outside our closed box the target is the box itself.
   for (const type of typing) addEventListener(type, (event) => { if (event.target && ours.has(event.target)) event.stopImmediatePropagation(); }, { capture: true, signal });
 }

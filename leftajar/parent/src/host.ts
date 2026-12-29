@@ -14,6 +14,8 @@ export type Host = {
   children: () => readonly ShownChild[];
   child: (childId: string) => ShownChild;
   refresh: () => Promise<void>;
+  /** Home has said yes to a gift. The page counts it at once, so that a second tap asks first even if home cannot be read again. */
+  gave: (childId: string, /** Of the press, or of the ask it answers. */ id: string, minutes: number) => void;
   signedOut: () => void;
 };
 export const senderFor = (host: Host, refusal?: (error: ApiError) => string | null): Sender => createSender(() => { host.sheets.draw(); }, host.signedOut, refusal);

@@ -18,6 +18,7 @@ type Tools = {
   /** Another child's laptop now. */
   becomes: (deviceId: string) => Promise<void>;
 };
+const ourVersion = (): string => chrome.runtime.getManifest().version;
 const iso = (at: number): string => new Date(at).toISOString();
 
 /**
@@ -33,9 +34,9 @@ export async function talk(tools: Tools, waitSeconds: number): Promise<'told' | 
     // What comes with it is acted on now: the last check-in below may be held open for half a minute.
     if (!tools.sure.now) { await checkIn(tools, line, 0); tools.look(); }
     await sendCounted(tools, line);
-    await sendClaims(tools, line);
-    await sendAsks(tools, line);
-    await checkIn(tools, line, waitSeconds);
+    const refused = await sendClaims(tools, line);
+    const unsent = await sendAsks(tools, line);
+    await checkIn(tools, line, waitSeconds, unsent ?? refused);
     return 'told';
   } catch (error) {
     tools.sure.now = false;
@@ -52,7 +53,7 @@ export async function askTheTime(tools: Tools): Promise<void> {
 }
 /** What the contract itself will not let out. It never will, so it is let go, or it would keep every later order away. */
 const malformed = (error: unknown): boolean => error instanceof Error && /ZodError$/.test(error.name);
-/** Was it answered for this laptop as it is now? It may have become somebody else's meanwhile. */
+/** Is what we hold this line's? The laptop may have become somebody else's meanwhile. Asked before sending, and again of every answer. */
 const still = (state: State, line: Line): boolean => state.data.deviceId === line.deviceId;
 
 async function sendCounted(tools: Tools, line: Line): Promise<void> {
@@ -75,11 +76,13 @@ function take(data: Data, used: Data['used'], now: number): void {
   data.used = [...data.used.filter((u) => !days.has(u.day)), ...used].filter((u) => u.day <= today).sort((a, b) => (a.day < b.day ? -1 : 1)).slice(-4);
 }
 
-export async function sendClaims(tools: Tools, given?: Line): Promise<void> {
+/** Gives back what a grown-up should know, or null. */
+export async function sendClaims(tools: Tools, given?: Line): Promise<string | null> {
   const line = given ?? await tools.line();
-  if (!line) return;
-  const claims = await tools.change((s) => s.data.claims.filter((c) => c.unsent).slice(0, 100).map((c) => structuredClone(c.claim)));
-  if (claims.length === 0) return;
+  if (!line) return null;
+  const claims = await tools.change((s) => (still(s, line) ? s.data.claims.filter((c) => c.unsent).slice(0, 100).map((c) => structuredClone(c.claim)) : []));
+  if (claims.length === 0) return null;
+  let trouble: string | null = null;
   try {
     try { await line.call('sendClaims', { claims }, AbortSignal.timeout(20_000)); } catch (error) {
       if (claims.length === 1 || !(malformed(error) || (error instanceof ApiError && error.code === 'bad-request'))) throw error;
@@ -91,25 +94,30 @@ export async function sendClaims(tools: Tools, given?: Line): Promise<void> {
   } catch (error) {
     // It will never be taken. Said to a grown-up, and let go, or it would block the queue for ever.
     if (!malformed(error) && !(error instanceof ApiError && error.code === 'bad-request')) throw error;
-    await tools.change((s) => { s.data.trouble = 'The server would not take what was said about homework.'; });
+    trouble = 'The server would not take what was said about homework.';
+    await tools.change((s) => { s.data.trouble = trouble; });
   }
   const sent = new Set(claims.map((c) => JSON.stringify(c)));
   await tools.change((s) => { if (still(s, line)) for (const c of s.data.claims) if (sent.has(JSON.stringify(c.claim))) c.unsent = false; });
+  return trouble;
 }
 
-export async function sendAsks(tools: Tools, given?: Line): Promise<void> {
+/** As above. */
+export async function sendAsks(tools: Tools, given?: Line): Promise<string | null> {
   const line = given ?? await tools.line();
-  if (!line) return;
-  for (const { ask } of await tools.change((s) => s.data.asks.filter((a) => a.unsent))) {
+  if (!line) return null;
+  let trouble: string | null = null;
+  for (const { ask } of await tools.change((s) => (still(s, line) ? s.data.asks.filter((a) => a.unsent) : []))) {
     try { await line.call('ask', ask, AbortSignal.timeout(20_000)); } catch (error) {
       if (!malformed(error) && !(error instanceof ApiError && (error.code === 'bad-request' || error.code === 'conflict'))) throw error;
-      if (malformed(error)) await tools.change((s) => { s.data.trouble = 'A question could not be sent: ' + plain(error); });
+      if (malformed(error)) { trouble = 'A question could not be sent: ' + plain(error); await tools.change((s) => { s.data.trouble = trouble; }); }
     }
     await tools.change((s) => { const mine = still(s, line) && s.data.asks.find((a) => a.ask.id === ask.id); if (mine) mine.unsent = false; });
   }
+  return trouble;
 }
 
-async function checkIn(tools: Tools, line: Line, waitSeconds: number): Promise<void> {
+async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: string | null = null): Promise<void> {
   const said = await tools.change(({ data, broken }) => ({
     waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200),
   }));
@@ -124,11 +132,13 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number): Promise<v
       const ahead = data.clock ? timeOf({ ...reading, offsetMs: data.clock.offsetMs }) - serverNow : 0;
       data.clock = heard(reading, serverNow);
       if (ahead > 0) claimsBack(data, ahead, serverNow);
-      data.notes = notAfter(data.notes, serverNow);
-      data.unsent = notAfter(data.unsent, serverNow);
+      // Together: laid back apart, a note and an unsent minute land on the same one, and home counts it once.
+      const laid = notAfter([...data.notes, ...data.unsent], serverNow);
+      data.notes = laid.filter((m) => 'ms' in m);
+      data.unsent = laid.filter((m) => 'seconds' in m);
     }
     const answered = new Set(said.done.map((d) => d.id));
-    data.trouble = null; // the next look says it again if it is still so
+    data.trouble = trouble; // what this talk itself had to say. The next look says its own again if it is still so
     data.toAnswer = data.toAnswer.filter((d) => !answered.has(d.id));
     takeOrders(s, reply.orders, iso(serverNow));
     take(data, reply.used, serverNow);
@@ -139,7 +149,7 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number): Promise<v
       asked.answer = answer;
       addNews(data, 'ask-' + answer.askId, serverNow, `${answer.by} said ${answer.says === 'yes' ? 'yes' : 'not this time'}.` + (answer.note ? ' ' + answer.note : ''));
     }
-    return reply.rulesVersion > said.rulesVersion && reply.rulesVersion !== data.refusedVersion;
+    return reply.rulesVersion > said.rulesVersion && !(reply.rulesVersion === data.refusedVersion && data.refusedBy === ourVersion());
   });
   if (wanted) await fetchRules(tools, line, reply.rulesVersion);
 }
@@ -187,6 +197,7 @@ async function fetchRules(tools: Tools, line: Line, version: number): Promise<vo
     if (!still(s, line)) return;
     s.data.rulesRefused = wrong?.slice(0, 300) ?? null;
     s.data.refusedVersion = wrong === null ? 0 : version;
+    s.data.refusedBy = wrong === null ? '' : ourVersion();
     if (wrong === null && reply) s.believe(reply.rules);
   });
 }

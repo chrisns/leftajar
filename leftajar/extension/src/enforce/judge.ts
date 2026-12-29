@@ -20,6 +20,9 @@ export type Judge = {
 /** Kindest first. Between two readings of one address the last wins. */
 const strictness = (v: Judged): number => ['help', 'ours', 'school', 'neutral', 'either', 'play', 'just-play', 'ask', 'closed'].indexOf(v.site) + (v.shut ? 100 : 0);
 
+/** A play page is claimed alone. What was said of another page does not speak for it, and is not kept alive by it. */
+const speaksFor = (claim: Claimed, site: Verdict['site']): boolean => site !== 'play' || claim.page !== null;
+
 /** Everything about one moment. Make a new one at each look. */
 export function judgeAt(state: State, now: number, decide: Decide): Judge {
   const { data } = state;
@@ -42,7 +45,7 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
     const claim = pressed ? claimOn(url) : null;
     const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim?.claim ?? null };
     const verdict = decide(question);
-    return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim };
+    return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
   }
   return {
     rules, broken: state.broken, sites,

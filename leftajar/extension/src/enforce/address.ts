@@ -48,8 +48,12 @@ export const elsewhere = 'https://unlisted.invalid/';
  * a site on no list, and no less than what is framed in it. A saved worksheet or picture can hold no game. null: Chrome's or our own.
  */
 export function madeElsewhere(url: string, ours: string): string | null {
-  if (/^file:.*\.(x?html?|xht|svg|mht(ml)?|xml)([?#].*)?$/i.test(url)) return elsewhere;
-  return /^chrome-extension:/.test(url) && !url.startsWith(ours) ? elsewhere : null;
+  const made = url.replace(/^blob:/, '');
+  if (made.startsWith('chrome-extension:')) return made.startsWith(ours) ? null : elsewhere;
+  // Chrome opens "karts.htm%6C" as karts.html, and leaves the code in the address.
+  const name = url.replace(/[?#].*$/, '').replace(/%([2-7][0-9a-f])/gi, (_, code: string) => String.fromCharCode(parseInt(code, 16)));
+  // The endings Chrome's own list opens as HTML, XML, SVG or a saved web page. With no ending, it does not look for HTML.
+  return /^file:.*\.([esx]?html?|xht|svgz?|mht(ml)?|eml|xml|rss|xsl|xslt|xbl)$/i.test(name) ? elsewhere : null;
 }
 
 /** Homework, search and sign-in, by the lists alone. What we fall back on when the rules cannot be used: it asks nobody and has no clock. */
