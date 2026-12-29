@@ -284,7 +284,7 @@ await check('W a page that kept no name, and one\'s own answer changed', () => h
 await check('X given back with five minutes to go', () => home('2026-12-22T19:55:00Z', (d) => { d.days.holiday.funMinutes = 10; }), async (h) => {
   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z')); await h.plays('2026-12-22T16:00:00Z', 10);
   const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'School', exact: true }).click();
-  const t = (await sheet(p).locator('footer').innerText()).replace(/\n+/g, ' | '); say(t); assert.match(t, /fits|shuts/i, 'only 5 of the 10 can be used');
+  const t = (await sheet(p).locator('footer').innerText()).replace(/\n+/g, ' | '); say(t); assert.match(t, /give 10 back: (5 today, 5|4 today, 6) tomorrow/, 'only whole minutes before fun shuts are for today, and the clock runs on');
 });
 await check('Y the Join button stays where it is while the time left is still on its way', () => home(eve), async (h) => {
   const p = await h.open('Alex');
