@@ -128,6 +128,16 @@ test('a picture counts as looked at once a parent opens it, not when a page fetc
   db.close();
 });
 
+test('a picture that a parent keeps past its days can be marked as looked at then, and others cannot', async () => {
+  const { alex, blue, clock } = await ready();
+  for (const [i, id] of [[1, 'kept'], [30, 'gone']] as const) await blue.call('sendMinute', pictured(start - i * minute, 'https://docs.example/castles', 'Castles', id));
+  await alex.call('keepPicture', { keepId: 'keep-1', pictureId: 'kept', note: 'To talk about', reviewOn: null });
+  clock.now = start + 8 * day;
+  await alex.call('openedPicture', { pictureId: 'kept' });
+  await expect(alex.call('openedPicture', { pictureId: 'gone' })).rejects.toEqual(failsAs('not-found'));
+  expect((await alex.call('notes', { childId: 'juniper', localDate: '2026-12-08' })).opened).toEqual(['kept']);
+});
+
 test('after seven days all that was said and counted is hidden at once, then off the disk', async () => {
   const { alex, blue, clock, dataDir, family } = await ready();
   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));

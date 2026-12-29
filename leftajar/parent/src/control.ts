@@ -189,7 +189,7 @@ export function createControl(options: ControlOptions) {
     opened(pictureIds: string[]): void {
       if (state === 'old') return;
       const [first] = pictureIds.filter((id) => !openedHere.has(id));
-      if (first === undefined || pictureIds.some((id) => openedHere.has(id))) return;
+      if (first === undefined || pictureIds.some((id) => openedHere.has(id) || [...notes.values()].some((n) => n.opened?.includes(id)))) return;
       openedHere.add(first);
       // Not at every step along a day: the whole page is drawn again.
       clearTimeout(marking);
