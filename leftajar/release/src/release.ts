@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import type { KeyObject } from 'node:crypto';
 import { manifestUpdateUrl, problemsIn, readManifest, withManifest } from './check-package.ts';
 import { signCrx } from './crx.ts';
-import { showChanges } from './changes.ts';
+import { showChanges, type Agree } from './changes.ts';
 import { extensionIdOf } from './key.ts';
 import { NotStaged, Records, highest, pathOf, type History, type Past, type Settings } from './records.ts';
 import { openCrx } from './verify.ts';
@@ -30,7 +30,7 @@ export type Person = {
   /** Opens the signing key. */
   unlock: () => Promise<KeyObject>;
   /** Shown what changed since the last release. Only a yes goes on. */
-  agree: (what: string) => Promise<boolean>;
+  agree: Agree;
 };
 
 type Bench = { records: Records; settings: Settings; history: History; names: string[] };

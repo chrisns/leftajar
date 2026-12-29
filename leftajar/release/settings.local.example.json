@@ -1,3 +1,4 @@
 {
-  "baseAddress": "https://leftajar.example.com"
+  "baseAddress": "https://leftajar.example.com",
+  "passphraseFrom": "op://Vault name/Item name/password"
 }
