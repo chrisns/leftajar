@@ -331,7 +331,10 @@ test('a database from before that is brought up to date, with everything in it',
   await close();
   const path = join(dataDir, 'leftajar.sqlite');
   const old = openDatabase(path);
-  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; ALTER TABLE laptops DROP COLUMN watches_calls; DROP TABLE calls; DROP TABLE tells; DROP TABLE call_rules; DROP TABLE kept_days; DROP TABLE keeps; DROP TABLE locked_pictures; DROP TABLE locks; PRAGMA user_version = 1');
+  const first = ['key_check', 'laptops', 'codes', 'minutes', 'pictures', 'gaps', 'sessions', 'record'];
+  old.exec('PRAGMA foreign_keys = OFF');
+  for (const { name } of all<{ name: string }>(old, "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite%'")) if (!first.includes(name)) old.exec('DROP TABLE ' + name);
+  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; ALTER TABLE laptops DROP COLUMN watches_calls; PRAGMA user_version = 1');
   old.close();
   const db = openDatabase(path);
   expect(all(db, 'SELECT id, name, chrome, chrome_since FROM laptops')).toEqual([{ id: child.deviceId, name: 'Blue laptop', chrome: null, chrome_since: null }]);

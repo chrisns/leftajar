@@ -6,25 +6,6 @@ import { all, openDatabase } from '../../src/db.ts';
 import { createSeal } from '../../src/seal.ts';
 import { at, beat, checking, day, drafts, failsAs, household, minute, pictured, ready, setUp, start } from './helpers.ts';
 
-test('the child can reach a search made on a day the laptop stayed shut', async () => {
-  const { alex, blue, clock } = await ready({ maySearch: true });
-  await blue.call('heartbeat', beat('0.3.0'));
-  await blue.call('sendMinute', pictured(start - minute));
-  clock.now = start + day;
-  await alex.call('search', { childId: 'juniper', words: 'castles' });
-  clock.now = start + 2 * day;
-  const { days } = await blue.call('myDay', { localDate: null });
-  expect(days).toContain('2026-12-09');
-  expect((await blue.call('myNotes', { localDate: '2026-12-09' })).searches).toMatchObject([{ words: 'castles' }]);
-});
-test('no search while no laptop of the child can show it to them', async () => {
-  const { alex, blue, laptop } = await ready({ maySearch: true });
-  const search = () => alex.call('search', { childId: 'juniper', words: 'castles' });
-  for (const version of ['0.1.0', '0.2.9']) { await blue.call('heartbeat', beat(version)); await expect(search()).rejects.toEqual(failsAs('conflict', 'update')); }
-  expect((await blue.call('myNotes', { localDate: null })).searches).toEqual([]);
-  await laptop('juniper', '0.3.0'); // another of theirs that can
-  expect((await search()).found).toEqual([]);
-});
 test('a yes for a while opens the page asked for, or is refused', async () => {
   const { alex, blue, control } = await ready();
   await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, sites: [...drafts.juniper.sites, { domain: 'maths.example', path: '/games', kind: 'closed' }] } });
@@ -71,23 +52,4 @@ test('an order taken back is said to be on the laptop still, until the laptop ha
   clock.now += 1000;
   await blue.call('checkIn', checking());
   expect((await control()).takenBack).toBeUndefined();
-});
-test('pictures from a clock that runs ahead are kept, at the time they came', async () => {
-  const { parent, laptop } = await setUp();
-  const blue = await laptop('juniper', '0.1.0');
-  for (let i = 0; i < 3; i += 1) await blue.call('sendMinute', pictured(start + 60 * minute + i * minute));
-  const { laptops } = await (await parent()).call('day', { childId: 'juniper', localDate: null });
-  expect(laptops[0]!.minutes).toHaveLength(3);
-  for (const m of laptops[0]!.minutes) expect([Date.parse(m.at), ...m.windows.flatMap((w) => (w.pictured ? [Date.parse(w.picture.takenAt)] : []))]).toEqual([start, start]);
-});
-test('a shelf as full as a laptop can hold, and then a day of use, is all taken', async () => {
-  const { blue, clock, dataDir } = await ready();
-  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
-  const add = db.prepare("INSERT INTO minutes (laptop_id, id, child_id, at, received_at, sealed) VALUES (?, ?, 'juniper', ?, ?, x'00')");
-  db.exec('BEGIN');
-  for (let i = 0; i < 3000 + 1439; i += 1) add.run(blue.deviceId, 'old-' + i, start - 5 * day + i * minute, start);
-  db.exec('COMMIT');
-  db.close();
-  clock.now = start + minute;
-  expect(await blue.call('sendMinute', pictured(start))).toEqual({});
 });

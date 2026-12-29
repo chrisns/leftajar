@@ -7,7 +7,7 @@ const root = new URL('../../', import.meta.url).pathname;
 // A Mac left alone would sleep, and a sleeping one pictures nothing. This ends when we do.
 if (process.platform === 'darwin' && process.argv[2] !== '--list') spawn('caffeinate', ['-di', '-w', String(process.pid)], { stdio: 'ignore' }).unref();
 /** One at a time: some of them write server/dist, parent/dist or parent/shots. prove.ts goes first because it must end before midnight. */
-const known = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts --part clock', 'extension/scripts/browser.ts --part pages', 'extension/scripts/known-page.ts', 'proof/scripts/fresh-install.ts'];
+const known = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts --part clock', 'extension/scripts/browser.ts --part pages', 'extension/scripts/known-page.ts', 'extension/scripts/enforce-browser.ts', 'extension/scripts/mended-browser.ts', 'parent/test/control-browser.ts', 'parent/test/mended-browser.ts', 'proof/scripts/fresh-install.ts'];
 
 if (process.argv[2] === '--list') { console.log(known.join('\n')); process.exit(); }
 const wanted = process.argv.slice(2);

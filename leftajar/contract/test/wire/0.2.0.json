@@ -1,4 +1,5 @@
 {
+  "shape": "40a13d69a11c3001",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -10,7 +11,9 @@
       "sentAt": "2026-12-08T17:00:00Z",
       "version": "0.2.0",
       "waiting": 3,
-      "picturesFailing": false
+      "picturesFailing": false,
+      "chrome": "160",
+      "watchesCalls": true
     },
     "sendMinute": {
       "id": "minute-1",
@@ -21,6 +24,12 @@
           "top": 0,
           "width": 1366,
           "height": 768
+        },
+        {
+          "left": -1920,
+          "top": -312,
+          "width": 1920,
+          "height": 1080
         }
       ],
       "windows": [
@@ -61,6 +70,31 @@
               "height": 768
             },
             "front": false
+          }
+        },
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 3,
+            "area": {
+              "left": -1920,
+              "top": -312,
+              "width": 1920,
+              "height": 1080
+            },
+            "front": false
+          },
+          "page": {
+            "url": "https://untitled.example/",
+            "title": ""
+          },
+          "picture": {
+            "id": "picture-2",
+            "takenAt": "2026-12-08T17:00:02Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
           }
         }
       ],
@@ -219,6 +253,20 @@
     },
     "myNotes": {
       "localDate": null
+    },
+    "sendCalls": {
+      "calls": [
+        {
+          "id": "call-1",
+          "service": "meet",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z"
+        }
+      ]
+    },
+    "tell": {
+      "id": "tell-1",
+      "at": "2026-12-08T17:21:00Z"
     }
   },
   "serverReplies": {
@@ -226,12 +274,27 @@
       "deviceId": "laptop-1",
       "token": "ttttttttttttttttttttttttttttttttttttttttttt",
       "childName": "Juniper",
-      "keptDays": 7
+      "keptDays": 7,
+      "childId": "child-1",
+      "serverTime": "2026-12-08T17:00:00Z",
+      "timeZone": "Europe/London"
     },
     "heartbeat": {
       "serverTime": "2026-12-08T17:00:00Z",
-      "newestVersion": "0.2.1",
-      "keptDays": 7
+      "newestVersion": "0.2.0",
+      "keptDays": 7,
+      "timeZone": "Europe/London",
+      "callRules": {
+        "allowed": [
+          "meet",
+          "zoom"
+        ],
+        "weekdays": {
+          "from": "16:00",
+          "to": "18:00"
+        },
+        "weekend": "any"
+      }
     },
     "sendMinute": {},
     "sendGaps": {},
@@ -259,6 +322,12 @@
                   "top": 0,
                   "width": 1366,
                   "height": 768
+                },
+                {
+                  "left": -1920,
+                  "top": -312,
+                  "width": 1920,
+                  "height": 1080
                 }
               ],
               "windows": [
@@ -298,6 +367,29 @@
                     },
                     "front": false
                   }
+                },
+                {
+                  "pictured": true,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 3,
+                    "area": {
+                      "left": -1920,
+                      "top": -312,
+                      "width": 1920,
+                      "height": 1080
+                    },
+                    "front": false
+                  },
+                  "page": {
+                    "url": "https://untitled.example/",
+                    "title": ""
+                  },
+                  "picture": {
+                    "id": "picture-2",
+                    "takenAt": "2026-12-08T17:00:02Z",
+                    "hasSmall": true
+                  }
                 }
               ],
               "otherAppInFront": false
@@ -315,6 +407,52 @@
               "reason": "not-pictured"
             }
           ]
+        }
+      ],
+      "kept": [
+        {
+          "keepId": "keep-1",
+          "by": "Alex",
+          "keptAt": "2026-12-08T18:00:00Z",
+          "note": "Unkind words. School told.",
+          "extendedBy": null,
+          "letGoBy": null,
+          "from": "2026-12-08T16:50:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "pictures": 16,
+          "reviewOn": "2026-12-22",
+          "goesOn": "2026-12-29"
+        }
+      ],
+      "putAway": true,
+      "callRules": {
+        "allowed": [
+          "meet",
+          "zoom"
+        ],
+        "weekdays": {
+          "from": "16:00",
+          "to": "18:00"
+        },
+        "weekend": "any"
+      },
+      "calls": [
+        {
+          "callId": "call-1",
+          "service": "Google Meet",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "seen": {
+            "by": "Alex",
+            "at": "2026-12-08T18:00:00Z"
+          }
+        }
+      ],
+      "tells": [
+        {
+          "tellId": "tell-1",
+          "at": "2026-12-08T17:21:00Z",
+          "seen": null
         }
       ]
     },
@@ -731,6 +869,8 @@
           "volcanoes"
         ]
       }
-    }
+    },
+    "sendCalls": {},
+    "tell": {}
   }
 }

@@ -45,7 +45,8 @@ test('a full 0.1 database opens as 0.2 with every row as it was, and everybody c
   expect(tables.map((t) => rows[t]!.length > 0)).toEqual(tables.map(() => true));
   expect([rows['minutes']!.length, rows['pictures']!.length, rows['laptops']!.length]).toEqual([302, 302, 4]);
   openDatabase(join(old.dataDir, 'leftajar.sqlite')).close();
-  expect(dump(old.dataDir)).toEqual(rows);
+  // The calls step only adds a column, which says that no laptop of before watches for them.
+  expect(dump(old.dataDir)).toEqual({ ...rows, laptops: rows['laptops']!.map((l) => ({ ...(l as object), watches_calls: 0 })) });
 
   const now = await setUp({ dataDir: old.dataDir, key: old.key, at: old.at });
   const db = openDatabase(join(old.dataDir, 'leftajar.sqlite'));
@@ -54,7 +55,9 @@ test('a full 0.1 database opens as 0.2 with every row as it was, and everybody c
   // Both ways of opening it must promise the same.
   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
   db.close();
-  expect(await old.seen(now)).toEqual(old.before); // The same cookie and token, and the same laptops, days, pictures and gaps.
+  // An older server says nothing of calls. This one says there have been none.
+  const plain = (seen: unknown): unknown => JSON.parse(JSON.stringify(seen), (_, v: unknown) => { if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k, none] of [['calls', '[]'], ['tells', '[]'], ['callRules', 'null'], ['watchesCalls', 'false']] as const) if (JSON.stringify((v as Record<string, unknown>)[k]) === none) delete (v as Record<string, unknown>)[k]; return v; });
+  expect(plain(await old.seen(now))).toEqual(old.before); // The same cookie and token, and the same laptops, days, pictures and gaps.
   for (const id of ['held-1', 'held-299', 'two-days-ago', 'before-handing-on']) {
     const reply = await now.withCookie(old.alex.cookie).get(picturePath(id, 'full'));
     expect(Buffer.from(await reply.arrayBuffer()).equals(pixels('PIXELWORDS ')), id).toBe(true);
@@ -96,17 +99,19 @@ test('old pictures still go on their day after the change, and take their words 
   db.close();
 });
 
-test('if the change fails half way nothing has changed, and 0.1 can still open it', async () => {
+test('if the change fails half way nothing of it is there, and it can be tried again', async () => {
   const path = join(temporary(), 'leftajar.sqlite');
   openOldDatabase(path).close();
   const spoilt = new DatabaseSync(path);
   spoilt.exec('CREATE TABLE family_words (x INTEGER)'); // The last table our step makes.
   spoilt.close();
   expect(() => openDatabase(path)).toThrow('family_words');
-  const db = openOldDatabase(path);
+  const db = new DatabaseSync(path);
   expect(all<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table'").map((t) => t.name)).not.toContain('rules');
-  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 4 });
+  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 5 }); // the step before, which was whole
+  db.exec('DROP TABLE family_words');
   db.close();
+  openDatabase(path).close();
 });
 
 test('there is no way back: 0.1 refuses a changed database, and so do we one from the future', () => {

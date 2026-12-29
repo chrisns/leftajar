@@ -135,7 +135,7 @@ export const readSaved = async (): Promise<Saved> => Saved.parse(migrate(await c
 /** Forgotten when the browser closes or the extension restarts, but not when only the worker stops. */
 export type Session = {
   /** When the last minute began, and whether it ended. null after joining as another child. */
-  minute: { at: number; ended: boolean } | null;
+  minute: { at: number; ended: boolean; id?: string } | null;
   /** When Chrome last called us for anything, and the times it did not for so long that the laptop was asleep. */
   sign: number;
   slept: Span[];

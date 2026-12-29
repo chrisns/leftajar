@@ -249,9 +249,12 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     await shelveGaps(worker);
     // Only within one run of the browser. After a restart we do not know, and say nothing: the server shows 'no-word'.
     const [lost, slept] = [await recall('timerLost'), await recall('slept') ?? []];
-    await remember({ minute: { at, ended: false }, timerLost: false, slept: [] });
+    const id = newId();
+    await remember({ minute: { at, ended: false, id }, timerLost: false, slept: [] });
     let from = before ? before.at + minuteMs : at;
-    if (before && !before.ended) {
+    // Stopped between saving the picture and saying so: nothing failed.
+    const saved = before?.id !== undefined && !before.ended && (await within(deps.shelf.newest(deviceId, 1), 5000).catch(() => []))[0]?.id === before.id;
+    if (before && !before.ended && !saved) {
       // The lid shut halfway, or it was our own fault.
       if (slept.some((s) => s.from < from && s.to > from)) from = before.at;
       else {
@@ -266,7 +269,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     let reason: GapReason | 'asleep' | null = null;
     let ordinary: Outcome['ordinary'] = 'none';
     try {
-      const outcome = await takeMinute(newId(), { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), showSign: (tabId, off) => showSign(tabId, off, state) });
+      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), showSign: (tabId, off) => showSign(tabId, off, state) });
       if (!current()) return;
       ordinary = outcome.ordinary;
       if ('gap' in outcome) reason = outcome.gap;
