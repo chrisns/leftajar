@@ -11,9 +11,13 @@ These are the words on the laptop, before it joins and under the child’s pictu
 
 @@shots setup
 
+## Video calls
+
+Google Meet, Teams and Zoom calls are pictured once a minute, like any other page. There is no sound, and Leftajar never turns on the camera. The pictures show everybody on the call, so tell the others before the first one.
+
 ## Pages that are left out
 
-Help sites, banks, sign-in and password pages, Google Meet and Teams are never pictured. Nor are new tabs, blank tabs, pages still loading, and most searches that name a help service. In every case the parent sees the same two words, “Not pictured”. The laptop does not record which page it was, in a message, a note or a log.
+Help sites, banks, sign-in and password pages are never pictured. Nor are new tabs, blank tabs, pages still loading, and most searches that name a help service. In every case the parent sees the same two words, “Not pictured”. The laptop does not record which page it was, in a message, a note or a log.
 
 @@shots struck
 

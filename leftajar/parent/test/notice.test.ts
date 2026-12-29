@@ -19,11 +19,11 @@ test('the list holds what a child must be told, and nothing untrue', () => {
   const told = notice(7).join(' ');
   for (const must of [
     /once a minute/, /homework too/, /[Hh]iding our sign does not stop it/, /your friends type/, /your searches/, /name and address/,
-    /So can you: click the Leftajar sign/, /camera or the microphone/, /Meet and Teams calls/, /Zoom calls are in the pictures too/, /Other calls may be pictured, faces too/,
+    /So can you: click the Leftajar sign/, /camera or the microphone/, /Meet, Teams and Zoom calls are in the pictures too/, /Other calls may be pictured, faces too/,
     /help pages like Childline/, /Other help pages might be pictured/, /banks/, /password/, /Nobody is told which page/, /kept for 7 days/,
     /keep some for longer/, /Pictures miss a lot/, /most searches naming a help service/, /AI chats are pictured/, /tell a grown-up/,
   ]) expect(told).toMatch(must);
-  for (const never of ['does not look at you', 'all of them', 'blocked', 'monitor', 'flagged', 'screenshot', 'caught', 'secret', 'keep you safe', 'Help pages never shut', 'leaves out a search for']) {
+  for (const never of ['does not look at you', 'all of them', 'blocked', 'monitor', 'flagged', 'screenshot', 'caught', 'secret', 'keep you safe', 'Help pages never shut', 'leaves out a search for', 'leaves out Meet']) {
     expect(told.toLowerCase()).not.toContain(never.toLowerCase());
   }
 });
@@ -34,5 +34,5 @@ test('the guide has a grown-up say what an open laptop shows, and keep out of th
   const guide = read('../../INSTALL.md').replaceAll('**', '');
   expect(guide).toContain('We will not show your pictures to any other child. Lock your laptop, or they can look.');
   expect(guide).toContain('Never use a child\'s account for your own things. Your mail would be in their pictures, and they can see them.');
-  expect(guide).not.toContain('This version still leaves Zoom out');
+  expect(guide).toContain('Google Meet, Teams and Zoom are pictured');
 });

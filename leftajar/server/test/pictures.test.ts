@@ -190,16 +190,18 @@ test('a copy of a help site, shown by a translator, an archive or a phone cache,
   expect(pictureFiles(dataDir)).toHaveLength(2);
 });
 
-test('a video call is refused by the server too, and the homework beside it is kept', async () => {
+test('a bank is refused by the server too, and the homework and the video call beside it are kept', async () => {
   const { laptop, dataDir, clock } = await setUp();
   const child = await laptop();
-  await child.call('sendMinute', minuteAt(start, [shown('https://meet.google.com/abc-defg-hij', 'Call with Sam', 'CALLPAGE ', 1), shown('https://castles.example/', 'Castles', 'x ', 2)]));
+  await child.call('sendMinute', minuteAt(start, [
+    shown('https://www.barclays.co.uk/', 'Money with Sam', 'BANKPAGE ', 1), shown('https://castles.example/', 'Castles', 'x ', 2), shown('https://meet.google.com/abc-defg-hij', 'Maths lesson', 'y ', 3),
+  ]));
   clock.now += minute;
   const [seen] = (await child.call('myDay', { localDate: null })).laptops;
-  expect(seen!.minutes.map((m) => m.windows.map((w) => w.pictured))).toEqual([[false, true]]);
-  expect(JSON.stringify(seen)).not.toMatch(/meet\.google|Call with Sam/);
-  expect(pictureFiles(dataDir)).toHaveLength(2);
-  for (const told of ['meet.google', 'Call with Sam']) expect(everything(dataDir).includes(told), told).toBe(false);
+  expect(seen!.minutes.map((m) => m.windows.map((w) => w.pictured))).toEqual([[false, true, true]]);
+  expect(JSON.stringify(seen)).not.toMatch(/barclays|Money with Sam/);
+  expect(pictureFiles(dataDir)).toHaveLength(4);
+  for (const told of ['barclays', 'Money with Sam']) expect(everything(dataDir).includes(told), told).toBe(false);
 });
 
 test('nothing readable is on the disk, and a file moved into another place does not open', async () => {

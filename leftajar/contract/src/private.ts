@@ -31,11 +31,6 @@ const signInSites = [
   '1password.com', '1password.eu', 'account.apple.com', 'accounts.google.com', 'appleid.apple.com', 'bitwarden.com', 'idmsa.apple.com',
   'login.live.com', 'login.microsoft.com', 'login.microsoftonline.com', 'myaccount.google.com', 'passwords.google.com', 'yoti.com',
 ];
-/**
- * A call shows other people's children in their homes. Zoom is pictured all the same: it is often used
- * for lessons. The page's own address only: a document may carry a hidden call frame.
- */
-const callSites = ['meet.google.com', 'teams.cloud.microsoft', 'teams.live.com', 'teams.microsoft.com'];
 /** Whole parts of a path, or of a "#/path". Catches the first step of a sign-in, before there is a password box to find. */
 const signInPath = /\/(wp-login|log[-_]?in|log[-_]?on|sign[-_]?in|sign[-_]?on|sign[-_]?up|register|passwords?|(reset|forgot|forgotten)[-_]password)(\.\w{2,5})?(\/|$)/i;
 /** login.school.example, and others whose first name says what they are for. */
@@ -152,7 +147,7 @@ export function mayPicture(url: string, frames: readonly string[]): boolean {
     const address = readAddress(u);
     if (address.kind !== 'web') return true; // a copy of nothing we can read
     const hash = /^#!?(\/[^?]*)/.exec(new URL(u.replace(/^blob:/, '')).hash)?.[1] ?? '';
-    return !isOnSite(u, moneySites) && !isOnSite(u, signInSites) && !isOnSite(u, callSites)
+    return !isOnSite(u, moneySites) && !isOnSite(u, signInSites)
       && !signInPath.test(address.path) && !signInPath.test(hash) && !signInHost.test(address.host);
   });
 }

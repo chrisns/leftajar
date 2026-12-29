@@ -63,7 +63,7 @@ A parent may overturn any row. The linked page has the reasons and many smaller 
 | | Full width JPEG, quality 60. Never drop a picture because it looks like the last | [8](8.md) |
 | | 7 days, then deleted. No backup. **Ask** | [8](8.md) |
 | | No button to remove one picture. "Keep this" and "Lock this away" designed, not built. **Ask** | [8](8.md) |
-| | Leave out Meet, Teams and Zoom. Already in the joined 0.1. **Ask** | [19](19.md) |
+| | Picture Meet, Teams and Zoom calls. A parent decided this on 29 December 2026, against the advice in the page linked here | [19](19.md) |
 | **Gaps** | Never say why a page was not pictured. No alarm, count or colour for it | [7](7.md) |
 | **Server** | Two small programs, one database file, one local disk. No spare. Tell parents after 12 hours of silence | 9 (not published), 10 (not published) |
 | | No open port. No pictures or sign-in through a web tunnel | 10 (not published) |

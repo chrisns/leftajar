@@ -43,17 +43,14 @@ test('help sites under newer names, and the places they send a child', () => {
   expect(mayPicture('https://school.example/', ['https://age.yoti.com/'])).toBe(true); // an age check inside an ordinary page
   for (const url of ['https://callhandling.co.uk/', 'https://school.tfaforms.net/1', 'https://notsolunaapp.com/', 'https://nottalkgrief.org/', 'https://notiwf.org.uk/']) expect(mayPicture(url, []), url).toBe(true);
 });
-test('a Zoom call is pictured', () => {
-  for (const url of ['https://us02web.zoom.us/wc/123/join', 'https://app.zoom.us/wc/123/start', 'https://zoom.us/test']) expect(mayPicture(url, []), url).toBe(true);
-  for (const url of ['https://zoom.us/signin', 'https://us02web.zoom.us/signup']) expect(mayPicture(url, []), url).toBe(false);
-});
-test('a Meet or Teams call is left out, but not a document with a call hidden in it', () => {
+test('a Meet, Teams or Zoom call is pictured, but not its sign-in page', () => {
   for (const url of [
-    'https://meet.google.com/abc-defg-hij', 'https://teams.microsoft.com/v2/', 'https://teams.cloud.microsoft/', 'https://teams.live.com/meet/1',
-  ]) {
-    expect(mayPicture(url, []), url).toBe(false);
-    expect(describePage(url, 'A call', []), url).toBeNull();
-  }
+    'https://us02web.zoom.us/wc/123/join', 'https://app.zoom.us/wc/123/start', 'https://zoom.us/test', 'https://meet.google.com/abc-defg-hij',
+    'https://teams.microsoft.com/v2/', 'https://teams.cloud.microsoft/', 'https://teams.live.com/meet/1',
+  ]) expect(mayPicture(url, []), url).toBe(true);
+  for (const url of ['https://zoom.us/signin', 'https://us02web.zoom.us/signup', 'https://login.microsoftonline.com/common', 'https://accounts.google.com/v3/signin']) expect(mayPicture(url, []), url).toBe(false);
+});
+test('a call in a frame, and addresses that only look like a call, change nothing', () => {
   expect(mayPicture('https://docs.google.com/document/d/castles/edit', ['https://meet.google.com/abc-defg-hij'])).toBe(true);
   for (const url of ['https://notzoom.us/', 'https://zoom.us.example/', 'https://www.microsoft.com/', 'https://classroom.google.com/']) expect(mayPicture(url, []), url).toBe(true);
 });

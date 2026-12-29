@@ -559,7 +559,7 @@ it('never raises that alarm for a page it leaves out, whether or not Chrome lets
     for (const [url, page, title, pendingUrl] of [
       [help, {}], ['https://school.example/', { frames: [help] }], ['chrome://newtab/', {}], ['https://www.barclays.co.uk/', {}], ['https://accounts.google.com/v3/signin', {}],
       ['https://home.example/', {}], ['https://www.google.com/search?q=xyz', {}, 'childline - Google Search'], [homework, {}, 'A page', help],
-      ['https://meet.google.com/abc-defg-hij', {}], ['https://www.iwf.org.uk/', {}], ['https://www.bing.com/search?q=childline', {}],
+      ['https://www.iwf.org.uk/', {}], ['https://www.bing.com/search?q=childline', {}],
     ] as [string, object, string?, string?][]) {
       const l = await new Laptop().joined();
       Object.assign(l.chrome.open(url, { ...page, canLook }), { title: title ?? 'A page', ...(pendingUrl && { pendingUrl }) });

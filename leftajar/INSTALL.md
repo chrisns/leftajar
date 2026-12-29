@@ -416,8 +416,8 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 4. **Keep a copy of homework somewhere else.** Make one School folder for each child, shared with a parent. Each half term the parent downloads it and keeps it outside this Google organisation. Sharing alone is not a copy: if the child's account is deleted, expect a shared file to go too.
 5. **Moving a child to another unit?** Set up the new unit first, with the Leftajar row and its address. Then move the account, and check `chrome://policy` on the laptop the same day. In a unit without the row, Chrome removes Leftajar and any pictures not yet sent.
 6. **Keep the child's old account and its Family Link settings ready for good.** They are the way back, the same evening.
-7. **Tell the people who will be in the pictures.** Tell the parents of friends who share documents with your child: that the laptop takes a picture of the screen each minute, that only your family sees them, when they are deleted, and that what they type in a shared document may be in one. If someone says no, move that chat elsewhere. Ask the school: "We take a picture of our child's screen each minute at home. Only we see them, and they are deleted after a few days. Is that all right on school pages, and in live lessons?"
-8. **Know what happens to video calls.** Google Meet and Teams pages are left out. A call inside another page, or on another service, may still be pictured. **Zoom is pictured**, because it is often used for lessons. If it is used for lessons or clubs, tell the child and whoever runs them first. A real Zoom call on a Chromebook is **unproven**: its video may not show.
+7. **Tell the people who will be in the pictures.** Tell the parents of friends who share documents with your child: that the laptop takes a picture of the screen each minute, that only your family sees them, when they are deleted, and that what they type in a shared document, or their face on a video call, may be in one. If someone says no, move that chat or call to another device. Ask the school: "We take a picture of our child's screen each minute at home. Only we see them, and they are deleted after a few days. Is that all right on school pages, and in live lessons?"
+8. **Know what happens to video calls.** **Google Meet, Teams and Zoom are pictured**, once a minute like any other page, with no sound. So may a call on any other service be. The pictures show everybody on the call, in their homes, and most of them will be other people's children. Tell your child, and whoever runs the lesson or club, before the first call. A real call on a Chromebook is **unproven**: its video may not show.
 
 ## What to tell the children, and what to know yourselves
 
@@ -785,7 +785,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
 - Signing out and in to get an update that Chrome has put off.
 - The licensing steps and the **Override**.
-- Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. When Zoom is pictured, its video may still not show.
+- Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. When a Meet, Teams or Zoom call is pictured, its video may still not show.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.
 - Turning Chat, Gemini and the extra Google services off, and what that does to an ordinary day.

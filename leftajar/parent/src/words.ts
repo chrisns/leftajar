@@ -9,7 +9,7 @@ export type Words = { short: string; long: string };
 export function gapWords(reason: ShownGap['reason']): Words {
   switch (reason) {
     case 'not-in-use': return { short: 'Not in use', long: 'The laptop was shut, locked or left alone.' };
-    case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks, Meet and Teams calls and help sites. A page still opening is missed too. Nobody is told which it was.' };
+    case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks and help sites. A page still opening is missed too. Nobody is told which it was.' };
     case 'other-app': return { short: 'Outside Chrome', long: 'No Chrome window was in use. It may have been the launcher, the view of all open windows, an empty desk or an Android app. We cannot picture those.' };
     case 'failed': return { short: 'Did not work', long: 'The picture did not work. That is a fault of ours.' };
     case 'no-room': return { short: 'Picture lost', long: 'This picture waited too long to be sent, or the laptop had no room left to keep it.' };
@@ -31,8 +31,8 @@ export const elseInFront = 'Something else was in front';
 export const notice = (keptDays: number | null): string[] => [
   'This laptop takes a picture of your Chrome windows once a minute. It does this while you use it, homework too. Hiding our sign does not stop it.',
   'The pictures show what you and your friends type, and your searches. The page\'s name and address are kept too.',
-  'Zoom calls are in the pictures too. They show everyone, and you if your camera is on.',
-  'It never turns on the camera or the microphone. It leaves out Meet and Teams calls. Other calls may be pictured, faces too.',
+  'Meet, Teams and Zoom calls are in the pictures too. They show everyone, and you if your camera is on.',
+  'It never turns on the camera or the microphone. Other calls may be pictured, faces too.',
   'Your grown-ups can see the pictures. So can you: click the Leftajar sign.',
   'It leaves out banks, password pages, and help pages like Childline. Other help pages might be pictured. Nobody is told which page it was.',
   'It leaves out most searches naming a help service. Other searches and AI chats are pictured.',
