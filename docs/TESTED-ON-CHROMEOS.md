@@ -55,3 +55,23 @@ The two updates that went in with hands off would take up to an hour with a chil
 - Hours for calls. Only the choice of service was tried.
 - Pressing "I still need this page", and watching free minutes turn into fun time. Both pass in the browser checks on a Mac.
 - A full-screen game, and typed work under the bedtime cover.
+
+# The power cut soon after an update, 29 December 2026
+
+An earlier run that day found that cutting the power within ten minutes of an update left every file of Leftajar empty, and that it stayed broken until a newer version came. **A real Chromebook should mend itself, but that is unproven.** ChromeOS keeps new files in memory for ten minutes or more, so the files really are lost. Google's own Chrome checks the files of an extension that a policy installed, and fetches it again when they are damaged. The open Chromium on the test machine has that check switched off, so these runs switched it on by hand. These runs used the same machine and Chrome 160, Leftajar 0.2.7, a throwaway key and a pretend child. **Not a real Chromebook.**
+
+| Check | Result | Seen |
+|---|---|---|
+| Power cut 52 seconds after 0.2.7 was first heard from, file checks on | Mended itself | Damage found at sign-in: the list of what each file should hold was there, but empty. The same version was fetched and in within 2 seconds. Still joined, and heard from 40 seconds later |
+| Power cut again, file checks off | Broken | 23 of 23 files empty. Asked for updates and was offered nothing newer. No word from it |
+| The same broken laptop, file checks on, update server stopped | Waited | Chrome asked again and again, less often each time. No word from Leftajar |
+| Update server started again | Mended itself | Within 35 seconds, with nobody signing in again. Still joined, and working |
+
+From Chromium's source, not seen: the check is on by default in Google's Chrome 140, 158 and 160, though Google can change that from afar. Chrome turns a damaged extension off until it is mended. The longest wait between two tries is about 30 minutes.
+
+So the mend needs the update server, and while a damaged laptop cannot reach it, Leftajar is off: no pictures and no limits.
+
+## Not run
+
+- A power cut on a real Chromebook.
+- Chrome 158. Its source was read, not run.
