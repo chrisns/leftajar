@@ -70,6 +70,11 @@ export const RulesDraft = z.object({
   for (const day of DayType.options) for (const night of ['beforeSchool', 'other'] as const) {
     if (draft.days[day].funOpens >= draft.nights[night].funCloses) wrong(['nights', night], 'Fun closes before it opens');
   }
+  // 08:00 typed for 20:00 would shut homework all day.
+  for (const night of ['beforeSchool', 'other'] as const) {
+    const { funCloses, laptopCloses } = draft.nights[night];
+    if (laptopCloses !== null && laptopCloses < funCloses) wrong(['nights', night], 'Homework cannot shut before fun does');
+  }
 });
 export type RulesDraft = z.infer<typeof RulesDraft>;
 

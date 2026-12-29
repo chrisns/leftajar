@@ -7,10 +7,12 @@ import { decide, opensAt, stopsAt } from '../src/index.ts';
 // to 19:00, 120 at weekends and holidays from 08:00 to 20:00, and 30 of trust time. Rowan has 30, 60 and 15, and new sites must be asked for.
 const { juniper, rowan } = exampleRules;
 const strict: Rules = { ...juniper, schoolPastTrust: 'uses-fun' };
+/** Homework may not shut before fun does, so on a later night it shuts with fun. */
+const closing = (night: Rules['nights']['other'], at: string | null) => ({ ...night, laptopCloses: at !== null && at < night.funCloses ? night.funCloses : at });
 const hours = (laptopOpens: string | null, laptopCloses: string | null, base = juniper): Rules => ({
   ...base,
   days: { school: { ...base.days.school, laptopOpens }, weekend: { ...base.days.weekend, laptopOpens }, holiday: { ...base.days.holiday, laptopOpens } },
-  nights: { beforeSchool: { ...base.nights.beforeSchool, laptopCloses }, other: { ...base.nights.other, laptopCloses } },
+  nights: { beforeSchool: closing(base.nights.beforeSchool, laptopCloses), other: closing(base.nights.other, laptopCloses) },
 });
 const strictHours = hours('07:00', '19:30');
 
@@ -51,7 +53,6 @@ const rows: Row[] = [
   ['before the laptop opens', strictHours, T('06:59'), doc, 0, 'laptop-closed', null, { opens: T('07:00') }],
   ['a closing time and no opening time: closed until the day turns at 04:00', hours(null, '21:00'), T('01:00', '2026-12-09'), doc, 0, 'laptop-closed', null, { opens: T('04:00', '2026-12-09') }],
   ['an opening time and no closing time: open past midnight', hours('07:00', null), T('01:00', '2026-12-09'), doc, 0, 'open', 'school', { stops: T('04:00', '2026-12-09') }],
-  ['laptop hours that never open are a slip: homework stays', hours('09:00', '08:00'), T('12:00'), doc, 0, 'open', 'school', { stops: null }],
   ['search results are free and leave no record', juniper, T('22:00'), search, 60, 'open', null, { stops: null, buttons: [] }],
   ['search closes with the laptop (E14)', strictHours, T('19:30'), search, 60, 'laptop-closed', null],
   ['a bank is not recorded', juniper, T('17:00'), 'https://www.monzo.com/', 0, 'open', null],

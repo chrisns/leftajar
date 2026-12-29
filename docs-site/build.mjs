@@ -57,7 +57,7 @@ function gaps() {
   return '| It says | It means |\n|---|---|\n' + found.map((m) => `| **${literal(m[1])}** | ${literal(m[2])} |`).join('\n');
 }
 function helpSites() {
-  const body = /export const helpSites = \[([\s\S]*?)\] as const/.exec(read('leftajar/contract/src/private.ts'))?.[1] ?? fail('Cannot find helpSites');
+  const body = /export const helpSites = \[([\s\S]*?)\] as const/.exec(read('leftajar/contract/src/help-sites.ts'))?.[1] ?? fail('Cannot find helpSites');
   return [...body.split('// Not help sites')[0].matchAll(/^\s*('.*)$/gm)].flatMap((l) => [...l[1].split('//')[0].matchAll(/'([^']+)'/g)]).map((m) => '`' + m[1] + '`').join(', ') + '.';
 }
 

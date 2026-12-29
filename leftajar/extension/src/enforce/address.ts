@@ -24,6 +24,9 @@ export function straightened(url: string): string | null {
   return origin + '/' + parts.join('/') + search;
 }
 
+/** A youtu.be link only forwards, and is stopped before it can. No yes can name youtu.be, so it is judged, asked for and opened as the video itself. */
+export const asYouTube = (url: string): string => url.replace(/^https?:\/\/(?:www\.)?youtu\.be\/([\w-]+)\/?(?:\?|(?=#|$))/, 'https://www.youtube.com/watch?v=$1&');
+
 /** Tells one page from another where the address without its "?" cannot: two videos, two levels. It never leaves the laptop. */
 export function onePage(url: string): string {
   const { hostname, pathname, search, searchParams, hash } = new URL(url.replace(/^blob:/, ''));

@@ -1,8 +1,8 @@
-import { closest } from '@leftajar/contract';
+import { closest, isHelpSite } from '@leftajar/contract';
 import { stopsAt } from '@leftajar/rules';
 import { elsewhere } from './address.ts';
 import type { Judge, Judged } from './judge.ts';
-import { isBlank, type OpenTab, type Seen } from './look.ts';
+import { inFrames, isBlank, type OpenTab, type Seen } from './look.ts';
 import type { ForPage, Say, Strip } from './messages.ts';
 import { notOpen } from './network-name.ts';
 import { within } from './small.ts';
@@ -68,11 +68,21 @@ export async function deliver(state: State, seen: Seen, orders: ReadonlyMap<numb
   return heard;
 }
 
+/**
+ * Is the page we judged still there? A look can take seconds, and a child may have gone to a help site since. Only another site counts as
+ * gone, or a game could dodge its cover by changing the end of its own address. A page that has gone is judged by the look its move began.
+ */
+async function stillThere(tab: OpenTab): Promise<boolean> {
+  const now = (await chrome.tabs.get(tab.id).catch(() => null))?.url;
+  return !!now && !isHelpSite(now) && new URL(now).origin === new URL(tab.shown).origin;
+}
+
 /** false: it heard, and carries on inside the time it had. null: no answer. */
 async function tell(tab: OpenTab, order: ForPage): Promise<boolean | null> {
   const send = async (): Promise<boolean> => await chrome.tabs.sendMessage<ForPage, boolean>(tab.id, order, { frameId: 0 }) !== false;
   const first = await within(send(), 2000);
   if (first !== null) return first;
+  if (!await stillThere(tab)) return null;
   // Open since before we were installed or updated, so it has no script of ours, or an old one that hears nothing.
   const put = await within(chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['page.js'], injectImmediately: true }), 2000);
   const second = put && await within(send(), 2000);
@@ -87,12 +97,16 @@ async function tell(tab: OpenTab, order: ForPage): Promise<boolean | null> {
 
 /** A cover hides a page and does not quieten it. Frames keep their own videos, and a floating one would stay above everything. */
 async function silence(state: State, tab: OpenTab): Promise<void> {
+  if (!await stillThere(tab)) return;
   if (!tab.muted) {
     // Written down first: stopped between the two, we would never know that the silence was ours.
-    if (!state.data.muted.includes(tab.id)) { state.data.muted.push(tab.id); await state.save(); }
+    const ours = state.data.muted.includes(tab.id);
+    if (!ours) { state.data.muted.push(tab.id); await state.save(); }
+    // Writing takes a moment, and the child may have gone to a help site in it.
+    if (!await stillThere(tab)) { if (!ours) state.data.muted = state.data.muted.filter((id) => id !== tab.id); return; }
     await chrome.tabs.update(tab.id, { muted: true, autoDiscardable: false }).catch(() => undefined);
   }
-  if (tab.busy) await within(chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: hold, injectImmediately: true }), 2000);
+  if (tab.busy) await inFrames(tab.id, hold);
 }
 async function giveSoundBack(state: State, tab: OpenTab): Promise<void> {
   if (!state.data.muted.includes(tab.id)) return;

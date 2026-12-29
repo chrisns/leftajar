@@ -107,7 +107,11 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
         case 'unlisted': kept.set('unlisted', (d) => { d.unlisted = value as RulesDraft['unlisted']; }); break;
         case 'homework': for (const night of ['beforeSchool', 'other'] as const) {
           wrongTimes.delete('homework-' + night);
-          kept.set('homework-' + night, (d) => { d.nights[night].laptopCloses = value === 'open' ? null : d.nights[night].laptopCloses ?? shutsAtFirst[night]; });
+          kept.set('homework-' + night, (d) => {
+            const { funCloses, laptopCloses } = d.nights[night];
+            const first = funCloses > shutsAtFirst[night] ? funCloses : shutsAtFirst[night];
+            d.nights[night].laptopCloses = value === 'open' ? null : laptopCloses ?? first;
+          });
         } break;
         case 'add': {
           const { name, first } = holiday;

@@ -29,8 +29,8 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
       return dayView(core, caller.childId, localDate); // Nothing is written down: see recordLook.
     },
 
-    overview: async () => ({
-      serverTime: iso(core.now()), newestVersion: await newestVersion(null),
+    overview: async (_, { caller }) => ({
+      serverTime: iso(core.now()), newestVersion: await newestVersion(null), you: caller.name,
       children: await Promise.all(core.household.children.map(async ({ childId, name }) =>
         ({ childId, name, newestVersion: await newestVersion(childId), laptops: laptopViews(core, childId), calls: callsUnseen(core, childId), tells: tellsUnseen(core, childId), callRules: callRulesOf(core, childId) }))),
       ...locksForParents(core),

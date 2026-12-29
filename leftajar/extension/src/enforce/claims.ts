@@ -14,16 +14,17 @@ const running = (data: Data): Claimed[] => data.claims.filter((c) => c.claim.fin
  * One press. It reaches back up to five minutes for the record, never past when this page came to the front. What was already
  * counted stays counted: only a parent gives minutes back. A 'play' page is claimed alone; any other claim covers every page
  * that could be either.
+ * frames: every address in the tab, null if nobody can say, as when it is pressed on our own page in its place. A page that frames
+ * a help site, or may, is claimed all the same, but home is never told which page it was.
  */
-export function press(data: Data, page: { url: string; title: string; judged: Judged; since: number }, button: Button, now: number): void {
-  const { url, title, judged } = page;
+export function press(data: Data, page: { url: string; title: string; judged: Judged; since: number; frames: readonly string[] | null }, button: Button, now: number): void {
+  const { url, title, judged, frames } = page;
   const alone = judged.site === 'play';
-  const about = alone ? describePage(url, title, []) : null;
-  if (!judged.buttons.includes(button) || (alone && !about)) throw new Error('That does not go with this page.');
+  if (!judged.buttons.includes(button) || (alone && !describePage(url, title, []))) throw new Error('That does not go with this page.');
   for (const c of running(data)) if ((c.page === null) === !alone) finish(c, now);
   const ended = Math.max(0, ...data.claims.map((c) => Date.parse(c.claim.to)));
   const from = Math.min(now, Math.max(now - reachesBackMs, page.since, ended));
-  const claim = Claim.safeParse({ id: crypto.randomUUID(), button, from: iso(from), to: iso(Math.max(now, from + 1000)), pressedAt: iso(now), finishedAt: null, words: null, page: about });
+  const claim = Claim.safeParse({ id: crypto.randomUUID(), button, from: iso(from), to: iso(Math.max(now, from + 1000)), pressedAt: iso(now), finishedAt: null, words: null, page: alone && frames ? describePage(url, title, frames) : null });
   if (!claim.success) throw new Error('That does not go with this page.');
   data.claims.push({
     claim: claim.data, page: alone ? { key: onePage(url), url } : null, lastUsed: now, funMs: 0, unsent: true,

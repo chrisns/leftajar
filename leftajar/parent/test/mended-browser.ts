@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createClient, readable, type MinuteUpload, type Order, type RulesDraft } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
-import { decide, roomForFun } from '@leftajar/rules';
+import { roomForFun } from '@leftajar/rules';
 import { createHttpServer, hashPassphrase, openFamily } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page } from 'playwright';
 import { buildPages } from '../scripts/build.ts';
@@ -99,12 +99,6 @@ await check('B a stop for an hour, fun open after it', () => home(eve), async (h
   const room = roomForFun({ rules: c.rules[0]!, orders: readable(c.orders.map((o) => o.order)), now: at }) / 60;
   const t = await time(p); say('card:', t); say('the rules engine: minutes of fun hours still open today =', room);
   assert.ok(!/Only \d+ min of it fits/.test(t), 'card says only 5 min fits, engine leaves ' + room);
-});
-await check('C homework hours close before fun', () => home('2026-12-22T19:40:00Z', (d) => { d.nights.other.laptopCloses = '19:30'; }), async (h) => {
-  const p = await h.open('Alex'); const c = await h.control(); const at = new Date(h.clock.now).toISOString();
-  const v = decide({ url: 'https://games.example/', now: at, rules: c.rules[0]!, orders: [], used: c.used, claim: null });
-  const t = await time(p); say('19:40 card:', t); say('engine for a game:', v.shut);
-  assert.ok(!/of fun left/.test(t) || v.shut === null, 'card says fun is open, laptop has it shut: ' + v.shut);
 });
 const askTime = async (h: Home) => { const id = randomUUID(); await h.laptop('ask', { id, at: new Date(h.clock.now).toISOString(), words: null, kind: 'time', minutes: 15 }); return id; };
 await check('D one tap yes after the other parent said no', () => home(eve), async (h) => {
@@ -268,6 +262,21 @@ await check('W a site for today, cut off, while the other parent\'s limits wait 
   await sheet(p).getByRole('button', { name: 'Close' }).click();
   const now = (await h.control()).rules.map((r) => [r.startsOn, r.trustMinutes, r.sites.some((s) => s.domain === 'new.example')]); say('calls:', calls, '| held:', now);
   assert.deepEqual(now, [['2026-12-22', 30, true], ['2026-12-23', 5, true]], "Sam's limits for tomorrow are gone");
+});
+await check('W a page that kept no name, and one\'s own answer changed', () => home(eve), async (h) => {
+  for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z'));
+  const { deviceId } = (await h.control()).laptops[0]!;
+  await h.laptop('sendClaims', { claims: [{ id: 'claim-1', button: 'for-school', from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', pressedAt: '2026-12-22T16:00:00Z', finishedAt: '2026-12-22T16:10:00Z', words: null, page: null }] });
+  await h.plays('2026-12-22T16:00:00Z', 10, 'trust', 'claim-1');
+  await h.alex('answer', { id: randomUUID(), childId: 'juniper', deviceId, from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', says: 'school' }); h.clock.now += min;
+  const trust = async () => (await h.control()).used!.trustSeconds;
+  assert.equal(await trust(), 0);
+  const p = await h.open('Alex'); await p.evaluate(() => { localStorage.clear(); }); await p.reload(); // as when signed in since 0.1
+  await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click();
+  const t = (await sheet(p).locator('footer').innerText()).replace(/\n+/g, ' | '); say(t);
+  await sheet(p).getByRole('button', { name: 'It was own interest' }).click(); await sheet(p).waitFor({ state: 'hidden' });
+  assert.equal(await trust(), 600, 'home counts the ten minutes again');
+  assert.match(t, /Free minutes left for the buttons: 30 min now, 20 min after/, 'so the page must have said so');
 });
 await check('X given back with five minutes to go', () => home('2026-12-22T19:55:00Z', (d) => { d.days.holiday.funMinutes = 10; }), async (h) => {
   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z')); await h.plays('2026-12-22T16:00:00Z', 10);

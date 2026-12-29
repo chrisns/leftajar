@@ -28,6 +28,12 @@ test('a sign-in ends thirty days after it began, whatever the browser still send
   expect((await post('overview', {}, { cookie })).status).toBe(401);
 });
 
+test('the overview says which parent is signed in', async () => {
+  const { parent } = await setUp();
+  const [alex, sam] = [await parent('Alex'), await parent('Sam')];
+  expect([(await alex.call('overview', {})).you, (await sam.call('overview', {})).you]).toEqual(['Alex', 'Sam']);
+});
+
 test('ten wrong passphrases, even at once, then a wait; the other parent is not locked out', async () => {
   const { post, clock } = await setUp();
   const wrong = await Promise.all(Array.from({ length: 14 }, () => post('signIn', { name: 'Alex', passphrase: 'wrong' }).then((r) => r.status)));

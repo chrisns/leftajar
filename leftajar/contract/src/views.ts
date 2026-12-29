@@ -54,6 +54,8 @@ export const Overview = z.object({
   serverTime: Instant,
   /** The newest that any child's laptops are offered. Only for a page or a server from before each child had their own. */
   newestVersion: Version.nullable(),
+  /** The parent who is signed in here. Missing from an older server, which does not say. */
+  you: ShortText.optional(),
   children: z.array(z.object({
     childId: Id, name: ShortText, laptops: z.array(LaptopView),
     /** What this child's laptops are offered, null for nothing. Left out by an older server. */

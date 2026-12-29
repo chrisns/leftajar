@@ -1,3 +1,4 @@
+import { helpSites } from '@leftajar/contract/help-sites';
 import { coverFor } from '../cover-words.ts';
 import type { Cover, ForPage, FromPage, Reply } from '../messages.ts';
 import { notOpen } from '../network-name.ts';
@@ -11,10 +12,13 @@ import { Typed } from './typed.ts';
 // tells nobody even that, except our worker when it wants to restart.
 type Copy = { stop: () => void; typed: Typed; wasOpen: () => boolean };
 const world = globalThis as unknown as { leftajarPage?: Copy; /** From mark.js: Chrome was told this page is not homework. */ leftajarMark?: boolean; /** From whole.js: the whole site is homework. */ leftajarWhole?: boolean };
+// Chrome never puts us in a help site by itself, but our worker might: the page can move between its last check and our arrival.
+const host = location.hostname.replace(/\.$/, '');
+const onHelpSite = helpSites.some((site) => host === site || host.endsWith('.' + site));
 const before = world.leftajarPage;
 before?.stop(); // left from before an update, and hears nothing now
 // Put into a page already there, we cannot know what was typed, so it is taken for one in use.
-world.leftajarPage = start(before?.typed ?? new Typed(), before?.wasOpen() ?? document.readyState !== 'loading');
+if (!onHelpSite) world.leftajarPage = start(before?.typed ?? new Typed(), before?.wasOpen() ?? document.readyState !== 'loading');
 
 function start(typed: Typed, seenOpen: boolean): Copy {
   const away = chrome.runtime.getURL(notOpen); // asked for now, because after an update it no longer can be

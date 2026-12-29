@@ -54,7 +54,10 @@ export function randomClaim(r: Random, now: string): Claim {
 
 export function randomRules(r: Random, now: string): Rules {
   const plan = () => ({ funMinutes: r.pick([0, 1, 60, r.int(0, 240)]), funOpens: clock(r.int(240, 1000)), laptopOpens: r.pick([null, null, clock(r.int(240, 700))]) });
-  const night = () => ({ funCloses: clock(r.int(1001, 1439)), laptopCloses: r.pick([null, null, clock(r.int(1001, 1439)), clock(r.int(240, 1439))]) });
+  const night = () => {
+    const funCloses = r.int(1001, 1439);
+    return { funCloses: clock(funCloses), laptopCloses: r.pick([null, null, clock(funCloses), clock(r.int(funCloses, 1439))]) };
+  };
   const day = now.slice(0, 10);
   return Rules.parse({
     ...r.pick([exampleRules.juniper, exampleRules.rowan]), timeZone: r.pick(zones), trustMinutes: r.pick([0, 1, 30, r.int(0, 60)]), schoolPastTrust: r.pick(['stays-free', 'uses-fun']),

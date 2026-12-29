@@ -219,7 +219,7 @@ The names in the last three rows are from Google's policy list, not from the con
 - **Homework matters more than a saved game.** Step 6 checks that worksheets and school pages still open. If one does not, take out the line that stops it, and leave it out for the real child too.
 - **Never add `chrome://policy` or `chrome://extensions`,** and leave **Block sensitive internal Chrome URLs** off, though Google suggests it: its list includes `chrome://policy`. Step 6 needs both pages.
 
-**Help sites must always open.** Put every help site in `URLAllowlist` (**URL blocking**, the exceptions), which overrules both the blocked list and the adult-site filter. Leftajar cannot open what Google shuts. The list is `helpSites` in `contract/src/private.ts`: only the names, one on each line. After **every** change to these policies, on each laptop choose **Reload policies** on `chrome://policy`, then open childline.org.uk. It should open. If it does not, undo the change.
+**Help sites must always open.** Put every help site in `URLAllowlist` (**URL blocking**, the exceptions), which overrules both the blocked list and the adult-site filter. Leftajar cannot open what Google shuts. The list is `helpSites` in `contract/src/help-sites.ts`: only the names, one on each line. After **every** change to these policies, on each laptop choose **Reload policies** on `chrome://policy`, then open childline.org.uk. It should open. If it does not, undo the change.
 
 **No real child without the adult-site filter, SafeSearch and the YouTube row.** Outside schools Google locks none of them. You may choose how strict YouTube is, not whether it is set. These rows do not take AI answers out of Google Search, and Google gives this kind of account no under-18 setting.
 

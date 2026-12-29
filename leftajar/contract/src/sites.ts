@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { helpSites } from './private.ts';
+import { helpSites } from './help-sites.ts';
 import { isOnSite, readAddress } from './address.ts';
 
 export const Domain = z.string().max(253)

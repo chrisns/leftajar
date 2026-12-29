@@ -6,6 +6,7 @@ import { notOpen } from './network-name.ts';
 import { judgeAt } from './judge.ts';
 import { within } from './small.ts';
 import { State } from './state.ts';
+import { asYouTube } from './address.ts';
 import { viewOf } from './view.ts';
 import { button, buttonWords, statusLine } from './page/box.ts';
 
@@ -14,7 +15,7 @@ import { button, buttonWords, statusLine } from './page/box.ts';
  * It works with our worker dead: then it judges for itself, from what is saved.
  */
 const main = document.querySelector('main')!;
-const wanted = /^#(https?:\/\/.+)$/s.exec(location.hash)?.[1] ?? null;
+const wanted = asYouTube(/^#(https?:\/\/.+)$/s.exec(location.hash)?.[1] ?? '') || null;
 let drawn = '';
 let gone = false;
 

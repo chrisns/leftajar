@@ -31,7 +31,7 @@ const twoDaysMs = 48 * 3_600_000;
 /** Never "none" for a day that has not been read. */
 const notLoaded = 'Pictures not loaded yet';
 
-/** Only to tell this parent's own answers from the other's. */
+/** Only to tell this parent's own answers from the other's, and only if the server does not say who is signed in. */
 const nameKey = 'leftajar-name';
 
 export function startParentPage(options: ParentPage): void {
@@ -133,7 +133,7 @@ export function startParentPage(options: ParentPage): void {
       },
     });
     const control = state.control = createControl({
-      root, call, signal, overview: () => state.overview, now: () => nowOf(state), timeZone: () => zoneOf(state), me: () => localStorage.getItem(nameKey),
+      root, call, signal, overview: () => state.overview, now: () => nowOf(state), timeZone: () => zoneOf(state), me: () => state.overview.you ?? localStorage.getItem(nameKey),
       day: (childId) => state.days.get(childId), look: (day, laptopId, key) => { viewer.open(day, laptopId, key); },
       fillIn: (drawn) => { pictures.fillIn(drawn); }, changed: () => { draw(); }, signedOut: () => { signIn('You have been signed out. Sign in again.'); },
     });

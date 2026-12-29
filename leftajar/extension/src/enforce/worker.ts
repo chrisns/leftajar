@@ -1,11 +1,11 @@
 import { Ask, Claim, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
-import { elsewhere, isAtHome } from './address.ts';
+import { asYouTube, elsewhere, isAtHome } from './address.ts';
 import { deliver, forPage, type Told } from './deliver.ts';
 import { judgeAt, type Judge, type Judged } from './judge.ts';
 import { askTheTime, sendAsks, sendClaims, talk, type Line } from './link.ts';
-import { isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
+import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
 import type { Act, ForPage, FromOurs, FromPage, Reply, Say, View } from './messages.ts';
 import { keepAsk, keepClaim, myTime } from './my-time.ts';
 import { apply, compile } from './network.ts';
@@ -254,14 +254,14 @@ export function startEnforcing(deps: Deps): Enforcer {
     const { now } = await settle(s);
     const judge = judgeAt(s, now, deps.decide);
     const judged = tabId === null ? shown : await judgedAs(tabId, shown, judge);
-    const url = destination(judged);
+    const url = asYouTube(destination(judged));
     const j = judgeTab(judge, { shown, url: judged }); // not url: a link through Google is still the page shown
     // Two minutes to finish are for what others did. A child who presses a button knows what it does.
     if (what.what === 'press' || what.what === 'finish') stopAt.clear();
     let said: string;
     switch (what.what) {
       case 'press':
-        press(data, { url, title, judged: j, since: front.key === (j.site === 'either' ? 'either' : url) ? front.since : now }, what.button, now);
+        press(data, { url, title, judged: j, since: front.key === (j.site === 'either' ? 'either' : url) ? front.since : now, frames: tabId === null ? null : await addressesIn(tabId) }, what.button, now);
         said = what.button === 'for-school' ? 'OK. A grown-up can look at the pictures later.' : 'Enjoy it.';
         break;
       case 'finish': if (j.claim) finish(j.claim, now); said = 'Finished.'; break;

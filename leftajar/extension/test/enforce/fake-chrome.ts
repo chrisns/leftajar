@@ -14,6 +14,8 @@ export type FakePage = {
   until: number;
   /** Shows an alert, so it answers nothing. */
   stuck: boolean;
+  /** The address of each frame a script of ours was sent into. */
+  entered: string[];
   /** Everything our worker told it. */
   heard: { kind: string; cover?: { title: string; buttons: string[]; ask: string | null; fault: boolean } | null; stop?: { inMs: number; at: number } | null; say?: { id: string; text: string }[]; strip?: { time: string; buttons: string[]; claim: { button: string } | null } | null; game?: boolean }[];
 };
@@ -105,7 +107,7 @@ export class FakeChrome {
     windows: { onFocusChanged: this.events.onFocusChanged, getAll: async () => copy(this.windows) },
     webNavigation: {
       onCommitted: this.events.onCommitted, onHistoryStateUpdated: this.events.onHistoryStateUpdated, onReferenceFragmentUpdated: this.events.onReferenceFragmentUpdated,
-      getAllFrames: async ({ tabId }: { tabId: number }) => { const t = this.#tab(tabId); return [t.url, ...t.page.frames].map((url, frameId) => ({ url, frameId })); },
+      getAllFrames: async ({ tabId }: { tabId: number }) => { const t = this.#tab(tabId); return [t.url, ...t.page.frames].map((url, frameId) => ({ url, frameId, parentFrameId: frameId === 0 ? -1 : 0 })); },
     },
     declarativeNetRequest: {
       isRegexSupported: async ({ regex }: { regex: string }) => { this.asked += 1; return FakeChrome.#fits(regex) ? { isSupported: true } : { isSupported: false, reason: 'memoryLimitExceeded' }; },
@@ -117,9 +119,12 @@ export class FakeChrome {
       getRegisteredContentScripts: async () => copy(this.marks),
       registerContentScripts: async (scripts: chrome.scripting.RegisteredContentScript[]) => { this.marks.push(...copy(scripts)); },
       unregisterContentScripts: async ({ ids }: { ids: string[] }) => { this.marks = this.marks.filter((m) => !ids.includes(m.id)); },
-      executeScript: async ({ target: { tabId }, func, files }: { target: { tabId: number }; func?: { name: string }; files?: string[] }) => {
+      executeScript: async ({ target: { tabId, allFrames, frameIds }, func, files }: { target: { tabId: number; allFrames?: boolean; frameIds?: number[] }; func?: { name: string }; files?: string[] }) => {
         const { url, page } = this.#tab(tabId);
         if (!page.canHold || !/^(https?:|about:blank)/.test(url)) throw new Error('Cannot access contents of url "' + url + '"');
+        const all = [url, ...page.frames];
+        page.entered.push(...(frameIds?.map((id) => { if (all[id] === undefined) throw new Error('No frame with id ' + id + ' in tab ' + tabId); return all[id]; }) ?? (allFrames ? all : [url])));
+        if (frameIds && !frameIds.includes(0)) return frameIds.map((frameId) => ({ frameId, result: null }));
         if (files) { page.script = true; return [{ frameId: 0, result: null }]; }
         const { hidden, playing, floating, touched } = page;
         switch (func?.name) {
@@ -162,7 +167,7 @@ export class FakeChrome {
   tab(url: string, page: Partial<FakePage> = {}, windowId = this.windows[0]!.id): FakeTab {
     this.tabs.filter((t) => t.windowId === windowId).forEach((t) => { t.active = false; t.page.hidden = true; });
     const tab: FakeTab = { id: this.#next++, windowId, url: 'about:blank', title: 'A page', active: true, audible: false, discarded: false, splitViewId: -1, mutedInfo: { muted: false },
-      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, until: 0, stuck: false, heard: [], ...page } };
+      page: { hidden: false, playing: false, floating: false, touched: false, opener: 'null/', frames: [], canHold: true, script: true, typed: false, entered: [], until: 0, stuck: false, heard: [], ...page } };
     this.tabs.push(tab);
     this.go(tab, url);
     return tab;

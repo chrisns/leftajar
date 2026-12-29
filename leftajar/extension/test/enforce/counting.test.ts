@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hamsters, help, homework, juniper, Laptop, cloudgame, said, told, video } from './laptop.ts';
+import { hamsters, help, homework, juniper, Laptop, leaving, cloudgame, said, told, video } from './laptop.ts';
 
 const left = { width: 683 };
 const right = { left: 683, width: 683 };
@@ -53,6 +53,62 @@ test('a help page is never spoken to, looked into or saved', async () => {
   expect(await laptop.act({ what: 'hello' }, tab)).toBeNull();
   expect([looked, tab.page.heard]).toEqual([[], []]);
   expect(JSON.stringify([laptop.chrome.local.kept, laptop.chrome.session.kept])).not.toContain('childline');
+});
+test('a help site framed in another page is never looked into, nor is what is framed in it, and the rest is', async () => {
+  const [game, chat] = ['https://games.example/play', 'https://chat.example/room'];
+  const laptop = new Laptop({ rules: [juniper], used: leaving(1) });
+  const tab = laptop.chrome.open(video, { playing: true, frames: [help, game, chat] });
+  const plain = laptop.chrome.open(cloudgame, { playing: true, frames: [game] }, right);
+  const { webNavigation } = laptop.chrome.api;
+  const { getAllFrames } = webNavigation;
+  webNavigation.getAllFrames = async (what) => (await getAllFrames(what)).map((f) => (f.url === chat ? { ...f, parentFrameId: 1 } : f));
+  await laptop.boot();
+  expect([new Set(tab.page.entered), new Set(plain.page.entered)]).toEqual([new Set([video, game]), new Set([cloudgame, game])]);
+  // Fun runs out, and what is under the cover is stopped too, in the same frames.
+  const { scripting } = laptop.chrome.api;
+  const { executeScript } = scripting;
+  const stopped = new Set<number | undefined>();
+  scripting.executeScript = async (what) => { if (what.func?.name === 'hold' && what.target.tabId === tab.id) (what.target.frameIds ?? [undefined]).forEach((id) => stopped.add(id)); return executeScript(what); };
+  await laptop.pass(120);
+  expect([told(tab)?.cover === null, tab.page.playing, stopped]).toEqual([false, false, new Set([0, 2])]);
+});
+test('when Chrome cannot list the frames, only the page itself is looked into', async () => {
+  const laptop = new Laptop();
+  const tab = laptop.chrome.open(video, { playing: true, frames: [help] });
+  laptop.chrome.api.webNavigation.getAllFrames = async () => { throw new Error('No tab'); };
+  await laptop.boot();
+  expect(new Set(tab.page.entered)).toEqual(new Set([video]));
+});
+test('For school works on a page that frames a help site, and does not name the page', async () => {
+  const claimOn = async (frames: string[], stuck = false) => {
+    const laptop = new Laptop();
+    const tab = laptop.chrome.open(video, { playing: true, frames });
+    if (stuck) laptop.chrome.api.webNavigation.getAllFrames = async () => { throw new Error('No tab'); };
+    await laptop.boot();
+    expect(await laptop.act({ what: 'press', button: 'for-school' }, tab)).toBe('OK. A grown-up can look at the pictures later.');
+    expect(told(tab)?.strip).toMatchObject({ buttons: [], claim: { button: 'for-school' } });
+    await laptop.pass(120);
+    expect(laptop.counted).toEqual({ trust: 120 });
+    // It is still for that one video.
+    laptop.chrome.slip(tab, 'https://www.youtube.com/watch?v=next');
+    await laptop.look();
+    await laptop.pass(60);
+    expect(laptop.counted['fun']).toBeGreaterThan(50);
+    return laptop.saved.claims[0]!.claim.page;
+  };
+  expect(await claimOn(['https://games.example/play'])).toEqual({ url: 'https://www.youtube.com/watch', title: 'A page' });
+  expect(await claimOn([help])).toBeNull();
+  expect(await claimOn([], true)).toBeNull();
+});
+test('For school pressed on our own page, before the page itself has opened, does not name it: nobody can say what it frames', async () => {
+  const laptop = await new Laptop({ rules: [juniper], used: leaving(0) }).boot();
+  await laptop.chrome.send({ kind: 'leftajar-ours', url: video, do: { what: 'press', button: 'for-school' } });
+  expect(laptop.saved.claims[0]!.claim).toMatchObject({ button: 'for-school', page: null });
+  // The video opens, and spends free time.
+  const tab = laptop.chrome.open(video, { playing: true, frames: [help] });
+  await laptop.look();
+  await laptop.pass(60);
+  expect([tab.url, laptop.counted]).toEqual([video, { trust: 60 }]);
 });
 test('a blank tab with a game written into it is as fun as whoever wrote it', async () => {
   const blank = (opener: string, frames: string[] = []) => minutes((l) => { l.chrome.open('about:blank', { opener, frames }); });

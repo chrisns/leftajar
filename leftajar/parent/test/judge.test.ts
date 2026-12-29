@@ -6,6 +6,7 @@ import { countedAs, outcomeOf, type Says } from '../src/judge.ts';
 import type { Host } from '../src/host.ts';
 import { sessionSheet } from '../src/sheets/session.ts';
 import { edited, firstRules, setSite, siteSaves } from '../src/saving.ts';
+import { limitsSheet } from '../src/sheets/limits.ts';
 import { drawTold, countedLine } from '../src/told.ts';
 import { readSite } from '../src/typed-site.ts';
 import { notice } from '../src/words.ts';
@@ -125,14 +126,21 @@ test('typed addresses', () => {
   for (const help of ['childline.org.uk', 'https://www.childline.org.uk/get-support']) expect(words(help), help).toBe('help');
 });
 // The setup page reads this list out before anybody can know of limits, so it must be true with and without them.
-test('the child is told that fun is counted and shut only if there are limits', () => {
-  const lines = notice(7).filter((line) => /\bfun\b/i.test(line));
-  expect(lines).toHaveLength(2);
-  for (const line of lines) expect(line).toMatch(/^If there are limits, /);
+test('the child is not told of limits as if there always were some', () => {
+  expect(notice(7).filter((line) => /\bfun\b/i.test(line))).toEqual([expect.stringMatching(/^Fun time can be limited\./)]);
 });
 test('words: no dashes, no locks, and too old is never waiting', () => {
   const dashes = [0x2013, 0x2014].map((c) => String.fromCharCode(c));
   const all = [...Object.values(kindWords).flatMap((k) => [k.short, k.long]), ...(['waiting', 'done', 'cannot', 'too-late', 'laptop-too-old'] as const).map(arrivalWords), ...notice(7)];
   for (const line of all) { expect(line).not.toMatch(/\block/i); for (const dash of dashes) expect(line).not.toContain(dash); }
   expect(arrivalWords('laptop-too-old')).not.toMatch(/waiting/);
+});
+test('homework that shuts before fun is refused on the limits sheet, and the first time it offers never is', () => {
+  const control = pretendHousehold().control('juniper');
+  control.rules[0]!.nights.other = { funCloses: '21:15', laptopCloses: null };
+  const sheet = limitsSheet({ child: () => ({ name: 'Juniper', control }), timeZone: () => 'Europe/London' } as unknown as Host, 'juniper', new Map());
+  sheet.tap!('homework', 'shut');
+  expect([JSON.stringify(sheet.foot!()), sheet.main!()?.off]).toEqual([expect.stringContaining('Homework until 21:15.'), false]);
+  sheet.typed!('homework-other', '08:00');
+  expect([JSON.stringify(sheet.foot!()), sheet.main!()?.off]).toEqual([expect.stringContaining('Homework cannot shut before fun does.'), true]);
 });

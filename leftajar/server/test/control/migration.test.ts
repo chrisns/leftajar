@@ -57,7 +57,7 @@ test('a full 0.1 database opens as 0.2 with every row as it was, and everybody c
   db.close();
   // An older server says nothing of calls. This one says there have been none.
   const plain = (seen: unknown): unknown => JSON.parse(JSON.stringify(seen), (_, v: unknown) => { if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k, none] of [['calls', '[]'], ['tells', '[]'], ['callRules', 'null'], ['watchesCalls', 'false']] as const) if (JSON.stringify((v as Record<string, unknown>)[k]) === none) delete (v as Record<string, unknown>)[k]; return v; });
-  expect(plain(await old.seen(now))).toEqual(old.before); // The same cookie and token, and the same laptops, days, pictures and gaps.
+  expect(plain(await old.seen(now))).toEqual({ ...old.before, overview: { ...old.before.overview, you: 'Alex' } }); // The same cookie and token, and the same laptops, days, pictures and gaps.
   for (const id of ['held-1', 'held-299', 'two-days-ago', 'before-handing-on']) {
     const reply = await now.withCookie(old.alex.cookie).get(picturePath(id, 'full'));
     expect(Buffer.from(await reply.arrayBuffer()).equals(pixels('PIXELWORDS ')), id).toBe(true);

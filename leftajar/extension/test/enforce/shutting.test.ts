@@ -185,6 +185,53 @@ test('a page that answers nothing is silenced when its time is up, and not for a
     expect([tab.mutedInfo.muted, tab.page.playing], fault ? 'a fault' : 'no time left').toEqual([muted, !muted]);
   }
 }, 40_000);
+test('a game moves to Childline while we are speaking to it: no script of ours goes in, no cover, and its sound comes back', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+  await laptop.boot();
+  const tab = laptop.chrome.open(cloudgame, { script: false });
+  laptop.chrome.slip(tab, cloudgame);
+  const { sendMessage } = laptop.chrome.api.tabs;
+  const spokenTo: string[] = [];
+  laptop.chrome.api.tabs.sendMessage = async (id, message) => {
+    spokenTo.push(tab.url);
+    if (tab.url === cloudgame) laptop.chrome.go(tab, help);
+    return sendMessage(id, message);
+  };
+  await laptop.look();
+  expect({ at: tab.url, spokenTo, script: tab.page.script, covers: tab.page.heard.map((h) => h.cover?.title), muted: tab.mutedInfo.muted }).toEqual({ at: help, spokenTo: [cloudgame], script: false, covers: [], muted: false });
+});
+test('a playing game moves to Childline just after we looked: nothing of ours runs there, and it is never silenced', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+  await laptop.boot();
+  const tab = laptop.chrome.open(cloudgame, { script: false });
+  laptop.chrome.slip(tab, cloudgame);
+  tab.audible = true;
+  const { scripting, tabs, storage } = laptop.chrome.api;
+  const { executeScript } = scripting;
+  const { update } = tabs;
+  const { set } = storage.local;
+  const ran: string[] = [];
+  const silenced: string[] = [];
+  let looked = false;
+  scripting.executeScript = async (what) => { ran.push(tab.url); looked = true; return executeScript(what); };
+  tabs.update = async (id, change) => { if (change.muted) silenced.push(tab.url); return update(id, change); };
+  // The count is saved between the look and the orders.
+  storage.local.set = async (values) => { await set(values); if (looked && tab.url === cloudgame) laptop.chrome.go(tab, help); };
+  await laptop.look();
+  expect(tab.url).toBe(help);
+  expect([ran.filter((url) => url === help), silenced]).toEqual([[], []]);
+});
+test('a game cannot dodge the cover by changing the end of its own address', async () => {
+  const laptop = new Laptop({ rules: [juniper], used: leaving(0) });
+  await laptop.boot();
+  const tab = laptop.chrome.open(cloudgame, { script: false });
+  laptop.chrome.slip(tab, cloudgame);
+  const { sendMessage } = laptop.chrome.api.tabs;
+  let moves = 0;
+  laptop.chrome.api.tabs.sendMessage = async (id, message) => { if (moves < 5) laptop.chrome.slip(tab, cloudgame + '#' + String(moves += 1)); return sendMessage(id, message); };
+  await laptop.look();
+  expect([tab.page.script, told(tab)?.cover?.title, tab.mutedInfo.muted]).toEqual([true, expect.any(String), true]);
+});
 test('saved rules that cannot be read are not the same as none', async () => {
   const laptop = new Laptop({ rules: [{ ...juniper, trustMinutes: 'lots' } as never] });
   const doc = laptop.chrome.open('https://sums.example/7');

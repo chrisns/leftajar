@@ -1,4 +1,4 @@
-import type { Claim, Laptop } from '@leftajar/contract';
+import { describePage, type Claim, type Laptop } from '@leftajar/contract';
 import { close, open, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
 import { iso, keptSince, minuteMs } from '../core.ts';
@@ -8,6 +8,8 @@ const clockSlackMs = 10 * minuteMs;
 const about = (laptopId: string, id: string): string => `claim:${laptopId}:${id}`;
 type Row = { laptop_id: string; id: string; from_at: number; to_at: number; finished_at: number | null; sealed: Uint8Array };
 type Words = Omit<Claim, 'id' | 'to' | 'finishedAt'>;
+/** A laptop with an older list may name a help site, or a page kept here may have joined the list since. The claim and its time stay. */
+const checked = (said: Words): Words => ({ ...said, page: said.page && describePage(said.page.url, said.page.title, []) });
 
 /** The same claim comes again as it grows. What was pressed, and when, stays as it was first said, unless the clock was wrong. */
 export function saveClaims(core: ControlCore, laptop: Laptop, claims: readonly Claim[]): void {
@@ -24,7 +26,7 @@ export function saveClaims(core: ControlCore, laptop: Laptop, claims: readonly C
       const kept: Words = first ? { ...first, words: said.words, page: said.page, ...(putRight && { from: said.from, pressedAt: said.pressedAt }) } : said;
       run(core.db, `INSERT INTO claims (laptop_id, id, child_id, from_at, to_at, finished_at, sealed) VALUES (?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT DO UPDATE SET from_at = excluded.from_at, to_at = excluded.to_at, finished_at = excluded.finished_at, sealed = excluded.sealed`,
-      laptop.deviceId, id, laptop.childId, Date.parse(kept.from), to, finishedAt === null ? null : Date.parse(finishedAt), close(core, kept, about(laptop.deviceId, id)));
+      laptop.deviceId, id, laptop.childId, Date.parse(kept.from), to, finishedAt === null ? null : Date.parse(finishedAt), close(core, checked(kept), about(laptop.deviceId, id)));
     }
   });
 }
@@ -36,7 +38,7 @@ const withoutLocked = (core: ControlCore, childId: string, from: number, said: W
 export function claimsBetween(core: ControlCore, childId: string, from: number, to: number): (Claim & { deviceId: string })[] {
   return all<Row>(core.db, 'SELECT * FROM claims WHERE child_id = ? AND to_at > ? AND from_at < ? AND to_at > ? ORDER BY from_at, id', childId, from, to, keptSince(core))
     .map((row) => ({
-      ...withoutLocked(core, childId, row.from_at, open<Words>(core, row.sealed, about(row.laptop_id, row.id))), id: row.id, deviceId: row.laptop_id,
+      ...withoutLocked(core, childId, row.from_at, checked(open<Words>(core, row.sealed, about(row.laptop_id, row.id)))), id: row.id, deviceId: row.laptop_id,
       to: iso(row.to_at), finishedAt: row.finished_at === null ? null : iso(row.finished_at),
     }));
 }

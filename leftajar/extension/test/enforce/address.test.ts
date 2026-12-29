@@ -1,7 +1,7 @@
 import { builtInSites } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
 import { expect, test, vi } from 'vitest';
-import { onePage, straightened } from '../../src/enforce/address.ts';
+import { asYouTube, onePage, straightened } from '../../src/enforce/address.ts';
 import { judgeAt } from '../../src/enforce/judge.ts';
 import { State } from '../../src/enforce/state.ts';
 import { FakeChrome } from './fake-chrome.ts';
@@ -40,6 +40,10 @@ test('ordinary homework, search and help are not mistaken for tricks', async () 
 test('straightening', () => {
   expect(straightened('https://a.example/x/..%2Fy;j=1//z%20w?q=1')).toBe('https://a.example/y/z%20w?q=1');
   expect(straightened('https://a.example/%zz%2f..%2f..%2fb')).toBe('https://a.example/b');
+});
+test('a youtu.be link is the video it stands for, and nothing else is', () => {
+  for (const [url, video] of [['https://youtu.be/a-_B?t=4#x', 'a-_B&t=4#x'], ['http://www.youtu.be/abc/', 'abc&'], ['https://youtu.be/abc#x', 'abc&#x']] as const) expect(asYouTube(url)).toBe('https://www.youtube.com/watch?v=' + video);
+  for (const url of ['', 'https://youtu.be/', 'https://youtu.be/a/b', 'https://youtu.be.evil.example/abc', 'https://notyoutu.be/abc', 'https://a.example/?x=https://youtu.be/abc']) expect(asYouTube(url)).toBe(url);
 });
 test('two videos are two pages, and one video is one however it is reached', () => {
   const keys = ['https://www.youtube.com/watch?v=abc', 'https://m.youtube.com/watch?t=9&v=abc&list=PL', 'https://youtu.be/abc?t=4'].map(onePage);

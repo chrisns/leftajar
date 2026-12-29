@@ -511,6 +511,26 @@ await check('taking, only where the parents have allowed it, and never past the 
   await sheet(page).getByRole('button', { name: 'Own interest' }).click();
   await sheet(page).getByText(/Sam said school, and the kinder answer stands/).waitFor();
 });
+// This pretend server does not say who is signed in, so the page has only the name it kept. mended-browser.ts W has one that does.
+await check('after a sign out that failed, one\'s own answer is still one\'s own', { expect: /502/ }, async (page, home) => {
+  const trust = (): number => home.control('juniper').used!.trustSeconds;
+  home.kids['juniper']!.answers.push({ id: 'alex-1', childId: 'juniper', deviceId: 'juniper-laptop', from: '2026-12-22T16:08:00Z', to: '2026-12-22T16:16:00Z', says: 'school', by: 'Alex', at: '2026-12-22T16:30:00Z' });
+  assert.equal(trust(), 0);
+  home.down = true;
+  const refused = page.waitForResponse((r) => r.url().endsWith('/api/signOut'));
+  await button(page, 'Sign out').click();
+  await refused;
+  home.down = false;
+  await page.reload();
+  await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
+  await sheet(page).getByRole('button', { name: /What was marked/ }).click();
+  await sheet(page).getByRole('button', { name: 'Own interest' }).click();
+  const words = await sheet(page).locator('footer').innerText();
+  await sheet(page).getByRole('button', { name: 'It was own interest' }).click();
+  await gone(page);
+  assert.equal(trust(), 360, 'home counts the six minutes again');
+  assert.match(words, /Free minutes left for the buttons: 30 min now, 24 min after\./, 'so the page must have said so');
+});
 await check('no limits yet: nothing is timed, and the first ones can be set', { before: (h) => { h.kids['juniper']!.rules = []; } }, async (page, home) => {
   await card(page, 'Juniper').getByText('Nothing is counted or shut.').waitFor();
   assert.equal(await card(page, 'Juniper').getByText('of fun left').count(), 0);

@@ -1,6 +1,6 @@
-import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
+import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
 import { usedNow } from '@leftajar/rules';
-import { isAlone, isAtHome, onePage, straightened } from './address.ts';
+import { asYouTube, isAlone, isAtHome, onePage, straightened } from './address.ts';
 import type { Claimed, State } from './state.ts';
 import type { Why } from './cover-words.ts';
 
@@ -38,12 +38,14 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
     const key = onePage(url);
     return running.find((c) => c.page?.key === key) ?? running.find((c) => c.page === null) ?? null;
   }
+  /** What home may not be told of, the rules here must still know: this claim is for one page. */
+  const asked = ({ claim, page }: Claimed): Claim => (page && !claim.page ? { ...claim, page: { url: page.url, title: '' } } : claim);
   const without = (site: Verdict['site'], shut: Why | null): Judged =>
     ({ site, shut, uses: null, deadline: null, buttons: [], funLeft: 0, trustLeft: 0, askAgainAt: null, question: null, claim: null });
 
   function one(url: string, pressed: boolean): Judged {
     const claim = pressed ? claimOn(url) : null;
-    const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim?.claim ?? null };
+    const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim && asked(claim) };
     const verdict = decide(question);
     return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
   }
@@ -51,7 +53,7 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
     rules, broken: state.broken, sites,
     heldWork: (url) => data.work.some((site) => covers(site, url)),
     of(address, pressed = true) {
-      const url = destination(address);
+      const url = asYouTube(destination(address));
       // First, whatever the rules say and whether or not they work.
       if (readAddress(url).kind === 'system') return without('ours', null);
       if (isHelpSite(url)) return without('help', null);

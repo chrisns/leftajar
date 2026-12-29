@@ -71,7 +71,7 @@ async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab
   // Looked into only where it can matter: what shows or sounds, and any page that costs time, which may have a video floating.
   const verdict = judgeTab(judge, { shown, url });
   const worth = !discarded && !isHelpSite(url) && (readAddress(url).kind === 'web' || isBlank(shown) || elsewhere !== null) && (inFront || audible || verdict.deadline !== null || verdict.uses !== null);
-  const frames = worth ? await within(chrome.scripting.executeScript({ target: { tabId: id, allFrames: true }, func: lookInside, injectImmediately: true }), patienceMs) : null;
+  const frames = worth ? await inFrames(id, lookInside) : null;
   const main = frames?.find((f) => f.frameId === 0)?.result;
   return {
     id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
@@ -94,8 +94,22 @@ async function whoseBlank(tabId: number, judge: Judge): Promise<string | null> {
   if (opener !== null && isHelpSite(opener)) return opener;
   return strictest([...(opener !== null && readAddress(opener).kind === 'web' ? [opener] : []), ...frames], judge);
 }
+const framesOf = (tabId: number) => within(chrome.webNavigation.getAllFrames({ tabId }), patienceMs);
+/** The address of every frame in a tab, its own included. null if Chrome cannot say. */
+export const addressesIn = async (tabId: number): Promise<string[] | null> => (await framesOf(tabId))?.map((f) => f.url) ?? null;
 /** The sites in a tab's frames. */
-const framed = async (tabId: number): Promise<string[]> => (await within(chrome.webNavigation.getAllFrames({ tabId }), patienceMs) ?? []).map((f) => f.url).filter((url) => readAddress(url).kind === 'web');
+const framed = async (tabId: number): Promise<string[]> => (await addressesIn(tabId) ?? []).filter((url) => readAddress(url).kind === 'web');
+
+/** Runs in every frame of a tab, but never in a help site's or in anything framed in one. */
+export async function inFrames<T>(tabId: number, func: () => T): Promise<chrome.scripting.InjectionResult<Awaited<T>>[] | null> {
+  const run = (target: { allFrames: true } | { frameIds: number[] }) => within(chrome.scripting.executeScript({ target: { tabId, ...target }, func, injectImmediately: true }), patienceMs);
+  const frames = await framesOf(tabId);
+  if (frames && !frames.some((f) => isHelpSite(f.url))) return run({ allFrames: true });
+  const isPrivate = (f: { url: string; parentFrameId: number }): boolean => isHelpSite(f.url) || (frames ?? []).some((outer) => outer.frameId === f.parentFrameId && isPrivate(outer));
+  const open = frames ? frames.filter((f) => !isPrivate(f)).map((f) => f.frameId) : [0];
+  // One call each: Chrome refuses the whole of a call if one frame in it has gone.
+  return (await Promise.all(open.map((id) => run({ frameIds: [id] })))).flatMap((found) => found ?? []);
+}
 function strictest(urls: readonly string[], judge: Judge): string | null {
   const cost = (url: string): number => { const v = judge.of(url, false); return v.shut ? 3 : v.deadline !== null ? 2 : v.site === 'help' ? 0 : 1; };
   return urls.toSorted((a, b) => cost(b) - cost(a))[0] ?? null;

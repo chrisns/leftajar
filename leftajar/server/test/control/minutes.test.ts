@@ -1,6 +1,9 @@
-import { pot, readable, type CorrectionInput } from '@leftajar/contract';
+import { join } from 'node:path';
+import { pot, readable, type Claim, type CorrectionInput } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { addUp } from '../../src/control/used.ts';
+import { all, openDatabase } from '../../src/db.ts';
+import { createSeal } from '../../src/seal.ts';
 import { at, checking, claim, counts, day, drafts, failsAs, minute, ready, start } from './helpers.ts';
 
 const used = (fun: number, trust = 0, on = '2026-12-08') => ({ day: on, funSeconds: fun * 60, trustSeconds: trust * 60 });
@@ -70,6 +73,37 @@ test('a claim first sent by a clock that ran ahead still takes its finish and it
   // Nor does an older finish that ends sooner.
   await send({ ...done, to: at('17:01'), finishedAt: at('17:01'), words: 'old' });
   expect(await mine()).toEqual(kept);
+});
+
+const helpPage = { url: 'https://www.childline.org.uk/get-support/', title: 'A private title' };
+const videoPage = { url: 'https://www.youtube.com/watch', title: 'Volcanoes' };
+
+test('a help site in a claim is never stored, first or as it grows, and the claim keeps its time', async () => {
+  const { alex, blue, dataDir, key } = await ready();
+  const grown = claim({ id: 'claim-2', to: at('16:40'), page: helpPage });
+  await blue.call('sendClaims', { claims: [claim({ page: helpPage }), claim({ id: 'claim-2', page: videoPage }), claim({ id: 'claim-3', page: videoPage })] });
+  await blue.call('sendClaims', { claims: [grown] });
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  const stored = all<{ id: string; sealed: Uint8Array }>(db, 'SELECT id, sealed FROM claims ORDER BY id').map((row) => createSeal(key).open(row.sealed, `claim:${blue.deviceId}:${row.id}`).toString());
+  db.close();
+  expect(stored.map((row) => (JSON.parse(row) as Claim).page)).toEqual([null, null, videoPage]);
+  expect(stored.join()).not.toMatch(/childline|private title/i);
+  expect((await alex.call('notes', { childId: 'juniper', localDate: null })).claims).toEqual(
+    [claim(), { ...grown, page: null }, claim({ id: 'claim-3', page: videoPage })].map((c) => ({ ...c, deviceId: blue.deviceId })));
+});
+
+test('a help site in a claim kept before it joined the list is not shown', async () => {
+  const { alex, blue, dataDir, key } = await ready();
+  await blue.call('sendClaims', { claims: [claim({ page: videoPage }), claim({ id: 'claim-2', page: videoPage })] });
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  const about = `claim:${blue.deviceId}:claim-1`;
+  const seal = createSeal(key);
+  const [row] = all<{ sealed: Uint8Array }>(db, 'SELECT sealed FROM claims WHERE id = ?', 'claim-1');
+  const words = JSON.parse(seal.open(row!.sealed, about).toString()) as Claim;
+  db.prepare('UPDATE claims SET sealed = ? WHERE id = ?').run(seal.close(Buffer.from(JSON.stringify({ ...words, page: helpPage })), about), 'claim-1');
+  db.close();
+  expect((await blue.call('myNotes', { localDate: null })).claims.map((c) => c.page)).toEqual([null, videoPage]);
+  expect((await alex.call('notes', { childId: 'juniper', localDate: null })).claims.map((c) => c.page)).toEqual([null, videoPage]);
 });
 
 test('a parent\'s "for school" makes trust time free again, wakes the laptop, and moves no fun', async () => {

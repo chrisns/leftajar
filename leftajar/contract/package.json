@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./help-sites": "./src/help-sites.ts",
     "./example": "./src/example.ts"
   },
   "dependencies": {

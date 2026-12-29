@@ -101,6 +101,15 @@ test('rules that make no sense are not saved', () => {
   expect(ok({ nights: { ...juniper.nights, other: { funCloses: '07:30', laptopCloses: null } } })).toBe(false);
   expect(ok({ unlisted: 'closed' })).toBe(false);
 });
+test('homework cannot shut before fun does, so a mistyped time is refused', () => {
+  // Fun closes at 19:00 the night before school. 08:00 typed for 20:00, or 04:00 for 16:00, would shut homework all day.
+  const errors = (laptopCloses: string | null) => {
+    const read = RulesDraft.safeParse({ ...juniper, nights: { ...juniper.nights, beforeSchool: { funCloses: '19:00', laptopCloses } } });
+    return read.success ? [] : read.error.issues.map((i) => i.path.join('.') + ': ' + i.message);
+  };
+  const refusal = ['nights.beforeSchool: Homework cannot shut before fun does'];
+  expect(['04:00', '08:00', '18:59', '19:00', '23:59', null].map(errors)).toEqual([refusal, refusal, refusal, [], [], []]);
+});
 
 const order = (id: string, what: object) => Order.parse({ id, by: 'Alex', at: T('16:00'), what });
 const day = '2026-12-08';
