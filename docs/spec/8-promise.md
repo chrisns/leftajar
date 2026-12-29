@@ -337,5 +337,3 @@ Rows that already cover part of this: U3, U4, U5, U6, U59, V5, V24, V51, V52, V7
 - Every combination of the causes listed is covered. A cause nobody has thought of should fall to "On" if pictures may be happening, and never to "No pictures of this page".
 - Rows marked MINE are one reader's judgement. The main ones are 1.5 while failing, 5.3, 7.2 and the words in section 10.
 - Nothing about how the sign looks is proven on a real Chromebook. No child has seen it.
-
-**Added on 29 December 2026.** Chris asked for a countdown that says whether the time counts as fun, in the bar at the bottom if it can be. ChromeOS lets an extension put only a dot there (`docs/vm-platform-tests.md`), so it is a sign at the bottom right of each page, just above the bar. When fun has run out the page says that this is why it is closed.
