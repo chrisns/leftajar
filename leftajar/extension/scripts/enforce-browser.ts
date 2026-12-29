@@ -58,7 +58,7 @@ let version = 0;
 async function rules(funMinutes: number): Promise<void> {
   const day = { ...all, funMinutes };
   const night = { funCloses: '23:59', laptopCloses: null };
-  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draftOf(exampleRules.juniper), days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draftOf(exampleRules.juniper), sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
   version += 1;
 }
 let orders = 0;
@@ -107,7 +107,7 @@ const shot = async (page: Page, name: string): Promise<void> => { if (keep) awai
 const go = async (page: Page, url: string): Promise<string> => { await page.goto(url).catch(() => undefined); await pause(700); return page.url(); };
 const isNotOpen = (url: string): boolean => url.includes('/not-open.html#');
 
-const [cloudgame, doc, hamsters, tube, bitesize, childline] = ['https://cloudgame.example/game/race', 'https://docs.google.com/document/d/castles/edit', 'https://hamsters.example/care', 'https://www.youtube.com/', 'https://www.bbc.co.uk/bitesize/', 'https://www.childline.org.uk/'];
+const [cloudgame, doc, hamsters, tube, bitesize, childline] = ['https://cloudgame.now.gg/game/race', 'https://docs.google.com/document/d/castles/edit', 'https://hamsters.example/care', 'https://www.youtube.com/', 'https://www.bbc.co.uk/bitesize/', 'https://www.childline.org.uk/'];
 await buildExtension({ out, updateUrl: null });
 const before = 'chrome.idle.queryState = async () => (await chrome.storage.session.get("testIdle")).testIdle ?? "active";'
   // Chrome ends a worker that hangs and starts another. This one hangs again each time.
@@ -351,7 +351,7 @@ try {
   await check('nothing went wrong at home, and no help page was ever sent', async () => {
     equal(home.problems.map(String), []);
     await control();
-    equal([bodies.length > 20, bodies.some((b) => b.includes('cloudgame.example'))], [true, true]); // or there would be nothing to find it in
+    equal([bodies.length > 20, bodies.some((b) => b.includes('cloudgame.now.gg'))], [true, true]); // or there would be nothing to find it in
     if ([...bodies, ...home.sent.map((s) => s.body)].some((b) => /childline/i.test(b))) throw new Error('it was sent');
   });
 } finally {

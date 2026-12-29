@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
-import { Version } from '@leftajar/contract';
+import { helpSites, Version } from '@leftajar/contract';
 import * as path from 'node:path/posix';
 
 /**
@@ -42,8 +42,8 @@ const agreed = {
   host_permissions: ['<all_urls>'],
   /** Whole, so that not one more page, file or moment slips in. */
   exactly: {
-    // Counts fun time, says how long is left, and shows why a page has closed.
-    content_scripts: [{ matches: ['http://*/*', 'https://*/*'], js: ['page.js'], run_at: 'document_start' }],
+    // Counts fun time, says how long is left, and shows why a page has closed. Never in a help site.
+    content_scripts: [{ matches: ['http://*/*', 'https://*/*'], js: ['page.js'], run_at: 'document_start', exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }],
     // The page a closed site is moved to.
     web_accessible_resources: [{ resources: ['not-open.html'], matches: ['http://*/*', 'https://*/*'] }],
   } as Record<string, unknown>,

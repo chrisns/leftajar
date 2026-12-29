@@ -13,6 +13,7 @@ import { openSiteSheet, sayNoSheet } from './sheets/open-site.ts';
 import { sessionSheet } from './sheets/session.ts';
 import { sitesSheet } from './sheets/sites.ts';
 import { stopSheet } from './sheets/stop.ts';
+import { drawCallRules } from './calls.ts';
 import { drawLook } from './look.ts';
 import { drawTold } from './told.ts';
 
@@ -152,7 +153,8 @@ export function createControl(options: ControlOptions) {
     },
     rules: (): Html | false => children.length > 0 && html`<section class="rules" aria-label="Limits and sites"><h2>Limits and sites</h2>
       ${children.map(({ childId, name, control }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
-        <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button></div>`)}
+        <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button>
+        ${options.overview().children.flatMap((c) => (c.childId === childId ? [drawCallRules(c) || html``] : []))}</div>`)}
       <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div>
 </section>`,
     /** true if the tap was one of ours. */

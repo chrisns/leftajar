@@ -34,7 +34,7 @@ async function step(what: string, job: () => unknown): Promise<void> {
   } catch (error) { console.log('FAIL  ' + what); throw error; }
 }
 
-const [cloudgame, doc, story, volcano, childline] = ['https://cloudgame.example/game/race', 'https://docs.google.com/document/d/rivers/edit', 'https://stories.example/mine', 'https://volcanoes.example/inside', 'https://www.childline.org.uk/'];
+const [cloudgame, doc, story, volcano, childline] = ['https://cloudgame.now.gg/game/race', 'https://docs.google.com/document/d/rivers/edit', 'https://stories.example/mine', 'https://volcanoes.example/inside', 'https://www.childline.org.uk/'];
 const typing = '<h2>My work</h2><textarea id=t rows=5 cols=60></textarea>';
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : host === 'docs.google.com' ? '<h1>Rivers project</h1><p>The river starts in the hills and runs to the sea.</p>' + typing
   : host === 'volcanoes.example' ? '<h1>Inside a volcano</h1><p>Magma gathers under the ground until the pressure is too great.</p>' : typing));
@@ -49,7 +49,7 @@ const port = await freePort();
 const origin = 'http://127.0.0.1:' + port;
 const family = new Program('family', {
   ...settings, LEFTAJAR_ORIGIN: origin, LEFTAJAR_PORT: String(port), LEFTAJAR_DATA_DIR: path(work, 'data'), LEFTAJAR_RELEASE_DIR: releases,
-  LEFTAJAR_PARENT_DIR: new URL('../../parent/dist', import.meta.url).pathname, LEFTAJAR_SEARCH: 'on',
+  LEFTAJAR_PARENT_DIR: new URL('../../parent/dist', import.meta.url).pathname,
 });
 const phones = await chromium.launch();
 let laptop: BrowserContext | null = null;
@@ -90,17 +90,17 @@ try {
   /** Waits for the laptop's own timer. Nothing here hurries it. */
   async function nextMinute(): Promise<number> {
     const before = await saved<number | null>('lastMinute');
-    return until('the next minute', 80, async () => { const last = await saved<number | null>('lastMinute'); return last !== before && await saved('unfinished') === null ? last : null; });
+    return until('the next minute', 80, async () => { const last = await saved<number | null>('lastMinute'); return last !== before && await (await worker(context)).evaluate(async () => ((await chrome.storage.session.get('minute')) as { minute?: { ended: boolean } }).minute?.ended === true) ? last : null; });
   }
-  const waiting = async (): Promise<{ minutes: number; words: number }> => (await worker(context)).evaluate(() => new Promise<{ minutes: number; words: number }>((done, no) => {
+  const waiting = async (): Promise<number> => (await worker(context)).evaluate(() => new Promise<number>((done, no) => {
     const open = indexedDB.open('leftajar');
     open.onerror = () => { no(open.error); };
     open.onsuccess = () => {
-      const change = open.result.transaction(['waiting', 'words']);
-      const [minutes, copied] = [change.objectStore('waiting').count(), change.objectStore('words').count()];
-      change.oncomplete = () => { open.result.close(); done({ minutes: minutes.result, words: copied.result }); };
+      const count = open.result.transaction('waiting').objectStore('waiting').count();
+      count.onsuccess = () => { open.result.close(); done(count.result); };
     };
   }));
+
 
   // ---- Before tea ----
   await step('a parent signs in, sets two minutes of fun, and the laptop joins', async () => {
@@ -112,17 +112,11 @@ try {
     const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = exampleRules.juniper;
     const day = { funOpens: '04:00', laptopOpens: null, funMinutes: 2 };
     const night = { funCloses: '23:59', laptopCloses: null };
-    const rules = await asParent<{ version?: number }>('saveRules', { childId: 'pretend', basedOn: 0, from: 'today', draft: { ...draft, days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+    const rules = await asParent<{ version?: number }>('saveRules', { childId: 'pretend', basedOn: 0, from: 'today', draft: { ...draft, sites: [...draft.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
     assert.equal(rules.version, 1);
     await phone.getByRole('button', { name: 'Join a laptop' }).click();
     await join(context, { origin }, await phone.locator('.code').innerText());
     await phone.getByRole('button', { name: 'Done' }).click();
-  });
-  await step('the parent takes our list of words to point out', async () => {
-    await phone.getByRole('button', { name: 'See and change the words' }).click();
-    await phone.getByRole('button', { name: /Start with our list/ }).click();
-    await phone.getByRole('button', { name: 'Remove go away' }).waitFor();
-    await phone.getByRole('button', { name: 'Close' }).click();
   });
 
   const joined = Date.now();
@@ -138,20 +132,6 @@ try {
     assert.equal(await reads(homework, 'leftajar-strip'), '', 'homework says nothing of fun');
   });
   let homeworkTo = 0;
-  await step('the unkind comment on that page is at the top of the parent\'s list, whole, with its name', async () => {
-    const look = phone.getByRole('region', { name: 'To look at' });
-    await seen(phone, 'the comment', 60, () => look.getByText('your part is rubbish, go away', { exact: true }).isVisible());
-    assert.match(await look.locator('li').first().innerText(), /^Messages[^]*Linden Example/);
-    await look.getByText(/On the family's list: .*go away/).waitFor();
-    assert.ok(!(await phone.content()).includes('NOT POSTED YET'));
-    await look.scrollIntoViewIfNeeded();
-    await shot(phone, 'comment');
-  });
-  await step('the words in the picture are read here too, by a program on this computer', async () => {
-    if (!(await notes()).reading.on) return 'NOT SHOWN, because tesseract is not installed here';
-    await until('it is read', 60, async () => (await notes()).reading.notReadYet === 0);
-    return (await notes()).reading.couldNotRead + ' could not be read';
-  });
 
   await step('homework is counted as homework, and not a second of it as fun', async () => {
     const inside = async (): Promise<DayNotes['counted']> => (await notes()).counted.filter((c) => Date.parse(c.at) + 60_000 <= homeworkTo);
@@ -295,7 +275,7 @@ try {
     assert.equal(await cover(homework), '');
     await until('the cover', 45, () => cover(writing));
     assert.equal(await words(writing), 'Once there was a fox who');
-    held = (await waiting()).minutes;
+    held = await waiting();
     assert.ok(held >= 3, 'only ' + held + ' pictures waiting');
     return held + ' minutes of pictures wait on the laptop';
   });
@@ -303,8 +283,8 @@ try {
   // ---- It comes back ----
   await homework.bringToFront();
   await family.start();
-  await step('the server starts again: the pictures, the copied words and the ask all arrive', async () => {
-    await until('nothing waits', 150, async () => { const left = await waiting(); return left.minutes === 0 && left.words === 0; });
+  await step('the server starts again: the pictures and the ask all arrive', async () => {
+    await until('nothing waits', 150, async () => await waiting() === 0);
     await seen(phone, 'the ask', 90, () => phone.getByRole('region', { name: 'Asked for' }).getByText('nearly at the finish').isVisible());
     await phone.getByRole('button', { name: 'Say no to Juniper' }).click();
     await phone.locator('dialog.sheet').getByRole('button', { name: /^(Say no|No)/ }).last().click();
@@ -335,16 +315,6 @@ try {
   });
 
   // ---- After bedtime ----
-  await step('every picture was read, and what the child typed can be found in one', async () => {
-    const { reading } = await notes();
-    if (!reading.on) return 'NOT SHOWN, because tesseract is not installed here';
-    await until('all are read', 180, async () => (await notes()).reading.notReadYet === 0);
-    assert.equal((await notes()).reading.couldNotRead, 0);
-    const { found } = await asParent<Output<'search'>>('search', { childId: 'pretend', words: 'Severn' });
-    const lines = found.filter((f) => f.foundIn === 'picture').map((f) => f.line);
-    assert.ok(lines.some((l) => /longest river/i.test(l)), 'found: ' + JSON.stringify(found));
-    return `“${lines[0]}”`;
-  });
   await step('the parent looks at what the child marked, and says it was their own interest. No minutes move', async () => {
     const before = (await control()).used;
     await lookAgain(phone);
@@ -361,19 +331,10 @@ try {
     assert.ok(Math.abs(Date.parse(answer!.from) - interest.from) < 90_000 && Math.abs(Date.parse(answer!.to) - interest.to) < 90_000, 'the wrong stretch');
     assert.equal((await control()).used.funSeconds, before.funSeconds);
   });
-  await step('the parent searches, and is told that the child will see it', async () => {
-    await phone.getByRole('button', { name: "Search Juniper's days" }).click();
-    const sheet = phone.locator('dialog.sheet');
-    await sheet.getByText('Juniper will see that you looked, and for what.').waitFor();
-    await sheet.getByLabel('Look for').fill('rubbish');
-    await sheet.getByRole('button', { name: 'Search', exact: true }).click();
-    await sheet.getByText('Linden Example: your part is rubbish, go away').first().waitFor();
-    await sheet.getByRole('button', { name: 'Close' }).click();
-  });
-  await step('the child sees all of it: the comment, the search, who said what', async () => {
+  await step('the child sees who said what', async () => {
     const mine = await context.newPage();
     await mine.goto(ourPages + 'day.html');
-    for (const text of ['your part is rubbish, go away', /Alex searched for “rubbish”/, /Alex said own interest/, 'Alex said no.']) await mine.getByText(text, { exact: typeof text === 'string' && !text.startsWith('Alex') }).first().waitFor();
+    for (const text of [/Alex said own interest/, 'Alex said no.']) await mine.getByText(text, { exact: typeof text === 'string' && !text.startsWith('Alex') }).first().waitFor();
     await shot(mine, 'child-day');
     await mine.close();
   });

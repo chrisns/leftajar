@@ -1,3 +1,4 @@
+import { helpSites } from '@leftajar/contract';
 import { createPrivateKey, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -155,10 +156,13 @@ describe('what changed since the last release', () => {
 describe('what the manifest asks for', () => {
   const real = JSON.parse(readFileSync(new URL('../../extension/static/manifest.json', import.meta.url), 'utf8')) as Record<string, unknown> & { permissions: string[] };
   const check = (changes: object): string[] => {
-    const whole = { ...real, version: '0.1.0', update_url: manifestUpdateUrl, ...changes };
+    // As the build writes it: kept out of every help site.
+    const content_scripts = (real['content_scripts'] as object[]).map((script) => ({ ...script, exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }));
+    const whole = { ...real, content_scripts, version: '0.1.0', update_url: manifestUpdateUrl, ...changes };
     return problemsIn(new Map([['manifest.json', Buffer.from(JSON.stringify(whole))]]), '0.1.0', { baseAddress: 'https://jar.home.example', names: [] }).filter((problem) => !problem.includes('not in the package'));
   };
   test('the real one passes', () => { expect(check({})).toEqual([]); });
+  test('a script of ours that could run in a help site is refused', () => { expect(check({ content_scripts: real['content_scripts'] })).toEqual([expect.stringContaining('content_scripts, which nobody agreed')]); });
   test.each([
     ['cookies', { permissions: [...real.permissions, 'cookies'] }], ['debugger', { permissions: [...real.permissions, 'debugger'] }],
     ['optional_permissions', { optional_permissions: ['history'] }], ['externally_connectable', { externally_connectable: { matches: ['https://thief.example/*'] } }],

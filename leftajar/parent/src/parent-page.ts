@@ -307,6 +307,8 @@ export function home(state: State): Html {
   /** "just now" may be said only while home is answering, and has lately. */
   const current = !lost && !checking && now - Date.parse(overview.serverTime) < 90_000;
   const asOf = clockAndDay(overview.serverTime, dateOf(now, zone), zone);
+  // Limits on calls stand with the others. A server with no others still has these.
+  const limits = control?.rules();
   return html`<main>
     ${lost ? html`<p class="alarm" role="alert">Cannot reach home. This is how things were at ${asOf}. <button data-do="again">Try again</button></p>`
       : checking && html`<p class="checking" role="status">Checking. This is how things were at ${asOf}.</p>`}
@@ -323,11 +325,11 @@ export function home(state: State): Html {
       const day = days.get(childId);
       return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${control?.look(childId)}${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId), ...(control ? { under: control.under(childId) } : {}) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawCalls(day, true)}${day && drawKept(day, true)}</section>`;
     })}</div>${drawKey()}${worried(shown.keptDays)}`}
-    ${control?.rules()}
+    ${limits}
     ${settled && html`<section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
       ${overview.children.map((child) => html`<div data-key="${child.childId}"><h3>${child.name}</h3>
         ${child.laptops.map((laptop) => laptopLine(laptop, offered(child, overview), now, zone, current))}
-        ${drawCallRules(child)}
+        ${!limits && drawCallRules(child)}
         <button class="quiet" data-do="join" data-owner="${child.childId}">${child.laptops.length > 0 ? 'Join another laptop' : 'Join a laptop'}</button></div>`)}
     </section>`}
     <footer>${shown && html`<p>Pictures are kept for ${count(shown.keptDays, 'day')} from when they were taken, then deleted. After a trip, look at the oldest day first. The children can see the same ones. They show what was open on a child's account, not who was sitting there. "Keep this", on a picture, holds it for longer. There is no second copy of anything here.</p>`}<button class="quiet" data-do="sign-out">Sign out</button></footer></main>`;

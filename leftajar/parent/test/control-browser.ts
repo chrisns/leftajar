@@ -497,6 +497,14 @@ await check('the child\'s page before any limits is 0.1\'s', { child: true, befo
 });
 await check('the child\'s page on a small screen', { child: true, size: small }, async (page) => { await page.getByRole('region', { name: 'My time' }).waitFor(); await shot(page, 'child-small', true); await audit(page); });
 await check('search is not offered until it is turned on', {}, async (page) => { assert.equal(await page.getByRole('button', { name: /^Search/ }).count(), 0); });
+await check('limits on calls stand with that child\'s other limits, once', { before: (h) => { for (const child of h.overview.children) child.callRules = null; } }, async (page) => {
+  const limits = page.getByRole('region', { name: 'Limits and sites' });
+  await limits.getByRole('heading', { name: 'Calls Juniper can make' }).waitFor();
+  assert.deepEqual([await limits.getByRole('button', { name: 'Change calls' }).count(), await page.getByRole('button', { name: 'Change calls' }).count()], [2, 2]);
+  await limits.scrollIntoViewIfNeeded();
+  await shot(page, 'limits-and-calls');
+  await audit(page);
+});
 await browser.close();
 console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');
 process.exit(failures === 0 ? 0 : 1);
