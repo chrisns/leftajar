@@ -434,6 +434,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 5. Add days with no school. Until you do, Monday to Friday are school days.
 6. Press **Save**. Limits start tomorrow unless you choose **Today**.
 7. Press **See and change the list**, and add the games your child plays. **A game on the list closes when time is up. One that is not is only covered,** and may still be playable underneath.
+8. **For an online lesson, add two sites as Homework: the lesson's own, and the one its call runs on.** They are often different. With only one on the list, a lesson with both side by side uses up fun time.
 
 **During the day,** each child's card has these:
 
@@ -442,6 +443,8 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 | The button for 15 minutes | Gives 15 more minutes of fun |
 | **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept |
 | **Open a site** | Opens one site that is shut |
+
+**To give fun time back,** press **Say what this was** under a day's pictures, choose the part, then **School**. What it cost comes back at once. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
 
 If the card says "Not on the laptop yet", the laptop has not heard. When it is away from home it goes by the last limits it had.
 

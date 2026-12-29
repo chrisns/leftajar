@@ -187,6 +187,7 @@ Everybody else, and every account at Google, stays as it was.
 | 8 | Before the next Chrome update: photograph every row of `chrome://policy` | 5 min |
 | 9 | Remove the pretend child and add them back | 10 min |
 | 10 | Any other laptop: lines 1 to 18, then 28 to 30 | 15 min |
+| 11 | From version 0.2: a test lesson and its call side by side on a split screen. Read both addresses off the screen, list both as Homework, then see that ten minutes use no fun time | 20 min |
 
 ## Where the screen names come from
 

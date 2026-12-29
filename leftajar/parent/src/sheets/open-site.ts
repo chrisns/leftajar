@@ -18,8 +18,13 @@ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { k
   // One page asked for is not a wish for the whole site, so start with the narrowest.
   const picker = createPicker(ask?.url ?? '', true);
   let as: OpenAs | null = null;
-  let length: 'hour' | 'today' | 'always' = 'today';
-  const until = (): string => (length === 'hour' ? new Date(Date.parse(host.now()) + hour).toISOString() : endOfDay(host.child(childId).control.day, host.timeZone()));
+  let chosen: 'hour' | 'today' | 'always' | null = null;
+  /** Until a parent taps one. Homework starts on an hour, so a game a teacher set is not free all day. Where every new site needs a yes, an hour would shut homework, so there it starts on the day. */
+  const lengthNow = (): 'hour' | 'today' | 'always' => {
+    const { control } = host.child(childId);
+    return chosen ?? (as === 'school' && rulesFor(control.rules, control.day)?.unlisted !== 'ask' ? 'hour' : 'today');
+  };
+  const until = (): string => (lengthNow() === 'hour' ? new Date(Date.parse(host.now()) + hour).toISOString() : endOfDay(host.child(childId).control.day, host.timeZone()));
   /** Homework is on the list already, or the rules would be refused: say so before the tap. */
   const problem = (site: Site): string | null => {
     const newest = newestRules(host.child(childId).control);
@@ -38,8 +43,8 @@ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { k
           <a class="button" href="${reportableUrl(ask.url)}" target="_blank" rel="noopener noreferrer">Look at the page</a></div>`}
         ${picker.draw(ask !== null)}
         ${chips('as', 'What is it?', asChoices, as)}
-        ${chips('length', 'For how long?', [{ value: 'hour', words: '1 hour' }, { value: 'today', words: 'Today' }, { value: 'always', words: 'Always' }], length)}
-        ${wrong ? html`<p class="heads-up">${wrong}</p>` : site && as && well(`${siteWords(site)} opens for ${name} ${length === 'always' ? 'from now on' : length === 'hour' ? 'until ' + clockAt(until(), host.timeZone()) : 'until the end of today'}.`, kindWords[as].long,
+        ${chips('length', 'For how long?', [{ value: 'hour', words: '1 hour' }, { value: 'today', words: 'Today' }, { value: 'always', words: 'Always' }], lengthNow())}
+        ${wrong ? html`<p class="heads-up">${wrong}</p>` : site && as && well(`${siteWords(site)} opens for ${name} ${lengthNow() === 'always' ? 'from now on' : lengthNow() === 'hour' ? 'until ' + clockAt(until(), host.timeZone()) : 'until the end of today'}.`, kindWords[as].long,
           now && covers(now, 'https://' + siteWords(site)) && `It is on the list now as: ${kindWords[now.kind].short.toLowerCase()}.`)}`;
     },
     main: () => {
@@ -50,15 +55,15 @@ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { k
     tap: (what, value) => {
       if (what === 'part') picker.tap(value);
       else if (what === 'as') as = value as OpenAs;
-      else length = value as typeof length;
+      else chosen = value as NonNullable<typeof chosen>;
     },
     press() {
       const [site, id, kind, to] = [picker.chosen()!, newId(), as!, until()];
       const askId = ask?.id;
       const steps: Step[] = askId
         // The server changes the rules for "always", so the child gets one answer and not two.
-        ? [() => host.call('answerAsk', { askId, says: 'yes', note: null, minutes: null, open: { site, as: kind, until: length === 'always' ? null : to } })]
-        : length === 'always' ? siteSaves(host.call, host.child(childId).control, [setSite(site, kind)], 'today')
+        ? [() => host.call('answerAsk', { askId, says: 'yes', note: null, minutes: null, open: { site, as: kind, until: lengthNow() === 'always' ? null : to } })]
+        : lengthNow() === 'always' ? siteSaves(host.call, host.child(childId).control, [setSite(site, kind)], 'today')
           : [() => host.call('press', { childId, id, press: { kind: 'open-site', site, as: kind, to } })];
       return sender.start(steps);
     },
