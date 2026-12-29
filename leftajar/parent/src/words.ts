@@ -33,7 +33,7 @@ export const notice = (keptDays: number | null): string[] => [
   'The pictures show what you and your friends type, and your searches. The page\'s name and address are kept too.',
   'It never uses the camera or the microphone. It leaves out video calls.',
   'Your grown-ups see which call service you opened, and when. They choose which work, and when.',
-  'When fun time ends, fun closes. A sign shows when it counts. You can ask for more.',
+  'Fun time can be limited. A sign counts it down. You can ask for more.',
   'If a call upsets you, press the button on your pictures.',
   'Your grown-ups see the pictures. So can you: click the Leftajar sign.',
   'It leaves out banks, password pages, and help pages like Childline. Other help pages might be pictured. Nobody is told which page.',
