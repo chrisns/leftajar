@@ -92,9 +92,10 @@ export const pages: Record<string, string> = {
   'www.childline.org.uk': '<h1>Help</h1>',
   'meet.google.com': '<h1>A lesson</h1>',
   'us02web.zoom.us': '<h1>A lesson</h1>',
+  // Not before it has loaded: Chrome holds a page's load open for a video that has no picture yet.
   // What came down a real connection from somebody else, as in any call: one on a site we know, one on a site we do not.
   'web.whatsapp.com': '<h1>Chats</h1><button onclick="callNow()">Call</button>' + remoteVideo,
-  'room.example': '<h1>A room</h1>' + remoteVideo + '<script>callNow()</script>',
+  'room.example': '<h1>A room</h1>' + remoteVideo + '<script>addEventListener("load", () => { callNow(); })</script>',
   // The box is on show, but only inside a frame from another site. Neither address keeps the page out.
   'club.example': '<h1>Chess club</h1><iframe width=400 height=120 src="https://accounts.google.com/box"></iframe>',
 };
