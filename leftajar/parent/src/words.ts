@@ -29,17 +29,18 @@ export const elseInFront = 'Something else was in front';
  * Read aloud: see test/notice.test.ts for how long it may be.
  */
 export const notice = (keptDays: number | null): string[] => [
-  'This laptop takes a picture of your Chrome windows once a minute. It does this while you use it, homework too. Hiding our sign does not stop it.',
+  'This laptop takes a picture of your Chrome windows once a minute. Homework too. Hiding our sign does not stop it.',
   'The pictures show what you and your friends type, and your searches. The page\'s name and address are kept too.',
-  'It never turns on the camera or the microphone. It leaves out video calls.',
+  'It never uses the camera or the microphone. It leaves out video calls.',
   'Your grown-ups see which call service you opened, and when. They choose which work, and when.',
+  'Fun time can be limited. When it ends, fun closes. You can ask for more.',
   'If a call upsets you, press the button on your pictures.',
-  'Your grown-ups can see the pictures. So can you: click the Leftajar sign.',
-  'It leaves out banks, password pages, and help pages like Childline. Other help pages might be pictured. Nobody is told which page it was.',
+  'Your grown-ups see the pictures. So can you: click the Leftajar sign.',
+  'It leaves out banks, password pages, and help pages like Childline. Other help pages might be pictured. Nobody is told which page.',
   'It leaves out most searches naming a help service. Other searches and AI chats are pictured.',
   keptDays !== null && Number.isInteger(keptDays) && keptDays >= 1 && keptDays <= 30 ? `The pictures are kept for ${count(keptDays, 'day')}.` : 'The pictures are kept for some days. Ask how many.',
   'A grown-up can keep some for longer. You can see who did.',
-  'Pictures miss a lot. Your grown-ups might not see them all. If something is wrong or upsets you, tell a grown-up.',
+  'Pictures miss a lot, and grown-ups might not see them. If something is wrong, tell a grown-up.',
 ];
 
 /** When the page itself breaks. Leaving the last thing up would look like a quiet day. */

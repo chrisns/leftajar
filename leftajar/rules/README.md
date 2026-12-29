@@ -1,6 +1,6 @@
 # Rules
 
-> **Warning: unfinished. Do not use this with a real child, and do not put it on the internet.** It lacks protections that [0.1](../../../leftajar/README.md) has, against requests from other websites and against guessing passphrases.
+> **Part of 0.2, which is not released.** Nobody has run it on a real Chromebook.
 
 Is this page open, what does a second cost, when must it stop. Pure: no clock, storage, network or browser. The house rules are `at()` in `src/case.ts`. Read that first.
 

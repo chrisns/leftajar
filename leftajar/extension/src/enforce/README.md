@@ -1,6 +1,6 @@
 # Enforce
 
-> **Warning: unfinished. Do not use this with a real child, and do not put it on the internet.** It lacks protections that [0.1](../../../../../leftajar/README.md) has, against requests from other websites and against guessing passphrases.
+> **Part of 0.2, which is not released.** Nobody has run it on a real Chromebook.
 
 The extension's second worker. It counts, warns, shuts and asks. `rules/` decides, `server/src/control/` is home, and this makes Chrome do it. Start at `review()` in `worker.ts`: every event ends there, and it can run at any moment.
 

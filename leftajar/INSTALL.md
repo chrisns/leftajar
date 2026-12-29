@@ -20,7 +20,7 @@ For the parent who runs the Google Admin console. Do the steps in order, and sto
 | You want it all to stop | "Backing out" |
 
 - **Nothing here wipes a laptop or deletes an account.** During the trial any accounts the children already have stay exactly as they are.
-- **Start with a pretend child.** Version 0.1 only shows what a laptop is used for. It has no time limits and no blocking, and Family Link does not follow a managed account. A real child on one would have fewer limits than today.
+- **Start with a pretend child.** Family Link does not follow a managed account, and Leftajar's own limits do nothing until a parent saves some. Versions before 0.2 have none at all. Until then a real child would have fewer limits than today.
 - **Unproven** marks what nobody has yet seen on a real Chromebook. The full list is at the end.
 - **After step 4 is the best place to stop.** Google says a new account or a changed policy can take up to 24 hours, so let the night do the waiting.
 
@@ -287,7 +287,7 @@ If it goes straight back to the sign-in screen, Chrome may not have been able to
 
 You should see a message that the account is managed, then an ordinary desktop. The other people should still be on the sign-in screen. **Unproven.**
 
-**From here on, sign the pretend child out whenever you walk away, and always overnight.** This account has no limits. Whoever opens the lid could use it, and once the laptop has joined they would be pictured under the wrong name, without having been told.
+**From here on, sign the pretend child out whenever you walk away, and always overnight.** This account has no limits until you save some. Whoever opens the lid could use it, and once the laptop has joined they would be pictured under the wrong name, without having been told.
 
 ## 6. Check the policies arrived
 
@@ -422,6 +422,34 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 8. **Know what happens to video calls.** They are never pictured: not Meet, Teams, Zoom or any other service we know, and not a live camera or voice in another page. Zoom was pictured up to version 0.1.1. Instead, your page says which service was opened and when. It shows that when you open it: nothing is sent to your phone. **It can miss a call**: an Android app, a service we do not know, or a laptop on an older version. A real call on a Chromebook is **unproven**.
 9. **Choose which calls work, and when.** On your page, under **Limits and sites**, press **Change calls**. Nothing is limited until you do. It works in Chrome only. Ask the school before you stop Meet or Teams: lessons may use them, and so may a counsellor.
 10. **Show each child the button.** "Something on a call upset me" is at the top of their pictures. It asks nothing, and tells every grown-up who uses your page the time and no more. Agree now what you will do when it is pressed: go to them, listen, and do not ask to be shown anything. You see it only when you open your page, so look often.
+
+## Set time limits
+
+**From version 0.2. Unproven on a real Chromebook.** Nothing is counted or shut until you save some limits. Agree them with the child first.
+
+1. On your phone, under **Limits and sites**, press the button to set that child's limits. The numbers you see are only a place to start.
+2. For school days, weekends and holidays, choose how much fun, and when it opens. Then choose when fun shuts, before a school day and on any other night.
+3. Leave **Homework at night** on **Never shuts**, unless you want the laptop to stop for bed. Help sites open whatever you choose.
+4. Choose what a site on no list is: **The child says**, **Is fun**, or **Ask first**.
+5. Add days with no school. Until you do, Monday to Friday are school days.
+6. Press **Save**. Limits start tomorrow unless you choose **Today**.
+7. Press **See and change the list**, and add the games your child plays. **A game on the list closes when time is up. One that is not is only covered,** and may still be playable underneath.
+
+**During the day,** each child's card has these:
+
+| Press | It does |
+|---|---|
+| The button for 15 minutes | Gives 15 more minutes of fun |
+| **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept |
+| **Open a site** | Opens one site that is shut |
+
+If the card says "Not on the laptop yet", the laptop has not heard. When it is away from home it goes by the last limits it had.
+
+**What the child sees.** The time left, a warning before it ends, and a page that says why something has closed. They can ask for more time or for a site, and say **For school** or **Just finding out**. You answer on your page: nothing is sent to your phone, so look. Half-typed work is covered and kept, not lost.
+
+**What it cannot do.** It works in Chrome only: not in Android apps, guest browsing or another account. Homework with a video inside it counts as homework.
+
+**The server cannot go back.** Once a 0.2 server has started, an older one refuses its data. Update the server first, on a different day from the laptops.
 
 ## What to tell the children, and what to know yourselves
 
@@ -784,6 +812,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - Signing out and in to get an update that Chrome has put off.
 - The licensing steps, the **Override**, and what **Choose your setup** does with this account.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
+- Time limits, on a real Chromebook: that fun is counted, warned of and closed, that a request reaches a parent, and what a controller or a real streamed game does.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.

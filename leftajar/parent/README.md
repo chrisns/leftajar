@@ -1,7 +1,5 @@
 # The pages
 
-> **Warning: unfinished. Do not use this with a real child, and do not put it on the internet.** It lacks protections that [0.1](../../../leftajar/README.md) has, against requests from other websites and against guessing passphrases.
-
 Two pages, the same day on both. The parent's is for a phone, and the server sends it. The child's opens from the sign on the laptop, and is part of the extension.
 
 ```sh
@@ -44,7 +42,7 @@ When home does not answer it shows `whenAway()` instead, which is what the lapto
 
 ## What to look at
 
-`look.ts` draws the rows, every message and who searched, the same for a parent and a child. It always says how many pictures nobody has read. `sheets/words.ts` and `sheets/search.ts` are the two sheets. A child's own flag has no button yet: `raiseFlag` works on the server and nothing calls it.
+`look.ts` draws the rows, the same for a parent and a child. Nothing in this version reads the words in a picture or searches them, and the page says so.
 
 ## Rules
 

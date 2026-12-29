@@ -1,7 +1,5 @@
 # The servers
 
-> **Warning: unfinished. Do not use this with a real child, and do not put it on the internet.** It lacks protections that [0.1](../../../leftajar/README.md) has, against requests from other websites and against guessing passphrases.
-
 Two programs from one image. They share no process, no key and no data.
 
 | | Family server, `family.mjs` | Update server, `updates.mjs` |
@@ -26,7 +24,6 @@ Everything is an environment variable. A missing or unsafe one stops the program
 | `LEFTAJAR_PARENT_DIR` | family | `parent/dist`. The image sets it |
 | `LEFTAJAR_HOUSEHOLD` | family | Path of a file like `deploy/household.example.json` |
 | `LEFTAJAR_PICTURE_KEY` | family | 32 bytes in base64 |
-| `LEFTAJAR_SEARCH` | family | `on` lets a parent search the words. `off` unless told otherwise. Agree it at home first |
 | `LEFTAJAR_HOST`, `LEFTAJAR_PORT` | both | `127.0.0.1` unless told otherwise |
 
 The household file says which folder of releases each child's laptops follow (`updates`). It must be the folder in that laptop's policy. Otherwise the laptop is told of a version Chrome cannot find.
@@ -43,10 +40,6 @@ LEFTAJAR_ORIGIN=http://localhost:8080 ... node server/dist/family.mjs
 ```
 
 In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs no port.
-
-## Reading the pictures
-
-If `tesseract` and its English data are installed, as in the image, every picture is read one at a time at low priority, the newest first. A laptop never waits for it. The words are sealed and go with their picture. Without the program the server says so once in its log and carries on, and the parent page says nobody has read them. A picture it fails on, or that takes over 30 seconds, is marked and not tried again.
 
 ## Jobs with no page yet
 

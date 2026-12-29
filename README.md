@@ -8,7 +8,7 @@ Leftajar takes a picture of a child's Chromebook screen once a minute and shows 
 
 This is version 0.1, written for one household.
 
-- **It only shows.** It has no time limits and blocks nothing.
+- **It only shows.** Time limits are written for 0.2, which is not released and has not been on a Chromebook.
 - **It passed every check in a ChromeOS virtual machine**, with a pretend child and stand-in pages: [what was tested](docs/TESTED-ON-CHROMEOS.md).
 - **Nobody has yet run it on a real Chromebook with a real Google account.** Start with a pretend child, as the guide does.
 

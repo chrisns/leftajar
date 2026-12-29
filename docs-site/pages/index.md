@@ -26,7 +26,7 @@ lede: Leftajar takes a picture of a child’s Chromebook once a minute and shows
 
 ## How far it has got
 
-Version 0.1 only shows. It has no time limits and it blocks nothing. It has passed every check in a ChromeOS test machine, and **nobody has yet run it on a real Chromebook with a real Google account**. So start with a pretend child, which is what the setup steps do.
+Version 0.1 only shows. It has no time limits and it blocks nothing. [Time limits](child-limits.html) are written for 0.2, which is not released. Version 0.1 has passed every check in a ChromeOS test machine, and **nobody has yet run it on a real Chromebook with a real Google account**. So start with a pretend child, which is what the setup steps do.
 
 - Where a step says **Unproven**, nobody has seen it work on a real Chromebook. [Tested, and not](status.html) has the list.
 - An empty frame marked “Still to capture” is a screen nobody has photographed yet. I have not drawn what it might look like. [They are all listed here](shots.html).
