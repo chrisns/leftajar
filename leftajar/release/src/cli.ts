@@ -6,6 +6,7 @@ import { NotStaged, Records, pathOf } from './records.ts';
 import { promote, release, restage, undo, type Made, type Person } from './release.ts';
 import { updateUrl } from './update-xml.ts';
 import { fromOnePassword } from './one-password.ts';
+import { keptIn } from './passphrase-cache.ts';
 import { workspace } from './workspace.ts';
 
 const usage = `npm run release -- [patch | minor | major | 0.2.0]   test, build, sign and publish to the first channel
@@ -54,9 +55,11 @@ function agreedIn(given: string[]): string | null {
 /** Looks at the key now, so that a missing or unlocked one is refused before the tests, and gets its passphrase last. */
 function person(wanted: string, agreed: string | null): Person {
   const settings = new Records(home).settings();
-  const { passphraseFrom } = settings;
+  const { passphraseFrom, passphraseCache } = settings;
   if (passphraseFrom === undefined) needsAPerson();
-  const unlock = passphraseFrom === undefined ? unlockFrom(pathOf(settings.signingKey), askQuietly) : unlockFrom(pathOf(settings.signingKey), fromOnePassword(passphraseFrom), 1);
+  const unlock = passphraseFrom === undefined ? unlockFrom(pathOf(settings.signingKey), askQuietly) : passphraseCache === undefined ? unlockFrom(pathOf(settings.signingKey), fromOnePassword(passphraseFrom), 1)
+    : unlockFrom(pathOf(settings.signingKey), keptIn(pathOf(passphraseCache), fromOnePassword(passphraseFrom)), 2);
+  if (passphraseCache !== undefined) console.error(`FOR DEVELOPMENT ONLY: the passphrase is kept in ${passphraseCache}. Before a child has Leftajar, delete it and make a new key and passphrase.`);
   return {
     unlock,
     agree: async (what, { code, diff }) => {

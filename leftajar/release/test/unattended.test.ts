@@ -1,11 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Agree } from '../src/changes.ts';
 import { createKey, unlockFrom } from '../src/key.ts';
 import { fromOnePassword } from '../src/one-password.ts';
+import { keptIn } from '../src/passphrase-cache.ts';
 import { Records } from '../src/records.ts';
 import { release, type Workspace } from '../src/release.ts';
 import { beginTests, fingerprint, hasPassed } from '../src/tested.ts';
@@ -53,6 +54,33 @@ describe('the passphrase from 1Password', () => {
     pretendOp('true');
     await expect(fromOnePassword(reference)('')).rejects.toThrow('it was empty');
   });
+  describe('kept for development', () => {
+    const unlock = (path: string, cache: string) => unlockFrom(path, keptIn(cache, fromOnePassword(reference)), 2)();
+    const asked = (calls: string): number => (readFileSync(calls, 'utf8').match(/^read/gm) ?? []).length;
+    test('1Password is asked once, and only its owner can read the file', async () => {
+      const calls = pretendOp(`printf '%s' '${passphrase}'`);
+      const [path, cache] = [key(), join(home, 'kept/passphrase')];
+      for (let i = 0; i < 3; i += 1) expect((await unlock(path, cache)).type).toBe('private');
+      expect(asked(calls)).toBe(1);
+      expect([statSync(cache).mode & 0o777, statSync(dirname(cache)).mode & 0o777]).toEqual([0o600, 0o700]);
+      chmodSync(cache, 0o644);
+      await expect(unlock(path, cache)).rejects.toThrow('only you can read');
+    });
+    test('an old one is thrown away and asked for again', async () => {
+      const calls = pretendOp(`printf '%s' '${passphrase}'`);
+      const cache = join(home, 'passphrase');
+      writeFileSync(cache, 'the last one', { mode: 0o600 });
+      vi.spyOn(console, 'error').mockReturnValue();
+      expect((await unlock(key(), cache)).type).toBe('private');
+      expect(asked(calls)).toBe(1);
+      expect(readFileSync(cache, 'utf8')).toBe(passphrase);
+    });
+    test('nothing is kept when 1Password refuses', async () => {
+      pretendOp('exit 1');
+      await expect(unlock(key(), join(home, 'passphrase'))).rejects.toThrow('1Password');
+      expect(existsSync(join(home, 'passphrase'))).toBe(false);
+    });
+  });
   describe('in an Environment', () => {
     const id = 'a1'.repeat(13);
     const holds = (...secrets: object[]): string => pretendOp(`printf '%s' '${JSON.stringify(secrets)}'`);
@@ -79,6 +107,12 @@ describe('the passphrase from 1Password', () => {
     expect(new Records(home).settings().passphraseFrom).toBeUndefined();
     write('settings.local.json', { passphraseFrom: reference });
     expect(new Records(home).settings()).toMatchObject({ baseAddress: shared.baseAddress, passphraseFrom: reference });
+    write('settings.local.json', { passphraseFrom: reference, passphraseCache: '~/somewhere/passphrase' });
+    expect(new Records(home).settings()).toMatchObject({ passphraseCache: '~/somewhere/passphrase' });
+    for (const wrong of ['passphrase', new URL('../passphrase', import.meta.url).pathname]) {
+      write('settings.local.json', { passphraseFrom: reference, passphraseCache: wrong });
+      expect(() => new Records(home).settings()).toThrow('outside this project');
+    }
     write('settings.local.json', { passphraseFrom: passphrase });
     expect(() => new Records(home).settings()).toThrow('must be like op://');
     write('settings.json', { ...shared, passphraseFrom: reference });
