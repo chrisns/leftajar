@@ -18,7 +18,7 @@
     "test": "vitest run",
     "typecheck": "node scripts/typecheck.mjs",
     "check": "npm run typecheck && npm test",
-    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" extension/scripts/known-page.ts parent/test/browser.ts parent/test/with-server.ts",
+    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" \"extension/scripts/browser.ts --part offline\" \"extension/scripts/browser.ts --part boxes\" extension/scripts/known-page.ts parent/test/browser.ts parent/test/with-server.ts",
     "whole": "node proof/scripts/all.ts --together",
     "prove": "npm run check && npm run whole"
   },
