@@ -468,13 +468,13 @@ var RulesDraft = z11.object({
   days: z11.object({ school: DayPlan, weekend: DayPlan, holiday: DayPlan }),
   /** Closing times look at tomorrow: Sunday is a night before school, and Friday is not. */
   nights: z11.object({ beforeSchool: Night, other: Night }),
-  /** Free minutes a day for the two buttons, shared. */
+  /** Free minutes a day for sites on no list, or before unlistedAfter was chosen for the two buttons, shared. */
   trustMinutes: minutes,
   /** For school, once those are gone: still free, or fun time that a parent can give back? Just finding out always becomes fun. */
   schoolPastTrust: z11.enum(["stays-free", "uses-fun"]),
   /**
    * What a page on no list does once the day's free minutes are gone, for whichever way the parents choose. Not there: the two buttons, as
-   * before. No page offers it yet, and nothing may set it until both parents have chosen.
+   * before. A family starts with 'uses-fun', and the limits sheet changes it.
    */
   unlistedAfter: z11.enum(["uses-fun", "stays-free"]).optional(),
   /** May a parent's answer take minutes from another day? If not, answers only give back. */
