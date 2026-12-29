@@ -159,7 +159,7 @@ export function startParentPage(options: ParentPage): void {
       const { date } = state;
       const redraw = (): void => { if (mine === turn && !signal.aborted) draw(); };
       // A child may be waiting for an answer. That waits for no picture, and a day that cannot be read does not hide it.
-      const asked = control.refresh().then(redraw);
+      const asked = control.refresh().then((came) => { if (came) redraw(); });
       const slow = setTimeout(() => {
         if (mine !== turn || signal.aborted || state.lost || Date.now() - state.fetched < oldMs) return;
         state.checking = true;

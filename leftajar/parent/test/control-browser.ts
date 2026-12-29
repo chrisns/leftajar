@@ -645,6 +645,7 @@ await check('signed out while a call is on its way: only the form stays, and wha
   assert.equal(await page.getByLabel('Your name').inputValue(), 'Sam');
 });
 await check('a gift after the session has ended: the form, and why', {}, async (page, home) => {
+  await page.getByRole('button', { name: /Say what this was/ }).first().waitFor(); // the last thing to be read, or that would be what is refused
   home.signedIn = false;
   await button(page, 'Give Juniper 15 min').click();
   await onlyTheForm(page);

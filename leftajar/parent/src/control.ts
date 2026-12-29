@@ -108,6 +108,7 @@ export function createControl(options: ControlOptions) {
       options.changed();
     },
   };
+  let unread: { error: unknown } | null = null;
   /** What became of a tap whose own place on the page has gone. */
   let notice: string | null = null;
   /** An answer that did nothing takes its question off the page, so it is said at the top. */
@@ -141,13 +142,19 @@ export function createControl(options: ControlOptions) {
 
   return {
     /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
-    async refresh(): Promise<void> { try { await refreshControl(); } catch (error) { failed(error); } sheets.draw(); },
+    async refresh(): Promise<boolean> {
+      unread = null;
+      // Said in readNotes(), once the rest has come: with home away altogether, the page says that and no more.
+      try { await refreshControl(); } catch (error) { unread = { error }; return false; }
+      sheets.draw();
+      return true;
+    },
     /** Once the days are here. It is the slow part, and no question waits for it. */
     async readNotes(): Promise<void> {
       // The laptops may be newer than when refresh() ran.
       const newest = options.overview().children;
       children = children.map((c) => ({ ...c, laptops: newest.find((n) => n.childId === c.childId)?.laptops ?? c.laptops }));
-      try { await refreshNotes(); } catch (error) { failed(error); }
+      try { if (unread) throw unread.error; await refreshNotes(); } catch (error) { failed(error); }
       sheets.draw();
     },
     asks: (): Html | false => state !== 'old' && html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
