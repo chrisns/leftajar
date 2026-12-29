@@ -15,6 +15,7 @@ import { kmsSigner } from './kms.ts';
 import { openCrx } from './verify.ts';
 import { root, workspace } from './workspace.ts';
 import { zip, type Files } from './zip.ts';
+import { keptIn } from './passphrase-cache.ts';
 
 const usage = `npm run release -- [patch | minor | major | 0.2.0]   test, build, sign and publish to the first channel
 npm run release -- <the same> --agree <code>         with nobody at the keyboard: sign the changes that a first run showed
@@ -60,7 +61,13 @@ function agreedIn(given: string[]): string | null {
   return code!;
 }
 
-const keyHere = ({ signingKey, passphraseFrom }: Settings): (() => Promise<KeyObject>) => (passphraseFrom === undefined ? unlockFrom(pathOf(signingKey), askQuietly) : unlockFrom(pathOf(signingKey), fromOnePassword(passphraseFrom), 1));
+function keyHere({ signingKey, passphraseFrom, passphraseCache }: Settings): () => Promise<KeyObject> {
+  const path = pathOf(signingKey);
+  if (passphraseFrom === undefined) return unlockFrom(path, askQuietly);
+  if (passphraseCache === undefined) return unlockFrom(path, fromOnePassword(passphraseFrom), 1);
+  console.error(`FOR DEVELOPMENT ONLY: the passphrase is kept in ${passphraseCache}. Before a child has Leftajar, delete it and make a new key and passphrase.`);
+  return unlockFrom(path, keptIn(pathOf(passphraseCache), fromOnePassword(passphraseFrom)), 2);
+}
 
 /** Looks at the key now, so that a missing or unlocked one is refused before the tests, and gets its passphrase last. */
 function person(wanted: string, agreed: string | null, onGitHub = false): Person {

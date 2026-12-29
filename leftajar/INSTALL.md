@@ -458,6 +458,8 @@ Then copy what is inside `staged` to the server. **A busy child can hold an upda
 
 **To sign on GitHub, with no key or fingerprint needed here,** see `release/KMS.md`.
 
+**While Leftajar is still being made, and no child has it,** `"passphraseCache": "~/Library/Caches/leftajar/passphrase"` in the same file keeps the passphrase there after 1Password has given it once, so no build waits for you. Any program that runs as you can then read it and sign. **Before the first child's laptop,** delete that file and the line, and change both the passphrase and the key. A new key is a new extension ID, so every test laptop starts again.
+
 **After each release,** commit it, then run `git bundle create <file> --all` onto a disk kept offline.
 
 **After a release that mends a security fault,** wait until every laptop has it, and has Chrome 158.0.8127.100 or newer: before that, this setting can crash some 2026 versions of Chrome as they start. Then set the least version allowed for Leftajar (`minimum_version_required`, in its own entry) to that one, and Chrome switches off anything older. Set it too early and it switches Leftajar off. **Unproven** in the console.
