@@ -1,4 +1,4 @@
-import { playDay, standing, type Answer, type Claim, type Counted, type Used } from '@leftajar/contract';
+import { addUp, playDay, type Counted, type Used } from '@leftajar/contract';
 import { iso, MINUTE, ms, startOfMinute } from './moments.ts';
 
 /** Time noted on this laptop and not yet sent. Like Counted, in milliseconds, so that many short looks lose nothing. */
@@ -52,41 +52,6 @@ export function notAfter<T extends { at: string }>(minutes: readonly T[], now: n
     free -= MINUTE;
   }
   return [...early, ...late.map((m) => ({ ...m, at: moved.get(ms(m.at))! }))];
-}
-
-type FromLaptop = { deviceId: string };
-/**
- * What the server answers as `Used`, from every laptop's minutes. The same minute heard again counts once. One real minute costs
- * at most 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out.
- */
-export function addUp(
-  minutes: readonly (Counted & FromLaptop)[], timeZone: string,
-  said: { claims: readonly (Claim & FromLaptop)[]; answers: readonly Answer[] } = { claims: [], answers: [] },
-): Used[] {
-  const once = new Map<string, Counted & FromLaptop>();
-  for (const m of minutes) {
-    const key = [m.deviceId, ms(m.at), m.as].join(' ');
-    if ((once.get(key)?.seconds ?? 0) < m.seconds) once.set(key, m);
-  }
-  const byMinute = new Map<number, { fun: number; trust: number }>();
-  for (const m of once.values()) {
-    if (m.as === 'school') continue;
-    if (m.as === 'trust') {
-      const word = standing(said.claims, said.answers, m.deviceId, m.at);
-      if (word?.says === 'school' && word.by !== null) continue;
-    }
-    const sum = byMinute.get(ms(m.at)) ?? { fun: 0, trust: 0 };
-    sum[m.as] += m.seconds;
-    byMinute.set(ms(m.at), sum);
-  }
-  const days = new Map<string, Used>();
-  for (const [at, { fun, trust }] of byMinute) {
-    const day = playDay(iso(at), timeZone);
-    const used = days.get(day) ?? { day, funSeconds: 0, trustSeconds: 0 };
-    const funSeconds = Math.min(60, fun);
-    days.set(day, { day, funSeconds: used.funSeconds + funSeconds, trustSeconds: used.trustSeconds + Math.min(60 - funSeconds, trust) });
-  }
-  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 }
 
 /**

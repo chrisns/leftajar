@@ -14,7 +14,7 @@ Is this page open, what does a second cost, when must it stop. Pure: no clock, s
 | `roomForFun` | Seconds of fun hours left today. 15 minutes given at 18:50 is ten |
 | `look`, `heard`, `timeOf` | The time at home, on a clock a child can change |
 | `note`, `finished`, `notAfter` | This laptop's minutes: count, send, and mend after a wrong clock |
-| `addUp`, `usedNow` | The server's total, and the `used` to ask `decide` with |
+| `usedNow` | The `used` to ask `decide` with: the server's total and what is not yet sent, by the contract's `addUp` |
 | `whereItLands`, `orderFrom` | The fair day for a correction, and its order |
 
 ## One look, for enforce/

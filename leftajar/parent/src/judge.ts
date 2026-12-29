@@ -1,5 +1,5 @@
 import {
-  addDays, coversHelp, playDay, pot, standing, whatIsWrongWithCorrection, within, whatIsWrongWith,
+  addDays, addUp, coversHelp, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
   type Answer, type AnswerInput, type Correction, type CorrectionInput, type Counted, type DayNotes, type RulesDraft,
 } from '@leftajar/contract';
 import type { Held } from './fun.ts';
@@ -25,14 +25,7 @@ export function countedAs(notes: Notes, span: Span): Record<Counted['as'] | 'sai
 
 /** Free minutes come back if a parent has called them school. One real minute counts once, however many laptops. */
 function trustSeconds(notes: Notes, answers: readonly Answer[], day: string, timeZone: string): number {
-  const byMinute = new Map<string, number>();
-  for (const m of notes.counted) {
-    if (m.as !== 'trust' || playDay(m.at, timeZone) !== day) continue;
-    const stands = standing(notes.claims, answers, m.deviceId, m.at);
-    if (stands?.says === 'school' && stands.by !== null) continue;
-    byMinute.set(m.at, Math.min(60, (byMinute.get(m.at) ?? 0) + m.seconds));
-  }
-  return [...byMinute.values()].reduce((sum, s) => sum + s, 0);
+  return addUp(notes.counted, timeZone, answers).find((u) => u.day === day)?.trustSeconds ?? 0;
 }
 
 export type Change = { funLeft: number; trustLeft: number };

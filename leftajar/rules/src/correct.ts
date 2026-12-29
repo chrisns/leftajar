@@ -21,11 +21,11 @@ export function whereItLands(way: Correction['way'], minutes: number, { rules, o
   const todays = rulesFor(rules, today);
   const usual = (day: string): number => { const r = rulesFor(rules, day); return r ? planFor(r, day).funMinutes : 0; };
 
-  /** Not already promised to minutes still in the pot, and not swallowed by an overspend on two laptops apart. A minute over is ordinary. */
+  /** A day with some play, given by hand or usual. Not already promised to minutes still in the pot, and not swallowed by an overspend on two laptops apart. A minute over is ordinary. */
   const fitsToday = (r: Rules): boolean => {
     const { funLeft, funSeconds } = pot(r, today, orders, used);
     const over = used?.day === today ? used.funSeconds - funSeconds : 0;
-    return over <= 60 && roomForFun({ rules: r, orders, now }) - funLeft >= minutes * 60;
+    return funSeconds > 0 && over <= 60 && roomForFun({ rules: r, orders, now }) - funLeft >= minutes * 60;
   };
   if (way === 'give-back') {
     if (todays && fitsToday(todays)) return { day: today, minutes, letGo: 0 };

@@ -1,5 +1,7 @@
 import * as z from 'zod';
 import type { Order } from './orders.ts';
+import { standing, type Answer } from './claims.ts';
+import { playDay } from './times.ts';
 import { planFor, type RulesDraft } from './rules.ts';
 import { Id, Instant, LocalDate } from './primitives.ts';
 
@@ -29,6 +31,35 @@ export type Counted = z.infer<typeof Counted>;
  */
 export const Used = z.object({ day: LocalDate, funSeconds: z.number().int().min(0), trustSeconds: z.number().int().min(0) });
 export type Used = z.infer<typeof Used>;
+
+/**
+ * The one sum of time used: what the server answers as `Used`, from every laptop's minutes. The server, the parent's preview and a
+ * laptop's own unsent minutes all come through here. The same minute heard again counts once. One real minute costs at most
+ * 60 seconds, however many laptops and pages, and fun is counted first. Trust time a parent has called school is left out; the
+ * child's own word never does that, so only a parent's answers are taken.
+ */
+export function addUp(minutes: readonly (Counted & { deviceId: string })[], timeZone: string, answers: readonly Answer[] = []): Used[] {
+  const once = new Map<string, Counted & { deviceId: string }>();
+  for (const m of minutes) {
+    const key = [m.deviceId, Date.parse(m.at), m.as].join(' ');
+    if ((once.get(key)?.seconds ?? 0) < m.seconds) once.set(key, m);
+  }
+  const byMinute = new Map<number, { fun: number; trust: number }>();
+  for (const m of once.values()) {
+    if (m.as === 'school' || (m.as === 'trust' && standing([], answers, m.deviceId, m.at)?.says === 'school')) continue;
+    const sum = byMinute.get(Date.parse(m.at)) ?? { fun: 0, trust: 0 };
+    sum[m.as] += m.seconds;
+    byMinute.set(Date.parse(m.at), sum);
+  }
+  const days = new Map<string, Used>();
+  for (const [at, { fun, trust }] of byMinute) {
+    const day = playDay(new Date(at).toISOString(), timeZone);
+    const used = days.get(day) ?? { day, funSeconds: 0, trustSeconds: 0 };
+    const funSeconds = Math.min(60, fun);
+    days.set(day, { day, funSeconds: used.funSeconds + funSeconds, trustSeconds: used.trustSeconds + Math.min(60 - funSeconds, trust) });
+  }
+  return [...days.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
+}
 
 export type Pot = { day: string; funSeconds: number; funLeft: number; trustSeconds: number; trustLeft: number };
 /** The one sum. The laptop, the server and both pages use it, so they cannot tell different stories. */

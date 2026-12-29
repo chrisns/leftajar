@@ -1,6 +1,6 @@
 // The pretend household, with a made-up side for time, asking and saying. The sums are the contract's own. Not the real server.
 import {
-  added, addDays, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, firstToObey, playDay, pot, RulesDraft, Rules, standing,
+  added, addDays, addUp, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, firstToObey, playDay, pot, RulesDraft, Rules,
   whatIsWrongWith, whatIsWrongWithCorrection,
   type AddedHandlers, type Answer, type Ask, type AskAnswer, type Caller, type ChildControl, type Claim, type Correction, type Counted, type DayNotes, type DayView,
   type Handlers, type Order, type Used,
@@ -56,9 +56,7 @@ export function pretendHousehold(): Pretend {
   };
   const usedBy = (childId: string): Used => {
     const child = kids[childId]!;
-    const mine = counted(childId).filter((m) => playDay(m.at, timeZone) === day);
-    const calledSchool = (m: DayNotes['counted'][number]): boolean => { const s = standing(child.claims, child.answers, m.deviceId, m.at); return s?.says === 'school' && s.by !== null; };
-    return { day, funSeconds: mine.filter((m) => m.as === 'fun').length * 60, trustSeconds: mine.filter((m) => m.as === 'trust' && !calledSchool(m)).length * 60 };
+    return addUp(counted(childId), timeZone, child.answers).find((u) => u.day === day) ?? { day, funSeconds: 0, trustSeconds: 0 };
   };
   const find = (childId: string): Child => { const child = kids[childId]; if (!child) throw new ApiError('not-found', 'No such child'); return child; };
   const control = (childId: string): ChildControl => {

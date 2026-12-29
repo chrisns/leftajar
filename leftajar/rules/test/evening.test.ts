@@ -1,8 +1,8 @@
-import { Counted, Order, playDay, type Answer, type Claim, type Rules, type Used } from '@leftajar/contract';
+import { addUp, Counted, Order, playDay, type Answer, type Claim, type Rules, type Used } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { describe, expect, test } from 'vitest';
 import {
-  addUp, decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
+  decide, finished, heard, look, notAfter, note, orderFrom, timeOf, usedNow, warn, whereItLands, type Clock, type Note, type Reading, type Told,
 } from '../src/index.ts';
 import { randomFrom } from './random.ts';
 
@@ -213,9 +213,8 @@ describe('minutes', () => {
     expect(addUp([minute('00:30', 'fun', 'l1', 60, '2027-10-31'), minute('01:30', 'fun', 'l1', 60, '2027-10-31')], zone)).toEqual([{ day: '2027-10-30', funSeconds: 120, trustSeconds: 0 }]));
   test('a parent\'s "school" tops up trust time; the child\'s own word does not', () => {
     const span = { deviceId: 'l1', from: T('16:00'), to: T('16:30') };
-    const claim: Claim & { deviceId: string } = { ...span, id: 'k', button: 'for-school', pressedAt: T('16:00'), finishedAt: null, words: null, page: null };
     const answer = (says: Answer['says']): Answer => ({ id: 'a', childId: 'child-1', ...span, says, by: 'Sam', at: T('17:00') });
-    const trust = (answers: Answer[]) => addUp([minute('16:05', 'trust'), minute('16:40', 'trust')], zone, { claims: [claim], answers })[0]!.trustSeconds;
+    const trust = (answers: Answer[]) => addUp([minute('16:05', 'trust'), minute('16:40', 'trust')], zone, answers)[0]!.trustSeconds;
     expect([trust([]), trust([answer('not-sure')]), trust([answer('own-interest')]), trust([answer('school')])]).toEqual([120, 120, 120, 60]);
   });
   test('the server\'s total and ours not yet sent', () => {
@@ -253,6 +252,10 @@ describe('corrections', () => {
   test('never on a day with no play', () => {
     const quiet: Rules = { ...juniper, days: { ...juniper.days, school: { ...juniper.days.school, funMinutes: 0 } } };
     expect(whereItLands('give-back', 20, { ...now, rules: [quiet], now: T('19:10') })?.day).toBe('2026-12-12');
+    expect(whereItLands('give-back', 20, { ...now, rules: [quiet], used: used(0) })?.day).toBe('2026-12-12');
+    // Unless a parent has given some today: then it is a day with play.
+    const given = [order('g', { kind: 'give', day: D, minutes: 30 })];
+    expect(whereItLands('give-back', 20, { ...now, rules: [quiet], orders: given, used: used(30) })?.day).toBe(D);
   });
   const may: Rules = { ...juniper, mayTakeMinutes: true };
   test('taking is off unless the parents chose it', () => expect(whereItLands('take', 9, now)).toBeNull());

@@ -1,7 +1,6 @@
 import { join } from 'node:path';
-import { pot, readable, type Claim, type CorrectionInput } from '@leftajar/contract';
+import { addUp, pot, readable, type Claim, type CorrectionInput } from '@leftajar/contract';
 import { expect, test } from 'vitest';
-import { addUp } from '../../src/control/used.ts';
 import { all, openDatabase } from '../../src/db.ts';
 import { createSeal } from '../../src/seal.ts';
 import { at, checking, claim, counts, day, drafts, failsAs, minute, ready, start } from './helpers.ts';
@@ -29,8 +28,8 @@ test('two laptops at once cost one real minute, and each hears of the other', as
   expect(await green.call('sendCounted', { minutes: counts(at('16:05'), 10, 'fun') })).toEqual({ used: [used(15)] });
   expect((await blue.call('checkIn', checking())).used.at(-1)).toEqual(used(15));
   const row = (deviceId: string, as: 'fun' | 'trust' | 'school', seconds: number) => ({ deviceId, at: at('16:00'), as, seconds, claimId: null });
-  expect(addUp([row('a', 'fun', 40), row('b', 'trust', 40)], [])).toEqual({ funSeconds: 40, trustSeconds: 20 });
-  expect(addUp([row('a', 'fun', 60), row('b', 'trust', 60), row('b', 'school', 60)], [])).toEqual({ funSeconds: 60, trustSeconds: 0 });
+  expect(addUp([row('a', 'fun', 40), row('b', 'trust', 40)], 'Europe/London')).toEqual([{ day: '2026-12-08', funSeconds: 40, trustSeconds: 20 }]);
+  expect(addUp([row('a', 'fun', 60), row('b', 'trust', 60), row('b', 'school', 60)], 'Europe/London')).toEqual([{ day: '2026-12-08', funSeconds: 60, trustSeconds: 0 }]);
 });
 
 test('the day of play turns at 04:00, and every day sent is in the reply, even one too old or too new to keep', async () => {
