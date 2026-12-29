@@ -328,12 +328,15 @@ await check('stop fun, then start it again', {}, async (page, home) => {
   await sheet(page).getByText('Homework sites and help stay open.').waitFor();
   await sheet(page).getByRole('button', { name: 'Now' }).click();
   await sheet(page).getByText('A game that is open can close at once').waitFor();
+  await sheet(page).getByText('keeps the 1 h 37 min left.').waitFor();
   await sheet(page).getByRole('button', { name: 'Rest of today' }).click();
+  await sheet(page).getByText('stays off for the rest of today.').waitFor();
+  assert.equal(await sheet(page).getByText('keeps the').count(), 0);
   await sheet(page).getByRole('button', { name: 'Stop fun now' }).click();
   await gone(page);
   await card(page, 'Juniper').getByText('Stopped', { exact: true }).waitFor();
   await card(page, 'Juniper').getByText('until the end of today, by Alex').waitFor();
-  await card(page, 'Juniper').getByText('1 h 37 min of fun kept').waitFor();
+  await card(page, 'Juniper').getByText('1 h 37 min of fun not used').waitFor();
   assert.deepEqual(said(home, 'press')[0]!['press'], { kind: 'stop-fun', inMinutes: 0, forMinutes: null });
   await shot(page, 'stopped');
   await audit(page);

@@ -2,8 +2,9 @@ import { clockAt } from '@leftajar/contract';
 import { endOfDay, funNow } from '../fun.ts';
 import { html } from '../html.ts';
 import { heldOf, senderFor, type Host } from '../host.ts';
-import { minutes, minutesOf } from '../say.ts';
+import { minutes, minutesOf, stillWords } from '../say.ts';
 import { newId } from '../sender.ts';
+import { hasClock } from '../told.ts';
 import { chips, well, type Sheet } from '../sheet.ts';
 
 const waits = [{ value: '5', words: 'In 5 min' }, { value: '10', words: 'In 10 min' }, { value: '0', words: 'Now' }];
@@ -25,9 +26,9 @@ export function stopSheet(host: Host, childId: string): Sheet {
       const until = length === '' ? last : Math.min(last, from + Number(length) * 60_000);
       return html`${chips('wait', 'When?', waits, wait)}${chips('length', 'For how long?', lengths, length)}
         ${well(`Fun stops ${wait === '0' ? 'at once' : 'at ' + clockAt(new Date(from).toISOString(), zone)}${until === last ? ' and stays off for the rest of today.' : ` and may start again at ${clockAt(new Date(until).toISOString(), zone)}.`}`,
-          fun && fun.pot.funLeft > 0 && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
+          fun && fun.pot.funLeft > 0 && until < Date.parse(fun.shuts) && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
         ${wait === '0' && html`<p class="heads-up">A game that is open can close at once, saved or not. "In 5 min" gives time to save.</p>`}
-        <p class="soft">Homework sites and help stay open. So does a page ${name} marks "For school": to shut that one, put its site on the list as Fun, from today. If the laptop is shut or away, fun stops when it next hears from home.</p>`;
+        <p class="soft">Homework sites and help stay open. So does a page ${name} ${hasClock(host.child(childId).control) ? `opens again with "${stillWords}"` : 'marks "For school"'}: to shut that one, put its site on the list as Fun, from today. If the laptop is shut or away, fun stops when it next hears from home.</p>`;
     },
     main: () => ({ words: `Stop fun ${wait === '0' ? 'now' : 'in ' + minutesOf(Number(wait))}` }),
     tap: (what, value) => { if (what === 'wait') wait = value; else length = value; },
