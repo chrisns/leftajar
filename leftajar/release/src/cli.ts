@@ -6,8 +6,7 @@ import { NotStaged, Records, pathOf } from './records.ts';
 import { promote, release, restage, undo, type Made, type Person } from './release.ts';
 import { updateUrl } from './update-xml.ts';
 import { fromOnePassword } from './one-password.ts';
-import { testOnce } from './tested.ts';
-import { root, workspace } from './workspace.ts';
+import { workspace } from './workspace.ts';
 
 const usage = `npm run release -- [patch | minor | major | 0.2.0]   test, build, sign and publish to the first channel
 npm run release -- <the same> --agree <code>         with nobody at the keyboard: sign the changes that a first run showed
@@ -77,8 +76,7 @@ async function main([command, ...given]: string[]): Promise<void> {
     case 'release': {
       const agreed = agreedIn(given);
       const wanted = given[0] ?? 'patch';
-      const test = (): void => { if (testOnce(root, join(home, 'tested.json'), workspace.test, agreed !== null) === 'passed before') console.log('This very code passed every test in the first run, so they are not run again.'); };
-      return say(await release(home, { ...workspace, test }, person(wanted, agreed), wanted));
+      return say(await release(home, workspace, person(wanted, agreed), wanted));
     }
     case 'promote': if (!given[0]) throw new Error(usage); return say(promote(home, given[0]));
     case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person('', null), given[0], given.slice(1)));

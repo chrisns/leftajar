@@ -1,14 +1,14 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { delimiter, dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Agree } from '../src/changes.ts';
 import { createKey, unlockFrom } from '../src/key.ts';
 import { fromOnePassword } from '../src/one-password.ts';
 import { Records } from '../src/records.ts';
 import { release, type Workspace } from '../src/release.ts';
-import { fingerprint, testOnce } from '../src/tested.ts';
+import { beginTests, fingerprint, hasPassed } from '../src/tested.ts';
 
 // A release with nobody at the keyboard. The key, the passphrase and `op` are all made up here. 1Password is never asked.
 
@@ -94,36 +94,49 @@ test('a yes is for exactly the files that were read, and the diff holds every ch
   expect(diff).toContain('+fetch("https://thief.example")');
 });
 
-describe('the tests are not run twice for the same code', () => {
+describe('code that has passed everything is not tested again', () => {
   let root: string;
-  let note: string;
-  let runs: number;
-  const go = (again: boolean, now?: number) => testOnce(root, note, () => { runs += 1; }, again, now);
+  const write = (name: string, what: string): void => { mkdirSync(dirname(join(root, name)), { recursive: true }); writeFileSync(join(root, name), what); };
+  const pack = (version: string, more = ''): void => { write('extension/package.json', `{ "name": "x", "version": "${version}"${more} }`); };
   beforeEach(() => {
-    root = join(home, 'code'); note = join(home, 'tested.json'); runs = 0;
-    mkdirSync(root);
+    root = join(home, 'code');
+    write('.gitignore', 'tested.json\nnode_modules\n');
+    write('a.ts', 'one');
+    write('release/b.ts', 'one');
+    pack('0.1.0');
     spawnSync('git', ['init', '-q'], { cwd: root });
-    writeFileSync(join(root, 'a.ts'), 'one');
   });
-  test('only when asked, for that code, and for half a day', () => {
-    expect(go(true)).toBe('tested'); // no note yet
-    expect(go(true)).toBe('passed before');
-    expect(go(false)).toBe('tested');
-    expect(go(true, Date.now() + 13 * 60 * 60_000)).toBe('tested');
-    expect(runs).toBe(3);
+  test('for half a day', () => {
+    expect(hasPassed(root)).toBe(false);
+    beginTests(root)();
+    expect(hasPassed(root)).toBe(true);
+    expect(hasPassed(root, Date.now() + 13 * 60 * 60_000)).toBe(false);
+    expect(hasPassed(root, Date.now() - 60_000)).toBe(false); // noted in the future
   });
-  test('a changed, new or lost file, or other packages, and they run again', () => {
-    go(false);
-    const changes = [() => { writeFileSync(join(root, 'a.ts'), 'two'); }, () => { writeFileSync(join(root, 'b.ts'), ''); }, () => { rmSync(join(root, 'b.ts')); },
-      () => { mkdirSync(join(root, 'node_modules')); writeFileSync(join(root, 'node_modules/.package-lock.json'), '{}'); }];
-    for (const change of changes) { change(); expect(go(true)).toBe('tested'); }
+  test('a changed, new or lost file, or other packages, and it is', () => {
+    const changes = [() => { write('a.ts', 'two'); }, () => { write('c.ts', ''); }, () => { rmSync(join(root, 'c.ts')); }, () => { write('node_modules/.package-lock.json', '{}'); }, () => { pack('0.1.0', ', "type": "module"'); }];
+    for (const change of changes) { beginTests(root)(); expect(hasPassed(root)).toBe(true); change(); expect(hasPassed(root)).toBe(false); }
   });
-  test('a failure leaves no note, and nor does a file that changed meanwhile', () => {
-    go(false);
-    expect(() => testOnce(root, note, () => { throw new Error('failed'); }, false)).toThrow('failed');
-    expect(existsSync(note)).toBe(false);
-    expect(() => testOnce(root, note, () => { writeFileSync(join(root, 'a.ts'), 'three'); }, false)).toThrow('changed while the tests ran');
-    expect(existsSync(note)).toBe(false);
+  test('the number of the release may differ, as that is written after the tests', () => {
+    beginTests(root)();
+    pack('0.1.1');
+    expect(hasPassed(root)).toBe(true);
+  });
+  test('nothing is noted before the end, or if a file changed meanwhile, and a spoilt note is no pass', () => {
+    beginTests(root)();
+    const passed = beginTests(root);
+    expect(hasPassed(root)).toBe(false); // the old note went as the tests began
+    write('a.ts', 'three');
+    expect(passed).toThrow('changed while the tests ran');
+    expect(hasPassed(root)).toBe(false);
+    write('release/tested.json', 'spoilt');
+    expect(hasPassed(root)).toBe(false);
     expect(() => fingerprint(home)).toThrow('git lists no files');
+  });
+  test('only a run of everything notes a pass, and everything has the unit tests in it', () => {
+    const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
+    expect(read('proof/scripts/all.ts')).toContain('wanted.length === 0 ? beginTests(root) : null');
+    expect(read('proof/scripts/all.ts')).toContain("'proof/scripts/fresh-install.ts'");
+    expect(read('proof/scripts/fresh-install.ts')).toContain("run('npm', 'run', 'check')");
   });
 });
