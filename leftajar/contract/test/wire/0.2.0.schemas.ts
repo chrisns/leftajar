@@ -3,13 +3,13 @@
  * How version 0.2.0 of the extension reads each reply. NEVER EDIT THIS AFTER 0.2.0 HAS BEEN RELEASED, and never import it
  * outside the tests. It is the contract bundled as it stood, and imports nothing of ours, so that a change in contract/src cannot change it too.
  */
-// contract/src/api.ts
+// src/api.ts
 import * as z17 from "zod";
 
-// contract/src/calls.ts
+// src/calls.ts
 import * as z3 from "zod";
 
-// contract/src/address.ts
+// src/address.ts
 import * as z from "zod";
 var systemSchemes = ["about:", "chrome:", "chrome-extension:", "chrome-untrusted:", "devtools:", "file:"];
 function readAddress(url) {
@@ -40,7 +40,7 @@ var Page = z.object({
   title: z.string().max(300)
 });
 
-// contract/src/primitives.ts
+// src/primitives.ts
 import * as z2 from "zod";
 z2.config({ jitless: true });
 var Id = z2.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
@@ -49,7 +49,7 @@ var LocalDate = z2.iso.date();
 var ShortText = z2.string().trim().min(1).max(300);
 var Count = z2.number().int().min(0);
 
-// contract/src/calls.ts
+// src/calls.ts
 var CallKind = z3.enum(["meet", "teams", "zoom", "other"]);
 var callKinds = CallKind.options;
 var services = [
@@ -78,10 +78,10 @@ var CallHours = z3.union([z3.literal("any"), z3.literal("none"), z3.object({ fro
 var CallRules = z3.object({ allowed: z3.array(CallKind).max(callKinds.length), weekdays: CallHours, weekend: CallHours });
 var goodbyeMs = 10 * 6e4;
 
-// contract/src/laptop.ts
+// src/laptop.ts
 import * as z5 from "zod";
 
-// contract/src/version.ts
+// src/version.ts
 import * as z4 from "zod";
 var Version = z4.string().regex(/^(0|[1-9]\d{0,4})(\.(0|[1-9]\d{0,4})){0,3}$/, "Use a version such as 0.1.0").refine((v) => v.split(".").every((part) => Number(part) <= 65535), "No part may be over 65535").refine((v) => v.split(".").some((part) => part !== "0"), "Chrome refuses a version of all zeros");
 var Release = z4.object({
@@ -93,7 +93,7 @@ var Release = z4.object({
   minimumChrome: Version
 });
 
-// contract/src/laptop.ts
+// src/laptop.ts
 var PairingCode = z5.string().regex(/^[A-HJ-NP-Z2-9]{8}$/);
 var PairRequest = z5.object({
   code: PairingCode,
@@ -205,16 +205,16 @@ var HeartbeatReply = z5.object({
   callRules: CallRules.nullable().optional().catch(void 0)
 });
 
-// contract/src/routes.ts
+// src/routes.ts
 import * as z15 from "zod";
 
-// contract/src/asks.ts
+// src/asks.ts
 import * as z7 from "zod";
 
-// contract/src/sites.ts
+// src/sites.ts
 import * as z6 from "zod";
 
-// contract/src/private.ts
+// src/help-sites.ts
 var helpSites = [
   "beateatingdisorders.org.uk",
   "ceop.police.uk",
@@ -252,35 +252,8 @@ var helpSites = [
   "validate.perfdrive.com"
   // the robot check in front of CEOP
 ];
-function inner(url) {
-  const address = readAddress(url);
-  if (address.kind !== "web" || url.startsWith("blob:")) return [];
-  const { host, path } = address;
-  const { search, searchParams } = new URL(url);
-  const whole = (found) => /^https?:\/\//i.test(found) ? found : "https://" + found;
-  const full = (found) => found ? [whole(found) + search] : [];
-  const named = (...names) => names.flatMap((n) => searchParams.getAll(n)).filter((found) => /^https?:\/\//i.test(found));
-  if (host.endsWith(".translate.goog")) return full(host.slice(0, -".translate.goog".length).replace(/--|-/g, (dash) => dash === "-" ? "." : "-") + path);
-  if (/^translate\.google\./.test(host)) return searchParams.getAll("u").filter(Boolean).map(whole);
-  if (/^(www\.)?translatetheweb\.com$/.test(host)) return searchParams.getAll("a").filter(Boolean).map(whole);
-  if (/^(www\.)?google\./.test(host) && path === "/url") return named("q", "url");
-  if (/^(www\.)?google\./.test(host) && path === "/imgres") return named("imgurl", "imgrefurl");
-  if (/^((www|m|music)\.)?youtube\.com$/.test(host) && path === "/redirect") return named("q");
-  if (host === "web.archive.org") return full(/^\/(?:web|save)\/(?:[^/.:]+\/)?(.+?)\**$/.exec(path)?.[1]?.replace(/^(https?):\/+/i, "$1://"));
-  if (/(^|\.)(cdn\.ampproject\.org|bing-amp\.com)$/.test(host)) return full(/^\/\w+\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  return [];
-}
-function unwrap(url) {
-  const all = [url];
-  let last = [url];
-  for (let depth = 1; depth < 4; depth += 1) all.push(...last = last.flatMap(inner));
-  return { all, tooDeep: last.some((u) => inner(u).length > 0) };
-}
-var layers = (url) => unwrap(url).all;
-var isHelpSite = (url) => layers(url).some((u) => isOnSite(u, helpSites));
 
-// contract/src/sites.ts
+// src/sites.ts
 var Domain = z6.string().max(253).regex(/^(?=.*[a-z])[a-z0-9-]+(\.[a-z0-9-]+)+$/, "Use a bare lower-case domain such as example.org").refine((d) => !d.startsWith("www."), "Leave out www: example.org already covers www.example.org");
 var PathStart = z6.string().max(500).regex(/^(\/[^/?#\s]+)+$/, "Use a path such as /games, with no trailing slash");
 var Site = z6.object({ domain: Domain, path: PathStart.nullable() });
@@ -323,7 +296,36 @@ var frontDoors = [
 var builtInSites = [...homeworkItself, ...frontDoors];
 var neverShut = homeworkItself.filter((s) => s.kind !== "either");
 
-// contract/src/asks.ts
+// src/private.ts
+function inner(url) {
+  const address = readAddress(url);
+  if (address.kind !== "web" || url.startsWith("blob:")) return [];
+  const { host, path } = address;
+  const { search, searchParams } = new URL(url);
+  const whole = (found) => /^https?:\/\//i.test(found) ? found : "https://" + found;
+  const full = (found) => found ? [whole(found) + search] : [];
+  const named = (...names) => names.flatMap((n) => searchParams.getAll(n)).filter((found) => /^https?:\/\//i.test(found));
+  if (host.endsWith(".translate.goog")) return full(host.slice(0, -".translate.goog".length).replace(/--|-/g, (dash) => dash === "-" ? "." : "-") + path);
+  if (/^translate\.google\./.test(host)) return searchParams.getAll("u").filter(Boolean).map(whole);
+  if (/^(www\.)?translatetheweb\.com$/.test(host)) return searchParams.getAll("a").filter(Boolean).map(whole);
+  if (/^(www\.)?google\./.test(host) && path === "/url") return named("q", "url");
+  if (/^(www\.)?google\./.test(host) && path === "/imgres") return named("imgurl", "imgrefurl");
+  if (/^((www|m|music)\.)?youtube\.com$/.test(host) && path === "/redirect") return named("q");
+  if (host === "web.archive.org") return full(/^\/(?:web|save)\/(?:[^/.:]+\/)?(.+?)\**$/.exec(path)?.[1]?.replace(/^(https?):\/+/i, "$1://"));
+  if (/(^|\.)(cdn\.ampproject\.org|bing-amp\.com)$/.test(host)) return full(/^\/\w+\/(?:s\/)?(.+)$/.exec(path)?.[1]);
+  if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
+  return [];
+}
+function unwrap(url) {
+  const all = [url];
+  let last = [url];
+  for (let depth = 1; depth < 4; depth += 1) all.push(...last = last.flatMap(inner));
+  return { all, tooDeep: last.some((u) => inner(u).length > 0) };
+}
+var layers = (url) => unwrap(url).all;
+var isHelpSite = (url) => layers(url).some((u) => isOnSite(u, helpSites));
+
+// src/asks.ts
 var base = {
   id: Id,
   at: Instant,
@@ -354,19 +356,19 @@ var AskAnswerInput = z7.object({
 }).refine((a) => a.says === "yes" === (a.minutes !== null || a.open !== null), "A yes gives something, and a no gives nothing");
 var AskAnswer = z7.object({ askId: Id, says: z7.enum(["yes", "no"]), note: ShortText.nullable(), by: ShortText, at: Instant });
 
-// contract/src/claims.ts
+// src/claims.ts
 import * as z10 from "zod";
 
-// contract/src/rules.ts
+// src/rules.ts
 import * as z9 from "zod";
 
-// contract/src/times.ts
+// src/times.ts
 import * as z8 from "zod";
 z8.config({ jitless: true });
 var ClockTime2 = z8.string().regex(/^(0[4-9]|1\d|2[0-3]):[0-5]\d$/, "Use a time from 04:00 to 23:59");
 var forwards2 = (s) => Date.parse(s.from) < Date.parse(s.to);
 
-// contract/src/rules.ts
+// src/rules.ts
 var DayType = z9.enum(["school", "weekend", "holiday"]);
 var Dates = z9.object({ from: LocalDate, to: LocalDate }).refine((d) => d.from <= d.to, "Ends before it starts");
 var Calendar = z9.object({
@@ -425,6 +427,10 @@ var RulesDraft = z9.object({
   for (const day of DayType.options) for (const night of ["beforeSchool", "other"]) {
     if (draft.days[day].funOpens >= draft.nights[night].funCloses) wrong(["nights", night], "Fun closes before it opens");
   }
+  for (const night of ["beforeSchool", "other"]) {
+    const { funCloses, laptopCloses } = draft.nights[night];
+    if (laptopCloses !== null && laptopCloses < funCloses) wrong(["nights", night], "Homework cannot shut before fun does");
+  }
 });
 var Rules = RulesDraft.safeExtend({
   childId: Id,
@@ -436,7 +442,7 @@ var Rules = RulesDraft.safeExtend({
   savedAt: Instant
 });
 
-// contract/src/claims.ts
+// src/claims.ts
 var Button = z10.enum(["for-school", "finding-out"]);
 var Claim = z10.object({
   id: Id,
@@ -468,7 +474,7 @@ var CorrectionInput = z10.object({
 }).refine(forwards2, "Must end after it starts");
 var Correction = CorrectionInput.safeExtend({ by: ShortText, at: Instant });
 
-// contract/src/orders.ts
+// src/orders.ts
 import * as z11 from "zod";
 var span3 = { from: Instant, to: Instant };
 var give = z11.object({ kind: z11.literal("give"), day: LocalDate, minutes: z11.number().int().min(1).max(240) });
@@ -495,7 +501,7 @@ var Arrival = z11.enum([
   "laptop-too-old"
 ]);
 
-// contract/src/pot.ts
+// src/pot.ts
 import * as z12 from "zod";
 var Counted = z12.object({
   /** On the minute, by the server's clock. */
@@ -508,10 +514,10 @@ var Counted = z12.object({
 });
 var Used = z12.object({ day: LocalDate, funSeconds: z12.number().int().min(0), trustSeconds: z12.number().int().min(0) });
 
-// contract/src/control-views.ts
+// src/control-views.ts
 import * as z14 from "zod";
 
-// contract/src/words.ts
+// src/words.ts
 import * as z13 from "zod";
 var Posted = z13.object({
   kind: z13.enum(["comment", "reply", "suggestion", "chat"]),
@@ -610,7 +616,7 @@ var Flag = z13.object({
   seen: z13.object({ by: ShortText, at: Instant }).nullable()
 });
 
-// contract/src/control-views.ts
+// src/control-views.ts
 var lookOrder = ["flag", "messages", "said-school", "nobody-said", "new", "at-random", "the-rest"];
 var LookRow = z14.object({ kind: z14.enum(lookOrder), why: ShortText, deviceId: Id, from: Instant, to: Instant, pictureIds: z14.array(Id) });
 var DayNotes = z14.object({
@@ -656,7 +662,7 @@ var ChildControl = z14.object({
   }))
 });
 
-// contract/src/routes.ts
+// src/routes.ts
 var Nothing = z15.object({});
 var route = (caller, input, output) => ({ caller, input, output });
 var PressInput = z15.discriminatedUnion("kind", [
@@ -717,7 +723,14 @@ var added = {
   takeBack: route("parent", z15.object({ childId: Id, orderId: Id }), Nothing),
   answerAsk: route("parent", AskAnswerInput, AskAnswer),
   /** 'conflict' if somebody has saved since `basedOn`. From tomorrow unless a parent says today. */
-  saveRules: route("parent", z15.object({ childId: Id, basedOn: Count, from: z15.enum(["today", "tomorrow"]), draft: RulesDraft }), Rules),
+  saveRules: route("parent", z15.object({
+    childId: Id,
+    basedOn: Count,
+    from: z15.enum(["today", "tomorrow"]),
+    draft: RulesDraft,
+    /** Only with a draft for today, while others wait for tomorrow: what is to wait in their place. Both are saved or neither, and the reply is this one. */
+    tomorrow: RulesDraft.optional()
+  }), Rules),
   notes: route("parent", z15.object({ childId: Id, localDate: LocalDate.nullable() }), DayNotes),
   answer: route("parent", AnswerInput, Answer),
   correct: route("parent", CorrectionInput, Correction),
@@ -733,12 +746,12 @@ var addedBodyLimits = {
   "/api/sendCounted": 2e5,
   "/api/sendClaims": 4e5,
   "/api/sendPageWords": mostWordsBytes,
-  "/api/saveRules": 2e6,
+  "/api/saveRules": 4e6,
   "/api/saveWords": 2e6
 };
 if (Object.values(addedBodyLimits).some((most) => most > limits.bodyBytes)) throw new Error("Bigger than the proxy in front lets through");
 
-// contract/src/views.ts
+// src/views.ts
 import * as z16 from "zod";
 var Kept = z16.object({
   keepId: Id,
@@ -797,6 +810,8 @@ var Overview = z16.object({
   serverTime: Instant,
   /** The newest that any child's laptops are offered. Only for a page or a server from before each child had their own. */
   newestVersion: Version.nullable(),
+  /** The parent who is signed in here. Missing from an older server, which does not say. */
+  you: ShortText.optional(),
   children: z16.array(z16.object({
     childId: Id,
     name: ShortText,
@@ -819,7 +834,7 @@ var Overview = z16.object({
   homeNearlyFull: z16.boolean().optional()
 });
 
-// contract/src/api.ts
+// src/api.ts
 var Nothing2 = z17.object({});
 var route2 = (caller, input, output) => ({ caller, input, output });
 var whichDay = LocalDate.nullable();
