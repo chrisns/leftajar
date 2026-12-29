@@ -447,10 +447,12 @@ Then copy what is inside `staged` to the server. **A busy child can hold an upda
 
 **Before you type `yes` to a release,** read the list of what changed. A change in `worker.js` that nobody can explain is the alarm: stop. An agent can read it for you with the `diff` command shown, but not the agent that wrote the change.
 
+**To release in seconds,** run `npm run prove` beforehand, while you do something else. It notes which code passed. A release of that very code within 12 hours does not test it again: one changed file, and it does. The tests cannot themselves take under a minute, because the longest waits for eight real ones.
+
 **A release with nobody at the keyboard.** The passphrase can come from 1Password, by its command line program `op`. In `release/settings.local.json`, which git ignores, add `"passphraseFrom": "op://Vault/Item/password"`. It goes from `op` to the release tool's memory, and is never shown, written down or put in a command. Then it takes two commands:
 
 1. `npm run release` tests and builds, writes every changed line to `release/changes.diff`, and stops with nothing signed. It gives a code.
-2. When somebody has read that file, a person or an agent but not the agent that wrote the change, `npm run release -- patch --agree <code>` builds again and signs. The code fits only those exact files, so any other change stops it. The tests are not run again if not one file has changed since they passed, in the last 12 hours.
+2. When somebody has read that file, a person or an agent but not the agent that wrote the change, `npm run release -- patch --agree <code>` builds again and signs. The code fits only those exact files, so any other change stops it.
 
 **What that gives away:** any program that runs as you, while 1Password is unlocked and `op` is allowed, can get the passphrase, and with the key file it can put code on the laptops. Without this setting only a person can sign. To go back, take the line out.
 

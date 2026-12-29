@@ -3,6 +3,7 @@
 // --together runs them side by side, which takes as long as the slowest. Most of the time is real minutes passing. Without it, one at a time.
 // Real minutes pass, so leave this computer alone and unlocked. It carries on after a failure, so one run says all that is wrong.
 import { spawn } from 'node:child_process';
+import { beginTests } from '@leftajar/release';
 
 const root = new URL('../../', import.meta.url).pathname;
 // A Mac left alone would sleep, and a sleeping one pictures nothing. This ends when we do.
@@ -39,9 +40,12 @@ const run = (script: string): Promise<Result> => new Promise((done) => {
   child.on('error', (error) => { end(false, ': ' + error.message); });
   child.on('close', (status) => { end(status === 0); });
 });
+// All of them, unit tests too: fresh-install.ts runs those. So a pass is noted, and a release of this code need not test it again.
+const noteThePass = wanted.length === 0 ? beginTests(root) : null;
 const results: Result[] = [];
 if (together) results.push(...await Promise.all(scripts.map(run)));
 else for (const script of scripts) results.push(await run(script));
 const passed = results.every(({ ok }) => ok);
 console.log(['', ...results.map(({ line }) => line), passed ? 'Everything passed' : 'NOT READY'].join('\n'));
+if (passed) noteThePass?.();
 process.exitCode = passed ? 0 : 1;

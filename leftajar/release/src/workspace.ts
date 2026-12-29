@@ -4,8 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { manifestUpdateUrl } from './check-package.ts';
 import type { Workspace } from './release.ts';
+import { hasPassed } from './tested.ts';
 
-export const root = new URL('../../', import.meta.url).pathname;
+const root = new URL('../../', import.meta.url).pathname;
 const source = join(root, 'extension/package.json');
 
 /** Without these, a pass would mean nothing. */
@@ -22,6 +23,7 @@ export const workspace: Workspace = {
   },
 
   test() {
+    if (hasPassed(root)) { console.log('This very code has passed every test in the last 12 hours, so they are not run again.'); return; }
     const checked = run('typecheck');
     for (const name of mustBeTested) {
       if (checked.includes(`${name}/tsconfig.json: EMPTY`)) throw new Error(`${name}/ has no code`);
@@ -29,7 +31,7 @@ export const workspace: Workspace = {
     }
     run('test');
     // Password boxes, closed frames, the database and what the pages show exist only in a real browser. This is all that
-    // npm run prove has, so it need not be run first.
+    // npm run prove has, so it need not be run first. It notes the pass.
     run('whole');
   },
 
