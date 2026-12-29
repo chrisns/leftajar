@@ -134,7 +134,7 @@ try {
     await blanks.sheet.bringToFront();
     await until('the homework strip', 10, async () => (await reads(blanks.sheet, 'leftajar-strip')).startsWith('Homework'));
     for (const tab of [blanks.help, blanks.empty]) { await tab.bringToFront(); await pause(1500); equal([tab.url(), await reads(tab, 'leftajar-strip')], ['about:blank', '']); }
-    if (!found.every((said) => said.includes('of fun left'))) throw new Error('found ' + JSON.stringify(found));
+    if (!found.every((said) => / fun (left|closes)/.test(said))) throw new Error('found ' + JSON.stringify(found));
     return found.join(' / ');
   });
   const stopped = async (): Promise<void> => { await alex('press', { childId: 'child-1', id: 'stop-0', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } }); };

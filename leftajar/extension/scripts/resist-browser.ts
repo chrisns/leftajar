@@ -58,7 +58,7 @@ try {
   await join(context, { origin }, (await alex('makePairingCode', { childId: 'child-1' })).code);
   for (const extra of context.pages()) if (extra !== page) await extra.close();
   await page.goto('https://karts.example/play');
-  await until('the strip', 45, async () => (await reads(page, 'leftajar-strip')).includes('of fun left'));
+  await until('the strip', 45, async () => / fun (left|closes)/.test(await reads(page, 'leftajar-strip')));
 
   await check('made-up events do not reach our worker', async () => {
     const before = (await heard()).length;
