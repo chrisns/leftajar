@@ -321,7 +321,7 @@ If something is missing, choose **Reload policies** on `chrome://policy`, then l
 
 **Restart the laptop twice,** and look at `chrome://extensions` after each. Leftajar should be there and on, both times. A fault seen elsewhere turned such extensions off on every other start.
 
-Then try the ways round, as a child would, and that homework still opens. On 29 December 2026 a real Chromebook refused the first two rows, a private window, `chrome://net-export` and `chrome://dino`. The other rows are **unproven**.
+Then try the ways round, as a child would, and that homework still opens. On 29 December 2026 a real Chromebook refused the first two rows, a private window, `chrome://net-export` and `chrome://dino`. So was a web page saved as a file, and a saved PDF opened. The other rows, and a saved picture, are **unproven**.
 
 | Try | You should see |
 |---|---|
@@ -765,13 +765,20 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - The server killed for three minutes, then nothing missing. A help site left "Not pictured" and no other trace.
 - Version 0.1.1 carrying on from 0.1.0, still joined. The files were swapped by hand there: only a laptop with the policy can show Chrome doing it.
 
-**Seen working on a real Chromebook** (a Family Link child's laptop, ChromeOS 158, a free managed account, 29 December 2026, one sitting of about a quarter of an hour):
+**Seen working on a real Chromebook** (a Family Link child's laptop, ChromeOS 158, a free managed account, 29 December 2026, one afternoon):
 
 - The managed account was added with a parent's code and **For work**, with no wipe and no offer to enrol.
 - The Admin console sent the values in step 4. Leftajar 0.1.0 installed by itself, pinned, with its address. Its switch would not move and there was no Remove button.
 - Joining with a code, then readable pictures, two windows side by side among them. Childline was left "Not pictured", with no name. **Keep this** worked, and the child's page said so.
 - **Lock this away**, on a harmless picture: neither parent nor child could open it again, and asking the server for it directly was refused. The child's page said only that some pictures are put away. The same page, open again for two minutes, was left "Not pictured". Deleting it with `delete-locked` was not tried.
 - Refused: another extension from the Chrome Web Store, a private window, developer tools, crosh, `chrome://set-time`, `chrome://net-export`, a `data:` page and the dinosaur game. **End task** was grey for Leftajar.
+- Two restarts: Leftajar was on and still joined each time, and took a picture within minutes. The parent page showed each one as "No word".
+- The screen locking itself: "Not in use".
+- Four minutes with the Wi-Fi off: "No word" at first, and then every missed minute arrived, with its pictures.
+- Two desks: only pages on the desk in use were pictured. A window showing one of Chrome's own pages on the other desk was still counted, as "not pictured".
+- Eleven windows, one behind another: eight were pictured each minute, the front one always, and the others took turns.
+- **Let go:** the pictures went back to being deleted after 7 days.
+- A web page saved as a file was refused. A PDF opened from Files, in Gallery.
 
 **Unproven on a real Chromebook:**
 
@@ -779,7 +786,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - Everything in "If Google shuts an account": what the laptop and the console show, and whether files can be moved out of an account that Google itself suspended.
 - Google Docs on a free account: whether it has any storage, and still has it a week and 15 days later.
 - Settings on `Leftajar` reaching a child's unit, together with the extension's own row there. And the ten minutes: nobody has timed it.
-- Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
+- Leftajar itself running for days: a shut lid, low memory, a full disk, and the pictures of two screens or Android apps.
 - Taking back a version that cannot start: that signing out and in cures it, and that locking the screen is quicker.
 - A real power cut at the server. Only the program was killed in the test above, which is gentler.
 - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
@@ -789,7 +796,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.
 - Turning Chat, Gemini and the extra Google services off, and what that does to an ordinary day.
-- The settings for saved files (`file://*`), `javascript://*` and `view-source:*`, with Leftajar beside them, and whether `data://*` leaves holes in school pages. Nobody knows whether `chrome://net-export`, which is refused, would really have shown the secret.
+- The settings for `javascript://*` and `view-source:*`, with Leftajar beside them, and whether `data://*` leaves holes in school pages. Nobody knows whether `chrome://net-export`, which is refused, would really have shown the secret.
 - The clock page that Settings opens in its own small window. Only the one in a tab was seen to be blocked.
 - The PIN: at the sign-in screen after a restart, how often the laptop still asks for the password, and that weak ones are refused.
 - The lock when the lid shuts or the laptop sleeps, and one child's managed account being refused inside the other's. Google says a shut lid does not lock a laptop that is using an outside screen.
