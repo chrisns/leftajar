@@ -42,7 +42,8 @@ const small = '<style>html{font-size:62.5%}</style>';
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : small + (host.endsWith('youtube.com') ? plain : essay)));
 
 // ---- Home ----
-const home = await openHome(Date.now, { timeZone: noonZone(Date.now()) });
+const timeZone = noonZone(Date.now());
+const home = await openHome(Date.now, { timeZone });
 /** Every minute home took: when its picture was begun, and which pages are in it. */
 const minutes: { at: number; pages: string[] }[] = [];
 /** Everything the laptop sent, as it came. Pictures are left out: in base64 they could spell anything. */
@@ -67,7 +68,7 @@ let version = 0;
 async function rules(funMinutes: number, more: Partial<RulesDraft> = {}): Promise<void> {
   const day = { ...all, funMinutes };
   const night = { funCloses: '23:59', laptopCloses: null };
-  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draftOf(exampleRules.juniper), ...more, sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+  await alex('saveRules', { childId: 'child-1', basedOn: version, from: 'today', draft: { ...draftOf(exampleRules.juniper), timeZone, ...more, sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
   version += 1;
 }
 let orders = 0;

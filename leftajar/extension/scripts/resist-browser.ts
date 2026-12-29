@@ -25,14 +25,15 @@ const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(fo
 const tears = '<h1>Karts</h1><textarea id=t></textarea><script>fight=false;torn=0;const tear=()=>{if(fight)for(const e of document.querySelectorAll("html>dialog,leftajar-cover")){e.remove();torn++}};new MutationObserver(tear).observe(document,{childList:true,subtree:true});onbeforeunload=e=>e.preventDefault()</script>';
 const stays = '<h1>Race</h1><script>refused=0;navigation.addEventListener("navigate",e=>{if(e.cancelable){e.preventDefault();refused++}})</script>';
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? stays : tears));
-const home = await openHome(Date.now, { timeZone: noonZone(Date.now()) });
+const timeZone = noonZone(Date.now());
+const home = await openHome(Date.now, { timeZone });
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: home.family.fetch });
 await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
 const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;
 const alex = await home.parent();
 const day = { funOpens: '04:00', laptopOpens: null, funMinutes: 60 };
 const night = { funCloses: '23:59', laptopCloses: null };
-await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), timeZone, sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
 
 await buildExtension({ out, updateUrl: null });
 writeFileSync(path(out, 'worker.js'), [
