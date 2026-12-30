@@ -152,6 +152,14 @@ try {
       await until('it to move', 10, async () => { const { moving, sound, words: shown } = await now(); return moving && sound && shown === (vlc ? 1 : 2); });
       await shot(page, 'film-kept');
     });
+    // Seen on a laptop: a press on VLC's picture was taken for typing in a frame, and a paused film held an update back.
+    if (part === 'vlc') await check('a press on the picture is not taken for typing, so a paused film holds no update back', async () => {
+      await page.locator('iframe').click();
+      await pause(500);
+      const holds = await worker.evaluate(async (url) => { const { tabs } = (globalThis as unknown as { chrome: { tabs: { query: (q: object) => Promise<{ id: number }[]>; sendMessage: (id: number, m: object, to: object) => Promise<boolean> } } }).chrome; return tabs.sendMessage((await tabs.query({ url }))[0]!.id, { kind: 'leftajar-typed' }, { frameId: 0 }); }, base + 'film.html');
+      await page.locator('iframe').click();
+      if (holds !== false) throw new Error('The page says that it holds words: ' + holds);
+    });
     if (vlc) await check('VLC has none of our powers and no storage, and the ways we know of to the internet are shut', async () => {
       const found = await walled()!.evaluate<string[]>(`(async () => {
         const got = [];

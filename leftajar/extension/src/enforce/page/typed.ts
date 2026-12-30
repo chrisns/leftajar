@@ -16,8 +16,12 @@ export class Typed {
       else if (box.isContentEditable) this.#boxes.add(outermost(box));
       else if (box instanceof HTMLSelectElement || box instanceof HTMLInputElement) this.#boxes.add(box); // an answer picked on a worksheet
     }, { capture: true, signal });
-    // An editor in a frame is out of our sight, so having been in one is enough.
-    addEventListener('blur', (event) => { this.#inFrame ||= event.isTrusted && document.activeElement instanceof HTMLIFrameElement; }, { signal });
+    // An editor in a frame is out of our sight, so having been in one is enough. Our own frame is VLC's picture, and nobody types there.
+    const ours = chrome.runtime.getURL(''); // asked for now, because after an update it no longer can be
+    addEventListener('blur', (event) => {
+      const frame = document.activeElement;
+      this.#inFrame ||= event.isTrusted && frame instanceof HTMLIFrameElement && !frame.src.startsWith(ours);
+    }, { signal });
   }
   words(): string {
     return [...this.#boxes].filter((b) => b.isConnected).map((b) => (b instanceof HTMLTextAreaElement || isLine(b) ? b.value : b.isContentEditable ? b.innerText : '')).filter((t) => t.trim() !== '').join('\n\n');
