@@ -6,13 +6,12 @@ import { createClient, type Call, type Rules, type RulesDraft } from '@leftajar/
 import { hashPassphrase, openFamily } from '@leftajar/server';
 import { openFamily as openOldFamily } from '../../../server/test/stored/0.1.0-server.mjs';
 
+export { noonZone } from '../noon.ts';
+
 const passphrase = 'correct horse battery';
 const passphraseHash = await hashPassphrase(passphrase);
 
 /** The real family server with an empty disk and made-up people. No port: requests go straight in. */
-/** A zone where it is about noon now. Fun closes in the evening, so in London the browser checks would say other things late at night. */
-export function noonZone(now: number): string { const ahead = 12 - new Date(now).getUTCHours(); return ahead === 0 ? 'Etc/GMT' : 'Etc/GMT' + (ahead > 0 ? '-' : '+') + Math.abs(ahead); }
-
 export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London' } = {}) {
   const [dataDir, releaseDir] = [mkdtempSync(join(tmpdir(), 'leftajar-enforce-')), mkdtempSync(join(tmpdir(), 'leftajar-enforce-'))];
   const problems: unknown[] = [];

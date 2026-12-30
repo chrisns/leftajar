@@ -411,7 +411,7 @@ try {
       await mine.getByRole('heading', { name: 'Today', exact: true }).waitFor({ timeout: 5000 });
       const waited = mine.getByRole('button', { name: /, Page at news.example$/ });
       const said = await waited.getAttribute('aria-label') ?? await waited.innerText();
-      const times = [0, 1, 2, 3].map((ago) => new Date(Date.now() - ago * 60_000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }));
+      const times = [0, 1, 2, 3].map((ago) => new Date(Date.now() - ago * 60_000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: server.timeZone }));
       if (!times.some((t) => said.includes(t))) throw new Error('"' + said + '" is not the household\'s time, ' + times[0]);
       await waited.click();
       await mine.waitForFunction(() => (document.querySelector<HTMLImageElement>('dialog[open] .stage img')?.naturalWidth ?? 0) > 1000);

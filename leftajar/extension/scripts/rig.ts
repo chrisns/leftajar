@@ -3,7 +3,10 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
+import { laptopZone, noonZone } from '../test/noon.ts';
 import { TestServer } from '../test/server.ts';
+
+export { noonZone };
 
 export const pause = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
@@ -13,6 +16,7 @@ export class Receiver {
   readonly sizes: number[] = [];
   #http: Server | null = null;
   port = 0;
+  constructor() { this.server.timeZone = noonZone(Date.now()); }
   /** Takes what is sent and never answers, like a home address seen from somewhere else. */
   silent = false;
   get origin(): string { return 'http://127.0.0.1:' + this.port; }
@@ -167,7 +171,7 @@ export async function openBrowser(extension: string, profile: string, more: stri
   const context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium', headless: true, viewport: null,
     // A laptop set to another time zone than the household's. What people see must be the household's all the same.
-    timezoneId: 'America/Los_Angeles',
+    timezoneId: laptopZone,
     args: ['--disable-extensions-except=' + extension, '--load-extension=' + extension, '--screen-info={0,0 1366x768}', '--window-size=1366,768',
       ...(realSites ? [] : ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']), ...more],
   });

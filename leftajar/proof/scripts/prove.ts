@@ -10,7 +10,7 @@ import { loadavg, tmpdir } from 'node:os';
 import { dirname, join as path } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { DayView, Overview } from '@leftajar/contract';
-import { everythingKept, join, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
+import { everythingKept, join, noonZone, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
 import { openCrx } from '@leftajar/release';
 import { chromium } from 'playwright';
 import { buildServers, freePort, pretendFamily, Program, stoppedCleanly } from './servers.ts';
@@ -23,6 +23,8 @@ const { version: ours } = JSON.parse(readFileSync(new URL('../../extension/packa
 const [current, next] = [ours, ours.replace(/\d+$/, (patch) => String(Number(patch) + 1))];
 const work = mkdtempSync(path(tmpdir(), 'leftajar-proof-'));
 const began = Date.now();
+/** This looks at one day, so it is noon for the pretend family whenever it runs. */
+const timeZone = noonZone(began);
 /** What went wrong on a page that a parent or a child was looking at. */
 const faults: string[] = [];
 /** Each step needs the one before, so the first failure ends it. */
@@ -34,14 +36,12 @@ async function step(what: string, job: () => unknown): Promise<void> {
   } catch (error) { console.log('FAIL  ' + what); throw error; }
 }
 
-const londonTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
-if (londonTime > '23:40') throw new Error('It is nearly midnight, and this looks at one day. Run it again after midnight.');
 console.log('Building the servers, the page and two signed releases');
 buildServers();
 const releases = await throwawayReleases({ directory: path(work, 'made'), key: path(work, 'throwaway.pem'), versions: [current, next], test: () => undefined });
 const live = path(work, 'live');
 cpSync(releases.of(current), live, { recursive: true });
-const { settings, passphrase } = pretendFamily(work);
+const { settings, passphrase } = pretendFamily(work, timeZone);
 const [familyPort, updatesPort] = [await freePort(), await freePort()];
 const origin = 'http://127.0.0.1:' + familyPort;
 const updatesOrigin = 'http://127.0.0.1:' + updatesPort;
@@ -122,7 +122,7 @@ try {
     open.onerror = () => { no(open.error); };
     open.onsuccess = () => { const all = open.result.transaction('waiting').objectStore('waiting').getAllKeys(); all.onsuccess = () => { open.result.close(); done(all.result as string[]); }; };
   }));
-  const clock = (at: number): string => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+  const clock = (at: number): string => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone });
   const minutes = async (): Promise<DayView['laptops'][number]['minutes']> => (await today()).laptops.flatMap((l) => l.minutes);
 
   const first = await nextMinute();
