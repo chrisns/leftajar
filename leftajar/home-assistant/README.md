@@ -50,6 +50,8 @@ The first address is this computer's. The second is the one laptops use, and wha
 
 To give it newer code and keep its data, run the same with `<folder> --update`. It is away for about half a minute, and leaves a copy of the data in `<folder>/home/before`. That copy holds pictures and nothing deletes it: remove it once the new one works.
 
+Its certificate lasts ten years. `<folder> --certificate 192.0.2.10` makes a new one. Laptops then cannot reach it until whatever sits in front trusts the new `<folder>/home/authority.pem`. `--update` never changes it, and says so when it has under six months left. One made before 0.2.2 lasts 89 days.
+
 ## Try it first
 
 ```sh
@@ -78,7 +80,7 @@ Leftajar checks these for itself:
 What it cannot stop:
 
 - **An administrator** can make any login a parent's, read the picture key in `.storage`, or install something that reads everything. Never make a child one.
-- **An automation speaks for a parent.** If a child can set it off, with a helper or a light switch, the child can use what it does. Running it by hand does not count: only a parent's login can give time that way.
+- **An automation speaks for a parent.** If a child can set it off, with a helper or a light switch, the child can use what it does. Running it by hand does not count: only a parent's login can give time that way. Nor does an automation that such a run sets off, by an event or a helper. **If it goes through a real device, such as a lamp, that is lost sight of,** and the next automation counts as having started by itself.
 - **Any login can turn an automation off**, a child's too. Do not leave a limit to an automation: set it in Leftajar.
 - **Newest picture** shows one child's screen to a brother or sister with a login. To stop that, turn the entity off in its own settings, and use the picture card above instead.
 - **A link to a picture** from the media browser works for up to a day for whoever holds it.

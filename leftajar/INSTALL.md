@@ -578,7 +578,14 @@ Then follow the card.
 The server is part of the integration, so this is how it is updated. Do it before the laptops, on another day. Laptops keep their pictures while Home Assistant restarts.
 
 1. Make a backup in Home Assistant. It holds the picture key and the household, but no picture.
-2. In `leftajar/`, for a container called `homeassistant`:
+2. Copy the database and the pictures, with the server stopped, for a container called `homeassistant`:
+   ```sh
+   docker stop homeassistant
+   docker cp homeassistant:/leftajar/data ~/leftajar-before
+   docker start homeassistant
+   ```
+   The copy holds pictures and nothing deletes it. Keep it where only parents can open it, never in a folder of code, and remove it once the new server works.
+3. In `leftajar/`:
    ```sh
    npm ci
    npm run build -w @leftajar/home-assistant
@@ -586,9 +593,9 @@ The server is part of the integration, so this is how it is updated. Do it befor
    docker cp home-assistant/dist/leftajar homeassistant:/config/custom_components/leftajar
    docker restart homeassistant
    ```
-3. Open the parents' page and see a new picture arrive. If it does not come back, **Settings > Devices & services > Leftajar** says why.
+4. Open the parents' page and see a new picture arrive. If it does not come back, **Settings > Devices & services > Leftajar** says why.
 
-**There is no going back to an older server.** It refuses to start on the newer database, on purpose. If a new one is bad, mend it and go forward. You have a week before laptops lose pictures.
+**There is no going back to an older server.** It refuses to start on the newer database, on purpose: 0.2.2 makes it version 10, and the server of 0.2.1 refuses that. If a new one is bad, mend it and go forward. The only other way is the older server with the copy from step 2, and then everything that came after the copy is lost. You have a week before laptops lose pictures.
 
 ## A child's laptop: aim for ten minutes, allow twenty
 
@@ -765,7 +772,7 @@ Then check that a private window cannot be opened, and that **End process** is g
 1. On your page, under **Limits and sites**, press **Set up codes** for that laptop. Choose how much fun one code gives. It is 1 hour unless you change it.
 2. Copy the key. In 1Password, edit or make an item, add a **one-time password**, and paste it in. Share the item with the other parent. The key is shown only this once.
 3. Type the code that 1Password shows into the page, to check it.
-4. Leave the laptop on until your page no longer says "Not on the laptop yet". Then use up one code on the laptop, to see it work.
+4. Leave the laptop on until your page no longer says "Not on the laptop yet". If it says that the laptop must update first, leave it on at home: it updates by itself. Then use up one code on the laptop, to see it work.
 
 On the plane, the child opens a page that is shut, or presses the Leftajar button. There is a box for a code there. Read them the six numbers. Fun opens at once, for the time you chose, even after bedtime or **Stop fun**, and the laptop says how much it gave. Each code works once. A second one adds the same again. A code never opens a site you have closed. Once home, your page lists the codes that were used.
 
@@ -866,15 +873,17 @@ The `childId` is in the household: **Settings > Devices & services > Leftajar > 
 
 **Off for every child until you turn it on, and not yet tried in a real Google document.** When it is on, the laptop copies the comments that show beside a Google document as each picture is taken. Your page lists them, and you can search the days you keep. The child sees the same list and every search.
 
-1. Tell the child first. Their laptop already says that you may turn it on.
-2. Check that their laptop is on 0.2.2 or later.
+1. Tell the child first. The list on their own page already says that you may turn it on.
+2. Check that their laptop is on 0.2.2 or later, and that the child has limits. The laptop tells the child about messages in the same way as it tells them about fun time, so without limits nothing is copied.
 3. Open **Settings > Devices & services > Leftajar > Reconfigure**. In **The household (JSON)**, add `"copyMessages": true` to that child's line, with a comma before it:
    ```json
    { "childId": "child-1", "name": "Juniper", "updates": "child-1", "copyMessages": true }
    ```
-4. Saving it restarts the server. "What this laptop does" on the child's own page then says that grown-ups can read and search the comments.
+4. Saving it restarts the server. "What this laptop does" on the child's own page then says that grown-ups can read and search the comments. The laptop also says so once, over a page the child has in front of them. **Nothing is copied until it has.**
 
-To turn it off, change `true` to `false`. The copied comments are then deleted within the hour. The pictures stay for their usual days.
+To turn it off, change `true` to `false`. The copied comments are then deleted within the hour. The pictures stay for their usual days. A picture you keep for longer does not keep its comments.
+
+**A server from before 0.2.2 will not start with `copyMessages` in the household.** If you ever bring one back, such as from a backup, take the word out of every child's line first. It will not open the newer database either: see "A new version of the server".
 
 ## Backing out
 

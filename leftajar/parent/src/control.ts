@@ -242,7 +242,7 @@ export function createControl(options: ControlOptions) {
       ${children.map(({ childId, name, control, laptops }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
         <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button>
         ${control.laptops.flatMap((l) => (l.codes && l.canObey && control.rules.length > 0 ? [html`<div data-key="codes-${l.deviceId}"><p>Codes for a plane on ${nameOf({ childId, name, control, laptops }, l.deviceId)}: ${codesWords(l.codes)}</p>
-          <button class="quiet" data-do="codes" data-owner="${childId}" data-laptop="${l.deviceId}">${l.codes.setting ? 'See or change the codes' : 'Set up codes'}</button></div>`] : []))}
+          ${(l.codes.setting || l.codes.canUse !== false) && html`<button class="quiet" data-do="codes" data-owner="${childId}" data-laptop="${l.deviceId}">${l.codes.setting ? 'See or change the codes' : 'Set up codes'}</button>`}</div>`] : []))}
         ${options.overview().children.flatMap((c) => (c.childId === childId ? [drawCallRules(c) || html``] : []))}</div>`)}
       <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div>
 </section>`,

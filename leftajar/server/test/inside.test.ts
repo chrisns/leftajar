@@ -11,13 +11,14 @@ const token = 'made-afresh-at-each-start';
 const named = (name: string): string => Buffer.from(name).toString('base64url');
 
 /** A server with the inside door, and one laptop that has sent everything that must never come out of it. */
-async function withInside() {
+async function withInside(rules: Partial<RulesDraft> = {}) {
   const home = await setUp();
   const child = await home.laptop();
   const parent = await home.parent();
-  await parent.call('saveRules', { childId: 'juniper', basedOn: 0, from: 'today', draft: RulesDraft.parse(exampleRules.juniper) });
-  await child.call('sendMinute', minuteAt(start, [shown('https://secret-address.example/', 'secret title')]));
+  // Its version first: what becomes of sites on no list cannot be chosen for a laptop too old to know it.
   await child.call('heartbeat', beat({ version: '0.2.0' }));
+  await parent.call('saveRules', { childId: 'juniper', basedOn: 0, from: 'today', draft: RulesDraft.parse({ ...exampleRules.juniper, ...rules }) });
+  await child.call('sendMinute', minuteAt(start, [shown('https://secret-address.example/', 'secret title')]));
   await child.call('sendCalls', { calls: [{ id: 'c1', service: 'meet', from: new Date(start).toISOString(), to: new Date(start).toISOString() }] });
   await child.call('tell', { id: 't1', at: new Date(start).toISOString() });
   await home.close();
@@ -90,6 +91,32 @@ test('fun stops and starts again, once each. Minutes are given once however ofte
   const give = { id: randomUUID(), press: { kind: 'give', minutes: 15 } };
   for (const _ of [1, 2]) expect((await ask('/inside/press/juniper', give)).status).toBe(200);
   expect((await now()).fun.leftSeconds - before).toBe(15 * 60);
+});
+
+test('fun used and fun left add up to the day, with what sites on no list took', async () => {
+  const { ask, now, child } = await withInside({ unlistedAfter: 'uses-fun' });
+  const free = exampleRules.juniper.trustMinutes;
+  const minutes = Array.from({ length: free + 5 }, (_, i) => ({ at: new Date(start - (i + 1) * 60_000).toISOString(), as: i < 2 ? 'fun' : 'trust', seconds: 60, claimId: null }));
+  const before = (await now()).fun.leftSeconds;
+  expect((await ask('/api/sendCounted', { minutes }, { 'content-type': 'application/json', authorization: 'Bearer ' + child.token })).status).toBe(200);
+  // Two of fun, and three past the free ones.
+  expect((await now()).fun).toMatchObject({ usedSeconds: 5 * 60, leftSeconds: before - 5 * 60, freeLeftSeconds: 0 });
+});
+
+test('a code read out after a stop opens fun, and the stop can be pressed again over it', async () => {
+  const { ask, now, home, child } = await withInside();
+  const stop = async () => { expect((await ask('/inside/fun/juniper', { stopped: true })).status).toBe(200); home.clock.now += 1000; };
+  await stop();
+  const [from, to] = [home.clock.now, home.clock.now + 3_600_000].map((ms) => new Date(ms).toISOString());
+  const code = { id: 'code-1', at: from, what: { kind: 'code', from, to, gives: [{ day: from!.slice(0, 10), minutes: 60 }] } };
+  expect((await ask('/api/sendCodes', { codes: [code] }, { 'content-type': 'application/json', authorization: 'Bearer ' + child.token })).status).toBe(200);
+  home.clock.now += 1000;
+  expect((await now()).fun).toMatchObject({ now: 'open', stopped: false });
+  await stop();
+  expect((await now()).fun).toMatchObject({ now: 'stopped', stopped: true });
+  // Off takes back both stops.
+  expect((await ask('/inside/fun/juniper', { stopped: false })).status).toBe(200);
+  expect((await now()).fun).toMatchObject({ now: 'open', stopped: false });
 });
 
 test('one call can be shut without touching the others', async () => {

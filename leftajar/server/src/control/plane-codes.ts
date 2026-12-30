@@ -68,6 +68,7 @@ export function codesView(core: ControlCore, laptopId: string): CodeView {
   const row = rowOf(core, laptopId);
   return {
     setting: row?.sealed ? { minutes: row.minutes, by: row.by_parent, at: iso(row.at) } : null,
+    canUse: get<{ knows_codes: number }>(core.db, 'SELECT knows_codes FROM check_ins WHERE laptop_id = ?', laptopId)?.knows_codes === 1,
     onLaptop: !row || row.held === row.version,
     used: all<{ at: number; minutes: number }>(core.db, 'SELECT at, minutes FROM codes_used WHERE laptop_id = ? AND at > ? ORDER BY at DESC LIMIT 100', laptopId, keptSince(core))
       .map(({ at, minutes }) => ({ at: iso(at), minutes })),

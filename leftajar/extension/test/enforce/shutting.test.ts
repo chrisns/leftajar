@@ -545,3 +545,36 @@ test('a page reached by a link through Google keeps its buttons', async () => {
   await laptop.boot();
   expect(await laptop.act({ what: 'press', button: 'for-school' }, tab)).toContain('OK.');
 });
+
+test('messages turned on: said once over homework to a child who is there, counted as told only then, and said again after being off', async () => {
+  const words = 'Your grown-ups can now read and search the comments in your Google documents.';
+  const laptop = new Laptop();
+  const doc = laptop.chrome.open(homework);
+  laptop.messagesOn = async () => true;
+  laptop.chrome.idle = 'idle';
+  await laptop.boot();
+  await laptop.pass(60);
+  expect([said(doc), await laptop.enforcer.toldOfMessages()]).toEqual([[], false]);
+  laptop.chrome.idle = 'active';
+  await laptop.pass(60);
+  expect([said(doc), await laptop.enforcer.toldOfMessages()]).toEqual([[words], true]);
+  laptop.messagesOn = async () => { throw new Error('no disk'); };
+  await laptop.pass(60);
+  expect(await laptop.enforcer.toldOfMessages()).toBe(true);
+  laptop.messagesOn = async () => false;
+  await laptop.pass(60);
+  expect([await laptop.enforcer.toldOfMessages(), laptop.saved.news]).toEqual([false, []]);
+  laptop.messagesOn = async () => true;
+  await laptop.pass(60);
+  // The page is the same one, and shows no id twice, so the second time needs an id of its own.
+  const ids = new Set(doc.page.heard.flatMap((h) => h.say ?? []).filter((s) => s.text === words).map((s) => s.id));
+  expect([await laptop.enforcer.toldOfMessages(), ids.size]).toEqual([true, 2]);
+});
+test('with no limits nobody can be told, so messages stay uncopied', async () => {
+  const laptop = new Laptop({ rules: [] });
+  laptop.chrome.open(homework);
+  laptop.messagesOn = async () => true;
+  await laptop.boot();
+  await laptop.pass(120);
+  expect(await laptop.enforcer.toldOfMessages()).toBe(false);
+});

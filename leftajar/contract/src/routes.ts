@@ -12,7 +12,7 @@ import { ChildControl, DayNotes } from './control-views.ts';
 import { FamilyWords, mostWordsBytes, PageWords, SearchResult, Trouble } from './words.ts';
 
 const Nothing = z.object({});
-/** The ids in new-limits.ts that the laptop knows. Left out by 0.2.1 and before, which know none. */
+/** The ids in new-limits.ts that the laptop knows. Left out by 0.2.2 and before, which know none. */
 const knows = z.array(ShortText).max(200).optional();
 const route = <C extends 'laptop' | 'parent', I extends z.ZodType, O extends z.ZodType>(caller: C, input: I, output: O) => ({ caller, input, output });
 
@@ -59,8 +59,8 @@ export const added = {
       used: z.array(Used),
       /** The last seven days'. */
       askAnswers: z.array(AskAnswer),
-      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. Not there if there is none, or from a server before 0.2.2. */
-      gaveBack: z.array(z.object({ id: Id, by: ShortText, minutes: z.number().int().min(1), day: LocalDate })).optional(),
+      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. One we cannot read must not cost us the rest. Not there if there is none, or from a server before 0.2.2. */
+      gaveBack: z.array(z.object({ id: Id, by: ShortText, minutes: z.number().int().min(1), day: LocalDate })).optional().catch(undefined),
       /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
       codes: CodeSetting.optional().catch(undefined),
     })),

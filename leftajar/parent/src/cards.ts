@@ -48,7 +48,7 @@ export function drawTime(child: ShownChild, at: string, timeZone: string, sender
     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
     ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
     <div class="buttons">${giveButton(childId, name, control, at, sender)}
-      ${fun.stop ? html`<button data-do="start" data-owner="${childId}" ${held(sender)}>${fun.now === 'stopped' ? 'Start fun again' : 'Do not stop'}</button>`
+      ${fun.stop && !fun.stop.after ? html`<button data-do="start" data-owner="${childId}" ${held(sender)}>${fun.now === 'stopped' ? 'Start fun again' : 'Do not stop'}</button>`
         : html`<button data-do="stop" data-owner="${childId}" aria-label="Stop fun for ${name}">Stop fun</button>`}
       <button class="quiet" data-do="open-site" data-owner="${childId}" aria-label="Open a site for ${name}">Open a site</button></div></div>`;
 }

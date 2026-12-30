@@ -376,9 +376,9 @@ try {
     const fun = notes.map((n) => n.counted.filter((c) => c.as === 'fun').reduce((s, c) => s + c.seconds, 0) / 60);
     assert.ok(Math.abs(fun[0]! - tuesdays) < 0.05, `Tuesday was ${tuesdays}, and is ${fun[0]}`);
     for (const { counted } of notes) for (const [at, all] of Map.groupBy(counted, (c) => c.at)) assert.ok(all.reduce((s, c) => s + c.seconds, 0) <= 61, at + ' has more than a minute in it');
-    // There, "used" has in it what sites on no list took after their five free minutes, so that used and left make the day's fun.
-    const { funSeconds, trustSeconds } = (await control()).used;
-    const spent = Math.floor((funSeconds + Math.max(0, trustSeconds - 5 * 60)) / 60);
+    // There, "used" has in it what sites on no list took after their free minutes, by the newest limits, so that used and left make the day's fun.
+    const { used: { funSeconds, trustSeconds }, rules } = await control();
+    const spent = Math.floor((funSeconds + Math.max(0, trustSeconds - rules.at(-1)!.trustMinutes * 60)) / 60);
     await until(`${spent} minutes in Home Assistant`, 40, async () => Number((await entity('sensor.juniper_fun_time_used')).state) === spent);
     return `${fun.map((m) => m.toFixed(1)).join(' and ')} minutes of fun`;
   });

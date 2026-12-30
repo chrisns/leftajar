@@ -6,7 +6,8 @@ import { minutesOf } from '../say.ts';
 import { chips, field, type Sheet } from '../sheet.ts';
 import { sayWhen } from '../times.ts';
 
-export const codesWords = ({ setting, onLaptop }: CodeView): string =>
+export const codesWords = ({ setting, onLaptop, canUse }: CodeView): string =>
+  canUse === false ? `${setting ? `${minutesOf(setting.minutes)} each, but it cannot use them yet.` : 'not yet.'} The laptop must update first. It does that by itself while it is on at home.` :
   !setting ? (onLaptop ? 'none.' : 'stopped, but the laptop has not heard yet.') : `${minutesOf(setting.minutes)} each.${onLaptop ? '' : ' Not on the laptop yet.'}`;
 
 /**

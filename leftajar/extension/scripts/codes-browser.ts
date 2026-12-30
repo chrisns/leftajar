@@ -10,7 +10,7 @@ import { parseArgs } from 'node:util';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page } from 'playwright';
-import { draftOf, openHome } from '../test/enforce/home.ts';
+import { draftOf, noonZone, openHome } from '../test/enforce/home.ts';
 import { buildExtension } from './build.ts';
 import { cloudgamePage, openSites, pressOurs, reads } from './made-up.ts';
 
@@ -43,7 +43,9 @@ function shown(secret: string, from = 0): string {
 }
 const [game, film, doc] = ['https://cloudgame.now.gg/game/race', 'https://www.youtube.com/watch?v=castles', 'https://docs.google.com/document/d/castles/edit'];
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : '<h1>My work</h1><textarea id=t rows=6 cols=60></textarea>'));
-const home = await openHome(Date.now);
+// Noon at home whenever this runs: near 04:00 the day turns, and limits would change under the check.
+const timeZone = noonZone(Date.now());
+const home = await openHome(Date.now, { timeZone });
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: home.family.fetch });
 await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
 const port = (http.address() as AddressInfo).port;
@@ -78,7 +80,7 @@ try {
   await playing.goto(game);
   await page.bringToFront();
   const none = { funMinutes: 0, funOpens: '04:00', laptopOpens: null };
-  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: none, weekend: none, holiday: none } } });
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), timeZone, sites: [...exampleRules.juniper.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: none, weekend: none, holiday: none } } });
   const { secret } = await alex('setCodes', { deviceId: (await device()).deviceId, change: { what: 'make', minutes: 60 } });
   if (!secret) throw new Error('no secret');
 

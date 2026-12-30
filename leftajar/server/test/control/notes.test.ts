@@ -153,6 +153,20 @@ test('a picture that a parent keeps past its days can be marked as looked at the
   expect((await alex.call('notes', { childId: 'juniper', localDate: '2026-12-08' })).opened).toEqual(['kept']);
 });
 
+test('a picture kept for longer keeps its words no longer than the usual days', async () => {
+  const { alex, blue, clock, dataDir, family } = await ready({ household: withMessages('juniper') });
+  await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
+  await blue.call('sendPageWords', { pages: [words('p1')] });
+  await alex.call('keepPicture', { keepId: 'keep-1', pictureId: 'p1', note: null, reviewOn: null });
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  const held = (): number[] => ['pictures', 'page_words'].map((t) => all(db, `SELECT * FROM ${t}`).length);
+  expect(held()).toEqual([1, 1]);
+  clock.now = start + 8 * day;
+  await family.cleanUp();
+  expect(held()).toEqual([1, 0]);
+  db.close();
+});
+
 test('after seven days all that was said and counted is hidden at once, then off the disk', async () => {
   const { alex, blue, clock, dataDir, family } = await ready({ household: withMessages('juniper') });
   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));

@@ -1,5 +1,5 @@
 {
-  "shape": "476b87897b7a6b49",
+  "shape": "1ffab23d6a4b3706",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -153,12 +153,9 @@
           "result": "cannot"
         }
       ],
-      "codes": 0,
-      "knows": []
+      "codes": 0
     },
-    "myRules": {
-      "knows": []
-    },
+    "myRules": {},
     "sendCounted": {
       "minutes": [
         {

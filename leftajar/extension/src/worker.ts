@@ -22,6 +22,8 @@ export type Deps = {
   quiet: () => Promise<boolean>;
   /** The laptop belongs to this place from now on. What the limits held for another child goes. */
   becomes: (deviceId: string) => Promise<void>;
+  /** Has the child been told that messages are on? Until then none are copied. */
+  toldOfMessages: () => Promise<boolean>;
 };
 const timer = 'minute';
 /** Chrome fires a late alarm late, never early, so half a period tells a repeat from the next one. */
@@ -269,7 +271,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     let reason: GapReason | 'asleep' | null = null;
     let ordinary: Outcome['ordinary'] = 'none';
     try {
-      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), copyMessages: state.data.copyMessages === true, showSign: (tabId, off) => showSign(tabId, off, state) });
+      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), copyMessages: state.data.copyMessages === true && await deps.toldOfMessages().catch(() => false), showSign: (tabId, off) => showSign(tabId, off, state) });
       if (!current()) return;
       ordinary = outcome.ordinary;
       if ('gap' in outcome) reason = outcome.gap;

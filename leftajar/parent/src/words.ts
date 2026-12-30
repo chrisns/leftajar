@@ -26,14 +26,13 @@ export const elseInFront = 'Something else was in front';
 
 /**
  * What the child is told, on the setup page and under their pictures. Each line must be true of this version.
- * What is said of messages must hold as soon as a parent turns them on, and with them off nothing is said that is not so.
+ * With messages off it says that they may be turned on, so that no child first hears of it when it has been done.
  * Read aloud: see test/notice.test.ts for how long it may be.
  */
-export const notice = (keptDays: number | null, /** Are messages on for this child? null if that is not known yet, and then it is said that they could be. */ messages: boolean | null): string[] => [
+export const notice = (keptDays: number | null, /** Are messages on for this child, as far as is known? */ messages: boolean): string[] => [
   'This laptop takes a picture of your Chrome windows once a minute. Homework too. Hiding our sign does not stop it.',
   'Pictures show what you and your friends type, and your searches. The page\'s name and address are kept too.',
-  ...(messages === true ? ['Grown-ups can read and search Google document comments.']
-    : messages === null ? ['Grown-ups may turn on reading Google document comments.'] : []),
+  messages ? 'Grown-ups can read and search Google document comments.' : 'Grown-ups may turn on reading Google document comments.',
   'It never uses the camera or the microphone. It leaves out video calls.',
   'Your grown-ups see which call service you opened, and when. They choose which work, and when.',
   'Fun time can be limited. You can ask for more.',

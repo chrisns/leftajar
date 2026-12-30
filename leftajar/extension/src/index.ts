@@ -14,6 +14,7 @@ let enforcer: Enforcer | null = null;
 startWorker({
   fetch: ourFetch, now: () => Date.now(), wait, shelf: new DatabaseShelf(), shrink,
   quiet: async () => enforcer === null || enforcer.quiet(), becomes: async (deviceId) => { await enforcer?.becomes(deviceId); },
+  toldOfMessages: async () => enforcer !== null && enforcer.toldOfMessages(),
 });
 try {
   enforcer = startEnforcing({
@@ -24,6 +25,7 @@ try {
       return at && saved.joined ? { deviceId: saved.joined.deviceId, call: createClient({ ...at, fetch: ourFetch }) } : null;
     },
     mustJoin: async () => mustStillJoin(await readSaved()),
+    messagesOn: async () => (await readSaved()).copyMessages === true,
     serverOffsetMs: async () => (await readSaved()).clockOffsetMs,
   });
 } catch (error) { console.warn('The limits did not start: ' + words(error)); }

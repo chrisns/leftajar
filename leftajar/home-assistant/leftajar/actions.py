@@ -46,7 +46,7 @@ def add_actions(hass: HomeAssistant) -> None:
         entry: LeftajarEntry | None = next(iter(hass.config_entries.async_entries(DOMAIN)), None)
         if entry is None or entry.state is not ConfigEntryState.LOADED:
             raise ServiceValidationError(translation_domain=DOMAIN, translation_key="not_running")
-        who = parent_acting(entry, call.context)
+        who = await parent_acting(entry, call.context)
         running = entry.runtime_data
         device = dr.async_get(hass).async_get(call.data["device_id"])
         child_id = next((name for domain, name in device.identifiers if domain == DOMAIN and name in running.coordinator.data), None) if device else None
