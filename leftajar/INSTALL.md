@@ -1010,6 +1010,14 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - An address of a Google Meet call, with nobody in it, was not pictured, and the parents' page gave the service and the time. "Something on a call upset me" reached one parent within seconds.
 - Leftajar's server moved into Home Assistant, at the same address. The laptop was heard within a minute, with nothing done on it, and pictures and minutes went on.
 
+**Seen working on the same Chromebook** (version 0.2.2, its server in Home Assistant, a pretend child, the same night):
+
+- It updated itself from 0.2.0, two minutes after the new version was offered.
+- A one-time code, with the Wi-Fi off: a wrong one was refused, and a right one gave an hour. The code came from a throwaway key, not from 1Password.
+- **Fun stopped for today**, pressed in Home Assistant, closed a game within 9 seconds, even while a code ran. **Give 15 more minutes** showed on the laptop within about 12 seconds.
+- A closed site was also shut when seen through an archive. A translated Childline page was left alone.
+- Fun time given back from the parents' page arrived.
+
 **Seen working in Home Assistant** (2026.12.4 in Docker, by a test that GitHub runs too): joining, pictures, updates, every control and action, an automation giving time, and a child's login and another administrator being refused the pictures and the controls.
 
 **Unproven on a real Chromebook:**
@@ -1028,10 +1036,10 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - What a controller or a real streamed game does when fun ends.
 - Printing.
-- What came after 0.2.0: giving fun time back from the list of time that counted, and closed sites seen through a translator or an archive.
+- A closed site seen through a translator.
 - Messages in Google documents: not in a real signed-in document either.
-- Leftajar's controls in Home Assistant, pressed with a real Chromebook listening.
-- Codes from 1Password, on a real Chromebook and with the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
+- The other controls in Home Assistant, such as the call switches, with a real Chromebook listening.
+- Codes made by the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.
