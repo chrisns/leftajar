@@ -5,7 +5,7 @@ import { asYouTube, elsewhere, isAtHome } from './address.ts';
 import { coolDown, useCode } from './codes.ts';
 import { deliver, forPage, notOpenPage, unlistedToday, type Told } from './deliver.ts';
 import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
-import { askTheTime, sendAsks, sendClaims, sendCodes, talk, type Line } from './link.ts';
+import { addNews, askTheTime, sendAsks, sendClaims, sendCodes, talk, type Line } from './link.ts';
 import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
 import type { Act, ForPage, FromOurs, FromPage, Reply, Say, View } from './messages.ts';
 import { keepAsk, keepClaim, myTime } from './my-time.ts';
@@ -13,7 +13,7 @@ import { apply, compile } from './network.ts';
 import { notOpen } from './network-name.ts';
 import { plain, within } from './small.ts';
 import { State } from './state.ts';
-import { freshNews, warning } from './words.ts';
+import { freshNews, messagesNews, messagesOnWords, warning } from './words.ts';
 import { viewOf } from './view.ts';
 
 export type Deps = {
@@ -24,6 +24,8 @@ export type Deps = {
   serverOffsetMs: () => Promise<number>;
   /** Must a grown-up still join this laptop before there is fun? null: Chrome has not said yet. From ../address.ts. */
   mustJoin: () => Promise<boolean | null>;
+  /** Have the parents turned messages on for this child? From ../state.ts. */
+  messagesOn: () => Promise<boolean>;
   now?: () => number;
   steady?: () => number;
   /** How long home may hold a check-in open. */
@@ -34,6 +36,8 @@ export type Enforcer = {
   becomes: (deviceId: string) => Promise<void>;
   /** May the extension restart? Not under half-typed work or a running game. */
   quiet: () => Promise<boolean>;
+  /** Has the child been told that messages are on? Until then none may be copied. */
+  toldOfMessages: () => Promise<boolean>;
   /** For tests: when everything under way is done. */
   settled: () => Promise<void>;
 };
@@ -129,6 +133,7 @@ export function startEnforcing(deps: Deps): Enforcer {
 
     const wrong = await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => 'Chrome would not take the list of sites: ' + plain(error));
     if (wrong !== null) data.trouble = wrong;
+    newsOfMessages(data, await deps.messagesOn().catch(() => null), now);
     const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
     const say = judge.rules ? warnings(s, judge, seen, judged, now, nobody) : new Map<number, Say[]>();
     const orders = new Map(seen.tabs.map((tab) => {
@@ -141,10 +146,20 @@ export function startEnforcing(deps: Deps): Enforcer {
     // No page in front could show it, such as one still loading: say it at the next look. A hidden page that heard says each only once.
     const warned = seen.tabs.filter((t) => t.showing && say.get(t.id)?.some((x) => x.id.startsWith('warn-')));
     if (warned.length > 0 && !warned.some((t) => heard.has(t.id))) data.told = toldBefore;
-    for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) n.said = true;
+    for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) {
+      n.said = true;
+      if (n.id === messagesNews) data.messagesTold = true;
+    }
     stopAt.clear();
     for (const { id, url } of seen.tabs) { const order = orders.get(id); if (order?.stop && !order.cover) stopAt.set(id, { url, at: now + order.stop.inMs }); }
     await comeBack(judge, [...judged.values()], now, data.clock!.offsetMs, data.grace?.until ?? null);
+  }
+  /** null: could not be read just now, so nothing changes. Turned off, it is forgotten, so that the child hears of it again the next time. */
+  function newsOfMessages(data: State['data'], on: boolean | null, now: number): void {
+    if (on && !data.messagesTold) addNews(data, messagesNews, now, messagesOnWords);
+    if (on !== false) return;
+    data.messagesTold = false;
+    data.news = data.news.filter((n) => n.id !== messagesNews);
   }
   /** An order goes when it is over. That the page may hold work does not. */
   function remember(data: State['data'], now: number): void {
@@ -186,7 +201,8 @@ export function startEnforcing(deps: Deps): Enforcer {
     const say = new Map<number, Say[]>();
     // Homework, searching and the like have no deadline. What does not touch them waits for another page.
     const calm = (t: OpenTab): boolean => { const j = judged.get(t.id)!; return j.shut === null && j.deadline === null; };
-    const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London');
+    const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London')
+      .filter((n) => n.id !== messagesNews || !nobody); // Copying begins once it is said, so it must be said to somebody.
     const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
     // The one that stops soonest speaks for all: what is left is shared.
     const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)
@@ -381,6 +397,7 @@ export function startEnforcing(deps: Deps): Enforcer {
 
   return {
     becomes,
+    toldOfMessages: async () => (await loaded()).data.messagesTold,
     async quiet() {
       const tabs = await queue(async (s) => {
         const judge = judgeAt(s, (await settle(s)).now, deps.decide);

@@ -6,8 +6,8 @@ import { recordDays } from '../clean-up.ts';
 import { run, transaction } from '../db.ts';
 
 /**
- * Must run BEFORE 0.1's own, which ends by emptying the write-ahead log: deleted rows also sit there. Words copied from a
- * page need nothing here, as they go with the row of their picture. Every read checks the age too, so nothing shows while it waits.
+ * Must run BEFORE 0.1's own, which ends by emptying the write-ahead log: deleted rows also sit there. Words copied from
+ * a page go with the row of their picture, or here if a parent keeps the picture for longer: they were only ever promised the usual days. Every read checks the age too, so nothing shows while it waits.
  */
 export function cleanUpControl(core: ControlCore): void {
   const [oldest, now] = [keptSince(core), core.now()];
@@ -16,6 +16,7 @@ export function cleanUpControl(core: ControlCore): void {
     // Turned off means gone, and not only hidden. This also runs at each start, before anybody is answered.
     const on = core.household.children.filter((c) => messagesOn(core, c.childId)).map((c) => c.childId);
     for (const table of ['page_words', 'picture_words']) run(db, `DELETE FROM ${table} WHERE picture_id IN (SELECT id FROM pictures WHERE child_id NOT IN (${on.map(() => '?').join(', ')}))`, ...on);
+    for (const table of ['page_words', 'picture_words']) run(db, `DELETE FROM ${table} WHERE picture_id IN (SELECT id FROM pictures WHERE at <= ?)`, oldest);
     run(db, 'DELETE FROM counted WHERE at <= ?', oldest);
     run(db, 'DELETE FROM claims WHERE to_at <= ?', oldest);
     run(db, 'DELETE FROM answers WHERE to_at <= ?', oldest);

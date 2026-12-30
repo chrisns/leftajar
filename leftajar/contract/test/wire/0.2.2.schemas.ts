@@ -743,8 +743,8 @@ var added = {
       used: z16.array(Used),
       /** The last seven days'. */
       askAnswers: z16.array(AskAnswer),
-      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. Not there if there is none, or from a server before 0.2.2. */
-      gaveBack: z16.array(z16.object({ id: Id, by: ShortText, minutes: z16.number().int().min(1), day: LocalDate })).optional(),
+      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. One we cannot read must not cost us the rest. Not there if there is none, or from a server before 0.2.2. */
+      gaveBack: z16.array(z16.object({ id: Id, by: ShortText, minutes: z16.number().int().min(1), day: LocalDate })).optional().catch(void 0),
       /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
       codes: CodeSetting.optional().catch(void 0)
     })

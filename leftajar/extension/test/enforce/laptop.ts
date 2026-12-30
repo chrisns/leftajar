@@ -29,6 +29,7 @@ export class Laptop {
   decide: Decide = decide;
   /** Not joined, on an account whose limits are live. null: Chrome has not said. */
   mustJoin: () => Promise<boolean | null> = async () => false;
+  messagesOn: () => Promise<boolean> = async () => false;
   enforcer!: Enforcer;
   #steadyFrom = 0;
   constructor(saved: Partial<Data> = { rules: [juniper] }) {
@@ -39,7 +40,7 @@ export class Laptop {
   async boot(): Promise<this> {
     this.#steadyFrom = this.time;
     this.enforcer = startEnforcing({
-      decide: (question) => this.decide(question), line: () => this.line(), mustJoin: () => this.mustJoin(), serverOffsetMs: async () => 0, now: this.now, steady: () => this.time - this.#steadyFrom, holdSeconds: this.hold,
+      decide: (question) => this.decide(question), line: () => this.line(), mustJoin: () => this.mustJoin(), messagesOn: () => this.messagesOn(), serverOffsetMs: async () => 0, now: this.now, steady: () => this.time - this.#steadyFrom, holdSeconds: this.hold,
     });
     await this.enforcer.settled();
     return this;

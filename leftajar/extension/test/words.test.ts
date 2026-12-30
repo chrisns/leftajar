@@ -139,3 +139,16 @@ it('joined for another child, it copies nothing until home has said that it may'
   await l.pass(2);
   expect([l.saved.copyMessages, l.chrome.read, l.shelf.words.size]).toEqual([null, [], 0]);
 });
+
+it('copies nothing until the child has been told, and nothing if that cannot be known', async () => {
+  const l = await on();
+  l.chrome.open(homework, { words: said() });
+  l.told = async () => false;
+  await l.pass(2);
+  l.told = async () => { throw new Error('no disk'); };
+  await l.pass(1);
+  expect([l.server.minutes.length, l.chrome.read, l.shelf.words.size, l.server.words]).toEqual([3, [], 0, []]);
+  l.told = async () => true;
+  await l.pass(1);
+  expect(texts(l.server.words)).toEqual(['your part is rubbish, go away']);
+});

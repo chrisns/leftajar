@@ -24,7 +24,7 @@ async function show(): Promise<void> {
     if (forgotten.length > 0) main.replaceChildren(el('h1', 'Set up Leftajar'), ...forgotten, el('p', wait));
     const managed = await settled();
     main.replaceChildren(el('h1', 'Set up Leftajar'), ...forgotten);
-    main.append(el('p', 'For a grown-up and a child, together. Read this out loud first.' + (saved.joined ? '' : ' Pictures start when the laptop joins.')), notice(saved.keptDays, saved.joined ? saved.copyMessages : null), form(managed));
+    main.append(el('p', 'For a grown-up and a child, together. Read this out loud first.' + (saved.joined ? '' : ' Pictures start when the laptop joins.')), notice(saved.keptDays, saved.joined !== null && saved.copyMessages === true), form(managed));
   }
   if (saved.problems.length > 0) {
     const notes = el('details');

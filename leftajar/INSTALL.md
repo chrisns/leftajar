@@ -856,15 +856,17 @@ The `childId` is in the household: **Settings > Devices & services > Leftajar > 
 
 **Off for every child until you turn it on, and not yet tried in a real Google document.** When it is on, the laptop copies the comments that show beside a Google document as each picture is taken. Your page lists them, and you can search the days you keep. The child sees the same list and every search.
 
-1. Tell the child first. Their laptop already says that you may turn it on.
-2. Check that their laptop is on 0.2.2 or later.
+1. Tell the child first. The list on their own page already says that you may turn it on.
+2. Check that their laptop is on 0.2.2 or later, and that the child has limits. The laptop tells the child about messages in the same way as it tells them about fun time, so without limits nothing is copied.
 3. Open **Settings > Devices & services > Leftajar > Reconfigure**. In **The household (JSON)**, add `"copyMessages": true` to that child's line, with a comma before it:
    ```json
    { "childId": "child-1", "name": "Juniper", "updates": "child-1", "copyMessages": true }
    ```
-4. Saving it restarts the server. "What this laptop does" on the child's own page then says that grown-ups can read and search the comments.
+4. Saving it restarts the server. "What this laptop does" on the child's own page then says that grown-ups can read and search the comments. The laptop also says so once, over a page the child has in front of them. **Nothing is copied until it has.**
 
-To turn it off, change `true` to `false`. The copied comments are then deleted within the hour. The pictures stay for their usual days.
+To turn it off, change `true` to `false`. The copied comments are then deleted within the hour. The pictures stay for their usual days. A picture you keep for longer does not keep its comments.
+
+**A server from before 0.2.2 will not start with `copyMessages` in the household.** If you ever bring one back, such as from a backup, take the word out of every child's line first.
 
 ## Backing out
 

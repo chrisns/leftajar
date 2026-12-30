@@ -49,6 +49,8 @@ const Shape = z.object({
   /** What codes gave. Laid beside `orders`, which home replaces each time, until home has told it back to us. */
   given: list(z.object({ order: Order, sent: z.boolean() })).transform((all) => all.filter((g): g is { order: ReadOrder; sent: boolean } => g.order.what !== null)),
   claims: list(Claimed), asks: list(Asked), news: list(News),
+  /** Has the child been told, on a page in front of them, that messages are on? Nothing is copied before that. */
+  messagesTold: z.boolean().catch(false),
   /** Give-backs the child has been told of, for as long as home still sends them. */
   gaveBack: list(z.string()),
   /** Tabs we made silent, so that we give their sound back and nobody else's. */
