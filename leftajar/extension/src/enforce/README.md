@@ -48,7 +48,7 @@ A parent reads out a one-time code (RFC 6238) and `codes.ts` checks it here, wit
 
 - **It works once.** Only a code from after the newest one taken will do. Home time decides, and that does not go back with the laptop's clock. So an unused code that a child saw earlier fails too, unless the laptop was off or shut when they saw it.
 - **It is saved before it is said.** With no room on the disk it is refused.
-- **Guesses:** 25 codes in a million are right at any moment. After two wrong ones come waits of 1, 2, 5, 10 and then 15 minutes, by the steady clock. That is about one chance in 400 for a day and a night of trying.
+- **Guesses:** 25 codes in a million are right at any moment. After two wrong ones come waits of 1, 2, 5, 10 and then 15 minutes, by the steady clock. That is under one chance in 350 for a day and a night of trying.
 - **The secret stays in the worker,** in `chrome.storage.local`, which no page or page script of ours may read. It is not sealed further. What keeps a child from it is Google Admin: developer tools off, and no developer mode. Anybody who gets past those can read it, and could also turn the limits off.
 - **A clock put forward with home away stays forward,** so true codes fail until home is heard. The refusal says what time it takes it to be.
 - **Just before 04:00** at home, a page may warn that fun is about to close while a code still runs. It does not close.
