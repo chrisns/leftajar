@@ -11,5 +11,6 @@
   "host_permissions": ["<all_urls>"],
   "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["page.js"], "run_at": "document_start" }],
   "web_accessible_resources": [{ "resources": ["not-open.html"], "matches": ["http://*/*", "https://*/*"] }],
+  "file_handlers": [{"action": "/film.html", "name": "Leftajar films", "accept": {"video/mp4": [".mp4", ".m4v"], "video/x-matroska": [".mkv"], "video/webm": [".webm"], "video/quicktime": [".mov"]}}],
   "storage": { "managed_schema": "managed-schema.json" }
 }

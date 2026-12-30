@@ -178,3 +178,50 @@ Found, to be mended in 0.2.4:
 | The child's list, and the time left | Pass | The same as before the update |
 
 The three faults found in 0.2.3 are mended. The lost digit and the stopped code's end were checked in Chromium, and the news of a stop by a test. None was seen again on the Chromebook, because nobody tried to repeat them there.
+
+# Films kept in Leftajar, on a real Chromebook, 30 December 2026
+
+**A film kept in Leftajar shuts at bedtime with no internet, and a code opens it.** The same Chromebook, Chrome 158, the pretend child, and test films of 13 minutes with a tone. 0.2.5 and 0.2.6 were made for this trial and went on this laptop only. "No internet" is Wi-Fi off. Times are UK.
+
+| Check | Version | Result | Seen |
+|---|---|---|---|
+| An `.mp4` and an `.mkv` (H.264, AAC) and a `.webm` | 0.2.5 | Pass | They open from Files or with **Open a film**, and play with the sound sign on the tab |
+| An `.avi` | 0.2.5 | Pass | Refused in plain words |
+| Kept in Leftajar, one with its `.srt` | 0.2.5 | Pass | All three were kept, and the subtitles with theirs |
+| A kept film, no internet | 0.2.5 | Pass | It went on from where it was left, with subtitles, and goes full screen |
+| Bedtime at 10:22, full screen, no internet | 0.2.5 | Pass | Playing at 10:21:57. At 10:22:00 out of full screen and covered. By 10:22:04 the sound sign was gone |
+| Keys under the cover | 0.2.5 | Pass | Space, K, the media play key and F5 start nothing. Ctrl+S offers only the page, not the film |
+| A code at 10:23, no internet | 0.2.5 | Pass | Open until 11:23. The film went on from 8 min 50 s, where bedtime stopped it. The parents' page showed the code once Wi-Fi was back |
+| The player's own menu | 0.2.5 | **Fail**, mended in 0.2.6 | It offered **Download**, which would put a kept film back in Files. In 0.2.6 it offers captions, speed and picture-in-picture only |
+| The keyboard's menu key | 0.2.6 | Pass | It opens Chrome's menu on an ordinary page, and nothing on the film page |
+| Kept films through an update | 0.2.6 | Pass | All three were still listed |
+| Bedtime at 10:45, not full screen | 0.2.6 | Pass | Covered at 10:45:02. The 3-minute warning showed on time |
+| **Take off this laptop** | 0.2.6 | Pass | It asked first, and removed each film |
+
+ChromeOS asks once whether Leftajar may open the file. Its box can be partly off the left of the screen, with **Open** still in reach.
+
+## Not run
+
+- A right click with a real mouse, and the hidden **Keep** button on a film that cannot play. Both pass in Chromium.
+- A warning over a film that is full screen.
+- A restart, the lid, a real film, ten minutes full screen for heat, and free space.
+
+# Films kept in Leftajar, on the ChromeOS test machine, 30 December 2026
+
+**A film kept in Leftajar shuts at bedtime with no internet, and a code opens it.** ChromiumOS 160 in a virtual machine, a made-up child, and test pictures with a tone. It is not a real Chromebook, and it was not a released version. The version tried also had VLC's engine in it, for the `.avi`. The player that is here has not, and plays only what Chrome plays, so the three rows with an `.avi` say nothing sure about it. "No internet" is the machine's network link cut.
+
+| Check | Result | Seen |
+|---|---|---|
+| Opened from Files with **Open**, **Leftajar** | Pass | ChromeOS asks once. A `.webm` played in Chrome's player and an `.avi` in VLC's |
+| Kept, then deleted from Files, no internet | Pass | The `.webm` played, and used fun time |
+| A restart | Pass | The kept film was still listed |
+| Fun time runs out, no internet | Pass | Covered and silent |
+| A code after that, no internet | Pass | Open for the hour |
+| "Stop fun" while the `.avi` plays | Pass | Covered, and the sound sign left the tab |
+| Bedtime while the `.avi` plays full screen, no internet | Pass | Playing at 09:38:50, with bedtime at 09:39. At 09:39:08 it was out of full screen, covered and silent |
+
+Found on the way: with Gallery turned off, the space bar in Files still plays a film. Turning that off as well stops pictures and PDFs from opening there.
+
+## Not run
+
+- A real film, Dolby sound, and the lid. Subtitles and a real Chromebook came later: see below.

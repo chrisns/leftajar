@@ -56,13 +56,20 @@ export const isOneSite = (key: string): boolean => key.startsWith(still);
 
 /** Stands for a site on no list. .invalid never resolves. */
 export const elsewhere = 'https://unlisted.invalid/';
+/** Stands for our own page that plays saved films, which is fun and nothing of ours. */
+export const films = 'https://film.invalid/';
+export const filmSite: SiteRule = { domain: 'film.invalid', path: null, kind: 'play' };
+export const filmPage = 'film.html';
+/** Is there no address on the web to name, to ask for or to go back to? */
+export const isNoAddress = (url: string): boolean => url === elsewhere || url === films;
+export const isFilmPage = (url: string, ours: string): boolean => url.replace(/[?#].*$/, '') === ours + filmPage;
 /**
  * What a page that is not on the web is judged as. A saved game, or another extension's page, is no page of ours: it is as fun as
  * a site on no list, and no less than what is framed in it. A saved worksheet or picture can hold no game. null: Chrome's or our own.
  */
 export function madeElsewhere(url: string, ours: string): string | null {
   const made = url.replace(/^blob:/, '');
-  if (made.startsWith('chrome-extension:')) return made.startsWith(ours) ? null : elsewhere;
+  if (made.startsWith('chrome-extension:')) return isFilmPage(url, ours) ? films : made.startsWith(ours) ? null : elsewhere;
   // Chrome opens "karts.htm%6C" as karts.html, and leaves the code in the address.
   const name = url.replace(/[?#].*$/, '').replace(/%([2-7][0-9a-f])/gi, (_, code: string) => String.fromCharCode(parseInt(code, 16)));
   // The endings Chrome's own list opens as HTML, XML, SVG or a saved web page. With no ending, it does not look for HTML.

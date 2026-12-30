@@ -1,6 +1,6 @@
 import { closest, costOf, isHelpSite, playDay, type WhyShut } from '@leftajar/contract';
 import { roomForFun, stopsAt } from '@leftajar/rules';
-import { elsewhere } from './address.ts';
+import { films, isNoAddress } from './address.ts';
 import { stillAt, type Judge, type Judged } from './judge.ts';
 import { inFrames, isBlank, type OpenTab, type Seen } from './look.ts';
 import type { Counts, Cover, ForPage, Say, Strip } from './messages.ts';
@@ -132,11 +132,13 @@ async function tell(tab: OpenTab, order: ForPage): Promise<boolean | null> {
   const put = await within(chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['page.js'], injectImmediately: true }), 2000);
   const second = put && await within(send(), 2000);
   if (second !== null) return second;
-  if (!order.cover) return null;
+  // Our own page for films holds our script already and plays nothing without it. That script asks for its cover as it starts, so
+  // one that does not answer yet is only loading. Moved off, it would lose its film.
+  if (!order.cover || tab.url === films) return null;
   // A page that cannot hold our script, such as data:, cannot be typed in through us either. Moved off, unless it has gone by itself.
   // Cut short: Chrome refuses an address over 2 MB, and a data: page may be nearly that long by itself.
   const current = await chrome.tabs.get(tab.id).catch(() => null);
-  if (put === null && current?.url === tab.shown && !/^https?:/.test(tab.shown)) await chrome.tabs.update(tab.id, { url: notOpenPage((tab.url === elsewhere ? tab.shown : tab.url).slice(0, 100_000)) }).catch(() => undefined);
+  if (put === null && current?.url === tab.shown && !/^https?:/.test(tab.shown)) await chrome.tabs.update(tab.id, { url: notOpenPage((isNoAddress(tab.url) ? tab.shown : tab.url).slice(0, 100_000)) }).catch(() => undefined);
   return null;
 }
 

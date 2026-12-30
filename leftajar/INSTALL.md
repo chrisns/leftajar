@@ -787,12 +787,17 @@ On the plane, the child opens a page that is shut, or presses the Leftajar butto
 
 | What | With the settings in step 4 |
 |---|---|
-| A film saved as a file, opened from the Files app | It opens in Chrome's own Gallery. **It needs no code, is not counted, and Leftajar cannot close it, even at bedtime.** Take it off the laptop afterwards |
+| A film kept in Leftajar | Works, with a code. It uses fun time and shuts at bedtime, like a game. Films saved as `.mp4`, `.mkv` and `.webm` play. An `.avi`, or one with Dolby sound, does not |
+| A film left in Files | **It needs no code, is not counted, and Leftajar cannot close it, even at bedtime.** Chrome's Gallery plays it, and so does the preview in Files |
 | A web game that keeps itself on the laptop | Works, with a code. Few do. A streamed game, such as on Luna, never can |
 | YouTube downloads | Google offers them in Chrome with YouTube Premium. Nobody has tried it on a managed account |
 | Netflix, Disney+ and Prime Video downloads | No. They need the Android apps, which are off. Leftajar cannot limit or picture those |
-| VLC | No. It is an Android app, and those are off. Try the film from the Files app first. If you allowed VLC, Leftajar could not limit it, picture it or close it at bedtime |
+| VLC | No. It is an Android app, and those are off. Use **Films on this laptop**. If you allowed VLC, Leftajar could not limit it, picture it or close it at bedtime |
 | Google Docs, Slides and Sheets | If offline use is turned on for the account and the file. Google's own offline extension may be blocked by step 4 |
+
+**To keep a film in Leftajar,** open **Films on this laptop** at the foot of My time. Open the film, for subtitles together with its `.srt` file, and press **Keep this film in Leftajar**. You can start from Files too: choose **Open**, then **Leftajar**. The laptop asks once whether that is all right, in a box that can be partly off the left of the screen. Press **Open**. When the film is kept, **delete the one in Files**, and empty the Trash there. Nothing else on the laptop can open the kept one. Try each film once at home.
+
+The pictures leave Leftajar's own pages out, so your page does not show which film was watched. It does count the fun time.
 
 **While you are away.** Unless your Home Assistant opens from outside, no pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. A child who has never signed in on that laptop needs the internet the first time.
 
@@ -1069,7 +1074,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - A closed site seen through a translator.
 - Messages in Google documents: not in a real signed-in document either.
 - The other controls in Home Assistant, such as the call switches, with a real Chromebook listening.
-- Codes made by the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
+- Codes made by the real 1Password app, and everything in the table of what works with no internet. The steps to try, with films kept in Leftajar among them, are in `docs/PLANE-TEST-PLAN.md`.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.

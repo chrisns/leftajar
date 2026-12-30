@@ -1,6 +1,6 @@
 # Test plan: a day on a plane
 
-**Nothing here has been run on a real Chromebook.** Use the pretend child, never a real one. Part A needs no change to any setting. Part B changes Google Admin, so a parent says yes first. Write what you saw in [TESTED-ON-CHROMEOS.md](TESTED-ON-CHROMEOS.md).
+Use the pretend child, never a real one. Neither part changes a setting in Google Admin. Write what you saw in [TESTED-ON-CHROMEOS.md](TESTED-ON-CHROMEOS.md).
 
 ## A. Codes, games and saved films
 
@@ -17,26 +17,23 @@ Set up codes from **Limits and sites**, with the key in the parents' real 1Passw
 | A7 | At bedtime with no code, open each film from Files | Gallery plays it and Leftajar does not stop it. Write down which of the two play, with sound |
 | A8 | Wi-Fi on again | The parents' page lists the codes that were used |
 
-## B. VLC for Android
+## B. Films kept in Leftajar
 
-VLC is an Android app. Android apps are off for a managed account, so today a child cannot have it.
+VLC for Android stays off: Leftajar cannot picture, limit or close an Android app, so it would play after bedtime. Leftajar has its own film player instead. It plays what Chrome plays. What passed on the ChromeOS test machine is in [TESTED-ON-CHROMEOS.md](TESTED-ON-CHROMEOS.md). A real Chromebook has more kinds of film and a slower processor, so all of it is worth doing again.
 
-**Before you change anything**
-- Leftajar cannot picture, limit or close an Android app. It says "Outside Chrome" and no more. So VLC needs no code, uses no fun time, and opens after bedtime.
-- Turning Android off again deletes what was saved in the apps. Do not use that switch as a timer.
-- [Google's page](https://support.google.com/chrome/a/answer/7131624?hl=en) says that without the paid ChromeOS upgrade Android apps can be managed "for users only". It asks for a subscription named Android Enterprise, and gives no price. **Stop if it asks for money or a card.**
-- Laptops here are not enrolled. A second setting, for laptops the organisation does not manage, may matter.
+Have an `.mp4`, an `.mkv` and a `.webm`, each longer than ten minutes, and one with its `.srt` file.
 
 | | Do | Should happen |
 |---|---|---|
-| B1 | In Google Admin, on a unit that holds only the pretend child: allow Android apps, set **Block all apps, admin manages allowlist**, and add only VLC | Saved, at no cost |
-| B2 | On the laptop, reload `chrome://policy` | `ArcEnabled` is `true` for the pretend child |
-| B3 | Open the Play Store. Look for VLC and for any game | VLC can be installed. Nothing else can |
-| B4 | Look in Chrome and in **Apps** in Settings | Leftajar is still on and still locked. No other Android browser or app that opens web pages |
-| B5 | Wi-Fi off. Open both films in VLC from Downloads | Both play, with sound and subtitles |
-| B6 | Restart with Wi-Fi off, and open VLC again | It still opens. An app that needs to be online first is no use on a plane |
-| B7 | Wi-Fi on. Try to open a web address, a network stream and a shared folder in VLC | Write down what it can reach. It would go round Leftajar and the blocked addresses |
-| B8 | Play a film after bedtime, for ten minutes | It plays. The day shows "Outside Chrome", and fun time does not move |
-| B9 | Look at free space, and at how the laptop runs with Leftajar and VLC together | Write down both |
+| B1 | In Files, pick a film, then **Open**, **Leftajar** | It asks once, then the film plays with sound, and the strip says "Fun time" |
+| B2 | Do the same with the other kinds, then with an `.avi` picked by **Open a film** | The `.avi` says that this laptop cannot play it. The others play. Write down whether they are smooth, full screen, for ten minutes, and how hot the laptop gets |
+| B3 | Press **Keep this film in Leftajar** for each. Delete them from Files, and empty the Trash | They are listed on **Films on this laptop** |
+| B4 | Wi-Fi off. Restart. Open **My time**, then **Films on this laptop** | They are still there, and play from where they were left |
+| B5 | Play one full screen up to bedtime | The warnings show over it. At bedtime it stops, leaves full screen, and makes no sound |
+| B6 | Shut the lid while a film plays before bedtime, and open it after | It is covered, and silent |
+| B7 | Press keys, media keys, and reload the page | The film does not start |
+| B8 | Use a code | It is open for the hour, and goes on from where it was |
+| B9 | Open a film together with its `.srt` file, keep it, and open it from the list | The subtitles are there each time |
+| B10 | Look at free space with the family's films kept | At least 3 GB is left. Leftajar refuses a film that would leave less |
 
-**Then decide.** If Gallery played the family's films in A7, VLC adds nothing but a gap, and is best left off. If only VLC plays them, choose between changing the films to `.mp4` and accepting what B7 and B8 showed.
+**Still open.** A film left in Files plays in Gallery, or in the preview that the space bar opens, at any hour, and so does one a child downloads. Gallery and that preview can both be turned off, but pictures and worksheets then stop opening from Files too.
