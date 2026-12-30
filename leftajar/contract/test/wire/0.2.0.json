@@ -1,5 +1,5 @@
 {
-  "shape": "10218ce329c03a50",
+  "shape": "2c22c2c4aa72db33",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -152,7 +152,8 @@
           "at": "2026-12-08T17:00:00Z",
           "result": "cannot"
         }
-      ]
+      ],
+      "codes": 0
     },
     "myRules": {},
     "sendCounted": {
@@ -267,6 +268,25 @@
     "tell": {
       "id": "tell-1",
       "at": "2026-12-08T17:21:00Z"
+    },
+    "sendCodes": {
+      "codes": [
+        {
+          "id": "code-1",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "code",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-08T18:00:00Z",
+            "gives": [
+              {
+                "day": "2026-12-08",
+                "minutes": 60
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   "serverReplies": {
@@ -515,6 +535,22 @@
             "minutes": -9,
             "correctionId": "correction-1"
           }
+        },
+        {
+          "id": "code-1",
+          "by": "A code",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "code",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-08T18:00:00Z",
+            "gives": [
+              {
+                "day": "2026-12-08",
+                "minutes": 60
+              }
+            ]
+          }
         }
       ],
       "used": [
@@ -532,7 +568,12 @@
           "by": "Alex",
           "at": "2026-12-08T17:00:00Z"
         }
-      ]
+      ],
+      "codes": {
+        "version": 1796749200000,
+        "secret": "LEFTAJARLEFTAJARLEFTAJARLEFTAJAR",
+        "minutes": 60
+      }
     },
     "myRules": {
       "rules": [
@@ -871,6 +912,7 @@
       }
     },
     "sendCalls": {},
-    "tell": {}
+    "tell": {},
+    "sendCodes": {}
   }
 }

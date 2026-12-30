@@ -51,6 +51,8 @@ export function openCase({ rules, url, orders }: Known) {
     const plan = planFor(rules, dayAt(at, timeZone));
     const clock = playClock(at, timeZone);
     const now = iso(at);
+    // A parent read it out for this very moment, so it goes over the hours, the end of the day and a stop from before.
+    if (each.some(({ what }) => what.kind === 'code' && within(what, now))) return 'open';
     // The newest one that has begun, even if it is over: it took the place of those before it.
     const until = each.map((o) => o.what).findLast((w) => w.kind === 'fun-until' && ofToday(w, at));
     const longer = until?.kind === 'fun-until' && within(until, now);
