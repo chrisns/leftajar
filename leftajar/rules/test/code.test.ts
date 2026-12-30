@@ -30,6 +30,15 @@ test('it opens fun at any hour: at night, before the morning opening, and after 
   const now = '2026-12-08T17:00:00.000Z';
   expect([shut(now, [stop]), shut(now, [stop, order(typed(now, 30))]), shut('2026-12-08T17:31:00.000Z', [stop, order(typed(now, 30))])]).toEqual(['stopped', null, 'stopped']);
 });
+test('a stop pressed after a code ends it, and a newer code opens fun again', () => {
+  const code = order(typed('2026-12-08T17:00:00.000Z', 120));
+  const stop = order({ kind: 'stop-fun', from: '2026-12-08T17:20:00.000Z', to: '2026-12-09T04:00:00.000Z' }, 'stop');
+  expect([shut('2026-12-08T17:19:00.000Z', [code, stop]), shut('2026-12-08T17:20:00.000Z', [code, stop])]).toEqual([null, 'stopped']);
+  const newer = order(typed('2026-12-08T17:30:00.000Z', 30, [code.what as CodeOrder]), 'newer');
+  expect(shut('2026-12-08T17:31:00.000Z', [code, stop, newer])).toBe(null);
+  const early = decide({ rules: juniper, now: '2026-12-08T17:10:00.000Z', url: game, orders: [code, stop], used: null, claim: null });
+  expect(early.deadline).toBe('2026-12-08T17:20:00.000Z');
+});
 test('it never opens a site that is closed', () => {
   const now = '2026-12-08T17:00:00.000Z';
   const rules = { ...juniper, sites: [...juniper.sites, { domain: 'shut.example', path: null, kind: 'closed' as const }] };

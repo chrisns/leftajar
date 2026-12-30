@@ -448,7 +448,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 5. **Moving a child to another unit?** Set up the new unit first, with the Leftajar row and its address. Then move the account, and check `chrome://policy` on the laptop the same day. In a unit without the row, Chrome removes Leftajar and any pictures not yet sent.
 6. **Keep the child's old account and its Family Link settings ready for good.** They are the way back, the same evening.
 7. **Tell the people who will be in the pictures.** Tell the parents of friends who share documents with your child: that the laptop takes a picture of the screen each minute, that only your family sees them, when they are deleted, and that what they type in a shared document may be in one. If someone says no, move that chat elsewhere. Ask the school: "We take a picture of our child's screen each minute at home. Only we see them, and they are deleted after a few days. Is that all right on school pages, and in live lessons?"
-8. **Know what happens to video calls.** They are never pictured: not Meet, Teams, Zoom or any other service we know, and not a live camera or voice in another page. Zoom was pictured up to version 0.1.1. Instead, your page says which service was opened and when. It shows that when you open it: nothing is sent to your phone. **It can miss a call**: an Android app, a service we do not know, or a laptop on an older version. A real call on a Chromebook is **unproven**.
+8. **Know what happens to video calls.** They are never pictured: not Meet, Teams, Zoom or any other service we know, and not a live camera or voice in another page. Zoom was pictured up to version 0.1.1. Instead, your page says which service was opened and when. It shows that when you open it: nothing is sent to your phone. **It can miss a call**: an Android app, a service we do not know, a call shown inside another page, or a laptop on an older version. A real call on a Chromebook is **unproven**.
 9. **Choose which calls work, and when.** On your page, under **Limits and sites**, press **Change calls**. Nothing is limited until you do. It works in Chrome only. Ask the school before you stop Meet or Teams: lessons may use them, and so may a counsellor.
 10. **Show each child the button.** "Something on a call upset me" is at the top of their pictures. It asks nothing, and tells every grown-up who uses your page the time and no more. Agree now what you will do when it is pressed: go to them, listen, and do not ask to be shown anything. You see it only when you open your page, so look often.
 
@@ -492,7 +492,17 @@ If the card says "Not on the laptop yet", the laptop has not heard. When it is a
 
 When fun ends, the page says that today's fun time is used up, that this is why it is closed, and when it opens again. They can ask for more time or for a site. If you have set up codes, there is a box for one: see "Before a trip". On a site that is on no list they can press **I still need this page**. That opens that one site again, or one YouTube video, and costs nothing. You see that it was pressed. You answer on your page. Nothing is sent to your phone unless you make an automation for it: see "How often to look". Half-typed work is covered and kept, not lost.
 
-**What it cannot do.** It works in Chrome only: not in Android apps, guest browsing or another account. Homework with a video inside it counts as homework.
+**What it cannot do:**
+
+- **It works in Chrome only:** not in Android apps, guest browsing or another account.
+- **"I still need this page" keeps a site on no list open,** at no cost, even after fun has ended or you have pressed **Stop fun**. That is on purpose, so that homework is never lost to a missing line on a list. You see that it was pressed. To shut that site, put it on the list as Fun.
+- **Google's search page is always open and free,** and so are the small games on it.
+- **Homework with a video inside it counts as homework.**
+- **Sign-in pages are not counted or pictured.**
+- **Limits on calls cover only the services Leftajar knows, opened as a page of their own.** A call shown inside some other page may be neither shut nor told of.
+- **A limit belongs in Leftajar, not in an automation.** Any Home Assistant login, a child's too, can turn an automation off.
+
+The pictures are there for the rest, and so is asking.
 
 **The server cannot go back.** Once a newer server has started, an older one refuses its data. Update the server first, on a different day from the laptops: "A new version of the server".
 
