@@ -40,6 +40,8 @@ const Shape = z.object({
   inUse: z.object({ as: Counted.shape.as, claimId: Id.nullable() }).nullable().catch(null),
   told: z.object({ day: z.string(), points: z.record(z.string(), z.array(z.number())) }).nullable().catch(null),
   claims: list(Claimed), asks: list(Asked), news: list(News),
+  /** Give-backs the child has been told of, for as long as home still sends them. */
+  gaveBack: list(z.string()),
   /** Tabs we made silent, so that we give their sound back and nobody else's. */
   muted: list(z.number()),
   /** A page that may finish though its time has gone, and until when. Kept, so that the worker stopping does not take it away. */

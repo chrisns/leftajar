@@ -1,4 +1,5 @@
 import { addDays, ApiError, type ChildControl, type Input, type Laptop, type Output } from '@leftajar/contract';
+import { gaveBackToday } from './answers.ts';
 import { recentAnswers } from './asks.ts';
 import type { News } from './news.ts';
 import { allConfirmed, heardBack, ordersNow } from './orders.ts';
@@ -29,9 +30,10 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
   // Removed, or handed to another child, while it waited.
   if (tokenOf(core, laptop) !== token) throw new ApiError('unauthorised', 'Unknown or missing sign-in');
   const today = dayNow(core);
+  const gaveBack = gaveBackToday(core, laptop.childId);
   const reply = {
     serverTime: iso(core.now()), rulesVersion: versionToTell(core, laptop.childId, said.rulesVersion), orders: ordersNow(core, laptop.childId),
-    used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId),
+    used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId), ...(gaveBack.length > 0 && { gaveBack }),
   };
   news.told(laptop, gone);
   return reply;

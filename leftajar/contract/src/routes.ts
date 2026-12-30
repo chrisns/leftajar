@@ -53,6 +53,8 @@ export const added = {
       used: z.array(Used),
       /** The last seven days'. */
       askAnswers: z.array(AskAnswer),
+      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. Not there if there is none, or from a server before 0.3. */
+      gaveBack: z.array(z.object({ id: Id, by: ShortText, minutes: z.number().int().min(1), day: LocalDate })).optional(),
     })),
   /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
   myRules: route('laptop', Nothing, z.object({ rules: z.array(Rules).max(2) })),

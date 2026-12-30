@@ -1,4 +1,4 @@
-import { clockAt, covers, localDate, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
+import { addDays, clockAt, covers, localDate, playDay, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
 import type { Data } from './state.ts';
 
@@ -44,6 +44,12 @@ export function whenAt(instant: string, now: string, timeZone: string): string {
   const clock = clockAt(instant, timeZone);
   return days === 0 ? clock : days === 1 ? clock + ' tomorrow' : clock + ' on ' + new Date(then).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 }
+/** "today", "tomorrow", or "Saturday" when there is no play before then. */
+const dayWords = (day: string, now: string, timeZone: string): string => {
+  const today = playDay(now, timeZone);
+  return day === today ? 'today' : day === addDays(today, 1) ? 'tomorrow' : new Date(day).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+};
+export const gaveBackWords = (by: string, given: number, day = 'today'): string => `${by} gave you ${given} ${given === 1 ? 'minute' : 'minutes'} back, for ${day}.`;
 /** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
 const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
   asks.some(({ ask }) => ask.kind === 'site' && order.what.kind === 'open-site' && covers(order.what.site, ask.url));
@@ -58,7 +64,7 @@ export function news(order: Order, now: string, timeZone: string, asks: readonly
     case 'open-site':
       if (what.as === 'just-play' && !askedOf(order, asks)) return `${what.site.domain}${what.site.path ?? ''} uses fun time from now${clockAt(what.to, timeZone) === '04:00' ? '' : ' until ' + until(what.to)}. ${by} decided.`;
       return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.`;
-    case 'correct': return what.minutes > 0 ? `${by} gave you back ${what.minutes} minutes.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
+    case 'correct': return what.minutes > 0 ? `${gaveBackWords(by, what.minutes, dayWords(what.day, now, timeZone))} Sorry it was late.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
   }
 }
 /** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
@@ -66,7 +72,9 @@ const overHomework: Record<Order['what']['kind'], boolean> = { give: true, 'open
 export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
 /** What has not been said yet, in words that are true now, because it may have waited. */
 export function freshNews({ news: all, orders, asks }: Pick<Data, 'news' | 'orders' | 'asks'>, now: number, timeZone: string): Fresh[] {
-  return all.filter((n) => !n.said).flatMap(({ id, text }): Fresh[] => {
+  return all.filter((n) => !n.said).flatMap(({ id, text, at }): Fresh[] => {
+    // It waited overnight, and "for today" is no longer so.
+    if (id.startsWith('gave-')) return playDay(new Date(at).toISOString(), timeZone) === playDay(new Date(now).toISOString(), timeZone) ? [{ id, text, overHomework: true, stop: false }] : [];
     const order = orders.find((o) => 'order-' + o.id === id);
     if (!order) return [{ id, text, overHomework: id.startsWith('ask-'), stop: false }];
     if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said

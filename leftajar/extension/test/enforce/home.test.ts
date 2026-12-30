@@ -2,6 +2,7 @@ import { ApiError } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { expect, onTestFinished, test, vi } from 'vitest';
 import { draftOf, openHome } from './home.ts';
+import { freshNews, news } from '../../src/enforce/words.ts';
 import { hamsters, homework, Laptop, cloudgame, said, told } from './laptop.ts';
 
 const juniper = draftOf(exampleRules.juniper);
@@ -59,6 +60,30 @@ test('a parent calls a shut hour school: the cover lifts by the next word from h
   await laptop.pass(60);
   expect([told(tab)?.cover, laptop.saved.orders]).toEqual([null, []]);
   expect(told(tab)?.strip?.time).toMatch(/^(29|30) min of fun left$/);
+});
+test('Alex gives 20 back: the child is told once, by name, and a second parent or a second check-in says nothing more', async () => {
+  const { laptop, home, alex, place, control } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, unlistedAfter: 'uses-fun', trustMinutes: 0 } });
+  const tab = laptop.chrome.open(hamsters);
+  await laptop.boot();
+  await laptop.pass(30 * 60);
+  const used = async (): Promise<number> => { const c = await control(); return c.used.funSeconds + c.used.trustSeconds; };
+  const before = await used();
+  // One tap on a row of two stretches is two answers.
+  const give = async (call: typeof alex, who: string): Promise<void> => {
+    for (const [i, from, to] of [[1, '17:05', '17:15'], [2, '17:15', '17:25']] as const) await call('answer', { id: who + i, childId: 'child-1', deviceId: place.deviceId, from: `2026-12-08T${from}:00Z`, to: `2026-12-08T${to}:00Z`, says: 'school' });
+  };
+  await give(alex, 'alex');
+  await laptop.pass(60);
+  const told = (): string[] => laptop.saved.news.map((n) => n.text);
+  expect(told()).toEqual(['Alex gave you 20 minutes back, for today.']);
+  expect(said(tab)).toContain('Alex gave you 20 minutes back, for today.');
+  expect(before - await used()).toBeGreaterThan(20 * 60 - 90); // less the minute that has passed
+  await give(await home.parent('Sam'), 'sam');
+  await laptop.pass(180);
+  expect(told()).toHaveLength(1);
+  // What was said is known even when the line itself has gone.
+  expect(laptop.saved.gaveBack).toEqual(['alex1']);
 });
 test('a parent gives, stops and takes back; the child is told by name, and each order is answered', async () => {
   const { laptop, alex, control } = await joined();
@@ -478,4 +503,14 @@ test('a gift taken back is said once; a stop taken back, and a gift whose day is
   expect(said(tab).filter((t) => t === line)).toEqual([line]);
   // The next day the line goes, and yesterday's gift leaving is not a taking back.
   await alex('press', { childId: 'child-1', id: 'second', press: { kind: 'give', minutes: 20 } });
+});
+test('minutes for a later day say which, and that it was late', () => {
+  const order = { id: 'o', by: 'Alex', at: '2026-12-08T18:50:00Z', what: { kind: 'correct' as const, day: '2026-12-09', minutes: 20, correctionId: 'c' } };
+  expect(news(order, '2026-12-08T18:50:00Z', 'Europe/London')).toBe('Alex gave you 20 minutes back, for tomorrow. Sorry it was late.');
+  expect(news(order, '2026-12-09T16:00:00Z', 'Europe/London')).toBe('Alex gave you 20 minutes back, for today. Sorry it was late.');
+});
+test('a line for today that waited overnight is not said', () => {
+  const at = Date.parse('2026-12-08T20:00:00Z');
+  const data = { news: [{ id: 'gave-1', at, text: 'Alex gave you 20 minutes back, for today.', said: false }], orders: [], asks: [] };
+  expect([freshNews(data, at + 60_000, 'Europe/London').length, freshNews(data, at + 20 * 3_600_000, 'Europe/London').length]).toEqual([1, 0]);
 });

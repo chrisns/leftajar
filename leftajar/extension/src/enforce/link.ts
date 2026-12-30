@@ -2,7 +2,7 @@ import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output 
 import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
 import { plain } from './small.ts';
 import type { Data, State } from './state.ts';
-import { answered as answerWords, asked as askedFor, news } from './words.ts';
+import { answered as answerWords, asked as askedFor, gaveBackWords, news } from './words.ts';
 
 export type Line = { call: Call; deviceId: string };
 type Tools = {
@@ -142,6 +142,8 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: s
     data.toAnswer = data.toAnswer.filter((d) => !answered.has(d.id));
     takeOrders(s, reply.orders, iso(serverNow));
     take(data, reply.used, serverNow);
+    for (const { id, by, minutes } of reply.gaveBack ?? []) if (!data.gaveBack.includes(id)) addNews(data, 'gave-' + id, serverNow, gaveBackWords(by, minutes));
+    data.gaveBack = (reply.gaveBack ?? []).map((g) => g.id);
     tools.sure.now = true;
     for (const answer of reply.askAnswers) {
       const asked = data.asks.find((a) => a.ask.id === answer.askId);

@@ -1,4 +1,4 @@
-import { ApiError, whatIsWrongWithCorrection, type Answer, type AnswerInput, type Correction, type CorrectionInput } from '@leftajar/contract';
+import { ApiError, costOf, dayUsed, playDay, whatIsWrongWithCorrection, type Answer, type AnswerInput, type Correction, type CorrectionInput, type Output } from '@leftajar/contract';
 import { claimsBetween } from './claims.ts';
 import { countedBetween } from './counted.ts';
 import { addNew } from './orders.ts';
@@ -59,6 +59,34 @@ export const answersBetween = (core: ControlCore, childId: string, from: number,
   'SELECT * FROM answers WHERE child_id = ? AND to_at > ? AND from_at < ? ORDER BY at, rowid', childId, Math.max(from, keptSince(core)), to).map(asAnswer);
 export const correctionsBetween = (core: ControlCore, childId: string, from: number, to: number): Correction[] => all<CorrectionRow>(core.db,
   'SELECT * FROM corrections WHERE child_id = ? AND to_at > ? AND from_at < ? ORDER BY at, rowid', childId, Math.max(from, keptSince(core)), to).map(asCorrection);
+
+/** One tap may answer for many stretches, one call each. A tap is told once it is over, and never grows after that. */
+const oneTapMs = 5000;
+/** What each parent's taps brought back today, for the child to hear of. The day is added up as it was before each, and after. What it moved to another day goes as an order. */
+export function gaveBackToday(core: ControlCore, childId: string): NonNullable<Output<'checkIn'>['gaveBack']> {
+  const day = dayNow(core);
+  const rules = rulesOn(core, childId, day);
+  if (!rules) return [];
+  const { timeZone } = rules;
+  const answers = all<AnswerRow>(core.db, 'SELECT * FROM answers WHERE child_id = ? AND to_at > ? ORDER BY at, rowid', childId, core.now() - 2 * 86_400_000).map(asAnswer);
+  if (!answers.some((a) => a.says === 'school' && playDay(a.at, timeZone) === day)) return [];
+  const corrections = all<CorrectionRow>(core.db, 'SELECT * FROM corrections WHERE child_id = ? AND to_at > ? ORDER BY at, rowid', childId, core.now() - 2 * 86_400_000).map(asCorrection);
+  const counted = countedBetween(core, childId, core.now() - 2 * 86_400_000, Number.MAX_SAFE_INTEGER);
+  const costAfter = (said: readonly Answer[]): number => costOf(rules, dayUsed(day, counted, rules, { answers: said, corrections: corrections.filter((c) => said.some((a) => a.id === c.answerId)) }));
+  const taps: { first: Answer; last: number; upTo: number }[] = [];
+  answers.forEach((a, i) => {
+    const [at, tap] = [Date.parse(a.at), taps.at(-1)];
+    if (tap && a.says === 'school' && tap.first.says === 'school' && tap.first.by === a.by && at - tap.last < oneTapMs) Object.assign(tap, { last: at, upTo: i + 1 });
+    else taps.push({ first: a, last: at, upTo: i + 1 });
+  });
+  let before = costAfter([]);
+  return taps.flatMap(({ first, last, upTo }) => {
+    const after = costAfter(answers.slice(0, upTo));
+    const minutes = Math.ceil((before - after) / 60);
+    before = after;
+    return first.says === 'school' && minutes > 0 && playDay(first.at, timeZone) === day && core.now() - last >= oneTapMs ? [{ id: first.id, by: first.by, minutes, day }] : [];
+  });
+}
 
 /** A removed laptop's too: its time was still somebody's homework. */
 function mustKnow(core: ControlCore, { childId, deviceId }: { childId: string; deviceId: string }): void {
