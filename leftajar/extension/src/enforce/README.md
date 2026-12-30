@@ -9,7 +9,7 @@ The extension's second worker. It counts, warns, shuts and asks. `rules/` decide
 | `npx vitest run extension/test/enforce` | Against a hand-written Chrome, with the real rules and the real server |
 | `node extension/scripts/enforce-browser.ts --keep <directory>` | Six minutes in Playwright's Chromium, with a WebRTC stream standing in for a streamed game |
 
-`node extension/scripts/codes-browser.ts` is a minute on codes, with home switched off. `node extension/scripts/mended-browser.ts` is three minutes more, on what people who tried to break it found: who hears what a child types to us, what holds back an update, and homework at odd addresses with our worker dead. `node extension/scripts/resist-browser.ts` is two more, on pages that tear our cover down, refuse to be left or flood us with made-up events.
+`node extension/scripts/codes-browser.ts` is two minutes on codes, with home switched off. `node extension/scripts/mended-browser.ts` is three minutes more, on what people who tried to break it found: who hears what a child types to us, what holds back an update, and homework at odd addresses with our worker dead. `node extension/scripts/resist-browser.ts` is two more, on pages that tear our cover down, refuse to be left or flood us with made-up events.
 
 ## What still holds when a part has died
 

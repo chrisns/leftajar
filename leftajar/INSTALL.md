@@ -886,6 +886,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - The licensing steps and the **Override**.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - Time limits, on a real Chromebook: that fun is counted, warned of and closed, that a request reaches a parent, and what a controller or a real streamed game does.
+- Codes from 1Password, on a real Chromebook and with the real 1Password app, and everything in the table of what works with no internet.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.

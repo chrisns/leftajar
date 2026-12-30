@@ -1,4 +1,4 @@
-// Usage: node scripts/codes-browser.ts [--keep directory]     About a minute, at any hour.
+// Usage: node scripts/codes-browser.ts [--keep directory]     About two minutes, at any hour.
 // One-time codes in Playwright's Chromium, with the real family server and made-up sites, all on this computer. The server is shut off before
 // a code is typed, and nothing is told to the laptop by hand. The codes are worked out here by node:crypto, not by our own sums.
 import { createHmac } from 'node:crypto';
@@ -130,6 +130,18 @@ try {
     await shot(mine, 'my-time-again');
     await mine.close();
   });
+  await check('three wrong codes make it wait, and after the minute it said, a right one is taken', async () => {
+    const mine = await browser.newPage();
+    await mine.goto(base + 'not-open.html');
+    const input = mine.getByLabel(box);
+    const type = async (typed: string, said: string): Promise<void> => { await input.fill(typed); await input.press('Enter'); await mine.getByText(said).last().waitFor({ timeout: 5000 }); };
+    for (const back of [-40, -41, -42]) { await type(shown(secret, back), 'That code did not work'); await pause(500); }
+    await type(shown(secret, 2), 'You can try again in 1 min');
+    await pause(65_000);
+    await type(shown(secret), 'open until');
+    await until('three hours', 10, async () => /Fun left today: [23] hr/.test(await mine.locator('body').innerText()));
+    await mine.close();
+  });
   await check('homework is open too, and no page ever holds the secret', async () => {
     await page.goto(doc);
     await until('an open page', 10, async () => (await cover(page)) === '');
@@ -139,9 +151,9 @@ try {
     const found = await page.evaluate(() => typeof (globalThis as { chrome?: { storage?: unknown } }).chrome?.storage);
     if (found !== 'undefined') throw new Error(found);
   });
-  await check('home is back: it hears of both, once', async () => {
+  await check('home is back: it hears of all three, once', async () => {
     await new Promise<void>((done) => { http.listen(port, '127.0.0.1', done); });
-    await until('both', 150, async () => (await device()).codes!.used.length === 2);
+    await until('all three', 150, async () => (await device()).codes!.used.length === 3);
   });
   await check('nothing went wrong at home', () => { if (home.problems.length > 0) throw new Error(home.problems.map(String).join()); });
 } finally {

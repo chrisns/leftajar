@@ -67,8 +67,8 @@ The two updates that went in with hands off would take up to an hour with a chil
 | A code from half an hour before | Pass | Refused |
 | The used code, with the clock put back to when it was new | Pass | "That code has been used" |
 | The next code | Pass | A second hour, on the end of the first |
-| The used code, after the clock went a day forward and back | Pass | Refused |
-| Restart, with home still away | Pass | The time left was remembered, the game opened, and the used code was refused |
+| The first code, after a second had been used and the clock had gone a day forward and back within seconds | Pass | Refused, as it is after any newer code. Leftajar may not have looked while the clock was wrong, so this proves little about clocks. The tests on a Mac do that |
+| Restart, with home still away | Pass | The time left was remembered, the game opened, and the first code was still refused |
 | Three wrong codes | Pass | "Too many wrong codes. You can try again in 1 min" |
 | Home comes back | Pass | Both codes were told once, with their times |
 | The parent takes both back | Pass | Accepted by home. The page was not looked at afterwards |
