@@ -2,7 +2,7 @@ import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output 
 import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
 import { plain } from './small.ts';
 import type { Data, State } from './state.ts';
-import { answered as answerWords, asked as askedFor, news } from './words.ts';
+import { answered as answerWords, asked as askedFor, gaveBackWords, news } from './words.ts';
 
 export type Line = { call: Call; deviceId: string };
 type Tools = {
@@ -162,6 +162,8 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: s
     data.given = data.given.filter((g) => !toldHome.includes(g.order.id));
     if (reply.codes) data.codes = reply.codes;
     take(data, reply.used, serverNow);
+    for (const { id, by, minutes } of reply.gaveBack ?? []) if (!data.gaveBack.includes(id)) addNews(data, 'gave-' + id, serverNow, gaveBackWords(by, minutes));
+    data.gaveBack = (reply.gaveBack ?? []).map((g) => g.id);
     tools.sure.now = true;
     for (const answer of reply.askAnswers) {
       const asked = data.asks.find((a) => a.ask.id === answer.askId);
@@ -201,7 +203,7 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
     if (data.answered.includes(order.id)) continue;
     data.answered.push(order.id);
     data.toAnswer.push({ id: order.id, at, result: order.what ? 'done' : 'cannot' });
-    if (order.what) addNews(data, 'order-' + order.id, Date.parse(at), news(order as Order, at, zone));
+    if (order.what) addNews(data, 'order-' + order.id, Date.parse(at), news(order as Order, at, zone, data.asks));
   }
   // A promise must not disappear without a word. The laptop is not told who took it back.
   const sent = new Set(orders.map((o) => o.id));

@@ -1,5 +1,5 @@
 {
-  "shape": "c8f2a0540e74871d",
+  "shape": "1ffab23d6a4b3706",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -575,7 +575,15 @@
         "version": 1796749200000,
         "secret": "LEFTAJARLEFTAJARLEFTAJARLEFTAJAR",
         "minutes": 60
-      }
+      },
+      "gaveBack": [
+        {
+          "id": "answer-1",
+          "by": "Alex",
+          "minutes": 12,
+          "day": "2026-12-08"
+        }
+      ]
     },
     "myRules": {
       "rules": [
@@ -912,6 +920,10 @@
           "volcanoes"
         ]
       },
+      "unlistedAfter": "uses-fun",
+      "lookedBy": [
+        "Alex"
+      ],
       "messagesOff": true
     },
     "sendCalls": {},

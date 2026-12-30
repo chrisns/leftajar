@@ -28,6 +28,7 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 - A press that was taken back before the laptop heard of it goes with the child's row as `takenBack`, so a phone can say so.
 - Saving the family's words over somebody else's change is a `conflict`, if the page says what it began from.
 - Searching is refused until a laptop of the child's has a version that shows it to them.
+- What becomes of sites on no list (`unlistedAfter`) cannot be set or changed while a laptop of the child's is too old to know it. The refusal names the laptop.
 - A minute dated in the future is kept at the time it came. A laptop's clock may be wrong and its picture is not.
 - A press, answer or yes is refused while no rules are in force: it would do nothing.
 - Rules must use the household's time zone.

@@ -22,16 +22,21 @@ export function dayNotes(core: ControlCore, caller: Caller, childId: string, wan
   const pages = pageWordsBetween(...between);
   const on = messagesOn(core, childId);
   const pictures = (on && core.readPictures?.(shown(day).map((s) => s.pictureId))) || new Map();
+  const rules = rulesOn(core, childId, day.localDate);
   const found = core.findInDay?.({
-    ...said, day, pages, pictures, reading: on && core.readPictures !== null, messagesOff: !on, rules: rulesOn(core, childId, day.localDate), before: seenBefore(core, childId, from),
+    ...said, day, pages, pictures, reading: on && core.readPictures !== null, messagesOff: !on, rules, before: seenBefore(core, childId, from),
   }) ?? notLookedAt(day);
-  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between), ...(on ? {} : { messagesOff: true }) };
+  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between), lookedBy: lookedBy(core, childId, day.localDate), ...(rules?.unlistedAfter && { unlistedAfter: rules.unlistedAfter }), ...(on ? {} : { messagesOff: true }) };
   record(core, { kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId }, 'opened-notes', childId, day.localDate);
   return notes;
 }
 
 const shown = (day: Pick<DayView, 'laptops'>): { page: Page; pictureId: string }[] =>
   day.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [{ page: w.page, pictureId: w.picture.id }] : []));
+
+/** Names only. Having the day open on a phone is a look. */
+const lookedBy = (core: ControlCore, childId: string, localDate: string): string[] => all<{ who: string }>(core.db,
+  "SELECT DISTINCT who FROM record WHERE who_kind = 'parent' AND did = 'opened-day' AND child_id = ? AND detail = ? ORDER BY who", childId, localDate).map((r) => r.who);
 
 /** With nothing to look for messages. It says that nobody has looked, never that there was nothing. */
 export function notLookedAt(day: Pick<DayView, 'laptops'>): Found {

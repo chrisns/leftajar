@@ -298,7 +298,7 @@ var frontDoors = [
 var builtInSites = [...homeworkItself, ...frontDoors];
 var neverShut = homeworkItself.filter((s) => s.kind !== "either");
 
-// src/private.ts
+// src/copies.ts
 function inner(url) {
   const address = readAddress(url);
   if (address.kind !== "web" || url.startsWith("blob:")) return [];
@@ -318,6 +318,8 @@ function inner(url) {
   if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
   return [];
 }
+
+// src/private.ts
 function unwrap(url) {
   const all = [url];
   let last = [url];
@@ -672,7 +674,11 @@ var DayNotes = z15.object({
   /** The parents have messages off for this child, so none were copied or read, as agreed. Not there otherwise. */
   messagesOff: z15.boolean().optional(),
   /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
-  opened: z15.array(Id).optional()
+  opened: z15.array(Id).optional(),
+  /** What the parents had chosen for sites on no list on this day. Not there if they had chosen nothing, or from a server before 0.2.2. */
+  unlistedAfter: z15.enum(["uses-fun", "stays-free"]).optional(),
+  /** Parents who have looked at this day, by name and no more: never when, or how often. A child is not told who has not. Not there from a server before 0.2.2. */
+  lookedBy: z15.array(ShortText).optional()
 });
 var ChildControl = z15.object({
   childId: Id,
@@ -737,6 +743,8 @@ var added = {
       used: z16.array(Used),
       /** The last seven days'. */
       askAnswers: z16.array(AskAnswer),
+      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. Not there if there is none, or from a server before 0.2.2. */
+      gaveBack: z16.array(z16.object({ id: Id, by: ShortText, minutes: z16.number().int().min(1), day: LocalDate })).optional(),
       /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
       codes: CodeSetting.optional().catch(void 0)
     })

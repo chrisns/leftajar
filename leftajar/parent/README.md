@@ -36,7 +36,7 @@ When home does not answer it shows `whenAway()` instead, which is what the lapto
 - What may be given or opened is asked of `rules/`, as the laptop does, so a button never offers what a laptop would refuse.
 - A change to the limits is kept as a change, so it goes on top of what the other parent has just saved.
 - The minutes come from `pot()` and what may be given back from `whatIsWrongWithCorrection()`. No second sum.
-- No answer is filled in for a parent. A guess sits under the pictures.
+- No answer is filled in for a parent, and no page says what a computer makes of a stretch.
 
 `test/control-household.ts` answers like a server, with the contract's sums. It is not the server, and passing there says nothing about it.
 

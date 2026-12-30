@@ -1,7 +1,7 @@
 import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
 import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven, nameOf } from './cards.ts';
 import type { Strip } from './day.ts';
-import { funNow, heldBy, ofKind, withMore } from './fun.ts';
+import { endOfDay, funNow, heldBy, ofKind, withMore } from './fun.ts';
 import { html, type Html } from './html.ts';
 import type { Host, ShownChild } from './host.ts';
 import type { Edit } from './saving.ts';
@@ -18,7 +18,8 @@ import { stopSheet } from './sheets/stop.ts';
 import { drawCallRules } from './calls.ts';
 import { drawLook } from './look.ts';
 import { seenIn } from './strips.ts';
-import { drawTold, hasClock } from './told.ts';
+import { clockOn, drawTold } from './told.ts';
+import { asSaid, drawGives, givesOf, givingOf, totalOf, type Give } from './give.ts';
 
 const minute = 60_000;
 const whole = (ms: number): number => Math.floor(ms / minute) * minute;
@@ -64,6 +65,33 @@ export function createControl(options: ControlOptions) {
     });
     maySearch = reply.maySearch ?? false;
     state = 'on';
+  }
+  /** What each row's button last said, so that a tap does that or nothing. */
+  const drawn = new Map<string, Give & { localDate: string }>();
+  /** Whose minutes had changed when a tap reached home. */
+  const moved = new Set<string>();
+  const giver = (childId: string): Sender => {
+    const id = 'give-back ' + childId;
+    let sender = senders.get(id);
+    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e) => (e.code === 'bad-request' ? 'The minutes had changed, or somebody gave them back already. Look at the rows again.' : null)));
+    return sender;
+  };
+  /** Home is asked first how things are: the other parent may have tapped a moment ago. */
+  function giveBack(childId: string, said: Give & { localDate: string }): void {
+    const left: Step[] = [];
+    moved.delete(childId);
+    void giver(childId).start([async () => {
+      await again();
+      const known = notes.get(childId);
+      if (state !== 'on' || known?.localDate !== said.localDate) throw new Error('Home could not be read');
+      const now = givingOf(said.spans, { notes: known, held: heldBy(host.child(childId).control), by: options.me(), at: at() });
+      if (!now || !asSaid(said.back, now.back)) { moved.add(childId); return; }
+      for (const { span, sends } of now.sends) {
+        const answerId = newId();
+        left.push(() => host.call('answer', { id: answerId, childId, ...span, says: 'school' }),
+          ...sends.map(({ day, minutes }): Step => { const id = newId(); return () => host.call('correct', { id, childId, ...span, answerId, way: 'give-back', minutes, day }); }));
+      }
+    }, async () => { while (left[0]) { await left[0](); left.shift(); } }]).then(() => host.refresh());
   }
   const again = async (withNotes = true): Promise<void> => {
     // Drawn before the notes, which are slow, or an answered card would stay.
@@ -179,8 +207,19 @@ export function createControl(options: ControlOptions) {
       const known = notes.get(childId);
       if (!child || !known || known.localDate !== options.day(childId)?.localDate) return false;
       const span = { deviceId, from: iso(whole(strip.from)), to: iso(whole(strip.to)) };
-      return drawTold(known, span, child.name, options.timeZone(), child.control.rules.length > 0
-        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`, known.opened && !lookedAt(known, strip) ? ['Not looked at yet.'] : [], hasClock(child.control));
+      const clock = clockOn(known, child.control);
+      const part = clock && totalOf(givingOf([span], { notes: known, held: heldBy(child.control), by: options.me(), at: at() })?.back ?? { today: 0, later: null }) > 0;
+      return drawTold(known, span, child.name, options.timeZone(), clock ? part && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Give back only part of it, ${strip.key}">Only part of it</button>` : child.control.rules.length > 0
+        && html`<button class="quiet" data-do="what" data-owner="${childId}" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`, known.opened && !lookedAt(known, strip) ? ['Not looked at yet.'] : [], clock);
+    },
+    /** Under the day: counted time, and what may be given back. */
+    gives(childId: string): Html | false {
+      const [day, known] = [options.day(childId), notes.get(childId)];
+      const child = children.find((c) => c.childId === childId);
+      if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate || !clockOn(known, child.control)) return false;
+      const gives = givesOf({ day, notes: known, held: heldBy(child.control), by: options.me(), at: at() });
+      for (const g of gives) drawn.set(childId + ' ' + g.key, { ...g, localDate: day.localDate });
+      return drawGives(gives, { day, owner: childId, today: child.control.day, sender: giver(childId), moved: moved.has(childId) });
     },
     look(childId: string): Html | false {
       const [day, known] = [options.day(childId), notes.get(childId)];
@@ -232,6 +271,15 @@ export function createControl(options: ControlOptions) {
         case 'take-back': quick(owner, () => host.call('takeBack', { childId: owner, orderId: order })); return true;
         case 'press-again': void senderOf(owner).again().then(() => host.refresh()); return true;
         case 'open-site': sheets.open(openSiteSheet(host, owner)); return true;
+        case 'give-back': { const said = drawn.get(owner + ' ' + pressed.dataset.row); if (said) giveBack(owner, said); return true; }
+        // Neither reaches backwards: what has been counted stays as it was.
+        case 'fun-from-now': {
+          const [id, to] = [newId(), endOfDay(host.child(owner).control.day, options.timeZone())];
+          void giver(owner).start([() => host.call('press', { childId: owner, id, press: { kind: 'open-site', site: { domain: pressed.dataset.site!, path: null }, as: 'just-play', to } })]).then(() => host.refresh());
+          return true;
+        }
+        case 'put-on-list': sheets.open(sitesSheet(host, { url: pressed.dataset.site!, childId: owner, kind: null })); return true;
+        case 'give-back-again': void giver(owner).again().then(() => host.refresh()); return true;
         case 'yes': {
           if (asked?.ask.kind !== 'time') return true;
           const { minutes } = asked.ask;

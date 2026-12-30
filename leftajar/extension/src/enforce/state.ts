@@ -49,6 +49,8 @@ const Shape = z.object({
   /** What codes gave. Laid beside `orders`, which home replaces each time, until home has told it back to us. */
   given: list(z.object({ order: Order, sent: z.boolean() })).transform((all) => all.filter((g): g is { order: ReadOrder; sent: boolean } => g.order.what !== null)),
   claims: list(Claimed), asks: list(Asked), news: list(News),
+  /** Give-backs the child has been told of, for as long as home still sends them. */
+  gaveBack: list(z.string()),
   /** Tabs we made silent, so that we give their sound back and nobody else's. */
   muted: list(z.number()),
   /** A page that may finish though its time has gone, and until when. Kept, so that the worker stopping does not take it away. */

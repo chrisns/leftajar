@@ -459,7 +459,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 1. On your phone, under **Limits and sites**, press the button to set that child's limits. The numbers you see are only a place to start.
 2. For school days, weekends and holidays, choose how much fun, and when it opens. Then choose when fun shuts, before a school day and on any other night.
 3. Leave **Homework at night** on **Never shuts**, unless you want the laptop to stop for bed. Help sites open whatever you choose.
-4. Choose what a site on no list is: **Free minutes first**, **Is fun**, or **Ask first**. It starts as free minutes first: 45 a day, all such sites together, and after that they use fun time. You can change the minutes, or let them stay free, under **Sites on no list**.
+4. Choose what a site on no list is: **Free minutes first**, **Is fun**, or **Ask first**. It starts as free minutes first: 45 a day, all such sites together, and after that they use fun time. You can change the minutes, or let them stay free, under **Sites on no list**. If a laptop of the child's is too old to know this choice, nothing is saved and the page names the laptop. Let it update first, or cut it off if it is gone.
 5. Add days with no school. Until you do, Monday to Friday are school days.
 6. Press **Save**. Limits start tomorrow unless you choose **Today**.
 7. Press **See and change the list**, and add the games your child plays. **A game on the list closes when time is up. One that is not is only covered,** and may still be playable underneath.
@@ -473,7 +473,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 | **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept |
 | **Open a site** | Opens one site that is shut |
 
-**To give fun time back,** press **Say what this was** under a day's pictures, choose the part, then **School**. What it cost comes back at once. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
+**To give fun time back,** look under a day's pictures, at **Time that counted**, and press **Give back** beside the stretch. You need give no reason. For less than all of it, press **Only part of it** under the pictures. What it cost comes back at once. A day from before you chose what becomes of sites on no list has the older button, **What was it?**, instead. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
 
 **From Home Assistant** a parent's login can do these, on a dashboard or in an automation:
 
@@ -815,7 +815,7 @@ Do this on the day you save the first limits for a real child, with the child th
    { "serverUrl": { "Value": "https://leftajar.example.com" }, "mustJoin": { "Value": true } }
    ```
    From then on, a laptop that has not joined shuts fun and says "This laptop is not set up yet". Google's own homework pages, search, sign-in and help sites stay open. **Homework sites on your own list stay shut until you join it**, on the home Wi-Fi. A laptop that has joined does not change. **Unproven** on a Chromebook.
-2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list has the free minutes first, and can be opened again with "I still need this page" after fun has shut.
+2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Or, for a site that is on no list yet, press **Put on a list** beside it under **Time that counted**. **Fun from now, today** does it for one day. Neither changes minutes already counted. Luna and YouTube are there from the start. A game on no list has the free minutes first, and can be opened again with "I still need this page" after fun has shut.
 3. **Look at each one on the laptop.** The sign should say **Fun time**. If it says **Free time**, the game lives at another address: list that one too.
 4. **Settle the old account, and the homework account if there is one.** A child who can use both has two lots of time. See "The old account".
 
@@ -829,7 +829,7 @@ What the first limits leave open, so that nobody is surprised:
 | Google Docs, Slides and Drive | Always homework, even with a film inside. The pictures show it |
 | Small games inside Google Search | Free, and not counted. The pictures show them |
 
-If homework on a site you have not listed has used fun time, the child's card says how many minutes went that way. Press **What was it?** under that part of the day, then **School**, and the minutes come back. Put the site on the list as **Homework** and it never happens again there. If "I still need this page" is used to play after you have talked about it, list that site as **Fun**.
+If homework on a site you have not listed has used fun time, the child's card says how many minutes went that way. Press **Give back** beside it, under **Time that counted**, and the minutes come back. Put the site on the list as **Homework** and it never happens again there. If "I still need this page" is used to play after you have talked about it, list that site as **Fun**.
 
 ## Jobs with no page yet
 

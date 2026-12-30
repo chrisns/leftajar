@@ -1,6 +1,6 @@
 import {
   addDays, costOf, coversHelp, dayUsed, mostToGiveBack, pot, whatIsWrongWithCorrection, within, whatIsWrongWith,
-  type Answer, type AnswerInput, type Correction, type Counted, type DayNotes, type RulesDraft,
+  type Answer, type AnswerInput, type Correction, type Counted, type DayNotes, type Order, type RulesDraft,
 } from '@leftajar/contract';
 import { splitLanding, type Split } from '@leftajar/rules';
 import type { Held } from './fun.ts';
@@ -8,7 +8,7 @@ import type { Held } from './fun.ts';
 // What a parent's answer about a stretch of time would do to the minutes, worked out before they tap. Pure.
 
 export type Span = { deviceId: string; from: string; to: string };
-type Notes = Pick<DayNotes, 'claims' | 'answers' | 'corrections' | 'counted'>;
+export type Notes = Pick<DayNotes, 'claims' | 'answers' | 'corrections' | 'counted'>;
 export type Says = AnswerInput['says'];
 
 const overlaps = (a: Span, b: Span): boolean => a.deviceId === b.deviceId && Date.parse(a.from) < Date.parse(b.to) && Date.parse(b.from) < Date.parse(a.to);
@@ -33,6 +33,10 @@ export type Outcome = {
   sends: { day: string; minutes: number }[];
   /** The most that may be taken from tomorrow. 0 unless the rules allow taking. */
   canTake: number;
+  /** Seconds of today's fun time that come back by the answer alone. */
+  freed: number;
+  /** How things would stand after it, to ask about the next stretch. */
+  next: { notes: Notes; held: Held };
 };
 /**
  * `by` is this parent, or null if the page does not know who is signed in. Then an earlier answer of their own is taken
@@ -41,7 +45,8 @@ export type Outcome = {
 export function outcomeOf(options: { says: Says; gives?: boolean; span: Span; notes: Notes; held: Held; rules: RulesDraft; by: string | null; at: string }): Outcome {
   const { says, gives = true, span, notes, held, rules, at } = options;
   const by = options.by ?? 'you, not yet known';
-  const mine: Answer = { id: 'not-sent-yet', childId: 'not-sent-yet', ...span, says, by, at };
+  const id = 'not-sent-yet-' + notes.answers.length;
+  const mine: Answer = { id, childId: 'not-sent-yet', ...span, says, by, at };
   const answers = [...notes.answers, mine];
   const today = held.day;
   const known = { answers, claims: notes.claims, counted: notes.counted, earlier: notes.corrections, rules, today };
@@ -49,7 +54,8 @@ export function outcomeOf(options: { says: Says; gives?: boolean; span: Span; no
   const used = (said: { answers: readonly Answer[]; corrections: readonly Correction[] }) => dayUsed(today, notes.counted, rules, said);
   const [was, is] = [used(notes), used({ answers, corrections: notes.corrections })];
   // By itself, from today. And from a day that is over, which must be sent.
-  const itself = says === 'school' ? Math.max(0, Math.ceil((costOf(rules, was) - costOf(rules, is)) / 60)) : 0;
+  const freed = says === 'school' ? Math.max(0, costOf(rules, was) - costOf(rules, is)) : 0;
+  const itself = Math.ceil(freed / 60);
   const over = gives ? toDay(today) : 0;
   const back = splitLanding(itself + over, { rules: held.rules, orders: held.orders, used: held.used, now: at }) ?? { today: itself, later: null };
   const sends = [
@@ -57,12 +63,13 @@ export function outcomeOf(options: { says: Says; gives?: boolean; span: Span; no
     ...(back.later ? [{ day: back.later.day, minutes: Math.min(back.later.minutes, toDay(back.later.day)) }] : []),
   ].filter((s) => s.minutes > 0);
 
-  const corrections = [...notes.corrections, ...sends.map((s): Correction => ({ ...s, id: 'not-sent-yet', childId: mine.childId, ...span, answerId: mine.id, way: 'give-back', by, at }))];
+  const corrections = [...notes.corrections, ...sends.map((s, i): Correction => ({ ...s, id: `${id}-${i}`, childId: mine.childId, ...span, answerId: mine.id, way: 'give-back', by, at }))];
   const then = used({ answers, corrections });
   const spent = held.used?.day === today ? held.used : { day: today, funSeconds: 0, trustSeconds: 0 };
   // What home last said, changed by as much as this changes it: home may have heard of minutes that these notes have not.
-  const after = pot(rules, today, [...held.orders, ...sends.map(({ day, minutes }, i) => ({ id: 'not-sent-yet-' + i, by, at, what: { kind: 'correct' as const, day, minutes, correctionId: 'not-sent-yet' } }))],
-    { day: today, funSeconds: Math.max(0, spent.funSeconds + then.funSeconds - was.funSeconds), trustSeconds: Math.max(0, spent.trustSeconds + then.trustSeconds - was.trustSeconds) });
+  const orders: Order[] = [...held.orders, ...sends.map(({ day, minutes }, i) => ({ id: `${id}-${i}`, by, at, what: { kind: 'correct' as const, day, minutes, correctionId: `${id}-${i}` } }))];
+  const usedThen = { day: today, funSeconds: Math.max(0, spent.funSeconds + then.funSeconds - was.funSeconds), trustSeconds: Math.max(0, spent.trustSeconds + then.trustSeconds - was.trustSeconds) };
+  const after = pot(rules, today, orders, usedThen);
   const now = pot(rules, today, held.orders, held.used);
   /** The rule is the contract's. This only looks for the biggest number it allows. */
   const canTake = (): number => {
@@ -73,7 +80,7 @@ export function outcomeOf(options: { says: Says; gives?: boolean; span: Span; no
     }
     return found;
   };
-  return { before: { funLeft: now.funLeft, trustLeft: now.trustLeft }, after: { funLeft: after.funLeft, trustLeft: after.trustLeft }, back, sends, canTake: canTake() };
+  return { before: { funLeft: now.funLeft, trustLeft: now.trustLeft }, after: { funLeft: after.funLeft, trustLeft: after.trustLeft }, back, sends, canTake: canTake(), freed, next: { notes: { ...notes, answers, corrections }, held: { ...held, orders, used: usedThen } } };
 }
 
 /** null if these rules may be saved, or what to tell the parent. The same test as the server's and the laptop's. */
