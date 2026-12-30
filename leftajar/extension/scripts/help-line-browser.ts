@@ -124,6 +124,15 @@ try {
   await check('Childline: on every page', async () => {
     for (const [where, words] of Object.entries(await everywhere('usual'))) if (!words.includes('Childline')) throw new Error(where + ': ' + words);
   });
+  await check('a box just clicked on the page that is not open is still there to type in when news draws it again', async () => {
+    await until('the page is not open', 40, async () => { if (!page.url().includes('/not-open.html#')) { await look(); await page.goto(cloudgame).catch(() => undefined); } return page.url().includes('/not-open.html#'); });
+    const box = page.getByLabel('Say why, if you like');
+    await box.click();
+    await alex('press', { childId: 'child-1', id: 'stop-later', press: { kind: 'stop-fun', inMinutes: 10, forMinutes: 30 } });
+    await until('the news on the page', 60, async () => { await look(); return page.getByText('will stop fun at').isVisible(); });
+    await page.keyboard.type('for school');
+    if (await box.inputValue() !== 'for school') throw new Error('typed: ' + await box.inputValue());
+  });
   await check('nothing went wrong at home', () => { if (home.problems.length > 0) throw new Error(home.problems.map(String).join()); });
 } finally {
   await context?.close().catch(() => undefined);

@@ -834,6 +834,18 @@ await check('an ask nobody answered says so, with its day, and never says no', {
   await shot(page, 'child-nobody-answered');
   await audit(page);
 });
+await check('a code that was stopped gives its new end on the child\'s page too', {
+  child: true, size: desktop, before: (h) => {
+    const held = h.childNow();
+    h.childNow = () => ({ ...held, orders: [
+      { id: 'c', by: 'A code', at: '2026-12-22T16:00:00Z', what: { kind: 'code' as const, from: '2026-12-22T16:00:00Z', to: '2026-12-22T17:00:00Z', gives: [{ day: '2026-12-22', minutes: 60 }] } },
+      { id: 's', by: 'Alex', at: '2026-12-22T16:20:00Z', what: { kind: 'stop-fun' as const, from: '2026-12-22T16:20:00Z', to: '2026-12-22T16:30:00Z' } },
+    ] });
+  },
+}, async (page) => {
+  await page.getByText('20 min more fun from a one-time code, open until 16:20').waitFor();
+  assert.equal(await page.getByText('open until 17:00').count(), 0);
+});
 await check('what an earlier version kept half typed here is removed, and never shown', { child: true, size: desktop }, async (page) => {
   for (const deviceId of ['rowan-laptop', 'juniper-laptop', undefined]) {
     await page.evaluate((whose) => { localStorage.setItem('leftajar-half-typed', JSON.stringify({ deviceId: whose, words: 'Juniper was horrid to me', site: 'childline' })); }, deviceId);
