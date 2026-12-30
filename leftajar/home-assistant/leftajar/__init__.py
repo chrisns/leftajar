@@ -9,6 +9,7 @@ import json
 import logging
 import os
 import secrets as random
+import shutil
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -59,7 +60,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: LeftajarEntry) -> bool:
 
     node, household = await hass.async_add_executor_job(_get_ready, folder, kept["household"])
     token = random.token_urlsafe(32)
+    # In a folder that only our own user can open, so nobody else on this machine can hand it a picture or hear the answer.
+    reading = any(isinstance(child, dict) and child.get("readPictures") is True for child in kept["household"]["children"])
+    socket = household.parent / "reader" / "socket"
+    reader = Program(node, "reader", {"LEFTAJAR_READER": str(socket)}, reads=[], writes=[socket.parent])
     family = Program(node, "family", {
+        "LEFTAJAR_READER": str(socket) if reading else "",
         "LEFTAJAR_ORIGIN": entry.data[CONF_ADDRESS],
         "LEFTAJAR_DATA_DIR": str(folder / "data"),
         "LEFTAJAR_RELEASE_DIR": str(folder / "releases"),
@@ -79,7 +85,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LeftajarEntry) -> bool:
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
-        await asyncio.gather(*(program.stop() for program in programs.values()))
+        await asyncio.gather(*(program.stop() for program in (*programs.values(), reader)))
         await hass.async_add_executor_job(_tidy, household)
 
     tasks: list[asyncio.Task[None]] = []
@@ -93,6 +99,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: LeftajarEntry) -> bool:
         await stop()
         raise
     tasks += [entry.async_create_background_task(hass, program.keep_going(), f"leftajar {name}") for name, program in programs.items()]
+    if reading:  # Apart, so that no fault in it keeps the server from starting. It has a second to itself, then starts.
+        tasks.append(entry.async_create_background_task(hass, reader.keep_going(), "leftajar reader"))
     hass.data[DOMAIN] = programs
     entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, stop))
     inside = Inside(hass, family, token)
@@ -134,6 +142,7 @@ def _get_ready(folder: Path, household: dict[str, Any]) -> tuple[str, Path]:
         (folder / name).mkdir(mode=0o700, exist_ok=True)
     # The server reads it from a file. Only its owner can read this one, and it goes when the server stops.
     place = Path(tempfile.mkdtemp(prefix="leftajar-"))
+    (place / "reader").mkdir(mode=0o700)
     path = place / "household.json"
     with open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as file:
         json.dump(household, file)
@@ -141,5 +150,4 @@ def _get_ready(folder: Path, household: dict[str, Any]) -> tuple[str, Path]:
 
 
 def _tidy(household: Path) -> None:
-    household.unlink(missing_ok=True)
-    household.parent.rmdir()
+    shutil.rmtree(household.parent, ignore_errors=True)

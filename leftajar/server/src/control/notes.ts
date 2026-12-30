@@ -11,7 +11,7 @@ import { aboutMinute } from '../minutes.ts';
 import { all } from '../db.ts';
 import { dayBounds } from '../days.ts';
 import { dayView } from '../day-view.ts';
-import { keptSince, messagesOn, record } from '../core.ts';
+import { keptSince, messagesOn, readingOn, record } from '../core.ts';
 
 /** One day of pictures, midnight to midnight like 0.1's. The parent and the child both get exactly this. Written down before it is handed over. */
 export function dayNotes(core: ControlCore, caller: Caller, childId: string, wanted: string | null): DayNotes {
@@ -21,10 +21,11 @@ export function dayNotes(core: ControlCore, caller: Caller, childId: string, wan
   const said = { claims: claimsBetween(...between), answers: answersBetween(...between), flags: flagsBetween(...between), words: familyWords(core) };
   const pages = pageWordsBetween(...between);
   const on = messagesOn(core, childId);
-  const pictures = (on && core.readPictures?.(shown(day).map((s) => s.pictureId))) || new Map();
+  const reading = core.readPictures !== null && readingOn(core, childId);
+  const pictures = (reading && core.readPictures?.(shown(day).map((s) => s.pictureId))) || new Map();
   const rules = rulesOn(core, childId, day.localDate);
   const found = core.findInDay?.({
-    ...said, day, pages, pictures, reading: on && core.readPictures !== null, messagesOff: !on, rules, before: seenBefore(core, childId, from),
+    ...said, day, pages, pictures, reading, messagesOff: !on, rules, before: seenBefore(core, childId, from),
   }) ?? notLookedAt(day);
   const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between), lookedBy: lookedBy(core, childId, day.localDate), ...(rules?.unlistedAfter && { unlistedAfter: rules.unlistedAfter }), ...(on ? {} : { messagesOff: true }) };
   record(core, { kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId }, 'opened-notes', childId, day.localDate);

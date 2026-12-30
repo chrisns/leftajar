@@ -11,7 +11,7 @@ from .const import HERE
 
 _LOGGER = logging.getLogger(__name__)
 
-READY = re.compile(r" on 127\.0\.0\.1:(\d+) for ")
+READY = re.compile(r" on 127\.0\.0\.1:(\d+) for |^Reader of pictures is ready$")
 START_SECONDS = 120  # it deletes old pictures before it answers anybody
 STOP_SECONDS = 15
 
@@ -81,7 +81,7 @@ class Program:
             if not line and stream.at_eof():
                 return
             if (found := READY.search(line)) and level == logging.INFO:
-                self.port = int(found[1])
+                self.port = int(found[1]) if found[1] else None  # the reader has a socket, and no port
                 self._ready.set()
             # An uncaught fault prints a line of the program itself, then this.
             if line.startswith("Error: "):

@@ -55,7 +55,7 @@ export async function openFamily(options: {
   const stopping = new AbortController();
   const core: ControlCore = {
     db, household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now, looks: new Map(), going: new Set(),
-    stopping: stopping.signal, findInDay: options.findInDay ?? null, readPictures: options.readPictures ?? null,
+    stopping: stopping.signal, findInDay: options.findInDay ?? null, toldOfReading: new Map(), readPictures: options.readPictures ?? null,
   };
   const { reader } = options;
   if (reader) core.readPictures = (ids) => wordsRead(core, ids);

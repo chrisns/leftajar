@@ -27,6 +27,8 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
       ON CONFLICT DO UPDATE SET at = excluded.at, rules_version = excluded.rules_version, refused = excluded.refused, knows_codes = excluded.knows_codes`,
     laptop.deviceId, core.now(), said.rulesVersion, said.rulesRefused === null ? null : close(core, said.rulesRefused, about(laptop.deviceId)), Number(said.codes !== undefined));
   });
+  if (said.toldOfReading === undefined) core.toldOfReading.delete(laptop.deviceId);
+  else core.toldOfReading.set(laptop.deviceId, { childId: laptop.childId, at: Date.parse(said.toldOfReading) });
   const settled = allConfirmed(core, laptop) && codesToTell(core, laptop, said.codes) === undefined && (said.rulesRefused !== null || versionToTell(core, laptop.childId, said.rulesVersion) <= said.rulesVersion);
   await news.wait(laptop, settled ? said.waitSeconds * 1000 : Math.min(said.waitSeconds * 1000, shortWaitMs), gone);
   // Removed, or handed to another child, while it waited.

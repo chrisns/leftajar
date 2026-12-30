@@ -12,5 +12,9 @@
   },
   "dependencies": {
     "@leftajar/contract": "0.0.0"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "tesseract.js-core": "6.1.2"
   }
 }

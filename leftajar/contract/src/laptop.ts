@@ -153,5 +153,7 @@ export const HeartbeatReply = z.object({
   callRules: CallRules.nullable().optional().catch(undefined),
   /** May this laptop copy the comments shown in Google documents? Only a plain yes counts. Left out by an older server. */
   copyMessages: z.boolean().optional().catch(undefined),
+  /** Will home read the words in this child's pictures, once the child has been told? Left out by a server from before 0.2.3. */
+  readPictures: z.boolean().optional().catch(undefined),
 });
 export type HeartbeatReply = z.infer<typeof HeartbeatReply>;

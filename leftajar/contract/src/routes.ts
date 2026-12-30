@@ -45,6 +45,8 @@ export const added = {
       done: z.array(OrderAnswer).max(200),
       /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
       codes: Count.optional(),
+      /** When this child was told, on this laptop, that home will read the words in their pictures. None from before then are read. Left out: not told. */
+      toldOfReading: Instant.optional(),
     }),
     z.object({
       serverTime: Instant,

@@ -28,6 +28,8 @@ export const household: Household = {
 };
 /** The same household, with messages turned on for these. They are off for everybody until a parent says. */
 export const withMessages = (...on: string[]): Household => ({ ...household, children: household.children.map((c) => (on.includes(c.childId) ? { ...c, copyMessages: true } : c)) });
+/** And with reading the words in their pictures. */
+export const withReading = (...on: string[]): Household => ({ ...household, children: household.children.map((c) => (on.includes(c.childId) ? { ...c, copyMessages: true, readPictures: true } : c)) });
 const draftOf = ({ childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft }: Rules): RulesDraft => draft;
 export const drafts = { juniper: draftOf(exampleRules.juniper), rowan: draftOf(exampleRules.rowan) };
 

@@ -67,6 +67,7 @@ export async function heartbeat(link: Link): Promise<string | null> {
     if (reply.timeZone) d.timeZone = reply.timeZone;
     if (reply.callRules !== undefined) d.callRules = reply.callRules;
     d.copyMessages = reply.copyMessages ?? null;
+    d.readPictures = reply.readPictures ?? null;
   });
   await answered(true);
   await remember({ heardHome: true }).catch(() => undefined);

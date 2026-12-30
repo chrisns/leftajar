@@ -1,7 +1,7 @@
 import { statfs } from 'node:fs/promises';
 import { ApiError, localDate, type AddedHandlers, type Caller, type Handlers, type PictureSize } from '@leftajar/contract';
 import { callRulesOf, callsUnseen, saveCallRules, saveCalls, saveTell, sawCalls, tellsUnseen } from './calls.ts';
-import { iso, messagesOn, recordLook, type Core } from './core.ts';
+import { iso, messagesOn, readingOn, recordLook, type Core } from './core.ts';
 import { dayView } from './day-view.ts';
 import { get } from './db.ts';
 import { heldNow, isHeld, keepLonger, keepPicture, letGo } from './keeps.ts';
@@ -19,7 +19,7 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
 
     async heartbeat(beat, { caller }) {
       heardFrom(core, caller, beat);
-      return { serverTime: iso(core.now()), newestVersion: await newestVersion(caller.childId), keptDays: core.household.keptDays, timeZone: core.household.timeZone, callRules: callRulesOf(core, caller.childId), copyMessages: messagesOn(core, caller.childId) };
+      return { serverTime: iso(core.now()), newestVersion: await newestVersion(caller.childId), keptDays: core.household.keptDays, timeZone: core.household.timeZone, callRules: callRulesOf(core, caller.childId), copyMessages: messagesOn(core, caller.childId), readPictures: readingOn(core, caller.childId) };
     },
     async sendMinute(minute, { caller, request }) { await saveMinute(core, caller, minute, new URL(request.url).origin); return {}; },
     async sendGaps({ gaps }, { caller }) { saveGaps(core, caller, gaps); return {}; },

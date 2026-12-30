@@ -13,7 +13,7 @@ import { apply, compile } from './network.ts';
 import { notOpen } from './network-name.ts';
 import { plain, within } from './small.ts';
 import { State } from './state.ts';
-import { freshNews, messagesNews, messagesOnWords, warning } from './words.ts';
+import { freshNews, messagesNews, messagesOnWords, mustBeHeard, readingNews, readingOnWords, warning } from './words.ts';
 import { viewOf } from './view.ts';
 
 export type Deps = {
@@ -26,6 +26,8 @@ export type Deps = {
   mustJoin: () => Promise<boolean | null>;
   /** Have the parents turned messages on for this child? From ../state.ts. */
   messagesOn: () => Promise<boolean>;
+  /** And reading the words in the pictures? */
+  readingOn: () => Promise<boolean>;
   now?: () => number;
   steady?: () => number;
   /** How long home may hold a check-in open. */
@@ -133,7 +135,8 @@ export function startEnforcing(deps: Deps): Enforcer {
 
     const wrong = await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => 'Chrome would not take the list of sites: ' + plain(error));
     if (wrong !== null) data.trouble = wrong;
-    newsOfMessages(data, await deps.messagesOn().catch(() => null), now);
+    if (tell(data, messagesNews, messagesOnWords, await deps.messagesOn().catch(() => null), data.messagesTold, now)) data.messagesTold = false;
+    if (tell(data, readingNews, readingOnWords, await deps.readingOn().catch(() => null), data.readingTold !== null, now)) data.readingTold = null;
     const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
     const say = judge.rules ? warnings(s, judge, seen, judged, now, nobody) : new Map<number, Say[]>();
     const orders = new Map(seen.tabs.map((tab) => {
@@ -149,17 +152,17 @@ export function startEnforcing(deps: Deps): Enforcer {
     for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) {
       n.said = true;
       if (n.id.startsWith(messagesNews)) data.messagesTold = true;
+      if (n.id.startsWith(readingNews)) data.readingTold = now;
     }
     stopAt.clear();
     for (const { id, url } of seen.tabs) { const order = orders.get(id); if (order?.stop && !order.cover) stopAt.set(id, { url, at: now + order.stop.inMs }); }
     await comeBack(judge, [...judged.values()], now, data.clock!.offsetMs, data.grace?.until ?? null);
   }
-  /** null: could not be read just now, so nothing changes. Turned off, it is forgotten, so that the child hears of it again the next time. */
-  function newsOfMessages(data: State['data'], on: boolean | null, now: number): void {
-    if (on && !data.messagesTold && !data.news.some((n) => !n.said && n.id.startsWith(messagesNews))) addNews(data, messagesNews + crypto.randomUUID(), now, messagesOnWords);
-    if (on !== false) return;
-    data.messagesTold = false;
-    data.news = data.news.filter((n) => !n.id.startsWith(messagesNews));
+  /** null: could not be read just now, so nothing changes. Turned off, it is forgotten, so that the child hears of it again the next time: then true. */
+  function tell(data: State['data'], news: string, words: string, on: boolean | null, told: boolean, now: number): boolean {
+    if (on && !told && !data.news.some((n) => !n.said && n.id.startsWith(news))) addNews(data, news + crypto.randomUUID(), now, words);
+    if (on === false) data.news = data.news.filter((n) => !n.id.startsWith(news));
+    return on === false;
   }
   /** An order goes when it is over. That the page may hold work does not. */
   function remember(data: State['data'], now: number): void {
@@ -202,7 +205,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     // Homework, searching and the like have no deadline. What does not touch them waits for another page.
     const calm = (t: OpenTab): boolean => { const j = judged.get(t.id)!; return j.shut === null && j.deadline === null; };
     const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London')
-      .filter((n) => !n.id.startsWith(messagesNews) || !nobody); // Copying begins once it is said, so it must be said to somebody.
+      .filter((n) => !mustBeHeard(n.id) || !nobody);
     const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
     // The one that stops soonest speaks for all: what is left is shared.
     const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)

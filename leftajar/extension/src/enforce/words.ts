@@ -53,6 +53,11 @@ export const gaveBackWords = (by: string, given: number, day = 'today'): string 
 /** How its id begins, and what is said when messages are found to be on. Each time has an id of its own: a page left open shows one id only once, and still says that it heard. */
 export const messagesNews = 'messages-on-';
 export const messagesOnWords = 'Your grown-ups can now read and search the comments in your Google documents.';
+/** The same, for the words in pictures. */
+export const readingNews = 'reading-on-';
+export const readingOnWords = 'A computer at home now reads the words in your pictures. Your grown-ups can search them.';
+/** Something begins only once this has been said, so it must be said to somebody, and may come up over homework. */
+export const mustBeHeard = (id: string): boolean => id.startsWith(messagesNews) || id.startsWith(readingNews);
 /** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
 const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
   asks.some(({ ask }) => ask.kind === 'site' && order.what.kind === 'open-site' && covers(order.what.site, ask.url));
@@ -92,7 +97,7 @@ export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' |
     // It waited overnight, and "for today" is no longer so.
     if (id.startsWith('gave-')) return playDay(new Date(at).toISOString(), timeZone) === playDay(new Date(now).toISOString(), timeZone) ? [{ id, text, overHomework: true, stop: false }] : [];
     const order = orders.find((o) => 'order-' + o.id === id);
-    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || id.startsWith(messagesNews), stop: false }];
+    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || mustBeHeard(id), stop: false }];
     if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
     const said = new Date(now).toISOString();
     return [{ id, text: news(order, said, timeZone, held), overHomework: overHomework[order.what.kind] && !madeFun(order, held, said, timeZone), stop: order.what.kind === 'stop-fun' }];

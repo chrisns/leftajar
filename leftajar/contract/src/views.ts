@@ -33,6 +33,8 @@ export const DayView = z.object({
   callRules: CallRules.nullable().optional(),
   /** Have the parents turned messages on for this child? Left out by a server that cannot say. */
   copyMessages: z.boolean().optional(),
+  /** The same, for the words in pictures. Not there from a server before 0.2.3. */
+  readPictures: z.boolean().optional(),
 });
 export type DayView = z.infer<typeof DayView>;
 

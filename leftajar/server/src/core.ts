@@ -48,3 +48,5 @@ export function recordLook(core: Core, parent: string, childId: string, localDat
 
 /** Have the parents turned messages on for this child? Off, nothing is copied, read, listed or searched, and nothing held of it is kept. */
 export const messagesOn = (core: Core, childId: string): boolean => core.household.children.some((c) => c.childId === childId && c.copyMessages === true);
+/** And reading the words in their pictures? The child must have been told as well: see control/reading.ts. */
+export const readingOn = (core: Core, childId: string): boolean => messagesOn(core, childId) && core.household.children.some((c) => c.childId === childId && c.readPictures === true);

@@ -578,3 +578,25 @@ test('with no limits nobody can be told, so messages stay uncopied', async () =>
   await laptop.pass(120);
   expect(await laptop.enforcer.toldOfMessages()).toBe(false);
 });
+test('words in pictures: a line of their own, and home is told when it was said, and only then', async () => {
+  const laptop = new Laptop();
+  const doc = laptop.chrome.open(homework);
+  [laptop.messagesOn, laptop.readingOn] = [async () => true, async () => true];
+  laptop.chrome.idle = 'idle';
+  await laptop.boot();
+  await laptop.pass(60);
+  expect([said(doc), laptop.saved.readingTold ?? null]).toEqual([[], null]);
+  laptop.chrome.idle = 'active';
+  await laptop.pass(60);
+  expect(said(doc)).toEqual(['Your grown-ups can now read and search the comments in your Google documents.', 'A computer at home now reads the words in your pictures. Your grown-ups can search them.']);
+  const first = laptop.saved.readingTold!;
+  expect(Math.abs(first - laptop.time)).toBeLessThanOrEqual(60_000);
+  await laptop.pass(300);
+  expect(laptop.saved.readingTold).toBe(first);
+  laptop.readingOn = async () => false;
+  await laptop.pass(60);
+  expect([laptop.saved.readingTold, await laptop.enforcer.toldOfMessages()]).toEqual([null, true]);
+  laptop.readingOn = async () => true;
+  await laptop.pass(60);
+  expect(laptop.saved.readingTold).toBeGreaterThan(first);
+});

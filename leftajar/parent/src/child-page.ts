@@ -94,7 +94,7 @@ export function startChildPage({ root, call, loadPicture, banner, whenAway, cont
       ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${noneWaiting ? html`<p class="nothing">This laptop has none waiting from this day. Home may have some.</p>` : drawDay(day, { owner: 'me', showAll, ...(time ? { under: time.under } : {}) })}</section>${time?.look()}${drawCalls(day, false)}${drawKept(day, false)}${day.putAway && html`<p class="nothing" data-key="put-away">${putAwayWords}</p>`}${nothingYet && html`<p data-key="nothing-yet">This page is never pictured. Open another page for two minutes, then come back.</p>`}<p data-key="no-blame">A gap does not mean you did anything wrong.</p>${drawKey()}`}
       ${time?.rules()}
       <section class="told" data-key="told"><h2>What this laptop does</h2><ul>
-        ${notice(day?.keptDays ?? null, day?.copyMessages === true).map((line) => html`<li>${line}</li>`)}</ul></section>
+        ${notice(day?.keptDays ?? null, day?.copyMessages === true, day?.readPictures === true).map((line) => html`<li>${line}</li>`)}</ul></section>
       ${day?.callRules !== undefined && html`<section class="told" data-key="call-rules"><h2>Calls you can make</h2>${drawRules(day.callRules)}<p>Need one at another time? Ask a grown-up.</p></section>`}</main>`);
     pictures.fillIn(page);
   }

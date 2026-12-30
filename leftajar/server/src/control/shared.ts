@@ -8,6 +8,8 @@ export type ControlCore = Core & {
   stopping: AbortSignal;
   /** find/ when there is one. null: nobody has looked, and the day says so. */
   findInDay: FindInDay | null;
+  /** When each laptop's child was told that pictures are read, as the laptop last said. In memory: every laptop says so again within a minute. */
+  toldOfReading: Map<string, { childId: string; at: number }>;
   /** The words read out of these pictures. Leave out an id that is not read yet. null: no program reads them. */
   readPictures: ((pictureIds: readonly string[]) => ReadonlyMap<string, PictureWords>) | null;
 };

@@ -3,7 +3,7 @@ import { searchWords } from '@leftajar/find';
 import { ApiError, firstToShowSearches, isNewer, type Searched, type SearchResult } from '@leftajar/contract';
 import { pageWordsBetween } from './flags.ts';
 import { close, open, parent, type ControlCore } from './shared.ts';
-import { iso, keptSince, messagesOn, record } from '../core.ts';
+import { iso, keptSince, messagesOn, readingOn, record } from '../core.ts';
 import { dayBounds } from '../days.ts';
 import { all, run, transaction } from '../db.ts';
 import { laptopsOf } from '../laptops.ts';
@@ -29,7 +29,7 @@ export function search(core: ControlCore, by: string, childId: string, words: st
     const day = localDate === today.localDate ? today : dayView(core, childId, localDate);
     const { from, to } = dayBounds(localDate, core.household.timeZone);
     const ids = day.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [w.picture.id] : []));
-    return { day, pages: pageWordsBetween(core, childId, from, to), pictures: core.readPictures?.(ids) ?? new Map() };
+    return { day, pages: pageWordsBetween(core, childId, from, to), pictures: (readingOn(core, childId) && core.readPictures?.(ids)) || new Map() };
   });
   return searchWords(words, days);
 }

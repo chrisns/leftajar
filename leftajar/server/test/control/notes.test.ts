@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import { notLookedAt } from '../../src/control/notes.ts';
 import { openDatabase } from '../../src/db.ts';
 import { all } from '../../src/db.ts';
-import { at, claim, counts, day, drafts, everything, failsAs, minute, pictured, ready, start, withMessages } from './helpers.ts';
+import { at, claim, counts, day, drafts, everything, failsAs, minute, pictured, ready, start, withMessages, withReading } from './helpers.ts';
 
 const words = (pictureId: string, author = 'Linden Example', text = 'You can colour the lava'): PageWords =>
   ({ pictureId, comments: { state: 'read', messages: [{ kind: 'comment', author, timeShown: '4:12 PM Today', text }], cutShort: false }, chat: { state: 'shut' } });
@@ -46,7 +46,7 @@ test('find/ is handed one day of one child, with what was seen before', async ()
   const given: FindInput[] = [];
   const asked: (readonly string[])[] = [];
   const { alex, blue, laptop, clock } = await ready({
-    household: withMessages('juniper', 'rowan'), findInDay: (input) => { given.push(input); return nothingFound; },
+    household: withReading('juniper', 'rowan'), findInDay: (input) => { given.push(input); return nothingFound; },
     readPictures: (ids) => { asked.push(ids); return new Map([['p2', { state: 'could-not-read' as const }]]); },
   });
   const red = await laptop('rowan');

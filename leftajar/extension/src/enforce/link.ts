@@ -136,6 +136,7 @@ export async function sendAsks(tools: Tools, given?: Line): Promise<string | nul
 async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: string | null = null): Promise<void> {
   const said = await tools.change(({ data, broken }) => ({
     waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200), codes: data.codes?.version ?? 0,
+    ...(data.readingTold !== null && { toldOfReading: iso(data.readingTold) }),
   }));
   // Those home had before we asked are in its answer, or a parent has taken them back.
   const toldHome = await tools.change((s) => s.data.given.filter((g) => g.sent).map((g) => g.order.id));

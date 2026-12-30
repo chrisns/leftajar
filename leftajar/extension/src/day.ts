@@ -38,7 +38,7 @@ async function start(): Promise<void> {
     }) }));
     // Missed minutes count here too, or this would look like one unbroken run.
     const gaps = unsent.filter((g) => Date.parse(g.to) > Date.parse(oldest.at) && localDate(g.from, timeZone) === shown).map(({ from, to, reason }) => ({ from, to, reason }));
-    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }], callRules: saved.callRules, ...(saved.copyMessages !== null && { copyMessages: saved.copyMessages }) };
+    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }], callRules: saved.callRules, ...(saved.copyMessages !== null && { copyMessages: saved.copyMessages }), ...(saved.readPictures !== null && { readPictures: saved.readPictures }) };
   }
 
   startChildPage({

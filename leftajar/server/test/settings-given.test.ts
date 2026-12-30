@@ -23,6 +23,7 @@ test('Home Assistant gives each server exactly the settings it reads', () => {
   const starts = read('home-assistant/leftajar/__init__.py');
   const given = (name: string): string[] => [...both, ...found(starts.split(`Program(node, "${name}", {`)[1]!.split('}')[0]!, /"(LEFTAJAR_\w+)":/g)].sort();
   expect(given('family')).toEqual(reads('family-main'));
+  expect(given('reader')).toEqual(reads('reader-main'));
   // This one refuses the key, the pictures and the household, so none of them may be here either.
   expect(given('updates')).toEqual(reads('updates-main'));
 });

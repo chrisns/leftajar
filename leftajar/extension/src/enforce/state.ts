@@ -51,6 +51,8 @@ const Shape = z.object({
   claims: list(Claimed), asks: list(Asked), news: list(News),
   /** Has the child been told, on a page in front of them, that messages are on? Nothing is copied before that. */
   messagesTold: z.boolean().catch(false),
+  /** When the child was told that home reads the words in the pictures, by home's time. It reads none from before then. null: not told. */
+  readingTold: Millis.nullable().catch(null),
   /** Give-backs the child has been told of, for as long as home still sends them. */
   gaveBack: list(z.string()),
   /** Tabs we made silent, so that we give their sound back and nobody else's. */

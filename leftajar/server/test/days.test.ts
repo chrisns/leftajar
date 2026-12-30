@@ -304,3 +304,10 @@ test('a restart keeps everything, and the wrong key is refused before anything i
   await expect(setUp({ dataDir: first.dataDir })).rejects.toThrow('not the picture key');
   const { as } = await setUp({ dataDir: first.dataDir, key: first.key });
   expect((await as(child.token)('myDay', { localDate: null })).laptops[0]!.minutes).toHaveLength(1);});
+test('reading words in pictures is a plain true or false, and only with messages', () => {
+  const withThis = (more: object) => () => parseHousehold({ ...household, children: household.children.map((c) => ({ ...c, ...more })) });
+  expect(withThis({ copyMessages: true, readPictures: true })().children[0]).toMatchObject({ copyMessages: true, readPictures: true });
+  expect(withThis({ readPictures: false })().children[0]).toMatchObject({ readPictures: false });
+  expect(withThis({ copyMessages: true, readPictures: 'yes' })).toThrow('readPictures must be true or false');
+  for (const copyMessages of [undefined, false]) expect(withThis({ readPictures: true, ...(copyMessages === undefined ? {} : { copyMessages }) })).toThrow('readPictures needs copyMessages');
+});

@@ -3,6 +3,7 @@ import { openFamily } from './family.ts';
 import { readHousehold } from './household.ts';
 import { readPictureKey } from './seal.ts';
 import { logError, logProblem, serve } from './serve.ts';
+import { openReader } from './picture-reader.ts';
 import { need, readListen } from './settings.ts';
 
 const env = process.env;
@@ -16,6 +17,8 @@ const family = await openFamily({
   // Set by the Home Assistant integration alone, to a token it makes at each start.
   inside: env['LEFTAJAR_INSIDE_TOKEN'] ? { token: env['LEFTAJAR_INSIDE_TOKEN'] } : null,
   onInternalError: logError, onProblem: logProblem, findInDay,
+  // reader-main.ts, when some child has reading on. Home Assistant starts it, and says where it listens.
+  reader: env['LEFTAJAR_READER'] ? openReader(env['LEFTAJAR_READER'], logProblem) : null,
 });
 const hourly = setInterval(() => {
   family.cleanUp().catch((error: unknown) => { logProblem('Old pictures were NOT all deleted. Trying again in an hour'); logError(error); });

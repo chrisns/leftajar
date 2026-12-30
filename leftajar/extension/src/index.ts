@@ -26,6 +26,7 @@ try {
     },
     mustJoin: async () => mustStillJoin(await readSaved()),
     messagesOn: async () => (await readSaved()).copyMessages === true,
+    readingOn: async () => (await readSaved()).readPictures === true,
     serverOffsetMs: async () => (await readSaved()).clockOffsetMs,
   });
 } catch (error) { console.warn('The limits did not start: ' + words(error)); }

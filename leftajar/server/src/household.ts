@@ -16,6 +16,8 @@ export type Household = {
     updates: string;
     /** Copy, read, list and search the messages in this child's pictures. Off if it is left out. Tell the child before turning it on. */
     copyMessages?: boolean;
+    /** Read the words in this child's pictures, here at home. Off if it is left out, and only with copyMessages. No picture from before the child was told is read. */
+    readPictures?: boolean;
   }[];
 };
 
@@ -41,10 +43,13 @@ export function parseHousehold(value: unknown): Household {
     return { name: checked(ShortText, name, "a parent's name"), passphraseHash };
   });
   const children = list(file['children'], 'children').map((item) => {
-    const { childId, name, updates, copyMessages } = object(item, 'Household: a child', ['childId', 'name', 'updates'], ['copyMessages']);
+    const { childId, name, updates, copyMessages, readPictures } = object(item, 'Household: a child', ['childId', 'name', 'updates'], ['copyMessages', 'readPictures']);
     if (typeof updates !== 'string' || !isChannel(updates)) throw new Error('Household: updates must be a folder such as child-1');
     if (copyMessages !== undefined && typeof copyMessages !== 'boolean') throw new Error('Household: copyMessages must be true or false');
-    return { childId: checked(Id, childId, 'a childId'), name: checked(ShortText, name, "a child's name"), updates, ...(copyMessages === undefined ? {} : { copyMessages }) };
+    if (readPictures !== undefined && typeof readPictures !== 'boolean') throw new Error('Household: readPictures must be true or false');
+    // The words are listed and searched with the messages. Alone they would be read and shown to nobody.
+    if (readPictures && !copyMessages) throw new Error('Household: readPictures needs copyMessages as well');
+    return { childId: checked(Id, childId, 'a childId'), name: checked(ShortText, name, "a child's name"), updates, ...(copyMessages === undefined ? {} : { copyMessages }), ...(readPictures === undefined ? {} : { readPictures }) };
   });
   unique(parents.map((p) => p.name.toLowerCase()), 'Two parents share a name');
   unique(children.map((c) => c.childId), 'Two children share a childId');
