@@ -286,3 +286,51 @@ it('loses only the part that is damaged', async () => {
   expect(l.saved.joined).toEqual(joined);
   expect(l.server.minutes.length).toBeGreaterThan(0);
 });
+
+const shutPage = 'chrome-extension://fake/not-open.html#https://games.example/';
+const openNow = (l: Laptop): string[] => l.chrome.tabs.map((t) => (t.active ? '*' : '') + t.url).toSorted();
+async function updated(l: Laptop, how: 'by itself' | 'when idle'): Promise<void> {
+  l.chrome.fetchUpdate('0.1.1');
+  await l.worker.settled();
+  if (how === 'by itself') l.chrome.killWorker();
+  else { l.chrome.idle = 'idle'; l.chrome.events.onStateChanged.emit('idle'); await l.worker.settled(); expect(l.chrome.reloads).toBe(1); l.chrome.restartExtension('0.1.1'); }
+}
+it.each(['by itself', 'when idle'] as const)('opens our own pages again after an update that Chrome puts in %s, where they were, and once', async (how) => {
+  const l = await new Laptop().joined();
+  const work = l.chrome.open(homework);
+  l.chrome.behind(work, shutPage);
+  l.chrome.open(shutPage + 'two'); // alone in its window
+  const before = openNow(l);
+  await updated(l, how);
+  expect(openNow(l)).toEqual(['*' + homework]);
+  l.boot();
+  await l.worker.settled();
+  expect(openNow(l)).toEqual(before);
+  expect(JSON.stringify(l.chrome.local.kept)).not.toContain('games.example');
+  l.chrome.killWorker();
+  l.boot();
+  await l.worker.settled();
+  expect(openNow(l)).toEqual(before);
+});
+it('opens none again that the child closed while the update waited, nor after the browser was shut for the night', async () => {
+  const l = await new Laptop().joined();
+  const tab = l.chrome.behind(l.chrome.open(homework), shutPage);
+  l.chrome.fetchUpdate('0.1.1');
+  await l.worker.settled();
+  l.chrome.tabs = l.chrome.tabs.filter((t) => t !== tab);
+  await l.pass(2);
+  l.chrome.killWorker();
+  l.boot();
+  await l.worker.settled();
+  expect(openNow(l)).toEqual(['*' + homework]);
+
+  const night = await new Laptop().joined();
+  night.chrome.behind(night.chrome.open(homework), shutPage);
+  night.chrome.fetchUpdate('0.1.1');
+  await night.worker.settled();
+  night.time += 8 * 60 * 60_000;
+  night.chrome.killWorker();
+  night.boot();
+  await night.worker.settled();
+  expect(openNow(night)).toEqual(['*' + homework]);
+});

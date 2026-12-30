@@ -143,6 +143,8 @@ export type Session = {
   /** When Chrome last called us for anything, and the times it did not for so long that the laptop was asleep. */
   sign: number;
   slept: Span[];
+  /** Our own pages were noted while an update waits. See own-pages.ts. */
+  pagesNoted: boolean;
   /** The timer was found missing or stuck, so missed time was our fault and not sleep. */
   timerLost: boolean;
   /** The last try to reach home worked. Until it does, a jump in the time may be the clock and not sleep. */

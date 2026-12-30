@@ -1,6 +1,6 @@
 // Puts the integration together, ready to copy into Home Assistant: npm run build -w @leftajar/home-assistant
 // What it writes, dist/leftajar, goes in Home Assistant's custom_components folder.
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { routes } from '@leftajar/contract';
 import { build } from 'esbuild';
 import { buildPages } from '../../parent/scripts/build.ts';
@@ -11,6 +11,10 @@ const server = out + 'server/';
 rmSync(out, { recursive: true, force: true });
 cpSync(here + 'leftajar', out, { recursive: true, filter: (path) => !path.endsWith('__pycache__') });
 mkdirSync(server + 'pages', { recursive: true });
+// One number for both, the extension's, because a release changes only that one.
+const read = (path: string): object => JSON.parse(readFileSync(here + path, 'utf8')) as object;
+const { version } = read('../extension/package.json') as { version: string };
+writeFileSync(out + 'manifest.json', JSON.stringify({ ...read('leftajar/manifest.json'), version }, null, 2) + '\n');
 
 const src = here + '../server/src/';
 // The same as "build" in server/package.json.

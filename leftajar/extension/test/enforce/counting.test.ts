@@ -100,6 +100,18 @@ test('when Chrome cannot list the frames, only the page itself is looked into', 
   await laptop.boot();
   expect(new Set(tab.page.entered)).toEqual(new Set([video]));
 });
+test('when Chrome cannot list the frames, an ask goes home without the title', async () => {
+  const titleAsked = async (stuck: boolean): Promise<unknown> => {
+    const laptop = new Laptop();
+    const tab = laptop.chrome.open(video);
+    await laptop.boot();
+    if (stuck) laptop.chrome.api.webNavigation.getAllFrames = async () => { throw new Error('No tab'); };
+    await laptop.act({ what: 'ask', for: 'site', words: null }, tab);
+    return laptop.saved.asks[0]!.ask;
+  };
+  expect(await titleAsked(false)).toMatchObject({ title: 'A page' });
+  expect(await titleAsked(true)).toMatchObject({ title: '' });
+});
 test('For school works on a page that frames a help site, and does not name the page', async () => {
   const claimOn = async (frames: string[], stuck = false) => {
     const laptop = new Laptop();

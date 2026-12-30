@@ -97,3 +97,9 @@ npm run live -w @leftajar/home-assistant
 ```
 
 It takes two minutes and needs Docker. It makes a real Home Assistant, tries all of the above and takes it away. `HOME_ASSISTANT_IMAGE` picks another version.
+
+```sh
+npm run evenings -w @leftajar/home-assistant
+```
+
+Six minutes, and Docker again. Two made-up evenings from start to finish, by a clock that the test holds: homework, fun running down and out, more time asked for and given, bedtime, a fresh next day, a call, and a code with home out of reach. `-- --extension directory` plays them with a build from before, so you can see how an older laptop gets on with a newer server. `-- --keep directory` leaves pictures.

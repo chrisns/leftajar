@@ -12,6 +12,8 @@ import { ChildControl, DayNotes } from './control-views.ts';
 import { FamilyWords, mostWordsBytes, PageWords, SearchResult, Trouble } from './words.ts';
 
 const Nothing = z.object({});
+/** The ids in new-limits.ts that the laptop knows. Left out by 0.2.2 and before, which know none. */
+const knows = z.array(ShortText).max(200).optional();
 const route = <C extends 'laptop' | 'parent', I extends z.ZodType, O extends z.ZodType>(caller: C, input: I, output: O) => ({ caller, input, output });
 
 /** Said by a phone in minutes, because the server's clock turns them into moments. */
@@ -45,10 +47,11 @@ export const added = {
       done: z.array(OrderAnswer).max(200),
       /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
       codes: Count.optional(),
+      knows,
     }),
     z.object({
       serverTime: Instant,
-      /** The newest there is, 0 for none. If it is higher than the laptop's, call myRules. */
+      /** The newest there is for this laptop, 0 for none. If it is higher than the laptop's, call myRules. */
       rulesVersion: Count,
       /** All that still matter, never only the new ones. */
       orders: z.array(Order),
@@ -61,8 +64,8 @@ export const added = {
       /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
       codes: CodeSetting.optional().catch(undefined),
     })),
-  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
-  myRules: route('laptop', Nothing, z.object({ rules: z.array(Rules).max(2) })),
+  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any that it knows how to keep. */
+  myRules: route('laptop', z.object({ knows }), z.object({ rules: z.array(Rules).max(2) })),
   /**
    * The reply has every day these fall on, and already counts them. Save it and drop them in one step, or a minute is counted
    * twice or not at all. No limit on days: after a fortnight away there are many, and a refusal would block the queue for ever.
