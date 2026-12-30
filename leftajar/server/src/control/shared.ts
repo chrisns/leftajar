@@ -2,7 +2,7 @@ import { playDay, type FindInDay, type PictureWords } from '@leftajar/contract';
 import { get } from '../db.ts';
 import { iso, type Core } from '../core.ts';
 
-/** What every part of the server shares, and three things more. */
+/** What every part of the server shares, and a few things more. */
 export type ControlCore = Core & {
   /** Fires when the server is told to stop, so that a held check-in is answered and not waited for. */
   stopping: AbortSignal;
@@ -10,8 +10,6 @@ export type ControlCore = Core & {
   findInDay: FindInDay | null;
   /** The words read out of these pictures. Leave out an id that is not read yet. null: no program reads them. */
   readPictures: ((pictureIds: readonly string[]) => ReadonlyMap<string, PictureWords>) | null;
-  /** Has the household turned searching on? */
-  maySearch: boolean;
 };
 
 /** The day of play. Always by the household's zone: rules with another are refused, so there is only ever one. */

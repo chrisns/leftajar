@@ -39,6 +39,8 @@ const Saved = z.object({
   gapsToShelve: z.array(z.object({ gap: Gap, deviceId: Id })).catch([]),
   /** What a parent allows, as last heard. It holds away from home too. null for no limits. */
   callRules: CallRules.nullable().catch(null),
+  /** May the comments shown in Google documents be copied? As last heard. null, from a server that does not say, is no. */
+  copyMessages: z.boolean().nullable().catch(null),
   /** Calls not told of yet, or still going. Which service and when, and nothing else. */
   calls: z.array(z.object({ call: CallSeen, deviceId: Id, sent: z.boolean() })).catch([]),
   /** "Something on a call upset me", until home has it. */

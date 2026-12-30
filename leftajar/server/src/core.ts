@@ -45,3 +45,6 @@ export function recordLook(core: Core, parent: string, childId: string, localDat
   if (core.looks.size >= 5000) core.looks.clear();
   core.looks.set(look, now);
 }
+
+/** Have the parents turned messages on for this child? Off, nothing is copied, read, listed or searched, and nothing held of it is kept. */
+export const messagesOn = (core: Core, childId: string): boolean => core.household.children.some((c) => c.childId === childId && c.copyMessages === true);

@@ -63,8 +63,11 @@ const helpNames = /* @__PURE__ */ (() => new RegExp([
   /\b(?:chilline|childilne|childine|childlien|childlne|childlnie|samaratans|samaritens|samaritins|samaratins|sammaritans|samartians|samaritons|samaritains|nspc|nsppc|npscc|nscpp)\b/,
   /\bsamaritan\s+(?:help\s*line|phone|number|chat)\b/,
 ].map((name) => name.source).join('|'), 'i'))();
-/** Letters nobody can see, such as a soft hyphen, can come with a copied word. And wide letters are the same letters. */
-const namesHelp = (text: string): boolean => helpNames.test(text.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
+/**
+ * Letters nobody can see, such as a soft hyphen, can come with a copied word. And wide letters are the same letters.
+ * find/ asks it too, of words copied from a page or read from a picture.
+ */
+export const namesHelp = (text: string): boolean => helpNames.test(text.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
 function searchesForHelp(url: string, title: string): boolean {
   const address = readAddress(url);
   const place = address.kind === 'web' ? searches.find((s) => s.host.test(address.host) && s.path.test(address.path)) : undefined;
