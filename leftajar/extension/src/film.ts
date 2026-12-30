@@ -13,7 +13,10 @@ const isWords = /\.(srt|vtt)$/i;
 type Launch = { files?: readonly { getFile: () => Promise<File> }[] };
 const { launchQueue } = globalThis as { launchQueue?: { setConsumer: (use: (launch: Launch) => void) => void } };
 
-const video = Object.assign(el('video'), { controls: true, preload: 'auto' });
+const video = Object.assign(el('video'), { controls: true, preload: 'auto', disableRemotePlayback: true });
+// A kept film put back in Files could be watched there after bedtime. The player's own menu offers that, and so does a right click.
+video.setAttribute('controlslist', 'nodownload noremoteplayback');
+addEventListener('contextmenu', (event) => { event.preventDefault(); }, { capture: true });
 const said = el('p');
 said.setAttribute('role', 'status');
 const picker = Object.assign(el('input'), { type: 'file', multiple: true, accept: 'video/*,.mkv,.srt,.vtt', hidden: true });
@@ -95,7 +98,7 @@ setInterval(() => { if (!video.paused) remember(); }, 10_000);
 addEventListener('pagehide', remember);
 
 const cannot = 'This laptop cannot play this film. Ask a grown-up to save it again as an .mp4 (H.264 with AAC sound).';
-video.addEventListener('error', () => { if (video.error) said.textContent = cannot; });
+video.addEventListener('error', () => { if (video.error) { said.textContent = cannot; keep.hidden = true; } });
 /** Chrome plays what it can of a film and says nothing of a picture or a sound that it cannot. */
 const counts = video as HTMLVideoElement & { webkitAudioDecodedByteCount?: number };
 video.addEventListener('timeupdate', () => {

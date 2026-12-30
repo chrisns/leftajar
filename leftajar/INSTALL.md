@@ -795,7 +795,7 @@ On the plane, the child opens a page that is shut, or presses the Leftajar butto
 | VLC | No. It is an Android app, and those are off. Use **Films on this laptop**. If you allowed VLC, Leftajar could not limit it, picture it or close it at bedtime |
 | Google Docs, Slides and Sheets | If offline use is turned on for the account and the file. Google's own offline extension may be blocked by step 4 |
 
-**To keep a film in Leftajar,** open **Films on this laptop** at the foot of My time. Open the film, for subtitles together with its `.srt` file, and press **Keep this film in Leftajar**. Then **delete the one in Files**, and empty the Trash there. Nothing else on the laptop can open the kept one. Try each film once at home.
+**To keep a film in Leftajar,** open **Films on this laptop** at the foot of My time. Open the film, for subtitles together with its `.srt` file, and press **Keep this film in Leftajar**. You can start from Files too: choose **Open**, then **Leftajar**. The laptop asks once whether that is all right, in a box that can be partly off the left of the screen. Press **Open**. When the film is kept, **delete the one in Files**, and empty the Trash there. Nothing else on the laptop can open the kept one. Try each film once at home.
 
 The pictures leave Leftajar's own pages out, so your page does not show which film was watched. It does count the fun time.
 

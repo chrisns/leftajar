@@ -104,9 +104,20 @@ try {
     await until('it to move', 10, async () => { const { moving, sound, words: shown } = await now(); return moving && sound && shown === 2; });
     await shot(page, 'film-kept');
   });
-  await check('one that Chrome cannot play says so', async () => {
+  await check('neither menu offers to save a kept film back into Files', async () => {
+    if ((await page.locator('video').getAttribute('controlslist'))?.includes('nodownload') !== true) throw new Error('The menu of the player has Download in it');
+    await page.evaluate(() => { const all = globalThis as unknown as { menus: boolean[]; addEventListener: (type: string, heard: (event: { defaultPrevented: boolean }) => void) => void }; all.menus = []; all.addEventListener('contextmenu', (event) => { all.menus.push(event.defaultPrevented); }); });
+    await page.locator('video').click({ button: 'right' });
+    await page.getByRole('heading').first().click({ button: 'right' });
+    const menus = await page.evaluate(() => (globalThis as unknown as { menus: boolean[] }).menus);
+    if (menus.length !== 2 || menus.includes(false)) throw new Error('A right click opens a menu: ' + JSON.stringify(menus));
+    await play();
+    await shot(page, 'film-menus');
+  });
+  await check('one that Chrome cannot play says so, and is not offered to keep', async () => {
     await pick(path(import.meta.dirname, '../test/film.avi'));
     await page.getByText('This laptop cannot play this film').waitFor({ timeout: 10_000 });
+    if (await page.getByRole('button', { name: 'Keep this film' }).isVisible()) throw new Error('It offers to keep it');
     await page.getByRole('button', { name: 'film', exact: true }).click();
     await until('the other to play again', 10, async () => (await now()).moving && (await page.getByRole('status').innerText()) === '');
   });
