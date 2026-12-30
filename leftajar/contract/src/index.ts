@@ -9,6 +9,8 @@ export * from './times.ts';
 export * from './sites.ts';
 export * from './rules.ts';
 export * from './orders.ts';
+export * from './totp.ts';
+export * from './plane-codes.ts';
 export * from './pot.ts';
 export * from './claims.ts';
 export * from './corrections.ts';

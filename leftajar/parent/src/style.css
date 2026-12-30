@@ -199,6 +199,7 @@ dialog { color: var(--ink); border: 0; }
 .big { font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .small { font-weight: 600; margin-bottom: 4px; }
 .soft { font-size: .875rem; color: var(--soft); }
+.secret { overflow-wrap: anywhere; user-select: all; }
 .time { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; font-size: .875rem; color: var(--soft); }
 .time .big, .time .small { color: var(--ink); }
 .buttons { display: grid; gap: 8px; margin-top: 10px; }

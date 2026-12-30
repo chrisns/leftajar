@@ -1,10 +1,11 @@
-import { Ask, Claim, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
+import { Ask, Claim, clockAt, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, elsewhere, isAtHome } from './address.ts';
+import { coolDown, useCode } from './codes.ts';
 import { deliver, forPage, notOpenPage, unlistedToday, type Told } from './deliver.ts';
 import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
-import { askTheTime, sendAsks, sendClaims, talk, type Line } from './link.ts';
+import { askTheTime, sendAsks, sendClaims, sendCodes, talk, type Line } from './link.ts';
 import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
 import type { Act, ForPage, FromOurs, FromPage, Reply, Say, View } from './messages.ts';
 import { keepAsk, keepClaim, myTime } from './my-time.ts';
@@ -92,6 +93,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const before = data.clock;
     const reading = read();
     data.clock = before ? readClock(before, reading) : { ...reading, offsetMs: await deps.serverOffsetMs() };
+    if (before) coolDown(data, before.run === reading.run ? Math.max(0, reading.steady - before.steady) : null, reading.wall - before.wall);
     // Put forward, or asleep: they look the same from here, and only home knows.
     const jumped = before?.run === reading.run && reading.wall - before.wall - (reading.steady - before.steady) > minute;
     if (jumped || (before?.run === reading.run && reading.wall < before.wall)) sure.now = false;
@@ -292,6 +294,10 @@ export function startEnforcing(deps: Deps): Enforcer {
         break;
       case 'finish': if (j.claim) finish(j.claim, now); said = 'Finished.'; break;
       case 'words': if (j.claim) sayWhatFor(j.claim, what.words); said = 'Thank you.'; break;
+      case 'code':
+        said = await useCode(s, what.typed, now, clockAt(new Date(now).toISOString(), data.rules[0]?.timeZone ?? 'Europe/London'));
+        background(sendCodes(tools).catch(() => undefined));
+        break;
       case 'ask': ask(s, url, title, what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.'; break;
     }
     await review(s);

@@ -10,5 +10,6 @@ startChildPage({
     deviceId: 'juniper-laptop',
     now: async () => await (await fetch('/pretend-laptop', { method: 'POST', body: '{}' })).json() as ChildNow,
     ask: (ask) => call('ask', ask), claim: (claim) => call('sendClaims', { claims: [claim] }),
+    code: async (typed) => { if (typed.replace(/\s/g, '') !== '123456') throw new Error('That code did not work. Try the next one.'); return 'The code gave you 1 hr of fun. It is open until 18:00 at home.'; },
   },
 });

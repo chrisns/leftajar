@@ -1,7 +1,7 @@
 import type { Ask, AskAnswer, Button, Claim, Order, Rules, Used } from '@leftajar/contract';
 
 /** What is drawn over a page that must stop. */
-export type Cover = { title: string; body: string; /** When it opens by itself, such as "16:00 tomorrow". */ opens?: string; ask: 'time' | 'site' | null; buttons: Button[]; /** The button says "I still need this page" and not "For school": see stillWords. */ still?: boolean; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
+export type Cover = { title: string; body: string; /** When it opens by itself, such as "16:00 tomorrow". */ opens?: string; ask: 'time' | 'site' | null; buttons: Button[]; /** The button says "I still need this page" and not "For school": see stillWords. */ still?: boolean; /** A box for a one-time code. */ code?: boolean; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
 /** What a second here is taken from. 'homework' and 'nothing' are taken from nothing: the second is a page on no list of homework, such as a search. */
 export type Counts = 'fun' | 'free' | 'homework' | 'nothing';
 /** The small strip at the bottom of every page, so that a child always knows whether time counts, and as what. */
@@ -27,6 +27,8 @@ export type Act =
   | { what: 'press'; button: Button }
   | { what: 'words'; words: string }
   | { what: 'finish' }
+  /** A one-time code, as it was typed. */
+  | { what: 'code'; typed: string }
   | { what: 'ask'; for: 'time' | 'site'; words: string | null };
 /** leave: the page will not keep its cover, or would not go when told. */
 export type FromPage = { kind: 'leftajar-page'; do: { what: 'hello' } | { what: 'here' } | { what: 'leave' } | Act };
@@ -35,13 +37,13 @@ export type FromOurs = { kind: 'leftajar-ours'; url: string | null; do: { what: 
 /** From the child's own page of pictures. Its asks and claims come with their ids, so either may be sent again. */
 export type Mine = { what: 'my-time' } | { what: 'keep-ask'; ask: Ask } | { what: 'keep-claim'; claim: Claim };
 /** What this laptop holds. `used` has the minutes not sent yet. */
-export type MyTime = { at: string; day: string; rules: Rules[]; orders: Order[]; used: Used | null; asks: { ask: Ask; sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed: boolean }[] };
+export type MyTime = { at: string; day: string; rules: Rules[]; orders: Order[]; used: Used | null; /** Can a one-time code be typed? */ codes: boolean; asks: { ask: Ask; sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed: boolean }[] };
 export type Reply = { ok: true; value: unknown } | { ok: false; message: string };
 
 export type View = {
   url: string | null; cover: Cover | null; opens: string | null;
   /** Time left today, in words. null before a parent has saved any rules. */
-  fun: string | null; trust: string | null; /** The parents have chosen a clock for sites on no list. */ still: boolean;
+  fun: string | null; trust: string | null; /** The parents have chosen a clock for sites on no list. */ still: boolean; /** As above. */ code: boolean;
   asks: { text: string; answer: string | null }[]; news: string[];
   /** Said to a grown-up. Never which page. */
   trouble: string | null;

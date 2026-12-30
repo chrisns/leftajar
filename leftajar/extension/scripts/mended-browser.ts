@@ -8,7 +8,7 @@ import { join as path } from 'node:path';
 import { exampleRules } from '@leftajar/contract/example';
 import { createHttpServer } from '@leftajar/server';
 import { chromium, type Page } from 'playwright';
-import { draftOf, openHome } from '../test/enforce/home.ts';
+import { draftOf, noonZone, openHome } from '../test/enforce/home.ts';
 import { buildExtension } from './build.ts';
 import { openSites, pressOurs, reads } from './made-up.ts';
 import { join, minuteNow, pause, until, worker } from './rig.ts';
@@ -25,14 +25,15 @@ const equal = (found: unknown, wanted: unknown): void => { if (JSON.stringify(fo
 /** Listens as early and as widely as a page can. */
 const nosy = '<script>heard=[];for(const t of ["keydown","keypress","keyup","beforeinput","textInput","input","compositionend","paste"])for(const c of [true,false])addEventListener(t,e=>{heard.push(e.key??e.data??t)},c)</script><h1>Hamsters</h1><textarea id=t></textarea>';
 const sites = await openSites(work, () => nosy);
-const home = await openHome(Date.now);
+const timeZone = noonZone(Date.now());
+const home = await openHome(Date.now, { timeZone });
 const http = createHttpServer({ origin: 'http://server.test', onInternalError: (e) => { home.problems.push(e); }, fetch: home.family.fetch });
 await new Promise<void>((done) => { http.listen(0, '127.0.0.1', done); });
 const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;
 const alex = await home.parent();
 const day = { funOpens: '04:00', laptopOpens: null, funMinutes: 60 };
 const night = { funCloses: '23:59', laptopCloses: null };
-await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...draftOf(exampleRules.juniper), timeZone, days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
 
 await buildExtension({ out, updateUrl: null });
 const built = readFileSync(path(out, 'worker.js'), 'utf8');
@@ -134,7 +135,7 @@ try {
     await blanks.sheet.bringToFront();
     await until('the homework strip', 10, async () => (await reads(blanks.sheet, 'leftajar-strip')).startsWith('Homework'));
     for (const tab of [blanks.help, blanks.empty]) { await tab.bringToFront(); await pause(1500); equal([tab.url(), await reads(tab, 'leftajar-strip')], ['about:blank', '']); }
-    if (!found.every((said) => said.includes('of fun left'))) throw new Error('found ' + JSON.stringify(found));
+    if (!found.every((said) => / fun (left|closes)/.test(said))) throw new Error('found ' + JSON.stringify(found));
     return found.join(' / ');
   });
   const stopped = async (): Promise<void> => { await alex('press', { childId: 'child-1', id: 'stop-0', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: 30 } }); };
