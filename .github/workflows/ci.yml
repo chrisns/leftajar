@@ -33,8 +33,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.1
-          cache: npm
-          cache-dependency-path: leftajar/package-lock.json
+          package-manager-cache: false
       - run: npm ci
       - name: Every part of the whole system has a job below
         run: |
@@ -97,16 +96,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.1
-          cache: npm
-          cache-dependency-path: leftajar/package-lock.json
+          package-manager-cache: false
       - run: npm ci
-      # The lock file fixes Playwright's version, and that fixes the browser's.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: matrix.browser
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('leftajar/package-lock.json') }}
-      # .npmrc keeps packages from running code as they install, so the browser is fetched by name. It is not fetched again if the cache had it.
+      # .npmrc keeps packages from running code as they install, so the browser is fetched by name.
       - run: npx playwright install --with-deps chromium
         if: matrix.browser
       - run: ${{ matrix.run }}
