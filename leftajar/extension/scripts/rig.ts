@@ -3,16 +3,22 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { chromium, type BrowserContext, type Page, type Worker } from 'playwright';
+import { laptopZone, noonZone } from '../test/noon.ts';
 import { TestServer } from '../test/server.ts';
+
+export { noonZone };
 
 export const pause = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
 export class Receiver {
-  readonly server = new TestServer(() => Date.now());
+  /** How far on home's clock has been put, to pass time that nothing needs to be real: see minuteNow. */
+  ahead = 0;
+  readonly server = new TestServer(() => Date.now() + this.ahead);
   /** Bytes in each request that carried a minute. */
   readonly sizes: number[] = [];
   #http: Server | null = null;
   port = 0;
+  constructor() { this.server.timeZone = noonZone(Date.now()); }
   /** Takes what is sent and never answers, like a home address seen from somewhere else. */
   silent = false;
   get origin(): string { return 'http://127.0.0.1:' + this.port; }
@@ -70,6 +76,9 @@ export const bankFrames: [string, string, boolean][] = [
 ];
 /** A tiny moving video on every page. The person at this computer may be away, and then only something playing counts as use. */
 const playing = `<video autoplay muted width=2 height=2></video><script>{const v=document.querySelector('video'),k=document.createElement('canvas'),d=k.getContext('2d');let n=0;setInterval(()=>{d.fillStyle=n++%2?'#000':'#111';d.fillRect(0,0,300,150)},200);v.srcObject=k.captureStream(5);v.play()}</script>`;
+/** callNow() shows a picture that another end of a connection sent. Both ends are in this page. */
+const remoteVideo = `<video id=them muted width=300 height=200></video><script>async function callNow(){const a=new RTCPeerConnection(),b=new RTCPeerConnection(),k=document.createElement('canvas');k.getContext('2d');
+b.ontrack=e=>{document.querySelector('#them').srcObject=new MediaStream([e.track])};a.addTrack(k.captureStream(5).getVideoTracks()[0]);await a.setLocalDescription(await a.createOffer());await b.setRemoteDescription(a.localDescription)}</script>`;
 const noTitle = '<!-- no title -->';
 export const pages: Record<string, string> = {
   // Google Docs carries a hidden sign-in frame. It must not stop a document being pictured.
@@ -87,6 +96,12 @@ export const pages: Record<string, string> = {
   'framed.example': '<h1>School</h1><iframe src="https://www.childline.org.uk/chat"></iframe>',
   'accounts.google.com': secretBox,
   'www.childline.org.uk': '<h1>Help</h1>',
+  'meet.google.com': '<h1>A lesson</h1>',
+  'us02web.zoom.us': '<h1>A lesson</h1>',
+  // Not before it has loaded: Chrome holds a page's load open for a video that has no picture yet.
+  // What came down a real connection from somebody else, as in any call: one on a site we know, one on a site we do not.
+  'web.whatsapp.com': '<h1>Chats</h1><button onclick="callNow()">Call</button>' + remoteVideo,
+  'room.example': '<h1>A room</h1>' + remoteVideo + '<script>addEventListener("load", () => { callNow(); })</script>',
   // The box is on show, but only inside a frame from another site. Neither address keeps the page out.
   'club.example': '<h1>Chess club</h1><iframe width=400 height=120 src="https://accounts.google.com/box"></iframe>',
 };
@@ -158,7 +173,7 @@ export async function openBrowser(extension: string, profile: string, more: stri
   const context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium', headless: true, viewport: null,
     // A laptop set to another time zone than the household's. What people see must be the household's all the same.
-    timezoneId: 'America/Los_Angeles',
+    timezoneId: laptopZone,
     args: ['--disable-extensions-except=' + extension, '--load-extension=' + extension, '--screen-info={0,0 1366x768}', '--window-size=1366,768',
       ...(realSites ? [] : ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']), ...more],
   });
@@ -210,12 +225,25 @@ export const everythingKept = (context: BrowserContext): Promise<string> => work
 ])));
 /** As if somebody had just touched this computer, until the worker stops. For a page left out: we do not look for a moving video there, so only a touch or a sound says it is in use. */
 export const someoneThere = (context: BrowserContext): Promise<void> => worker(context).then((w) => w.evaluate(() => { Object.assign(chrome.idle, { queryState: async () => 'active' }); }));
-/** Makes the next minute due now. Waits first, because two within half a minute are taken for one. */
-export async function minuteNow(context: BrowserContext): Promise<void> {
+/**
+ * Makes the next minute due now. Two within half a minute are taken for one, so there must be half a minute between them.
+ * It really passes, unless `hurry` is home: then, once the last minute is quite done, both clocks are put on by what is left of it, the laptop's
+ * and home's. Not for a check of times, nor just before the worker starts again, which puts the laptop's back.
+ */
+export async function minuteNow(context: BrowserContext, hurry: Pick<Receiver, 'ahead'> | null = null): Promise<void> {
   const w = await worker(context);
   const last = await w.evaluate(async () => ((await chrome.storage.local.get('lastMinute')) as { lastMinute?: number }).lastMinute ?? 0);
-  await pause(Math.max(0, last + 30_500 - Date.now()));
-  await (await worker(context)).evaluate(() => chrome.alarms.create('minute', { when: Date.now() + 100, periodInMinutes: 1 }));
+  if (hurry && last > 0) {
+    await until('the last minute is done', 60, () => w.evaluate(async () => ((await chrome.storage.session.get('minute')) as { minute?: { ended: boolean } | null }).minute?.ended !== false));
+    await pause(1000); // and has told home
+    hurry.ahead += await w.evaluate((from) => {
+      const [clock, short] = [Date.now, Math.max(0, from + 30_500 - Date.now())];
+      Date.now = () => clock() + short;
+      return short;
+    }, last);
+  } else await pause(Math.max(0, last + 30_500 - Date.now()));
+  // An alarm goes by the computer's clock, which nobody has moved.
+  await (await worker(context)).evaluate(() => chrome.alarms.create('minute', { when: performance.timeOrigin + performance.now() + 100, periodInMinutes: 1 }));
 }
 export async function join(context: BrowserContext, receiver: { origin: string }, code = 'ABCD-2345'): Promise<void> {
   const home = new URL('.', (await worker(context)).url()).href;

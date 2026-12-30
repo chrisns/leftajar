@@ -157,6 +157,35 @@ it('restarts after an hour of steady use, if the worker never stopped', async ()
   expect(l.chrome.reloads).toBe(1);
 });
 
+it('does not restart under half-typed work, for a day at most', async () => {
+  const l = await new Laptop().joined();
+  l.quiet = async () => false;
+  l.chrome.idle = 'idle';
+  l.chrome.events.onUpdateAvailable.emit({ version: '0.1.1' });
+  await l.worker.settled();
+  await l.pass(23 * hour);
+  expect(l.chrome.reloads).toBe(0);
+  await l.pass(1.1 * hour);
+  expect(l.chrome.reloads).toBe(1);
+});
+
+it('waits an hour and no more for limits that cannot say, because the update may mend them', async () => {
+  const l = await new Laptop().joined();
+  l.quiet = async () => { throw new Error('broken'); };
+  l.chrome.idle = 'idle';
+  l.chrome.events.onUpdateAvailable.emit({ version: '0.1.1' });
+  await l.worker.settled();
+  await l.pass(55);
+  expect(l.chrome.reloads).toBe(0);
+  await l.pass(7);
+  expect(l.chrome.reloads).toBe(1);
+});
+
+it('tells the limits whose laptop this is before it saves so', async () => {
+  const l = await new Laptop().joined();
+  expect(l.became).toEqual([l.saved.joined!.deviceId]);
+});
+
 it('never restarts again and again for a version that will not install', async () => {
   const l = await new Laptop().joined();
   l.chrome.idle = 'locked';
@@ -256,4 +285,52 @@ it('loses only the part that is damaged', async () => {
   await l.pass(2);
   expect(l.saved.joined).toEqual(joined);
   expect(l.server.minutes.length).toBeGreaterThan(0);
+});
+
+const shutPage = 'chrome-extension://fake/not-open.html#https://games.example/';
+const openNow = (l: Laptop): string[] => l.chrome.tabs.map((t) => (t.active ? '*' : '') + t.url).toSorted();
+async function updated(l: Laptop, how: 'by itself' | 'when idle'): Promise<void> {
+  l.chrome.fetchUpdate('0.1.1');
+  await l.worker.settled();
+  if (how === 'by itself') l.chrome.killWorker();
+  else { l.chrome.idle = 'idle'; l.chrome.events.onStateChanged.emit('idle'); await l.worker.settled(); expect(l.chrome.reloads).toBe(1); l.chrome.restartExtension('0.1.1'); }
+}
+it.each(['by itself', 'when idle'] as const)('opens our own pages again after an update that Chrome puts in %s, where they were, and once', async (how) => {
+  const l = await new Laptop().joined();
+  const work = l.chrome.open(homework);
+  l.chrome.behind(work, shutPage);
+  l.chrome.open(shutPage + 'two'); // alone in its window
+  const before = openNow(l);
+  await updated(l, how);
+  expect(openNow(l)).toEqual(['*' + homework]);
+  l.boot();
+  await l.worker.settled();
+  expect(openNow(l)).toEqual(before);
+  expect(JSON.stringify(l.chrome.local.kept)).not.toContain('games.example');
+  l.chrome.killWorker();
+  l.boot();
+  await l.worker.settled();
+  expect(openNow(l)).toEqual(before);
+});
+it('opens none again that the child closed while the update waited, nor after the browser was shut for the night', async () => {
+  const l = await new Laptop().joined();
+  const tab = l.chrome.behind(l.chrome.open(homework), shutPage);
+  l.chrome.fetchUpdate('0.1.1');
+  await l.worker.settled();
+  l.chrome.tabs = l.chrome.tabs.filter((t) => t !== tab);
+  await l.pass(2);
+  l.chrome.killWorker();
+  l.boot();
+  await l.worker.settled();
+  expect(openNow(l)).toEqual(['*' + homework]);
+
+  const night = await new Laptop().joined();
+  night.chrome.behind(night.chrome.open(homework), shutPage);
+  night.chrome.fetchUpdate('0.1.1');
+  await night.worker.settled();
+  night.time += 8 * 60 * 60_000;
+  night.chrome.killWorker();
+  night.boot();
+  await night.worker.settled();
+  expect(openNow(night)).toEqual(['*' + homework]);
 });

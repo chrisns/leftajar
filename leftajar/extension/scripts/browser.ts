@@ -1,7 +1,9 @@
 // Usage: node scripts/browser.ts [--keep directory]     About twelve minutes: some of it is real minutes passing.
-// --part clock is what waits for real minutes, --part offline is no server, restarts and the database, --part pages is what may be
-// pictured, --part hiding is many windows and pages that hide, and --part boxes is every kind of box for a password. Without it, all.
+// --part runs one part, in a browser of its own, so that they can run side by side. Without it, each after the other.
+// first, clock, restart, newer: real minutes pass. windows, hiding, left-out, calls, moves: what may be pictured. boxes-1, boxes-2: every kind
+// of box for a password. offline, undo, day, forgotten: no server, the database, the child's own page.
 // --keep writes what this version leaves on a laptop, for test/stored/, and pictures of our own pages.
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
@@ -12,9 +14,13 @@ import { buildExtension } from './build.ts';
 import { bankFrames, boxes, everythingKept, join, minuteNow, openBrowser, pages, pause, Receiver, someoneThere, until, worker } from './rig.ts';
 
 const { keep, part } = parseArgs({ options: { keep: { type: 'string' }, part: { type: 'string' } } }).values;
-const parts = ['clock', 'pages', 'hiding', 'boxes', 'offline'];
+const parts = ['first', 'clock', 'windows', 'hiding', 'left-out', 'calls', 'moves', 'boxes-1', 'boxes-2', 'offline', 'restart', 'newer', 'undo', 'day', 'forgotten'];
 if (part !== undefined && !parts.includes(part)) throw new Error('--part is one of: ' + parts.join(', '));
-const wants = (name: string): boolean => part === undefined || part === name;
+if (part === undefined) {
+  const passed = parts.map((name) => spawnSync(process.execPath, [import.meta.filename, '--part', name, ...(keep ? ['--keep', keep] : [])], { stdio: 'inherit' }).status === 0);
+  process.exit(passed.every(Boolean) ? 0 : 1);
+}
+const wants = (name: string): boolean => part === name;
 if (keep) mkdirSync(keep, { recursive: true });
 const here = new URL('..', import.meta.url).pathname;
 const work = mkdtempSync(path(tmpdir(), 'leftajar-browser-'));
@@ -33,9 +39,9 @@ const equal = (found: unknown, wanted: unknown): void => {
   if (JSON.stringify(found) !== JSON.stringify(wanted)) throw new Error('found ' + JSON.stringify(found) + ', wanted ' + JSON.stringify(wanted));
 };
 const last = (): MinuteUpload => server.minutes.at(-1)!;
-const nextMinute = async (): Promise<MinuteUpload> => {
+const nextMinute = async (hurry: Receiver | null = null): Promise<MinuteUpload> => {
   const before = server.minutes.length;
-  await minuteNow(context);
+  await minuteNow(context, hurry);
   await until('a minute arrives', 45, () => server.minutes.length > before);
   return last();
 };
@@ -62,7 +68,7 @@ try {
     equal([saved, server.problems.map(String)], [[], []]);
   });
   await check('joins through the setup page', () => join(context, receiver));
-  if (wants('clock')) {
+  if (wants('first')) {
     await check('doing what the setup page then says, for two minutes, finds a picture', async () => {
       const setup = await context.newPage();
       await setup.goto(home + 'setup.html');
@@ -80,7 +86,7 @@ try {
     });
   }
   for (const extra of context.pages().slice(1)) await extra.close();
-  const page = context.pages()[0]!;
+  let page = context.pages()[0]!;
   await page.goto('https://docs.example/castles?name=secret#top');
 
   if (wants('clock')) {
@@ -119,7 +125,7 @@ try {
     });
   }
 
-  if (wants('hiding')) {
+  if (wants('windows')) {
     // ---- Many windows at once ----
     const kinds = ['https://game.example/', 'https://secret.example/', 'https://shadow.example/', 'https://framed.example/', 'https://www.childline.org.uk/', 'chrome://settings/'];
     await check('with seven windows on show, only the two that may be are pictured', async () => {
@@ -132,7 +138,7 @@ try {
         await w.evaluate(async ([win, left, top]) => { await chrome.windows.update(win!, { left: left!, top: top!, width: 450, height: 380 }); }, [id, (n % 3) * 455, Math.floor(n / 3) * 256]);
       }
       await pause(1500);
-      const minute = await nextMinute();
+      const minute = await nextMinute(receiver);
       const seen = minute.windows.filter((v) => v.pictured).map((v) => new URL(v.page.url).hostname).toSorted();
       equal([minute.windows.length, seen], [7, ['docs.example', 'game.example']]);
       const bare = minute.windows.filter((v) => !v.pictured).map((v) => Object.keys(v).toSorted().join());
@@ -149,10 +155,12 @@ try {
         const { windowOrder } = await chrome.storage.session.get('windowOrder') as { windowOrder: number[] };
         await chrome.storage.session.set({ windowOrder: [doc!.id!, ...windowOrder.filter((id) => id !== doc!.id)] }); });
       await pause(500);
-      const minute = await nextMinute();
+      const minute = await nextMinute(receiver);
       equal(minute.windows.map((v) => v.pictured && v.page.url), ['https://docs.example/castles']);
     });
     for (const extra of context.pages()) if (extra !== page) await extra.close();
+  }
+  if (wants('hiding')) {
     // Any page can do these to keep itself out of the pictures. That is accepted: they are what protects a password or a call for help.
     const box = (style: string): string => '<input type="password" style="' + style + '">';
     const address = (to: string): string => '<script>history.replaceState(null, "", "' + to + '")</script>';
@@ -180,7 +188,7 @@ try {
         if (await Promise.race([stuck.evaluate('true'), pause(2000)])) throw new Error(stuck.url() + ' still answers, so this proves nothing');
       }
       for (let n = 1; n <= 3; n += 1) {
-        const { windows } = await nextMinute();
+        const { windows } = await nextMinute(receiver);
         equal(windows.flatMap((v) => (v.pictured ? v.page.url : [])), ['https://docs.example/castles']);
         const bare = windows.filter((v) => !v.pictured).map((v) => JSON.stringify([Object.keys(v).toSorted(), Object.keys(v.source).toSorted()]));
         equal([bare.length, new Set(bare).size], [hosts.length, 1]);
@@ -191,28 +199,37 @@ try {
     for (const extra of context.pages()) if (extra !== page) await extra.close();
     await (await worker(context)).evaluate(async () => { await chrome.windows.update((await chrome.windows.getAll())[0]!.id!, { left: 0, top: 0, width: 1366, height: 768 }); });
   }
-  if (wants('pages')) {
+  if (wants('left-out')) {
     await check('a page with a password box on show in a frame from another site is not pictured', async () => {
       await page.goto('https://club.example/');
       await page.frameLocator('iframe').getByLabel('Password').waitFor();
       await pause(1500);
       server.gaps.clear();
       const before = server.minutes.length;
-      await minuteNow(context);
+      await minuteNow(context, receiver);
       await until('a minute or a gap', 25, () => server.gaps.size > 0 || server.minutes.length > before);
       equal([server.minutes.length - before, [...server.gaps.values()].map((g) => g.reason)], [0, ['not-pictured']]);
       if (server.sent.join().includes('club.example')) throw new Error('it was named in what was sent');
+    });
+    await check('a help site alone is a gap like any other', async () => {
+      server.gaps.clear();
+      await page.goto('https://www.childline.org.uk/');
+      await someoneThere(context);
+      await minuteNow(context, receiver);
+      const [gap] = await until('a gap', 25, () => (server.gaps.size > 0 ? [...server.gaps.values()] : null));
+      equal(gap!.reason, 'not-pictured');
+      if ((await everythingKept(context)).includes('childline')) throw new Error('it was saved on the laptop');
     });
     await check('with nobody there, a floating video is pictured while it plays and not once it is paused', async () => {
       await page.goto('https://game.example/'); // no frames, which would have a moving video of their own
       const idle = await worker(context);
       await idle.evaluate(() => { Object.assign(chrome.idle, { queryState: async () => 'idle' }); });
       await page.evaluate("document.querySelector('video').requestPictureInPicture()");
-      await nextMinute();
+      await nextMinute(receiver);
       await page.evaluate("document.querySelector('video').pause()");
       server.gaps.clear();
       const before = server.minutes.length;
-      await minuteNow(context);
+      await minuteNow(context, receiver);
       const [gap] = await until('a gap', 25, () => (server.gaps.size > 0 ? [...server.gaps.values()] : server.minutes.length > before ? [{ reason: 'a picture' }] : null));
       const still = await page.evaluate('[document.pictureInPictureElement !== null, document.querySelector("video").paused]');
       equal([gap!.reason, still, await idle.evaluate(() => chrome.idle.queryState(120))], ['not-in-use', [true, true], 'idle']);
@@ -221,15 +238,67 @@ try {
       await idle.evaluate(() => { chrome.runtime.reload(); }).catch(() => undefined);
       await pause(3000);
     });
-    await check('a help site alone is a gap like any other', async () => {
-      server.gaps.clear();
-      await page.goto('https://www.childline.org.uk/');
-      await someoneThere(context);
-      await minuteNow(context);
-      const [gap] = await until('a gap', 25, () => (server.gaps.size > 0 ? [...server.gaps.values()] : null));
-      equal(gap!.reason, 'not-pictured');
-      if ((await everythingKept(context)).includes('childline')) throw new Error('it was saved on the laptop');
+  }
+  if (wants('calls')) {
+    await check('a call is told of at once, with its service and time, and is not pictured', async () => {
+      await page.goto('https://docs.example/castles');
+      const before = server.minutes.length;
+      await page.goto('https://meet.google.com/abc-defg-hij');
+      const [call] = await until('home hears of the call', 15, () => (server.calls.size > 0 ? [...server.calls.values()] : null));
+      equal(Object.keys(call!).sort(), ['deviceId', 'from', 'id', 'service', 'to']);
+      equal(call!.service, 'meet');
+      await minuteNow(context, receiver);
+      await pause(6000);
+      equal(server.minutes.length, before);
+      if ((await everythingKept(context)).includes('abc-defg')) throw new Error('its address was saved on the laptop');
     });
+    await check('a live picture from somebody else is a call: told of on a site we know, left out alone on one we do not', async () => {
+      const services = (): string => [...new Set([...server.calls.values()].map((c) => c.service))].filter((s) => s !== 'meet').join();
+      const before = server.minutes.length;
+      await page.goto('https://web.whatsapp.com/');
+      await minuteNow(context, receiver);
+      await pause(6000);
+      equal([services(), server.minutes.length], ['', before + 1]); // only the list of chats
+      await page.getByRole('button', { name: 'Call' }).click();
+      await pause(1000);
+      await minuteNow(context, receiver);
+      await until('home hears of the call', 15, () => services() === 'whatsapp');
+      await page.goto('https://room.example/');
+      await pause(1000);
+      await minuteNow(context, receiver);
+      await pause(6000);
+      equal([services(), server.minutes.length], ['whatsapp', before + 1]);
+    });
+    await check('a call that a parent has not allowed closes, onto a page that leads to Childline', async () => {
+      server.callRules = { allowed: ['meet'], weekdays: 'any', weekend: 'any' };
+      await page.goto('https://docs.example/castles');
+      await minuteNow(context, receiver);
+      await pause(4000);
+      await page.goto('https://us02web.zoom.us/j/123').catch(() => undefined); // it is moved on as it loads
+      await page.waitForURL(home + 'no-calls.html', { timeout: 15_000 });
+      await page.getByRole('heading', { name: 'This call is not open now' }).waitFor();
+      await page.getByText('Allowed: Google Meet.').waitFor();
+      await page.getByRole('link', { name: 'childline.org.uk' }).waitFor();
+      if (keep) await page.screenshot({ path: path(keep, 'no-calls.png'), fullPage: true });
+      server.callRules = null;
+      await page.goto('https://docs.example/castles');
+      await minuteNow(context, receiver);
+      await pause(4000);
+      if ([...server.calls.values()].some((c) => c.service === 'zoom')) throw new Error('a call that never opened was told of');
+    });
+    await check('the child can say that a call upset them', async () => {
+      const mine = await context.newPage();
+      await mine.goto(home + 'day.html');
+      await mine.getByRole('button', { name: 'Something on a call upset me' }).click();
+      equal(server.tells.size, 0);
+      if (keep) await mine.screenshot({ path: path(keep, 'tell.png') });
+      await mine.getByRole('button', { name: 'Yes, tell them' }).click();
+      await mine.getByText('It is sent. Well done for saying.').waitFor();
+      equal(server.tells.size, 1);
+      await mine.close();
+    });
+  }
+  if (wants('moves')) {
     await check('Chrome tells us when a page moves without loading another, and only by the two events we listen for', async () => {
       await page.goto('https://docs.example/castles');
       const w = await worker(context);
@@ -261,7 +330,7 @@ try {
     await check('a page with no title does not send its whole address as one', async () => {
       await page.goto('https://untitled.example/letter?token=SECRET123&email=child@example.org');
       await pause(1500);
-      const [w] = (await nextMinute()).windows;
+      const [w] = (await nextMinute(receiver)).windows;
       equal(w?.pictured && w.page, { url: 'https://untitled.example/letter', title: 'untitled.example/letter' });
       if ((await everythingKept(context)).includes('SECRET123')) throw new Error('it was saved on the laptop');
     });
@@ -271,7 +340,7 @@ try {
       await page.getByRole('button', { name: 'Show' }).click();
       server.gaps.clear();
       const before = server.minutes.length;
-      await minuteNow(context);
+      await minuteNow(context, receiver);
       await until('a minute or a gap', 25, () => server.gaps.size > 0 || server.minutes.length > before);
       equal([server.minutes.length - before, [...server.gaps.values()].map((g) => g.reason)], [0, ['not-pictured']]);
     });
@@ -288,7 +357,7 @@ try {
       await pause(1500);
       server.gaps.clear();
       const before = server.minutes.length;
-      await minuteNow(context);
+      await minuteNow(context, receiver);
       // In the worker, around Chrome's own call: there and back between our two looks.
       await (await worker(context)).evaluate(({ doc, help }) => {
         const real = chrome.tabs.captureVisibleTab.bind(chrome.tabs) as (id: number, how: object) => Promise<string>;
@@ -311,10 +380,10 @@ try {
       return 'tried ' + flicks + ' times, kept neither';
     });
   }
-  if (wants('boxes')) {
+  for (const half of [1, 2]) if (wants('boxes-' + half)) {
     await check('a box for a password or a card, or a bank on show, keeps the page out, and what only looks like one does not', async () => {
       const wrong: string[] = [];
-      const all = [...boxes.map((box, i) => ['box-' + i, box] as const), ...bankFrames.map((box, i) => ['frames-' + i, box] as const)];
+      const all = [...boxes.map((box, i) => ['box-' + i, box] as const), ...bankFrames.map((box, i) => ['frames-' + i, box] as const)].filter((_, i) => i % 2 === half - 1);
       for (const [host, [what, , out]] of all) {
         await page.goto('https://' + host + '.example/');
         await pause(1800);
@@ -326,27 +395,34 @@ try {
       return all.length + ' pages';
     });
   }
-  if (part !== undefined && part !== 'offline') await noTrouble(); // offline has its own, before the laptop is forgotten
+  
 
-  if (wants('offline')) {
-    // ---- Offline, a restart and a new version, one after the other ----
+  /** How many minutes wait on the laptop. */
+  const waiting = (): Promise<number> => worker(context).then((w) => w.evaluate(() => new Promise<number>((done) => {
+    const open = indexedDB.open('leftajar');
+    open.onsuccess = () => { const all = open.result.transaction('waiting').objectStore('waiting').count(); all.onsuccess = () => { open.result.close(); done(all.result); }; };
+  })));
+  /** Home goes, and a minute waits. */
+  const homeGone = async (hurry: Receiver | null = null): Promise<void> => {
     await page.goto('https://news.example/');
-    const place = structuredClone(server.places);
-    const online = server.minutes.length;
     await receiver.stop();
-    await minuteNow(context);
-    const waiting = (): Promise<number> => worker(context).then((w) => w.evaluate(() => new Promise<number>((done) => {
-      const open = indexedDB.open('leftajar');
-      open.onsuccess = () => { const all = open.result.transaction('waiting').objectStore('waiting').count(); all.onsuccess = () => { open.result.close(); done(all.result); }; };
-    })));
+    await minuteNow(context, hurry);
+  };
+  /** A help site is in front for a minute, and leaves a gap. */
+  const gapWaits = async (hurry: Receiver | null = null): Promise<string> => {
+    await page.goto('https://www.childline.org.uk/');
+    await someoneThere(context);
+    await minuteNow(context, hurry);
+    const held = await until('a gap waits', 25, async () => { const text = await everythingKept(context); return text.includes('not-pictured') ? text : null; });
+    await page.goto('https://news.example/');
+    return held;
+  };
+  if (wants('offline')) {
+    // ---- Home is out of reach ----
+    await homeGone(receiver);
     await check('with the server gone, a minute waits on the laptop', () => until('one waiting', 20, async () => await waiting() === 1));
     await check('and so does a gap for a help site, which nothing held on the laptop names', async () => {
-      await page.goto('https://www.childline.org.uk/');
-      await someoneThere(context);
-      await minuteNow(context);
-      const held = await until('a gap waits', 25, async () => { const text = await everythingKept(context); return text.includes('not-pictured') ? text : null; });
-      if (held.includes('childline')) throw new Error('it was saved on the laptop');
-      await page.goto('https://news.example/');
+      if ((await gapWaits(receiver)).includes('childline')) throw new Error('it was saved on the laptop');
     });
     await check('and the child can still see it', async () => {
       const mine = await context.newPage();
@@ -356,7 +432,7 @@ try {
       await mine.getByRole('heading', { name: 'Today', exact: true }).waitFor({ timeout: 5000 });
       const waited = mine.getByRole('button', { name: /, Page at news.example$/ });
       const said = await waited.getAttribute('aria-label') ?? await waited.innerText();
-      const times = [0, 1, 2, 3].map((ago) => new Date(Date.now() - ago * 60_000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }));
+      const times = [0, 1, 2, 3].map((ago) => new Date(Date.now() + receiver.ahead - ago * 60_000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: server.timeZone }));
       if (!times.some((t) => said.includes(t))) throw new Error('"' + said + '" is not the household\'s time, ' + times[0]);
       await waited.click();
       await mine.waitForFunction(() => (document.querySelector<HTMLImageElement>('dialog[open] .stage img')?.naturalWidth ?? 0) > 1000);
@@ -390,10 +466,15 @@ try {
       }));
       writeFileSync(path(keep, 'left.json'), JSON.stringify(left, null, 2));
     }
+    await receiver.start();
+  }
+  if (wants('restart')) {
+    await homeGone();
+    await until('one waiting', 20, async () => await waiting() === 1);
     await context.close();
     context = await openBrowser(out, profile);
-    const again = context.pages()[0]!;
-    await again.goto('https://docs.example/castles');
+    page = context.pages()[0]!;
+    await page.goto('https://docs.example/castles');
     await check('after a browser restart it is still joined and the timer runs by itself', async () => {
       const w = await worker(context);
       const alarm = await until('alarm', 10, () => w.evaluate(async () => (await chrome.alarms.get('minute')) ?? null));
@@ -401,6 +482,14 @@ try {
       return until('two waiting', 75, async () => await waiting() === 2);
     });
 
+    await receiver.start();
+  }
+  if (wants('newer')) {
+    const place = structuredClone(server.places);
+    const online = server.minutes.length;
+    await homeGone();
+    await until('one waiting', 20, async () => await waiting() === 1);
+    await gapWaits();
     await buildExtension({ out, updateUrl: null, version: '0.1.1' });
     await (await worker(context)).evaluate(() => { chrome.runtime.reload(); }).catch(() => undefined);
     await pause(3000);
@@ -409,11 +498,14 @@ try {
       const w = await worker(context);
       equal(await w.evaluate(() => chrome.runtime.getManifest().version), '0.1.1');
       if (!await w.evaluate(async () => (await chrome.alarms.get('minute')) ?? null)) throw new Error('no alarm');
-      await until('all sent', 80, () => server.minutes.length >= online + 3);
+      await until('all sent', 80, () => server.minutes.length >= online + 2);
       equal([server.places, server.heartbeats.at(-1)!.version], [place, '0.1.1']);
       if (![...server.gaps.values()].some((g) => g.reason === 'not-pictured')) throw new Error('the gap that waited never came');
       equal(await waiting(), 0);
     });
+  }
+  if (wants('undo')) {
+    await page.goto('https://news.example/');
     await check('after an undo past a newer database, what waited is sent, and so are new ones', async () => {
       await receiver.stop();
       await minuteNow(context);
@@ -432,11 +524,20 @@ try {
       await minuteNow(context);
       await until('both sent', 80, async () => server.minutes.length >= before + 2 && await waiting() === 0);
     });
-
+  }
+  if (wants('day')) {
+    await nextMinute(receiver);
+    server.gaps.clear();
+    await page.goto('https://www.childline.org.uk/');
+    await someoneThere(context);
+    await minuteNow(context, receiver);
+    await until('a gap', 25, () => server.gaps.size > 0);
+    await page.goto('https://news.example/');
+    await nextMinute(receiver);
     // ---- The child's page ----
     const mine = await context.newPage();
     const errors: string[] = [];
-    mine.on('pageerror', (e) => { errors.push(e.message); }).on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    mine.on('pageerror', (e) => { errors.push(e.message); }).on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/api/myNotes')) errors.push(m.text() + ' ' + new URL(m.location().url || 'about:blank').pathname); }); // this home is from before 0.2, and has none
     await mine.setViewportSize({ width: 1100, height: 900 });
     await mine.goto(home + 'day.html');
     await check('the child sees their day: pictures, gaps and the notice', async () => {
@@ -460,38 +561,38 @@ try {
     });
 
     // ---- The real database, on an ordinary page so ours is untouched ----
-    await again.goto('https://docs.example/');
+    await page.goto('https://docs.example/');
     await check('the real database passes the same checks as the stand-in', async () => {
       const code = await inBundle("import { checkShelf } from './test/shelf-spec.ts'; import { DatabaseShelf } from './src/shelf-database.ts'; const damage = (id: string) => new Promise<void>((done, no) => { const open = indexedDB.open('leftajar'); open.onerror = () => no(open.error); open.onsuccess = () => { const change = open.result.transaction('minutes', 'readwrite'); change.objectStore('minutes').delete(id); change.oncomplete = () => { open.result.close(); done(); }; }; }); export default () => checkShelf(new DatabaseShelf(), damage);");
-      const passed = await again.evaluate<string[]>('(() => { ' + code.replace(/;made\.default$/, '; return made.default();') + ' })()');
+      const passed = await page.evaluate<string[]>('(() => { ' + code.replace(/;made\.default$/, '; return made.default();') + ' })()');
       return passed.length + ' checks';
     });
     for (const name of readdirSync(path(here, 'test/stored'))) {
       await check('the real database opens what version ' + name.replace('.json', '') + ' left', async () => {
-        await again.goto('https://news.example/' + name); // same rules, a fresh place
-        await again.evaluate(() => new Promise<void>((done, no) => { const gone = indexedDB.deleteDatabase('leftajar'); gone.onsuccess = () => { done(); }; gone.onerror = gone.onblocked = () => { no(new Error('not deleted')); }; }));
+        await page.goto('https://news.example/' + name); // same rules, a fresh place
+        await page.evaluate(() => new Promise<void>((done, no) => { const gone = indexedDB.deleteDatabase('leftajar'); gone.onsuccess = () => { done(); }; gone.onerror = gone.onblocked = () => { no(new Error('not deleted')); }; }));
         const left = JSON.parse(readFileSync(path(here, 'test/stored', name), 'utf8')) as { databaseVersion: number; local: { joined: { deviceId: string } }; minutes: { id: string }[]; waiting: object[]; gaps: object[] };
-        await again.evaluate((old) => new Promise<void>((done, no) => {
+        await page.evaluate((old) => new Promise<void>((done, no) => {
           const open = indexedDB.open('leftajar', old.databaseVersion);
           open.onerror = () => { no(open.error); };
           open.onupgradeneeded = () => { for (const store of ['minutes', 'waiting', 'gaps'] as const) { const made = open.result.createObjectStore(store, { keyPath: 'id' }); for (const row of old[store]) made.put(row); } };
           open.onsuccess = () => { open.result.close(); done(); };
         }), left);
         const code = await inBundle("import { DatabaseShelf } from './src/shelf-database.ts'; export default async (id: string) => { const s = new DatabaseShelf(); return [await s.count(id), await s.nextMinute(id), await s.gaps(id, 9)]; };");
-        const [count, minute, gaps] = await again.evaluate<[number, { id: string }, object[]]>('(() => { ' + code.replace(/;made\.default$/, '; return made.default(' + JSON.stringify(left.local.joined.deviceId) + ');') + ' })()');
+        const [count, minute, gaps] = await page.evaluate<[number, { id: string }, object[]]>('(() => { ' + code.replace(/;made\.default$/, '; return made.default(' + JSON.stringify(left.local.joined.deviceId) + ');') + ' })()');
         equal([count, minute, gaps], [left.minutes.length, left.minutes[0], (left.gaps as { gap: object }[]).map((g) => g.gap)]);
         if (left.minutes.length === 0 || left.gaps.length === 0) throw new Error('an empty queue proves nothing');
       });
     }
     await check('after an undo, the real database still opens when a newer version has added to it', async () => {
-      await again.goto('https://news.example/undone');
+      await page.goto('https://news.example/undone');
       const code = await inBundle(`import { DatabaseShelf } from './src/shelf-database.ts'; import { minute } from './test/shelf-spec.ts';
         const request = (r) => new Promise((done, no) => { r.onsuccess = () => done(r.result); r.onerror = () => no(r.error); });
         export default async () => {
           await request(indexedDB.deleteDatabase('leftajar'));
           const first = new DatabaseShelf();
           await first.addMinute(minute(1), 'one');
-          const newer = indexedDB.open('leftajar', 2);
+          const newer = indexedDB.open('leftajar', 9);
           newer.onupgradeneeded = () => { newer.result.createObjectStore('rules', { keyPath: 'id' }).put({ id: 'kept' }); };
           (await request(newer)).close();
           const shelf = new DatabaseShelf();
@@ -501,14 +602,16 @@ try {
           again.close();
           return [await shelf.count('one'), rules.length];
         };`);
-      equal(await again.evaluate('(() => { ' + code.replace(/;made\.default$/, '; return made.default();') + ' })()'), [2, 1]);
+      equal(await page.evaluate('(() => { ' + code.replace(/;made\.default$/, '; return made.default();') + ' })()'), [2, 1]);
     });
+  }
+  if (wants('forgotten')) {
     await noTrouble();
     await check('a laptop that home has forgotten still leads to Childline', async () => {
       server.places = [];
-      await again.goto('https://news.example/');
-      await again.bringToFront();
-      await minuteNow(context);
+      await page.goto('https://news.example/');
+      await page.bringToFront();
+      await minuteNow(context, receiver);
       await until('home refuses it', 60, async () => (await worker(context)).evaluate(async () => (await chrome.storage.local.get('refused'))['refused'] === true));
       // Nothing here can press the sign, so this opens what the sign opens.
       const lost = await context.newPage();
@@ -524,7 +627,7 @@ try {
       await lost.getByText('still waiting to go home').waitFor();
       await lost.getByRole('button', { name: /, Page at news.example$/ }).waitFor();
     });
-  }
+  } else await noTrouble();
 } finally {
   await context.close().catch(() => undefined);
   await receiver.stop().catch(() => undefined);

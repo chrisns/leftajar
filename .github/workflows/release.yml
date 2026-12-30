@@ -1,6 +1,7 @@
-# Builds one commit of the extension and signs it, with the key in Google Cloud KMS. There is no secret here: Google trusts a short
+# Builds one commit of the extension and signs it, with a key that never leaves Google Cloud KMS. There is no secret here: Google trusts a short
 # pass from GitHub that says which repository and environment is asking. `npm run release` starts it, then checks what comes back
 # against its own build of the same code. It publishes nothing.
+# Google's signature is for Chrome. The attestation is for us: a Sigstore proof, with no lasting key, of which commit this came from.
 #
 # Set up once: leftajar/release/KMS.md. The environment `release` must take the main branch only.
 name: Sign a release
@@ -20,13 +21,14 @@ jobs:
   sign:
     name: Build and sign
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: release
     permissions:
       contents: read
       checks: read
-      id-token: write
+      id-token: write # to say who is asking, to Google and to Sigstore
+      attestations: write
     defaults:
       run:
         working-directory: leftajar
@@ -52,6 +54,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.1
+          package-manager-cache: false
       - run: npm ci
       # Only now, so that nothing before this could sign.
       - id: google
@@ -64,6 +67,12 @@ jobs:
         env:
           LEFTAJAR_KMS_KEY: ${{ vars.LEFTAJAR_KMS_KEY }}
           LEFTAJAR_KMS_TOKEN: ${{ steps.google.outputs.auth_token }}
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/leftajar.crx
+          predicate-type: https://github.com/chrisns/leftajar/blob/main/leftajar/release/KMS.md#proof
+          predicate: '{"commit":"${{ inputs.commit }}","version":"${{ inputs.version }}","code":"${{ inputs.code }}"}'
+      # Deleted by the release that asked for it, once it has it.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package

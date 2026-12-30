@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+import { callSites, createClient, dayUsed, DayNotes, DayView, mayPicture, type Answer, type DayView as Day, type Rules, type ShownGap } from '@leftajar/contract';
 import { dateBar, drawDay, drawKey } from '../src/day.ts';
 import { home as drawHome, laptopLine } from '../src/parent-page.ts';
 import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
@@ -8,7 +8,16 @@ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
 import { steps } from '../src/care.ts';
 import { drawKept, dueSoon, keeping, putAwayWords } from '../src/kept.ts';
 import { desktop, minuteView } from '../src/viewer.ts';
+import { orderWords } from '../src/say.ts';
 import { gapWords, notice } from '../src/words.ts';
+import { html } from '../src/html.ts';
+import type { Held } from '../src/fun.ts';
+import { drawGives, givesOf } from '../src/give.ts';
+import { clockOn, drawTold, lookedLine } from '../src/told.ts';
+import { sessionSheet } from '../src/sheets/session.ts';
+import type { Host } from '../src/host.ts';
+import { now as moment, pretendHousehold as controlled } from './control-household.ts';
+import { doodle, evening, game, parts, races, usesFun, type Part } from './evening.ts';
 import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
 
 const laptop = (m: ReturnType<typeof minutes>, gaps: ShownGap[] = []) => ({ deviceId: 'one', name: 'One', minutes: m, gaps });
@@ -114,10 +123,10 @@ test('the words are true of what a Chromebook really does', () => {
   // Seen on ChromeOS: Files and Settings come to us as Chrome windows, so with one in front this is not what is said.
   expect(gapWords('other-app').long).not.toMatch(/Files|Settings/);
   expect(gapWords('no-room').long).toMatch(/too long|no room/);
-  expect(gapWords('not-pictured').long).toMatch(/Meet and Teams calls/);
-  // Read as text, so that the words cannot say one thing while the rule does another.
-  expect(readFileSync(new URL('../src/words.ts', import.meta.url), 'utf8')).toContain('Zoom calls are in the pictures too');
-  const told = notice(7).join(' ');
+  expect(gapWords('not-pictured').long).toMatch(/video calls/);
+  // The words cannot say one thing while the rule does another.
+  for (const site of callSites) expect(mayPicture(`https://${site}/`, []), site).toBe(false);
+  const told = notice(7, false, true).join(' ');
   expect(told).toMatch(/most searches naming a help service/i); // Not all: what is typed inside a chat cannot be told.
   expect(told).toMatch(/other searches/i);
 });
@@ -136,7 +145,7 @@ test('a laptop that is behind says how long Chrome can take, and one that is not
   const version = (running: string, newestVersion: string | null): string | undefined => {
     const [child] = overview.children;
     const children = [{ ...child!, laptops: [{ ...child!.laptops[0]!, version: running }] }];
-    const { text } = drawHome({ overview: { ...overview, newestVersion, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() });
+    const { text } = drawHome({ overview: { ...overview, newestVersion, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true });
     return /<dt>Version<\/dt><dd>(.*?)<\/dd>/.exec(text)?.[1];
   };
   // True before a parent has promoted the version to this child as well: the page is told only the newest that anyone has.
@@ -193,7 +202,7 @@ test("a laptop's version is measured against its own child's, not the newest tha
   const { overview } = pretendHousehold(); // Juniper's laptop has 0.1.0 and Rowan's 0.0.9.
   const said = (newest: string, ...own: (string | null | undefined)[]) => {
     const children = overview.children.map((c, i) => ({ ...c, newestVersion: own[i] }));
-    const { text } = drawHome({ overview: { ...overview, newestVersion: newest, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() });
+    const { text } = drawHome({ overview: { ...overview, newestVersion: newest, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true });
     return [...text.matchAll(/<dt>Version<\/dt><dd>([^<]*)</g)].map((m) => m[1]);
   };
   const [upToDate, behind] = said('0.1.1', '0.1.0', '0.1.1');
@@ -290,7 +299,7 @@ test('the pretend server keeps to the contract, and a child gets only their own 
 });
 test('a full laptop: make room before a restart. A nearly full server says so, and only then', () => {
   const { overview } = pretendHousehold();
-  const drawn = (more: object = {}): string => drawHome({ overview: { ...overview, ...more }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() }).text;
+  const drawn = (more: object = {}): string => drawHome({ overview: { ...overview, ...more }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true }).text;
   expect(drawn()).not.toMatch(/trouble|nearly full/);
   overview.children[0]!.laptops[0]!.picturesFailing = true;
   const text = drawn();
@@ -326,7 +335,7 @@ test('a picture is called kept inside the stretch only, both ends in', () => {
 });
 test('a parent is told when to look again, and that something is locked away, whichever day is on show', () => {
   const { overview } = pretendHousehold();
-  const text = drawHome({ overview: { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1, addresses: ['https://pictures.example/a'] }], notPictured: [{ childId: 'juniper', address: 'https://pictures.example/a' }] }, fetched: Date.now(), date: null, days: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() }).text;
+  const text = drawHome({ overview: { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1, addresses: ['https://pictures.example/a'] }], notPictured: [{ childId: 'juniper', address: 'https://pictures.example/a' }] }, fetched: Date.now(), date: null, days: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true }).text;
   expect(text).toContain("1 picture from Juniper's laptop, locked away by Sam on Monday 21 December. The address: pictures.example/a. If nobody has rung the police");
   expect(text).toContain('No pictures of pictures.example/a are being kept for Juniper');
   expect(text).toContain("Juniper's kept pictures: look again by Wednesday 23 December");
@@ -348,4 +357,115 @@ test('a laptop says which Chrome it runs, once it has told us', () => {
   const drawn = (more: object): string => laptopLine({ ...overview.children[0]!.laptops[0]!, chrome: undefined, ...more }, overview.newestVersion, now, timeZone).text;
   expect(drawn({ chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' } })).toContain('<dt>Chrome</dt><dd>160, first seen Yesterday at 07:41</dd>');
   expect(drawn({})).not.toContain('<dt>Chrome</dt>');
+});
+
+/** What is said of Juniper's marked stretch, on both pages and in the sheet, with nothing drawn by a browser. */
+function saidOf(home: ReturnType<typeof controlled>): { parent: string; child: string; sheet: string } {
+  const kid = home.kids['juniper']!;
+  const notes = DayNotes.parse({ localDate: today, claims: kid.claims, answers: kid.answers, corrections: kid.corrections, suggestions: kid.suggestions, counted: home.counted('juniper'),
+    messages: [], marks: [], flags: [], toLookAt: [], notShown: [], reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words: { marked: [], topics: [] } });
+  const span = { deviceId: 'juniper-laptop', from: `${today}T16:08:00Z`, to: `${today}T16:16:00Z` };
+  const host = { child: () => ({ name: 'Juniper', control: home.control('juniper') }), me: () => 'Alex', now: () => moment, timeZone: () => timeZone } as unknown as Host;
+  const sheet = sessionSheet(host, { childId: 'juniper', deviceId: span.deviceId, from: Date.parse(span.from), to: Date.parse(span.to), day: () => null, notes: () => notes, look: () => undefined });
+  return { parent: drawTold(notes, span, 'Juniper', timeZone, false).text, child: drawTold(notes, span, 'You', timeZone, false).text, sheet: sheet.body().text };
+}
+test('what a computer makes of a stretch is on neither page, and what was said and counted still is', () => {
+  const home = controlled();
+  expect(home.kids['juniper']!.suggestions.map((s) => s.says)).toEqual(['school']);
+  const said = saidOf(home);
+  for (const text of Object.values(said)) {
+    expect(text).not.toMatch(/may be|may have|guess|cannot tell|match "volcano"/i);
+    expect(text).toContain('volcano poster');
+    expect(text).toContain('Counted: ');
+  }
+});
+
+/** A Tuesday at home: 60 of fun, 45 free, fun shuts at 19:00. `used` is what home would answer at that moment. */
+function tuesday(clock: string, played: Part[] = parts, day = '2026-12-08') {
+  const { day: { laptops }, notes: known } = evening(played);
+  const rules: Rules = { ...usesFun, childId: 'juniper', version: 1, startsOn: '2026-12-01', savedBy: 'Alex', savedAt: '2026-12-01T17:00:00Z',
+    days: { ...usesFun.days, school: { ...usesFun.days.school, funMinutes: 60 } }, nights: { ...usesFun.nights, beforeSchool: { ...usesFun.nights.beforeSchool, funCloses: '19:00' } } };
+  const notes = DayNotes.parse({ localDate: '2026-12-08', claims: [], ...known, corrections: [], suggestions: [], messages: [], marks: [], flags: [], toLookAt: [], notShown: [],
+    reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words: { marked: [], topics: [] } });
+  const held = (): Held => ({ day, rules: [rules], orders: [], used: dayUsed(day, notes.counted, rules, notes) });
+  const view = { ...pretendHousehold().days.juniper!, localDate: '2026-12-08', today: day, timeZone, laptops } as DayView;
+  const gives = () => givesOf({ day: view, notes, held: held(), by: 'Alex', at: `${day}T${clock}:00Z` });
+  return { view, notes, rules, held, gives, page: () => (drawGives(gives(), { day: view, owner: 'juniper', today: day }) || html``).text };
+}
+const buttons = (page: string): string[] => [...page.matchAll(/<button[^>]*data-do="give-back"[^>]*>(.*?)<\/button>/gs)].map(([, words]) => words!);
+const given = (from: string, to: string, by: string, says: Answer['says'] = 'school', time = '17:35'): Answer =>
+  ({ id: by + from + time, childId: 'juniper', deviceId: 'a', from: `2026-12-08T${from}:00Z`, to: `2026-12-08T${to}:00Z`, says, by, at: `2026-12-08T${time}:00Z` });
+
+test('under the day, each stretch has the time, a picture, and one button that says what it gives and until when', () => {
+  const { page, notes } = tuesday('17:15');
+  expect(buttons(page())).toEqual(['Give 20 back, fun until 18:05', 'Give 20 back, fun until 18:05', 'Give 10 back, fun until 17:55']);
+  expect(page()).toContain('15:45 to 16:30, 45 min');
+  expect(page().match(/data-do="open"/g)).toHaveLength(3);
+  notes.answers.push(given('16:40', '17:00', 'Alex', 'school', '17:14'));
+  const after = page();
+  expect(buttons(after)).toEqual(['Give 10 back, fun until 18:15']);
+  expect(after).toContain('Alex gave this back.');
+  expect(after).toContain('Nothing left to give back.');
+  for (const site of ['doodle.example', 'tableracers.example', 'games.example']) expect(after).toContain(site); // Sam still sees every row
+});
+test('nothing about a stretch is called school, own interest or play, on the page or in the sheet', () => {
+  const evening = tuesday('17:15');
+  evening.notes.answers.push(given('15:45', '16:30', 'Alex', 'own-interest'), given('15:45', '16:30', 'Sam', 'not-sure'), given('16:40', '17:00', 'Sam'));
+  const span = { deviceId: 'a', from: '2026-12-08T15:45:00Z', to: '2026-12-08T17:15:00Z' };
+  const host = { child: () => ({ name: 'Juniper', control: { ...evening.held(), orders: [] } }), me: () => 'Alex', now: () => '2026-12-08T17:15:00Z', timeZone: () => timeZone } as unknown as Host;
+  const sheet = sessionSheet(host, { childId: 'juniper', deviceId: 'a', from: Date.parse(span.from), to: Date.parse(span.to), day: () => evening.view, notes: () => evening.notes, look: () => undefined });
+  const all = [evening.page(), drawTold(evening.notes, span, 'Juniper', timeZone, false, [], true).text, sheet.title() + sheet.body().text + sheet.foot!().text + sheet.main()!.words];
+  for (const text of all) expect(text.replace(/[a-z-]+="[^"]*"/g, '')).not.toMatch(/\bschool|own interest|\bplay|not sure|homework/i);
+  expect(all[1]).toContain('Sam gave part of this back.');
+  expect(all[2]).toContain('data-tap="part"');
+});
+test('late, the button says so first', () => {
+  expect(buttons(tuesday('18:50').page())[0]).toBe('Give 20 back, for tomorrow'); // 30 of fun are left, and ten minutes of evening
+  const played: Part[] = [...parts, [game, '17:15', 30, 'fun']];
+  expect(buttons(tuesday('18:20', played).page())[0]).toBe('Give 20 back, fun until 18:40');
+  expect(buttons(tuesday('18:50', played).page())[0]).toBe('Give 20 back: 10 today, 10 tomorrow');
+  expect(buttons(tuesday('18:50', played, '2026-12-09').page())[0]).toMatch(/^Give 20 back/);
+});
+test('minutes after a press are said as that, and cost nothing', () => {
+  const page = tuesday('19:30', [[races, '19:00', 23, 'school', 'press']]).page();
+  expect(page).toContain('Carried on after fun ended, 23 min.');
+  expect(buttons(page)).toEqual([]);
+});
+test('counted time with no picture is one row, and gives back all of it at once', () => {
+  const evening = tuesday('17:15');
+  evening.view.laptops = [];
+  expect(evening.page()).toContain('Other counted time, no picture');
+  expect(buttons(evening.page())).toEqual(['Give 30 back, fun until 18:15']);
+  expect(evening.gives()[0]!.spans.map((s) => s.from.slice(11, 16))).toEqual(['15:45', '16:40', '17:05']);
+  expect(evening.page()).not.toContain('data-do="open"');
+});
+test('a day from before the parents chose is drawn as it was', () => {
+  const evening = tuesday('17:15');
+  evening.rules.unlistedAfter = undefined;
+  expect(clockOn(evening.notes, evening.held())).toBe(false);
+  // What was in force that day, and not what is now.
+  evening.rules.unlistedAfter = 'uses-fun';
+  evening.rules.startsOn = '2026-12-09';
+  expect(clockOn(evening.notes, evening.held())).toBe(false);
+  expect(clockOn({ ...evening.notes, unlistedAfter: 'uses-fun' }, evening.held())).toBe(true);
+});
+
+test('a site on no list has two buttons, once, and neither says what the time was', () => {
+  const evening = tuesday('17:15', [...parts, [doodle, '17:15', 5, 'trust']]);
+  const has = (page: string, what: string): string[] => [...page.matchAll(new RegExp(`data-do="${what}"[^>]*data-site="([^"]*)"`, 'g'))].map(([, site]) => site!);
+  const page = evening.page();
+  expect(page).toContain('Fun from now, today');
+  expect(page).toContain('Put on a list');
+  expect([has(page, 'fun-from-now'), has(page, 'put-on-list')]).toEqual([['doodle.example', 'tableracers.example'], ['doodle.example', 'tableracers.example']]); // the game is listed
+  evening.rules.sites = [...evening.rules.sites, { domain: 'doodle.example', path: null, kind: 'either' }];
+  expect(has(evening.page(), 'put-on-list')).toEqual(['tableracers.example']);
+});
+test('a site made fun for today reads as that, on both pages', () => {
+  const at = '2026-12-22T16:42:00Z';
+  const what = { kind: 'open-site' as const, site: { domain: 'doodle.example', path: null }, as: 'just-play' as const, from: at };
+  expect(orderWords({ id: 'o', by: 'Alex', at, what: { ...what, to: '2026-12-23T04:00:00Z' } }, timeZone, at)).toBe('doodle.example uses fun time until the end of today');
+});
+test('the child reads which parents looked at a day, and nothing of who did not', () => {
+  expect([lookedLine({ lookedBy: ['Alex'] }), lookedLine({ lookedBy: ['Alex', 'Sam'] })]).toEqual(['Alex looked at this day.', 'Alex and Sam looked at this day.']);
+  expect([lookedLine({ lookedBy: [] }), lookedLine({})]).toEqual([null, null]);
 });

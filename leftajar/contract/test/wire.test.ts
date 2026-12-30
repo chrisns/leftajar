@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import * as z from 'zod';
-import { isNewer, limits, routes, type RouteName } from '../src/index.ts';
+import { isNewer, limits, limitsKnown, newLimits, notKnown, routes, type RouteName, type Rules } from '../src/index.ts';
 import { everyShape } from './every-shape.ts';
 
 /**
@@ -74,5 +74,35 @@ test.each(versions)('$file: that version can read every reply today\'s server ma
       const read = asRead.safeParse(fromTheFuture(sent));
       if (!read.success) throw new Error(`${version} cannot read this ${name} reply: ${JSON.stringify(read.error.issues)}\n${JSON.stringify(sent).slice(0, 2000)}`);
     }
+  }
+});
+
+/**
+ * What that version reads without a word lost. A field it has never heard of is dropped in silence, and then a parent believes in a limit
+ * that nobody keeps. Home may only send such rules to a laptop that says it knows the new limit: see src/new-limits.ts.
+ */
+const readsRules = versions.filter(({ wire }) => 'myRules' in wire.serverReplies);
+test.each(readsRules)('$file: rules it would not keep in full are held back from it', async ({ file, wire }) => {
+  const { replies } = await import(`./wire/${file.replace('.json', '')}.schemas.ts`) as { replies: Record<string, z.ZodType> };
+  const { knows } = wire.laptopSends['checkIn'] as { knows?: string[] };
+  for (const reply of everyShape(known('myRules').output) as { rules: Rules[] }[]) for (const rules of reply.rules) {
+    const sent: unknown = JSON.parse(JSON.stringify(rules));
+    const read = replies['myRules']!.safeParse({ rules: [sent] });
+    const whole = read.success && JSON.stringify(inOrder((read.data as { rules: unknown[] }).rules[0])) === JSON.stringify(inOrder(sent));
+    if (!whole && notKnown(rules, knows).length === 0) throw new Error(`${file.replace('.json', '')} would not keep all of these rules, and nothing in src/new-limits.ts says so. Add the new limit there.\n${JSON.stringify(sent).slice(0, 2000)}`);
+  }
+});
+const inOrder = (value: unknown): unknown => (Array.isArray(value) ? value.map(inOrder)
+  : value !== null && typeof value === 'object' ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, inOrder(v)])) : value);
+
+test('this version says that it knows every new limit, and the newest sample says the same', () => {
+  expect(new Set(limitsKnown()).size).toBe(newLimits.length);
+  expect((versions.at(-1)!.wire.laptopSends['checkIn'] as { knows?: string[] }).knows).toEqual(limitsKnown());
+});
+
+test('no laptop call can say whose it is, and no parent call can say who pressed', () => {
+  const keys = (name: string): string[] => Object.keys((known(name).input as unknown as { shape?: object }).shape ?? {});
+  for (const [name, { caller }] of Object.entries(routes)) {
+    expect({ name, bad: keys(name).filter((k) => (caller === 'laptop' ? ['childId', 'deviceId', 'by'] : ['by']).includes(k)) }).toEqual({ name, bad: [] });
   }
 });

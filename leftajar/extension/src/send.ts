@@ -1,5 +1,6 @@
-import { ApiError, createClient, routes, type Call, type Gap } from '@leftajar/contract';
+import { ApiError, createClient, routes, usualHelpLine, type Call, type Gap } from '@leftajar/contract';
 import { connection } from './address.ts';
+import { inMessages } from '@leftajar/find/copy';
 import type { Shelf } from './shelf.ts';
 import { within } from './small.ts';
 import { remember, type State } from './state.ts';
@@ -18,13 +19,13 @@ export const blindAfter = 30;
 export const failing = ({ data, stuck }: State): boolean => stuck || data.failedInARow >= failingAfter || data.blindMinutes >= blindAfter;
 
 /** null when not joined. */
-async function caller({ state, fetch }: Link): Promise<{ call: Call; deviceId: string } | null> {
+export async function caller({ state, fetch }: Link): Promise<{ call: Call; deviceId: string } | null> {
   const to = await connection(state.data);
   if (to) await state.change((d) => { d.lastOrigin = to.origin; });
   return to && state.data.joined ? { call: createClient({ ...to, fetch }), deviceId: state.data.joined.deviceId } : null;
 }
 /** Notes whether the server still knows us, whichever call finds out. */
-async function noting<T>({ state }: Link, job: Promise<T>): Promise<T> {
+export async function noting<T>({ state }: Link, job: Promise<T>): Promise<T> {
   try {
     const answer = await job;
     await state.change((d) => { d.refused = false; });
@@ -54,7 +55,7 @@ export async function heartbeat(link: Link): Promise<string | null> {
   const began = now();
   const reply = await noting(link, to.call('heartbeat', {
     sentAt: stamp(began), version: chrome.runtime.getManifest().version, waiting, picturesFailing: failing(state),
-    chrome: /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1],
+    watchesCalls: true, chrome: /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1],
   }, AbortSignal.timeout(20_000)));
   const offset = clockOffset(reply.serverTime, began, now());
   if (offset === null) throw new DOMException('Home answered, but too long ago', 'TimeoutError'); // as if it had not. The next minute asks again
@@ -64,6 +65,9 @@ export async function heartbeat(link: Link): Promise<string | null> {
     Object.assign(d, { homeOffsetMs: d.clockOffsetMs, jumps: [], doubts: [] });
     d.keptDays = reply.keptDays;
     if (reply.timeZone) d.timeZone = reply.timeZone;
+    if (reply.callRules !== undefined) d.callRules = reply.callRules;
+    d.copyMessages = reply.copyMessages ?? null;
+    d.helpLine = reply.helpLine ?? usualHelpLine;
   });
   await answered(true);
   await remember({ heardHome: true }).catch(() => undefined);
@@ -96,11 +100,12 @@ export async function sendWaiting(link: Link): Promise<void> {
       trouble = { error };
     }
     await sendMinutes(link, to, stopAt, neverWas);
+    await sendWords(link, to, stopAt);
     if (trouble) throw trouble.error;
   } finally { clearInterval(awake); }
 }
 /** Nothing else would get through now either: no connection, too much for home today, or home does not know us. */
-const homeIsOut = (error: unknown): boolean => error instanceof TypeError || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'));
+export const homeIsOut = (error: unknown): boolean => error instanceof TypeError || (error instanceof ApiError && (error.code === 'unauthorised' || error.code === 'too-many'));
 
 async function sendMinutes(link: Link, to: { call: Call; deviceId: string }, stopAt: number, neverWas: (time: string) => boolean): Promise<void> {
   const { shelf, now, problem } = link;
@@ -133,6 +138,35 @@ async function sendMinutes(link: Link, to: { call: Call; deviceId: string }, sto
       // From a time that has not come yet, because this laptop's clock was wrong. The server will take it when it has.
       const early = error instanceof ApiError && error.code === 'conflict';
       if (misses === 2) { if (early) return; throw error; }
+    }
+  }
+}
+
+/** Last of all, so that nothing here can hold up a picture. A page that never arrives is shown to the parent as not read. */
+async function sendWords(link: Link, to: { call: Call; deviceId: string }, stopAt: number): Promise<void> {
+  const { state, shelf, now, problem } = link;
+  let misses = 0;
+  let most = 8;
+  while (now() < stopAt) {
+    const [next] = inMessages(await shelf.nextWords(to.deviceId, most));
+    if (!next) return;
+    // Turned off since they were copied. They do not leave this laptop.
+    if (state.data.copyMessages !== true) { await shelf.removeWords(next); continue; }
+    try {
+      // One from an older version may be of no use to this one. The server would say the same.
+      if (!routes.sendPageWords.input.safeParse({ pages: next }).success) throw new ApiError('bad-request', 'Not of use');
+      await noting(link, to.call('sendPageWords', { pages: next }, AbortSignal.timeout(60_000)));
+      await shelf.removeWords(next);
+    } catch (error) {
+      const code = error instanceof ApiError ? error.code : null;
+      if (code === 'bad-request' && next.length > 1) { most = 1; continue; } // singly, to drop only the bad one
+      if (code === 'bad-request') problem('The words of a page could not be sent, so they were dropped.');
+      // 'not-found' is a server older than this. It has nowhere to put them, and never will for these pictures.
+      if (code === 'bad-request' || code === 'not-found') { await shelf.removeWords(next); continue; }
+      if (code !== 'internal') throw error;
+      await shelf.putWordsBack(next);
+      misses += 1;
+      if (misses === 2) throw error;
     }
   }
 }

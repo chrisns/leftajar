@@ -8,7 +8,6 @@ h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
 p { margin: .3rem 0; }
 a { color: var(--leaf); }
 .soft { color: var(--soft); }
-.help { max-width: 60rem; margin: 0 auto; padding: .8rem 1rem 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; margin: .8rem 0; }
 .card h2 { margin-top: 0; }
 .card ul { margin: .3rem 0; padding-left: 1.2rem; }
@@ -16,5 +15,11 @@ label { display: block; margin: .8rem 0; font-weight: 600; }
 input { display: block; width: 100%; max-width: 26rem; margin-top: .2rem; padding: .55rem .7rem; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--soft); border-radius: 8px; }
 button { font: inherit; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; cursor: pointer; }
 button.main { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
+::placeholder { color: var(--soft); opacity: 1; }
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 [role="status"] { min-height: 1.5em; font-weight: 600; }
+.film video { display: block; width: 100%; max-height: 78vh; background: #000; border-radius: 8px; }
+.film video[hidden], .film input[hidden] { display: none; }
+.films { list-style: none; padding: 0; }
+.films li { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 8px 0; }
+.film iframe { display: block; border: 0; width: 100%; height: min(78vh, 56vw); background: #000; border-radius: 8px; }

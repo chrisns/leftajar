@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { CallRules, CallView, TellView } from './calls.ts';
 import { Minute, ShownGap } from './laptop.ts';
 import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
 import { Version } from './version.ts';
@@ -27,6 +28,13 @@ export const DayView = z.object({
   kept: z.array(Kept).optional(),
   /** Some pictures are locked away. Nothing else about them, not even how many. Left out by an older server. */
   putAway: z.boolean().optional(),
+  /** That day's calls, and each time the child said that one upset them. All left out by an older server. */
+  calls: z.array(CallView).optional(), tells: z.array(TellView).optional(),
+  callRules: CallRules.nullable().optional(),
+  /** Have the parents turned messages on for this child? Left out by a server that cannot say. */
+  copyMessages: z.boolean().optional(),
+  /** What the child's pages say about somebody else to talk to: help-line.ts. Left out by an older server. */
+  helpLine: ShortText.optional(),
 });
 export type DayView = z.infer<typeof DayView>;
 
@@ -41,6 +49,8 @@ export const LaptopView = z.object({
   waiting: Count, picturesFailing: z.boolean(),
   /** Left out until the laptop has said. */
   chrome: z.object({ version: z.string(), firstSeen: Instant }).optional(),
+  /** False for a version that cannot tell of calls or limit them. Left out by an older server. */
+  watchesCalls: z.boolean().optional(),
 });
 export type LaptopView = z.infer<typeof LaptopView>;
 
@@ -48,10 +58,15 @@ export const Overview = z.object({
   serverTime: Instant,
   /** The newest that any child's laptops are offered. Only for a page or a server from before each child had their own. */
   newestVersion: Version.nullable(),
+  /** The parent who is signed in here. Missing from an older server, which does not say. */
+  you: ShortText.optional(),
   children: z.array(z.object({
     childId: Id, name: ShortText, laptops: z.array(LaptopView),
     /** What this child's laptops are offered, null for nothing. Left out by an older server. */
     newestVersion: Version.nullable().optional(),
+    /** Only what no parent has said they have seen. Left out by an older server. */
+    calls: z.array(CallView).optional(), tells: z.array(TellView).optional(),
+    callRules: CallRules.nullable().optional(),
   })),
   /**
    * Once for each press of "Lock this away". Never the title, nor when it was on screen. Left out by an older server.

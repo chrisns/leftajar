@@ -1,0 +1,11 @@
+{
+  "name": "@leftajar/rules",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@leftajar/contract": "0.0.0"
+  }
+}

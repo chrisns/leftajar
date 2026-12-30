@@ -1,11 +1,16 @@
-// Usage: node scripts/known-page.ts     About two minutes. Is a picture really of what was on the screen, now, and can it be read?
+// Usage: node scripts/known-page.ts --part name     black, old or again, each in a browser of its own. About a minute each.
+// Is a picture really of what was on the screen, now, and can it be read?
 // The server takes any JPEG, so a black or stale one would pass every other check. Two are planted here and must be caught.
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
+import { parseArgs } from 'node:util';
 import { buildExtension } from './build.ts';
 import { join, minuteNow, openBrowser, pause, readCard, Receiver, until, worker, type Reading } from './rig.ts';
 
+const { part } = parseArgs({ options: { part: { type: 'string' } } }).values;
+const names = ['black', 'old', 'again'];
+if (part === undefined || !names.includes(part)) throw new Error('--part is one of: ' + names.join(', '));
 const here = mkdtempSync(path(tmpdir(), 'leftajar-known-'));
 const receiver = new Receiver();
 const { server } = receiver;
@@ -68,23 +73,29 @@ try {
     await pause(11_000);
   };
 
-  let full = '';
-  await check('a picture shows what was on the page, at its own time, small print and all', async () => {
-    const reading = await good();
-    ({ full } = reading);
+  /** The fault is planted, and what comes is wrong in the way it should be. */
+  const caught = (what: string, old: string | null, reason: string): Promise<void> => check(what + ' is caught, for its own reason', async () => {
+    await plant(old);
+    const reading = await next();
+    if (!(await (await worker(context)).evaluate(() => (globalThis as unknown as { planted?: number }).planted))) throw new Error('It was never planted');
+    if (!reading.faults.some((fault) => fault.startsWith(reason))) throw new Error('Not caught: ' + said(reading));
     return said(reading);
   });
-  for (const [what, old, reason] of [['a black picture', null, 'corners wrong'], ['the last picture sent again', full, 'old: ']] as const) {
-    await check(what + ' is caught, for its own reason', async () => {
-      await plant(old);
-      const reading = await next();
-      if (!(await (await worker(context)).evaluate(() => (globalThis as unknown as { planted?: number }).planted))) throw new Error('It was never planted');
-      if (!reading.faults.some((fault) => fault.startsWith(reason))) throw new Error('Not caught: ' + said(reading));
+  if (part === 'black') await caught('a black picture', null, 'corners wrong');
+  if (part === 'old') {
+    let full = '';
+    await check('a picture shows what was on the page, at its own time, small print and all', async () => {
+      const reading = await good();
+      ({ full } = reading);
       return said(reading);
     });
-    await restart();
+    await caught('the last picture sent again', full, 'old: ');
   }
-  await check('and after a restart it is right again', async () => said(await good()));
+  if (part === 'again') {
+    await plant(null);
+    await restart();
+    await check('and after a restart it is right again', async () => said(await good()));
+  }
 } finally {
   await context.close();
   await receiver.stop();

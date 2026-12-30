@@ -1,18 +1,20 @@
 # Leftajar
 
-Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, on its own server at home. Version 0.1 only shows: time limits and blocking come later, as updates.
+Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, inside its own Home Assistant. From 0.2 it also counts fun time and shuts fun when it is used up. Homework is never limited unless a parent sets a time, and help sites never are. Until a parent saves limits, nothing is counted or shut.
 
 ## The parts
 
 | Directory | What it is |
 |---|---|
 | `contract/` | What the others say to each other, checked when it runs, and which pages are never pictured. |
+| `rules/` | Is this page open, what does a second cost, when must it stop. Pure |
 | `extension/` | The Chrome extension, installed by policy. Takes pictures, queues them, shows the child their day |
 | `server/` | Two Node programs. The private one joins laptops, keeps pictures and serves the parent page. The public one serves updates and nothing else |
 | `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
+| `find/` | Copies the comments shown in a Google document, lists and searches them. Off for each child until a parent turns it on |
 | `release/` | Builds and signs a new version of the extension |
 | `proof/` | Runs all of it together |
-| `deploy/` | The server on Kubernetes |
+| `home-assistant/` | Runs the server inside Home Assistant, with its times, controls and pictures as Home Assistant's own |
 
 To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../docs/FIRST-CHROMEBOOK.md`.
 
@@ -36,6 +38,17 @@ To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../
  laptop ------myDay-------------> server     the same day, own child only
  both --------GET picture-------> server     full or small
 ```
+
+**Limits** travel in calls of their own (`contract/src/routes.ts`), so no fault in them stops a picture or an update:
+
+```
+ parent page --saveRules, press, answerAsk, answer--> server
+ laptop ------checkIn (held open), myRules----------> server     orders, rules, time used, answers
+ laptop ------sendCounted, sendClaims, ask----------> server
+ both --------notes, myNotes------------------------> server     what was said and counted that day
+```
+
+The laptop decides by itself from what it holds. If the server or our own code fails, homework and help stay open and fun shuts by its deadline.
 
 **A minute** holds every window on show, each with its position and a picture or not. At most eight are pictured: the one in use, and then the others take turns. It arrives whole or not at all. With nothing pictured it is a **gap**.
 
@@ -81,13 +94,14 @@ npm run check                     # types, then tests
 npm run typecheck -- extension    # one package
 npx vitest run server             # one package
 npm run browser                   # the parts that only exist in a real browser, about seven minutes
-npm run prove                     # all of it, on a computer left alone and unlocked, about ten minutes
+npm run browser -- --only quick   # those that need no real minutes, about three minutes
+npm run prove                     # all of it, on a computer left alone and unlocked, about eight minutes
 node proof/scripts/prove.ts       # only the parts together, about ten minutes
 ```
 
 `npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. The parts run side by side (`--together`), so it takes as long as the slowest. `npm run release`, in `release/`, runs all of it first. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
 
-GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `node proof/scripts/all.ts --list` names the parts, and a part that no job runs fails the first job. `prove.ts` refuses to start after 23:40 London time, so a run that late fails and is run again after midnight.
+GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `proof/scripts/known.ts` names the parts, and says which need real minutes to pass. Each GitHub job runs a share of one kind (`--only quick --share 2/3`), and every job fails if a kind or a share has none. All but the real minutes take about a minute. **Those decide how long it takes, about six minutes:** a computer that goes to sleep, a home that is away for three minutes and Chrome's own timer cannot be hurried. They pass at any hour: the pretend family lives where it is noon (`extension/test/noon.ts`).
 
 In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
 
@@ -99,6 +113,7 @@ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port 
 
 ## Not settled
 
-- Parents and children live in the household file, which has no page.
-- The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
+- Parents and children live in the household, which is changed as JSON in Home Assistant.
+- The record of who looked at what, and when, can only be read with `admin.mjs`. The child's own page says which parents have looked at a day, by name, and no more.
+- "Not looked at yet" on a strip goes once any parent opens a picture in it. Home keeps only which pictures have been opened, never by whom or when, and deletes that with the picture. The child's own notes carry it too, as they carry all that the parents' do.
 - The lists in `contract/src/private.ts` need a parent to open and check each site.

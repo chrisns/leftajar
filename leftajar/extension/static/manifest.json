@@ -7,7 +7,14 @@
   "action": { "default_title": "Leftajar is starting. If this stays, tell a grown-up. It is not your fault.", "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" } },
   "options_ui": { "page": "setup.html", "open_in_tab": true },
   "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
-  "permissions": ["alarms", "idle", "scripting", "storage", "system.display", "tabs", "unlimitedStorage", "webNavigation"],
+  "permissions": ["alarms", "declarativeNetRequest", "idle", "scripting", "storage", "system.display", "tabs", "unlimitedStorage", "webNavigation"],
   "host_permissions": ["<all_urls>"],
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["page.js"], "run_at": "document_start" }],
+  "web_accessible_resources": [{ "resources": ["not-open.html"], "matches": ["http://*/*", "https://*/*"] }],
+  "sandbox": { "pages": ["vlc.html"] },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; frame-src 'self'", "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob:; style-src 'unsafe-inline'" },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" },
+  "file_handlers": [{"action": "/film.html", "name": "Leftajar films", "accept": {"video/mp4": [".mp4", ".m4v"], "video/x-matroska": [".mkv"], "video/webm": [".webm"], "video/quicktime": [".mov"], "video/x-msvideo": [".avi"]}}],
   "storage": { "managed_schema": "managed-schema.json" }
 }

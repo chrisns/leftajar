@@ -4,9 +4,10 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { Version } from '@leftajar/contract';
+import { helpSites, Version } from '@leftajar/contract';
 import { build } from 'esbuild';
 import { icon } from './icons.ts';
+import { putVlc } from './vlc.ts';
 
 const here = new URL('..', import.meta.url).pathname;
 export type Options = {
@@ -26,15 +27,21 @@ export async function buildExtension({ out, updateUrl, version: asked }: Options
   mkdirSync(join(out, 'icons'), { recursive: true });
   cpSync(join(here, 'static'), out, { recursive: true });
   cpSync(fileURLToPath(import.meta.resolve('@leftajar/parent/style.css')), join(out, 'day.css'));
-  const { minimum_chrome_version: minimumChrome, ...rest } = JSON.parse(readFileSync(join(here, 'static/manifest.json'), 'utf8')) as { minimum_chrome_version: string };
-  const manifest = { ...rest, version, minimum_chrome_version: minimumChrome, ...(updateUrl === null ? {} : { update_url: new URL(updateUrl).href }) };
+  const { minimum_chrome_version: minimumChrome, content_scripts: scripts, ...rest } = JSON.parse(readFileSync(join(here, 'static/manifest.json'), 'utf8')) as { minimum_chrome_version: string; content_scripts: object[] };
+  // A help page never carries a script of ours, not even an idle one.
+  const content_scripts = scripts.map((s) => ({ ...s, exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }));
+  const manifest = { ...rest, content_scripts, version, minimum_chrome_version: minimumChrome, ...(updateUrl === null ? {} : { update_url: new URL(updateUrl).href }) };
   writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
   for (const size of [16, 32]) writeFileSync(join(out, `icons/off-${size}.png`), icon(size, 'off'));
   for (const size of [16, 32, 48, 128]) writeFileSync(join(out, `icons/on-${size}.png`), icon(size, 'on'));
   await build({
-    absWorkingDir: here, entryPoints: { worker: 'src/index.ts', setup: 'src/setup.ts', day: 'src/day.ts' },
+    absWorkingDir: here, entryPoints: {
+      worker: 'src/index.ts', setup: 'src/setup.ts', day: 'src/day.ts', 'no-calls': 'src/no-calls.ts', film: 'src/film.ts',
+      page: 'src/enforce/page/main.ts', mark: 'src/enforce/page/mark.ts', whole: 'src/enforce/page/whole.ts', 'our-page': 'src/enforce/our-page.ts',
+    },
     outdir: out, bundle: true, format: 'iife', platform: 'browser', target: 'chrome' + minimumChrome, charset: 'utf8', legalComments: 'none', logLevel: 'warning',
   });
+  await putVlc(out);
   return { directory: out, version, minimumChrome };
 }
 

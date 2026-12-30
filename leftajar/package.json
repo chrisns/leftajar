@@ -8,25 +8,29 @@
   },
   "workspaces": [
     "contract",
+    "rules",
     "extension",
     "server",
     "parent",
     "release",
-    "proof"
+    "proof",
+    "home-assistant",
+    "find"
   ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "node scripts/typecheck.mjs",
     "check": "npm run typecheck && npm test",
-    "browser": "node proof/scripts/all.ts --together \"extension/scripts/browser.ts --part clock\" \"extension/scripts/browser.ts --part pages\" \"extension/scripts/browser.ts --part hiding\" \"extension/scripts/browser.ts --part offline\" \"extension/scripts/browser.ts --part boxes\" extension/scripts/known-page.ts parent/test/browser.ts parent/test/with-server.ts",
+    "browser": "node proof/scripts/all.ts --together --only quick,real",
+    "evening": "node proof/scripts/evening.ts",
     "whole": "node proof/scripts/all.ts --together",
     "prove": "npm run check && npm run whole"
   },
   "devDependencies": {
     "@types/chrome": "0.3.10",
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "esbuild": "0.28.2",
-    "playwright": "1.62.1",
+    "playwright": "1.66.1",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   }

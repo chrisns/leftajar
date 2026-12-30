@@ -166,6 +166,9 @@ dialog { color: var(--ink); border: 0; }
 
 /* The child's own page */
 .mine main { max-width: 900px; }
+.tell { background: var(--card); border-radius: 12px; padding: 10px 14px; display: grid; gap: 8px; justify-items: start; }
+.call-rules { margin: 10px 0; display: grid; gap: 6px; justify-items: start; } .call-rules ul, .checking ul { padding-left: 1.2rem; }
+.care fieldset { border: 0; padding: 0; display: grid; gap: 8px; } .care fieldset:not(:has(option[value=between]:checked)) label:has([type=time]) { display: none; } .care select { font: inherit; min-height: 44px; padding: 8px; border-radius: 10px; background: var(--card); color: inherit; } .care legend { font-weight: 700; margin-bottom: 4px; } .care label.tick { display: flex; gap: 10px; align-items: center; font-weight: 400; } .care label.tick input { width: 22px; height: 22px; }
 .hello { display: grid; gap: 6px; padding: 8px 2px 12px; }
 .hello h1 { font-size: 1.625rem; }
 .hello p { max-width: 44rem; }
@@ -189,3 +192,116 @@ dialog { color: var(--ink); border: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { .shot img { transition: opacity .15s; } }
 .hint { margin-top: 4px; }
+
+
+/* Time, asking and saying. */
+:root { --ask: light-dark(#fdf0cf, #40351a); }
+.big { font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.small { font-weight: 600; margin-bottom: 4px; }
+.soft { font-size: .875rem; color: var(--soft); }
+.secret { overflow-wrap: anywhere; user-select: all; }
+.time { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; font-size: .875rem; color: var(--soft); }
+.time .big, .time .small { color: var(--ink); }
+.buttons { display: grid; gap: 8px; margin-top: 10px; }
+.buttons button { min-height: 48px; color: var(--ink); }
+.buttons button.main { color: var(--on-main); }
+.give { display: flex; gap: 2px; }
+.give button:first-child { flex: 1; border-radius: 12px 4px 4px 12px; padding-inline: 6px; }
+.give button:last-child { border-radius: 4px 12px 12px 4px; padding-inline: 0; }
+.time .alarm { color: var(--ink); }
+.orders { list-style: none; padding: 0; margin-top: 10px; font-size: .8125rem; color: var(--soft); }
+.orders li { border-top: 1px solid var(--line); padding: 6px 0; }
+.orders b { color: var(--ink); }
+.changed { background: var(--card); border-radius: 16px; padding: 12px; margin-top: 10px; font-size: .875rem; color: var(--soft); }
+.changed h2 { font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+.changed ul { list-style: none; padding: 0; }
+.changed li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.changed li > div { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+.changed b, .changed button, .where.not-yet { color: var(--ink); }
+.where.not-yet { font-weight: 600; }
+.time .unheard { color: var(--ink); font-weight: 600; }
+
+.asks { display: grid; gap: 10px; margin-bottom: 10px; }
+.asking { background: var(--ask); border-radius: 16px; padding: 12px 14px; }
+.asking .quote { margin-top: 2px; }
+.asking .buttons { display: flex; flex-wrap: wrap; }
+.asking .buttons .main { flex: 1 1 8rem; } .asking .buttons button { flex: 1 1 4.5rem; }
+.asking button:not(.main) { background: none; box-shadow: inset 0 0 0 1px var(--edge); }
+
+.told-under { border-top: 1px solid var(--line); padding: 8px 12px; font-size: .875rem; color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.told-under > div { flex: 1 1 11rem; min-width: 0; }
+.told-under button { flex: none; color: var(--ink); }
+.rules { margin-top: 28px; display: grid; gap: 12px; }
+.rules > h2 { font-size: 1.25rem; }
+.rules > div { background: var(--card); border-radius: 14px; padding: 12px; display: grid; gap: 6px; justify-items: start; font-size: .9375rem; }
+.rules h3 { font-size: 1rem; }
+
+/* A question from the foot of the phone */
+.sheet { margin: auto auto 0; width: min(560px, 100vw); max-width: none; max-height: 92dvh; padding: 0; background: var(--card); border-radius: 20px 20px 0 0; overflow: hidden; }
+.sheet::backdrop { background: #000a; }
+.sheet[open] { display: grid; }
+.sheet form { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; max-height: 92dvh; }
+.sheet header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 10px 6px 18px; }
+.sheet h2 { font-size: 1.25rem; outline: none; }
+.sheet header button { background: none; }
+.sheet h3 { font-size: 1rem; margin-bottom: 6px; }
+.inside { border: 0; padding: 6px 18px 18px; min-width: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; }
+.sheet footer { border-top: 1px solid var(--line); padding: 12px 18px max(14px, env(safe-area-inset-bottom)); }
+.sheet footer:not(:has(*)) { display: none; }
+.sheet footer button { min-height: 52px; }
+.sheet footer .well, .sheet footer .heads-up { margin-bottom: 10px; font-size: .9375rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { background: none; box-shadow: inset 0 0 0 1px var(--edge); text-align: left; }
+.chips [aria-pressed=true] { background: var(--main); color: var(--on-main); box-shadow: none; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper button { width: 52px; font-size: 1.375rem; padding: 0; }
+.stepper b { min-width: 6.5rem; text-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.well { background: var(--ground); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; font-weight: 550; }
+.heads-up { background: var(--ask); border-radius: 12px; padding: 10px 14px; }
+.field { display: grid; gap: 4px; font-weight: 600; min-width: 0; }
+.field input { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); padding: 8px 12px; font-weight: 400; }
+.field ::placeholder { color: var(--soft); opacity: 1; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: 10px; align-items: end; }
+.list { list-style: none; padding: 0; }
+.list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 8px 0; }
+.list li > span:first-child { flex: 1 1 9rem; min-width: 0; overflow-wrap: anywhere; }
+.list small { display: block; }
+.sure { display: flex; gap: 6px; }
+.asked { display: grid; gap: 4px; justify-items: start; }
+.asked .button { margin-top: 6px; }
+.asked .address { max-width: 100%; font-size: .875rem; color: var(--soft); }
+.reel { margin: 0 -18px; min-width: 0; padding-inline: 18px; gap: 4px; }
+.facts { list-style: none; padding: 0; display: grid; gap: 4px; font-size: .9375rem; }
+.nudges { display: grid; gap: 8px; }
+.nudge { display: grid; grid-template-columns: 3rem 48px 4.5rem 48px; align-items: center; gap: 8px; }
+.nudge b { text-align: center; font-variant-numeric: tabular-nums; }
+.nudge button { padding: 0; font-size: 1.25rem; }
+
+/* Counted time a parent may give back */
+.gives { background: var(--card); border-radius: 16px; padding: 12px; margin-top: 12px; }
+.gives h3 { font-size: 1rem; }
+.gives ul { list-style: none; padding: 0; }
+.gives li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9375rem; }
+.gives li > div { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+
+/* The child's own time */
+.my-time { gap: 12px; margin-bottom: 4px; }
+.my-time .big { font-size: 2.5rem; }
+.my-time .buttons { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin: 0; }
+.my-time .orders { margin: 0; font-size: .9375rem; }
+.my-rules { gap: 6px; }
+@media (min-width: 820px) { .rules { grid-template-columns: 1fr 1fr; } .rules > h2 { grid-column: 1 / -1; } .sheet { margin: auto; border-radius: 20px; } .my-time { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; } .my-time .buttons, .my-time .orders { grid-column: 1 / -1; } }
+
+/* What to look at, and messages */
+.look { background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 12px; display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.look h3 { font-size: 1rem; } .look h4 { font-size: .9375rem; }
+.look ul, .look ol { list-style: none; padding: 0; }
+.look li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; gap: 10px; align-items: start; font-size: .9375rem; }
+.look li > div { flex: 1 1 auto; min-width: 0; }
+.look li .frame { flex: none; width: 96px; } .look li > .quiet { flex: none; }
+.look summary { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; }
+.look details[open] > * + * { margin-top: 8px; }
+.look li small { display: block; color: var(--soft); }
+.look p small { display: inline; }
+.look .listed, .not-read { font-weight: 600; } .look li .listed { color: var(--ink); }
+.not-read, .searched { font-size: .875rem; }

@@ -10,6 +10,13 @@ export function need(env: Env, name: string): string {
   return value;
 }
 
+/** Off when not set. A spelling mistake must not pass for either. */
+export function readSwitch(env: Env, name: string): boolean {
+  const value = env[name] ?? 'off';
+  if (value !== 'on' && value !== 'off') throw new Error(`${name} must be on or off`);
+  return value === 'on';
+}
+
 export function readListen(env: Env, originName: string, usualPort: string): Listen {
   let url: URL;
   try { url = new URL(need(env, originName)); } catch { throw new Error(`Set ${originName} to an address such as https://pictures.example.org`); }
@@ -22,7 +29,7 @@ export function readListen(env: Env, originName: string, usualPort: string): Lis
   return { origin: url.origin, host, port };
 }
 
-/** This computer only. The image sets NODE_ENV=production, which refuses even that. */
+/** This computer only. Home Assistant sets NODE_ENV=production, which refuses even that. */
 function mayUseHttp(env: Env, url: URL): boolean {
   if (url.protocol !== 'http:' || env['NODE_ENV'] === 'production') return false;
   return ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);

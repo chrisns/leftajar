@@ -1,24 +1,8 @@
 import { isOnSite, readAddress, reportableUrl, type Page } from './address.ts';
+import { callSites } from './calls.ts';
+import { inner } from './copies.ts';
+import { helpSites } from './help-sites.ts';
 
-/**
- * Never pictured, logged or named, even as a frame inside another page. A starter list for a parent to check by hand
- * twice a year: a charity's lapsed address in someone else's hands would be a place nobody can see.
- */
-export const helpSites = [
-  'beateatingdisorders.org.uk', 'ceop.police.uk', 'ceopeducation.co.uk', 'childbereavementuk.org', 'childline.org.uk',
-  'childrenscommissioner.gov.uk', 'coramkidscape.org.uk', 'giveusashout.org', 'hopeagain.org.uk', 'kooth.com', 'nacoa.org.uk',
-  'nationalbullyinghelpline.co.uk', 'nspcc.org.uk', 'refuge.org.uk', 'samaritans.org', 'themix.org.uk', 'winstonswish.org',
-  'youngminds.org.uk',
-  'iwf.org.uk', // Report Remove, where Childline hands a child on
-  'nationaldahelpline.org.uk', // Refuge's chat
-  'safecall.org.uk', // was Runaway Helpline
-  'solunaapp.com', // Kooth's new name and address, September 2026
-  'talkgrief.org', // Child Bereavement UK, ages 13 to 25
-  // Not help sites, but where a help site sends a child. Exact hosts only. Never show these names to a child.
-  'childbereavementuk.tfaforms.net', // Child Bereavement UK's message form
-  'secure.callhandling.co.uk', // Beat's chat window
-  'validate.perfdrive.com', // the robot check in front of CEOP
-] as const;
 
 const moneySites = [
   'americanexpress.com', 'bankofscotland.co.uk', 'barclaycard.co.uk', 'barclays.co.uk', 'capitalone.co.uk', 'chase.co.uk', 'co-operativebank.co.uk',
@@ -31,11 +15,6 @@ const signInSites = [
   '1password.com', '1password.eu', 'account.apple.com', 'accounts.google.com', 'appleid.apple.com', 'bitwarden.com', 'idmsa.apple.com',
   'login.live.com', 'login.microsoft.com', 'login.microsoftonline.com', 'myaccount.google.com', 'passwords.google.com', 'yoti.com',
 ];
-/**
- * A call shows other people's children in their homes. Zoom is pictured all the same: it is often used
- * for lessons. The page's own address only: a document may carry a hidden call frame.
- */
-const callSites = ['meet.google.com', 'teams.cloud.microsoft', 'teams.live.com', 'teams.microsoft.com'];
 /** Whole parts of a path, or of a "#/path". Catches the first step of a sign-in, before there is a password box to find. */
 const signInPath = /\/(wp-login|log[-_]?in|log[-_]?on|sign[-_]?in|sign[-_]?on|sign[-_]?up|register|passwords?|(reset|forgot|forgotten)[-_]password)(\.\w{2,5})?(\/|$)/i;
 /** login.school.example, and others whose first name says what they are for. */
@@ -85,8 +64,11 @@ const helpNames = /* @__PURE__ */ (() => new RegExp([
   /\b(?:chilline|childilne|childine|childlien|childlne|childlnie|samaratans|samaritens|samaritins|samaratins|sammaritans|samartians|samaritons|samaritains|nspc|nsppc|npscc|nscpp)\b/,
   /\bsamaritan\s+(?:help\s*line|phone|number|chat)\b/,
 ].map((name) => name.source).join('|'), 'i'))();
-/** Letters nobody can see, such as a soft hyphen, can come with a copied word. And wide letters are the same letters. */
-const namesHelp = (text: string): boolean => helpNames.test(text.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
+/**
+ * Letters nobody can see, such as a soft hyphen, can come with a copied word. And wide letters are the same letters.
+ * find/ asks it too, of words copied from a page or read from a picture.
+ */
+export const namesHelp = (text: string): boolean => helpNames.test(text.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
 function searchesForHelp(url: string, title: string): boolean {
   const address = readAddress(url);
   const place = address.kind === 'web' ? searches.find((s) => s.host.test(address.host) && s.path.test(address.path)) : undefined;
@@ -99,31 +81,6 @@ const partsOf = (path: string): string[] => path.split('/').filter((part) => !/^
   try { return decodeURIComponent(part.replaceAll('+', ' ')); } catch { return part; }
 });
 
-/**
- * The page that another site is showing a copy of, or is about to send somebody to: Google Translate, the Internet Archive, a
- * fast copy for phones, or a "you are leaving" page. With its question, which may be a search.
- */
-function inner(url: string): string[] {
-  const address = readAddress(url);
-  if (address.kind !== 'web' || url.startsWith('blob:')) return [];
-  const { host, path } = address;
-  const { search, searchParams } = new URL(url);
-  const whole = (found: string): string => (/^https?:\/\//i.test(found) ? found : 'https://' + found);
-  const full = (found: string | undefined): string[] => (found ? [whole(found) + search] : []);
-  const named = (...names: string[]): string[] => names.flatMap((n) => searchParams.getAll(n)).filter((found) => /^https?:\/\//i.test(found));
-  if (host.endsWith('.translate.goog')) return full(host.slice(0, -'.translate.goog'.length).replace(/--|-/g, (dash) => (dash === '-' ? '.' : '-')) + path);
-  if (/^translate\.google\./.test(host)) return searchParams.getAll('u').filter(Boolean).map(whole);
-  if (/^(www\.)?translatetheweb\.com$/.test(host)) return searchParams.getAll('a').filter(Boolean).map(whole);
-  if (/^(www\.)?google\./.test(host) && path === '/url') return named('q', 'url');
-  if (/^(www\.)?google\./.test(host) && path === '/imgres') return named('imgurl', 'imgrefurl');
-  if (/^((www|m|music)\.)?youtube\.com$/.test(host) && path === '/redirect') return named('q');
-  // The archive's own address may have lost a slash from "https://" on the way.
-  // The date is often left out. A first part with a dot or a colon is no date but the page itself.
-  if (host === 'web.archive.org') return full(/^\/(?:web|save)\/(?:[^/.:]+\/)?(.+?)\**$/.exec(path)?.[1]?.replace(/^(https?):\/+/i, '$1://'));
-  if (/(^|\.)(cdn\.ampproject\.org|bing-amp\.com)$/.test(host)) return full(/^\/\w+\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  return [];
-}
 /** The address, and that of any page inside it: four deep, and tooDeep if there are more. */
 function unwrap(url: string): { all: string[]; tooDeep: boolean } {
   const all = [url];
@@ -135,24 +92,31 @@ const layers = (url: string): string[] => unwrap(url).all;
 /** A help site, or a search for one. Or a copy of a copy so deep that we cannot tell. */
 const leadsToHelp = (url: string): boolean => unwrap(url).tooDeep || layers(url).some((u) => isOnSite(u, helpSites) || searchesForHelp(u, ''));
 
+/** A help site, a search for one, or a copy of either. Ask before anything is told of a page, or run in it. */
+export const isForHelp = (url: string): boolean => leadsToHelp(url);
 export const isHelpSite = (url: string): boolean => layers(url).some((u) => isOnSite(u, helpSites));
 export const isMoneySite = (url: string): boolean => layers(url).some((u) => isOnSite(u, moneySites));
 
 /**
  * May this page be pictured, going by addresses alone? Give it the address in the bar and those of every frame.
  *
- * - The extension must ALSO look for password boxes, and for a bank's frame on show. No address can tell either.
+ * - The extension must ALSO look for password boxes, for a bank's or a call's frame on show, and for a live picture or voice. No address can tell those.
  * - Only help sites, and searches for one, count here inside a frame. Google Docs keeps a hidden accounts.google.com frame, so refusing for a
  *   sign-in frame would mean no document was ever pictured.
  * - The answer is yes or no and never why. Do not log or send which rule applied.
  */
 export function mayPicture(url: string, frames: readonly string[]): boolean {
+  // A call shows other people's children in their homes. The page's own address only: a document may carry a hidden call frame.
+  return mayLookForCall(url) && !frames.some(leadsToHelp) && !layers(url).some((u) => isOnSite(u, callSites));
+}
+/** Nothing but a call could keep this page or frame out of the pictures. We run nothing in one that is out for another reason. */
+export function mayLookForCall(url: string): boolean {
   if (readAddress(url).kind !== 'web') return false;
-  return !leadsToHelp(url) && !frames.some(leadsToHelp) && layers(url).every((u) => {
+  return !leadsToHelp(url) && layers(url).every((u) => {
     const address = readAddress(u);
     if (address.kind !== 'web') return true; // a copy of nothing we can read
     const hash = /^#!?(\/[^?]*)/.exec(new URL(u.replace(/^blob:/, '')).hash)?.[1] ?? '';
-    return !isOnSite(u, moneySites) && !isOnSite(u, signInSites) && !isOnSite(u, callSites)
+    return !isOnSite(u, moneySites) && !isOnSite(u, signInSites)
       && !signInPath.test(address.path) && !signInPath.test(hash) && !signInHost.test(address.host);
   });
 }

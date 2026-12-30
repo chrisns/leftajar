@@ -1,9 +1,8 @@
-import type { KeyObject } from 'node:crypto';
+import { createPublicKey, type KeyObject } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ask, askQuietly, needsAPerson } from './ask.ts';
-import { createLockedKey, extensionIdOf, unlockFrom } from './key.ts';
-import { importToKms } from './kms-import.ts';
+import { createLockedKey, unlockFrom } from './key.ts';
 import { NotStaged, Records, pathOf, type Settings } from './records.ts';
 import { promote, release, restage, undo, type Made, type Person } from './release.ts';
 import { updateUrl } from './update-xml.ts';
@@ -12,7 +11,7 @@ import { codeOf } from './changes.ts';
 import { signCrxWith } from './crx.ts';
 import { passedOnGitHub, signedOnGitHub } from './github.ts';
 import { kmsSigner } from './kms.ts';
-import { openCrx } from './verify.ts';
+import { idOfPublicKey, openCrx } from './verify.ts';
 import { root, workspace } from './workspace.ts';
 import { zip, type Files } from './zip.ts';
 import { keptIn } from './passphrase-cache.ts';
@@ -24,8 +23,8 @@ npm run undo -- <version> [channel ...]              publish an older version's 
 npm run status                                       what each channel has, and the address for its policy
 npm run restage                                      write staged/ again from history.json and kept/, or finish a command that could not
 npm run create-key                                   once, ever
-npm run copy-key-to-kms -- <key> <import job>        once, to sign on GitHub: KMS.md
 
+With signOn in settings.json, release and undo are signed on GitHub instead: KMS.md. Otherwise
 release, undo and create-key ask for the passphrase of the signing key, so a person must run them. With passphraseFrom in
 settings.local.json, release and undo take it from 1Password instead. A release with nobody there stops once, unsigned, to have its
 changes read, and gives the code for --agree.`;
@@ -117,7 +116,7 @@ async function main([command, ...given]: string[]): Promise<void> {
       return say(await release(home, { ...workspace, test }, person(wanted, agreed, onGitHub), wanted));
     }
     case 'promote': if (!given[0]) throw new Error(usage); return say(promote(home, given[0]));
-    case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person('', null), given[0], given.slice(1)));
+    case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person('', null, new Records(home).settings().signOn === 'github'), given[0], given.slice(1)));
     case 'status': return status();
     case 'restage': {
       const { failed } = restage(home);
@@ -133,17 +132,7 @@ async function main([command, ...given]: string[]): Promise<void> {
       console.log(`Extension ID ${id}\nPut it in release/settings.json, and in INSTALL.md wherever the old one is.`);
       return;
     }
-    case 'copy-key-to-kms': {
-      const token = process.env['LEFTAJAR_KMS_TOKEN'];
-      if (!given[0] || !given[1] || !token) throw new Error('Follow KMS.md: it needs the key and the import job in KMS, and LEFTAJAR_KMS_TOKEN');
-      const settings = new Records(home).settings();
-      if (settings.passphraseFrom === undefined) needsAPerson();
-      const key = await keyHere(settings)();
-      if (extensionIdOf(key) !== settings.extensionId) throw new Error('The signing key does not give the extension ID in settings.json');
-      const name = await importToKms(key, given[0], given[1], token);
-      console.log(`Google has the key, and can sign with it. Now tell GitHub:\n  gh variable set LEFTAJAR_KMS_KEY --body ${name}`);
-      return;
-    }
+    case 'id-of': if (!given[0]) throw new Error(usage); console.log(idOfPublicKey(createPublicKey(readFileSync(given[0])).export({ type: 'spki', format: 'der' }))); return;
     // For .github/workflows/release.yml, which has no history and no names. What it makes is checked again by the release that asked for it.
     case 'code': console.log(codeOf(filesAt(given[0] ?? workspace.version()))); return;
     case 'sign-here': return signHere(given);

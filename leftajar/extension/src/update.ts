@@ -10,6 +10,8 @@ import { recall, remember, type State } from './state.ts';
 const askAgainMs = 60 * 60_000;
 /** An update waits for the child to stop, but not for ever. */
 const longestWaitMs = 60 * 60_000;
+/** Longer under half-typed work or a running game. */
+const longestUnquietMs = 24 * 60 * 60_000;
 const tryAgainMs = 24 * 60 * 60_000;
 /** Seen in the VM: when the update address does not answer, Chrome says nothing for 40 seconds or more. Pictures wait behind this. */
 const answerMs = 10_000;
@@ -35,7 +37,7 @@ export async function updateArrived(version: string, now: number): Promise<void>
 }
 
 /** Restarts into a waiting update. Call only between minutes with nothing being sent. */
-export async function applyUpdate(state: State, now: number): Promise<void> {
+export async function applyUpdate(state: State, now: number, quiet: () => Promise<boolean>): Promise<void> {
   const waiting = await recall('updateWaiting');
   if (!waiting) return;
   const last = state.data.restartedFor;
@@ -43,6 +45,8 @@ export async function applyUpdate(state: State, now: number): Promise<void> {
   if (last?.version === waiting.version && now - last.at < tryAgainMs) return;
   const waitedMs = now - waiting.since;
   if (waitedMs < longestWaitMs && await chrome.idle.queryState(60) === 'active') return;
+  // If it cannot say, an hour is enough: the update may be what mends it.
+  if (waitedMs < longestUnquietMs && !await within(quiet(), 10_000).catch(() => waitedMs >= longestWaitMs)) return;
   await state.change((d) => { d.restartedFor = { version: waiting.version, at: now }; });
   chrome.runtime.reload();
 }

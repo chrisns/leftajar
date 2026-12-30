@@ -10,7 +10,9 @@ export function createHttpServer(options: {
   onInternalError: (error: unknown) => void;
 }): Server {
   async function answer(incoming: IncomingMessage, outgoing: ServerResponse): Promise<void> {
-    const request = asRequest(options.origin, incoming);
+    const gone = new AbortController();
+    outgoing.once('close', () => { if (!outgoing.writableFinished) gone.abort(); });
+    const request = asRequest(options.origin, incoming, gone.signal);
     if (!request) { outgoing.writeHead(400).end(); return; }
     const response = await options.fetch(request);
     // There can be two cookies, and an object would keep only the last.
@@ -37,7 +39,7 @@ export function createHttpServer(options: {
 }
 
 /** null for something no browser would send. */
-function asRequest(origin: string, incoming: IncomingMessage): Request | null {
+function asRequest(origin: string, incoming: IncomingMessage, signal: AbortSignal): Request | null {
   try {
     const headers = new Headers();
     for (const [name, value] of Object.entries(incoming.headers)) {
@@ -46,7 +48,7 @@ function asRequest(origin: string, incoming: IncomingMessage): Request | null {
     const hasBody = incoming.method !== 'GET' && incoming.method !== 'HEAD';
     const body = hasBody ? { body: Readable.toWeb(incoming) as unknown as NodeStream, duplex: 'half' } : {};
     // Joined as text: "//other.example/x" resolved as a link would change the host.
-    return new Request(origin + (incoming.url ?? '/'), { method: incoming.method, headers, ...body } as unknown as RequestInit);
+    return new Request(origin + (incoming.url ?? '/'), { method: incoming.method, headers, signal, ...body } as unknown as RequestInit);
   } catch {
     return null;
   }

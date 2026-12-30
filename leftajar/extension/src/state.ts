@@ -1,4 +1,4 @@
-import { Gap, Id } from '@leftajar/contract';
+import { CallRules, CallSeen, Gap, Id, Tell } from '@leftajar/contract';
 import * as z from 'zod';
 import type { Span } from './gaps.ts';
 import { newId, within, words } from './small.ts';
@@ -37,6 +37,16 @@ const Saved = z.object({
   openGap: Gap.nullable().catch(null),
   /** Gaps the shelf has not taken yet. */
   gapsToShelve: z.array(z.object({ gap: Gap, deviceId: Id })).catch([]),
+  /** What a parent allows, as last heard. It holds away from home too. null for no limits. */
+  callRules: CallRules.nullable().catch(null),
+  /** May the comments shown in Google documents be copied? As last heard. null, from a server that does not say, is no. */
+  copyMessages: z.boolean().nullable().catch(null),
+  /** The home's help line: help-line.ts in contract/. null until home has been heard from, and then our pages name nobody. */
+  helpLine: z.string().nullable().catch(null),
+  /** Calls not told of yet, or still going. Which service and when, and nothing else. */
+  calls: z.array(z.object({ call: CallSeen, deviceId: Id, sent: z.boolean() })).catch([]),
+  /** "Something on a call upset me", until home has it. */
+  tells: z.array(z.object({ tell: Tell, deviceId: Id })).catch([]),
   /** Minutes in a row in which the page in use, or every page, should have been pictured and was not. */
   failedInARow: z.number().int().min(0).catch(0),
   /** Minutes since the last picture in which Chrome would not let us look inside an ordinary page. Never sent. */
@@ -129,10 +139,12 @@ export const readSaved = async (): Promise<Saved> => Saved.parse(migrate(await c
 /** Forgotten when the browser closes or the extension restarts, but not when only the worker stops. */
 export type Session = {
   /** When the last minute began, and whether it ended. null after joining as another child. */
-  minute: { at: number; ended: boolean } | null;
+  minute: { at: number; ended: boolean; id?: string } | null;
   /** When Chrome last called us for anything, and the times it did not for so long that the laptop was asleep. */
   sign: number;
   slept: Span[];
+  /** Our own pages were noted while an update waits. See own-pages.ts. */
+  pagesNoted: boolean;
   /** The timer was found missing or stuck, so missed time was our fault and not sleep. */
   timerLost: boolean;
   /** The last try to reach home worked. Until it does, a jump in the time may be the clock and not sleep. */
@@ -141,6 +153,8 @@ export type Session = {
   heardHome: boolean;
   /** Window ids, last used first. */
   windowOrder: number[];
+  /** Tabs at a call service. live: a camera or a voice has been seen there since it opened at this address. */
+  callTabs: Record<string, { /** A fingerprint of the address, never the address. */ place: string; live: boolean }>;
   updateWaiting: { version: string; since: number };
   /** answer: what Chrome said, or null if it never did. */
   updateAsked: { version: string; at: number; answer?: string | null };

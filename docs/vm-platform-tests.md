@@ -226,6 +226,19 @@ Test 1 with both calls together, test 3 with a sleeping worker or no listener, t
 
 Real Google accounts, Admin console push, Google refusing other domains, a school account alongside (if a child has one), homework sites, OS developer mode, powerwash, sleep and lid, Android and Linux apps, enrolment, branded ChromeOS.
 
+## Can a countdown sit in the bar at the bottom? (29 December 2026, ChromeOS 160 image)
+
+No. What was tried:
+
+| Way | What shows |
+|---|---|
+| Web app pinned by policy, `setAppBadge(23)` | A small plain dot on its icon. No number |
+| Extension popup window with an icon that changes | The shelf keeps the packaged icon |
+| Notification | Adds to a count in the tray, then fades |
+| Document picture-in-picture | Works: a small window at the bottom right over everything, a full-screen window too. Needs a click each time, and has a title bar and a close button |
+
+So the countdown is drawn by each page, just above the bar.
+
 ## Rig notes for next time
 
 - With `DeveloperToolsAvailability=2` the remote-debugging view of pages goes blank or hangs. Watch from the extension instead.

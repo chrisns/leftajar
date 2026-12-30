@@ -34,7 +34,7 @@ Takes one picture a minute of every Chrome window on show, while the laptop is i
 ```sh
 node extension/scripts/build.ts      # into extension/dist, to load by hand. It will not update itself
 npx vitest run extension             # with a stand-in for Chrome
-node extension/scripts/browser.ts    # in the real Chromium, about twelve minutes
+node extension/scripts/browser.ts    # in the real Chromium, one part after another, about fifteen minutes. --part windows does one
 node extension/scripts/measure.ts    # picture sizes and times on this computer
 node extension/scripts/sites.ts https://...   # are these real, signed-out pages pictured?
 ```

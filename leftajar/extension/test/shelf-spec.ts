@@ -1,5 +1,5 @@
 import type { MinuteUpload } from '@leftajar/contract';
-import { room, type Shelf } from '../src/shelf.ts';
+import { mostWords, room, type Shelf } from '../src/shelf.ts';
 
 export const start = Date.parse('2026-12-08T17:00:00Z');
 export function minute(n: number, characters = 8): MinuteUpload {
@@ -75,5 +75,37 @@ export async function checkShelf(shelf: Shelf, damage: Damage): Promise<string[]
   const now = start + (week + 12) * 60_000;
   is('keeps what is inside the days', [await shelf.dropOld(now, 1), await shelf.count('one'), await shelf.count('new place')], [0, 1, 1]);
   is('drops what is past them for every place', [await shelf.dropOld(now + 86_400_000, 1), await shelf.count('one'), await shelf.count('new place'), (await shelf.gaps('new place', 5)).length], [2, 0, 0, 2]);
+
+  await shelf.forgetOthers('nobody');
+  const words = (n: number) => ({ pictureId: 'p' + n, comments: { state: 'shut' as const }, chat: { state: 'unreadable' as const } });
+  const held = async (place: string, most = 8): Promise<string[]> => (await shelf.nextWords(place, most)).map((w) => w.pictureId);
+  for (const n of [20, 21]) { await shelf.addMinute(minute(n), 'one'); await shelf.addWords('m' + n, [words(n)]); }
+  for (const n of [23, 22]) { await shelf.addMinute(minute(n), 'two'); await shelf.addWords('m' + n, [words(n)]); }
+  await shelf.addWords('m99', [words(99)]);
+  is('holds words back until their minute has gone', await held('one'), []);
+  await shelf.loseMinute('m21', 'failed');
+  for (const id of ['m20', 'm22', 'm23']) await shelf.removeMinute(id);
+  is('gives them whole then, and drops those of a minute that was lost or never waited', await shelf.nextWords('one', 8), [words(20)]);
+  is('gives the oldest words first, and no more than asked', [await held('two'), await held('two', 1)], [['p22', 'p23'], ['p22']]);
+  await shelf.putWordsBack([words(22)]);
+  is('puts stubborn words behind the rest', await held('two'), ['p23', 'p22']);
+  await shelf.removeWords([words(23)]);
+  is('forgets words that were sent', await held('two'), ['p22']);
+  await shelf.refile('two', 'three');
+  is('moves words to a new place', [await held('two'), await held('three')], [[], ['p22']]);
+  await shelf.forgetOthers('one');
+  is('forgets another place\'s words', [await held('one'), await held('three')], [['p20'], []]);
+  await shelf.dropOld(start + 30 * 60_000, 1);
+  is('keeps words inside the days', await held('one'), ['p20']);
+  await shelf.dropOld(start + 2 * 86_400_000, 1);
+  is('drops words past them, though their minute has gone', await held('one'), []);
+  await shelf.addMinute(minute(30), 'one');
+  await shelf.addWords('m30', Array.from({ length: mostWords }, (_, i) => words(1000 + i)));
+  await shelf.addMinute(minute(31), 'one');
+  await shelf.addWords('m31', [words(31)]);
+  for (const id of ['m30', 'm31']) await shelf.removeMinute(id);
+  const all = await held('one', 5000);
+  is('has room for so many words, and the oldest go', [all.length, all.at(-1)], [mostWords, 'p31']);
+  await shelf.forgetOthers('nobody');
   return passed;
 }

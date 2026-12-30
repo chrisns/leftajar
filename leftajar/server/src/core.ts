@@ -1,3 +1,4 @@
+import { usualHelpLine } from '@leftajar/contract';
 import type { Db } from './db.ts';
 import { run } from './db.ts';
 import type { Household } from './household.ts';
@@ -20,7 +21,8 @@ export const iso = (milliseconds: number): string => new Date(milliseconds).toIS
 export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
 
 export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'removed-laptop' | 'forgot-pictures' | 'opened-day'
-  | 'kept' | 'kept-longer' | 'let-go' | 'locked' | 'pictured-again' | 'deleted-locked';
+  | 'kept' | 'kept-longer' | 'let-go' | 'locked' | 'pictured-again' | 'deleted-locked' | 'set-calls' | 'set-codes' | 'used-code'
+  | 'saved-rules' | 'pressed' | 'took-back' | 'answered-ask' | 'answered-time' | 'corrected' | 'saved-words' | 'flagged' | 'saw-flag' | 'opened-notes' | 'searched';
 /** 'server' is somebody at the server itself, whose name we cannot know. */
 export type Who = { kind: 'parent' | 'laptop' | 'server'; name: string };
 /** Who did what. Never put a site or a title in it: it outlives the pictures. */
@@ -44,3 +46,7 @@ export function recordLook(core: Core, parent: string, childId: string, localDat
   if (core.looks.size >= 5000) core.looks.clear();
   core.looks.set(look, now);
 }
+
+/** Have the parents turned messages on for this child? Off, nothing is copied, read, listed or searched, and nothing held of it is kept. */
+export const helpLineOf = (core: Core): string => core.household.helpLine ?? usualHelpLine;
+export const messagesOn = (core: Core, childId: string): boolean => core.household.children.some((c) => c.childId === childId && c.copyMessages === true);

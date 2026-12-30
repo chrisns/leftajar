@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "prove": "node scripts/prove.ts",
+    "evening": "node scripts/evening.ts",
     "stage-vm": "node scripts/stage-vm.ts"
   },
   "dependencies": {

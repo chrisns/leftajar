@@ -2,14 +2,14 @@
 #   docker build -f server/Dockerfile -t leftajar-server:0.1.0 .
 # The signing key and the releases are never in it.
 
-FROM node:22-bookworm-slim AS build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS build
 WORKDIR /build
 COPY . .
 RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund \
  && npm run build -w @leftajar/server \
  && node parent/scripts/build.ts
 
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 # Reads the words in the pictures, here at home. Without it everything else still works, and the page says they are not read.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng \

@@ -1,8 +1,10 @@
-import { createClient, fetchPicture, localDate, type Call, type DayView, type Minute } from '@leftajar/contract';
+import { createClient, fetchPicture, helpWords, localDate, noHelpLine, type Call, type DayView, type Minute } from '@leftajar/contract';
 import { startChildPage } from '@leftajar/parent';
 import { connection } from './address.ts';
+import type { TellMessage, TellReply } from './messages.ts';
 import { DatabaseShelf } from './shelf-database.ts';
-import { ourFetch } from './small.ts';
+import { myControls } from './my-controls.ts';
+import { ourFetch, within } from './small.ts';
 import { readSaved } from './state.ts';
 
 /** My pictures. parent/ draws it, so the child and the parent see one day in the same words. */
@@ -36,11 +38,17 @@ async function start(): Promise<void> {
     }) }));
     // Missed minutes count here too, or this would look like one unbroken run.
     const gaps = unsent.filter((g) => Date.parse(g.to) > Date.parse(oldest.at) && localDate(g.from, timeZone) === shown).map(({ from, to, reason }) => ({ from, to, reason }));
-    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }] };
+    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }], callRules: saved.callRules, ...(saved.copyMessages !== null && { copyMessages: saved.copyMessages }), helpLine: saved.helpLine ?? noHelpLine };
   }
 
   startChildPage({
-    root: document.getElementById('app')!, call, whenAway,
+    root: document.getElementById('app')!, helpLine: saved.helpLine, call, whenAway, controls: myControls(deviceId),
+    tell: async () => {
+      const message: TellMessage = { kind: 'tell' };
+      const reply = await within(chrome.runtime.sendMessage<TellMessage, TellReply | undefined>(message), 25_000);
+      if (!reply?.ok) throw new Error('Not saved');
+      return reply.reached;
+    },
     loadPicture: async (id, size) => {
       const kept = here.get(id)?.[size];
       return kept ? new Blob([Uint8Array.from(atob(kept), (c) => c.charCodeAt(0))], { type: 'image/jpeg' }) : fetchPicture(link, id, size, AbortSignal.timeout(20_000));
@@ -48,6 +56,7 @@ async function start(): Promise<void> {
   });
 }
 
-start().catch((error: unknown) => {
-  document.body.textContent = 'This page did not work. Please tell a grown-up. It is not your fault. You can call Childline on 0800 1111, or go to childline.org.uk. (' + String(error) + ')';
+start().catch(async (error: unknown) => {
+  const help = await readSaved().then((saved) => helpWords(saved.helpLine), () => null);
+  document.body.textContent = `This page did not work. Please tell a grown-up. It is not your fault. ${help ? help + ' ' : ''}(${String(error)})`;
 });

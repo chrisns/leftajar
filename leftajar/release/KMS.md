@@ -1,20 +1,43 @@
-# Signing on GitHub, with the key in Google Cloud KMS
+# Signing on GitHub, with a key nobody holds
 
-Chrome takes an update only if Leftajar's own key signed it, so GitHub cannot sign as itself. It can prove to Google who it is, and Google signs. No secret is kept on GitHub, and the key can be used but never read.
+The signing key is made inside Google Cloud KMS and can never be taken out. GitHub asks Google to sign, and proves who it is with a pass that lasts minutes. There is no key file, no passphrase and no stored secret.
 
-`npm run release` builds here and shows what changed. After the yes, GitHub builds the same commit and signs it. What comes back is refused unless it holds, byte for byte, the files that were built here and agreed to.
+Chrome takes an update only if the extension's own key signed it, so signing with no lasting key at all (Sigstore, cosign) cannot replace that. It is added on top, for us: see "Proof".
 
-## Once
+`npm run release` builds here and shows what changed. After the yes, GitHub builds the same commit, signs it and hands it back. It is refused unless it holds, byte for byte, the files that were built here and agreed to, and its proof is right. An undo is built and signed there too, from the commit its code first went out from.
 
-1. `gcloud auth login`, as the owner of the project.
-2. `bash kms-setup.sh <project id>`. About 6 US cents a month.
-3. Run the `copy-key-to-kms` command that it prints. It locks the key in memory for Google alone, and never writes it down unlocked. The extension's ID stays the same. Then run the `gh variable set` command that it prints.
-4. Put `"signOn": "github"` in `settings.json`, and merge it.
+## Set up, once
 
-Keep the key file, its passphrase and their offline copy. **An undo is still signed on this computer,** so it works when GitHub or Google does not.
+1. Make a Google Cloud project for this alone, with billing on. The key costs about 6 US cents a month.
+2. `gcloud auth login`, as its owner.
+3. `bash kms-setup.sh <project id>`. It gives the new extension ID. Nothing uses it yet.
+
+## The switch
+
+**A new key is a new extension ID, so to Chrome it is a new extension.** Each laptop must be set up again, and what it had stored in the old one goes. Do it before a real child starts.
+
+1. In `settings.json`, put the new ID in `extensionId` and add `"signOn": "github"`. Put the new ID in `INSTALL.md`, in both places. Merge that.
+2. Move `history.json`, `kept/` and `staged/` out of `release/`, and keep them: they belong to the old extension.
+3. Release with a number above the last one, by hand: `npm run release -- 0.3.0`.
+4. In the Admin console, give Leftajar's unit the new ID with the same settings as the old one, and see it arrive. Only then take the old one out.
+5. Delete the old key, its passphrase and the file in `passphraseCache`.
+
+## Proof
+
+Each package has a GitHub attestation: a Sigstore signature, made with a key that lasts minutes and written in a public log. It says that `release.yml` on `main` made this very file, and from which commit. A release checks it before it takes the package. To check one by hand:
+
+```
+gh attestation verify kept/leftajar-<version>.crx --repo chrisns/leftajar \
+  --predicate-type https://github.com/chrisns/leftajar/blob/main/leftajar/release/KMS.md#proof
+```
+
+Laptops do not check it. Chrome looks only at the key.
 
 ## Who could sign
 
-Whoever can put code on `main` or change `release.yml` there, whoever has the owner's GitHub or Google account, and nobody else: not a fork, a branch or a pull request. GitHub can also be told to wait for a person: Settings, Environments, `release`, Required reviewers. Then each release needs a tap on a phone.
+Whoever can change the code on `main`, and whoever has the owner's GitHub or Google account. A fork, a branch or a pull request cannot, and only a commit that has passed CI is signed. Nobody is asked to approve each release: whoever can change the code owns it anyway.
 
-A commit is signed only if `CI passed` on it. So a release from this computer does not run the tests again if GitHub has passed that very commit.
+## What could go wrong
+
+- **GitHub or Google is down:** nothing can be signed, not even an undo. Laptops keep what they have.
+- **The project or its billing is closed:** the key can be lost for good, and then every laptop must be set up again. Google keeps a key for 30 days after it is told to destroy it.

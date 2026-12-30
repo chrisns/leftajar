@@ -1,29 +1,39 @@
 // The parts together, on this computer: node proof/scripts/prove.ts, or npm run prove for this and every other browser test. About ten minutes, because the minutes are real ones.
 // The servers are the built programs, the extension is unpacked from a signed package that the update server handed over,
 // and the parent signs in with a browser. The laptop is Playwright's Chromium: it cannot install by policy or update itself.
-// --part away is the server killed for three minutes, --part update is two windows and 0.1.1 taking over. Without it, both in one go.
+// The version is the extension's own, and the update after it.
+// --part outage is the server killed for three minutes, and --part update is two windows and the next version. Each has a family and a laptop of
+// its own, so that they can run side by side. Without it, one after the other.
 // --keep directory   leaves pictures of what a parent and a child saw
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { loadavg, tmpdir } from 'node:os';
 import { dirname, join as path } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { DayView, Overview } from '@leftajar/contract';
-import { everythingKept, join, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
+import { everythingKept, join, noonZone, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
 import { openCrx } from '@leftajar/release';
 import { chromium } from 'playwright';
-import { buildServers, freePort, pretendFamily, Program, stoppedCleanly } from './servers.ts';
+import { built, buildServers, freePort, pretendFamily, Program, stoppedCleanly } from './servers.ts';
 import { throwawayReleases } from './throwaway.ts';
 import { watch } from './watch.ts';
 
 const { keep, part } = parseArgs({ options: { keep: { type: 'string' }, part: { type: 'string' } } }).values;
-const parts = ['away', 'update'];
-if (part !== undefined && !parts.includes(part)) throw new Error('--part is one of: ' + parts.join(', '));
-const wants = (name: string): boolean => part === undefined || part === name;
+const parts = ['outage', 'update'];
+if (part === undefined) {
+  const passed = parts.map((name) => spawnSync(process.execPath, [import.meta.filename, '--part', name, ...(keep ? ['--keep', keep] : [])], { stdio: 'inherit' }).status === 0);
+  process.exit(passed.every(Boolean) ? 0 : 1);
+}
+if (!parts.includes(part)) throw new Error('--part is one of: ' + parts.join(', '));
 if (keep) mkdirSync(keep, { recursive: true });
+const { version: ours } = JSON.parse(readFileSync(new URL('../../extension/package.json', import.meta.url), 'utf8')) as { version: string };
+const [current, next] = [ours, ours.replace(/\d+$/, (patch) => String(Number(patch) + 1))];
 const work = mkdtempSync(path(tmpdir(), 'leftajar-proof-'));
 const began = Date.now();
+/** This looks at one day, so it is noon for the pretend family whenever it runs. */
+const timeZone = noonZone(began);
 /** What went wrong on a page that a parent or a child was looking at. */
 const faults: string[] = [];
 /** Each step needs the one before, so the first failure ends it. */
@@ -35,20 +45,18 @@ async function step(what: string, job: () => unknown): Promise<void> {
   } catch (error) { console.log('FAIL  ' + what); throw error; }
 }
 
-const londonTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
-if (londonTime > '23:40') throw new Error('It is nearly midnight, and this looks at one day. Run it again after midnight.');
 console.log('Building the servers, the page and two signed releases');
-buildServers();
-const releases = await throwawayReleases({ directory: path(work, 'made'), key: path(work, 'throwaway.pem'), versions: ['0.1.0', '0.1.1'], test: () => undefined });
+buildServers(path(work, 'servers'));
+const releases = await throwawayReleases({ directory: path(work, 'made'), key: path(work, 'throwaway.pem'), versions: [current, next], test: () => undefined });
 const live = path(work, 'live');
-cpSync(releases.of('0.1.0'), live, { recursive: true });
-const { settings, passphrase } = pretendFamily(work);
+cpSync(releases.of(current), live, { recursive: true });
+const { settings, passphrase } = pretendFamily(work, timeZone);
 const [familyPort, updatesPort] = [await freePort(), await freePort()];
 const origin = 'http://127.0.0.1:' + familyPort;
 const updatesOrigin = 'http://127.0.0.1:' + updatesPort;
 const family = new Program('family', {
   ...settings, LEFTAJAR_ORIGIN: origin, LEFTAJAR_PORT: String(familyPort), LEFTAJAR_DATA_DIR: path(work, 'data'), LEFTAJAR_RELEASE_DIR: live,
-  LEFTAJAR_PARENT_DIR: new URL('../../parent/dist', import.meta.url).pathname,
+  LEFTAJAR_PARENT_DIR: built.pages,
 });
 const updates = new Program('updates', { LEFTAJAR_UPDATE_ORIGIN: updatesOrigin, LEFTAJAR_PORT: String(updatesPort), LEFTAJAR_RELEASE_DIR: live });
 
@@ -82,7 +90,7 @@ async function clues(): Promise<string> {
 try {
   await family.start();
   await updates.start();
-  await step('the update server hands over the signed 0.1.0', () => install('0.1.0', laptopFiles));
+  await step('the update server hands over the signed ' + current, () => install(current, laptopFiles));
 
   const phone = await (await phoneBrowser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce' })).newPage();
   phone.setDefaultTimeout(15_000);
@@ -109,7 +117,7 @@ try {
     await phone.getByRole('button', { name: 'Join a laptop' }).click();
     await join(context, { origin }, await phone.locator('.code').innerText());
     await phone.getByRole('button', { name: 'Done' }).click();
-    await phone.getByText('0.1.0, the newest').waitFor();
+    await phone.getByText(current + ', the newest').waitFor();
   });
 
   const lastMinute = (): Promise<{ at: number; ended: boolean } | null> => onLaptop(async () => ((await chrome.storage.session.get('minute')) as { minute?: { at: number; ended: boolean } }).minute ?? null);
@@ -123,31 +131,18 @@ try {
     open.onerror = () => { no(open.error); };
     open.onsuccess = () => { const all = open.result.transaction('waiting').objectStore('waiting').getAllKeys(); all.onsuccess = () => { open.result.close(); done(all.result as string[]); }; };
   }));
-  const clock = (at: number): string => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' });
+  const clock = (at: number): string => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone });
   const minutes = async (): Promise<DayView['laptops'][number]['minutes']> => (await today()).laptops.flatMap((l) => l.minutes);
 
   const first = await nextMinute();
   await step('a picture arrives by itself and is on the parent page', async () => {
-    await until('it arrives', 20, async () => (await minutes()).length > 0);
+    // The one from joining can be a minute older. The page asks home once a minute, so it is loaded again only when this minute's is there.
+    await until('it arrives', 20, async () => (await minutes()).some((m) => clock(Date.parse(m.at)) === clock(first)));
     await phone.reload();
-    await phone.getByRole('button', { name: clock(first) + ', Page at docs.example' }).waitFor();
+    // Pictures are at least 30 seconds apart, so the one after joining and the timer's own can both be from this minute.
+    await phone.getByRole('button', { name: clock(first) + ', Page at docs.example' }).first().waitFor();
   });
-  if (wants('update')) await step('two windows side by side are both pictured', async () => {
-    const [opened] = await Promise.all([context.waitForEvent('page'), onLaptop(async () => {
-      const [left] = await chrome.windows.getAll();
-      await chrome.windows.update(left!.id!, { left: 0, top: 0, width: 683, height: 768 });
-      const right = await chrome.windows.create({ url: 'about:blank' });
-      await chrome.windows.update(right!.id!, { left: 683, top: 0, width: 683, height: 768 });
-    })]);
-    await opened.goto('https://game.example/');
-    const at = await nextMinute();
-    const both = await until('it arrives', 20, async () => (await minutes()).find((m) => Math.abs(Date.parse(m.at) - at) < 5000));
-    assert.deepEqual(both.windows.map((w) => w.pictured && w.page.url).toSorted(), ['https://docs.example/castles', 'https://game.example/']);
-    await opened.close();
-    await onLaptop(async () => { const [left] = await chrome.windows.getAll(); await chrome.windows.update(left!.id!, { width: 1366 }); });
-  });
-
-  if (wants('away')) {
+  if (part === 'outage') {
     // ---- The server is gone, as in a power cut ----
     await family.stop('SIGKILL');
     const during: number[] = [];
@@ -191,9 +186,8 @@ try {
         ...only!.gaps.map((g) => ({ from: Date.parse(g.from), to: Date.parse(g.to), reason: g.reason as string }))]
         .filter((p) => p.from >= first - 5000).toSorted((a, b) => a.from - b.from);
       pieces.slice(1).forEach((p, i) => { assert.ok(Math.abs(p.from - pieces[i]!.to) < 5000, 'a hole before ' + new Date(p.from).toISOString()); });
-      const before = wants('update') ? 2 : 1; // the first picture, and the two windows
-      assert.deepEqual(pieces.map((p) => p.reason), [...Array<string>(before).fill('pictured'), 'pictured', 'not-pictured', 'pictured', 'pictured']);
-      assert.ok(Math.abs(pieces[before + 1]!.from - during[1]!) < 5000);
+      assert.deepEqual(pieces.map((p) => p.reason), ['pictured', 'pictured', 'not-pictured', 'pictured', 'pictured']);
+      assert.ok(Math.abs(pieces[2]!.from - during[1]!) < 5000);
       return pieces.map((p) => `${clock(p.from)} ${p.reason}`).join(', ');
     });
 
@@ -235,7 +229,8 @@ try {
     held.push(await everythingKept(context));
     await step('nothing anywhere names the help site or a query', async () => {
       const places = {
-        'the parent page': await phone.content(), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
+        // Not its script, which holds the list of help sites so as never to ask for one.
+        'the parent page': await phone.evaluate(() => { const page = document.documentElement.cloneNode(true) as HTMLElement; for (const script of page.querySelectorAll('script')) script.remove(); return page.outerHTML; }), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
         'the laptop': held.join(),
       };
       // Ordinary pages do turn up there, so the search is looking in the right place.
@@ -244,34 +239,49 @@ try {
     });
   }
 
-  if (wants('update')) {
-    // ---- 0.1.1 ----
-    cpSync(releases.of('0.1.1'), live, { recursive: true });
+  if (part === 'update') {
+    await step('two windows side by side are both pictured', async () => {
+      const [opened] = await Promise.all([context.waitForEvent('page'), onLaptop(async () => {
+        const [left] = await chrome.windows.getAll();
+        await chrome.windows.update(left!.id!, { left: 0, top: 0, width: 683, height: 768 });
+        const right = await chrome.windows.create({ url: 'about:blank' });
+        await chrome.windows.update(right!.id!, { left: 683, top: 0, width: 683, height: 768 });
+      })]);
+      await opened.goto('https://game.example/');
+      const at = await nextMinute();
+      const both = await until('it arrives', 20, async () => (await minutes()).find((m) => Math.abs(Date.parse(m.at) - at) < 5000));
+      assert.deepEqual(both.windows.map((w) => w.pictured && w.page.url).toSorted(), ['https://docs.example/castles', 'https://game.example/']);
+      await opened.close();
+      await onLaptop(async () => { const [left] = await chrome.windows.getAll(); await chrome.windows.update(left!.id!, { width: 1366 }); });
+    });
+
+    // ---- The next version ----
+    cpSync(releases.of(next), live, { recursive: true });
     await step('a new release needs no restart: the laptop is told, and asks Chrome', async () => {
       await phone.reload();
-      await phone.getByText('0.1.0, not the newest (0.1.1)').waitFor();
+      await phone.getByText(`${current}, not the newest (${next})`).waitFor();
       await nextMinute();
       const asked = await until('Chrome answers', 30, () => onLaptop(async () => {
         const { updateAsked } = await chrome.storage.session.get('updateAsked') as { updateAsked?: { version: string; answer?: string | null } };
         return updateAsked && updateAsked.answer !== undefined ? updateAsked : null;
       }));
-      assert.equal(asked.version, '0.1.1');
+      assert.equal(asked.version, next);
       // Only a laptop with the policy has somewhere to look. What matters here is that Chrome was asked, and spoke.
       assert.ok(['no_update', 'throttled', 'update_available'].includes(asked.answer ?? ''), 'Chrome said ' + asked.answer);
       return 'Chrome said ' + asked.answer;
     });
-    await step('the signed 0.1.1 carries on where 0.1.0 left off', async () => {
+    await step(`the signed ${next} carries on where ${current} left off`, async () => {
       const before = (await today()).laptops;
-      await install('0.1.1', laptopFiles);
+      await install(next, laptopFiles);
       // Chrome does this part itself on a laptop. Here the files are swapped by hand, and only the restart is real.
       await onLaptop(() => { chrome.runtime.reload(); }).catch(() => undefined);
-      await until('0.1.1 runs', 20, async () => await onLaptop(() => chrome.runtime.getManifest().version).catch(() => '') === '0.1.1');
+      await until(next + ' runs', 20, async () => await onLaptop(() => chrome.runtime.getManifest().version).catch(() => '') === next);
       const at = await nextMinute();
       await until('its picture arrives', 30, async () => (await minutes()).some((m) => Math.abs(Date.parse(m.at) - at) < 5000));
       const after = (await today()).laptops;
       assert.deepEqual(after.map((l) => l.deviceId), before.map((l) => l.deviceId));
       await phone.reload();
-      await phone.getByText('0.1.1, the newest').waitFor();
+      await phone.getByText(next + ', the newest').waitFor();
       assert.equal(await phone.getByText('Still to arrive').count(), 0);
       await phone.locator('.laptops').scrollIntoViewIfNeeded();
       await shot('parent-updated');

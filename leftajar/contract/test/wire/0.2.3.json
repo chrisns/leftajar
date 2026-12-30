@@ -1,0 +1,938 @@
+{
+  "shape": "0f172a07acc889cb",
+  "laptopSends": {
+    "pair": {
+      "code": "ABCD2345",
+      "installId": "install-1",
+      "laptopName": "Blue laptop",
+      "version": "0.2.3"
+    },
+    "heartbeat": {
+      "sentAt": "2026-12-08T17:00:00Z",
+      "version": "0.2.3",
+      "waiting": 3,
+      "picturesFailing": false,
+      "chrome": "160",
+      "watchesCalls": true
+    },
+    "sendMinute": {
+      "id": "minute-1",
+      "at": "2026-12-08T17:00:00Z",
+      "screens": [
+        {
+          "left": 0,
+          "top": 0,
+          "width": 1366,
+          "height": 768
+        },
+        {
+          "left": -1920,
+          "top": -312,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "windows": [
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 1,
+            "area": {
+              "left": 0,
+              "top": 0,
+              "width": 1366,
+              "height": 768
+            },
+            "front": true
+          },
+          "page": {
+            "url": "https://docs.example/document/d/castles/edit",
+            "title": "Castles"
+          },
+          "picture": {
+            "id": "picture-1",
+            "takenAt": "2026-12-08T17:00:01Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
+          }
+        },
+        {
+          "pictured": false,
+          "source": {
+            "kind": "window",
+            "windowId": 2,
+            "area": {
+              "left": 0,
+              "top": 0,
+              "width": 1366,
+              "height": 768
+            },
+            "front": false
+          }
+        },
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 3,
+            "area": {
+              "left": -1920,
+              "top": -312,
+              "width": 1920,
+              "height": 1080
+            },
+            "front": false
+          },
+          "page": {
+            "url": "https://untitled.example/",
+            "title": ""
+          },
+          "picture": {
+            "id": "picture-2",
+            "takenAt": "2026-12-08T17:00:02Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
+          }
+        }
+      ],
+      "otherAppInFront": false
+    },
+    "sendGaps": {
+      "gaps": [
+        {
+          "id": "gap-0",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "not-in-use"
+        },
+        {
+          "id": "gap-1",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "not-pictured"
+        },
+        {
+          "id": "gap-2",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "other-app"
+        },
+        {
+          "id": "gap-3",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "failed"
+        },
+        {
+          "id": "gap-4",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "no-room"
+        }
+      ]
+    },
+    "myDay": {
+      "localDate": null
+    },
+    "checkIn": {
+      "waitSeconds": 20,
+      "rulesVersion": 3,
+      "rulesRefused": null,
+      "done": [
+        {
+          "id": "order-1",
+          "at": "2026-12-08T17:00:00Z",
+          "result": "done"
+        },
+        {
+          "id": "order-9",
+          "at": "2026-12-08T17:00:00Z",
+          "result": "cannot"
+        }
+      ],
+      "codes": 0,
+      "knows": []
+    },
+    "myRules": {
+      "knows": []
+    },
+    "sendCounted": {
+      "minutes": [
+        {
+          "at": "2026-12-08T17:00:00Z",
+          "as": "fun",
+          "seconds": 60,
+          "claimId": null
+        },
+        {
+          "at": "2026-12-08T17:01:00Z",
+          "as": "trust",
+          "seconds": 35,
+          "claimId": "claim-1"
+        },
+        {
+          "at": "2026-12-08T17:01:00Z",
+          "as": "school",
+          "seconds": 25,
+          "claimId": null
+        }
+      ]
+    },
+    "sendClaims": {
+      "claims": [
+        {
+          "id": "claim-1",
+          "button": "for-school",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "pressedAt": "2026-12-08T17:02:00Z",
+          "finishedAt": null,
+          "words": "volcano poster",
+          "page": {
+            "url": "https://www.youtube.com/watch",
+            "title": "Inside a volcano"
+          }
+        },
+        {
+          "id": "claim-2",
+          "button": "finding-out",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "pressedAt": "2026-12-08T17:02:00Z",
+          "finishedAt": "2026-12-08T17:20:00Z",
+          "words": null,
+          "page": null
+        }
+      ]
+    },
+    "ask": {
+      "kind": "site",
+      "id": "ask-1",
+      "at": "2026-12-08T17:00:00Z",
+      "words": "for my poster",
+      "url": "https://new.example/lava",
+      "title": "Lava"
+    },
+    "sendPageWords": {
+      "pages": [
+        {
+          "pictureId": "picture-1",
+          "comments": {
+            "state": "read",
+            "messages": [
+              {
+                "kind": "comment",
+                "author": "Linden Example",
+                "timeShown": "4:12 PM Today",
+                "text": "You can colour the lava"
+              }
+            ],
+            "cutShort": false
+          },
+          "chat": {
+            "state": "shut"
+          }
+        },
+        {
+          "pictureId": "picture-2",
+          "comments": {
+            "state": "unreadable"
+          },
+          "chat": {
+            "state": "read",
+            "messages": [],
+            "cutShort": false
+          }
+        }
+      ]
+    },
+    "raiseFlag": {
+      "id": "flag-1",
+      "at": "2026-12-08T17:00:00Z",
+      "pictureId": "picture-1",
+      "what": "someone-was-horrible"
+    },
+    "myNotes": {
+      "localDate": null
+    },
+    "sendCalls": {
+      "calls": [
+        {
+          "id": "call-1",
+          "service": "meet",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z"
+        }
+      ]
+    },
+    "tell": {
+      "id": "tell-1",
+      "at": "2026-12-08T17:21:00Z"
+    },
+    "sendCodes": {
+      "codes": [
+        {
+          "id": "code-1",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "code",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-08T18:00:00Z",
+            "gives": [
+              {
+                "day": "2026-12-08",
+                "minutes": 60
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "serverReplies": {
+    "pair": {
+      "deviceId": "laptop-1",
+      "token": "ttttttttttttttttttttttttttttttttttttttttttt",
+      "childName": "Juniper",
+      "keptDays": 7,
+      "childId": "child-1",
+      "serverTime": "2026-12-08T17:00:00Z",
+      "timeZone": "Europe/London"
+    },
+    "heartbeat": {
+      "serverTime": "2026-12-08T17:00:00Z",
+      "newestVersion": "0.2.0",
+      "keptDays": 7,
+      "timeZone": "Europe/London",
+      "callRules": {
+        "allowed": [
+          "meet",
+          "zoom"
+        ],
+        "weekdays": {
+          "from": "16:00",
+          "to": "18:00"
+        },
+        "weekend": "any"
+      },
+      "copyMessages": true,
+      "helpLine": "usual"
+    },
+    "sendMinute": {},
+    "sendGaps": {},
+    "myDay": {
+      "childName": "Juniper",
+      "localDate": "2026-12-08",
+      "today": "2026-12-08",
+      "days": [
+        "2026-12-08",
+        "2026-12-07"
+      ],
+      "timeZone": "Europe/London",
+      "keptDays": 7,
+      "laptops": [
+        {
+          "deviceId": "laptop-1",
+          "name": "Blue laptop",
+          "minutes": [
+            {
+              "id": "minute-1",
+              "at": "2026-12-08T17:00:00Z",
+              "screens": [
+                {
+                  "left": 0,
+                  "top": 0,
+                  "width": 1366,
+                  "height": 768
+                },
+                {
+                  "left": -1920,
+                  "top": -312,
+                  "width": 1920,
+                  "height": 1080
+                }
+              ],
+              "windows": [
+                {
+                  "pictured": true,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 1,
+                    "area": {
+                      "left": 0,
+                      "top": 0,
+                      "width": 1366,
+                      "height": 768
+                    },
+                    "front": true
+                  },
+                  "page": {
+                    "url": "https://docs.example/document/d/castles/edit",
+                    "title": "Castles"
+                  },
+                  "picture": {
+                    "id": "picture-1",
+                    "takenAt": "2026-12-08T17:00:01Z",
+                    "hasSmall": true
+                  }
+                },
+                {
+                  "pictured": false,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 2,
+                    "area": {
+                      "left": 0,
+                      "top": 0,
+                      "width": 1366,
+                      "height": 768
+                    },
+                    "front": false
+                  }
+                },
+                {
+                  "pictured": true,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 3,
+                    "area": {
+                      "left": -1920,
+                      "top": -312,
+                      "width": 1920,
+                      "height": 1080
+                    },
+                    "front": false
+                  },
+                  "page": {
+                    "url": "https://untitled.example/",
+                    "title": ""
+                  },
+                  "picture": {
+                    "id": "picture-2",
+                    "takenAt": "2026-12-08T17:00:02Z",
+                    "hasSmall": true
+                  }
+                }
+              ],
+              "otherAppInFront": false
+            }
+          ],
+          "gaps": [
+            {
+              "from": "2026-12-08T16:00:00Z",
+              "to": "2026-12-08T17:00:00Z",
+              "reason": "no-word"
+            },
+            {
+              "from": "2026-12-08T17:01:00Z",
+              "to": "2026-12-08T17:03:00Z",
+              "reason": "not-pictured"
+            }
+          ]
+        }
+      ],
+      "kept": [
+        {
+          "keepId": "keep-1",
+          "by": "Alex",
+          "keptAt": "2026-12-08T18:00:00Z",
+          "note": "Unkind words. School told.",
+          "extendedBy": null,
+          "letGoBy": null,
+          "from": "2026-12-08T16:50:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "pictures": 16,
+          "reviewOn": "2026-12-22",
+          "goesOn": "2026-12-29"
+        }
+      ],
+      "putAway": true,
+      "callRules": {
+        "allowed": [
+          "meet",
+          "zoom"
+        ],
+        "weekdays": {
+          "from": "16:00",
+          "to": "18:00"
+        },
+        "weekend": "any"
+      },
+      "calls": [
+        {
+          "callId": "call-1",
+          "service": "Google Meet",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "seen": {
+            "by": "Alex",
+            "at": "2026-12-08T18:00:00Z"
+          }
+        }
+      ],
+      "tells": [
+        {
+          "tellId": "tell-1",
+          "at": "2026-12-08T17:21:00Z",
+          "seen": null
+        }
+      ],
+      "copyMessages": true,
+      "helpLine": "usual"
+    },
+    "checkIn": {
+      "serverTime": "2026-12-08T17:00:00Z",
+      "rulesVersion": 4,
+      "orders": [
+        {
+          "id": "order-1",
+          "by": "Alex",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "give",
+            "day": "2026-12-08",
+            "minutes": 15
+          }
+        },
+        {
+          "id": "order-2",
+          "by": "Alex",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "stop-fun",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-09T04:00:00Z"
+          }
+        },
+        {
+          "id": "order-3",
+          "by": "Sam",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "fun-until",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-08T20:00:00Z"
+          }
+        },
+        {
+          "id": "order-4",
+          "by": "Sam",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "open-site",
+            "site": {
+              "domain": "new.example",
+              "path": "/lava"
+            },
+            "as": "school",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-09T04:00:00Z"
+          }
+        },
+        {
+          "id": "order-5",
+          "by": "Sam",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "correct",
+            "day": "2026-12-09",
+            "minutes": -9,
+            "correctionId": "correction-1"
+          }
+        },
+        {
+          "id": "code-1",
+          "by": "A code",
+          "at": "2026-12-08T17:00:00Z",
+          "what": {
+            "kind": "code",
+            "from": "2026-12-08T17:00:00Z",
+            "to": "2026-12-08T18:00:00Z",
+            "gives": [
+              {
+                "day": "2026-12-08",
+                "minutes": 60
+              }
+            ]
+          }
+        }
+      ],
+      "used": [
+        {
+          "day": "2026-12-08",
+          "funSeconds": 1200,
+          "trustSeconds": 300
+        }
+      ],
+      "askAnswers": [
+        {
+          "askId": "ask-1",
+          "says": "yes",
+          "note": null,
+          "by": "Alex",
+          "at": "2026-12-08T17:00:00Z"
+        }
+      ],
+      "codes": {
+        "version": 1796749200000,
+        "secret": "LEFTAJARLEFTAJARLEFTAJARLEFTAJAR",
+        "minutes": 60
+      },
+      "gaveBack": [
+        {
+          "id": "answer-1",
+          "by": "Alex",
+          "minutes": 12,
+          "day": "2026-12-08"
+        }
+      ]
+    },
+    "myRules": {
+      "rules": [
+        {
+          "timeZone": "Europe/London",
+          "sites": [
+            {
+              "domain": "sums.example",
+              "path": null,
+              "kind": "school"
+            },
+            {
+              "domain": "library.example",
+              "path": null,
+              "kind": "neutral"
+            },
+            {
+              "domain": "atlas.example",
+              "path": "/kids",
+              "kind": "either"
+            },
+            {
+              "domain": "youtube.com",
+              "path": null,
+              "kind": "play"
+            },
+            {
+              "domain": "games.example",
+              "path": null,
+              "kind": "just-play"
+            },
+            {
+              "domain": "new.example",
+              "path": null,
+              "kind": "ask"
+            },
+            {
+              "domain": "shut.example",
+              "path": null,
+              "kind": "closed"
+            }
+          ],
+          "unlisted": "either",
+          "calendar": {
+            "terms": [
+              {
+                "from": "2026-09-02",
+                "to": "2026-12-18"
+              }
+            ],
+            "daysOff": [
+              {
+                "name": "Half term",
+                "dates": {
+                  "from": "2026-10-26",
+                  "to": "2026-10-30"
+                }
+              }
+            ],
+            "knownUntil": "2027-08-31",
+            "chosen": [
+              {
+                "date": "2026-12-09",
+                "type": "holiday"
+              }
+            ]
+          },
+          "days": {
+            "school": {
+              "funMinutes": 60,
+              "funOpens": "15:30",
+              "laptopOpens": null
+            },
+            "weekend": {
+              "funMinutes": 120,
+              "funOpens": "08:00",
+              "laptopOpens": null
+            },
+            "holiday": {
+              "funMinutes": 120,
+              "funOpens": "08:00",
+              "laptopOpens": null
+            }
+          },
+          "nights": {
+            "beforeSchool": {
+              "funCloses": "19:00",
+              "laptopCloses": null
+            },
+            "other": {
+              "funCloses": "20:00",
+              "laptopCloses": "21:00"
+            }
+          },
+          "trustMinutes": 30,
+          "schoolPastTrust": "stays-free",
+          "mayTakeMinutes": false,
+          "warnAt": [
+            10,
+            3
+          ],
+          "childId": "child-1",
+          "version": 4,
+          "startsOn": "2026-12-08",
+          "savedBy": "Alex",
+          "savedAt": "2026-12-07T20:00:00Z"
+        }
+      ]
+    },
+    "sendCounted": {
+      "used": [
+        {
+          "day": "2026-12-08",
+          "funSeconds": 1200,
+          "trustSeconds": 300
+        }
+      ]
+    },
+    "sendClaims": {},
+    "ask": {},
+    "sendPageWords": {},
+    "raiseFlag": {},
+    "myNotes": {
+      "localDate": "2026-12-08",
+      "claims": [
+        {
+          "id": "claim-1",
+          "button": "for-school",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "pressedAt": "2026-12-08T17:02:00Z",
+          "finishedAt": null,
+          "words": "volcano poster",
+          "page": {
+            "url": "https://www.youtube.com/watch",
+            "title": "Inside a volcano"
+          },
+          "deviceId": "laptop-1"
+        }
+      ],
+      "answers": [
+        {
+          "id": "answer-1",
+          "childId": "child-1",
+          "deviceId": "laptop-1",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "says": "school",
+          "by": "Alex",
+          "at": "2026-12-08T19:00:00Z"
+        }
+      ],
+      "corrections": [
+        {
+          "id": "correction-1",
+          "childId": "child-1",
+          "deviceId": "laptop-1",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "answerId": "answer-1",
+          "way": "give-back",
+          "minutes": 9,
+          "day": "2026-12-08",
+          "by": "Alex",
+          "at": "2026-12-08T19:00:00Z"
+        }
+      ],
+      "counted": [
+        {
+          "deviceId": "laptop-1",
+          "at": "2026-12-08T17:00:00Z",
+          "as": "fun",
+          "seconds": 60,
+          "claimId": null
+        }
+      ],
+      "messages": [
+        {
+          "page": {
+            "url": "https://docs.example/document/d/castles/edit",
+            "title": "Castles"
+          },
+          "notRead": 2,
+          "messages": [
+            {
+              "from": "page",
+              "deviceId": "laptop-1",
+              "pictureIds": [
+                "picture-1"
+              ],
+              "first": "2026-12-08T17:00:00Z",
+              "last": "2026-12-08T17:00:00Z",
+              "message": {
+                "kind": "comment",
+                "author": "Linden Example",
+                "timeShown": "4:12 PM Today",
+                "text": "You can colour the lava"
+              },
+              "copies": 1,
+              "noLongerOnPage": false
+            },
+            {
+              "from": "picture",
+              "deviceId": "laptop-1",
+              "pictureIds": [
+                "picture-2"
+              ],
+              "first": "2026-12-08T17:00:00Z",
+              "last": "2026-12-08T17:00:00Z",
+              "line": "nice castle"
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "pictureId": "picture-1",
+          "because": {
+            "kind": "listed-word",
+            "word": "lava",
+            "message": {
+              "kind": "comment",
+              "author": "Linden Example",
+              "timeShown": "4:12 PM Today",
+              "text": "You can colour the lava"
+            }
+          }
+        },
+        {
+          "pictureId": "picture-1",
+          "because": {
+            "kind": "new-name",
+            "name": "Linden Example"
+          }
+        },
+        {
+          "pictureId": "picture-1",
+          "because": {
+            "kind": "new-site",
+            "site": "new.example"
+          }
+        }
+      ],
+      "suggestions": [
+        {
+          "deviceId": "laptop-1",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "says": "changed-part-way",
+          "changedAt": "2026-12-08T17:10:00Z",
+          "pictures": 12,
+          "because": "The last pictures do not mention volcanoes.",
+          "reasons": [
+            {
+              "kind": "pages-match-topic",
+              "text": "3 pages match the topic",
+              "pictureIds": [
+                "picture-1"
+              ]
+            },
+            {
+              "kind": "no-school-page",
+              "text": "No school page was used",
+              "pictureIds": [
+                "picture-2"
+              ]
+            },
+            {
+              "kind": "no-page-matches-topic",
+              "text": "No page matches the topic",
+              "pictureIds": [
+                "picture-2"
+              ]
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "id": "flag-1",
+          "deviceId": "laptop-1",
+          "at": "2026-12-08T17:00:00Z",
+          "pictureId": "picture-1",
+          "raised": {
+            "who": "child",
+            "what": "someone-was-horrible"
+          },
+          "seen": null
+        },
+        {
+          "id": "flag-2",
+          "deviceId": "laptop-1",
+          "at": "2026-12-08T17:00:00Z",
+          "pictureId": "picture-1",
+          "raised": {
+            "who": "parent",
+            "by": "Sam",
+            "words": "Ask about this"
+          },
+          "seen": {
+            "by": "Sam",
+            "at": "2026-12-08T17:00:00Z"
+          }
+        }
+      ],
+      "toLookAt": [
+        {
+          "kind": "flag",
+          "why": "Juniper told you: someone was horrible",
+          "deviceId": "laptop-1",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "pictureIds": [
+            "picture-1"
+          ]
+        }
+      ],
+      "notShown": [
+        {
+          "kind": "new",
+          "rows": 3
+        }
+      ],
+      "reading": {
+        "on": true,
+        "notReadYet": 4,
+        "couldNotRead": 1
+      },
+      "words": {
+        "marked": [
+          "stupid"
+        ],
+        "topics": [
+          "volcanoes"
+        ]
+      },
+      "unlistedAfter": "uses-fun",
+      "lookedBy": [
+        "Alex"
+      ],
+      "messagesOff": true
+    },
+    "sendCalls": {},
+    "tell": {},
+    "sendCodes": {}
+  }
+}

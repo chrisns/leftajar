@@ -1,4 +1,4 @@
-import { constants, createDecipheriv, createHash, createPrivateKey, generateKeyPairSync, privateDecrypt, privateEncrypt } from 'node:crypto';
+import { constants, createHash, generateKeyPairSync, privateEncrypt } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,8 +8,8 @@ import { manifestUpdateUrl, withManifest } from '../src/check-package.ts';
 import { signCrx, signCrxWith } from '../src/crx.ts';
 import { extensionIdOf } from '../src/key.ts';
 import { kmsSigner } from '../src/kms.ts';
-import { importToKms } from '../src/kms-import.ts';
-import { release, type Elsewhere, type Workspace } from '../src/release.ts';
+import { checkProof, proofType, type Run } from '../src/github.ts';
+import { release, undo, type Elsewhere, type Workspace } from '../src/release.ts';
 import { openCrx } from '../src/verify.ts';
 import { zip } from '../src/zip.ts';
 
@@ -42,44 +42,43 @@ describe('Google Cloud KMS', () => {
     await expect(kmsSigner('signing', 't', google())).rejects.toThrow('named in full');
     await expect(kmsSigner(name, 'do-not-repeat-me', async () => answer({ error: { message: 'Permission denied' } }, 403))).rejects.toThrow(/^(?!.*do-not-repeat-me).*403.*Permission denied/);
   });
-  test('is given the key locked, so that only its import job can open it', async () => {
-    const job = generateKeyPairSync('rsa', { modulusLength: 3072 });
-    let sent: { wrappedKey: string; algorithm: string } | undefined;
-    let looks = 0;
-    const ask = (state: string, after = 'ENABLED', held = publicKey): typeof fetch => async (url, init) => {
-      if (String(url).endsWith('/publicKey')) return answer({ pem: held.export({ type: 'spki', format: 'pem' }) });
-      if (String(url).endsWith(name)) { looks += 1; return answer(looks === 1 ? { state: 'PENDING_IMPORT' } : { state: after, importFailureReason: 'made up' }); }
-      if (!init?.body) return answer({ state, importMethod: 'RSA_OAEP_3072_SHA256_AES_256', publicKey: { pem: job.publicKey.export({ type: 'spki', format: 'pem' }) } });
-      sent = JSON.parse(String(init.body)) as typeof sent;
-      return answer({ name });
-    };
-    await expect(importToKms(privateKey, 'key', 'job', 't', ask('EXPIRED'))).rejects.toThrow('EXPIRED');
-    expect(sent).toBeUndefined();
-    const soon = async (): Promise<void> => undefined;
-    await expect(importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE', 'IMPORT_FAILED'), soon)).rejects.toThrow('made up');
-    looks = 0;
-    await expect(importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE', 'ENABLED', job.publicKey), soon)).rejects.toThrow('not the same key');
-    looks = 0;
-    expect(await importToKms(privateKey, 'key', 'job', 't', ask('ACTIVE'), soon)).toBe(name);
-    expect(looks).toBe(2);
-    const wrapped = Buffer.from(sent!.wrappedKey, 'base64');
-    const once = privateDecrypt({ key: job.privateKey, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, wrapped.subarray(0, 384));
-    const open = createDecipheriv('id-aes256-wrap-pad', once, Buffer.from('a65959a6', 'hex'));
-    const der = Buffer.concat([open.update(wrapped.subarray(384)), open.final()]);
-    expect(extensionIdOf(createPrivateKey({ key: der, type: 'pkcs8', format: 'der' }))).toBe(extensionIdOf(privateKey));
-    expect(wrapped.includes(privateKey.export({ type: 'pkcs8', format: 'der' }).subarray(0, 64))).toBe(false);
+});
+
+describe("GitHub's proof", () => {
+  const wanted = { commit: 'c'.repeat(40), version: '0.3.0', code: 'd'.repeat(32) };
+  const saying = (...predicates: object[]) => {
+    const calls: string[][] = [];
+    const run: Run = (_patience, ...words) => { calls.push(words); return words[1] === 'repo' ? 'made-up/repo' : JSON.stringify(predicates.map((predicate) => ({ verificationResult: { statement: { predicate } } }))); };
+    return { run, calls };
+  };
+  test('must be from the signing workflow, on main', () => {
+    const { run, calls } = saying({ ...wanted, version: '0.2.0' }, wanted);
+    checkProof(run, 'a.crx', wanted);
+    expect(calls[1]!.join(' ')).toContain('attestation verify a.crx --repo made-up/repo --signer-workflow made-up/repo/.github/workflows/release.yml --source-ref refs/heads/main');
+  });
+  test('must be about this commit, version and code', () => {
+    for (const wrong of [{ commit: 'e'.repeat(40) }, { version: '0.3.1' }, { code: 'f'.repeat(32) }]) expect(() => { checkProof(saying({ ...wanted, ...wrong }).run, 'a.crx', wanted); }).toThrow('not about 0.3.0');
+    expect(() => { checkProof(saying().run, 'a.crx', wanted); }).toThrow('not about 0.3.0');
+  });
+  test('is made for the words that are checked', () => {
+    const workflow = readFileSync(new URL('../../../.github/workflows/release.yml', import.meta.url), 'utf8');
+    expect(workflow).toContain(`predicate-type: ${proofType}\n`);
   });
 });
 
 describe('a package signed somewhere else', () => {
   let home: string;
   let at = '0.1.0';
+  let commit = 'a'.repeat(40);
+  const built: string[] = [];
   const manifest = (): Buffer => Buffer.from(JSON.stringify({ manifest_version: 3, name: 'Leftajar', minimum_chrome_version: '140', version: at, background: { service_worker: 'worker.js' } }));
   const work: Workspace = { version: () => at, setVersion: (version) => { at = version; }, test: () => undefined, build: () => new Map([['manifest.json', manifest()], ['worker.js', Buffer.from('one')]]) };
   const go = (elsewhere: Elsewhere) => release(home, work, { unlock: async () => elsewhere, agree: async () => true }, 'patch');
   const elsewhere = (change: (files: Map<string, Buffer>) => void, key = privateKey): Elsewhere => ({
     extensionId: extensionIdOf(privateKey),
-    signedPackage: async (version, code) => {
+    commit: () => commit,
+    signedPackage: async (version, code, from) => {
+      built.push(`${version} from ${from[0]!}`);
       const files = new Map(withManifest(work.build(), { update_url: manifestUpdateUrl }));
       expect([version, code]).toEqual([at, codeOf(files)]); // what GitHub is asked for is what it would build
       change(files);
@@ -97,6 +96,16 @@ describe('a package signed somewhere else', () => {
   test('goes out if it holds exactly what was built here', async () => {
     const made = await go(elsewhere(() => undefined));
     expect(made.release.sha256).toBe(createHash('sha256').update(readFileSync(join(home, 'kept/leftajar-0.1.0.crx'))).digest('hex'));
+  });
+  test('an undo is built again from the commit that its code first went out from', async () => {
+    built.length = 0;
+    const right = elsewhere(() => undefined);
+    await go(right);
+    commit = 'b'.repeat(40);
+    await go(right);
+    commit = 'c'.repeat(40);
+    await undo(home, work, { unlock: async () => right }, '0.1.0');
+    expect(built).toEqual(['0.1.0 from a', '0.1.1 from b', '0.1.2 from a']);
   });
   test('is refused with one changed or added file, or another key, and nothing is recorded', async () => {
     const stranger = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey;

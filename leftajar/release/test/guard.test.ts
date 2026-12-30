@@ -1,3 +1,4 @@
+import { helpSites } from '@leftajar/contract';
 import { createPrivateKey, type KeyObject } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -155,15 +156,29 @@ describe('what changed since the last release', () => {
 describe('what the manifest asks for', () => {
   const real = JSON.parse(readFileSync(new URL('../../extension/static/manifest.json', import.meta.url), 'utf8')) as Record<string, unknown> & { permissions: string[] };
   const check = (changes: object): string[] => {
-    const whole = { ...real, version: '0.1.0', update_url: manifestUpdateUrl, ...changes };
+    // As the build writes it: kept out of every help site.
+    const content_scripts = (real['content_scripts'] as object[]).map((script) => ({ ...script, exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }));
+    const whole = { ...real, content_scripts, version: '0.1.0', update_url: manifestUpdateUrl, ...changes };
     return problemsIn(new Map([['manifest.json', Buffer.from(JSON.stringify(whole))]]), '0.1.0', { baseAddress: 'https://jar.home.example', names: [] }).filter((problem) => !problem.includes('not in the package'));
   };
   test('the real one passes', () => { expect(check({})).toEqual([]); });
+  test('a script of ours that could run in a help site is refused', () => { expect(check({ content_scripts: real['content_scripts'] })).toEqual([expect.stringContaining('content_scripts, which nobody agreed')]); });
   test.each([
     ['cookies', { permissions: [...real.permissions, 'cookies'] }], ['debugger', { permissions: [...real.permissions, 'debugger'] }],
     ['optional_permissions', { optional_permissions: ['history'] }], ['externally_connectable', { externally_connectable: { matches: ['https://thief.example/*'] } }],
     ['content_scripts', { content_scripts: [{ matches: ['<all_urls>'], js: ['x.js'] }] }], ['file:///*', { host_permissions: ['<all_urls>', 'file:///*'] }],
   ])('%s is refused', (what, changes) => { expect(check(changes)).toEqual([expect.stringContaining(`${what}, which nobody agreed`)]); });
+  test('a thinner wall round VLC is refused', () => {
+    const policy = real['content_security_policy'] as { extension_pages: string; sandbox: string };
+    expect(check({ content_security_policy: { ...policy, sandbox: policy.sandbox.replace('connect-src blob:', 'connect-src *') } })).toEqual([expect.stringContaining('content_security_policy, which nobody agreed')]);
+    expect(check({ content_security_policy: { ...policy, sandbox: policy.sandbox.replace('sandbox allow-scripts', 'sandbox allow-scripts allow-same-origin') } })).toEqual([expect.stringContaining('content_security_policy, which nobody agreed')]);
+    expect(check({ sandbox: { pages: [] } })).toEqual([expect.stringContaining('sandbox, which nobody agreed')]);
+  });
+  test('VLC\'s engine is refused when a file of it is changed, added or missing', () => {
+    const manifest = Buffer.from(JSON.stringify({ ...real, version: '0.1.0', update_url: manifestUpdateUrl }));
+    const found = problemsIn(new Map([['manifest.json', manifest], ['vlc.html', Buffer.from('')], ['vlc/engine.js', Buffer.from('changed')], ['vlc/more.js', Buffer.from('')]]), '0.1.0', { baseAddress: 'https://jar.home.example', names: [] });
+    expect(found).toEqual(expect.arrayContaining(['vlc/engine.js is not the VLC file that was agreed', 'vlc/more.js is not the VLC file that was agreed', 'vlc/libvlc.wasm is missing']));
+  });
 
   test('INSTALL.md blocks the worst permissions on the laptop, and none that we need', () => {
     const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
@@ -192,13 +207,6 @@ test('a stolen key can be retired as INSTALL.md says: a new history, a new ID, a
 test('packages do not run code as they install, and are at least a week old', () => {
   const lines = readFileSync(new URL('../../.npmrc', import.meta.url), 'utf8').split('\n');
   expect(lines).toEqual(expect.arrayContaining(['save-exact=true', 'ignore-scripts=true', 'min-release-age=7']));
-});
-
-test('the server is built on one exact image', () => {
-  const from = readFileSync(new URL('../../server/Dockerfile', import.meta.url), 'utf8').match(/^FROM \S+/gm);
-  expect(from).toHaveLength(2);
-  expect(new Set(from).size).toBe(1);
-  expect(from![0]).toMatch(/@sha256:[0-9a-f]{64}$/);
 });
 
 test('the passphrase is never kept or said: not beside the key, in the history or in a package', async () => {

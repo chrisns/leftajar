@@ -1,4 +1,7 @@
-import { Version } from '@leftajar/contract';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
+import { vlcParts } from './vlc-parts.ts';
+import { helpSites, Version } from '@leftajar/contract';
 import * as path from 'node:path/posix';
 
 /**
@@ -36,8 +39,25 @@ export type Private = {
  */
 const agreed = {
   parts: ['manifest_version', 'name', 'description', 'version', 'minimum_chrome_version', 'update_url', 'background', 'action', 'options_ui', 'icons', 'permissions', 'host_permissions', 'storage'],
-  permissions: ['alarms', 'idle', 'scripting', 'storage', 'system.display', 'tabs', 'unlimitedStorage', 'webNavigation'],
+  // declarativeNetRequest: closes a site to a child by an exact rule while our worker sleeps. It cannot read what is visited.
+  permissions: ['alarms', 'declarativeNetRequest', 'idle', 'scripting', 'storage', 'system.display', 'tabs', 'unlimitedStorage', 'webNavigation'],
   host_permissions: ['<all_urls>'],
+  /** Whole, so that not one more page, file or moment slips in. */
+  exactly: {
+    // Counts fun time, says how long is left, and shows why a page has closed. Never in a help site.
+    content_scripts: [{ matches: ['http://*/*', 'https://*/*'], js: ['page.js'], run_at: 'document_start', exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }],
+    // Plays a film saved on the laptop, so that it is counted and shuts at bedtime. ChromeOS offers it in Files.
+    file_handlers: [{ action: '/film.html', name: 'Leftajar films', accept: { 'video/mp4': ['.mp4', '.m4v'], 'video/x-matroska': ['.mkv'], 'video/webm': ['.webm'], 'video/quicktime': ['.mov'], 'video/x-msvideo': ['.avi'] } }],
+    // VLC's engine, for a film that Chrome cannot play, and the wall round it: no chrome.* and no storage. See vlc.html.
+    // frame-src: without it that page could send itself to a site, with what it knows in the address.
+    sandbox: { pages: ['vlc.html'] },
+    content_security_policy: { extension_pages: "script-src 'self'; object-src 'self'; frame-src 'self'", sandbox: "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob:; style-src 'unsafe-inline'" },
+    // Its threads need shared memory, which Chrome gives only to a page shut off from other sites.
+    cross_origin_embedder_policy: { value: 'require-corp' },
+    cross_origin_opener_policy: { value: 'same-origin' },
+    // The page a closed site is moved to.
+    web_accessible_resources: [{ resources: ['not-open.html'], matches: ['http://*/*', 'https://*/*'] }],
+  } as Record<string, unknown>,
 };
 
 /**
@@ -51,7 +71,7 @@ export function problemsIn(files: ReadonlyMap<string, Buffer>, version: string, 
   if (manifest.version !== version) problems.push(`manifest.json says ${manifest.version}, not ${version}`);
   if (manifest['update_url'] !== manifestUpdateUrl) problems.push('update_url in manifest.json is not the agreed one');
   if ('key' in manifest) problems.push('manifest.json must not hold a key: the signature gives the ID');
-  for (const part of Object.keys(manifest)) if (part !== 'key' && !agreed.parts.includes(part)) problems.push(`manifest.json has ${part}, which nobody agreed`);
+  for (const part of Object.keys(manifest)) if (part !== 'key' && !agreed.parts.includes(part) && !(part in agreed.exactly && isDeepStrictEqual(manifest[part as keyof typeof manifest], agreed.exactly[part]))) problems.push(`manifest.json has ${part}, which nobody agreed`);
   for (const part of ['permissions', 'host_permissions'] as const) {
     for (const name of [manifest[part] ?? []].flat().map(String)) if (!agreed[part].includes(name)) problems.push(`manifest.json asks for ${name}, which nobody agreed`);
   }
@@ -72,7 +92,10 @@ export function problemsIn(files: ReadonlyMap<string, Buffer>, version: string, 
     ['its own version written into the code, which would be wrong after an undo', new RegExp(`(["'\`])${escaped(version)}\\1`)],
     ...hidden.names.map((name, i): [string, RegExp] => [`name ${i + 1} on your list`, new RegExp(`(?<![\\p{L}\\p{N}])${escaped(name)}(?![\\p{L}\\p{N}])`, 'iu')]),
   ];
+  if (files.has('vlc.html')) for (const name of Object.keys(vlcParts)) if (!files.has(name)) problems.push(`${name} is missing`);
   for (const [name, data] of files) {
+    // Somebody else's, and known to the byte. So there is nothing of ours to look for in it.
+    if (name.startsWith('vlc/')) { if (createHash('sha256').update(data).digest('hex') !== vlcParts[name]) problems.push(`${name} is not the VLC file that was agreed`); continue; }
     if (!/\.(?:js|css|html|json|png|svg|woff2|txt)$/.test(name) || /(?:^|\/)\./.test(name)) problems.push(`${name} is not a kind of file that belongs in the package`);
     const text = name === 'manifest.json' ? JSON.stringify({ ...manifest, version: '' }) : data.toString('utf8');
     const looked = [text, spoken(text), name];
