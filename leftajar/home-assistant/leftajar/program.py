@@ -113,8 +113,8 @@ class Program:
         if process is None:
             return
         if process.returncode is None:
-            with suppress(ProcessLookupError):
-                process.terminate()
+            # run.mjs stops it when the pipe closes. A signal is only for one that hangs: some machines allow none in a container.
+            process.stdin.close()
             try:
                 await asyncio.wait_for(process.wait(), STOP_SECONDS)
             except TimeoutError:

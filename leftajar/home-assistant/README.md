@@ -23,7 +23,7 @@ The parents' page is still there, at `/leftajar`, with its own passphrase. Only 
 ## Before you start
 
 1. **https.** Laptops refuse anything else. A real name with a real certificate needs nothing more. For a number such as `https://192.0.2.10:8123` you must make a certificate, and every laptop must be given its authority through Google's Admin console.
-2. **A disk of its own for the pictures.** Home Assistant backs up its own folders, so pictures there would outlive their seven days. It refuses those, network disks and the inside of its own container. In Docker add `-v leftajar:/leftajar`. On Kubernetes add a volume to the pod.
+2. **A disk of its own for the pictures.** Home Assistant backs up its own folders, so pictures there would outlive their seven days. It refuses those, network disks and the inside of its own container. In Docker add `-v leftajar:/leftajar`. On Kubernetes add a `hostPath` volume at `/leftajar` and a `nodeSelector` for its machine: a network volume is refused, because SQLite's locks do not hold there.
 3. **A login for each parent, and another for each child.** Never share one.
 
 ## Put it in
