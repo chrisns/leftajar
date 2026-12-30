@@ -94,13 +94,14 @@ npm run check                     # types, then tests
 npm run typecheck -- extension    # one package
 npx vitest run server             # one package
 npm run browser                   # the parts that only exist in a real browser, about seven minutes
-npm run prove                     # all of it, on a computer left alone and unlocked, about ten minutes
+npm run browser -- --only quick   # those that need no real minutes, about three minutes
+npm run prove                     # all of it, on a computer left alone and unlocked, about eight minutes
 node proof/scripts/prove.ts       # only the parts together, about ten minutes
 ```
 
 `npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. The parts run side by side (`--together`), so it takes as long as the slowest. `npm run release`, in `release/`, runs all of it first. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
 
-GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `node proof/scripts/all.ts --list` names the parts, and a part that no job runs fails the first job. They pass at any hour: the pretend family lives where it is noon (`extension/test/noon.ts`).
+GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `proof/scripts/known.ts` names the parts, and says which need real minutes to pass. Each GitHub job runs a share of one kind (`--only quick --share 2/3`), and every job fails if a kind or a share has none. All but the real minutes take about a minute. **Those decide how long it takes, about six minutes:** a computer that goes to sleep, a home that is away for three minutes and Chrome's own timer cannot be hurried. They pass at any hour: the pretend family lives where it is noon (`extension/test/noon.ts`).
 
 In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
 

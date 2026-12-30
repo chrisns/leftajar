@@ -8,9 +8,12 @@ import { join } from 'node:path';
 export const root = new URL('../../', import.meta.url).pathname;
 const { PATH = '', HOME = '' } = process.env;
 
-/** The same three files and the same page that go in the image. */
-export function buildServers(): void {
-  for (const [command, ...args] of [['npm', 'run', '--silent', 'build', '-w', '@leftajar/server'], [process.execPath, 'parent/scripts/build.ts']] as [string, ...string[]][]) {
+/** Where the built servers are, and the built pages. */
+export const built = { servers: root + 'server/dist', pages: root + 'parent/dist' };
+/** The same three files and the same page that go in the image. apart: in a directory of its own, for one that runs beside another that builds them too. */
+export function buildServers(apart: string | null = null): void {
+  if (apart) Object.assign(built, { servers: join(apart, 'servers'), pages: join(apart, 'pages') });
+  for (const [command, ...args] of [['npm', 'run', '--silent', 'build', '-w', '@leftajar/server', '--', '--outdir=' + built.servers], [process.execPath, 'parent/scripts/build.ts', built.pages]] as [string, ...string[]][]) {
     const done = spawnSync(command, args, { cwd: root, encoding: 'utf8' });
     if (done.status !== 0) throw new Error('Building failed: ' + done.stdout + done.stderr);
   }
@@ -20,7 +23,7 @@ export function buildServers(): void {
 export function pretendFamily(directory: string, timeZone = 'Europe/London'): { settings: Record<string, string>; passphrase: string } {
   const passphrase = randomBytes(12).toString('base64url');
   const admin = (args: string[], input = ''): string => {
-    const done = spawnSync(process.execPath, [root + 'server/dist/admin.mjs', ...args], { input, encoding: 'utf8', env: { PATH } });
+    const done = spawnSync(process.execPath, [built.servers + '/admin.mjs', ...args], { input, encoding: 'utf8', env: { PATH } });
     if (done.status !== 0) throw new Error('admin.mjs failed: ' + done.stderr);
     return done.stdout.trim();
   };
@@ -51,7 +54,7 @@ export class Program {
   readonly #file: string;
   readonly #settings: Record<string, string>;
   constructor(name: 'family' | 'updates', settings: Record<string, string>) {
-    this.#file = `${root}server/dist/${name}.mjs`;
+    this.#file = `${built.servers}/${name}.mjs`;
     this.#settings = settings;
   }
   async start(): Promise<void> {

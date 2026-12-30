@@ -22,66 +22,29 @@ defaults:
     working-directory: leftajar
 
 jobs:
-  check:
-    name: Types and tests
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26.15.1
-          package-manager-cache: false
-      - run: npm ci
-      - name: Every part of the whole system has a job below
-        run: |
-          node proof/scripts/all.ts --list > "$RUNNER_TEMP/parts"
-          while read -r part; do
-            grep -qF -- "$part" ../.github/workflows/ci.yml || { echo "No job runs: $part"; exit 1; }
-          done < "$RUNNER_TEMP/parts"
-      - run: npm run typecheck
-      - run: npm test
-
-  # Each on a computer of its own, because they share server/dist and parent/dist, and because most of the time is real minutes passing.
-  # A job is charged by the whole minute, so the three short ones share.
+  # What there is to run is in leftajar/proof/scripts/known.ts, and all.ts shares it out. It stops every job if a kind or a share is missing here.
+  # install: npm ci and npm install in a fresh copy, then the types, every unit test and the builds. quick: a browser, but no real minutes.
+  # real: real minutes passing. That one is mostly waiting, so all of it is on one computer, and it decides how long the whole run takes.
   whole:
     name: ${{ matrix.name }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: Whole system
-            run: node proof/scripts/all.ts proof/scripts/prove.ts
-            browser: true
-          - name: Extension, real minutes
-            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part clock"
-            browser: true
-          - name: Extension, what is pictured
-            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part pages"
-            browser: true
-          - name: Extension, offline and password boxes
-            run: node proof/scripts/all.ts "extension/scripts/browser.ts --part offline" "extension/scripts/browser.ts --part boxes"
-            browser: true
-          - name: Parent page, real server and known picture
-            run: node proof/scripts/all.ts parent/test/browser.ts parent/test/with-server.ts extension/scripts/known-page.ts
-            browser: true
-          - name: Time limits, in the extension
-            run: node proof/scripts/all.ts extension/scripts/enforce-browser.ts extension/scripts/codes-browser.ts extension/scripts/mended-browser.ts extension/scripts/resist-browser.ts
-            browser: true
-          - name: Time limits, on the parent page
-            run: node proof/scripts/all.ts parent/test/control-browser.ts parent/test/mended-browser.ts
-            browser: true
-          # Not in the list above: it needs Docker, and a release from a person's own computer should not.
-          - name: Inside Home Assistant
-            run: node home-assistant/test/live.ts
-            browser: true
-          - name: Fresh install
-            run: node proof/scripts/all.ts proof/scripts/fresh-install.ts
-            browser: false
+          - { name: "Unit tests, fresh install 1", kind: install, share: 1/6 }
+          - { name: "Unit tests, fresh install 2", kind: install, share: 2/6 }
+          - { name: "Unit tests, fresh install 3", kind: install, share: 3/6 }
+          - { name: "Unit tests, fresh install 4", kind: install, share: 4/6 }
+          - { name: "Unit tests, fresh install 5", kind: install, share: 5/6 }
+          - { name: "Unit tests, fresh install 6", kind: install, share: 6/6 }
+          - { name: "In a browser 1", kind: quick, share: 1/3 }
+          - { name: "In a browser 2", kind: quick, share: 2/3 }
+          - { name: "In a browser 3", kind: quick, share: 3/3 }
+          - { name: "Real minutes", kind: real, share: 1/1 }
+          # Not in known.ts: it needs Docker, and a release from a person's own computer should not.
+          - { name: "Inside Home Assistant", kind: home-assistant, share: 1/1 }
     steps:
       # It takes seconds. Once it hung for 17 minutes and left the tests no time, so it is stopped at 3 and tried once more.
       - id: checkout
@@ -100,15 +63,18 @@ jobs:
           node-version: 26.15.1
           package-manager-cache: false
       - run: npm ci
-      # .npmrc keeps packages from running code as they install, so the browser is fetched by name.
-      - run: npx playwright install --with-deps chromium
-        if: matrix.browser
-      - run: ${{ matrix.run }}
+      # .npmrc keeps packages from running code as they install, so the browser is fetched by name. The computer has what it needs to run one.
+      - run: npx playwright install chromium
+        if: matrix.kind != 'install'
+      - run: node home-assistant/test/live.ts
+        if: matrix.kind == 'home-assistant'
+      - if: matrix.kind != 'home-assistant'
+        run: node proof/scripts/all.ts --together --only ${{ matrix.kind }} --share ${{ matrix.share }} --at-once ${{ matrix.kind == 'real' && 10 || 6 }}
 
   # The one check to require. A job that was skipped or cancelled counts as failed.
   passed:
     name: CI passed
-    needs: [check, whole]
+    needs: [whole]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5
@@ -116,6 +82,6 @@ jobs:
       - name: Every job passed
         working-directory: .
         env:
-          ALL: ${{ needs.check.result == 'success' && needs.whole.result == 'success' }}
-          RESULTS: ${{ needs.check.result }}, ${{ needs.whole.result }}
+          ALL: ${{ needs.whole.result == 'success' }}
+          RESULTS: ${{ needs.whole.result }}
         run: echo "$RESULTS"; test "$ALL" = true

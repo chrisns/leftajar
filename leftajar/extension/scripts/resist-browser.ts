@@ -58,6 +58,8 @@ try {
   const page = context.pages()[0]!;
   await join(context, { origin }, (await alex('makePairingCode', { childId: 'child-1' })).code);
   for (const extra of context.pages()) if (extra !== page) await extra.close();
+  // The limits look for a new home twice a minute. Here they look at once.
+  await (await worker(context)).evaluate(() => chrome.alarms.create('enforce-next', { when: Date.now() + 50 }));
   await page.goto('https://karts.example/play');
   await until('the strip', 45, async () => / fun (left|closes)/.test(await reads(page, 'leftajar-strip')));
 

@@ -11,7 +11,9 @@ export { noonZone };
 export const pause = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
 export class Receiver {
-  readonly server = new TestServer(() => Date.now());
+  /** How far on home's clock has been put, to pass time that nothing needs to be real: see minuteNow. */
+  ahead = 0;
+  readonly server = new TestServer(() => Date.now() + this.ahead);
   /** Bytes in each request that carried a minute. */
   readonly sizes: number[] = [];
   #http: Server | null = null;
@@ -223,12 +225,25 @@ export const everythingKept = (context: BrowserContext): Promise<string> => work
 ])));
 /** As if somebody had just touched this computer, until the worker stops. For a page left out: we do not look for a moving video there, so only a touch or a sound says it is in use. */
 export const someoneThere = (context: BrowserContext): Promise<void> => worker(context).then((w) => w.evaluate(() => { Object.assign(chrome.idle, { queryState: async () => 'active' }); }));
-/** Makes the next minute due now. Waits first, because two within half a minute are taken for one. */
-export async function minuteNow(context: BrowserContext): Promise<void> {
+/**
+ * Makes the next minute due now. Two within half a minute are taken for one, so there must be half a minute between them.
+ * It really passes, unless `hurry` is home: then, once the last minute is quite done, both clocks are put on by what is left of it, the laptop's
+ * and home's. Not for a check of times, nor just before the worker starts again, which puts the laptop's back.
+ */
+export async function minuteNow(context: BrowserContext, hurry: Receiver | null = null): Promise<void> {
   const w = await worker(context);
   const last = await w.evaluate(async () => ((await chrome.storage.local.get('lastMinute')) as { lastMinute?: number }).lastMinute ?? 0);
-  await pause(Math.max(0, last + 30_500 - Date.now()));
-  await (await worker(context)).evaluate(() => chrome.alarms.create('minute', { when: Date.now() + 100, periodInMinutes: 1 }));
+  if (hurry && last > 0) {
+    await until('the last minute is done', 60, () => w.evaluate(async () => ((await chrome.storage.session.get('minute')) as { minute?: { ended: boolean } | null }).minute?.ended !== false));
+    await pause(1000); // and has told home
+    hurry.ahead += await w.evaluate((from) => {
+      const [clock, short] = [Date.now, Math.max(0, from + 30_500 - Date.now())];
+      Date.now = () => clock() + short;
+      return short;
+    }, last);
+  } else await pause(Math.max(0, last + 30_500 - Date.now()));
+  // An alarm goes by the computer's clock, which nobody has moved.
+  await (await worker(context)).evaluate(() => chrome.alarms.create('minute', { when: performance.timeOrigin + performance.now() + 100, periodInMinutes: 1 }));
 }
 export async function join(context: BrowserContext, receiver: { origin: string }, code = 'ABCD-2345'): Promise<void> {
   const home = new URL('.', (await worker(context)).url()).href;
