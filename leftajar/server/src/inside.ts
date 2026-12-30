@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
-import { ApiError, CallKind, callKinds, canObey, Id, PressInput, RulesDraft, ShortText, statuses, type ChildControl, type Parent, type Rules, within } from '@leftajar/contract';
-import { funNow, heldBy, ofKind, type Held } from '@leftajar/parent/fun';
+import { ApiError, CallKind, callKinds, canObey, Id, PressInput, RulesDraft, ShortText, statuses, type ChildControl, type Parent, type Rules } from '@leftajar/contract';
+import { funNow, heldBy, ofKind, type Fun } from '@leftajar/parent/fun';
 import * as z from 'zod';
 import { callRulesOf, callsUnseen, saveCallRules, tellsUnseen } from './calls.ts';
 import { iso, type Core } from './core.ts';
@@ -86,10 +86,10 @@ export function createInside(core: Core, call: Call): (request: Request) => Prom
   }
 
   async function fun(who: Parent, childId: string, stopped: boolean): Promise<unknown> {
-    const { orders } = heldBy((await control()).find((c) => c.childId === childId)!);
-    const running = ofKind(orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > core.now());
+    const held = heldBy((await control()).find((c) => c.childId === childId)!);
+    const running = ofKind(held.orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > core.now());
     if (!stopped) for (const { id } of running) await call('takeBack', { childId, orderId: id }, who);
-    else if (!stoppedNow(orders, core.now())) {
+    else if (!stoppedNow(funNow(held, iso(core.now())), core.now())) {
       await call('press', { childId, id: crypto.randomUUID(), press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } }, who);
     }
     return {};
@@ -109,11 +109,7 @@ function read<T extends z.ZodType>(schema: T, value: unknown): z.infer<T> {
   return parsed.data;
 }
 
-/** As rules/ has it: a code read out after a stop goes over it, and a stop pressed after the code ends that. */
-function stoppedNow(orders: Held['orders'], now: number): boolean {
-  const codes = ofKind(orders, 'code').filter((o) => within(o.what, iso(now)));
-  return ofKind(orders, 'stop-fun').some((stop) => within(stop.what, iso(now)) && codes.every((code) => Date.parse(code.what.from) < Date.parse(stop.what.from)));
-}
+const stoppedNow = (fun: Fun | null, now: number): boolean => !!fun?.stop && Date.parse(fun.stop.from) <= now;
 
 /**
  * All that Home Assistant may turn into entities, which every login there can see and its history keeps. So no address, title,
@@ -131,7 +127,7 @@ function summary(core: Core, { childId, name }: { childId: string; name: string 
     childId, name,
     fun: fun && {
       now: fun.now, leftSeconds: fun.pot.funLeft, usedSeconds: control.used.funSeconds, freeLeftSeconds: fun.pot.trustLeft,
-      opens: fun.opens, shuts: fun.shuts, stopped: stoppedNow(heldBy(control).orders, core.now()),
+      opens: fun.opens, shuts: fun.shuts, stopped: stoppedNow(fun, core.now()),
     },
     limits: newest ? {
       startsOn: newest.startsOn, freeMinutes: newest.trustMinutes,
