@@ -27,7 +27,7 @@ await build({
     import { lookAt } from '../../extension/src/page.ts';
     globalThis.copyNow = async (picture) => {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      return copyWords(tab.id, picture, async (id) => { const { verdict } = await lookAt(await chrome.tabs.get(id), Date.now()); return verdict.may === 'yes' ? verdict.page : null; });
+      return copyWords(tab.id, picture, async (id) => { const { verdict } = await lookAt(await chrome.tabs.get(id), Date.now(), []); return verdict.may === 'yes' ? verdict.page : null; });
     };` },
   bundle: true, format: 'esm', platform: 'browser', outfile: join(extension, 'worker.js'), logLevel: 'error',
 });
@@ -105,7 +105,7 @@ try {
   console.log('\nComments in ' + documents.length + ' drawn documents: ' + right + ' exactly right, and ' + empty + ' open but empty, which we call shut. Wrong: ' + JSON.stringify(wrong));
   console.log('Chat: ' + (documents.length - chats.length) + ' right. Not: ' + JSON.stringify(chats));
   check('no draft was copied from any of them', leaked === 0, leaked);
-  // measure.ts and find.test.ts use what the copier really said, not the answer sheet.
+  // find.test.ts uses what the copier really said, not the answer sheet.
   writeFileSync(fixture('copied.json'), '{\n' + Object.entries(all).map(([name, words]) => JSON.stringify(name) + ':' + JSON.stringify(words)).join(',\n') + '\n}\n');
   // Known: a panel under names nobody expects looks shut. The picture is then asked, which find.test.ts covers.
   check('no panel was said to be read with messages missing', !wrong.concat(chats).some((w) => w.includes('said read')), wrong);

@@ -11,6 +11,7 @@ Pictures a child's Chromebook once a minute, so a parent can see what it is used
 | `extension/` | The Chrome extension, installed by policy. Takes pictures, queues them, shows the child their day |
 | `server/` | Two Node programs. The private one joins laptops, keeps pictures and serves the parent page. The public one serves updates and nothing else |
 | `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
+| `find/` | Copies the comments shown in a Google document, lists and searches them. Off for each child until a parent turns it on |
 | `release/` | Builds and signs a new version of the extension |
 | `proof/` | Runs all of it together |
 | `home-assistant/` | Runs the server inside Home Assistant, with its times, controls and pictures as Home Assistant's own |
