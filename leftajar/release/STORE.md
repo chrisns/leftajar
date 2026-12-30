@@ -76,7 +76,7 @@ An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the m
 
 ## Uploads from GitHub
 
-Not tried yet. The store has only been played by our own tests, and Google describes a service account for this, but not one used from GitHub. `npm run store-status` asks how the item stands, and changes nothing.
+The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review", so nothing is uploaded until the first version is out. **Uploading and letting out are not tried yet.**
 
 Once, by the owner of the Google Cloud project:
 

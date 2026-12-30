@@ -8,7 +8,9 @@ const at = `v2/publishers/made-up/items/${item.item}`;
 const revision = (state: string, crxVersion: string) => ({ state, distributionChannels: [{ deployPercentage: 100, crxVersion }] });
 const zip = Buffer.from('a package');
 
-function store({ statuses = [{}], upload = { uploadState: 'SUCCEEDED', crxVersion: '0.3.1' }, publish = { state: 'PENDING_REVIEW' }, refuse }: { statuses?: object[]; upload?: object; publish?: object; refuse?: string }) {
+const first = { publishedItemRevisionStatus: revision('PUBLISHED', '0.3.0') };
+
+function store({ statuses = [first], upload = { uploadState: 'SUCCEEDED', crxVersion: '0.3.1' }, publish = { state: 'PENDING_REVIEW' }, refuse }: { statuses?: object[]; upload?: object; publish?: object; refuse?: string }) {
   const calls: { path: string; init: RequestInit }[] = [];
   const left = [...statuses];
   const ask: typeof fetch = async (url, init) => {
@@ -24,7 +26,7 @@ const send = ({ tools }: ReturnType<typeof store>, version = '0.3.1') => sendFor
 
 describe('sending a version to the store', () => {
   test('uploads the package, and asks for a review that lets nothing out by itself', async () => {
-    const it = store({ statuses: [{ publishedItemRevisionStatus: revision('PUBLISHED', '0.3.0') }] });
+    const it = store({});
     expect(await send(it)).toBe('PENDING_REVIEW');
     expect(it.calls.map(({ path, init }) => [init.method ?? 'GET', path])).toEqual([['GET', `${at}:fetchStatus`], ['POST', `upload/${at}:upload`], ['POST', `${at}:publish`]]);
     expect(Buffer.from(it.calls[1]!.init.body as Uint8Array).equals(zip)).toBe(true);
@@ -32,18 +34,18 @@ describe('sending a version to the store', () => {
   });
   test('waits for a slow upload, and sends nothing for review if it fails', async () => {
     const slow = { upload: { uploadState: 'IN_PROGRESS' } };
-    const good = store({ ...slow, statuses: [{}, { lastAsyncUploadState: 'IN_PROGRESS' }, { lastAsyncUploadState: 'SUCCEEDED' }] });
+    const good = store({ ...slow, statuses: [first, { lastAsyncUploadState: 'IN_PROGRESS' }, { lastAsyncUploadState: 'SUCCEEDED' }] });
     await send(good);
     expect(good.did()).toEqual(['fetchStatus', 'upload', 'fetchStatus', 'fetchStatus', 'publish']);
-    for (const bad of [store({ ...slow, statuses: [{}, { lastAsyncUploadState: 'FAILED' }] }), store({ upload: { uploadState: 'FAILED' } }), store({ ...slow, statuses: [{}, { lastAsyncUploadState: 'IN_PROGRESS' }] })]) {
+    for (const bad of [store({ ...slow, statuses: [first, { lastAsyncUploadState: 'FAILED' }] }), store({ upload: { uploadState: 'FAILED' } }), store({ ...slow, statuses: [first, { lastAsyncUploadState: 'IN_PROGRESS' }] })]) {
       await expect(send(bad)).rejects.toThrow(/did not take the upload|still reading/);
       expect(bad.did()).not.toContain('publish');
     }
   });
-  test('uploads nothing while another version is in review or waiting, or if the store has a complaint', async () => {
-    for (const status of [{ submittedItemRevisionStatus: revision('PENDING_REVIEW', '0.3.0') }, { submittedItemRevisionStatus: revision('STAGED', '0.3.0') }, { takenDown: true }, { warned: true }]) {
+  test('uploads nothing while another version is in review or waiting, if the store has a complaint, or if it knows of no version at all', async () => {
+    for (const status of [{ submittedItemRevisionStatus: revision('PENDING_REVIEW', '0.3.0') }, { submittedItemRevisionStatus: revision('STAGED', '0.3.0') }, { ...first, takenDown: true }, { ...first, warned: true }, {}]) {
       const it = store({ statuses: [status] });
-      await expect(send(it)).rejects.toThrow(/Finish or cancel|developer dashboard/);
+      await expect(send(it)).rejects.toThrow(/Finish or cancel|developer dashboard|wait until the first/);
       expect(it.did()).toEqual(['fetchStatus']);
     }
   });
@@ -57,8 +59,8 @@ describe('sending a version to the store', () => {
 });
 
 test('says how it stands, and only looks', async () => {
-  const it = store({ statuses: [{ submittedItemRevisionStatus: revision('PENDING_REVIEW', '0.3.0') }] });
-  expect(await standing(item, 't', it.tools)).toBe('Sent: 0.3.0 PENDING_REVIEW. Out: nothing.');
+  const it = store({ statuses: [{ submittedItemRevisionStatus: revision('PENDING_REVIEW', '0.3.0'), something: 'new' }] });
+  expect(await standing(item, 't', it.tools)).toMatch(/^Sent: 0\.3\.0 PENDING_REVIEW\. Out: nothing\. .*"something":"new"/);
   expect(it.did()).toEqual(['fetchStatus']);
 });
 

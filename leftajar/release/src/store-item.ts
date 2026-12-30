@@ -4,7 +4,8 @@ import * as z from 'zod';
 export type Item = { publisher: string; item: string };
 
 const Revision = z.object({ state: z.string(), distributionChannels: z.array(z.object({ crxVersion: z.string().optional() })).default([]) });
-const Status = z.object({
+// Loose, so that `standing` can show whatever else the store says.
+const Status = z.looseObject({
   publishedItemRevisionStatus: Revision.optional(), submittedItemRevisionStatus: Revision.optional(),
   lastAsyncUploadState: z.string().optional(), takenDown: z.boolean().default(false), warned: z.boolean().default(false),
 });
@@ -39,7 +40,9 @@ const versionsIn = (revision: z.infer<typeof Revision> | undefined): string[] =>
 /** Uploads a version and asks for its review. Once approved it waits: nobody gets it until letOut. Gives the state that the store says it is in. */
 export async function sendForReview(item: Item, zip: Buffer, version: string, token: string, { ask = fetch, wait = (ms) => new Promise((done) => { setTimeout(done, ms); }) }: Tools = {}): Promise<string> {
   const store = talk(item, token, ask);
-  const { submittedItemRevisionStatus: before } = await store.status();
+  const { submittedItemRevisionStatus: before, publishedItemRevisionStatus: out } = await store.status();
+  // Seen on 30 December 2026, with the first version in review on the dashboard. So this is no proof that nothing is.
+  if (!before && !out) throw new Error('The store says that nothing was sent and nothing is out. It said so during the first review too, so wait until the first version is out.');
   // Google does not say what a second one does to the first, so we never find out by accident.
   if (before && ['PENDING_REVIEW', 'STAGED'].includes(before.state)) throw new Error(`${versionsIn(before).join(', ') || 'Another version'} is ${before.state === 'STAGED' ? 'approved and waiting to go out' : 'still in review'}. Finish or cancel that one first.`);
   let { uploadState, crxVersion } = await store.upload(zip);
@@ -53,11 +56,12 @@ export async function sendForReview(item: Item, zip: Buffer, version: string, to
   return store.publish('STAGED_PUBLISH');
 }
 
-/** How it stands, in a line. Changes nothing. */
+/** How it stands, in a line, and then all that the store said. Changes nothing. */
 export async function standing(item: Item, token: string, { ask = fetch }: Tools = {}): Promise<string> {
-  const { submittedItemRevisionStatus: sent, publishedItemRevisionStatus: out } = await talk(item, token, ask).status();
+  const all = await talk(item, token, ask).status();
+  const { submittedItemRevisionStatus: sent, publishedItemRevisionStatus: out } = all;
   const say = (revision: typeof sent): string => (revision ? `${versionsIn(revision).join(', ') || 'a version'} ${revision.state}` : 'nothing');
-  return `Sent: ${say(sent)}. Out: ${say(out)}.`;
+  return `Sent: ${say(sent)}. Out: ${say(out)}. The store said: ${JSON.stringify(all)}`;
 }
 
 /** Lets out the version that the store has approved, and no other. */
