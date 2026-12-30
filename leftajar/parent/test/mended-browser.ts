@@ -1,4 +1,4 @@
-// What two parents, a lost reply and a slow laptop did to the page: node parent/test/mended-browser.ts [start of a name]
+// What two parents, a lost reply and a slow laptop did to the page: node parent/test/mended-browser.ts [start of a name] [--half 1 or 2]
 // The built page against the real server, two phones at once, with the server's clock in our hands. Each of these failed before it was mended.
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
@@ -12,7 +12,10 @@ import { roomForFun } from '@leftajar/rules';
 import { createHttpServer, hashPassphrase, openFamily } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page } from 'playwright';
 import { buildPages } from '../scripts/build.ts';
-const only = process.argv[2] ?? '';
+const only = process.argv.slice(2).find((word, i, all) => word !== '--half' && all[i - 1] !== '--half') ?? '';
+/** Every other check, so that two halves can run side by side. */
+const half = Number(/--half ([12])/.exec(process.argv.join(' '))?.[1] ?? 0);
+let counted = 0;
 const pages = await buildPages();
 const passphrase = 'correct horse battery';
 const passphraseHash = await hashPassphrase(passphrase);
@@ -77,6 +80,7 @@ const say = (...x: unknown[]): void => { if (process.env['TALK']) console.log(' 
 const lose = async (p: Page, name: string) => { let once = true; await p.route('**/api/' + name, async (r) => { if (once) { once = false; await r.fetch(); await r.abort(); } else await r.continue(); }); };
 async function check(name: string, make: () => Promise<Home>, work: (h: Home) => Promise<void>) {
   if (!name.startsWith(only)) return;
+  if (half !== 0 && (counted += 1) % 2 !== half - 1) return;
   const h = await make();
   try { await work(h); console.log('ok    ' + name); } catch (e) { failures += 1; console.log('FAIL  ' + name + '\n       ' + (e as Error).message.split('\n').slice(0, 12).join('\n       ')); }
   await h.close();

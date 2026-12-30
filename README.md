@@ -35,10 +35,10 @@ cd leftajar
 npm ci
 npm run check                      # types, then tests
 npx playwright install chromium    # once, for the next line
-npm run browser                    # the parts that need a real browser, about ten minutes
+npm run browser                    # the parts that need a real browser, about seven minutes
 ```
 
-`npm run prove` runs everything together and takes about twenty minutes. [`leftajar/README.md`](leftajar/README.md) says more.
+`npm run prove` runs everything together and takes about eight minutes. [`leftajar/README.md`](leftajar/README.md) says more.
 
 ## Before you use it
 

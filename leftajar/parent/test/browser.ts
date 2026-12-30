@@ -1,5 +1,5 @@
 // Does every job on the built pages in a real browser, over a real port, with a pretend household. Shots go to parent/shots.
-// node parent/test/browser.ts
+// node parent/test/browser.ts [--half 1 or 2]     A half is every other job, so that two can run side by side: each has a household of its own.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
@@ -20,7 +20,10 @@ type SetUp = { size?: typeof phone; dark?: boolean; bigText?: boolean; child?: b
 
 const browser = await chromium.launch();
 let failures = 0;
+const half = Number(/--half ([12])/.exec(process.argv.join(' '))?.[1] ?? 0);
+let counted = 0;
 async function check(name: string, setUp: SetUp, work: (page: Page, home: Pretend) => Promise<void>): Promise<void> {
+  if (half !== 0 && (counted += 1) % 2 !== half - 1) return;
   const home = pretendHousehold();
   setUp.before?.(home);
   const { origin, close } = await serve(pages, (request) => home.fetch(request));

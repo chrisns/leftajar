@@ -5,6 +5,7 @@ import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, re
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { known, notRun, shareOf } from '../../proof/scripts/known.ts';
 import { manifestUpdateUrl, problemsIn } from '../src/check-package.ts';
 import { signCrx } from '../src/crx.ts';
 import { createKey, extensionIdOf, readKey } from '../src/key.ts';
@@ -588,9 +589,7 @@ test('INSTALL.md says what to do after a new Chrome, in words the parent page us
 });
 
 test('the check before a release includes the ones in a real browser', () => {
-  const { scripts } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { scripts: Record<string, string> };
-  expect(scripts['browser']).toContain('extension');
-  expect(scripts['browser']).toContain('parent');
+  for (const place of ['extension/', 'parent/']) expect(known.some(({ script }) => script.startsWith(place))).toBe(true);
   expect(workspace.test.toString()).toMatch(/run\(.whole.\)/);
   expect(mustBeTested).toContain('parent');
 });
@@ -598,14 +597,33 @@ test('the check before a release includes the ones in a real browser', () => {
 test('npm run prove leaves out nothing that opens a browser', () => {
   const root = new URL('../../', import.meta.url).pathname;
   const { scripts } = JSON.parse(readFileSync(root + 'package.json', 'utf8')) as { scripts: Record<string, string> };
-  expect(scripts['whole']).toBe('node proof/scripts/all.ts --together'); // no names, so all of them
-  const runsAll = join(root, 'proof/scripts/all.ts');
-  const proved = scripts['prove']! + scripts['whole'] + (scripts['prove']!.includes('npm run whole') ? readFileSync(runsAll, 'utf8') : '');
-  const inBrowser = scripts['browser']!.match(/[\w./-]+\.ts/g)!;
-  expect(inBrowser).toEqual(expect.arrayContaining(['parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts']));
-  // The extension's checks are in parts. A new one must be in both lists.
-  const parts = /const parts = \[(.*?)\]/.exec(readFileSync(join(root, 'extension/scripts/browser.ts'), 'utf8'))![1]!.match(/\w+/g)!;
-  expect(parts.length).toBeGreaterThan(3);
-  for (const part of parts) for (const list of [proved, scripts['browser']!]) expect(list).toContain('extension/scripts/browser.ts --part ' + part);
-  for (const script of [...inBrowser, 'proof/scripts/prove.ts']) expect(proved).toContain(script);
+  expect(scripts['whole']).toBe('node proof/scripts/all.ts --together'); // no names and no kind, so all of them
+  expect(scripts['prove']).toContain('npm run whole');
+  const names = known.map(({ script }) => script);
+  expect(new Set(names).size).toBe(names.length);
+  // Any script that opens a browser is there, but for tools a person uses, and one too long to run each time.
+  const byHand = ['proof/scripts/evening.ts', 'extension/scripts/measure.ts', 'extension/scripts/sites.ts', 'extension/scripts/rig.ts'];
+  const opens = ['proof/scripts', 'extension/scripts', 'parent/test'].flatMap((directory) => readdirSync(join(root, directory)).map((file) => directory + '/' + file))
+    .filter((file) => file.endsWith('.ts') && /^import \{[^}]*\b(chromium|openBrowser)\b/m.test(readFileSync(join(root, file), 'utf8')) && !byHand.includes(file));
+  expect(opens.length).toBeGreaterThan(8);
+  for (const file of opens) {
+    const mine = names.filter((name) => name.split(' ')[0] === file).map((name) => name.split(' ').slice(1));
+    expect(mine, file).not.toEqual([]);
+    const text = readFileSync(join(root, file), 'utf8');
+    // One that is in parts names them in a list. A new one must be among the known ones too, and both halves of what is in halves.
+    const parts = /const (?:parts|names) = \[(.*?)\]/.exec(text)?.[1]?.match(/[\w-]+/g);
+    if (parts) expect(mine.map(([, part]) => part).toSorted(), file).toEqual(parts.toSorted());
+    else if (text.includes('--half')) expect(mine.toSorted()).toEqual([['--half', '1'], ['--half', '2']]);
+    else expect(mine).toEqual([[]]);
+  }
+  expect(names.filter((name) => name.startsWith('proof/scripts/fresh-install.ts')).toSorted()).toEqual(['ci', 'install'].flatMap((name) => [1, 2].map((n) => `proof/scripts/fresh-install.ts --with ${name} --share ${n}/2`)));
+});
+
+test('whatever the shares, each check is in just one of them, and a share that GitHub would not run is noticed', () => {
+  const names = known.map(({ script }) => script).toSorted();
+  for (const of of [1, 2, 3, 7]) expect(Array.from({ length: of }, (_, i) => shareOf(known, `${i + 1}/${of}`)).flat().toSorted()).toEqual(names);
+  const jobs = ['kind: quick, share: 1/2', 'kind: quick, share: 2/2', 'kind: real, share: 1/1', 'kind: install, share: 1/1'];
+  expect(notRun(jobs.join('\n'))).toEqual([]);
+  expect(notRun(jobs.slice(1).join('\n'))).toEqual(['quick']);
+  expect(notRun(jobs.slice(0, 2).join('\n'))).toEqual(['install', 'real']);
 });
