@@ -16,3 +16,4 @@ ChromiumOS with Chrome 160 in a virtual machine on 28 December 2026, version 0.1
 - **Words typed inside an AI chat are pictured**, even when they name a help service. Only a search sent in the address can be recognised.
 - **A clock put forward 8 days, twice, away from home,** deletes the pictures still waiting on the laptop. That keeps the promise to delete after 7 days.
 - **Homework beside a film counts as film.** The times add up only the window in front. The pictures show both.
+- **What the limits cannot do** is a list of its own: [Set time limits](child-limits.html).

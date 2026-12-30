@@ -111,7 +111,7 @@ So the mend needs the update server, and while a damaged laptop cannot reach it,
 | Self-update from 0.1.0, installed by policy | Pass | In by itself about six minutes after it was offered, still joined. Chrome asked nothing about the new permission |
 | Fun closed for the night | Pass | A game was left for a page that says why and when it opens. A page on no list was covered and offered "I still need this page" |
 | "I still need this page" | Pass | The page came back at once as homework |
-| Asking for more minutes, and a yes | Pass | The answer popped up on the page in use. While fun was shut for the night the minutes alone opened nothing: the parent must also let fun stay open later |
+| Asking for more minutes, and a yes | Pass | The answer popped up on the page in use. While fun is shut for the night, the parents' page offers to move closing time as well, and then the game opens |
 | Fun runs out in a full-screen video | Pass | Seven minutes set. A warning over the video, then out of full screen and covered |
 | Homework all the while | Pass | Google Docs stayed open and said that it used no fun time |
 | Bedtime with half-typed words | Pass | Every page covered, Google Docs too. The words were still there when bedtime was undone |

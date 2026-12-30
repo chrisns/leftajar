@@ -37,12 +37,13 @@ const running = (): Promise<unknown> => until('the family server', async () => (
 
 try {
   mkdirSync(join(config, 'custom_components'), { recursive: true });
+  mkdirSync(join(config, 'www'));
   cpSync(import.meta.dirname + '/../dist/leftajar', join(config, 'custom_components/leftajar'), { recursive: true });
   writeFileSync(join(config, 'fullchain.pem'), certificates.named.good.cert);
   writeFileSync(join(config, 'privkey.pem'), certificates.named.good.key);
   writeFileSync(join(config, 'configuration.yaml'), [
     'recorder:', 'history:', 'logbook:', 'media_source:', 'backup:', 'config:', 'frontend:', 'automation:', '  - alias: Treat', '    triggers: [{ trigger: event, event_type: treat }]',
-    '    actions: [{ action: button.press, target: { entity_id: button.juniper_give_15_more_minutes } }]', 'logger:', '  default: info', 'homeassistant:', '  time_zone: Europe/London',
+    '    actions: [{ action: button.press, target: { entity_id: button.juniper_give_15_more_minutes } }]', '  - alias: Chain', '    triggers: [{ trigger: event, event_type: chain }]', '    actions: [{ action: automation.trigger, target: { entity_id: automation.treat } }]', 'logger:', '  default: info', 'homeassistant:', '  time_zone: Europe/London',
     'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem',
     '  use_x_forwarded_for: true', '  trusted_proxies: [172.16.0.0/12, 192.168.0.0/16, 10.0.0.0/8, 127.0.0.1]', '',
   ].join('\n'));
@@ -207,6 +208,17 @@ try {
   ] as const) assert.equal((await act(young, action, data)).ok, false, action);
   assert.equal((await orderBy()).length, count);
   passed('a child\'s login can press none of them');
+  // Home Assistant lets any login run an automation by hand, and the run no longer says whose it was.
+  for (const automation of ['automation.treat', 'automation.chain']) await act(young, 'automation.trigger', { entity_id: automation });
+  await new Promise((resolve) => { setTimeout(resolve, 2000); });
+  assert.equal((await orderBy()).length, count);
+  for (const [i, automation] of ['automation.treat', 'automation.chain'].entries()) {
+    assert.ok((await act(administrator, 'automation.trigger', { entity_id: automation })).ok);
+    await until(automation, async () => (await orderBy()).length === count + i + 1, 15);
+  }
+  await json(post('/api/events/chain', {}, bearer));
+  await until('an automation that runs another', async () => (await orderBy()).length === count + 3, 15);
+  passed('nor by running an automation by hand, which a parent still can');
 
   type Media = { media_content_id: string; title: string; thumbnail: string | null; can_expand: boolean; children?: Media[] };
   const browse = (who: string, id: string): Promise<Media> => command<Media>(who, { type: 'media_source/browse_media', media_content_id: id });
@@ -235,6 +247,10 @@ try {
   const everybodys = origin + String(image.attributes['entity_picture']);
   const newestShown = await fetch(everybodys, { headers: { authorization: 'Bearer ' + young } });
   assert.equal(newestShown.status, 200);
+  for (const file of ['/config/www/saved.jpg', '/media/saved.jpg']) {
+    for (const who of [young, administrator]) await act(who, 'image.snapshot', { entity_id: image.entity_id, filename: file });
+    assert.equal(inside(`ls ${file} 2>/dev/null || true`), '', file);
+  }
   const bigPictures = big.windows.flatMap((w) => (w.pictured ? [w.picture.full] : []));
   assert.ok(bigPictures.includes(Buffer.from(await newestShown.arrayBuffer()).toString('base64')));
   const childSees = JSON.stringify(await json(fetch(origin + '/api/states', { headers: { authorization: 'Bearer ' + young } })));
