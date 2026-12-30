@@ -9,7 +9,7 @@ The Leftajar sign is at the top right of Chrome. Pressing it opens **My pictures
 
 @@shots childday
 
-- Childline’s number and a button come before the pictures. The button is better than a search, because a search might be pictured. Chrome may still list the visit in its own history.
+- Childline’s number and a button come before the pictures, unless the parents chose other words or none. The button is better than a search, because a search might be pictured. Chrome may still list the visit in its own history.
 - The pictures and the gaps are the ones the parent sees.
 - If a parent keeps some for longer, the child sees who, when and until what day.
 - From version 0.2.2 the child also sees which parents have looked at that day, by name.

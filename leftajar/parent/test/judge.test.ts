@@ -204,11 +204,11 @@ test('typed addresses', () => {
 });
 // The setup page reads this list out before anybody can know of limits, so it must be true with and without them.
 test('the child is not told of limits as if there always were some', () => {
-  expect(notice(7, false).filter((line) => /\bfun\b/i.test(line))).toEqual([expect.stringMatching(/^Fun time can be limited\./)]);
+  expect(notice(7, false, true).filter((line) => /\bfun\b/i.test(line))).toEqual([expect.stringMatching(/^Fun time can be limited\./)]);
 });
 test('words: no dashes, no locks, and too old is never waiting', () => {
   const dashes = [0x2013, 0x2014].map((c) => String.fromCharCode(c));
-  const all = [...Object.values(kindWords).flatMap((k) => [k.short, k.long]), ...(['waiting', 'done', 'cannot', 'too-late', 'laptop-too-old'] as const).map(arrivalWords), ...notice(7, false)];
+  const all = [...Object.values(kindWords).flatMap((k) => [k.short, k.long]), ...(['waiting', 'done', 'cannot', 'too-late', 'laptop-too-old'] as const).map(arrivalWords), ...notice(7, false, true)];
   for (const line of all) { expect(line).not.toMatch(/\block/i); for (const dash of dashes) expect(line).not.toContain(dash); }
   expect(arrivalWords('laptop-too-old')).not.toMatch(/waiting/);
 });

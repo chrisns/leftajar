@@ -82,6 +82,10 @@ export function forPage(judge: Judge, tab: { shown: string; url: string; showing
   };
 }
 
+/** The home's help line goes on every cover, and on the one a page keeps for when we are dead. */
+export const withHelp = (order: ForPage, help: string | null): ForPage => (help === null ? order
+  : { ...order, cover: order.cover && { ...order.cover, help }, stop: order.stop && { ...order.stop, cover: { ...order.stop.cover, help } } });
+
 /** The last thing each tab was told, so that a page with nothing new is left alone. In memory: after a restart all are told again. */
 export type Told = Map<number, string>;
 

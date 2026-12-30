@@ -3,7 +3,7 @@ import { finished, look as readClock, note, timeOf, warn, type Reading } from '@
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, elsewhere, isAtHome } from './address.ts';
 import { coolDown, useCode } from './codes.ts';
-import { deliver, forPage, notOpenPage, unlistedToday, type Told } from './deliver.ts';
+import { deliver, forPage, notOpenPage, withHelp, unlistedToday, type Told } from './deliver.ts';
 import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
 import { addNews, askTheTime, sendAsks, sendClaims, sendCodes, talk, type Line } from './link.ts';
 import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
@@ -26,6 +26,8 @@ export type Deps = {
   mustJoin: () => Promise<boolean | null>;
   /** Have the parents turned messages on for this child? From ../state.ts. */
   messagesOn: () => Promise<boolean>;
+  /** The home's help line in words, or null for none. From ../state.ts. */
+  helpLine: () => Promise<string | null>;
   now?: () => number;
   steady?: () => number;
   /** How long home may hold a check-in open. */
@@ -136,11 +138,12 @@ export function startEnforcing(deps: Deps): Enforcer {
     newsOfMessages(data, await deps.messagesOn().catch(() => null), now);
     const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
     const say = judge.rules ? warnings(s, judge, seen, judged, now, nobody) : new Map<number, Say[]>();
+    const help = await deps.helpLine().catch(() => null);
     const orders = new Map(seen.tabs.map((tab) => {
       const j = judged.get(tab.id)!;
       const until = noticeFor(data, tab, j, now, passed);
       if (until !== null && until - now > doubtMs) say.set(tab.id, [...(say.get(tab.id) ?? []), { id: 'notice-' + until, text: warning((until - now) / 1000, 'fun-closed') }]);
-      return [tab.id, forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until, charged)] as const;
+      return [tab.id, withHelp(forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until, charged), help)] as const;
     }));
     const heard = await deliver(s, seen, wanted(judge, seen, orders), pagesTold);
     // No page in front could show it, such as one still loading: say it at the next look. A hidden page that heard says each only once.
@@ -347,7 +350,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const j = judgeTab(judge, { shown, url });
     const { grace } = s.data;
     const kept = grace?.tab === tab.id && grace?.url === url && now < grace.until ? grace.until : null;
-    return forPage(judge, { shown, url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept, charged);
+    return withHelp(forPage(judge, { shown, url, showing: tab.active }, j, now, s.data.clock!.offsetMs, [], kept, charged), await deps.helpLine().catch(() => null));
   }
   /** A page can refuse to go when its own window is told to, and cannot refuse Chrome. Judged by where it is now: it may have moved on while we waited our turn, to a help site at that. */
   async function leave(s: State, id: number): Promise<null> {

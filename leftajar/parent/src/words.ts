@@ -29,7 +29,7 @@ export const elseInFront = 'Something else was in front';
  * With messages off it says that they may be turned on, so that no child first hears of it when it has been done.
  * Read aloud: see test/notice.test.ts for how long it may be.
  */
-export const notice = (keptDays: number | null, /** Are messages on for this child, as far as is known? */ messages: boolean): string[] => [
+export const notice = (keptDays: number | null, /** Are messages on for this child, as far as is known? */ messages: boolean, /** Do the parents want Childline named? */ namesChildline: boolean): string[] => [
   'This laptop takes a picture of your Chrome windows once a minute. Homework too. Hiding our sign does not stop it.',
   'Pictures show what you and your friends type, and your searches. The page\'s name and address are kept too.',
   messages ? 'Grown-ups can read and search Google document comments.' : 'Grown-ups may turn on reading Google document comments.',
@@ -38,7 +38,7 @@ export const notice = (keptDays: number | null, /** Are messages on for this chi
   'Fun time can be limited. You can ask for more.',
   'If a call upsets you, press the button on your pictures.',
   'Your grown-ups see the pictures. So can you: click the Leftajar sign.',
-  'It leaves out banks, password pages, and help pages like Childline. Other help pages might be pictured. Nobody is told which page.',
+  `It leaves out banks, password pages, and ${namesChildline ? 'help pages like Childline' : 'some help pages'}. Other help pages might be pictured. Nobody is told which page.`,
   'It leaves out most searches naming a help service. Other searches and AI chats are pictured.',
   keptDays !== null && Number.isInteger(keptDays) && keptDays >= 1 && keptDays <= 30 ? `The pictures are kept for ${count(keptDays, 'day')}.` : 'The pictures are kept for some days. Ask how many.',
   'A grown-up can keep some for longer. You can see who.',
@@ -47,7 +47,7 @@ export const notice = (keptDays: number | null, /** Are messages on for this chi
 
 /** When the page itself breaks. Leaving the last thing up would look like a quiet day. */
 export const pageBroke = 'This page has gone wrong, so do not trust what is not here. It is a fault of ours. Reload it to try again.';
-/** The same, for a child, who must not think it is their doing. The page puts the way to Childline under it. */
+/** The same, for a child, who must not think it is their doing. The page puts the home's help line under it, if there is one. */
 export const myPageBroke = 'This page has gone wrong, and some things may be missing. It is our fault, not yours. Reload the page to try again.';
 
 export const count = (n: number, one: string, many = one + 's'): string => n + ' ' + (n === 1 ? one : many);

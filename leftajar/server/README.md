@@ -30,6 +30,8 @@ Everything is an environment variable. A missing or unsafe one stops the program
 
 The household file says which folder of releases each child's laptops follow (`updates`). It must be the folder in that laptop's policy. Otherwise the laptop is told of a version Chrome cannot find.
 
+`helpLine`, once for the home, is `"childline"`, `"none"` or words of your own, and Childline if it is left out. It is what the child's pages say about somebody else to talk to, and changes nothing about help sites. Laptops are sent Childline as `usual`, so that the name is never found on one.
+
 `copyMessages` beside a child is `true` or `false`, and off if it is left out. On, the laptop copies the comments shown in Google documents, and parents can list and search them. Off, copied words are refused, and those already held are deleted at the next clean-up. `INSTALL.md`, "Messages in Google documents", has the steps, and telling the child is the first.
 
 Plain http works on `localhost` only. The extension takes it from the laptop's own `localhost` or `127.0.0.1` as well, so a test machine that reaches the servers through a tunnel needs no certificate. From anywhere else it insists on https.

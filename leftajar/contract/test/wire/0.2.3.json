@@ -1,5 +1,5 @@
 {
-  "shape": "476b87897b7a6b49",
+  "shape": "0f172a07acc889cb",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -318,7 +318,8 @@
         },
         "weekend": "any"
       },
-      "copyMessages": true
+      "copyMessages": true,
+      "helpLine": "usual"
     },
     "sendMinute": {},
     "sendGaps": {},
@@ -479,7 +480,8 @@
           "seen": null
         }
       ],
-      "copyMessages": true
+      "copyMessages": true,
+      "helpLine": "usual"
     },
     "checkIn": {
       "serverTime": "2026-12-08T17:00:00Z",

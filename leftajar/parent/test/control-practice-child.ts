@@ -4,7 +4,7 @@ import { startChildPage, type ChildNow } from '../src/index.ts';
 // Stands in for extension/src/my-controls.ts, which hands over what the laptop holds. Here a pretend laptop is asked at /pretend-laptop.
 const server: ClientOptions = { origin: location.origin, token: 'practice-token-practice-token-practice', fetch: (request) => fetch(request) };
 const call = createClient(server);
-startChildPage({
+startChildPage({ helpLine: 'usual',
   root: document.getElementById('app')!, call, loadPicture: (id, size) => fetchPicture(server, id, size), banner: 'Practice page. A pretend child.',
   controls: {
     deviceId: 'juniper-laptop',

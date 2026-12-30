@@ -378,7 +378,7 @@ The laptop **and your phone** must be on the home Wi-Fi. Join only a Chromebook.
 
 1. On your phone, at home, open `https://leftajar.example.com/leftajar` and save it as a bookmark. Always open it from there. Sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child. Then say: "Press the sign any time to see what we see."
-   With a real child, say this too: "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." The last part is a promise. Both parents must mean to keep it, so agree it first.
+   With a real child, say this too, unless you have changed the help line (see "The help line on the child's pages"): "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." The last part is a promise. Both parents must mean to keep it, so agree it first.
 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
 
 You should see "This laptop has joined. It belongs to" and **the right name**, and the **!** goes from the sign.
@@ -636,7 +636,7 @@ Have the new account's password. Your phone must be on the home Wi-Fi and signed
 **Say, at 5:**
 
 - "Press the sign any time to see what we see."
-- "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." Only if both parents mean to keep it.
+- "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." Only if both parents mean to keep it. Leave out the button if you have changed the help line.
 - "Lock the laptop when you leave it. Anyone who picks it up can see your pictures, and what they do goes in with yours."
 - "If a page shouts at you, says you have won, or asks for a password, shut the lid and come and find us. You are not in trouble."
 - "If Google asks for your birthday, do not fill it in. Leave the page there and get one of us."
@@ -869,6 +869,28 @@ leftajar delete-locked <id> "<who>" "<reference>" 2026-12-08   # only once the p
 ```
 
 The `childId` is in the household: **Settings > Devices & services > Leftajar > Reconfigure**. `server/README.md` says what each one does and does not do.
+
+## The help line on the child's pages
+
+Unless you say otherwise, the child's pages name Childline, with its number: beside their pictures, and on what they see when a page or a call is shut. You choose what they say instead. It is one setting for the whole home, and it needs 0.2.3 or later on the server.
+
+Open **Settings > Devices & services > Leftajar > Reconfigure**. In **The household (JSON)**, add a line beside `"keptDays"`:
+
+```json
+"helpLine": "none",
+```
+
+| `helpLine` | The child's pages show |
+|---|---|
+| Left out, or `"childline"` | Childline, its number and a link |
+| `"none"` | Nobody |
+| Any other words, such as `"Ring Auntie Sam"` | Those words, up to 300 letters |
+
+Saving it restarts the server, and the laptops change within a minute or two. A laptop on 0.2.2 or older goes on naming Childline until it has its update.
+
+**It changes only what those pages say.** Childline and the other help sites still open when fun is shut, and are still never pictured. **Something on a call upset me** still tells you. With `"none"`, no page of the child's says that help sites always open, so tell them yourself.
+
+**A server from before 0.2.3 will not start with `helpLine` in the household.** Take it out first if you ever bring one back.
 
 ## Messages in Google documents
 
