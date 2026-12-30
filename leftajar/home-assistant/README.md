@@ -38,6 +38,18 @@ At its first start Home Assistant downloads Node, as `nodejs-wheel-binaries` fro
 
 **To bring a server over,** stop the old one first. Copy its data folder to `data` and its releases to `releases`, and have the household file and the picture key ready. If the address stays the same, the laptops notice nothing.
 
+## Keep one on this computer
+
+A folder with `household.json`, `picture.key`, `data` and `releases`, all from a server that has been stopped, becomes a Home Assistant in Docker that stays:
+
+```sh
+npm run home -w @leftajar/home-assistant -- <folder> 192.0.2.10 https://home.example.org
+```
+
+The first address is this computer's. The second is the one laptops use, and whatever answers there must lead here, to port 8124. The logins are written to `<folder>/home/logins.txt`. Docker must be running, and the computer awake.
+
+To give it newer code and keep its data, run the same with `<folder> --update`. It is away for about half a minute, and leaves a copy of the data in `<folder>/home/before`. That copy holds pictures and nothing deletes it: remove it once the new one works.
+
 ## Try it first
 
 ```sh

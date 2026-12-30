@@ -29,7 +29,7 @@ export function readListen(env: Env, originName: string, usualPort: string): Lis
   return { origin: url.origin, host, port };
 }
 
-/** This computer only. The image sets NODE_ENV=production, which refuses even that. */
+/** This computer only. Home Assistant sets NODE_ENV=production, which refuses even that. */
 function mayUseHttp(env: Env, url: URL): boolean {
   if (url.protocol !== 'http:' || env['NODE_ENV'] === 'production') return false;
   return ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
