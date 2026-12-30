@@ -13,7 +13,7 @@ import { passedOnGitHub, proofType, signedOnGitHub, storeOnGitHub } from './gith
 import { kmsSigner } from './kms.ts';
 import { idOfPublicKey, openCrx } from './verify.ts';
 import { forStore, withoutAddress } from './store.ts';
-import { letOut, sendForReview } from './store-item.ts';
+import { letOut, sendForReview, standing } from './store-item.ts';
 import { root, workspace } from './workspace.ts';
 import { unzip, zip, type Files } from './zip.ts';
 import { keptIn } from './passphrase-cache.ts';
@@ -27,6 +27,7 @@ npm run restage                                      write staged/ again from hi
 npm run store-package -- <version> <file.zip>        the package to upload to the Chrome Web Store: STORE.md
 npm run store-send -- <version> [--agree <code>]     GitHub builds it and sends it to the store for review
 npm run store-publish -- <version>                   let out the version that the store has approved
+npm run store-status                                 asks the store, by way of GitHub, how it stands
 npm run create-key                                   once, ever
 
 With signOn in settings.json, release and undo are signed on GitHub instead: KMS.md. Otherwise
@@ -132,7 +133,8 @@ async function storeHere([what, version, code]: string[]): Promise<void> {
   const { STORE_PUBLISHER: publisher, STORE_ITEM: item, STORE_TOKEN: token } = process.env;
   if (!version || !publisher || !item || !token) throw new Error('store-here needs a version, and the publisher, item and token in the environment');
   if (what === 'publish') { await letOut({ publisher, item }, version, token); console.log(`${version} is out`); return; }
-  if (what !== 'send') throw new Error('store-here can send or publish');
+  if (what === 'status') { console.log(await standing({ publisher, item }, token)); return; }
+  if (what !== 'send') throw new Error('store-here can send, publish or give the status');
   const files = withoutAddress(filesAt(version));
   if (codeOf(files) !== code) throw new Error(`This commit builds to ${codeOf(files)}, not to the ${code} that was agreed`);
   console.log(`${version}: ${await sendForReview({ publisher, item }, zip(files), version, token)}`);
@@ -174,6 +176,7 @@ async function main([command, ...given]: string[]): Promise<void> {
     }
     case 'store-send': return storeSend(given);
     case 'store-publish': if (!given[0]) throw new Error(usage); return storeOnGitHub(root, 'publish', given[0], '');
+    case 'store-status': return storeOnGitHub(root, 'status', '0.0.0', '');
     case 'store-here': return storeHere(given);
     // For .github/workflows/release.yml, which has no history and no names. What it makes is checked again by the release that asked for it.
     case 'code': console.log(codeOf(filesAt(given[0] ?? workspace.version()))); return;

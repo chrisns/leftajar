@@ -53,6 +53,13 @@ export async function sendForReview(item: Item, zip: Buffer, version: string, to
   return store.publish('STAGED_PUBLISH');
 }
 
+/** How it stands, in a line. Changes nothing. */
+export async function standing(item: Item, token: string, { ask = fetch }: Tools = {}): Promise<string> {
+  const { submittedItemRevisionStatus: sent, publishedItemRevisionStatus: out } = await talk(item, token, ask).status();
+  const say = (revision: typeof sent): string => (revision ? `${versionsIn(revision).join(', ') || 'a version'} ${revision.state}` : 'nothing');
+  return `Sent: ${say(sent)}. Out: ${say(out)}.`;
+}
+
 /** Lets out the version that the store has approved, and no other. */
 export async function letOut(item: Item, version: string, token: string, { ask = fetch }: Tools = {}): Promise<void> {
   const store = talk(item, token, ask);

@@ -1,6 +1,6 @@
-# Sends one commit of the extension to our private item in the Chrome Web Store, or lets out what the store has approved. There is no secret here:
+# Sends one commit of the extension to our private item in the Chrome Web Store, lets out what the store has approved, or only asks how it stands. There is no secret here:
 # Google trusts a short pass from GitHub that says which repository and environment is asking, and gives a token that lasts minutes.
-# `npm run store-send` and `npm run store-publish` start it. Google signs what goes to a laptop.
+# `npm run store-send`, `store-publish` and `store-status` start it. Google signs what goes to a laptop.
 #
 # Set up once: leftajar/release/STORE.md. The environment `store` must take the main branch only.
 name: The Chrome Web Store
@@ -9,10 +9,10 @@ run-name: Store ${{ inputs.what }} ${{ inputs.version }} for ${{ inputs.request 
 on:
   workflow_dispatch:
     inputs:
-      what: { description: Send for review or publish, required: true, type: choice, options: [send, publish] }
+      what: { description: Send for review or publish or only look, required: true, type: choice, options: [send, publish, status] }
       commit: { description: The whole commit, required: true, type: string }
       version: { description: The version, required: true, type: string }
-      code: { description: The code of the files that were agreed to. Not needed to publish, required: false, type: string }
+      code: { description: The code of the files that were agreed to. Only needed to send, required: false, type: string }
       request: { description: A word to find this run by, required: true, type: string }
 
 permissions: {}
@@ -20,7 +20,7 @@ concurrency: { group: store }
 
 jobs:
   store:
-    name: Send or publish
+    name: Send, publish or look
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     timeout-minutes: 15
@@ -48,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          [[ "$WHAT" == publish || "$CODE" =~ ^[0-9a-f]{32}$ ]]
+          [[ "$WHAT" != send || "$CODE" =~ ^[0-9a-f]{32}$ ]]
           test "$(git rev-parse HEAD)" = "$COMMIT"
           git merge-base --is-ancestor "$COMMIT" "$GITHUB_SHA"
           gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs?check_name=CI%20passed" \

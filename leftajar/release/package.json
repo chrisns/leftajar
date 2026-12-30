@@ -15,7 +15,8 @@
     "create-key": "node src/cli.ts create-key",
     "store-package": "node src/cli.ts store-package",
     "store-send": "node src/cli.ts store-send",
-    "store-publish": "node src/cli.ts store-publish"
+    "store-publish": "node src/cli.ts store-publish",
+    "store-status": "node src/cli.ts store-status"
   },
   "dependencies": {
     "@leftajar/contract": "0.0.0"
