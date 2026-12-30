@@ -1,7 +1,7 @@
 import type { Ask, AskAnswer, Button, Claim, Order, Rules, Used } from '@leftajar/contract';
 
 /** What is drawn over a page that must stop. */
-export type Cover = { title: string; body: string; /** When it opens by itself, such as "16:00 tomorrow". */ opens?: string; ask: 'time' | 'site' | null; buttons: Button[]; /** The button says "I still need this page" and not "For school": see stillWords. */ still?: boolean; /** A box for a one-time code. */ code?: boolean; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
+export type Cover = { title: string; body: string; /** When it opens by itself, such as "16:00 tomorrow". */ opens?: string; ask: 'time' | 'site' | null; buttons: Button[]; /** The button says "I still need this page" and not "For school": see stillWords. */ still?: boolean; /** A box for a one-time code. */ code?: boolean; /** The home's help line, in words. Left out if there is none, or if our worker never answered. */ help?: string; /** Our own fault: a page still inside the time it was given carries on. */ fault: boolean };
 /** What a second here is taken from. 'homework' and 'nothing' are taken from nothing: the second is a page on no list of homework, such as a search. */
 export type Counts = 'fun' | 'free' | 'homework' | 'nothing';
 /** The small strip at the bottom of every page, so that a child always knows whether time counts, and as what. */

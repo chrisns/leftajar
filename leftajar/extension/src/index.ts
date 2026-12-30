@@ -1,5 +1,5 @@
 // The service worker. Everything here runs again each time Chrome wakes it, so it only wires the real browser in.
-import { createClient } from '@leftajar/contract';
+import { createClient, helpWords } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
 import { connection, mustStillJoin } from './address.ts';
 import { startEnforcing, type Enforcer } from './enforce/worker.ts';
@@ -26,6 +26,7 @@ try {
     },
     mustJoin: async () => mustStillJoin(await readSaved()),
     messagesOn: async () => (await readSaved()).copyMessages === true,
+    helpLine: async () => helpWords((await readSaved()).helpLine),
     serverOffsetMs: async () => (await readSaved()).clockOffsetMs,
   });
 } catch (error) { console.warn('The limits did not start: ' + words(error)); }

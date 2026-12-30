@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { Id, ShortText } from '@leftajar/contract';
+import { childline, Id, noHelpLine, ShortText } from '@leftajar/contract';
 import { isChannel } from './release.ts';
 import { isPassphraseHash } from './secrets.ts';
 
@@ -8,6 +8,8 @@ export type Household = {
   timeZone: string;
   /** Pictures and everything about them go after this many days. The children are told this number. */
   keptDays: number;
+  /** Whom the children's pages say they can talk to: 'childline', 'none', or words of your own. Childline if it is left out. Help sites stay open whatever it is. */
+  helpLine?: string;
   parents: { name: string; passphraseHash: string }[];
   /** Never change a childId: the pictures are filed under it. */
   children: {
@@ -27,12 +29,14 @@ export function readHousehold(path: string): Household {
 
 /** Complains without repeating the file, which holds names and passphrase hashes. */
 export function parseHousehold(value: unknown): Household {
-  const file = object(value, 'The household file', ['timeZone', 'keptDays', 'parents', 'children']);
+  const file = object(value, 'The household file', ['timeZone', 'keptDays', 'parents', 'children'], ['helpLine']);
   const timeZone = String(file['timeZone']);
   try { new Intl.DateTimeFormat('en-GB', { timeZone }); } catch { throw new Error('Household: timeZone is not one, such as Europe/London'); }
   const keptDays = file['keptDays'];
   // A plain number and nothing that can be turned into one: true would be one day, and a week would go at the start.
   if (typeof keptDays !== 'number' || !Number.isInteger(keptDays) || keptDays < 1 || keptDays > 30) throw new Error('Household: keptDays must be a whole number from 1 to 30');
+  const helpLine = file['helpLine'] === undefined ? undefined : checked(ShortText, file['helpLine'], 'helpLine');
+  const plain = [childline, noHelpLine].find((word) => word === helpLine?.toLowerCase());
   const parents = list(file['parents'], 'parents').map((item) => {
     const { name, passphraseHash } = object(item, 'Household: a parent', ['name', 'passphraseHash']);
     if (typeof passphraseHash !== 'string' || !isPassphraseHash(passphraseHash)) {
@@ -48,7 +52,7 @@ export function parseHousehold(value: unknown): Household {
   });
   unique(parents.map((p) => p.name.toLowerCase()), 'Two parents share a name');
   unique(children.map((c) => c.childId), 'Two children share a childId');
-  return { timeZone, keptDays, parents, children };
+  return { timeZone, keptDays, ...(helpLine === undefined ? {} : { helpLine: plain ?? helpLine }), parents, children };
 }
 
 function object(value: unknown, what: string, keys: string[], mayHave: string[] = []): Record<string, unknown> {

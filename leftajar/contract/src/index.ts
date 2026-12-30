@@ -4,6 +4,7 @@ export * from './address.ts';
 export * from './copies.ts';
 export * from './calls.ts';
 export * from './help-sites.ts';
+export * from './help-line.ts';
 export * from './private.ts';
 export * from './laptop.ts';
 export * from './times.ts';

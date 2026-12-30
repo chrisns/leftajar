@@ -33,6 +33,8 @@ export const DayView = z.object({
   callRules: CallRules.nullable().optional(),
   /** Have the parents turned messages on for this child? Left out by a server that cannot say. */
   copyMessages: z.boolean().optional(),
+  /** What the child's pages say about somebody else to talk to: help-line.ts. Left out by an older server. */
+  helpLine: ShortText.optional(),
 });
 export type DayView = z.infer<typeof DayView>;
 

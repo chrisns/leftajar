@@ -339,7 +339,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
       if (offset !== null) d.homeOffsetMs = d.clockOffsetMs = Math.abs(offset) > 2000 ? Math.round(offset) : 0;
       Object.assign(d, { jumps: [], doubts: [] });
       if (!samePlace) refileCalls(d, reply.deviceId, old?.childId !== undefined && old.childId === reply.childId);
-      if (!samePlace) Object.assign(d, { lastMinute: null, openGap: null, gapsToShelve: [], /* It may be another child's. The heartbeat says. */ copyMessages: null });
+      if (!samePlace) Object.assign(d, { lastMinute: null, openGap: null, gapsToShelve: [], /* It may be another child's. The heartbeat says. */ copyMessages: null, helpLine: null });
     });
     if (!samePlace) await remember({ minute: null, callTabs: {} });
     // A different place may mean a different child. What the last one did is never sent as this one's: it goes by place.

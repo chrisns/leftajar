@@ -41,6 +41,8 @@ const Saved = z.object({
   callRules: CallRules.nullable().catch(null),
   /** May the comments shown in Google documents be copied? As last heard. null, from a server that does not say, is no. */
   copyMessages: z.boolean().nullable().catch(null),
+  /** The home's help line: help-line.ts in contract/. null until home has been heard from, and then our pages name nobody. */
+  helpLine: z.string().nullable().catch(null),
   /** Calls not told of yet, or still going. Which service and when, and nothing else. */
   calls: z.array(z.object({ call: CallSeen, deviceId: Id, sent: z.boolean() })).catch([]),
   /** "Something on a call upset me", until home has it. */
