@@ -15,7 +15,7 @@ import { drawTold, hasClock } from './told.ts';
 import { readSite } from './typed-site.ts';
 
 /** What this laptop holds, so the child can see it with home out of reach. `used` includes minutes not sent yet. */
-export type ChildNow = Held & { /** By the server's clock. */ at: string; asks: readonly { ask: Ask; /** Has home got it? */ sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed?: boolean }[] };
+export type ChildNow = Held & { /** By the server's clock. */ at: string; asks: readonly { ask: Ask; /** Has home got it? */ sent: boolean; answer: AskAnswer | null; /** Nobody answered in time, so it may be asked again. */ lapsed?: boolean }[]; /** Can a one-time code be typed on this laptop? */ codes?: boolean };
 /** enforce/ hands these over. The page never calls checkIn: only the laptop's worker may say which rules it holds. */
 export type MyControls = {
   /** Only this laptop's own time can be spoken of here: a claim does not say which laptop. */
@@ -24,6 +24,8 @@ export type MyControls = {
   /** Both resolve once it is safe on this laptop, sent or not, and may be given the same id again. */
   ask: (ask: Ask) => Promise<unknown>;
   claim: (claim: Claim) => Promise<unknown>;
+  /** What a one-time code gave, in words. Throws why not, in words for the child. */
+  code?: (typed: string) => Promise<string>;
 };
 type Options = { root: HTMLElement; controls: MyControls; call: Call; day: () => DayView | null; /** The day asked for. null is today. */ date: () => string | null; changed: () => void };
 const minute = 60_000;
@@ -71,6 +73,24 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
       // Unless it was shut on the way and opened again for the next one.
       after: (done) => { if (done && whyMoreTime === words) whyMoreTime = ''; return refresh(); },
       sender: sending,
+    };
+  }
+  function typeCode(): Sheet {
+    let [typed, said, wrong, busy] = ['', '', '', false];
+    return {
+      title: () => 'Use a code',
+      body: () => said ? html`<p role="status">${said}</p>` : html`<p>A grown-up can read you a code from their phone. It works with no internet.</p>
+        ${field('code', 'Code', typed, { hint: '123 456', max: 9, mode: 'numeric' })}${wrong && html`<p class="alarm" role="alert">${wrong}</p>`}`,
+      main: () => (said ? null : { words: busy ? 'Trying it' : 'Use it', off: busy || typed.trim() === '' }),
+      typed: (_, value) => { typed = value; },
+      async press() {
+        busy = true;
+        sheets.draw();
+        try { said = await controls.code!(typed); } catch (error) { wrong = error instanceof Error ? error.message : String(error); }
+        [typed, busy] = ['', false];
+        await refresh();
+        return false;
+      },
     };
   }
   /** All that is typed here goes when it shuts, the reason too: either may name a help site. */
@@ -133,7 +153,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
       const { big, small, lines } = funWords(fun, zone());
       return html`<section class="card my-time" aria-label="My time"><div><p class="big">${big}</p><p class="small">${small}</p></div>
         <div>${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)} Homework sites never use your fun time.</p></div>
-        <div class="buttons"><button class="main" data-do="ask-time">Ask for more time</button><button data-do="ask-site">Ask for a site</button></div>
+        <div class="buttons"><button class="main" data-do="ask-time">Ask for more time</button><button data-do="ask-site">Ask for a site</button>${now.codes && controls.code && html`<button data-do="code">Use a code</button>`}</div>
         ${told(now, at(), zone())}</section>`;
     },
     under: (strip: Strip, deviceId: string): Html | false => {
@@ -149,6 +169,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
       const { laptop = '', from = '', to = '' } = pressed.dataset;
       switch (pressed.dataset.do) {
         case 'ask-time': sheets.open(askTime()); return true;
+        case 'code': sheets.open(typeCode()); return true;
         case 'ask-site': sheets.open(askSite()); return true;
         case 'what': sheets.open(sayWhat(laptop, Date.parse(from), Date.parse(to))); return true;
         case 'look-rest': showRest = true; changed(); return true;

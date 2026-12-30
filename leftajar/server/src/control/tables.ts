@@ -65,3 +65,14 @@ export const thirdStep = `
 export const fourthStep = `
   CREATE TABLE opened (picture_id TEXT PRIMARY KEY REFERENCES pictures(id) ON DELETE CASCADE) STRICT;
 `;
+
+/** The fifth: one-time codes for a laptop that is away. held is the version it says it has. */
+export const fifthStep = `
+  CREATE TABLE code_secrets (
+    laptop_id TEXT PRIMARY KEY REFERENCES laptops(id) ON DELETE CASCADE, version INTEGER NOT NULL, sealed BLOB, minutes INTEGER NOT NULL,
+    by_parent TEXT NOT NULL, at INTEGER NOT NULL, held INTEGER NOT NULL
+  ) STRICT;
+  CREATE TABLE codes_used (
+    id TEXT PRIMARY KEY, laptop_id TEXT NOT NULL REFERENCES laptops(id) ON DELETE CASCADE, child_id TEXT NOT NULL, at INTEGER NOT NULL, minutes INTEGER NOT NULL
+  ) STRICT;
+`;

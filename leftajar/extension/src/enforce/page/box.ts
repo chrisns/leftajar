@@ -38,6 +38,20 @@ export function button(label: string, job: () => Promise<string>, status: HTMLEl
   });
   return made;
 }
+/** For a one-time code from a parent. half: what was typed when the box was last drawn. */
+export function codeBox(use: (typed: string) => Promise<string>, status: HTMLElement, half = ''): HTMLElement {
+  const row = el('div', '', 'margin:.6rem 0');
+  const input = el('input', '', 'font:inherit;width:8rem;padding:.5rem;margin:.2rem;border:1px solid #7b8794;border-radius:.6rem;text-align:center;background:#fff;color:#1f2933');
+  for (const [name, value] of Object.entries({ inputmode: 'numeric', autocomplete: 'off', maxlength: '9', placeholder: 'Code', 'aria-label': 'One-time code from a grown-up' })) input.setAttribute(name, value);
+  input.value = half;
+  const send = button('Use a code', () => use(input.value).finally(() => { input.value = ''; }), status);
+  // Chrome calls the click made by Enter in a form a real one, as it is.
+  const form = document.createElement('form');
+  form.addEventListener('submit', (event) => { event.preventDefault(); });
+  form.append(input, send);
+  row.append(form);
+  return row;
+}
 export const statusLine = (): HTMLElement => { const p = el('p', '', 'margin:.4rem 0;min-height:1.5em'); p.setAttribute('role', 'status'); return p; };
 /** Where the parents have chosen a clock, the button asks nothing and proves nothing: a parent sees that it was pressed. */
 export const stillWords = 'I still need this page';

@@ -1,5 +1,5 @@
 import type { Act, Cover } from '../messages.ts';
-import { box, button, el, hardened, ourNotes, statusLine, wordsOn } from './box.ts';
+import { box, button, codeBox, el, hardened, ourNotes, statusLine, wordsOn } from './box.ts';
 import type { Typed } from './typed.ts';
 
 const name = 'leftajar-cover';
@@ -14,6 +14,8 @@ export class Curtain {
   /** A modal dialog of ours holding the box: the page's own dialog would otherwise keep the child from pressing our buttons. */
   #made: { frame: HTMLDialogElement; style: string; host: HTMLElement } | null = null;
   #madeInert = false;
+  /** A code half typed, for when the cover has to be drawn again. */
+  #half = (): string => '';
   /** Looks in a row, a quarter of a second apart, that found it gone or covered. */
   #misses = 0;
   readonly #typed: Typed;
@@ -43,6 +45,7 @@ export class Curtain {
     this.#cover = cover;
     this.#hold();
     if (same) return; // do not wipe what the child is reading
+    const half = this.#half();
     this.#remove();
     const all = 'inset:0;width:100vw;height:100vh;max-width:none;max-height:none;padding:0;overflow:auto;background:#fbfaf7;';
     const { host, root } = box(name, all + 'display:grid;place-items:center');
@@ -51,6 +54,7 @@ export class Curtain {
     frame.setAttribute('closedby', 'none');
     frame.style.cssText = hardened(all + 'position:fixed;margin:0;border:0;display:block;z-index:2147483647');
     frame.append(host);
+    this.#half = () => root.querySelector('input')?.value ?? '';
     this.#made = { frame, style: frame.style.cssText + host.style.cssText, host };
     const card = el('div', '', 'max-width:34rem;padding:2rem;text-align:center');
     card.setAttribute('role', 'alertdialog');
@@ -60,6 +64,7 @@ export class Curtain {
     card.append(el('h1', cover.title, 'font-size:1.8rem;line-height:1.2;margin:0 0 .6rem'), el('p', cover.body, 'margin:.4rem 0'), ...(cover.opens ? [el('p', `It opens again at ${cover.opens}.`, 'margin:.4rem 0;font-weight:600')] : []), ...(cover.body.includes('kept here') ? [] : [el('p', 'This page is still here underneath, just as you left it.', 'margin:.4rem 0')]));
     for (const b of cover.buttons) card.append(button(wordsOn(b, cover.still), () => this.#act({ what: 'press', button: b }), status));
     if (cover.ask) { const what = cover.ask; card.append(button(what === 'time' ? 'Ask for 15 more minutes' : 'Ask for this site', () => this.#act({ what: 'ask', for: what, words: null }), status)); }
+    if (cover.code) card.append(codeBox((typed) => this.#act({ what: 'code', typed }), status, half));
     card.append(status);
     if (words) {
       const area = el('textarea', '', 'width:100%;height:8rem;font:inherit;padding:.5rem;box-sizing:border-box');

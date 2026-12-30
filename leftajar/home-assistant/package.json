@@ -1,0 +1,16 @@
+{
+  "name": "@leftajar/home-assistant",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "live": "node test/live.ts",
+    "try": "node scripts/try.ts",
+    "home": "node scripts/home.ts"
+  },
+  "dependencies": {
+    "@leftajar/contract": "0.0.0"
+  }
+}
