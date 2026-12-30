@@ -70,6 +70,9 @@ export const bankFrames: [string, string, boolean][] = [
 ];
 /** A tiny moving video on every page. The person at this computer may be away, and then only something playing counts as use. */
 const playing = `<video autoplay muted width=2 height=2></video><script>{const v=document.querySelector('video'),k=document.createElement('canvas'),d=k.getContext('2d');let n=0;setInterval(()=>{d.fillStyle=n++%2?'#000':'#111';d.fillRect(0,0,300,150)},200);v.srcObject=k.captureStream(5);v.play()}</script>`;
+/** callNow() shows a picture that another end of a connection sent. Both ends are in this page. */
+const remoteVideo = `<video id=them muted width=300 height=200></video><script>async function callNow(){const a=new RTCPeerConnection(),b=new RTCPeerConnection(),k=document.createElement('canvas');k.getContext('2d');
+b.ontrack=e=>{document.querySelector('#them').srcObject=new MediaStream([e.track])};a.addTrack(k.captureStream(5).getVideoTracks()[0]);await a.setLocalDescription(await a.createOffer());await b.setRemoteDescription(a.localDescription)}</script>`;
 const noTitle = '<!-- no title -->';
 export const pages: Record<string, string> = {
   // Google Docs carries a hidden sign-in frame. It must not stop a document being pictured.
@@ -87,6 +90,12 @@ export const pages: Record<string, string> = {
   'framed.example': '<h1>School</h1><iframe src="https://www.childline.org.uk/chat"></iframe>',
   'accounts.google.com': secretBox,
   'www.childline.org.uk': '<h1>Help</h1>',
+  'meet.google.com': '<h1>A lesson</h1>',
+  'us02web.zoom.us': '<h1>A lesson</h1>',
+  // Not before it has loaded: Chrome holds a page's load open for a video that has no picture yet.
+  // What came down a real connection from somebody else, as in any call: one on a site we know, one on a site we do not.
+  'web.whatsapp.com': '<h1>Chats</h1><button onclick="callNow()">Call</button>' + remoteVideo,
+  'room.example': '<h1>A room</h1>' + remoteVideo + '<script>addEventListener("load", () => { callNow(); })</script>',
   // The box is on show, but only inside a frame from another site. Neither address keeps the page out.
   'club.example': '<h1>Chess club</h1><iframe width=400 height=120 src="https://accounts.google.com/box"></iframe>',
 };

@@ -1,4 +1,5 @@
 import { localDate, Minute, type DayView, type GapReason, type ShownGap } from '@leftajar/contract';
+import { callRulesOf, callsBetween, tellsBetween } from './calls.ts';
 import { iso, keptSince, minuteMs, type Core } from './core.ts';
 import { all, get } from './db.ts';
 import { addDays, dayBounds, type Span } from './days.ts';
@@ -31,7 +32,8 @@ export function dayView(core: Core, childId: string, wanted: string | null): Day
     }))
     .filter(({ minutes, gaps, inUse }) => inUse || minutes.length > 0 || gaps.length > 0)
     .map(({ inUse, ...laptop }) => laptop);
-  return { childName: childNamed(core, childId), localDate: date, today, days: daysHeld(core, childId, today), timeZone, keptDays, laptops, kept: keptOf(core, childId), putAway: putAway(core, childId) };
+  return { childName: childNamed(core, childId), localDate: date, today, days: daysHeld(core, childId, today), timeZone, keptDays, laptops, kept: keptOf(core, childId), putAway: putAway(core, childId),
+    calls: callsBetween(core, childId, shown), tells: tellsBetween(core, childId, bounds), callRules: callRulesOf(core, childId) };
 }
 
 function minutesIn(core: Core, laptop: LaptopRow, { from, to }: Span): Minute[] {
@@ -72,7 +74,10 @@ function silences(core: Core, laptop: LaptopRow, day: Span, minutes: readonly Mi
   return silent;
 }
 
-/** Newest first, and then the older days that hold only what a parent keeps. A day on which a joined laptop said nothing at all is one of them: silence must be seen. */
+/**
+ * Newest first, and then the older days that hold only what a parent keeps. A day on which a joined laptop said nothing at all is one of them: silence must be seen.
+ * So is a day with nothing but a parent's search, or the child could not reach what is kept there for them to see.
+ */
 function daysHeld(core: Core, childId: string, today: string): string[] {
   const oldest = keptSince(core);
   const laptops = laptopsOf(core, childId);
@@ -82,7 +87,8 @@ function daysHeld(core: Core, childId: string, today: string): string[] {
     if (to <= oldest) break;
     const since = Math.max(from, oldest + 1);
     if (laptops.some((l) => l.paired_at < to && (l.removed_at ?? Infinity) > since) || get(core.db, `SELECT 1 WHERE EXISTS (SELECT 1 FROM minutes WHERE child_id = ? AND at >= ? AND at < ?)
-      OR EXISTS (SELECT 1 FROM gaps WHERE child_id = ? AND to_at > ? AND from_at < ?)`, childId, since, to, childId, since, to)) held.push(date);
+      OR EXISTS (SELECT 1 FROM gaps WHERE child_id = ? AND to_at > ? AND from_at < ?)
+      OR EXISTS (SELECT 1 FROM searches WHERE child_id = ? AND at >= ? AND at < ?)`, childId, since, to, childId, since, to, childId, since, to)) held.push(date);
   }
   const older = all<{ at: number }>(core.db, `SELECT at FROM minutes WHERE child_id = ? AND at <= ? AND ${isHeld('minutes')} ORDER BY at DESC`, childId, oldest, ...heldNow(core));
   return [...new Set([...held, ...older.map(({ at }) => localDate(iso(at), core.household.timeZone))])];

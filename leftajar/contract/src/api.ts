@@ -1,6 +1,8 @@
 import * as z from 'zod';
+import { CallRules, CallSeen, Tell } from './calls.ts';
 import * as l from './laptop.ts';
 import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
+import { added } from './routes.ts';
 import { DayView, Kept, Overview } from './views.ts';
 
 const Nothing = z.object({});
@@ -30,6 +32,10 @@ export const routes = {
    */
   sendMinute: route('laptop', l.MinuteUpload, Nothing),
   sendGaps: route('laptop', z.object({ gaps: z.array(l.Gap).min(1).max(500) }), Nothing),
+  /** Which service and when. It comes again, with the same id, as a call goes on. */
+  sendCalls: route('laptop', z.object({ calls: z.array(CallSeen).min(1).max(50) }), Nothing),
+  /** The child pressed "Something on a call upset me". Sent until it gets here: this must not be lost. */
+  tell: route('laptop', Tell, Nothing),
   /** This laptop's own child only. */
   myDay: route('laptop', z.object({ localDate: whichDay }), DayView),
 
@@ -60,7 +66,14 @@ export const routes = {
   lockOthers: route('parent', z.object({ pressId: Id }), z.object({ pictures: Count })),
   /** After a lock home keeps no new picture of that page for that child, until this. Only for what is taken from now on. */
   pictureAgain: route('parent', z.object({ childId: Id, address: z.string().max(2000) }), Nothing),
+  /** null takes every limit away. Reaches the laptop with its next heartbeat. */
+  saveCallRules: route('parent', z.object({ childId: Id, rules: CallRules.nullable() }), Nothing),
+  /** Calls and tells alike, by their ids. The child sees who. */
+  sawCalls: route('parent', z.object({ childId: Id, ids: z.array(Id).min(1).max(500) }), Nothing),
   signOut: route('parent', Nothing, Nothing),
+
+  /** Everything from 0.2 on is in routes.ts, under the same rules. */
+  ...added,
 };
 export type Routes = typeof routes;
 export type RouteName = keyof Routes;

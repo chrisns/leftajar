@@ -1,8 +1,10 @@
 import { createClient, fetchPicture, localDate, type Call, type DayView, type Minute } from '@leftajar/contract';
 import { startChildPage } from '@leftajar/parent';
 import { connection } from './address.ts';
+import type { TellMessage, TellReply } from './messages.ts';
 import { DatabaseShelf } from './shelf-database.ts';
-import { ourFetch } from './small.ts';
+import { myControls } from './my-controls.ts';
+import { ourFetch, within } from './small.ts';
 import { readSaved } from './state.ts';
 
 /** My pictures. parent/ draws it, so the child and the parent see one day in the same words. */
@@ -36,11 +38,17 @@ async function start(): Promise<void> {
     }) }));
     // Missed minutes count here too, or this would look like one unbroken run.
     const gaps = unsent.filter((g) => Date.parse(g.to) > Date.parse(oldest.at) && localDate(g.from, timeZone) === shown).map(({ from, to, reason }) => ({ from, to, reason }));
-    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }] };
+    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }], callRules: saved.callRules };
   }
 
   startChildPage({
-    root: document.getElementById('app')!, call, whenAway,
+    root: document.getElementById('app')!, call, whenAway, controls: myControls(deviceId),
+    tell: async () => {
+      const message: TellMessage = { kind: 'tell' };
+      const reply = await within(chrome.runtime.sendMessage<TellMessage, TellReply | undefined>(message), 25_000);
+      if (!reply?.ok) throw new Error('Not saved');
+      return reply.reached;
+    },
     loadPicture: async (id, size) => {
       const kept = here.get(id)?.[size];
       return kept ? new Blob([Uint8Array.from(atob(kept), (c) => c.charCodeAt(0))], { type: 'image/jpeg' }) : fetchPicture(link, id, size, AbortSignal.timeout(20_000));

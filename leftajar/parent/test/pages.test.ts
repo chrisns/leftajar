@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { createClient, DayView, type DayView as Day, type ShownGap } from '@leftajar/contract';
+import { callSites, createClient, DayView, mayPicture, type DayView as Day, type ShownGap } from '@leftajar/contract';
 import { dateBar, drawDay, drawKey } from '../src/day.ts';
 import { home as drawHome, laptopLine } from '../src/parent-page.ts';
 import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
@@ -114,9 +114,9 @@ test('the words are true of what a Chromebook really does', () => {
   // Seen on ChromeOS: Files and Settings come to us as Chrome windows, so with one in front this is not what is said.
   expect(gapWords('other-app').long).not.toMatch(/Files|Settings/);
   expect(gapWords('no-room').long).toMatch(/too long|no room/);
-  expect(gapWords('not-pictured').long).toMatch(/Meet and Teams calls/);
-  // Read as text, so that the words cannot say one thing while the rule does another.
-  expect(readFileSync(new URL('../src/words.ts', import.meta.url), 'utf8')).toContain('Zoom calls are in the pictures too');
+  expect(gapWords('not-pictured').long).toMatch(/video calls/);
+  // The words cannot say one thing while the rule does another.
+  for (const site of callSites) expect(mayPicture(`https://${site}/`, []), site).toBe(false);
   const told = notice(7).join(' ');
   expect(told).toMatch(/most searches naming a help service/i); // Not all: what is typed inside a chat cannot be told.
   expect(told).toMatch(/other searches/i);
@@ -136,7 +136,7 @@ test('a laptop that is behind says how long Chrome can take, and one that is not
   const version = (running: string, newestVersion: string | null): string | undefined => {
     const [child] = overview.children;
     const children = [{ ...child!, laptops: [{ ...child!.laptops[0]!, version: running }] }];
-    const { text } = drawHome({ overview: { ...overview, newestVersion, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() });
+    const { text } = drawHome({ overview: { ...overview, newestVersion, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true });
     return /<dt>Version<\/dt><dd>(.*?)<\/dd>/.exec(text)?.[1];
   };
   // True before a parent has promoted the version to this child as well: the page is told only the newest that anyone has.
@@ -193,7 +193,7 @@ test("a laptop's version is measured against its own child's, not the newest tha
   const { overview } = pretendHousehold(); // Juniper's laptop has 0.1.0 and Rowan's 0.0.9.
   const said = (newest: string, ...own: (string | null | undefined)[]) => {
     const children = overview.children.map((c, i) => ({ ...c, newestVersion: own[i] }));
-    const { text } = drawHome({ overview: { ...overview, newestVersion: newest, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() });
+    const { text } = drawHome({ overview: { ...overview, newestVersion: newest, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true });
     return [...text.matchAll(/<dt>Version<\/dt><dd>([^<]*)</g)].map((m) => m[1]);
   };
   const [upToDate, behind] = said('0.1.1', '0.1.0', '0.1.1');
@@ -290,7 +290,7 @@ test('the pretend server keeps to the contract, and a child gets only their own 
 });
 test('a full laptop: make room before a restart. A nearly full server says so, and only then', () => {
   const { overview } = pretendHousehold();
-  const drawn = (more: object = {}): string => drawHome({ overview: { ...overview, ...more }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() }).text;
+  const drawn = (more: object = {}): string => drawHome({ overview: { ...overview, ...more }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true }).text;
   expect(drawn()).not.toMatch(/trouble|nearly full/);
   overview.children[0]!.laptops[0]!.picturesFailing = true;
   const text = drawn();
@@ -326,7 +326,7 @@ test('a picture is called kept inside the stretch only, both ends in', () => {
 });
 test('a parent is told when to look again, and that something is locked away, whichever day is on show', () => {
   const { overview } = pretendHousehold();
-  const text = drawHome({ overview: { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1, addresses: ['https://pictures.example/a'] }], notPictured: [{ childId: 'juniper', address: 'https://pictures.example/a' }] }, fetched: Date.now(), date: null, days: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set() }).text;
+  const text = drawHome({ overview: { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1, addresses: ['https://pictures.example/a'] }], notPictured: [{ childId: 'juniper', address: 'https://pictures.example/a' }] }, fetched: Date.now(), date: null, days: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true }).text;
   expect(text).toContain("1 picture from Juniper's laptop, locked away by Sam on Monday 21 December. The address: pictures.example/a. If nobody has rung the police");
   expect(text).toContain('No pictures of pictures.example/a are being kept for Juniper');
   expect(text).toContain("Juniper's kept pictures: look again by Wednesday 23 December");

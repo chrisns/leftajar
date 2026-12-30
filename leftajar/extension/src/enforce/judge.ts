@@ -1,0 +1,89 @@
+import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
+import { opensAt, usedNow } from '@leftajar/rules';
+import { asYouTube, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
+import type { Claimed, State } from './state.ts';
+import type { Why } from './cover-words.ts';
+import { whenAt } from './words.ts';
+
+export type Judged = Omit<Verdict, 'shut'> & { shut: Why | null; /** Asked with this. null when nobody was asked. */ question: Question | null; claim: Claimed | null };
+export type Judge = {
+  /** null: nobody has saved any. Nothing is stopped, counted or shown. */
+  rules: Rules | null;
+  /** There are some and they cannot be used, or a grown-up must join this laptop first. Fun is shut by the lists alone. */
+  broken: boolean;
+  sites: readonly SiteRule[];
+  /** pressed: may what the child said with a button count here? See judgeTab() in look.ts. */
+  of: (url: string, pressed?: boolean) => Judged;
+  /** When a shut page opens by itself, in words. null: it does not, or we cannot say. */
+  opens: (judged: Judged) => string | null;
+  /** A parent opened it as homework these last days, so it may hold a child's work, whatever the list calls it. */
+  heldWork: (url: string) => boolean;
+};
+
+/** Kindest first. Between two readings of one address the last wins. */
+const strictness = (v: Judged): number => ['help', 'ours', 'school', 'neutral', 'either', 'play', 'just-play', 'ask', 'closed'].indexOf(v.site) + (v.shut ? 100 : 0);
+
+/** A play page is claimed alone. What was said of another page does not speak for it, and is not kept alive by it. */
+const speaksFor = (claim: Claimed, site: Verdict['site']): boolean => (site === 'play' ? claim.page !== null && !isOneSite(claim.page.key) : true);
+
+/** Everything about one moment. Make a new one at each look. */
+export function judgeAt(state: State, now: number, decide: Decide): Judge {
+  const { data } = state;
+  const at = new Date(now).toISOString();
+  const zone = data.rules[0]?.timeZone;
+  const rules = zone ? rulesFor(data.rules, playDay(at, zone)) : null;
+  const used = zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null;
+  const sites = rules?.sites ?? state.salvaged;
+  const unjoined = data.unjoined && !rules && !state.broken;
+  const running = data.claims.filter((c) => c.claim.finishedAt === null);
+
+  function claimOn(url: string): Claimed | null {
+    if (readAddress(url).kind !== 'web') return null;
+    const key = onePage(url);
+    return running.find((c) => c.page?.key === key) ?? running.find((c) => c.page?.key === oneSite(url)) ?? running.find((c) => c.page === null) ?? null;
+  }
+  /** What home may not be told of, the rules here must still know: this claim is for one page. */
+  const asked = ({ claim, page }: Claimed): Claim => (page && !claim.page && !isOneSite(page.key) ? { ...claim, page: { url: page.url, title: '' } } : claim);
+  const without = (site: Verdict['site'], shut: Why | null): Judged =>
+    ({ site, shut, uses: null, deadline: null, buttons: [], funLeft: 0, trustLeft: 0, askAgainAt: null, question: null, claim: null });
+
+  function one(url: string, pressed: boolean): Judged {
+    const claim = pressed ? claimOn(url) : null;
+    const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim && asked(claim) };
+    const verdict = decide(question);
+    return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
+  }
+  return {
+    rules, broken: state.broken || unjoined, sites,
+    heldWork: (url) => data.work.some((site) => covers(site, url)),
+    opens({ shut, question }) {
+      // Tomorrow never comes for a site that is closed.
+      if (!shut || !question || shut === 'closed' || shut === 'ask') return null;
+      // Without the button: it ends by itself long before the page opens again.
+      const then = opensAt({ ...question, claim: null }, data.rules);
+      return then && whenAt(then, at, question.rules?.timeZone ?? 'Europe/London');
+    },
+    of(address, pressed = true) {
+      const url = asYouTube(destination(address));
+      // First, whatever the rules say and whether or not they work.
+      if (readAddress(url).kind === 'system') return without('ours', null);
+      if (isHelpSite(url)) return without('help', null);
+      // The family's own list has not come yet, so only what is built in is open. No fault of anybody's.
+      if (unjoined && !isAtHome([], url)) return without('ask', 'not-joined');
+      if (!rules && !state.broken) return without(closest(builtInSites, url)?.kind ?? 'neutral', null);
+      try {
+        if (state.broken) throw new Error('The saved rules cannot be read');
+        const other = straightened(url);
+        return [one(url, pressed), ...(other === null ? [] : [one(other, pressed)])].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
+      } catch (error) {
+        data.trouble = 'The rules could not be used: ' + (error instanceof Error ? error.message : String(error)).replace(/[a-z-]+:\/\/\S+/gi, '(address)').slice(0, 200);
+        // What a parent opened as homework is on no list, and must not be shut by a fault of ours.
+        const opened = data.orders.flatMap(({ what }) => (what.kind === 'open-site' && within(what, at) ? [{ ...what.site, kind: what.as }] : []));
+        return isAtHome([...sites, ...opened], url) ? without('neutral', null) : without('ask', 'fault');
+      }
+    },
+  };
+}
+
+/** Is the button on this page the one that says "I still need this page"? */
+export const stillAt = ({ site, question }: Judged): boolean => site === 'either' && question?.rules?.unlistedAfter !== undefined;

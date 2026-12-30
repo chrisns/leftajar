@@ -21,6 +21,9 @@ export class Laptop {
   readonly server = new TestServer(() => this.time);
   shelf = new MemoryShelf();
   online = true;
+  /** What the limits say of a restart. */
+  quiet: () => Promise<boolean> = async () => true;
+  became: string[] = [];
   worker!: ReturnType<typeof startWorker>;
   constructor() {
     vi.stubGlobal('chrome', this.chrome.api);
@@ -33,6 +36,7 @@ export class Laptop {
     this.#stop(); // a stopped worker's timers die with it
     this.worker = startWorker({
       now: this.now, wait: async (ms) => { this.time += ms; }, shelf: this.shelf, shrink: () => this.shrink(),
+      quiet: () => this.quiet(), becomes: async (deviceId) => { this.became.push(deviceId); },
       fetch: async (request) => { if (!this.online) throw new TypeError('Failed to fetch'); return this.server.fetch(request); },
     });
     this.#stop = this.worker.stop;

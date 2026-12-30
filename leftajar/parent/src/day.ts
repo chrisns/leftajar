@@ -5,12 +5,13 @@ import { countWindows, inFrontOf, rowsOf, siteOf, stopsOf, type GapStop, type Gr
 import { clock, duration, sayDay } from './times.ts';
 import { count, elseInFront, gapWords } from './words.ts';
 
+export type Strip = Extract<Row, { kind: 'strip' }>;
 const stripsAtFirst = 4;
 const iso = (ms: number): string => new Date(ms).toISOString();
 
 /** One child's day, newest strip first. The same for a parent and for the child. */
-export function drawDay(day: DayView, options: { owner: string; showAll: boolean }): Html {
-  const { owner, showAll } = options;
+export function drawDay(day: DayView, options: { owner: string; showAll: boolean; /** Goes under each strip. */ under?: (strip: Strip, deviceId: string) => Html | false }): Html {
+  const { owner, showAll, under } = options;
   const some = day.laptops.some((l) => l.minutes.length > 0);
   return html`${!some && html`<p class="nothing">No pictures ${day.localDate === day.today ? 'yet today' : 'on this day'}.</p>`}
     ${day.laptops.map((laptop) => {
@@ -20,12 +21,12 @@ export function drawDay(day: DayView, options: { owner: string; showAll: boolean
       const end = showAll ? rows.length : strips[stripsAtFirst] ?? rows.length;
       const hidden = strips.filter((i) => i >= end).length;
       return html`<div data-key="${laptop.deviceId}">${day.laptops.length > 1 && html`<h3>${laptop.name}</h3>`}
-        <div class="rows">${rows.slice(0, end).map((row) => drawRow(row, day.timeZone, `${owner}/${laptop.deviceId}`))}</div>
+        <div class="rows">${rows.slice(0, end).map((row) => drawRow(row, day.timeZone, `${owner}/${laptop.deviceId}`, (strip) => under?.(strip, laptop.deviceId) ?? false))}</div>
         ${hidden > 0 && html`<button class="quiet wide" data-do="more" data-owner="${owner}">Show ${count(hidden, 'earlier strip')}</button>`}</div>`;
     })}`;
 }
 
-function drawRow(row: Row, timeZone: string, where: string): Html {
+function drawRow(row: Row, timeZone: string, where: string, under: (strip: Strip) => Html | false): Html {
   if (row.kind === 'break') return drawBreak(row.stop, timeZone);
   const { sites } = row;
   const others = sites.length - 3;
@@ -33,7 +34,7 @@ function drawRow(row: Row, timeZone: string, where: string): Html {
     <h4>${clock(iso(row.from), timeZone)} to ${clock(iso(row.to), timeZone)}<small>${count(row.pictures, 'picture')}</small></h4>
     <p class="sites">${sites.slice(0, 3).map(({ site, minutes }) => html`<span>${site} <small>${minutes} min</small></span>`)}${others > 0 && html`<span>and ${others} more</span>`}</p>
     ${sites.length > 0 && row.several > 0 && html`<p class="several">More than one page was on screen for ${row.several} min. The times above count only the one in front.</p>`}
-    <div class="film">${row.groups.map((group) => drawGroup(group, timeZone, where))}</div></section>`;
+    <div class="film">${row.groups.map((group) => drawGroup(group, timeZone, where))}</div>${under(row)}</section>`;
 }
 
 function drawGroup(group: Group, timeZone: string, where: string): Html {

@@ -1,10 +1,11 @@
 // The parts together, on this computer: node proof/scripts/prove.ts, or npm run prove for this and every other browser test. About ten minutes, because the minutes are real ones.
 // The servers are the built programs, the extension is unpacked from a signed package that the update server handed over,
 // and the parent signs in with a browser. The laptop is Playwright's Chromium: it cannot install by policy or update itself.
+// The version is the extension's own, and the update after it.
 // --keep directory   leaves pictures of what a parent and a child saw
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { loadavg, tmpdir } from 'node:os';
 import { dirname, join as path } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -18,6 +19,8 @@ import { watch } from './watch.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
 if (keep) mkdirSync(keep, { recursive: true });
+const { version: ours } = JSON.parse(readFileSync(new URL('../../extension/package.json', import.meta.url), 'utf8')) as { version: string };
+const [current, next] = [ours, ours.replace(/\d+$/, (patch) => String(Number(patch) + 1))];
 const work = mkdtempSync(path(tmpdir(), 'leftajar-proof-'));
 const began = Date.now();
 /** What went wrong on a page that a parent or a child was looking at. */
@@ -35,9 +38,9 @@ const londonTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', min
 if (londonTime > '23:40') throw new Error('It is nearly midnight, and this looks at one day. Run it again after midnight.');
 console.log('Building the servers, the page and two signed releases');
 buildServers();
-const releases = await throwawayReleases({ directory: path(work, 'made'), key: path(work, 'throwaway.pem'), versions: ['0.1.0', '0.1.1'], test: () => undefined });
+const releases = await throwawayReleases({ directory: path(work, 'made'), key: path(work, 'throwaway.pem'), versions: [current, next], test: () => undefined });
 const live = path(work, 'live');
-cpSync(releases.of('0.1.0'), live, { recursive: true });
+cpSync(releases.of(current), live, { recursive: true });
 const { settings, passphrase } = pretendFamily(work);
 const [familyPort, updatesPort] = [await freePort(), await freePort()];
 const origin = 'http://127.0.0.1:' + familyPort;
@@ -78,7 +81,7 @@ async function clues(): Promise<string> {
 try {
   await family.start();
   await updates.start();
-  await step('the update server hands over the signed 0.1.0', () => install('0.1.0', laptopFiles));
+  await step('the update server hands over the signed ' + current, () => install(current, laptopFiles));
 
   const phone = await (await phoneBrowser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce' })).newPage();
   phone.setDefaultTimeout(15_000);
@@ -105,7 +108,7 @@ try {
     await phone.getByRole('button', { name: 'Join a laptop' }).click();
     await join(context, { origin }, await phone.locator('.code').innerText());
     await phone.getByRole('button', { name: 'Done' }).click();
-    await phone.getByText('0.1.0, the newest').waitFor();
+    await phone.getByText(current + ', the newest').waitFor();
   });
 
   const lastMinute = (): Promise<{ at: number; ended: boolean } | null> => onLaptop(async () => ((await chrome.storage.session.get('minute')) as { minute?: { at: number; ended: boolean } }).minute ?? null);
@@ -229,7 +232,8 @@ try {
   held.push(await everythingKept(context));
   await step('nothing anywhere names the help site or a query', async () => {
     const places = {
-      'the parent page': await phone.content(), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
+      // Not its script, which holds the list of help sites so as never to ask for one.
+      'the parent page': (await phone.content()).replace(/<script[^]*?<\/script>/g, ''), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
       'the laptop': held.join(),
     };
     // Ordinary pages do turn up there, so the search is looking in the right place.
@@ -237,33 +241,33 @@ try {
     for (const [where, text] of Object.entries(places)) assert.doesNotMatch(text, /childline|name=private/i, where);
   });
 
-  // ---- 0.1.1 ----
-  cpSync(releases.of('0.1.1'), live, { recursive: true });
+  // ---- The next version ----
+  cpSync(releases.of(next), live, { recursive: true });
   await step('a new release needs no restart: the laptop is told, and asks Chrome', async () => {
     await phone.reload();
-    await phone.getByText('0.1.0, not the newest (0.1.1)').waitFor();
+    await phone.getByText(`${current}, not the newest (${next})`).waitFor();
     await nextMinute();
     const asked = await until('Chrome answers', 30, () => onLaptop(async () => {
       const { updateAsked } = await chrome.storage.session.get('updateAsked') as { updateAsked?: { version: string; answer?: string | null } };
       return updateAsked && updateAsked.answer !== undefined ? updateAsked : null;
     }));
-    assert.equal(asked.version, '0.1.1');
+    assert.equal(asked.version, next);
     // Only a laptop with the policy has somewhere to look. What matters here is that Chrome was asked, and spoke.
     assert.ok(['no_update', 'throttled', 'update_available'].includes(asked.answer ?? ''), 'Chrome said ' + asked.answer);
     return 'Chrome said ' + asked.answer;
   });
-  await step('the signed 0.1.1 carries on where 0.1.0 left off', async () => {
+  await step(`the signed ${next} carries on where ${current} left off`, async () => {
     const before = (await today()).laptops;
-    await install('0.1.1', laptopFiles);
+    await install(next, laptopFiles);
     // Chrome does this part itself on a laptop. Here the files are swapped by hand, and only the restart is real.
     await onLaptop(() => { chrome.runtime.reload(); }).catch(() => undefined);
-    await until('0.1.1 runs', 20, async () => await onLaptop(() => chrome.runtime.getManifest().version).catch(() => '') === '0.1.1');
+    await until(next + ' runs', 20, async () => await onLaptop(() => chrome.runtime.getManifest().version).catch(() => '') === next);
     const at = await nextMinute();
     await until('its picture arrives', 30, async () => (await minutes()).some((m) => Math.abs(Date.parse(m.at) - at) < 5000));
     const after = (await today()).laptops;
     assert.deepEqual(after.map((l) => l.deviceId), before.map((l) => l.deviceId));
     await phone.reload();
-    await phone.getByText('0.1.1, the newest').waitFor();
+    await phone.getByText(next + ', the newest').waitFor();
     assert.equal(await phone.getByText('Still to arrive').count(), 0);
     await phone.locator('.laptops').scrollIntoViewIfNeeded();
     await shot('parent-updated');

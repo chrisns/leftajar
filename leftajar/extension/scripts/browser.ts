@@ -228,6 +228,63 @@ try {
       equal(gap!.reason, 'not-pictured');
       if ((await everythingKept(context)).includes('childline')) throw new Error('it was saved on the laptop');
     });
+    await check('a call is told of at once, with its service and time, and is not pictured', async () => {
+      await page.goto('https://docs.example/castles');
+      const before = server.minutes.length;
+      await page.goto('https://meet.google.com/abc-defg-hij');
+      const [call] = await until('home hears of the call', 15, () => (server.calls.size > 0 ? [...server.calls.values()] : null));
+      equal(Object.keys(call!).sort(), ['deviceId', 'from', 'id', 'service', 'to']);
+      equal(call!.service, 'meet');
+      await minuteNow(context);
+      await pause(6000);
+      equal(server.minutes.length, before);
+      if ((await everythingKept(context)).includes('abc-defg')) throw new Error('its address was saved on the laptop');
+    });
+    await check('a live picture from somebody else is a call: told of on a site we know, left out alone on one we do not', async () => {
+      const services = (): string => [...new Set([...server.calls.values()].map((c) => c.service))].filter((s) => s !== 'meet').join();
+      const before = server.minutes.length;
+      await page.goto('https://web.whatsapp.com/');
+      await minuteNow(context);
+      await pause(6000);
+      equal([services(), server.minutes.length], ['', before + 1]); // only the list of chats
+      await page.getByRole('button', { name: 'Call' }).click();
+      await pause(1000);
+      await minuteNow(context);
+      await until('home hears of the call', 15, () => services() === 'whatsapp');
+      await page.goto('https://room.example/');
+      await pause(1000);
+      await minuteNow(context);
+      await pause(6000);
+      equal([services(), server.minutes.length], ['whatsapp', before + 1]);
+    });
+    await check('a call that a parent has not allowed closes, onto a page that leads to Childline', async () => {
+      server.callRules = { allowed: ['meet'], weekdays: 'any', weekend: 'any' };
+      await page.goto('https://docs.example/castles');
+      await minuteNow(context);
+      await pause(4000);
+      await page.goto('https://us02web.zoom.us/j/123').catch(() => undefined); // it is moved on as it loads
+      await page.waitForURL(home + 'no-calls.html', { timeout: 15_000 });
+      await page.getByRole('heading', { name: 'This call is not open now' }).waitFor();
+      await page.getByText('Allowed: Google Meet.').waitFor();
+      await page.getByRole('link', { name: 'childline.org.uk' }).waitFor();
+      if (keep) await page.screenshot({ path: path(keep, 'no-calls.png'), fullPage: true });
+      server.callRules = null;
+      await page.goto('https://docs.example/castles');
+      await minuteNow(context);
+      await pause(4000);
+      if ([...server.calls.values()].some((c) => c.service === 'zoom')) throw new Error('a call that never opened was told of');
+    });
+    await check('the child can say that a call upset them', async () => {
+      const mine = await context.newPage();
+      await mine.goto(home + 'day.html');
+      await mine.getByRole('button', { name: 'Something on a call upset me' }).click();
+      equal(server.tells.size, 0);
+      if (keep) await mine.screenshot({ path: path(keep, 'tell.png') });
+      await mine.getByRole('button', { name: 'Yes, tell them' }).click();
+      await mine.getByText('It is sent. Well done for saying.').waitFor();
+      equal(server.tells.size, 1);
+      await mine.close();
+    });
     await check('Chrome tells us when a page moves without loading another, and only by the two events we listen for', async () => {
       await page.goto('https://docs.example/castles');
       const w = await worker(context);
@@ -434,7 +491,7 @@ try {
     // ---- The child's page ----
     const mine = await context.newPage();
     const errors: string[] = [];
-    mine.on('pageerror', (e) => { errors.push(e.message); }).on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    mine.on('pageerror', (e) => { errors.push(e.message); }).on('console', (m) => { if (m.type() === 'error' && !m.location().url.endsWith('/api/myNotes')) errors.push(m.text() + ' ' + new URL(m.location().url || 'about:blank').pathname); }); // this home is from before 0.2, and has none
     await mine.setViewportSize({ width: 1100, height: 900 });
     await mine.goto(home + 'day.html');
     await check('the child sees their day: pictures, gaps and the notice', async () => {

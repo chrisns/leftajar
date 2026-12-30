@@ -1,5 +1,7 @@
-import { ApiError, createFetchHandler, mayPicture, type DayView, type Gap, type Handlers, type Input, type MinuteUpload } from '@leftajar/contract';
+import { added, ApiError, createFetchHandler, mayPicture, type AddedHandlers, type CallRules, type CallSeen, type DayView, type Gap, type Handlers, type Input, type MinuteUpload, type PageWords } from '@leftajar/contract';
 
+/** What 0.2 added is tested against the real server, in enforce/. This one answers it as a 0.1 server does. */
+const unknown = Object.fromEntries(Object.keys(added).map((name) => [name, async () => { throw new ApiError('not-found', 'No such call'); }])) as unknown as AddedHandlers;
 const nobody = async (): Promise<never> => { throw new Error('A laptop never calls this'); };
 
 /** Just enough of a server, over the real contract. In process for the fake Chrome, on a local port for the real one. */
@@ -13,6 +15,15 @@ export class TestServer {
   heartbeats: Input<'heartbeat'>[] = [];
   minutes: (MinuteUpload & { deviceId: string; arrived: number })[] = [];
   gaps = new Map<string, Gap & { deviceId: string }>();
+  /** false is a 0.1 server. */
+  takesWords = false;
+  words: PageWords[] = [];
+  batches: number[] = [];
+  refuseWords: (pages: PageWords[]) => ApiError | null = () => null;
+  calls = new Map<string, CallSeen & { deviceId: string }>();
+  tells = new Map<string, { at: string; deviceId: string }>();
+  /** undefined: a server from before calls were told of. */
+  callRules: CallRules | null | undefined = null;
   problems: unknown[] = [];
   /** Every body that left the laptop, as text. */
   sent: string[] = [];
@@ -20,6 +31,7 @@ export class TestServer {
   readonly now: () => number;
   constructor(now: () => number) { this.now = now; }
 
+  #knowsCalls(): void { if (this.callRules === undefined) throw new ApiError('not-found', 'No such call'); }
   readonly fetch = async (request: Request): Promise<Response> => {
     if (request.method === 'POST') this.sent.push(await request.clone().text());
     return this.#handle(request);
@@ -49,8 +61,11 @@ export class TestServer {
       },
       heartbeat: async (input) => {
         this.heartbeats.push(input);
-        return { serverTime: new Date(this.now()).toISOString(), newestVersion: this.newestVersion, keptDays: this.keptDays, timeZone: 'Europe/London' };
+        return { serverTime: new Date(this.now()).toISOString(), newestVersion: this.newestVersion, keptDays: this.keptDays, timeZone: 'Europe/London', ...(this.callRules !== undefined && { callRules: this.callRules }) };
       },
+      sendCalls: async ({ calls }, { caller }) => { this.#knowsCalls(); for (const c of calls) this.calls.set(c.id, { ...c, deviceId: caller.deviceId }); return {}; },
+      tell: async ({ id, at }, { caller }) => { this.#knowsCalls(); this.tells.set(id, { at, deviceId: caller.deviceId }); return {}; },
+      saveCallRules: nobody, sawCalls: nobody,
       sendMinute: async (input, { caller }) => {
         const refused = this.refuse(input);
         if (refused) throw refused;
@@ -74,7 +89,7 @@ export class TestServer {
           }],
         };
       },
-      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody,
+      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody, ...unknown,
     } satisfies Handlers,
   });
 }

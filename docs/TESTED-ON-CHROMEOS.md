@@ -27,3 +27,31 @@ The two updates that went in with hands off would take up to an hour with a chil
 - The screen lock, and joining by typing the address: both passed on 22 December and were not repeated.
 - The hour's limit on a busy child, Chrome's own five-hourly look, "Let go", and a second parent.
 - The real Google, Qwant and ChatGPT pages. Their stand-ins had the right addresses, but not their real titles or the way they change the address.
+
+# Leftajar 0.2 on ChromeOS, 29 December 2026
+
+**Every check run passed, but it was not the whole list** (see Not run). Also, two small faults in the sign's words were found and mended. The same virtual machine and Chrome 160, a throwaway key, a pretend child, one pretend parent and stand-in pages. **Not a real Chromebook.**
+
+| Check | Result | Seen |
+|---|---|---|
+| Self-update from 0.1.0 to 0.2.0 | Pass | In within two minutes of being published, still joined and working. Whether a real laptop asks about the new permission cannot be seen here |
+| Update from 0.2.0 to 0.2.4 | Pass | In at the next heartbeat but one |
+| The sign on homework, fun and free pages | Pass | Bottom right, above the bar. It says which, and the minutes left |
+| Fun runs out | Pass | Six minutes set. The game was left, and the page said that today's fun time is used up and when it opens again |
+| Homework after that | Pass | Open, and using no fun time |
+| 15 minutes from the parent | Pass | Sent straight to the server, not pressed on a phone. The game came back by itself within seconds |
+| Bedtime | Pass | Warned at 10 and 3 minutes. Homework was covered and came back when bedtime was undone. Nothing had been typed in it. Childline still opened |
+| Pages at Meet, Zoom, Teams and Childline addresses | Pass | Never pictured. The parent was told the service and the times of calls, and nothing about Childline |
+| Only Teams allowed | Pass | Meet said "This call is not open now". Teams opened |
+| "Something on a call upset me" | Pass | With the parent at once. The child was told what happens next, and about Childline |
+| Connection cut for two minutes | Pass | Fun kept counting. The pictures arrived afterwards |
+| Restart | Pass | Still joined, with the fun already used remembered |
+| Laptop removed on the parent page | Pass | The last limits held, and the toolbar sign turned to a warning |
+
+## Not run
+
+- A real Chromebook, sleep and the lid, a real Google account or console, real calls, and the older Chrome that some Chromebooks have.
+- A second parent. There was one.
+- Hours for calls. Only the choice of service was tried.
+- Pressing "I still need this page", and watching free minutes turn into fun time. Both pass in the browser checks on a Mac.
+- A full-screen game, and typed work under the bedtime cover.

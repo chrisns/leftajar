@@ -1,4 +1,5 @@
-import { Version } from '@leftajar/contract';
+import { isDeepStrictEqual } from 'node:util';
+import { helpSites, Version } from '@leftajar/contract';
 import * as path from 'node:path/posix';
 
 /**
@@ -36,8 +37,16 @@ export type Private = {
  */
 const agreed = {
   parts: ['manifest_version', 'name', 'description', 'version', 'minimum_chrome_version', 'update_url', 'background', 'action', 'options_ui', 'icons', 'permissions', 'host_permissions', 'storage'],
-  permissions: ['alarms', 'idle', 'scripting', 'storage', 'system.display', 'tabs', 'unlimitedStorage', 'webNavigation'],
+  // declarativeNetRequest: closes a site to a child by an exact rule while our worker sleeps. It cannot read what is visited.
+  permissions: ['alarms', 'declarativeNetRequest', 'idle', 'scripting', 'storage', 'system.display', 'tabs', 'unlimitedStorage', 'webNavigation'],
   host_permissions: ['<all_urls>'],
+  /** Whole, so that not one more page, file or moment slips in. */
+  exactly: {
+    // Counts fun time, says how long is left, and shows why a page has closed. Never in a help site.
+    content_scripts: [{ matches: ['http://*/*', 'https://*/*'], js: ['page.js'], run_at: 'document_start', exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }],
+    // The page a closed site is moved to.
+    web_accessible_resources: [{ resources: ['not-open.html'], matches: ['http://*/*', 'https://*/*'] }],
+  } as Record<string, unknown>,
 };
 
 /**
@@ -51,7 +60,7 @@ export function problemsIn(files: ReadonlyMap<string, Buffer>, version: string, 
   if (manifest.version !== version) problems.push(`manifest.json says ${manifest.version}, not ${version}`);
   if (manifest['update_url'] !== manifestUpdateUrl) problems.push('update_url in manifest.json is not the agreed one');
   if ('key' in manifest) problems.push('manifest.json must not hold a key: the signature gives the ID');
-  for (const part of Object.keys(manifest)) if (part !== 'key' && !agreed.parts.includes(part)) problems.push(`manifest.json has ${part}, which nobody agreed`);
+  for (const part of Object.keys(manifest)) if (part !== 'key' && !agreed.parts.includes(part) && !(part in agreed.exactly && isDeepStrictEqual(manifest[part as keyof typeof manifest], agreed.exactly[part]))) problems.push(`manifest.json has ${part}, which nobody agreed`);
   for (const part of ['permissions', 'host_permissions'] as const) {
     for (const name of [manifest[part] ?? []].flat().map(String)) if (!agreed[part].includes(name)) problems.push(`manifest.json asks for ${name}, which nobody agreed`);
   }

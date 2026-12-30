@@ -1,0 +1,345 @@
+{
+  "shape": "6aec60c8ded17bc3",
+  "laptopSends": {
+    "pair": {
+      "code": "ABCD2345",
+      "installId": "install-1",
+      "laptopName": "Blue laptop",
+      "version": "0.1.2"
+    },
+    "heartbeat": {
+      "sentAt": "2026-12-08T17:00:00Z",
+      "version": "0.1.2",
+      "waiting": 3,
+      "picturesFailing": false,
+      "chrome": "160",
+      "watchesCalls": true
+    },
+    "sendMinute": {
+      "id": "minute-1",
+      "at": "2026-12-08T17:00:00Z",
+      "screens": [
+        {
+          "left": 0,
+          "top": 0,
+          "width": 1366,
+          "height": 768
+        },
+        {
+          "left": -1920,
+          "top": -312,
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "windows": [
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 1,
+            "area": {
+              "left": 0,
+              "top": 0,
+              "width": 1366,
+              "height": 768
+            },
+            "front": true
+          },
+          "page": {
+            "url": "https://docs.example/document/d/castles/edit",
+            "title": "Castles"
+          },
+          "picture": {
+            "id": "picture-1",
+            "takenAt": "2026-12-08T17:00:01Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
+          }
+        },
+        {
+          "pictured": false,
+          "source": {
+            "kind": "window",
+            "windowId": 2,
+            "area": {
+              "left": 0,
+              "top": 0,
+              "width": 1366,
+              "height": 768
+            },
+            "front": false
+          }
+        },
+        {
+          "pictured": true,
+          "source": {
+            "kind": "window",
+            "windowId": 3,
+            "area": {
+              "left": -1920,
+              "top": -312,
+              "width": 1920,
+              "height": 1080
+            },
+            "front": false
+          },
+          "page": {
+            "url": "https://untitled.example/",
+            "title": ""
+          },
+          "picture": {
+            "id": "picture-2",
+            "takenAt": "2026-12-08T17:00:02Z",
+            "mime": "image/jpeg",
+            "full": "/9j/4AAQ",
+            "small": "/9j/4AAQ"
+          }
+        }
+      ],
+      "otherAppInFront": false
+    },
+    "sendGaps": {
+      "gaps": [
+        {
+          "id": "gap-0",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "not-in-use"
+        },
+        {
+          "id": "gap-1",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "not-pictured"
+        },
+        {
+          "id": "gap-2",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "other-app"
+        },
+        {
+          "id": "gap-3",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "failed"
+        },
+        {
+          "id": "gap-4",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "reason": "no-room"
+        }
+      ]
+    },
+    "myDay": {
+      "localDate": null
+    },
+    "sendCalls": {
+      "calls": [
+        {
+          "id": "call-1",
+          "service": "meet",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z"
+        }
+      ]
+    },
+    "tell": {
+      "id": "tell-1",
+      "at": "2026-12-08T17:21:00Z"
+    }
+  },
+  "serverReplies": {
+    "pair": {
+      "deviceId": "laptop-1",
+      "token": "ttttttttttttttttttttttttttttttttttttttttttt",
+      "childName": "Juniper",
+      "keptDays": 7,
+      "childId": "child-1",
+      "serverTime": "2026-12-08T17:00:00Z",
+      "timeZone": "Europe/London"
+    },
+    "heartbeat": {
+      "serverTime": "2026-12-08T17:00:00Z",
+      "newestVersion": "0.1.2",
+      "keptDays": 7,
+      "timeZone": "Europe/London",
+      "callRules": {
+        "allowed": [
+          "meet",
+          "zoom"
+        ],
+        "weekdays": {
+          "from": "16:00",
+          "to": "18:00"
+        },
+        "weekend": "any"
+      }
+    },
+    "sendMinute": {},
+    "sendGaps": {},
+    "myDay": {
+      "childName": "Juniper",
+      "localDate": "2026-12-08",
+      "today": "2026-12-08",
+      "days": [
+        "2026-12-08",
+        "2026-12-07"
+      ],
+      "timeZone": "Europe/London",
+      "keptDays": 7,
+      "laptops": [
+        {
+          "deviceId": "laptop-1",
+          "name": "Blue laptop",
+          "minutes": [
+            {
+              "id": "minute-1",
+              "at": "2026-12-08T17:00:00Z",
+              "screens": [
+                {
+                  "left": 0,
+                  "top": 0,
+                  "width": 1366,
+                  "height": 768
+                },
+                {
+                  "left": -1920,
+                  "top": -312,
+                  "width": 1920,
+                  "height": 1080
+                }
+              ],
+              "windows": [
+                {
+                  "pictured": true,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 1,
+                    "area": {
+                      "left": 0,
+                      "top": 0,
+                      "width": 1366,
+                      "height": 768
+                    },
+                    "front": true
+                  },
+                  "page": {
+                    "url": "https://docs.example/document/d/castles/edit",
+                    "title": "Castles"
+                  },
+                  "picture": {
+                    "id": "picture-1",
+                    "takenAt": "2026-12-08T17:00:01Z",
+                    "hasSmall": true
+                  }
+                },
+                {
+                  "pictured": false,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 2,
+                    "area": {
+                      "left": 0,
+                      "top": 0,
+                      "width": 1366,
+                      "height": 768
+                    },
+                    "front": false
+                  }
+                },
+                {
+                  "pictured": true,
+                  "source": {
+                    "kind": "window",
+                    "windowId": 3,
+                    "area": {
+                      "left": -1920,
+                      "top": -312,
+                      "width": 1920,
+                      "height": 1080
+                    },
+                    "front": false
+                  },
+                  "page": {
+                    "url": "https://untitled.example/",
+                    "title": ""
+                  },
+                  "picture": {
+                    "id": "picture-2",
+                    "takenAt": "2026-12-08T17:00:02Z",
+                    "hasSmall": true
+                  }
+                }
+              ],
+              "otherAppInFront": false
+            }
+          ],
+          "gaps": [
+            {
+              "from": "2026-12-08T16:00:00Z",
+              "to": "2026-12-08T17:00:00Z",
+              "reason": "no-word"
+            },
+            {
+              "from": "2026-12-08T17:01:00Z",
+              "to": "2026-12-08T17:03:00Z",
+              "reason": "not-pictured"
+            }
+          ]
+        }
+      ],
+      "kept": [
+        {
+          "keepId": "keep-1",
+          "by": "Alex",
+          "keptAt": "2026-12-08T18:00:00Z",
+          "note": "Unkind words. School told.",
+          "extendedBy": null,
+          "letGoBy": null,
+          "from": "2026-12-08T16:50:00Z",
+          "to": "2026-12-08T17:05:00Z",
+          "pictures": 16,
+          "reviewOn": "2026-12-22",
+          "goesOn": "2026-12-29"
+        }
+      ],
+      "putAway": true,
+      "callRules": {
+        "allowed": [
+          "meet",
+          "zoom"
+        ],
+        "weekdays": {
+          "from": "16:00",
+          "to": "18:00"
+        },
+        "weekend": "any"
+      },
+      "calls": [
+        {
+          "callId": "call-1",
+          "service": "Google Meet",
+          "from": "2026-12-08T17:00:00Z",
+          "to": "2026-12-08T17:20:00Z",
+          "seen": {
+            "by": "Alex",
+            "at": "2026-12-08T18:00:00Z"
+          }
+        }
+      ],
+      "tells": [
+        {
+          "tellId": "tell-1",
+          "at": "2026-12-08T17:21:00Z",
+          "seen": null
+        }
+      ]
+    },
+    "sendCalls": {},
+    "tell": {}
+  }
+}

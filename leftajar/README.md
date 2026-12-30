@@ -1,12 +1,13 @@
 # Leftajar
 
-Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, on its own server at home. Version 0.1 only shows: time limits and blocking come later, as updates.
+Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, on its own server at home. From 0.2 it also counts fun time and shuts fun when it is used up. Homework is never limited unless a parent sets a time, and help sites never are. Until a parent saves limits, nothing is counted or shut.
 
 ## The parts
 
 | Directory | What it is |
 |---|---|
 | `contract/` | What the others say to each other, checked when it runs, and which pages are never pictured. |
+| `rules/` | Is this page open, what does a second cost, when must it stop. Pure |
 | `extension/` | The Chrome extension, installed by policy. Takes pictures, queues them, shows the child their day |
 | `server/` | Two Node programs. The private one joins laptops, keeps pictures and serves the parent page. The public one serves updates and nothing else |
 | `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
@@ -36,6 +37,17 @@ To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../
  laptop ------myDay-------------> server     the same day, own child only
  both --------GET picture-------> server     full or small
 ```
+
+**Limits** travel in calls of their own (`contract/src/routes.ts`), so no fault in them stops a picture or an update:
+
+```
+ parent page --saveRules, press, answerAsk, answer--> server
+ laptop ------checkIn (held open), myRules----------> server     orders, rules, time used, answers
+ laptop ------sendCounted, sendClaims, ask----------> server
+ both --------notes, myNotes------------------------> server     what was said and counted that day
+```
+
+The laptop decides by itself from what it holds. If the server or our own code fails, homework and help stay open and fun shuts by its deadline.
 
 **A minute** holds every window on show, each with its position and a picture or not. At most eight are pictured: the one in use, and then the others take turns. It arrives whole or not at all. With nothing pictured it is a **gap**.
 
@@ -101,4 +113,5 @@ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port 
 
 - Parents and children live in the household file, which has no page.
 - The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
+- "Not looked at yet" on a strip goes once any parent opens a picture in it. Home keeps only which pictures have been opened, never by whom or when, and deletes that with the picture. The child's own notes carry it too, as they carry all that the parents' do.
 - The lists in `contract/src/private.ts` need a parent to open and check each site.

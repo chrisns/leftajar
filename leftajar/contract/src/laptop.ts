@@ -1,5 +1,6 @@
 import * as z from 'zod';
 import { Page } from './address.ts';
+import { CallRules } from './calls.ts';
 import { Count, Id, Instant, ShortText } from './primitives.ts';
 import { Version } from './version.ts';
 
@@ -135,6 +136,8 @@ export const Heartbeat = z.object({
   picturesFailing: z.boolean(),
   /** Which Chrome, as in "160". A new one can stop us. Anything odd is dropped, because a heartbeat must never fail for it. */
   chrome: z.string().regex(/^\d{1,5}$/).optional().catch(undefined),
+  /** This version tells of calls and keeps to the rules for them. An older one says nothing, and a parent must know that. */
+  watchesCalls: z.boolean().optional().catch(undefined),
 });
 export type Heartbeat = z.infer<typeof Heartbeat>;
 /** The one reply every old version must always be able to read, or it can never be told to update. */
@@ -146,5 +149,7 @@ export const HeartbeatReply = z.object({
   keptDays: Count,
   /** The household's, so that the child's page has the right times when the server cannot be reached. */
   timeZone: ShortText.optional(),
+  /** What a parent allows, or null for no limits. Left out by an older server. One we cannot read must not cost us the rest. */
+  callRules: CallRules.nullable().optional().catch(undefined),
 });
 export type HeartbeatReply = z.infer<typeof HeartbeatReply>;

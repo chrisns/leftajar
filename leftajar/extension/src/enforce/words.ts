@@ -1,0 +1,74 @@
+import { clockAt, localDate, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
+import type { WarnedOf } from '@leftajar/rules';
+import type { Data } from './state.ts';
+
+/** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
+export const minutes = (seconds: number): string => hoursAnd(Math.ceil(seconds / 60));
+/** What is left, rounded down as "My pictures" and the parents' page do, so that a child who looks at both reads one number. */
+export const leftOf = (seconds: number): string => seconds > 0 && seconds < 60 ? 'under 1 min' : hoursAnd(Math.floor(seconds / 60));
+const hoursAnd = (all: number): string => {
+  const [h, m] = [Math.floor(all / 60), all % 60];
+  return [h > 0 ? h + ' hr' : '', m > 0 || h === 0 ? m + ' min' : ''].filter(Boolean).join(' ');
+};
+/**
+ * opened: homework only because a parent opened it for a while.
+ * unlisted: whole minutes of fun that went on sites on no list today, which a grown-up may give back.
+ * funGone: only the free minutes for sites on no list are left.
+ * A listed game is left when it shuts, so what is not saved in it is lost. Said at 10 minutes, "save" would lose what came after.
+ */
+export function warning(secondsLeft: number, why: WarnedOf, opened = false, unlisted = 0, funGone = false): string {
+  const left = 'About ' + minutes(secondsLeft);
+  if (opened && why !== 'laptop-closed') return left + ' until this page stops being open as homework. Finish what you are doing.';
+  const soon = secondsLeft <= 6 * 60;
+  const next = soon ? ' Save now.' : ' Find a place to stop.';
+  switch (why) {
+    case 'no-time-left': return funGone ? left + ' until this page closes.' + next : left + ' of fun left today.' + next + (unlisted > 0 && !soon ? ` ${minutes(unlisted * 60)} went on sites that are on no list. You can go and ask for that back.` : '');
+    case 'trust-ends': return left + ' of free time left. After that this page uses fun time.';
+    case 'laptop-closed': return left + ' until the laptop closes. ' + (soon ? 'Finish and save now.' : 'Finish what you are writing.');
+    case 'fun-closed': case 'stopped': return left + ' until fun closes.' + next;
+    case 'ask': case 'closed': return left + ' until this site closes.';
+  }
+}
+/** For the strip. It ends as warning() does, so the two agree. */
+export const untilShut = (seconds: number, why: WhyShut): string =>
+  leftOf(seconds) + (why === 'laptop-closed' ? ' until the laptop closes' : why === 'ask' || why === 'closed' ? ' until this site closes' : ' until fun closes');
+/** The strip on homework and on searching. The number is there so that a child can plan, and see that it stands still. */
+export const notUsed = (funLeft: number): string => 'Not using fun time' + (funLeft > 0 ? ` (${leftOf(funLeft)} left)` : '');
+/** Something behind this page is paying: a game that is heard, or a film in a little box. */
+export const behind = (left: number, fun: boolean): string => `Something else open is using ${fun ? 'fun' : 'free'} time: ${leftOf(left)} left`;
+export const thenFun = ', then it uses fun time';
+/** "16:00", "16:00 tomorrow", "09:00 on Saturday". The time at home, not the laptop's. */
+export function whenAt(instant: string, now: string, timeZone: string): string {
+  const [then, today] = [localDate(instant, timeZone), localDate(now, timeZone)];
+  const days = Math.round((Date.parse(then) - Date.parse(today)) / 86_400_000);
+  const clock = clockAt(instant, timeZone);
+  return days === 0 ? clock : days === 1 ? clock + ' tomorrow' : clock + ' on ' + new Date(then).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+}
+/** A parent's order, told to the child. */
+export function news({ by, what }: Order, now: string, timeZone: string): string {
+  const until = (to: string): string => whenAt(to, now, timeZone);
+  switch (what.kind) {
+    case 'give': return `${by} gave you ${what.minutes} more minutes of fun.`;
+    case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}. Save before then.` : `${by} has stopped fun until ${until(what.to)}.`;
+    case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
+    case 'open-site': return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.`;
+    case 'correct': return what.minutes > 0 ? `${by} gave you back ${what.minutes} minutes.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
+  }
+}
+/** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
+const overHomework: Record<Order['what']['kind'], boolean> = { give: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
+export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
+/** What has not been said yet, in words that are true now, because it may have waited. */
+export function freshNews({ news: all, orders }: Pick<Data, 'news' | 'orders'>, now: number, timeZone: string): Fresh[] {
+  return all.filter((n) => !n.said).flatMap(({ id, text }): Fresh[] => {
+    const order = orders.find((o) => 'order-' + o.id === id);
+    if (!order) return [{ id, text, overHomework: id.startsWith('ask-'), stop: false }];
+    if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
+    return [{ id, text: news(order, new Date(now).toISOString(), timeZone), overHomework: overHomework[order.what.kind], stop: order.what.kind === 'stop-fun' }];
+  });
+}
+export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
+/** Follows what was asked for, so that a yes to one thing is not read as a yes to another. */
+export const answered = ({ by, says, note }: AskAnswer): string => `${by} said ${says === 'yes' ? 'yes' : 'not this time'}.${note ? ' ' + note : ''}`;
+/** Silence is never a no, and an ask that never left this laptop was not ignored. Follows "15 more minutes: ". */
+export const lapsedWords = (sent: boolean): string => (sent ? 'nobody answered, and nobody said no.' : 'it did not reach your grown-ups in time.') + ' You can ask again, or go and find them.';

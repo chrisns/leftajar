@@ -157,6 +157,35 @@ it('restarts after an hour of steady use, if the worker never stopped', async ()
   expect(l.chrome.reloads).toBe(1);
 });
 
+it('does not restart under half-typed work, for a day at most', async () => {
+  const l = await new Laptop().joined();
+  l.quiet = async () => false;
+  l.chrome.idle = 'idle';
+  l.chrome.events.onUpdateAvailable.emit({ version: '0.1.1' });
+  await l.worker.settled();
+  await l.pass(23 * hour);
+  expect(l.chrome.reloads).toBe(0);
+  await l.pass(1.1 * hour);
+  expect(l.chrome.reloads).toBe(1);
+});
+
+it('waits an hour and no more for limits that cannot say, because the update may mend them', async () => {
+  const l = await new Laptop().joined();
+  l.quiet = async () => { throw new Error('broken'); };
+  l.chrome.idle = 'idle';
+  l.chrome.events.onUpdateAvailable.emit({ version: '0.1.1' });
+  await l.worker.settled();
+  await l.pass(55);
+  expect(l.chrome.reloads).toBe(0);
+  await l.pass(7);
+  expect(l.chrome.reloads).toBe(1);
+});
+
+it('tells the limits whose laptop this is before it saves so', async () => {
+  const l = await new Laptop().joined();
+  expect(l.became).toEqual([l.saved.joined!.deviceId]);
+});
+
 it('never restarts again and again for a version that will not install', async () => {
   const l = await new Laptop().joined();
   l.chrome.idle = 'locked';
