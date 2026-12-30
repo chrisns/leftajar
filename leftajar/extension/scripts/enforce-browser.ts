@@ -216,6 +216,14 @@ const parts: Record<typeof names[number], () => Promise<void>> = {
       equal(await page.evaluate(() => getComputedStyle(document.querySelector('leftajar-strip')!).opacity), '1');
       return said;
     });
+    await check('and it stays off paper when the page is printed', async () => {
+      const drawn = (): Promise<string> => page.evaluate(() => getComputedStyle(document.querySelector('leftajar-strip')!).display);
+      const before = await drawn();
+      await page.emulateMedia({ media: 'print' });
+      const printed = await drawn();
+      await page.emulateMedia({ media: null });
+      equal([before === 'none', printed, await drawn()], [false, 'none', before]);
+    });
   },
   buttons: async () => {
     const page = await fresh(60);
