@@ -1,7 +1,7 @@
 import { isHelpSite, playDay, type Ask, type Claim } from '@leftajar/contract';
 import { usedNow } from '@leftajar/rules';
 import type { MyTime } from './messages.ts';
-import type { Asked, Data } from './state.ts';
+import { allOrders, type Asked, type Data } from './state.ts';
 
 const day = 24 * 60 * 60_000;
 const week = 7 * day;
@@ -22,7 +22,7 @@ export function myTime(data: Data, now: number): MyTime {
   const at = new Date(now).toISOString();
   const zone = data.rules[0]?.timeZone;
   return {
-    at, day: playDay(at, zone ?? 'Europe/London'), rules: data.rules, orders: data.orders, used: zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null,
+    at, day: playDay(at, zone ?? 'Europe/London'), rules: data.rules, orders: allOrders(data), codes: data.rules.length > 0 && !!data.codes?.secret, used: zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null,
     asks: asksToShow(data, now, zone ?? 'Europe/London').map(({ ask, unsent, answer, lapsed }) => ({ ask, sent: !unsent, answer, lapsed })),
   };
 }

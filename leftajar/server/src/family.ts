@@ -8,6 +8,7 @@ import type { ControlCore } from './control/shared.ts';
 import { databaseFile, get, openDatabase, run } from './db.ts';
 import { createHandlers, openPicture } from './handlers.ts';
 import type { Household } from './household.ts';
+import { createInside, isInside, parentInside, type Inside } from './inside.ts';
 import { identifyLaptop } from './laptops.ts';
 import { loadParentPage } from './parent-page.ts';
 import { watchChannel } from './release.ts';
@@ -15,7 +16,7 @@ import { checkKey, createSeal } from './seal.ts';
 import { dropEndedSignIns, identifyParent } from './sign-in.ts';
 
 const strayAgeMs = 3_600_000;
-/** At start another server may still be finishing: Kubernetes allows it 30 seconds. Its newest file may have no row yet. */
+/** At start another server may still be finishing: it is given 30 seconds. Its newest file may have no row yet. */
 const strayAgeAtStartMs = 120_000;
 
 export type Family = {
@@ -46,6 +47,8 @@ export async function openFamily(options: {
   reader?: Reader | null;
   /** Off unless the parents have settled that they may. */
   maySearch?: boolean;
+  /** Only for a program that this one runs inside, on the same computer. null for nobody. */
+  inside?: Inside | null;
 }): Promise<Family> {
   const { dataDir, household, onInternalError, onProblem } = options;
   const pictureDir = join(dataDir, 'pictures');
@@ -90,17 +93,25 @@ export async function openFamily(options: {
     const ready = await Promise.all(wanted.map((watch) => watch?.().catch((error: unknown) => { onInternalError(error); return null; })));
     return ready.reduce<string | null>((top, r) => (r && (top === null || isNewer(r.release.version, top)) ? r.release.version : top), null);
   }
+  const inside = options.inside ?? null;
   const api = createFetchHandler({
     handlers: { ...createHandlers(core, newestVersion), ...control.handlers },
-    identify: async (request) => (request.headers.has('authorization') ? identifyLaptop(core, request) : identifyParent(core, request)),
+    identify: async (request) => (inside && isInside(inside, request) ? parentInside(request) : request.headers.has('authorization') ? identifyLaptop(core, request) : identifyParent(core, request)),
     picture: (id, size, caller) => openPicture(core, id, size, caller),
     onInternalError,
+  });
+  const fromInside = inside && createInside(core, async (name, input, caller) => {
+    const { handlers } = control;
+    const context = { caller, request: new Request('http://inside.invalid/'), replyHeaders: new Headers() };
+    return (handlers[name] as (input: unknown, given: typeof context) => Promise<unknown>)(input, context);
   });
   const page = options.parentDir === null ? () => new Response('Not found', { status: 404 }) : loadParentPage(options.parentDir);
 
   async function answer(request: Request): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/health') return new Response('ok');
+    // Anybody else gets the same answer as for a page that never was.
+    if (inside && fromInside && pathname.startsWith('/inside/') && isInside(inside, request)) return fromInside(request);
     if (!pathname.startsWith('/api/')) return page(request);
     const limit = bodyLimits[pathname] ?? 20_000;
     if (Number(request.headers.get('content-length') ?? 0) > limit) return tooBig();

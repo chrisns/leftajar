@@ -34,6 +34,7 @@ export async function talk(tools: Tools, waitSeconds: number): Promise<'told' | 
     // What comes with it is acted on now: the last check-in below may be held open for half a minute.
     if (!tools.sure.now) { await checkIn(tools, line, 0); tools.look(); }
     await sendCounted(tools, line);
+    await sendCodes(tools, line);
     const refused = await sendClaims(tools, line);
     const unsent = await sendAsks(tools, line);
     await checkIn(tools, line, waitSeconds, unsent ?? refused);
@@ -74,6 +75,21 @@ function take(data: Data, used: Data['used'], now: number): void {
   // Days still to come are from a clock that was wrong, and would push today out.
   const today = Number.isFinite(now) ? playDay(iso(now), data.rules[0]?.timeZone ?? 'Europe/London') : '9999-12-31';
   data.used = [...data.used.filter((u) => !days.has(u.day)), ...used].filter((u) => u.day <= today).sort((a, b) => (a.day < b.day ? -1 : 1)).slice(-4);
+}
+
+/** Codes used here. Kept until home has told them back as orders, so that no moment is without what they gave. */
+export async function sendCodes(tools: Tools, given?: Line): Promise<void> {
+  const line = given ?? await tools.line();
+  if (!line) return;
+  const codes = await tools.change((s) => (still(s, line) ? s.data.given.filter((g) => !g.sent).slice(0, 100)
+    .flatMap(({ order: { id, at, what } }) => (what.kind === 'code' ? [structuredClone({ id, at, what })] : [])) : []));
+  if (codes.length === 0) return;
+  try { await line.call('sendCodes', { codes }, AbortSignal.timeout(20_000)); } catch (error) {
+    if (!malformed(error) && !(error instanceof ApiError && error.code === 'bad-request')) throw error;
+    await tools.change((s) => { s.data.trouble = 'The server would not take a code that was used.'; }); // it never will, so it is let go
+  }
+  const sent = new Set(codes.map((c) => c.id));
+  await tools.change((s) => { if (still(s, line)) s.data.given = s.data.given.map((g) => (sent.has(g.order.id) ? { ...g, sent: true } : g)); });
 }
 
 /** Gives back what a grown-up should know, or null. */
@@ -119,8 +135,10 @@ export async function sendAsks(tools: Tools, given?: Line): Promise<string | nul
 
 async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: string | null = null): Promise<void> {
   const said = await tools.change(({ data, broken }) => ({
-    waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200),
+    waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200), codes: data.codes?.version ?? 0,
   }));
+  // Those home had before we asked are in its answer, or a parent has taken them back.
+  const toldHome = await tools.change((s) => s.data.given.filter((g) => g.sent).map((g) => g.order.id));
   const reply = await line.call('checkIn', said, AbortSignal.timeout((waitSeconds + 20) * 1000));
   const wanted = await tools.change((s) => {
     if (!still(s, line)) return false;
@@ -141,6 +159,8 @@ async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: s
     data.trouble = trouble; // what this talk itself had to say. The next look says its own again if it is still so
     data.toAnswer = data.toAnswer.filter((d) => !answered.has(d.id));
     takeOrders(s, reply.orders, iso(serverNow));
+    data.given = data.given.filter((g) => !toldHome.includes(g.order.id));
+    if (reply.codes) data.codes = reply.codes;
     take(data, reply.used, serverNow);
     for (const { id, by, minutes } of reply.gaveBack ?? []) if (!data.gaveBack.includes(id)) addNews(data, 'gave-' + id, serverNow, gaveBackWords(by, minutes));
     data.gaveBack = (reply.gaveBack ?? []).map((g) => g.id);
@@ -188,10 +208,12 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
   // A promise must not disappear without a word. The laptop is not told who took it back.
   const sent = new Set(orders.map((o) => o.id));
   for (const { id, what } of data.orders) {
-    if (what.kind === 'give' && !sent.has(id) && what.day === playDay(at, zone)) addNews(data, 'back-' + id, Date.parse(at), `${what.minutes} minutes of fun you were given have been taken back. Go and ask why.`);
+    const lost = what.kind === 'give' ? [what] : what.kind === 'code' ? what.gives : [];
+    const today = lost.find((g) => g.day === playDay(at, zone));
+    if (today && !sent.has(id)) addNews(data, 'back-' + id, Date.parse(at), `${today.minutes} minutes of fun you were given have been taken back. Go and ask why.`);
   }
   data.orders = orders.filter((o) => o.what) as Order[];
-  const now = new Set(orders.map((o) => o.id));
+  const now = new Set([...orders, ...data.given.map((g) => g.order)].map((o) => o.id));
   data.answered = data.answered.filter((id) => now.has(id));
   // Taken back or over: no longer true, so no longer shown.
   data.news = data.news.filter((n) => (n.id.startsWith('back-') ? playDay(iso(n.at), zone) === playDay(at, zone) : !n.id.startsWith('order-') || now.has(n.id.slice(6))));

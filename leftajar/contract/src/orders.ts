@@ -18,11 +18,22 @@ export const Press = z.discriminatedUnion('kind', [give, stopFun, funUntil, open
   .refine((p) => p.kind === 'give' || forwards(p), 'Must end after it starts');
 export type Press = z.infer<typeof Press>;
 
+/**
+ * A one-time code, typed on the laptop with nobody at home to ask. From then until `to` fun and the laptop are open, whatever the hours are
+ * and whatever was stopped, also past 04:00. `gives` are the minutes, for each day of play they fall in. Only ever made by a laptop.
+ */
+export const CodeOrder = z.object({
+  kind: z.literal('code'), ...span,
+  gives: z.array(z.object({ day: LocalDate, minutes: z.number().int().min(1).max(240) })).min(1).max(2),
+}).refine(forwards, 'Must end after it starts');
+export type CodeOrder = z.infer<typeof CodeOrder>;
+export const givenBy = (what: CodeOrder): number => what.gives.reduce((sum, g) => sum + g.minutes, 0);
+
 /** From a parent's correction. Below zero takes: only ever made by a parent, and only if the rules allow it. */
 const correct = z.object({ kind: z.literal('correct'), day: LocalDate, minutes: z.number().int().min(-1440).max(1440).refine((m) => m !== 0, 'Must move something'), correctionId: Id });
 const Known = z.object({
   id: Id, by: ShortText, at: Instant,
-  what: z.union([Press, correct]),
+  what: z.union([Press, correct, CodeOrder]),
 });
 export type Order = z.infer<typeof Known>;
 /**

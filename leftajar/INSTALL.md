@@ -17,6 +17,7 @@ For the parent who runs the Google Admin console. Do the steps in order, and sto
 | Leftajar or an account has vanished | "If Google shuts an account, or Leftajar vanishes from a laptop" |
 | A laptop is lost or stolen | "If a laptop is stolen" |
 | Somebody may know a passphrase, or has your phone | "If a passphrase may be known, or a parent's phone is lost" |
+| Something has no button on any page, such as deleting a picture early | "Jobs with no page yet" |
 | You want it all to stop | "Backing out" |
 
 - **Nothing here wipes a laptop or deletes an account.** During the trial any accounts the children already have stay exactly as they are.
@@ -32,47 +33,62 @@ Menu names were checked against Google's own help pages on 22 December 2026. Ste
 | Trial update address | `https://leftajar.example.com/update/trial/update.xml` |
 | First child's | `https://leftajar.example.com/update/child-1/update.xml` |
 | Any other child's | The same, with their own folder in place of `child-1`, such as `child-2` |
-| Family address | `https://leftajar.example.com`, the same name. It opens only at home |
+| Family address | `https://leftajar.example.com`, the same name. That is your Home Assistant |
+| The parents' page | `https://leftajar.example.com/leftajar` |
 
 **`leftajar.example.com` stands for your own address** all through this page. The real one is in `release/settings.local.json`. Type that instead, everywhere.
 
 ## What it costs
 
-About 50p a year in electricity, if the server is on anyway. Reading words from pictures and a tunnel, if they are added, make it about £1.40. The accounts, and the certificate for use at home, are free. Only these would cost real money:
+About 50p a year in electricity, if Home Assistant is on anyway. Reading words from pictures and a tunnel, if they are added, make it about £1.40. The accounts, and the certificate for use at home, are free. Only these would cost real money:
 
 - **A paid Google licence for a child:** about £85 a year each with VAT on the cheapest plan, or £170 on the next one up. Steps 1 and 3 guard against one by accident. Step 3 also tests whether you need one.
 - **Enrolling the laptops:** Google's list price is £40 a year each. **This guide does not do it.** It would also mean wiping them, but the price is for the licences: wiping costs nothing.
 - **A tunnel on a name two levels below your domain:** about £113 a year for a certificate. A name one level below is free. This guide sets up no tunnel.
-- **A server kept on only for this:** about £31 a year for each 10 watts it draws.
+- **A server kept on only for this,** if you have no Home Assistant yet: about £31 a year for each 10 watts it draws.
 
 Prices are from December 2026. The electricity is an estimate: nobody has measured it.
 
 ## Before you start
 
-1. **Know what the address does.** One name is used for everything, `https://leftajar.example.com`, and it opens only at home. Away from home a laptop keeps its pictures and waits for updates. `baseAddress` in `release/settings.json` must be that name. After the first release the release tool refuses a different one, unless you change it in `release/history.json` as well. Never delete that file. Google's policy and `deploy/addresses.env` must change too, and the server's files be applied again: `deploy/README.md`, "Once".
+1. **You need Home Assistant, on an https address.** Leftajar's server runs inside it, and needs no other. Any kind will do, a plain container included. It was tested with 2026.12.4. One address is used for everything: `https://leftajar.example.com` stands for your Home Assistant's own, with its port if it has one.
+   - Laptops refuse plain http, and must trust the certificate. A real name with a real certificate needs nothing more.
+   - **The pictures need a disk of their own,** outside the folders that Home Assistant backs up. `home-assistant/README.md` says how.
+   - **Give each parent a Home Assistant login, and each child one of their own if they need one.** Never let a child be an administrator there.
+   - `baseAddress` in `release/settings.json` must be that address. After the first release the release tool refuses a different one, unless you change it in `release/history.json` as well. Never delete that file. If the address ever changes, change it in Google's policy too, and in Home Assistant under **Settings > Devices & services > Leftajar**, **Reconfigure**.
 2. **Make the signing key, locked, and back it up.** Whoever has it can put code on the laptops. A key with no passphrase could be copied by any program on the computer, and `npm run release` refuses it. A person does this, and before any laptop has joined:
    - Close every other program working on this project. In `leftajar/`, run `npm ci`.
    - In `release/settings.json`, set `extensionId` to `""` and `signingKey` to a new file, such as `~/.config/leftajar/signing-2.pem`.
    - Have a password manager make a passphrase of 20 characters or more. In `release/`, run `npm run create-key` and give it twice. Nothing shows as you type.
    - Put the extension ID it prints in `release/settings.json`, in the table above and in step 4.
    - **If you have already done step 4, Google's console still has the old ID, and will install nothing.** Do "The extension" in step 4 again with the new one, on every unit that has a Leftajar row, with all its settings. Then remove the old row.
-   - Put the key file and its passphrase in the password manager, and a copy of both offline. If either is lost, Leftajar must start again as a different extension: every laptop joins again, and pictures not yet sent are lost. Put the other files in `~/.config/leftajar` there too, but not the first key: without `picture.key`, no kept picture can be opened.
-3. **List the names that must never be published.** Make `~/.config/leftajar/never-ship.txt`, one on each line: the children, the parents and any nicknames. A release refuses to run without the file. It knows our address already. If the family page ever gets an address of its own, add that too, without `https://`.
+   - Put the key file and its passphrase in the password manager, and a copy of both offline. If either is lost, Leftajar must start again as a different extension: every laptop joins again, and pictures not yet sent are lost. Put the other files in `~/.config/leftajar` there too, but not the first key: without `picture.key`, no kept picture can be opened. If you started afresh in Home Assistant there is no such file: the key is in its own storage, and in its backups.
+3. **List the names that must never be published.** Make `~/.config/leftajar/never-ship.txt`, one on each line: the children, the parents and any nicknames. A release refuses to run without the file. It knows our address already. If Home Assistant answers at a second address as well, add that too, without `https://`.
 4. **Make the first release.** In `leftajar/`:
    ```sh
    cd release
    npm run release
    ```
    Allow about ten minutes, and leave the computer alone and unlocked. It runs every test, many of them in a real browser, and goes on only after `Everything passed`. `NOT READY` means that something failed. It refuses to begin after 23:40. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
-5. **Put the release on the server.** At home, open `https://leftajar.example.com/health`. If it says `ok`, both servers are already running: **do not put them up again, and never make a new picture key**: go on to the release. If it does not answer, put them up first: `deploy/README.md`, "Once". For the trial, put a made-up child in the household file, whose `updates` is `trial`. Then copy the release over, with the commands under "Each release of the extension" in that README.
-   - **Give each parent their own name and passphrase** in the household file, so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the only lock on the pictures.
-6. **Check from your phone, on the home Wi-Fi.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`, or a file that holds them. A sign-in page or an error means Chrome will fail too. Then open `https://leftajar.example.com` and sign in: the name, and where the passphrase is, are under "Sign in" in that README. On mobile data neither should open. That is on purpose, so put the phone back on the home Wi-Fi.
-7. **Check that strangers cannot reach the family server.** It is for home only. Do not forward a port on the router to it, or put it through a tunnel, unless you have both decided to: whoever runs a tunnel could read the pictures. Pictures taken away from home wait on the laptop. To check, find the home's internet address on the router's own page. Then, on a computer using a phone's hotspot, with the home Wi-Fi off:
+5. **Put Leftajar in Home Assistant.** At home, open `https://leftajar.example.com/leftajar`. If it asks for a name and a passphrase, both servers are already running: **do not put them up again, and never make a new picture key**: go on to the release. If not:
+   - In `leftajar/`, run `npm run build -w @leftajar/home-assistant`. Copy `home-assistant/dist/leftajar` into `custom_components`, in Home Assistant's configuration folder, and restart Home Assistant.
+   - **Settings > Devices & services > Add integration > Leftajar**, then **Start afresh**. Give the address above, the folder on the pictures' own disk, one made-up child, and `trial` as the folder of releases.
+   - Then each parent: a name, a passphrase and their Home Assistant login.
+   - `home-assistant/README.md` has more, such as bringing over a server that ran somewhere else.
+
+   **Now copy the release over:** what is inside `release/staged` goes in `releases`, in the pictures' folder. For a container called `homeassistant`, with its pictures at `/leftajar`:
    ```sh
-   curl -m 10 --resolve "leftajar.example.com:443:HOME_ADDRESS" https://leftajar.example.com/health
+   docker cp release/staged/. homeassistant:/leftajar/releases/
    ```
-   You should see an error. **If it says `ok`, stop:** the router is letting strangers in. Try it on the home Wi-Fi as well, with the server's own home number for `HOME_ADDRESS`: that should say `ok`, which shows you typed it right. If the server has a public IPv6 address of its own, try that too, in square brackets, from a network that has IPv6. The family address should not open on the guest Wi-Fi either.
-8. **Protect the domain name.** Turn on two-step sign-in and automatic renewal for the account it was bought from, and two-step sign-in for Cloudflare. Whoever controls the name can pose as the family server and be sent the pictures.
+   Nothing needs a restart. A damaged or half-copied release is refused, laptops keep the version they have, and Home Assistant's log says so. Copy it again.
+   - **Give each parent their own name and passphrase,** so the record says who looked. Have a password manager make up the passphrase, at least four random words. It is the lock on the parents' page. The Home Assistant login you name for that parent opens the pictures too, so guard it just as well.
+6. **Check from your phone, on the home Wi-Fi.** Open the trial update address. You should see a few lines holding the extension ID and `version='0.1.0'`, or a file that holds them. A sign-in page or an error means Chrome will fail too. Then open `https://leftajar.example.com/leftajar` and sign in with the name and passphrase you gave. Try both on mobile data as well. If they open there, so does the rest of your Home Assistant: read 7.
+7. **Decide whether it opens from outside.** Whatever lets you reach Home Assistant from away also lets anybody reach Leftajar's sign-in page, and the pictures are then behind your passphrase and your Home Assistant login. Leave it closed unless you have both decided to open it. Whoever runs a tunnel that unlocks the traffic on the way, as Cloudflare's does, could read the pictures. While it is closed, pictures taken away from home wait on the laptop, and so do updates. **Unproven:** nobody has tried Home Assistant's own cloud address. To check that it is closed, find the home's internet address on the router's own page. Then, on a computer using a phone's hotspot, with the home Wi-Fi off:
+   ```sh
+   curl -m 10 --resolve "leftajar.example.com:443:HOME_ADDRESS" https://leftajar.example.com/leftajar
+   ```
+   You should see an error. **If it answers with a page, stop:** the router is letting strangers in. If your address has a port, put that in place of both 443 and the end of the name. Try it on the home Wi-Fi as well, with the server's own home number for `HOME_ADDRESS`: that should answer with a page, which shows you typed it right. If the server has a public IPv6 address of its own, try that too, in square brackets, from a network that has IPv6. The family address should not open on the guest Wi-Fi either.
+8. **Protect the domain name.** Turn on two-step sign-in and automatic renewal for the account it was bought from, and two-step sign-in for whoever looks after its DNS. Whoever controls the name can pose as your Home Assistant and be sent the pictures.
 9. **Write down each laptop's make, model and serial number.** The number is usually on a label underneath. Keep them in the password manager with the receipts: you cannot read them after a theft. Registering them at immobilise.com is free.
 
 ## 1. Turn automatic licensing off
@@ -243,6 +259,19 @@ Leave **Google online login frequency** and **Google online unlock frequency** e
 
 **Android apps are off for a managed account unless you turn them on.** `chrome://policy` should show `ArcEnabled` as `false` even though you never set it. Leave them off for the trial, and do not turn them on to try: turning them off again deletes what was saved in them. If a child is to have them later, time in one shows as "Outside Chrome", with no picture.
 
+**A printer**
+
+This gives every child the same printer, ready to use. **Unproven:** it was saved in the real console, but nobody has printed from a laptop yet.
+
+1. Open **Devices > Chrome > Printers**. Choose `Leftajar` on the left.
+2. At the bottom right, point to **Add** and choose **Add a printer**. Give it a name.
+3. **Setup method**: **Driverless configuration**, if the printer supports it. If not, choose its make and model. **Connection method**: **Network address (URI)**. Give the printer's name on your network rather than its number, which can change. The usual form is `ipps`, port `631`, path `ipp/print`: the printer's maker says if yours differs.
+4. Choose the printer's row, then **Permissions**, and turn on **Allow for users in this organization**. Save. **Without this no child sees it.**
+
+On the laptop: sign out and in, press Ctrl+P, then **Destination > See more**. It is not listed in the laptop's own settings.
+
+To give ready-made choices, such as "black, both sides", add the same printer again under another name and set **Print job options** on it. That needs ChromeOS 143 or newer. Allow only the values you want there: a child's last choice overrules a default. Google offers no choice of paper tray.
+
 **Your choice, and not needed for the trial:**
 
 - **Google Chat.** We suggest turning it off, and telling the child first. **Apps > Google Workspace > Google Chat > Service status**, on `Leftajar`: choose the answer that turns it off, then **Override**. Google says this also ends chat inside documents, and that comments stay. Allow a day. If Chat is not listed, carry on. The laptop may still show its icon. **Unproven.**
@@ -347,7 +376,7 @@ The laptop **and your phone** must be on the home Wi-Fi. Join only a Chromebook.
 
 **Use your phone for the family page, never a child's laptop.** It stays signed in for 30 days, and shows every child's pictures.
 
-1. On your phone, at home, open `https://leftajar.example.com` and save it as a bookmark. Always open it from there. Sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
+1. On your phone, at home, open `https://leftajar.example.com/leftajar` and save it as a bookmark. Always open it from there. Sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child. Then say: "Press the sign any time to see what we see."
    With a real child, say this too: "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." The last part is a promise. Both parents must mean to keep it, so agree it first.
 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
@@ -397,7 +426,7 @@ After midnight your phone moves to the new day and says "No pictures yet today".
 Do this before any real child depends on it.
 
 1. In `release/`, run `npm run release`. It makes 0.1.1.
-2. Copy it to the server again, as before.
+2. Copy it to Home Assistant again, as in "Before you start", 5.
 3. Leave the laptop on, open and at home. The server tells it within a minute, and it asks Chrome to look. **Then keep your hands off it for two or three minutes, with the lid open.** The new version goes in once nobody has touched the laptop for a minute, or when the screen is locked. **A busy child can hold an update back for up to an hour.** Then it goes in anyway, in the middle of use. Nothing shows on the screen and nothing needs clicking.
 
 You should see 0.1.1 on your phone and at `chrome://extensions`, and the laptop still joined. If Chrome looked for updates recently it can refuse to look again for about five hours. If nothing has happened after ten minutes with nobody touching it, sign the pretend child out and in again, which should make Chrome look at once, and wait five more. **Unproven** with Leftajar. If that fails, sign out and try another day. Do not leave it on all night: a sleeping laptop updates nothing, and by itself one sleeps after 10 minutes on battery or 30 plugged in.
@@ -425,7 +454,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 
 ## Set time limits
 
-**From version 0.2. Unproven on a real Chromebook.** Nothing is counted or shut until you save some limits. Agree them with the child first.
+**From version 0.2.** Nothing is counted or shut until you save some limits. Agree them with the child first. The first limits are set on the parents' page. After that you can change the numbers in Home Assistant too.
 
 1. On your phone, under **Limits and sites**, press the button to set that child's limits. The numbers you see are only a place to start.
 2. For school days, weekends and holidays, choose how much fun, and when it opens. Then choose when fun shuts, before a school day and on any other night.
@@ -446,15 +475,26 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 
 **To give fun time back,** look under a day's pictures, at **Time that counted**, and press **Give back** beside the stretch. You need give no reason. For less than all of it, press **Only part of it** under the pictures. What it cost comes back at once. A day from before you chose what becomes of sites on no list has the older button, **What was it?**, instead. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
 
+**From Home Assistant** a parent's login can do these, on a dashboard or in an automation:
+
+| There | It does |
+|---|---|
+| **Give 15 more minutes**, **Give 30 more minutes** | At once, for today only |
+| **Fun stopped for today** | Stops fun at once until 04:00. Turn it off to start fun again |
+| **Fun on a school day**, **Fun shuts before a school day** and the rest | The limits themselves. **From tomorrow** |
+| **Google Meet calls allowed** and the other three | At once |
+
+An automation can do more: `leftajar.give_time`, `leftajar.stop_fun` with a warning first, and `leftajar.fun_until`. The child is told that it was "Home Assistant". If a child can start the automation, the child can use what it does. Answering a question, opening a site and the list of sites are only on the parents' page.
+
 If the card says "Not on the laptop yet", the laptop has not heard. When it is away from home it goes by the last limits it had.
 
 **What the child sees.** A small sign at the bottom right of every page, just above the Chromebook's own bar. It says **Fun time**, **Free time**, **Homework** or **Not fun time**, and how many minutes are left. The bar itself cannot show a number: Google allows only a dot there. The sign is hidden while something fills the whole screen, and is not on a new tab, Chrome's own pages or help sites. Warnings still show over a full-screen game.
 
-When fun ends, the page says that today's fun time is used up, that this is why it is closed, and when it opens again. They can ask for more time or for a site. On a site that is on no list they can press **I still need this page**. That opens that one site again, or one YouTube video, and costs nothing. You see that it was pressed. You answer on your page: nothing is sent to your phone, so look. Half-typed work is covered and kept, not lost.
+When fun ends, the page says that today's fun time is used up, that this is why it is closed, and when it opens again. They can ask for more time or for a site. If you have set up codes, there is a box for one: see "Before a trip". On a site that is on no list they can press **I still need this page**. That opens that one site again, or one YouTube video, and costs nothing. You see that it was pressed. You answer on your page. Nothing is sent to your phone unless you make an automation for it: see "How often to look". Half-typed work is covered and kept, not lost.
 
 **What it cannot do.** It works in Chrome only: not in Android apps, guest browsing or another account. Homework with a video inside it counts as homework.
 
-**The server cannot go back.** Once a 0.2 server has started, an older one refuses its data. Update the server first, on a different day from the laptops.
+**The server cannot go back.** Once a newer server has started, an older one refuses its data. Update the server first, on a different day from the laptops: "A new version of the server".
 
 ## What to tell the children, and what to know yourselves
 
@@ -480,7 +520,7 @@ Before real pictures start, **say this to each child, out loud:** "If a page sho
 | Take a bad one back | `npm run undo -- 0.1.0`, then the passphrase. Not for a stolen key: see below |
 | See who has what | `npm run status` |
 
-Then copy what is inside `staged` to the server. **A busy child can hold an update back for up to an hour,** so a laptop still on the old number that evening is probably not a fault. An undo sends the older code out under a new, higher number, because Chrome never goes back.
+Then copy what is inside `staged` to Home Assistant, as in "Before you start", 5. **A busy child can hold an update back for up to an hour,** so a laptop still on the old number that evening is probably not a fault. An undo sends the older code out under a new, higher number, because Chrome never goes back.
 
 **Before you type `yes` to a release,** read the list of what changed. A change in `worker.js` that nobody can explain is the alarm: stop. An agent can read it for you with the `diff` command shown, but not the agent that wrote the change.
 
@@ -523,6 +563,23 @@ If a command says `NOT FINISHED`, the version is recorded but something after th
 
 Then follow the card.
 
+## A new version of the server
+
+The server is part of the integration, so this is how it is updated. Do it before the laptops, on another day. Laptops keep their pictures while Home Assistant restarts.
+
+1. Make a backup in Home Assistant. It holds the picture key and the household, but no picture.
+2. In `leftajar/`, for a container called `homeassistant`:
+   ```sh
+   npm ci
+   npm run build -w @leftajar/home-assistant
+   docker exec homeassistant rm -rf /config/custom_components/leftajar
+   docker cp home-assistant/dist/leftajar homeassistant:/config/custom_components/leftajar
+   docker restart homeassistant
+   ```
+3. Open the parents' page and see a new picture arrive. If it does not come back, **Settings > Devices & services > Leftajar** says why.
+
+**There is no going back to an older server.** It refuses to start on the newer database, on purpose. If a new one is bad, mend it and go forward. You have a week before laptops lose pictures.
+
 ## A child's laptop: aim for ten minutes, allow twenty
 
 For each child, on each laptop they use, and again after a reset. Do it in the daytime, and not on a school night. Talk to the child about it on an earlier day.
@@ -531,9 +588,13 @@ For each child, on each laptop they use, and again after a reset. Do it in the d
 
 Once for each child, in this order. The `child-1` address holds nothing until the first two are done, and nothing would install. For another child, read their own unit and folder, such as `Child 2` and `child-2`:
 
-1. In `release/`, run `npm run promote -- child-1`. Then copy what is inside `staged` to the server: `deploy/README.md`, "Each release of the extension".
+1. In `release/`, run `npm run promote -- child-1`. Then copy what is inside `staged` to Home Assistant: "Before you start", 5.
 2. On your phone, on the home Wi-Fi, open the first child's address from the table at the top. You should see the extension ID and the version. If not, stop.
-3. Add the child to the household file, with a new `childId` that is not their name, and `updates` set to `child-1`. Do not rename a made-up child: the pretend child's pictures and laptop would show under the real name. Then run `kubectl apply -k deploy`, which puts the file on the server and restarts what reads it. A restart alone goes on with the old file. The child should then show on your phone.
+3. Add the child to the household. In Home Assistant open **Settings > Devices & services > Leftajar**, and choose **Reconfigure** from the menu with three dots. In the box called **The household (JSON)**, add a line to `children`:
+   ```json
+   { "childId": "child-1", "name": "Juniper", "updates": "child-1" }
+   ```
+   The `childId` is one of your own that is not the child's name, and `updates` is their folder of releases. Put a comma between two children. Do not rename a made-up child, and never change a `childId`: the pretend child's pictures and laptop would show under the real name. Saving it restarts the server by itself. The child should then show on your phone.
 4. On `Child 1`, add the extension as in step 4, all of "The extension", with **their** update address in place of the trial one. That is the only thing to set there: the rest comes from `Leftajar`.
 5. Make the account in `Child 1`, and look at its **Licenses**, as in step 3.
 
@@ -577,7 +638,7 @@ The next day, look once at your phone for that day's pictures. Steps 8 and 9 are
 
 ### The password and the PIN
 
-**Keep the new account's Google password yourself, and let the child use a PIN.** You type the password the first time, again before they choose the PIN, and whenever the laptop asks for it. If the child has learnt it, change it. The PIN is what protects them if the laptop is stolen: not a birthday, not written on the laptop or its case, and not known to a brother or sister.
+**Keep the new account's Google password yourself, and let the child use a PIN.** You type the password the first time, again before they choose the PIN, and whenever the laptop asks for it. If the child has learnt it, change it. The PIN is what protects them if the laptop is stolen: not a birthday, not written on the laptop or its case, and not known to a brother or sister. It has at least six digits, and easy ones such as 123456 are refused. After a few wrong tries the laptop makes them wait. Google says that a PIN signs in after a restart only on some Chromebooks, those with its H1 security chip. On others it only unlocks the screen, and you type the password after each restart. **Unproven:** try it on yours before you count on it.
 
 **If the account disappears from the laptop,** ask before blaming. Anyone at the sign-in screen can remove a person with two presses and no password, and a nearly full laptop can do it too. A parent adds it back and joins Leftajar again, with step 5 and step 7. Files kept only on the laptop, and pictures not yet sent, are gone. Tell the child this beforehand.
 
@@ -601,11 +662,11 @@ Only after the three tries in "Try Google Docs". Copy them first, with outside s
 
 ### House rules
 
-**Put a sticker on the lid:** "This laptop takes pictures of the screen." Friends do not sign in here. If you do see a friend's private chat, close it, and ask before assuming who typed. A picture that should never have been taken can be deleted for good: `forget`, in `server/README.md` under "Jobs with no page yet".
+**Put a sticker on the lid:** "This laptop takes pictures of the screen." Friends do not sign in here. If you do see a friend's private chat, close it, and ask before assuming who typed. A picture that should never have been taken can be deleted for good: `forget`, under "Jobs with no page yet".
 
 ## How often to look
 
-Leftajar never rings your phone or sends you anything. If it stops, only somebody looking will find out, and each picture is deleted 7 days after it was taken, unless one of you pressed **Keep this**. **There is no backup.** If the computer at home breaks, every picture on it is lost, the kept ones too.
+By itself, Leftajar never rings your phone or sends you anything. If it stops, only somebody looking will find out, and each picture is deleted 7 days after it was taken, unless one of you pressed **Keep this**. **There is no backup.** If the computer at home breaks, every picture on it is lost, the kept ones too.
 
 Put a repeating five minutes in both calendars, at least twice a week, with a name on each. Once a week, do it at the child's laptop, with them:
 
@@ -613,6 +674,16 @@ Put a repeating five minutes in both calendars, at least twice a week, with a na
 2. Find the same picture on your phone. The laptop can show pictures that have not been sent yet, so only the phone proves that they arrive.
 
 If there is no sign or no new picture, something may be wrong there, whatever your phone said before. Go through the list below. An app or web page opened in a window of its own never shows the sign, and a very narrow window may hide it, so look in an ordinary Chrome window.
+
+**Home Assistant can ring your phone,** if you make the automation. These help, and none says what was on the screen:
+
+| When this | It means |
+|---|---|
+| **Something to look at** turns on | A question, a call, or a child saying that something upset them. It does not say which |
+| **Pictures failing** turns on | The laptop is there, and its pictures are not |
+| **Last heard from** is days old, in term time | The laptop is shut, away, broken or without Leftajar |
+
+Send it to the parents' phones only. It does not take the place of looking at the laptop.
 
 ## If you find something in a picture
 
@@ -629,13 +700,13 @@ If there is no sign or no new picture, something may be wrong there, whatever yo
 5. Turn the laptop off and leave it off until they say. Do not reset it.
 6. Tell your child they are not in trouble.
 
-If the police say delete it, whoever runs the server follows `delete-locked`, in `server/README.md`. It asks for the name, reference and date you wrote down. Home keeps no new picture of that address until one of you presses **Picture it again**. On a video or search site that is every page of it, so the parent page says so each day.
+If the police say delete it, whoever runs Home Assistant uses `delete-locked`: "Jobs with no page yet". It asks for the name, reference and date you wrote down. Home keeps no new picture of that address until one of you presses **Picture it again**. On a video or search site that is every page of it, so the parent page says so each day.
 
 ## A laptop has gone quiet
 
 A shut laptop and a broken one look the same from your phone. Use this when you know that it was used.
 
-1. If your phone says "Cannot reach home", the fault is at home or with your phone, not the laptop. Put that right first.
+1. If your phone says "Cannot reach home", the fault is at home or with your phone, not the laptop. Put that right first. In Home Assistant, **Settings > Devices & services > Leftajar** says if it could not start.
 2. On the home Wi-Fi, open an ordinary page on the laptop and wait two minutes. If your phone says "Still to arrive" under **Laptops**, wait until that has gone: the oldest pictures are sent first.
 3. A new picture on your phone means it works **now**. If "No word" is still in the strip at a time when it was used at home, it had stopped. Write down when.
 4. Still nothing? Look for the sign on the laptop.
@@ -643,7 +714,8 @@ A shut laptop and a broken one look the same from your phone. Use this when you 
    - **A "!":** click it. If it asks for a code, do "Join the laptop" again, with a new code for the same child. If it opens the child's pictures instead, Leftajar is running but its pictures fail. The laptop may be full, so do the next line. Then right-click the sign, choose **Options**, and open **Notes for a grown-up**, at the bottom.
      If it began on the day of a new version, see "A bad version".
    - **"Pictures are on":** check that the laptop's clock is right, and that Settings > System preferences > Storage management shows room. If it is nearly full, make room first: a full Chromebook can delete the account of somebody who is signed out. Then sign out and in. **Unproven** on a real Chromebook.
-5. Do **not** remove the extension or the child from the laptop. That deletes pictures still waiting.
+5. **Was it forced off, or did the battery run flat, soon after a new version?** The new files can be lost. Chrome should notice when the child signs in and fetch Leftajar again by itself, still joined. It needs the internet and our update address for that, and until then there are no pictures and no limits. Leave it signed in and online for half an hour. If that does not mend it, send out a newer version. **Unproven** on a real Chromebook.
+6. Do **not** remove the extension or the child from the laptop. That deletes pictures still waiting.
 
 | The note says | Likely cause |
 |---|---|
@@ -678,7 +750,33 @@ Then check that a private window cannot be opened, and that **End process** is g
 
 **The day before.** Leave the laptop open and signed in on the home Wi-Fi until your page no longer says "Still to arrive" for it, and Version says "the newest". Send out no new version in the last few days before you go: a bad one could not be put right until you are home.
 
-**While you are away.** No pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. A child who has never signed in on that laptop needs the internet the first time.
+**Set up codes, if the laptop has limits.** From version 0.2. A code from 1Password gives fun time with no internet at all, such as on a plane. Do this at home, a day or more before you go:
+
+1. On your page, under **Limits and sites**, press **Set up codes** for that laptop. Choose how much fun one code gives. It is 1 hour unless you change it.
+2. Copy the key. In 1Password, edit or make an item, add a **one-time password**, and paste it in. Share the item with the other parent. The key is shown only this once.
+3. Type the code that 1Password shows into the page, to check it.
+4. Leave the laptop on until your page no longer says "Not on the laptop yet". Then use up one code on the laptop, to see it work.
+
+On the plane, the child opens a page that is shut, or presses the Leftajar button. There is a box for a code there. Read them the six numbers. Fun opens at once, for the time you chose, even after bedtime or **Stop fun**, and the laptop says how much it gave. Each code works once. A second one adds the same again. A code never opens a site you have closed. Once home, your page lists the codes that were used.
+
+- **If a code is refused,** wait for the next one. Keep your phone's time on automatic: if you set it by hand, 1Password shows the wrong codes. The laptop may be up to 10 minutes slow or 2 minutes fast. The refusal says what time the laptop thinks it is at home. If that is wrong, codes will not work until it has been home again.
+- **After two wrong codes** the laptop makes the child wait: 1 minute at first, and up to 15.
+- **The time zone does not matter to the codes.** Limits go by the time at home, wherever you are. In New York, a bedtime of 19:00 comes at 14:00.
+- **If the key gets out,** press **Make a new secret** at home. The old one stops when the laptop hears.
+- If the laptop was shut off with "This laptop is not set up yet", or Leftajar is not answering, no code helps.
+
+**What can be watched or played with no internet.** Try each one at home with the Wi-Fi off. All of this is **unproven** on a real Chromebook.
+
+| What | With the settings in step 4 |
+|---|---|
+| A film saved as a file, opened from the Files app | It opens in Chrome's own Gallery. **It needs no code, is not counted, and Leftajar cannot close it, even at bedtime.** Take it off the laptop afterwards |
+| A web game that keeps itself on the laptop | Works, with a code. Few do. A streamed game, such as on Luna, never can |
+| YouTube downloads | Google offers them in Chrome with YouTube Premium. Nobody has tried it on a managed account |
+| Netflix, Disney+ and Prime Video downloads | No. They need the Android apps, which are off. Leftajar cannot limit or picture those |
+| VLC | No. It is an Android app, and those are off. Try the film from the Files app first. If you allowed VLC, Leftajar could not limit it, picture it or close it at bedtime |
+| Google Docs, Slides and Sheets | If offline use is turned on for the account and the file. Google's own offline extension may be blocked by step 4 |
+
+**While you are away.** Unless your Home Assistant opens from outside, no pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. A child who has never signed in on that laptop needs the internet the first time.
 
 **A week or longer?** The first days' pictures will go, and your page will not mention them. That is the promise made to the children: 7 days from when they were taken, then deleted. Tell the child so. One exception: if the laptop was off for more than three days while away, it cannot tell that from a changed clock. Pictures already waiting can then stay on it for up to 7 more days of the clock, or until it is home. If you want to talk about something, look at the laptop together while you are away.
 
@@ -700,7 +798,7 @@ Homework goes on working, and pictures wait on the laptop for up to 7 days. **Mo
 1. Look at your phone. Did the trouble start with a new version, and is it one laptop or both? If the server is the trouble, stop here and leave it until morning. **Never put the old server back:** one from before "Keep this" refuses to start, and any older one may.
 2. In `release/`, run `npm run undo -- 0.1.0`, with the number of **the version just before** the bad one, then give the passphrase. Name no child, and everyone on the bad one goes back. An undo brings back every fault mended since, so never go back past a mend that protects a child. Send a mended version instead.
 3. If it says `REFUSED` or `NOT FINISHED`, run `npm run status`. If the new number is there, run `npm run restage` and go on.
-4. Copy what is inside `staged` to the server, over what is there. Take nothing away first: that can make it slower.
+4. Copy what is inside `staged` to Home Assistant, over what is there. Take nothing away first: that can make it slower.
 5. When the child has finished, save anything typed outside Google Docs, then **sign out and in on the laptop**. You can also leave it alone. If "Last heard from" is still moving, it should mend itself within about an hour, or sooner if you lock the screen for ten seconds. If not, Chrome looks by itself about every five hours.
 6. It is mended when your phone shows the new number **and** a new picture. Not before. The words "not the newest" can also mean that the new version is there and cannot start.
 
@@ -714,7 +812,7 @@ Do this on the day you save the first limits for a real child, with the child th
 
 1. **Decide whether joining is a must.** Anybody can take an account off a laptop from the sign-in screen, with no password. Added again, it is a fresh copy that has joined nobody, and it has no limits. To close that, open the Leftajar row in that child's unit only, and change **Policy for extensions** to this:
    ```json
-   { "serverUrl": { "Value": "https://FAMILY_HOST" }, "mustJoin": { "Value": true } }
+   { "serverUrl": { "Value": "https://leftajar.example.com" }, "mustJoin": { "Value": true } }
    ```
    From then on, a laptop that has not joined shuts fun and says "This laptop is not set up yet". Google's own homework pages, search, sign-in and help sites stay open. **Homework sites on your own list stay shut until you join it**, on the home Wi-Fi. A laptop that has joined does not change. **Unproven** on a Chromebook.
 2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Or, for a site that is on no list yet, press **Put on a list** beside it under **Time that counted**. **Fun from now, today** does it for one day. Neither changes minutes already counted. Luna and YouTube are there from the start. A game on no list has the free minutes first, and can be opened again with "I still need this page" after fun has shut.
@@ -733,11 +831,32 @@ What the first limits leave open, so that nobody is surprised:
 
 If homework on a site you have not listed has used fun time, the child's card says how many minutes went that way. Press **Give back** beside it, under **Time that counted**, and the minutes come back. Put the site on the list as **Homework** and it never happens again there. If "I still need this page" is used to play after you have talked about it, list that site as **Fun**.
 
+## Jobs with no page yet
+
+A few things have no button. They are done by a small program beside the server, inside Home Assistant's container. In a terminal on the computer that runs it, paste this once. It takes the container to be called `homeassistant`, and the pictures to be at `/leftajar`:
+
+```sh
+leftajar() { docker exec homeassistant sh /config/custom_components/leftajar/admin.sh /leftajar "$@"; }
+```
+
+On Kubernetes put `kubectl exec <pod> --` in place of `docker exec homeassistant`. Leftajar must be running. Then:
+
+```sh
+leftajar laptops                 # every laptop and its id, removed ones too
+leftajar remove-laptop <id>      # when the parents' page is down. Otherwise use Cut off this laptop
+leftajar record                  # who looked at what, and when
+leftajar forget <childId> 2026-12-08T17:05 2026-12-08T17:15    # deletes those pictures for good
+leftajar locked                  # what is locked away, never the pictures
+leftajar delete-locked <id> "<who>" "<reference>" 2026-12-08   # only once the police have said so
+```
+
+The `childId` is in the household: **Settings > Devices & services > Leftajar > Reconfigure**. `server/README.md` says what each one does and does not do.
+
 ## Backing out
 
 Stop at whichever is enough.
 
-1. **Stop the pictures.** To stop them at once, **sign the pretend child out**. Then in the Admin console, `Trial`, choose the Leftajar row, set **Installation policy** to **Block, uninstall from Chrome**, and save. If you find only **Remove** or **Block**, use that: by Chrome's source it should come off too. Wait five minutes, sign in once more with Wi-Fi on, choose **Reload policies** on `chrome://policy`, and look at `chrome://extensions`. If Leftajar is still there, sign out and try again later: Google allows itself 24 hours. Pictures still waiting on that laptop go with it. **Unproven.** For a real child, do the same on that child's own unit. Turning the server off does not stop them: laptops go on taking pictures, and send up to seven days of them when it is back.
+1. **Stop the pictures.** To stop them at once, **sign the pretend child out**. Then in the Admin console, `Trial`, choose the Leftajar row, set **Installation policy** to **Block, uninstall from Chrome**, and save. If you find only **Remove** or **Block**, use that: by Chrome's source it should come off too. Wait five minutes, sign in once more with Wi-Fi on, choose **Reload policies** on `chrome://policy`, and look at `chrome://extensions`. If Leftajar is still there, sign out and try again later: Google allows itself 24 hours. Pictures still waiting on that laptop go with it. **Unproven.** For a real child, do the same on that child's own unit. Turning the server off does not stop them, nor does taking Leftajar out of Home Assistant: laptops go on taking pictures, and send up to seven days of them when it is back.
 2. **Take the pretend child off the laptop.** At the sign-in screen, open the menu beside **the pretend child's name**, check the name again, and choose **Remove account** twice. Use the touchpad only. This clears that person's files on this laptop only. Do not do it to anybody else.
 3. **Lock the pretend account.** Directory > Users > Suspend. It can be undone. A suspended account still costs money if it has a paid licence, so look at its **Licenses** first: there should be only Cloud Identity Free. When you are sure you have finished with the pretend child, delete that account, and only that one.
 4. **Turn automatic licensing back on** only if you relied on it, and only after looking at `Leftajar` in **Billing > License settings**. It must say **Off** and that it overrides the setting above. Otherwise every account in it can be given a paid licence, and Google does not let you take an automatic one away from one person. Look at **Billing** the next day.
@@ -767,7 +886,7 @@ Nothing here is the child's fault. Say so first.
 
 Each joined laptop holds a secret. Whoever has it, and is on your Wi-Fi, can see that child's kept pictures from every laptop and send false ones. It never runs out by itself. It opens nothing of another child's, or yours.
 
-**Cut the laptop off if** it is lost, wiped, sold or replaced, if step 4's certificate and URL blocking rows were set after it joined, or if you think somebody is pretending to be it. On the parent page, under **Laptops**, choose **Cut off this laptop**. If more than one child used it, do it under each name. If the page is down, use `remove-laptop`, as `deploy/README.md` shows under "Jobs with no page yet". The secret stops at once. The pictures already sent stay until their days are up, any false ones too.
+**Cut the laptop off if** it is lost, wiped, sold or replaced, if step 4's certificate and URL blocking rows were set after it joined, or if you think somebody is pretending to be it. On the parent page, under **Laptops**, choose **Cut off this laptop**. If more than one child used it, do it under each name. If the page is down, use `remove-laptop`: "Jobs with no page yet". The secret stops at once. The pictures already sent stay until their days are up, any false ones too.
 
 **To use the same laptop again,** do not wipe it. Wait for the **!** on the sign, then do step 7 with a new code for the same child. Pictures waiting on it are kept, but can take a day to arrive. A wiped laptop joins as a new one, so cut off its old entry.
 
@@ -777,10 +896,10 @@ Each joined laptop holds a secret. Whoever has it, and is on your Wi-Fi, can see
 
 Do all of it, in order. A new passphrase alone does not stop a laptop that a stranger has joined, and that laptop can see the child's pictures.
 
-1. Make a new passphrase for that parent, put its hash in the household file and restart the family server, the same way you did the first time. They are now signed out everywhere.
+1. Give that parent a new passphrase. In Home Assistant open **Settings > Devices & services > Leftajar**, choose **Reconfigure** from the menu with three dots, and type their name and the new passphrase. They are now signed out of the parents' page everywhere. **Then change their Home Assistant password too,** and sign out its other devices, because that login opens the pictures as well.
 2. Wait ten minutes, so that any joining code already made has run out.
 3. On the parent page, cut off any laptop you cannot point to. If in doubt, cut them all off and join your own again, each to the same child. Pictures waiting on your own laptops are kept.
-4. Read `node admin.mjs record`, run as `deploy/README.md` shows under "Jobs with no page yet". It says who signed in, which days a parent opened, and which laptops joined or were cut off, and when.
+4. Read `leftajar record`: "Jobs with no page yet". It says who signed in, which days a parent opened, and which laptops joined or were cut off, and when.
 
 "Too many tries" when you have made none may be somebody else guessing. Wait ten minutes and try again.
 
@@ -791,7 +910,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 1. **If the child still has a Family Link account on it:** in the Family Link app choose the child, **Screen time**, then **Lock** under that laptop. Then change that account's password. A laptop that is offline probably will not lock until it is back online.
 2. **Shut the thief out of the managed account.** In the Admin console open **Directory > Users** and the child. Reset the password, then choose **Security > Sign-in cookies > Reset**. Do both. If it was open and you have only a minute, **Suspend** the user instead. That shuts the child out everywhere too, so afterwards reset the password and restore them. Then change the password of every other account used on that laptop, yours as well if you own it, and tell the school about the school account.
 3. **If it might have been open or unlocked:** in **Devices > Chrome > Settings > Users & browsers**, on the child's unit, set **Google online unlock frequency** to `0`. If the child's Google password can open this laptop, the next lock should then want the new password and not the PIN. The laptop must be awake and online to hear of it. It affects the child's other laptop too, so choose **Inherit** again afterwards, and expect that laptop to ask for Google once more.
-4. **Cut it off in Leftajar.** On the parent page, under **Laptops**, choose **Cut off this laptop**. If more than one child used it, do it under each name. If the page is down, use `remove-laptop`, as `deploy/README.md` shows under "Jobs with no page yet". This can wait until you are home, as long as the family server cannot be reached from outside. It protects what is on the server. Pictures not yet sent stay on the laptop.
+4. **Cut it off in Leftajar.** On the parent page, under **Laptops**, choose **Cut off this laptop**. If more than one child used it, do it under each name. If the page is down, use `remove-laptop`: "Jobs with no page yet". This can wait until you are home, as long as your Home Assistant cannot be reached from outside. It protects what is on the server. Pictures not yet sent stay on the laptop.
 5. **See where it was last.** In the child's Google Account open **Security & sign-in > Your devices > Manage all devices**. It shows when the laptop last spoke to Google, and roughly where. Give that to the police. **Do not go there yourself.**
 6. **Report it** with the serial number. Ring 999 only if it is happening now or somebody is in danger, otherwise 101 or online. Tell the insurer. Mark it stolen on Immobilise if you registered it.
 7. **If it was open:** change the home Wi-Fi password, and any passwords saved in the child's Chrome.
@@ -811,13 +930,13 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - **This computer may be infected:** do all of it now, from a different computer.
 
 1. **Take Leftajar off.** In Google Admin, on every unit that has it, change the Leftajar row from Force install to **Block, uninstall from Chrome**. On each laptop open `chrome://policy`, choose **Reload policies**, then look at `chrome://extensions`: it must be gone or off. Do not wait for it to happen by itself, which could take a day. If you cannot reach a laptop, tell the child not to use it. Once Leftajar has limits, the child uses their old account, with Family Link, until step 6.
-2. **Shut the update address.** Stop the updates program, or turn the whole server off.
+2. **Shut the update address.** In Home Assistant open **Settings > Devices & services > Leftajar** and choose **Disable** from the menu with three dots. The parents' page goes too. Turn it on again at step 5.
 3. **Change what a thief could use.**
    - For each child: a new Google password. Then Directory > Users > the child > Security > Sign-in cookies > **Reset**, and sign them out of the laptop by hand. In their Google account, remove connected apps and mail forwarding you do not know. New passwords for other sites they used in Chrome.
-   - If the computer was infected: the parents' Google passwords, a look through the list of admins, and new logins for the cluster, SSH, Cloudflare and GitHub.
+   - If the computer was infected: the parents' Google passwords, a look through the list of admins, and new passwords for Home Assistant, the computer it runs on, whoever looks after your domain name, and GitHub.
    - Tell the children what happened. It is not their fault.
 4. **Make a new key, on a clean computer.** Start from the offline copy of the project, and read every change made since it: the infected computer's copy may be poisoned too. In `release/`, make a folder `retired` and move `history.json`, `kept` and `staged` into it. Never delete them. Then do "Before you start", 2, again, with a key file name never used before. `npm run release` starts a new history.
-5. **Clear the old laptops.** On the parent page choose **Cut off this laptop** for each. Take everything out of the releases folder before copying in the new `staged`. New passphrases for the parents. If the picture key may be known too, no command changes it. Either let the stored pictures run out their days with nobody able to reach the server, or clear them all and start with a new picture key.
+5. **Clear the old laptops.** On the parent page choose **Cut off this laptop** for each. Take everything out of the releases folder before copying in the new `staged`. New passphrases for the parents. If the picture key may be known too, no command changes it. Either let the stored pictures run out their days with nobody able to reach the server, or clear them all and start with a new picture key: take Leftajar out of Home Assistant, empty its folder of pictures, and add it again with **Start afresh**.
 6. **Put the new one on.** In Google Admin, a new row with the new ID, as in step 4 of this guide. **Leave the old ID blocked for ever.** Join each laptop again.
 
 **What it costs:** pictures still waiting on the laptops, and every laptop's place. The children's accounts and files are not touched.
@@ -847,6 +966,16 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - **Lock this away**, on a harmless picture: neither parent nor child could open it again, and asking the server for it directly was refused. The child's page said only that some pictures are put away. The same page, open again for two minutes, was left "Not pictured". Deleting it with `delete-locked` was not tried.
 - Refused: another extension from the Chrome Web Store, a private window, developer tools, crosh, `chrome://set-time`, `chrome://net-export`, a `data:` page and the dinosaur game. **End task** was grey for Leftajar.
 
+**Seen working on the same Chromebook** (version 0.2.0, Leftajar's server not yet in Home Assistant, a pretend child, the night of 29 to 30 December 2026):
+
+- It updated itself from 0.1.0, about six minutes after the new version was offered. Nothing asked about the new permission.
+- Fun time was counted, with the sign and its minutes. A page on no list closed when its free time ran out.
+- A film filling the screen got its warning over the top, and closed when fun ran out.
+- Asking for more time, and getting it. **I still need this page** gave the page back as homework.
+- Bedtime covered every page, a Google document too, said why, and kept what was there. Homework stayed open when only fun had shut.
+
+**Seen working in Home Assistant** (2026.12.4 in Docker, by a test that GitHub runs too): joining, pictures, updates, every control and action, an automation giving time, and a child's login and another administrator being refused the pictures and the controls.
+
 **Unproven on a real Chromebook:**
 
 - The rest of the Admin console: steps 1 to 3 in full, and "Before a real child has an account".
@@ -856,11 +985,14 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
 - Taking back a version that cannot start: that signing out and in cures it, and that locking the screen is quicker.
 - A real power cut at the server. Only the program was killed in the test above, which is gentler.
+- The power cut soon after an update. It mends itself on the test machine with Chrome's file checks on (`docs/TESTED-ON-CHROMEOS.md`).
 - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
 - Signing out and in to get an update that Chrome has put off.
 - The licensing steps and the **Override**.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
-- Time limits, on a real Chromebook: that fun is counted, warned of and closed, that a request reaches a parent, and what a controller or a real streamed game does.
+- What a controller or a real streamed game does when fun ends.
+- Printing.
+- Codes from 1Password, on a real Chromebook and with the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.

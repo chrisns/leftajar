@@ -472,6 +472,20 @@ test('the buttons on a covered blank tab speak of the site inside it', async () 
   expect(laptop.saved.asks[0]?.ask).toMatchObject({ kind: 'site', url: 'https://new.example/x' });
   expect(await laptop.act({ what: 'ask', for: 'site', words: null }, laptop.chrome.open('file:///home/chronos/karts.html'))).toContain('cannot be asked for');
 });
+test("a question about a site carries the tab's title only where a picture could have been taken", async () => {
+  const titleSent = async (url: string, title: string) => {
+    const laptop = new Laptop({ rules: [rowan] });
+    const tab = laptop.chrome.open(url);
+    tab.title = title;
+    await laptop.boot();
+    expect(await laptop.act({ what: 'ask', for: 'site', words: null }, tab)).toContain('Saved for your grown-ups');
+    const asked = laptop.saved.asks[0]!.ask;
+    return asked.kind === 'site' ? asked.title : null;
+  };
+  expect(await titleSent('https://new.example/x', 'Hedgehogs')).toBe('Hedgehogs');
+  expect(await titleSent('https://meet.google.com/abc-defg-hij', 'Meet: Sam and Priya')).toBe('');
+  expect(await titleSent('https://www.google.com/search?q=childline+number', 'childline number - Google Search')).toBe('');
+});
 test('"For school" does not reach into a blank tab, which nobody can look at later', async () => {
   const laptop = new Laptop({ rules: [juniper], orders: [stopped] });
   const page = laptop.chrome.open(hamsters);

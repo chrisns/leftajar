@@ -170,7 +170,7 @@ test('after a restart a damaged release leaves none to offer, though an older pa
   await first.close();
 
   const second = await setUp({ dataDir: first.dataDir, key: first.key, releaseDir: first.releaseDir });
-  expect(await offered(second)).toEqual([null, 404, 404]); // deploy/README.md says so.
+  expect(await offered(second)).toEqual([null, 404, 404]);
   expect(second.problems).toHaveLength(2); // Once from each server.
   for (const problem of second.problems) expect(problem).toMatch(/leftajar-0\.1\.1\.crx does not match its sha256/);
   putRelease(first.trial, '0.1.1');

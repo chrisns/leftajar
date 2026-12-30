@@ -1,6 +1,6 @@
-import { addDays, clockAt, covers, localDate, playDay, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
+import { addDays, clockAt, covers, givenBy, localDate, playDay, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
-import type { Data } from './state.ts';
+import { allOrders, type Data } from './state.ts';
 
 /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
 export const minutes = (seconds: number): string => hoursAnd(Math.ceil(seconds / 60));
@@ -53,12 +53,15 @@ export const gaveBackWords = (by: string, given: number, day = 'today'): string 
 /** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
 const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
   asks.some(({ ask }) => ask.kind === 'site' && order.what.kind === 'open-site' && covers(order.what.site, ask.url));
+/** Said when a code is taken, and to the child's other laptops when they hear. */
+export const codeGave = (what: CodeOrder, now: string, timeZone: string): string => `The code gave you ${hoursAnd(givenBy(what))} of fun. It is open until ${whenAt(what.to, now, timeZone)} at home.`;
 /** A parent's order, told to the child. */
 export function news(order: Order, now: string, timeZone: string, asks: readonly Pick<Data['asks'][number], 'ask'>[] = []): string {
   const { by, what } = order;
   const until = (to: string): string => whenAt(to, now, timeZone);
   switch (what.kind) {
     case 'give': return `${by} gave you ${what.minutes} more minutes of fun.`;
+    case 'code': return codeGave(what, now, timeZone);
     case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}. Save before then.` : `${by} has stopped fun until ${until(what.to)}.`;
     case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
     case 'open-site':
@@ -68,10 +71,11 @@ export function news(order: Order, now: string, timeZone: string, asks: readonly
   }
 }
 /** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
-const overHomework: Record<Order['what']['kind'], boolean> = { give: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
+const overHomework: Record<Order['what']['kind'], boolean> = { give: true, code: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
 export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
 /** What has not been said yet, in words that are true now, because it may have waited. */
-export function freshNews({ news: all, orders, asks }: Pick<Data, 'news' | 'orders' | 'asks'>, now: number, timeZone: string): Fresh[] {
+export function freshNews({ news: all, asks, ...held }: Pick<Data, 'news' | 'orders' | 'given' | 'asks'>, now: number, timeZone: string): Fresh[] {
+  const orders = allOrders(held);
   return all.filter((n) => !n.said).flatMap(({ id, text, at }): Fresh[] => {
     // It waited overnight, and "for today" is no longer so.
     if (id.startsWith('gave-')) return playDay(new Date(at).toISOString(), timeZone) === playDay(new Date(now).toISOString(), timeZone) ? [{ id, text, overHomework: true, stop: false }] : [];

@@ -55,3 +55,71 @@ The two updates that went in with hands off would take up to an hour with a chil
 - Hours for calls. Only the choice of service was tried.
 - Pressing "I still need this page", and watching free minutes turn into fun time. Both pass in the browser checks on a Mac.
 - A full-screen game, and typed work under the bedtime cover.
+
+# One-time codes on ChromeOS, 30 December 2026
+
+**Every check run passed.** The same virtual machine and Chrome 160, a throwaway key and a throwaway secret, a pretend child and stand-in pages. Version 0.2.8 of the test line, updated from 0.2.7 with a database from before codes. The codes were worked out on another computer by Node's own `crypto`. **Not a real Chromebook, and not 1Password itself.** Times are UK.
+
+| Check | Result | Seen |
+|---|---|---|
+| The secret arrives | Pass | Home said it was on the laptop at the next check-in |
+| A code with the network cable out | Pass | 00:27, long after fun had closed. The saved game came back by itself, with "The code gave you 1 hr of fun. It is open until 01:27 at home" |
+| A code from half an hour before | Pass | Refused |
+| The used code, with the clock put back to when it was new | Pass | "That code has been used" |
+| The next code | Pass | A second hour, on the end of the first |
+| The first code, after a second had been used and the clock had gone a day forward and back within seconds | Pass | Refused, as it is after any newer code. Leftajar may not have looked while the clock was wrong, so this proves little about clocks. The tests on a Mac do that |
+| Restart, with home still away | Pass | The time left was remembered, the game opened, and the first code was still refused |
+| Three wrong codes | Pass | "Too many wrong codes. You can try again in 1 min" |
+| Home comes back | Pass | Both codes were told once, with their times |
+| The parent takes both back | Pass | Accepted by home. The page was not looked at afterwards |
+| A web game that keeps itself on the laptop | Pass | Opened with no network |
+| A film opened from Files, with fun closed | **Not stopped** | Chrome's Gallery opened over everything. Leftajar cannot cover it. The test image has an empty Gallery, so whether the film plays was not seen |
+
+## Not run
+
+- A real Chromebook, 1Password on a phone, a real plane, and the lid shut for hours.
+- Another time zone. It passes in the tests on a Mac.
+- The settings from step 4 of INSTALL.md. Only the few that the test machine needs were on.
+- YouTube downloads, Google Docs with no network, and a plane's own Wi-Fi.
+
+# The power cut soon after an update, 29 December 2026
+
+An earlier run that day found that cutting the power within ten minutes of an update left every file of Leftajar empty, and that it stayed broken until a newer version came. **A real Chromebook should mend itself, but that is unproven.** ChromeOS keeps new files in memory for ten minutes or more, so the files really are lost. Google's own Chrome checks the files of an extension that a policy installed, and fetches it again when they are damaged. The open Chromium on the test machine has that check switched off, so these runs switched it on by hand. These runs used the same machine and Chrome 160, Leftajar 0.2.7, a throwaway key and a pretend child. **Not a real Chromebook.**
+
+| Check | Result | Seen |
+|---|---|---|
+| Power cut 52 seconds after 0.2.7 was first heard from, file checks on | Mended itself | Damage found at sign-in: the list of what each file should hold was there, but empty. The same version was fetched and in within 2 seconds. Still joined, and heard from 40 seconds later |
+| Power cut again, file checks off | Broken | 23 of 23 files empty. Asked for updates and was offered nothing newer. No word from it |
+| The same broken laptop, file checks on, update server stopped | Waited | Chrome asked again and again, less often each time. No word from Leftajar |
+| Update server started again | Mended itself | Within 35 seconds, with nobody signing in again. Still joined, and working |
+
+From Chromium's source, not seen: the check is on by default in Google's Chrome 140, 158 and 160, though Google can change that from afar. Chrome turns a damaged extension off until it is mended. The longest wait between two tries is about 30 minutes.
+
+So the mend needs the update server, and while a damaged laptop cannot reach it, Leftajar is off: no pictures and no limits.
+
+## Not run
+
+- A power cut on a real Chromebook.
+- Chrome 158. Its source was read, not run.
+
+# Leftajar 0.2.0 on a real Chromebook, 30 December 2026
+
+**Every check run passed. The restart, the lid and a real call were not tried.** A real, managed Chromebook with Chrome 158, the real key, a pretend child on a test account and a pretend parent. Times are UK.
+
+| Check | Result | Seen |
+|---|---|---|
+| Self-update from 0.1.0, installed by policy | Pass | In by itself about six minutes after it was offered, still joined. Chrome asked nothing about the new permission |
+| Fun closed for the night | Pass | A game was left for a page that says why and when it opens. A page on no list was covered and offered "I still need this page" |
+| "I still need this page" | Pass | The page came back at once as homework |
+| Asking for more minutes, and a yes | Pass | The answer popped up on the page in use. While fun is shut for the night, the parents' page offers to move closing time as well, and then the game opens |
+| Fun runs out in a full-screen video | Pass | Seven minutes set. A warning over the video, then out of full screen and covered |
+| Homework all the while | Pass | Google Docs stayed open and said that it used no fun time |
+| Bedtime with half-typed words | Pass | Every page covered, Google Docs too. The words were still there when bedtime was undone |
+| A Meet address, with nobody in it | Pass | No picture. The parent was told the service and the time |
+| "Something on a call upset me" | Pass | With the parent within seconds |
+| The server moved into Home Assistant, at the same address | Pass | Heard within a minute. Pictures, minutes and "fun until" all arrived. Nothing was done on the laptop |
+
+## Not run
+
+- A restart, a PIN or password after one, the lid, and a power cut.
+- A real call with a person in it, a second parent, and printing.

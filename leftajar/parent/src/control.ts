@@ -1,5 +1,5 @@
 import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
-import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
+import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven, nameOf } from './cards.ts';
 import type { Strip } from './day.ts';
 import { endOfDay, funNow, heldBy, ofKind, withMore } from './fun.ts';
 import { html, type Html } from './html.ts';
@@ -7,6 +7,7 @@ import type { Host, ShownChild } from './host.ts';
 import type { Edit } from './saving.ts';
 import { createSender, newId, type Sender, type Step } from './sender.ts';
 import { createSheets } from './sheet.ts';
+import { codesSheet, codesWords } from './sheets/codes.ts';
 import { giveSheet } from './sheets/give.ts';
 import { limitsSheet } from './sheets/limits.ts';
 import { openSiteSheet, sayNoSheet } from './sheets/open-site.ts';
@@ -236,8 +237,10 @@ export function createControl(options: ControlOptions) {
       call('openedPicture', { pictureId: first }, signal).catch(() => { openedHere.delete(first); });
     },
     rules: (): Html | false => children.length > 0 && html`<section class="rules" aria-label="Limits and sites"><h2>Limits and sites</h2>
-      ${children.map(({ childId, name, control }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
+      ${children.map(({ childId, name, control, laptops }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
         <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button>
+        ${control.laptops.flatMap((l) => (l.codes && l.canObey && control.rules.length > 0 ? [html`<div data-key="codes-${l.deviceId}"><p>Codes for a plane on ${nameOf({ childId, name, control, laptops }, l.deviceId)}: ${codesWords(l.codes)}</p>
+          <button class="quiet" data-do="codes" data-owner="${childId}" data-laptop="${l.deviceId}">${l.codes.setting ? 'See or change the codes' : 'Set up codes'}</button></div>`] : []))}
         ${options.overview().children.flatMap((c) => (c.childId === childId ? [drawCallRules(c) || html``] : []))}</div>`)}
       <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div>
 </section>`,
@@ -285,6 +288,7 @@ export function createControl(options: ControlOptions) {
         case 'no': if (asked) sheets.open(sayNoSheet(host, asked.child.childId, asked.ask)); return true;
         case 'ask-again': void senderOf(askId).again().then(() => settle(askId)); return true;
         case 'limits': { const mine = edits.get(owner) ?? new Map<string, Edit>(); edits.set(owner, mine); sheets.open(limitsSheet(host, owner, mine)); return true; }
+        case 'codes': sheets.open(codesSheet(host, owner, laptop)); return true;
         case 'sites': sheets.open(sitesSheet(host)); return true;
         case 'look-rest': restOf.add(owner); options.changed(); return true;
         case 'what': sheets.open(sessionSheet(host, { childId: owner, deviceId: laptop, from: Date.parse(from), to: Date.parse(to),

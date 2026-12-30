@@ -511,6 +511,6 @@ test('minutes for a later day say which, and that it was late', () => {
 });
 test('a line for today that waited overnight is not said', () => {
   const at = Date.parse('2026-12-08T20:00:00Z');
-  const data = { news: [{ id: 'gave-1', at, text: 'Alex gave you 20 minutes back, for today.', said: false }], orders: [], asks: [] };
+  const data = { news: [{ id: 'gave-1', at, text: 'Alex gave you 20 minutes back, for today.', said: false }], orders: [], given: [], asks: [] };
   expect([freshNews(data, at + 60_000, 'Europe/London').length, freshNews(data, at + 20 * 3_600_000, 'Europe/London').length]).toEqual([1, 0]);
 });
