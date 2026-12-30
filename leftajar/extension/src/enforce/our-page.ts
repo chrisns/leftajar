@@ -62,10 +62,14 @@ async function help(): Promise<HTMLElement | null> {
 async function show(): Promise<void> {
   if (gone) return;
   const { view: v, alone, mayGo } = await view();
+  // Fetched first: from the look at what is being written to the drawing, nothing may wait, or a letter typed between them is lost.
+  const talkTo = await help();
+  if (gone) return;
   if (mayGo && triesLeft()) { gone = true; location.replace(wanted!); return; }
   const key = JSON.stringify([v, alone, mayGo]);
   // Do not wipe what the child is reading or writing.
-  if (key === drawn || (document.activeElement instanceof HTMLInputElement && document.activeElement.value !== '')) return;
+  const box = document.activeElement instanceof HTMLInputElement ? document.activeElement : null;
+  if (key === drawn || (box && box.value !== '')) return;
   drawn = key;
 
   const title = v.cover?.title ?? (!wanted ? 'My time' : mayGo ? 'This page should be open now' : 'This page cannot open just now');
@@ -89,10 +93,12 @@ async function show(): Promise<void> {
     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
     alone ? p('Leftajar is not answering, so nothing new can open. Homework sites still work. It is not your fault. Please tell a grown-up. If the laptop is nearly full, make room before turning it off.', 'p', 'soft') : null,
-    await help(),
+    talkTo,
     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
   ];
   main.replaceChildren(...parts.filter((x) => x instanceof HTMLElement));
+  // A box that was clicked and is still empty is drawn again: the child is about to type in it.
+  if (box) [...main.querySelectorAll('input')].find((other) => other.placeholder === box.placeholder)?.focus();
 }
 /** If Chrome's list and ours disagree we would be sent back here for ever. Twice in a minute is enough. */
 function triesLeft(): boolean {

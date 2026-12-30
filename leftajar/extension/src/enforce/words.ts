@@ -1,4 +1,4 @@
-import { addDays, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
+import { addDays, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, withCodesCut, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
 import { allOrders, type Data } from './state.ts';
 
@@ -82,9 +82,14 @@ export function news(order: Order, now: string, timeZone: string, held: Held = {
     case 'correct': return what.minutes > 0 ? `${gaveBackWords(by, what.minutes, dayWords(what.day, now, timeZone))} Sorry it was late.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
   }
 }
-/** What was said before, for our own page. "For tomorrow" and "will stop" are put right once that time has come. The rest stands as it was said. */
-export function newsNow({ id, text }: { id: string; text: string }, data: Pick<Data, 'orders' | 'given'>, now: string, timeZone: string): string {
-  const order = allOrders(data).find((o) => 'order-' + o.id === id);
+/** Has a code read out after this stop taken its place, and not been stopped itself? Then fun is open, and to speak of the stop would frighten for nothing. */
+const givenUp = (stop: Order, orders: readonly Order[]): boolean => stop.what.kind === 'stop-fun'
+  && withCodesCut(orders).some(({ what }) => what.kind === 'code' && Date.parse(what.from) >= Date.parse(stop.at) && Date.parse(what.to) >= Date.parse((stop.what as { to: string }).to));
+/** What was said before, for our own page; null for a stop that a code has taken the place of. "For tomorrow" and "will stop" are put right once that time has come. The rest stands as it was said. */
+export function newsNow({ id, text }: { id: string; text: string }, data: Pick<Data, 'orders' | 'given'>, now: string, timeZone: string): string | null {
+  const orders = allOrders(data);
+  const order = orders.find((o) => 'order-' + o.id === id);
+  if (order && givenUp(order, orders)) return null;
   return order && (order.what.kind === 'correct' || order.what.kind === 'stop-fun') ? news(order, now, timeZone) : text;
 }
 /** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
@@ -99,6 +104,7 @@ export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' |
     const order = orders.find((o) => 'order-' + o.id === id);
     if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || id.startsWith(messagesNews), stop: false }];
     if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
+    if (givenUp(order, orders)) return [];
     const said = new Date(now).toISOString();
     return [{ id, text: news(order, said, timeZone, held), overHomework: overHomework[order.what.kind] && !madeFun(order, held, said, timeZone), stop: order.what.kind === 'stop-fun' }];
   });

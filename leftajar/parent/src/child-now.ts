@@ -1,4 +1,4 @@
-import { clockAt, reportableUrl, type Ask, type AskAnswer, type Call, type Claim, type DayNotes, type DayView } from '@leftajar/contract';
+import { clockAt, reportableUrl, withCodesCut, type Ask, type AskAnswer, type Call, type Claim, type DayNotes, type DayView } from '@leftajar/contract';
 import { drawRules, funWords } from './cards.ts';
 import type { Strip } from './day.ts';
 import { funNow, type Held } from './fun.ts';
@@ -189,6 +189,6 @@ function told(now: ChildNow, at: string, timeZone: string): Html | false {
       : `${answer.by} said ${answer.says}.${answer.note ? ` “${answer.note}”` : ''}`;
     return html`<li data-key="${ask.id}"><p><b>You asked for ${what}</b> <small>${lapsed ? sayWhen(ask.at, Date.parse(at), timeZone) : clockAt(ask.at, timeZone)}</small></p><p>${said}</p></li>`;
   });
-  const orders = [...now.orders].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map((o) => html`<li data-key="${o.id}"><p><b>${orderWords(o, timeZone, at)}</b> <small>${o.by}, ${clockAt(o.at, timeZone)}</small></p></li>`);
+  const orders = withCodesCut(now.orders).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).map((o) => html`<li data-key="${o.id}"><p><b>${orderWords(o, timeZone, at)}</b> <small>${o.by}, ${clockAt(o.at, timeZone)}</small></p></li>`);
   return asks.length + orders.length > 0 && html`<ul class="orders">${asks}${orders}</ul>`;
 }

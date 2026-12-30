@@ -27,6 +27,6 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
     still: judge.rules?.unlistedAfter !== undefined, code: judge.codes,
     asks: asksToShow(data, now, zone)
       .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && answered(answer) })),
-    news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => newsNow(n, data, at, zone)), trouble: data.trouble,
+    news: data.news.filter((n) => !n.id.startsWith('ask-')).flatMap((n) => newsNow(n, data, at, zone) ?? []).slice(-5), trouble: data.trouble,
   };
 }

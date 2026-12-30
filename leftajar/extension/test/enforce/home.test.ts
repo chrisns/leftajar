@@ -537,8 +537,26 @@ test("our own page puts old news right once its time has come, and leaves the re
     { ...sent, id: 'stop', what: { kind: 'stop-fun', from: '2026-12-07T17:00:00.000Z', to: '2026-12-07T18:00:00.000Z' } },
     { ...sent, id: 'back', what: { kind: 'correct', day: '2026-12-08', minutes: 7 } },
   ] as unknown as Order[];
-  const now = (id: string, at: string): string => newsNow({ id, text: 'as it was' }, { orders, given: [] }, at, 'Europe/London');
+  const now = (id: string, at: string): string | null => newsNow({ id, text: 'as it was' }, { orders, given: [] }, at, 'Europe/London');
   expect([now('order-stop', '2026-12-07T16:56:00.000Z'), now('order-stop', '2026-12-07T17:01:00.000Z')]).toEqual(['Alex will stop fun at 17:00. Save before then.', 'Alex has stopped fun until 18:00.']);
   expect([now('order-back', '2026-12-07T17:01:00.000Z'), now('order-back', '2026-12-08T08:00:00.000Z')]).toEqual(['Alex gave you 7 minutes back, for tomorrow. Sorry it was late.', 'Alex gave you 7 minutes back, for today. Sorry it was late.']);
   expect(now('order-gone', '2026-12-08T08:00:00.000Z')).toBe('as it was');
+});
+
+test('a stop that a code has taken the place of is not spoken of; one that outlasts the code is', () => {
+  const at = '2026-12-07T16:55:00.000Z';
+  const stop = { id: 'stop', by: 'Alex', at, what: { kind: 'stop-fun', from: '2026-12-07T17:00:00.000Z', to: '2026-12-07T17:30:00.000Z' } };
+  const code = (from: string, to: string): Order => ({ id: 'code', by: 'A code', at: from, what: { kind: 'code', from, to, gives: [{ day: '2026-12-07', minutes: 60 }] } }) as unknown as Order;
+  const said = (typed: Order): [string | null, number] => {
+    const [orders, news] = [[stop as unknown as Order], [{ id: 'order-stop', at: Date.parse(at), text: 'as it was', said: false }]];
+    const given = [{ order: typed }] as never;
+    return [newsNow(news[0]!, { orders, given }, '2026-12-07T16:57:00.000Z', 'Europe/London'), freshNews({ news, orders, given, asks: [], rules: [] }, Date.parse('2026-12-07T16:57:00Z'), 'Europe/London').length];
+  };
+  expect(said(code('2026-12-07T16:56:00.000Z', '2026-12-07T17:56:00.000Z'))).toEqual([null, 0]);
+  const words = 'Alex will stop fun at 17:00. Save before then.';
+  expect(said(code('2026-12-07T16:56:00.000Z', '2026-12-07T17:20:00.000Z'))).toEqual([words, 1]);
+  expect(said(code('2026-12-07T16:50:00.000Z', '2026-12-07T17:50:00.000Z'))).toEqual([words, 1]); // typed before the stop was pressed
+  const later = { ...stop, id: 'later', at: '2026-12-07T16:56:30.000Z', what: { ...stop.what, from: '2026-12-07T16:56:30.000Z', to: '2026-12-07T17:05:00.000Z' } } as unknown as Order;
+  // The code was stopped itself, so the first stop is felt again once the second is over.
+  expect(newsNow({ id: 'order-stop', text: '' }, { orders: [stop as unknown as Order, later], given: [{ order: code('2026-12-07T16:56:00.000Z', '2026-12-07T17:56:00.000Z') }] as never }, '2026-12-07T17:10:00.000Z', 'Europe/London')).toBe('Alex has stopped fun until 17:30.');
 });
