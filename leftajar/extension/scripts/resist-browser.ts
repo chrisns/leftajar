@@ -1,4 +1,4 @@
-// Usage: node scripts/resist-browser.ts     About two minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
+// Usage: node scripts/resist-browser.ts     About two minutes.
 // Pages made to resist, in a real Chromium: one that tears our cover down, one that refuses to be left, one that floods us with made-up events.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
@@ -58,6 +58,8 @@ try {
   const page = context.pages()[0]!;
   await join(context, { origin }, (await alex('makePairingCode', { childId: 'child-1' })).code);
   for (const extra of context.pages()) if (extra !== page) await extra.close();
+  // The limits look for a new home twice a minute. Here they look at once.
+  await (await worker(context)).evaluate(() => chrome.alarms.create('enforce-next', { when: Date.now() + 50 }));
   await page.goto('https://karts.example/play');
   await until('the strip', 45, async () => / fun (left|closes)/.test(await reads(page, 'leftajar-strip')));
 

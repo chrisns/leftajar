@@ -186,10 +186,14 @@ describe('code that has passed everything is not tested again', () => {
     expect(hasPassed(root)).toBe(false);
     expect(() => fingerprint(home)).toThrow('git lists no files');
   });
-  test('only a run of everything notes a pass, and everything has the unit tests in it', () => {
+  test('only a run of everything notes a pass, and everything has the unit tests in it', async () => {
     const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-    expect(read('proof/scripts/all.ts')).toContain('wanted.length === 0 ? beginTests(root) : null');
-    expect(read('proof/scripts/all.ts')).toContain("'proof/scripts/fresh-install.ts'");
+    expect(read('proof/scripts/all.ts')).toContain('known.every(({ script }) => scripts.includes(script)) ? beginTests(root) : null');
+    // Between them the shares of a fresh install run every unit test, and one of them the types and the builds.
+    const { known } = await import('../../proof/scripts/known.ts');
+    const installs = known.map(({ script }) => script).filter((script) => script.startsWith('proof/scripts/fresh-install.ts'));
+    expect(installs).toEqual(['ci', 'install'].flatMap((name) => ['1/3', '2/3', '3/3'].map((share) => `proof/scripts/fresh-install.ts --with ${name} --share ${share}`)));
+    expect(read('proof/scripts/fresh-install.ts')).toContain("run('npm', 'test', '--', '--shard=' + share)");
     expect(read('proof/scripts/fresh-install.ts')).toContain("run('npm', 'run', 'check')");
   });
 });

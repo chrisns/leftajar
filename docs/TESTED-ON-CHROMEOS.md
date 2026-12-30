@@ -123,3 +123,22 @@ So the mend needs the update server, and while a damaged laptop cannot reach it,
 
 - A restart, a PIN or password after one, the lid, and a power cut.
 - A real call with a person in it, a second parent, and printing.
+
+# Leftajar 0.2.2 on a real Chromebook, 30 December 2026
+
+**Every check run passed.** The same Chromebook, child and parent, with the server in Home Assistant. Times are UK.
+
+| Check | Result | Seen |
+|---|---|---|
+| Self-update from 0.2.0 | Pass | In by itself two minutes after it was offered. A tab that showed our own "Fun is closed now" page was closed by it |
+| A code with the Wi-Fi off | Pass | A wrong one was refused, with the time at home. The right one opened fun for an hour, after closing time. The parents' page listed it once the Wi-Fi was back |
+| "Fun stopped for today" in Home Assistant, over a running code | Pass | The game was closed within 9 seconds. Switched off again, fun came back |
+| "Give 15 more minutes" in Home Assistant | Pass | Said on the laptop within about 12 seconds |
+| An archive copy of a closed site | Pass | Closed. A copy of a fun site used fun time |
+| Childline through a translator | Pass | Left alone: no strip, no picture |
+| Minutes given back for tomorrow | Pass | Heard by the laptop within a minute |
+
+## Not run
+
+- The same code typed twice, a restart after a code, another time zone, and a game that works with no internet. The one tried, 2048, does not load.
+- Copying comments from a real Google document. It is off for every child.

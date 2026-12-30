@@ -69,7 +69,7 @@ Prices are from December 2026. The electricity is an estimate: nobody has measur
    cd release
    npm run release
    ```
-   Allow about ten minutes, and leave the computer alone and unlocked. It runs every test, many of them in a real browser, and goes on only after `Everything passed`. `NOT READY` means that something failed. It refuses to begin after 23:40. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
+   Allow about ten minutes, and leave the computer alone and unlocked. It runs every test, many of them in a real browser, and goes on only after `Everything passed`. `NOT READY` means that something failed. Then it asks two things, so stay near. It lists what changed since the last release, and signs only if you type `yes`: the first time there is nothing to compare. Then it asks for the passphrase. You should see `Version 0.1.0 is ready for: trial`. `REFUSED` says why, and has changed nothing. `NOT FINISHED` means the release exists but could not be written for the server: put right what it says, then run `npm run restage`.
 5. **Put Leftajar in Home Assistant.** At home, open `https://leftajar.example.com/leftajar`. If it asks for a name and a passphrase, both servers are already running: **do not put them up again, and never make a new picture key**: go on to the release. If not:
    - In `leftajar/`, run `npm run build -w @leftajar/home-assistant`. Copy `home-assistant/dist/leftajar` into `custom_components`, in Home Assistant's configuration folder, and restart Home Assistant.
    - **Settings > Devices & services > Add integration > Leftajar**, then **Start afresh**. Give the address above, the folder on the pictures' own disk, one made-up child, and `trial` as the folder of releases.
@@ -774,11 +774,12 @@ Then check that a private window cannot be opened, and that **End process** is g
 3. Type the code that 1Password shows into the page, to check it.
 4. Leave the laptop on until your page no longer says "Not on the laptop yet". If it says that the laptop must update first, leave it on at home: it updates by itself. Then use up one code on the laptop, to see it work.
 
-On the plane, the child opens a page that is shut, or presses the Leftajar button. There is a box for a code there. Read them the six numbers. Fun opens at once, for the time you chose, even after bedtime or **Stop fun**, and the laptop says how much it gave. Each code works once. A second one adds the same again. A code never opens a site you have closed. Once home, your page lists the codes that were used.
+On the plane, the child opens a page that is shut, or presses the Leftajar button. There is a box for a code there. Read them the six numbers. Fun opens at once, for the time you chose, even after bedtime or a **Stop fun** pressed earlier, and the laptop says how much it gave. Each code works once. A second one adds the same again. A code never opens a site you have closed. Once home, your page lists the codes that were used.
 
 - **If a code is refused,** wait for the next one. Keep your phone's time on automatic: if you set it by hand, 1Password shows the wrong codes. The laptop may be up to 10 minutes slow or 2 minutes fast. The refusal says what time the laptop thinks it is at home. If that is wrong, codes will not work until it has been home again.
 - **After two wrong codes** the laptop makes the child wait: 1 minute at first, and up to 15.
 - **The time zone does not matter to the codes.** Limits go by the time at home, wherever you are. In New York, a bedtime of 19:00 comes at 14:00.
+- **Stop fun ends a code that is running,** if you press it after the code was used and the laptop can hear from home. A stop from before the code goes on again when the code ends.
 - **If the key gets out,** press **Make a new secret** at home. The old one stops when the laptop hears.
 - If the laptop was shut off with "This laptop is not set up yet", or Leftajar is not answering, no code helps.
 
@@ -999,13 +1000,23 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - **Lock this away**, on a harmless picture: neither parent nor child could open it again, and asking the server for it directly was refused. The child's page said only that some pictures are put away. The same page, open again for two minutes, was left "Not pictured". Deleting it with `delete-locked` was not tried.
 - Refused: another extension from the Chrome Web Store, a private window, developer tools, crosh, `chrome://set-time`, `chrome://net-export`, a `data:` page and the dinosaur game. **End task** was grey for Leftajar.
 
-**Seen working on the same Chromebook** (version 0.2.0, Leftajar's server not yet in Home Assistant, a pretend child, the night of 29 to 30 December 2026):
+**Seen working on the same Chromebook** (version 0.2.0, a pretend child, the night of 29 to 30 December 2026):
 
 - It updated itself from 0.1.0, about six minutes after the new version was offered. Nothing asked about the new permission.
 - Fun time was counted, with the sign and its minutes. A page on no list closed when its free time ran out.
 - A film filling the screen got its warning over the top, and closed when fun ran out.
 - Asking for more time, and getting it. **I still need this page** gave the page back as homework.
 - Bedtime covered every page, a Google document too, said why, and kept what was there. Homework stayed open when only fun had shut.
+- An address of a Google Meet call, with nobody in it, was not pictured, and the parents' page gave the service and the time. "Something on a call upset me" reached one parent within seconds.
+- Leftajar's server moved into Home Assistant, at the same address. The laptop was heard within a minute, with nothing done on it, and pictures and minutes went on.
+
+**Seen working on the same Chromebook** (version 0.2.2, its server in Home Assistant, a pretend child, the same night):
+
+- It updated itself from 0.2.0, two minutes after the new version was offered.
+- A one-time code, with the Wi-Fi off: a wrong one was refused, and a right one gave an hour. The code came from a throwaway key, not from 1Password.
+- **Fun stopped for today**, pressed in Home Assistant, closed a game within 9 seconds, even while a code ran. **Give 15 more minutes** showed on the laptop within about 12 seconds.
+- A closed site was also shut when seen through an archive. A translated Childline page was left alone.
+- Fun time given back from the parents' page arrived.
 
 **Seen working in Home Assistant** (2026.12.4 in Docker, by a test that GitHub runs too): joining, pictures, updates, every control and action, an automation giving time, and a child's login and another administrator being refused the pictures and the controls.
 
@@ -1025,7 +1036,10 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - What a controller or a real streamed game does when fun ends.
 - Printing.
-- Codes from 1Password, on a real Chromebook and with the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
+- A closed site seen through a translator.
+- Messages in Google documents: not in a real signed-in document either.
+- The other controls in Home Assistant, such as the call switches, with a real Chromebook listening.
+- Codes made by the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.

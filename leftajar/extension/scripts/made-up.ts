@@ -47,11 +47,14 @@ export async function highOurs(page: Page, name: string, starts: string): Promis
 }
 /** A real press of the mouse in the middle of one of our buttons, or of a box to type in, by what it asks. */
 export async function pressOurs(page: Page, name: string, label: string): Promise<void> {
-  const button = find((await ours(page, name))!, (n) => (n.nodeName === 'BUTTON' && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
-  if (!button) throw new Error('No button ' + label);
-  const session = await page.context().newCDPSession(page);
-  const { model } = await session.send('DOM.getBoxModel', { backendNodeId: button.backendNodeId });
-  await session.detach();
-  const [x1, y1, , , x2, y2] = model.content as [number, number, number, number, number, number];
+  const where = async (): Promise<number[]> => {
+    const button = find((await ours(page, name))!, (n) => (n.nodeName === 'BUTTON' && text(n) === label) || (n.nodeName === 'INPUT' && (n.attributes ?? []).includes(label)));
+    if (!button) throw new Error('No button ' + label);
+    const session = await page.context().newCDPSession(page);
+    try { return (await session.send('DOM.getBoxModel', { backendNodeId: button.backendNodeId })).model.content; } finally { await session.detach(); }
+  };
+  // Our box is drawn again when the time on it changes. If that was between finding the button and asking where it is, look once more.
+  // Nothing has been pressed yet, so it is still one press.
+  const [x1, y1, , , x2, y2] = await where().catch(async () => { await new Promise((done) => { setTimeout(done, 200); }); return where(); }) as [number, number, number, number, number, number];
   await page.mouse.click((x1 + x2) / 2, (y1 + y2) / 2);
 }

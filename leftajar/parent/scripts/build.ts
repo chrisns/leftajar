@@ -1,6 +1,7 @@
 // Writes the parent's page, and the list of pages for the server: node parent/scripts/build.ts
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
 const src = import.meta.dirname + '/../src/';
@@ -26,7 +27,7 @@ export const buildPages = (): Promise<BuiltPage[]> => Promise.all([
 ]);
 
 if (process.argv[1] === import.meta.filename) {
-  const dist = import.meta.dirname + '/../dist/';
+  const dist = resolve(process.argv[2] ?? import.meta.dirname + '/../dist') + '/';
   mkdirSync(dist, { recursive: true });
   const pages = await buildPages();
   for (const { file, body } of pages) { writeFileSync(dist + file, body); console.log(`parent/dist/${file}, ${Math.round(body.length / 1024)} KB`); }

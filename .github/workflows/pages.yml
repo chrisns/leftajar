@@ -12,6 +12,7 @@ on:
       - leftajar/README.md
       - leftajar/server/README.md
       - leftajar/home-assistant/README.md
+      - leftajar/find/README.md
       - leftajar/extension/package.json
       - leftajar/extension/README.md
       - leftajar/parent/src/words.ts

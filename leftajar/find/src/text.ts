@@ -6,7 +6,14 @@ export { namesHelp };
 /** Plain words: lower case, no accents, "don't" as "dont", punctuation as gaps. Keeps @, $ and ! when inside a word. */
 export function plainWords(text: string): string[] {
   const flat = text.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase().replace(/['‘’]/g, '');
-  return (flat.match(/[\p{L}\p{N}@$!]+/gu) ?? []).map((w) => w.replace(/^!+|!+$/g, '')).filter((w) => w !== '');
+  return (flat.match(/[\p{L}\p{N}@$!]+/gu) ?? []).map(noEdges).filter((w) => w !== '');
+}
+/** By hand, since a pattern for the end of a word takes for ever on thousands of "!" with a letter after them. */
+function noEdges(word: string): string {
+  let [from, to] = [0, word.length];
+  while (word[from] === '!') from += 1;
+  while (to > from && word[to - 1] === '!') to -= 1;
+  return word.slice(from, to);
 }
 
 /** Page titles without the app's name: "Rivers project - Google Docs" is "Rivers project". One that names a help service is not repeated. */

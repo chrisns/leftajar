@@ -5,7 +5,7 @@ import { beforeAll, expect, onTestFinished, test } from 'vitest';
 import { buildServers, freePort, pretendFamily, Program } from '../scripts/servers.ts';
 
 const cleanly = { wasRunning: true, code: 0, signal: null };
-beforeAll(buildServers, 60_000);
+beforeAll(() => { buildServers(); }, 60_000);
 
 function temporary(): string {
   const directory = mkdtempSync(join(tmpdir(), 'leftajar-servers-'));
