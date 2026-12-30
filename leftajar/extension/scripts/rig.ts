@@ -230,7 +230,7 @@ export const someoneThere = (context: BrowserContext): Promise<void> => worker(c
  * It really passes, unless `hurry` is home: then, once the last minute is quite done, both clocks are put on by what is left of it, the laptop's
  * and home's. Not for a check of times, nor just before the worker starts again, which puts the laptop's back.
  */
-export async function minuteNow(context: BrowserContext, hurry: Receiver | null = null): Promise<void> {
+export async function minuteNow(context: BrowserContext, hurry: Pick<Receiver, 'ahead'> | null = null): Promise<void> {
   const w = await worker(context);
   const last = await w.evaluate(async () => ((await chrome.storage.local.get('lastMinute')) as { lastMinute?: number }).lastMinute ?? 0);
   if (hurry && last > 0) {

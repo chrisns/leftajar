@@ -12,16 +12,19 @@ const passphrase = 'correct horse battery';
 const passphraseHash = await hashPassphrase(passphrase);
 
 /** The real family server with an empty disk and made-up people. No port: requests go straight in. */
-export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London' } = {}) {
+export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London', ...more }: { old?: boolean; timeZone?: string } & Pick<Partial<Parameters<typeof openFamily>[0]>, 'findInDay'> = {}) {
   const [dataDir, releaseDir] = [mkdtempSync(join(tmpdir(), 'leftajar-enforce-')), mkdtempSync(join(tmpdir(), 'leftajar-enforce-'))];
   const problems: unknown[] = [];
-  const family = await (old ? openOldFamily : openFamily)({
-    dataDir, releaseDir, parentDir: null, pictureKey: randomBytes(32), now, onInternalError: (e) => { problems.push(e); }, onProblem: () => undefined,
+  const pictureKey = randomBytes(32);
+  /** Juniper's messages, on or off. */
+  const start = (copyMessages: boolean): ReturnType<typeof openFamily> => (old ? openOldFamily : openFamily)({
+    dataDir, releaseDir, parentDir: null, pictureKey, now, ...more, onInternalError: (e) => { problems.push(e); }, onProblem: () => undefined,
     household: {
       timeZone, keptDays: 7, parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
-      children: [{ childId: 'child-1', name: 'Juniper', updates: 'trial' }, { childId: 'child-2', name: 'Rowan', updates: 'trial' }],
+      children: [{ childId: 'child-1', name: 'Juniper', updates: 'trial', ...(copyMessages && { copyMessages }) }, { childId: 'child-2', name: 'Rowan', updates: 'trial' }],
     },
   });
+  let family = await start(false);
   /** Set to drop a reply after the server has acted on it, or to be out of reach. */
   const net = { online: true, loseNextReply: null as string | null };
   const sent: { name: string; body: string }[] = [];
@@ -45,7 +48,9 @@ export async function openHome(now: () => number, { old = false, timeZone = 'Eur
     return { call: as(paired.token), deviceId: paired.deviceId, installId };
   }
   return {
-    dataDir, family, net, sent, problems, as, parent, join: join_,
+    dataDir, get family() { return family; }, net, sent, problems, as, parent, join: join_,
+    /** The household is changed and the server started again on the same disk, as Home Assistant does. */
+    messages: async (on: boolean) => { await family.close(); family = await start(on); },
     close: async () => { await family.close(); rmSync(dataDir, { recursive: true, force: true }); rmSync(releaseDir, { recursive: true, force: true }); },
   };
 }
