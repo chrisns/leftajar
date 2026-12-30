@@ -17,7 +17,7 @@ export function buildServers(): void {
 }
 
 /** A made-up family with one child, and what the family server needs to know about them. Returns its settings and the passphrase. */
-export function pretendFamily(directory: string): { settings: Record<string, string>; passphrase: string } {
+export function pretendFamily(directory: string, timeZone = 'Europe/London'): { settings: Record<string, string>; passphrase: string } {
   const passphrase = randomBytes(12).toString('base64url');
   const admin = (args: string[], input = ''): string => {
     const done = spawnSync(process.execPath, [root + 'server/dist/admin.mjs', ...args], { input, encoding: 'utf8', env: { PATH } });
@@ -26,7 +26,7 @@ export function pretendFamily(directory: string): { settings: Record<string, str
   };
   const household = join(directory, 'household.json');
   writeFileSync(household, JSON.stringify({
-    timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash: admin(['passphrase'], passphrase + '\n') }],
+    timeZone, keptDays: 7, parents: [{ name: 'Alex', passphraseHash: admin(['passphrase'], passphrase + '\n') }],
     children: [{ childId: 'pretend', name: 'Juniper', updates: 'trial' }],
   }, null, 2));
   return { passphrase, settings: { LEFTAJAR_HOUSEHOLD: household, LEFTAJAR_PICTURE_KEY: admin(['new-key']) } };

@@ -1,4 +1,4 @@
-// Usage: node scripts/enforce-browser.ts [--keep directory]     About seven minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
+// Usage: node scripts/enforce-browser.ts [--keep directory]     About seven minutes.
 // The joined extension in Playwright's Chromium, with the real family server and made-up sites, all on this computer.
 // --keep writes pictures of what a child sees.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

@@ -1,4 +1,4 @@
-// Usage: node scripts/mended-browser.ts     About three minutes. Not between 23:00 and 04:00: fun is shut then in any rules.
+// Usage: node scripts/mended-browser.ts     About three minutes.
 // What only a real Chromium can show of faults found by people who tried to break it: who hears what a child types to us, whether half-typed
 // work holds back a restart with everything joined up as in index.ts, and homework at odd addresses with our worker dead.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

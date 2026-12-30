@@ -1,5 +1,4 @@
 // One made-up evening, from start to finish: npm run evening     About twelve minutes, because the minutes are real ones.
-// Not between 22:30 and 04:00: fun is shut then in any rules.
 // The family server is the built program, killed outright part way. The laptop is Playwright's Chromium with the built extension,
 // and the parent is a second browser the size of a phone, which only ever taps the page.
 // Stood in for: every site, a streamed game (a moving picture through WebRTC), "somebody is there", and Google Docs, drawn with Google's own
@@ -14,18 +13,18 @@ import type { DayNotes, DayView, Output } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { buildExtension } from '@leftajar/extension/build';
 import { cloudgamePage, openSites, pressOurs, reads } from '@leftajar/extension/made-up';
-import { join, pause, until, worker } from '@leftajar/extension/rig';
+import { join, noonZone, pause, until, worker } from '@leftajar/extension/rig';
 import { chromium, type BrowserContext, type Page } from 'playwright';
 import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
 if (keep) mkdirSync(keep, { recursive: true });
-const hour = Number(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', timeZone: 'Europe/London' }).slice(0, 2));
-if (hour >= 23 || hour < 4 || (hour === 22 && new Date().getMinutes() >= 30)) throw new Error('Run this between 04:00 and 22:30. Fun is shut at night in any rules.');
 const work = mkdtempSync(path(tmpdir(), 'leftajar-evening-'));
 const [built, releases] = [path(work, 'extension'), path(work, 'releases')];
 mkdirSync(releases);
 const began = Date.now();
+/** Fun is shut at night in any rules, so it is noon for the pretend family whenever this runs. */
+const timeZone = noonZone(began);
 /** Each step needs the one before, so the first failure ends it. */
 async function step(what: string, job: () => unknown): Promise<void> {
   try {
@@ -44,7 +43,7 @@ buildServers();
 await buildExtension({ out: built, updateUrl: null });
 // Nobody is at this computer, and Chrome would say so.
 writeFileSync(path(built, 'worker.js'), 'chrome.idle.queryState = async () => "active";\n' + readFileSync(path(built, 'worker.js'), 'utf8'));
-const { settings, passphrase } = pretendFamily(work);
+const { settings, passphrase } = pretendFamily(work, timeZone);
 const port = await freePort();
 const origin = 'http://127.0.0.1:' + port;
 const family = new Program('family', {
@@ -112,7 +111,7 @@ try {
     const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = exampleRules.juniper;
     const day = { funOpens: '04:00', laptopOpens: null, funMinutes: 2 };
     const night = { funCloses: '23:59', laptopCloses: null };
-    const rules = await asParent<{ version?: number }>('saveRules', { childId: 'pretend', basedOn: 0, from: 'today', draft: { ...draft, sites: [...draft.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
+    const rules = await asParent<{ version?: number }>('saveRules', { childId: 'pretend', basedOn: 0, from: 'today', draft: { ...draft, timeZone, sites: [...draft.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } } });
     assert.equal(rules.version, 1);
     await phone.getByRole('button', { name: 'Join a laptop' }).click();
     await join(context, { origin }, await phone.locator('.code').innerText());
