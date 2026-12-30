@@ -118,7 +118,7 @@ test('US2: 200 posts cut off half way, and it is still the same process', { time
   expect((await fetch(origin + '/health')).status).toBe(200);
 });
 
-/** deploy/updates.yaml gives the public server this much, and Kubernetes kills it at more. */
+/** A small machine, with Home Assistant on it too, can spare this much. */
 const updatesLimit = 192 * 1024 * 1024;
 
 test('US3: 200 slow downloads of a package do not take the update server past its memory limit', { timeout: 90_000 }, async () => {

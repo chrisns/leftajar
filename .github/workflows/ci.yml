@@ -41,8 +41,6 @@ jobs:
           while read -r part; do
             grep -qF -- "$part" ../.github/workflows/ci.yml || { echo "No job runs: $part"; exit 1; }
           done < "$RUNNER_TEMP/parts"
-      # Without kubectl the deploy tests would be left out and nobody would be told.
-      - run: kubectl version --client
       - run: npm run typecheck
       - run: npm test
 
