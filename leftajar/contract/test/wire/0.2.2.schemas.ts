@@ -542,6 +542,8 @@ var UsedCode = z13.object({ id: Id, at: Instant, what: CodeOrder });
 var CodeView = z13.object({
   /** null: none, or stopped. */
   setting: z13.object({ minutes: minutes2, by: ShortText, at: Instant }).nullable(),
+  /** Did it say, when last heard, that it knows what codes are? If not it must update first. Not there from 0.2.1's server. */
+  canUse: z13.boolean().optional(),
   /** Has the laptop got it as it is now? */
   onLaptop: z13.boolean(),
   /** Newest first, for as long as pictures are kept. */
