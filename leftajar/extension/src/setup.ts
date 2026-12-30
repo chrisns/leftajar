@@ -1,4 +1,4 @@
-import { childline } from '@leftajar/contract';
+import { usualHelpLine } from '@leftajar/contract';
 import { managedSettings } from './address.ts';
 import { button, el, helpLine, notice, root } from './dom.ts';
 import type { JoinMessage, JoinReply } from './messages.ts';
@@ -20,13 +20,13 @@ async function show(): Promise<void> {
     const forgotten = saved.joined ? [
       el('p', 'Home has forgotten this laptop. It is not your fault. It still takes pictures. Please get a grown-up.', 'card'),
       helpLine(saved.helpLine) ?? '',
-      button(saved.helpLine === childline ? 'My pictures and Childline' : 'My pictures', () => { location.href = 'day.html'; }),
+      button(saved.helpLine === usualHelpLine ? 'My pictures and Childline' : 'My pictures', () => { location.href = 'day.html'; }),
       el('p', `For a grown-up: the server no longer knows this laptop. Join it again with a new code for ${saved.joined.childName}. Pictures not yet sent are then kept. A code for another child deletes them.`)] : [];
     // Only the form needs the settings, and Chrome may never give them. The child's own page does not wait.
     if (forgotten.length > 0) main.replaceChildren(el('h1', 'Set up Leftajar'), ...forgotten, el('p', wait));
     const managed = await settled();
     main.replaceChildren(el('h1', 'Set up Leftajar'), ...forgotten);
-    main.append(el('p', 'For a grown-up and a child, together. Read this out loud first.' + (saved.joined ? '' : ' Pictures start when the laptop joins.')), notice(saved.keptDays, saved.joined !== null && saved.copyMessages === true, saved.helpLine === childline), form(managed));
+    main.append(el('p', 'For a grown-up and a child, together. Read this out loud first.' + (saved.joined ? '' : ' Pictures start when the laptop joins.')), notice(saved.keptDays, saved.joined !== null && saved.copyMessages === true, saved.helpLine === usualHelpLine), form(managed));
   }
   if (saved.problems.length > 0) {
     const notes = el('details');

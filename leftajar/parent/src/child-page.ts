@@ -1,4 +1,4 @@
-import { ApiError, childline, childlineSite, helpWords, localDate, type Call, type DayView } from '@leftajar/contract';
+import { ApiError, childlineSite, helpWords, localDate, usualHelpLine, type Call, type DayView } from '@leftajar/contract';
 import { createChildNow, type MyControls } from './child-now.ts';
 import { drawCalls, drawRules } from './calls.ts';
 import { dateBar, drawDay, drawKey } from './day.ts';
@@ -43,8 +43,8 @@ export function startChildPage({ root, call, loadPicture, banner, whenAway, cont
   const time = controls && createChildNow({ root, controls, call, day: () => day, date: () => date, changed: () => { draw(); } });
 
   /** An older server says nothing of it, and then it is Childline, as it was. */
-  const line = (): string | null => (day ? day.helpLine ?? childline : helpLine);
-  const drawHelp = (): Html | '' => (line() === childline ? toChildline : helpWords(line()) ? html`<p data-key="help-line">${helpWords(line())!}</p>` : '');
+  const line = (): string | null => (day ? day.helpLine ?? usualHelpLine : helpLine);
+  const drawHelp = (): Html | '' => (line() === usualHelpLine ? toChildline : helpWords(line()) ? html`<p data-key="help-line">${helpWords(line())!}</p>` : '');
   /** A laptop can wake after midnight with home out of reach. Midnight is this laptop's own: a clock that is out turns the day that much early or late. */
   function turnTheDay(): void {
     if (!day) return;
@@ -62,7 +62,7 @@ export function startChildPage({ root, call, loadPicture, banner, whenAway, cont
   /** It never asks what happened, and there is nowhere to write it. */
   function drawTell(): Html {
     const now = html`<p>If you are in danger, ring 999.</p>`;
-    const orCall = line() === childline ? ', or call Childline' : '';
+    const orCall = line() === usualHelpLine ? ', or call Childline' : '';
     switch (telling) {
       case 'no': return html`<div class="tell" data-key="tell"><button data-do="tell">Something on a call upset me</button></div>`;
       case 'sure': case 'sending': return html`<div class="tell" role="status" data-key="tell-sure"><p><b>Tell your grown-ups?</b> All of them will see that a call upset you, and the time. You do not have to say what happened.</p>
@@ -92,7 +92,7 @@ export function startChildPage({ root, call, loadPicture, banner, whenAway, cont
         <p>Your laptop takes a picture each minute while you use it. It shows what you type, and what your friends type.</p>
         <p>${problem ? 'Your grown-ups cannot see new ones just now. If something is wrong, please tell one.' : 'Your grown-ups can see the pictures. So can you.'}</p>
         ${drawHelp()}
-        ${line() === childline && html`<p>Use this button. A search might still be seen. Chrome may still list your visit in its History.</p>`}
+        ${line() === usualHelpLine && html`<p>Use this button. A search might still be seen. Chrome may still list your visit in its History.</p>`}
         ${tell && drawTell()}</header>
       ${time?.draw()}
       ${says && html`<p class="alarm" role="alert">${says} <button data-do="again">Try again</button></p>`}
@@ -100,7 +100,7 @@ export function startChildPage({ root, call, loadPicture, banner, whenAway, cont
       ${day && html`${dateBar([day], day)}<section class="day" aria-label="My day">${noneWaiting ? html`<p class="nothing">This laptop has none waiting from this day. Home may have some.</p>` : drawDay(day, { owner: 'me', showAll, ...(time ? { under: time.under } : {}) })}</section>${time?.look()}${drawCalls(day, false)}${drawKept(day, false)}${day.putAway && html`<p class="nothing" data-key="put-away">${putAwayWords}</p>`}${nothingYet && html`<p data-key="nothing-yet">This page is never pictured. Open another page for two minutes, then come back.</p>`}<p data-key="no-blame">A gap does not mean you did anything wrong.</p>${drawKey()}`}
       ${time?.rules()}
       <section class="told" data-key="told"><h2>What this laptop does</h2><ul>
-        ${notice(day?.keptDays ?? null, day?.copyMessages === true, line() === childline).map((line) => html`<li>${line}</li>`)}</ul></section>
+        ${notice(day?.keptDays ?? null, day?.copyMessages === true, line() === usualHelpLine).map((line) => html`<li>${line}</li>`)}</ul></section>
       ${day?.callRules !== undefined && html`<section class="told" data-key="call-rules"><h2>Calls you can make</h2>${drawRules(day.callRules)}<p>Need one at another time? Ask a grown-up.</p></section>`}</main>`);
     pictures.fillIn(page);
   }

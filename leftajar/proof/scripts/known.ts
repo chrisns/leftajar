@@ -17,6 +17,7 @@ export const known: Known[] = [
   ...parts('extension/scripts/enforce-browser.ts', 'quick', { counting: 50, inside: 47, stopping: 46, floating: 44, 'blank-homework': 40, blank: 39, strip: 37, clock: 20, buttons: 20, tricks: 20, morning: 18 }),
   ...parts('extension/scripts/mended-browser.ts', 'quick', { broken: 53, dead: 24, blanks: 18, ways: 16, typed: 8 }),
   { script: 'extension/scripts/resist-browser.ts', kind: 'quick', seconds: 45 },
+  { script: 'extension/scripts/help-line-browser.ts', kind: 'quick', seconds: 45 },
   { script: 'extension/scripts/messages-browser.ts', kind: 'quick', seconds: 33 },
   ...parts('parent/test/browser.ts', 'quick', { 1: 50, 2: 40 }, '--half'),
   ...parts('parent/test/mended-browser.ts', 'quick', { 1: 40, 2: 40 }, '--half'),

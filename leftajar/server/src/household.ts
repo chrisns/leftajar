@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { childline, Id, noHelpLine, ShortText } from '@leftajar/contract';
+import { Id, noHelpLine, ShortText, usualHelpLine } from '@leftajar/contract';
 import { isChannel } from './release.ts';
 import { isPassphraseHash } from './secrets.ts';
 
@@ -36,7 +36,7 @@ export function parseHousehold(value: unknown): Household {
   // A plain number and nothing that can be turned into one: true would be one day, and a week would go at the start.
   if (typeof keptDays !== 'number' || !Number.isInteger(keptDays) || keptDays < 1 || keptDays > 30) throw new Error('Household: keptDays must be a whole number from 1 to 30');
   const helpLine = file['helpLine'] === undefined ? undefined : checked(ShortText, file['helpLine'], 'helpLine');
-  const plain = [childline, noHelpLine].find((word) => word === helpLine?.toLowerCase());
+  const plain = { childline: usualHelpLine, none: noHelpLine }[helpLine?.toLowerCase() ?? ''];
   const parents = list(file['parents'], 'parents').map((item) => {
     const { name, passphraseHash } = object(item, 'Household: a parent', ['name', 'passphraseHash']);
     if (typeof passphraseHash !== 'string' || !isPassphraseHash(passphraseHash)) {

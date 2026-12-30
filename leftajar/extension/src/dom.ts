@@ -1,4 +1,4 @@
-import { childline, childlineSite, helpWords } from '@leftajar/contract';
+import { childlineSite, helpWords, usualHelpLine } from '@leftajar/contract';
 import { notice as told } from '@leftajar/parent';
 
 /** Small helpers for the setup page. Text only ever goes in as text. */
@@ -21,7 +21,7 @@ export function button(label: string, press: () => void, className = ''): HTMLBu
 }
 /** The home's help line, or null if it has none. */
 export function helpLine(line: string | null): HTMLElement | null {
-  if (line !== childline) { const words = helpWords(line); return words === null ? null : el('p', words); }
+  if (line !== usualHelpLine) { const words = helpWords(line); return words === null ? null : el('p', words); }
   const made = el('p', 'Want to talk to someone else? Call Childline on 0800 1111, or go to ');
   made.append(Object.assign(el('a', 'childline.org.uk'), { href: childlineSite, target: '_blank', rel: 'noopener noreferrer' }), '. It is free.');
   return made;

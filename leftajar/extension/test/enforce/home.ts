@@ -12,15 +12,16 @@ const passphrase = 'correct horse battery';
 const passphraseHash = await hashPassphrase(passphrase);
 
 /** The real family server with an empty disk and made-up people. No port: requests go straight in. */
-export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London', ...more }: { old?: boolean; timeZone?: string } & Pick<Partial<Parameters<typeof openFamily>[0]>, 'findInDay'> = {}) {
+export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London', helpLine, ...more }: { old?: boolean; timeZone?: string; helpLine?: string } & Pick<Partial<Parameters<typeof openFamily>[0]>, 'findInDay'> = {}) {
   const [dataDir, releaseDir] = [mkdtempSync(join(tmpdir(), 'leftajar-enforce-')), mkdtempSync(join(tmpdir(), 'leftajar-enforce-'))];
   const problems: unknown[] = [];
   const pictureKey = randomBytes(32);
   /** Juniper's messages, on or off. */
+  let help = helpLine;
   const start = (copyMessages: boolean): ReturnType<typeof openFamily> => (old ? openOldFamily : openFamily)({
     dataDir, releaseDir, parentDir: null, pictureKey, now, ...more, onInternalError: (e) => { problems.push(e); }, onProblem: () => undefined,
     household: {
-      timeZone, keptDays: 7, parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
+      timeZone, keptDays: 7, ...(help !== undefined && { helpLine: help }), parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
       children: [{ childId: 'child-1', name: 'Juniper', updates: 'trial', ...(copyMessages && { copyMessages }) }, { childId: 'child-2', name: 'Rowan', updates: 'trial' }],
     },
   });
@@ -50,6 +51,7 @@ export async function openHome(now: () => number, { old = false, timeZone = 'Eur
   return {
     dataDir, get family() { return family; }, net, sent, problems, as, parent, join: join_,
     /** The household is changed and the server started again on the same disk, as Home Assistant does. */
+    helpLine: async (words: string) => { help = words; await family.close(); family = await start(false); },
     messages: async (on: boolean) => { await family.close(); family = await start(on); },
     close: async () => { await family.close(); rmSync(dataDir, { recursive: true, force: true }); rmSync(releaseDir, { recursive: true, force: true }); },
   };

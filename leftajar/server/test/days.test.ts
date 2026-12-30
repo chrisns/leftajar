@@ -304,3 +304,9 @@ test('a restart keeps everything, and the wrong key is refused before anything i
   await expect(setUp({ dataDir: first.dataDir })).rejects.toThrow('not the picture key');
   const { as } = await setUp({ dataDir: first.dataDir, key: first.key });
   expect((await as(child.token)('myDay', { localDate: null })).laptops[0]!.minutes).toHaveLength(1);});
+test('the help line is Childline, none, or words of the parents own, and nothing else', () => {
+  const withLine = (helpLine: unknown) => () => parseHousehold({ ...household, helpLine });
+  expect(parseHousehold(household).helpLine).toBeUndefined();
+  for (const [typed, kept] of [['none', 'none'], [' None ', 'none'], ['Childline', 'usual'], ['Ring Auntie Sam', 'Ring Auntie Sam']]) expect(withLine(typed)().helpLine).toBe(kept);
+  for (const wrong of ['', ' ', false, null, 3, 'x'.repeat(301)]) expect(withLine(wrong), String(wrong)).toThrow('helpLine is not allowed');
+});

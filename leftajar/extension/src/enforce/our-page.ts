@@ -1,4 +1,4 @@
-import { childline, childlineSite, helpWords } from '@leftajar/contract';
+import { childlineSite, helpWords, usualHelpLine } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
 import { look } from '@leftajar/rules';
 import { readSaved } from '../state.ts';
@@ -53,7 +53,7 @@ function p(text: string, name: 'p' | 'h1' | 'h2' | 'li' = 'p', className = ''): 
 /** The home's help line, from the extension's own settings. If those cannot be read, nobody is named. */
 async function help(): Promise<HTMLElement | null> {
   const line = await readSaved().then((saved) => saved.helpLine, () => null);
-  if (line !== childline) { const words = helpWords(line); return words === null ? null : p(words); }
+  if (line !== usualHelpLine) { const words = helpWords(line); return words === null ? null : p(words); }
   const made = p('Childline is always open, and nothing here records it: 0800 1111 or ');
   made.append(Object.assign(document.createElement('a'), { href: childlineSite, textContent: 'childline.org.uk' }));
   return made;

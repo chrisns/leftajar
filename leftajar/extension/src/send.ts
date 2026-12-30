@@ -1,4 +1,4 @@
-import { ApiError, childline, createClient, routes, type Call, type Gap } from '@leftajar/contract';
+import { ApiError, createClient, routes, usualHelpLine, type Call, type Gap } from '@leftajar/contract';
 import { connection } from './address.ts';
 import { inMessages } from '@leftajar/find/copy';
 import type { Shelf } from './shelf.ts';
@@ -67,7 +67,7 @@ export async function heartbeat(link: Link): Promise<string | null> {
     if (reply.timeZone) d.timeZone = reply.timeZone;
     if (reply.callRules !== undefined) d.callRules = reply.callRules;
     d.copyMessages = reply.copyMessages ?? null;
-    d.helpLine = reply.helpLine ?? childline;
+    d.helpLine = reply.helpLine ?? usualHelpLine;
   });
   await answered(true);
   await remember({ heardHome: true }).catch(() => undefined);

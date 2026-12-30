@@ -45,7 +45,7 @@ it('says a laptop has joined even if Chrome never answers about the managed sett
   expect(main.words).not.toContain('One moment');
 });
 
-it.each([['not joined', {}], ['no longer known to the server', { joined, refused: true }]])('waits for the managed settings on a laptop %s, and then asks for no address', async (_, kept) => {
+it.each([['not joined', {}], ['no longer known to the server', { joined, refused: true, helpLine: 'usual' }]])('waits for the managed settings on a laptop %s, and then asks for no address', async (_, kept) => {
   chrome.local.kept = kept;
   const answers = chrome.managed.get;
   chrome.managed.kept = { serverUrl: 'https://home.example' };
@@ -67,11 +67,13 @@ it.each([['not joined', {}], ['no longer known to the server', { joined, refused
   expect(main.words).not.toContain('Server address');
 });
 
-// Plain text in the page itself, so that it is there while Chrome is slow and when the script fails.
-it('has the way to Childline in the set-up page and in My pictures before any script runs', () => {
-  for (const page of ['setup.html', 'day.html']) {
-    const text = readFileSync(new URL('../static/' + page, import.meta.url), 'utf8');
-    expect(text).toContain('0800 1111');
-    expect(text).toContain('href="https://www.childline.org.uk/"');
-  }
+it('names nobody in the pages themselves: what is there before any script runs is there in a home that chose none', () => {
+  for (const page of ['setup.html', 'day.html', 'no-calls.html']) expect(readFileSync(new URL('../static/' + page, import.meta.url), 'utf8')).not.toMatch(/childline|0800/i);
+});
+it.each([['none', null], [null, null], ['Ring Auntie Sam', 'Ring Auntie Sam'], ['usual', '0800 1111']])('a forgotten laptop whose help line is %s', async (helpLine, says) => {
+  chrome.local.kept = { joined, refused: true, helpLine };
+  await open();
+  expect(main.words).toContain('My pictures');
+  if (says) expect(main.words).toContain(says);
+  expect(/childline/i.test(main.words)).toBe(helpLine === 'usual');
 });

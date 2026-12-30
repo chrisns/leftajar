@@ -1,3 +1,4 @@
+import { usualHelpLine } from '@leftajar/contract';
 import type { Db } from './db.ts';
 import { run } from './db.ts';
 import type { Household } from './household.ts';
@@ -47,5 +48,5 @@ export function recordLook(core: Core, parent: string, childId: string, localDat
 }
 
 /** Have the parents turned messages on for this child? Off, nothing is copied, read, listed or searched, and nothing held of it is kept. */
-export const helpLineOf = (core: Core): string => core.household.helpLine ?? childline;
+export const helpLineOf = (core: Core): string => core.household.helpLine ?? usualHelpLine;
 export const messagesOn = (core: Core, childId: string): boolean => core.household.children.some((c) => c.childId === childId && c.copyMessages === true);
