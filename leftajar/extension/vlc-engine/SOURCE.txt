@@ -1,0 +1,2 @@
+VLC's engine, in this folder, is under the GNU General Public License, version 2 or later. See COPYING and LICENSE.
+Its source, and how to build it, are at https://github.com/chrisns/leftajar in leftajar/extension/vlc-engine.

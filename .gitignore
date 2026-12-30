@@ -1,6 +1,7 @@
 node_modules/
 dist/
 build/
+!leftajar/extension/vlc-engine/recipe/build/
 coverage/
 .DS_Store
 .claude/

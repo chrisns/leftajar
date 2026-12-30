@@ -250,7 +250,7 @@ In Chromium on a Mac, not here: with that page stuck for good while it plays, "S
 
 ### The same, with the engine built from VLC's source
 
-30 December 2026, the same test machine, made-up version 0.2.14, no internet from 12:12:47. The engine was built from VLC's own source with the published recipe. It is close to the ready-made one, but not the same file. This branch still has the ready-made one.
+30 December 2026, the same test machine, made-up version 0.2.14, no internet from 12:12:47. The engine was built from VLC's own source with the published recipe. It is close to the ready-made one, but not the same file. It is the one in the package now: see `leftajar/extension/vlc-engine`.
 
 | Check | Result | Seen |
 |---|---|---|
