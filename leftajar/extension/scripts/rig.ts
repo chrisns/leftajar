@@ -245,6 +245,12 @@ export async function minuteNow(context: BrowserContext, hurry: Pick<Receiver, '
   // An alarm goes by the computer's clock, which nobody has moved.
   await (await worker(context)).evaluate(() => chrome.alarms.create('minute', { when: performance.timeOrigin + performance.now() + 100, periodInMinutes: 1 }));
 }
+/** Leaves this tab alone and in front. The setup page opens by itself on install, at times late and on top, so it is waited for first. */
+export async function closeOthers(context: BrowserContext, page: Page): Promise<void> {
+  await until('the setup page opens by itself', 20, () => context.pages().some((p) => p !== page && p.url().endsWith('/setup.html')));
+  for (const extra of context.pages()) if (extra !== page) await extra.close();
+  await page.bringToFront();
+}
 export async function join(context: BrowserContext, receiver: { origin: string }, code = 'ABCD-2345'): Promise<void> {
   const home = new URL('.', (await worker(context)).url()).href;
   const page = await context.newPage();

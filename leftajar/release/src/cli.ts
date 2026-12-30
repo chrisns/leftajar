@@ -9,7 +9,7 @@ import { updateUrl } from './update-xml.ts';
 import { fromOnePassword } from './one-password.ts';
 import { codeOf } from './changes.ts';
 import { signCrxWith } from './crx.ts';
-import { passedOnGitHub, signedOnGitHub } from './github.ts';
+import { passedOnGitHub, proofType, signedOnGitHub } from './github.ts';
 import { kmsSigner } from './kms.ts';
 import { idOfPublicKey, openCrx } from './verify.ts';
 import { root, workspace } from './workspace.ts';
@@ -135,6 +135,7 @@ async function main([command, ...given]: string[]): Promise<void> {
     case 'id-of': if (!given[0]) throw new Error(usage); console.log(idOfPublicKey(createPublicKey(readFileSync(given[0])).export({ type: 'spki', format: 'der' }))); return;
     // For .github/workflows/release.yml, which has no history and no names. What it makes is checked again by the release that asked for it.
     case 'code': console.log(codeOf(filesAt(given[0] ?? workspace.version()))); return;
+    case 'proof-type': console.log(proofType); return;
     case 'sign-here': return signHere(given);
     default: throw new Error(usage);
   }

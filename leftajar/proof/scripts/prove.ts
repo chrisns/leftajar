@@ -13,7 +13,7 @@ import { loadavg, tmpdir } from 'node:os';
 import { dirname, join as path } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { DayView, Overview } from '@leftajar/contract';
-import { everythingKept, join, noonZone, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
+import { closeOthers, everythingKept, join, noonZone, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
 import { openCrx } from '@leftajar/release';
 import { chromium } from 'playwright';
 import { built, buildServers, freePort, pretendFamily, Program, stoppedCleanly } from './servers.ts';
@@ -107,7 +107,7 @@ try {
   const home = new URL('.', (await worker(context)).url()).href;
   const page = context.pages()[0]!;
   await page.goto('https://docs.example/castles?name=private');
-  for (const extra of context.pages()) if (extra !== page) await extra.close();
+  await closeOthers(context, page);
 
   await step('a parent signs in, and the laptop joins with the code on their page', async () => {
     await phone.goto(origin);

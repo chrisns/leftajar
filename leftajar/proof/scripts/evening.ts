@@ -13,7 +13,7 @@ import type { DayNotes, DayView, Output } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { buildExtension } from '@leftajar/extension/build';
 import { cloudgamePage, openSites, pressOurs, reads } from '@leftajar/extension/made-up';
-import { join, noonZone, pause, until, worker } from '@leftajar/extension/rig';
+import { closeOthers, join, noonZone, pause, until, worker } from '@leftajar/extension/rig';
 import { chromium, type BrowserContext, type Page } from 'playwright';
 import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
 
@@ -120,8 +120,7 @@ try {
 
   const joined = Date.now();
   const homework = context.pages()[0]!;
-  for (const extra of context.pages()) if (extra !== homework) await extra.close(); // the setup page, which opened by itself
-  await homework.bringToFront();
+  await closeOthers(context, homework);
   await step('homework: words are typed and left half done, and a minute of it is pictured', async () => {
     await go(homework, doc);
     await homework.locator('#t').click();

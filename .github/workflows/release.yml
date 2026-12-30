@@ -67,10 +67,12 @@ jobs:
         env:
           LEFTAJAR_KMS_KEY: ${{ vars.LEFTAJAR_KMS_KEY }}
           LEFTAJAR_KMS_TOKEN: ${{ steps.google.outputs.auth_token }}
+      - id: proof
+        run: echo "type=$(node release/src/cli.ts proof-type)" >> "$GITHUB_OUTPUT"
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: ${{ runner.temp }}/leftajar.crx
-          predicate-type: https://github.com/chrisns/leftajar/signed-release/v1
+          predicate-type: ${{ steps.proof.outputs.type }}
           predicate: '{"commit":"${{ inputs.commit }}","version":"${{ inputs.version }}","code":"${{ inputs.code }}"}'
       # Deleted by the release that asked for it, once it has it.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

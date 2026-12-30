@@ -8,7 +8,7 @@ import { manifestUpdateUrl, withManifest } from '../src/check-package.ts';
 import { signCrx, signCrxWith } from '../src/crx.ts';
 import { extensionIdOf } from '../src/key.ts';
 import { kmsSigner } from '../src/kms.ts';
-import { checkProof, proofType, type Run } from '../src/github.ts';
+import { checkProof, type Run } from '../src/github.ts';
 import { release, undo, type Elsewhere, type Workspace } from '../src/release.ts';
 import { openCrx } from '../src/verify.ts';
 import { zip } from '../src/zip.ts';
@@ -59,10 +59,6 @@ describe("GitHub's proof", () => {
   test('must be about this commit, version and code', () => {
     for (const wrong of [{ commit: 'e'.repeat(40) }, { version: '0.3.1' }, { code: 'f'.repeat(32) }]) expect(() => { checkProof(saying({ ...wanted, ...wrong }).run, 'a.crx', wanted); }).toThrow('not about 0.3.0');
     expect(() => { checkProof(saying().run, 'a.crx', wanted); }).toThrow('not about 0.3.0');
-  });
-  test('is made for the words that are checked', () => {
-    const workflow = readFileSync(new URL('../../../.github/workflows/release.yml', import.meta.url), 'utf8');
-    expect(workflow).toContain(`predicate-type: ${proofType}\n`);
   });
 });
 
