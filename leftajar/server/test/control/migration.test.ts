@@ -122,5 +122,5 @@ test('there is no way back: 0.1 refuses a changed database, and so do we one fro
   const db = new DatabaseSync(path);
   db.exec('PRAGMA user_version = 11');
   db.close();
-  expect(() => openDatabase(path)).toThrow('version 10');
+  expect(() => openDatabase(path)).toThrow('version 11');
 });

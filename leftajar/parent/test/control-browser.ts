@@ -878,10 +878,11 @@ await check('codes for a plane: a laptop that cannot use them yet says that it m
   const row = page.locator('[data-key="codes-juniper-laptop"]');
   await row.getByText('The laptop must update first').waitFor();
   assert.equal(await row.getByRole('button').count(), 0);
+  await row.scrollIntoViewIfNeeded();
   await shot(page, 'codes-too-old');
   home.codes['juniper-laptop'] = { setting: { minutes: 60, by: 'Alex', at: now }, canUse: false, onLaptop: false, used: [] };
   await page.reload();
-  await row.getByText('1 hr each, but it cannot use them yet. The laptop must update first').waitFor();
+  await row.getByText('1 h each, but it cannot use them yet. The laptop must update first').waitFor();
   assert.equal(await row.getByText('Not on the laptop yet').count(), 0);
   await row.getByRole('button', { name: 'See or change the codes' }).waitFor();
 });
