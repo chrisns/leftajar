@@ -16,7 +16,7 @@ import { checkKey, createSeal } from './seal.ts';
 import { dropEndedSignIns, identifyParent } from './sign-in.ts';
 
 const strayAgeMs = 3_600_000;
-/** At start another server may still be finishing: Kubernetes allows it 30 seconds. Its newest file may have no row yet. */
+/** At start another server may still be finishing: it is given 30 seconds. Its newest file may have no row yet. */
 const strayAgeAtStartMs = 120_000;
 
 export type Family = {

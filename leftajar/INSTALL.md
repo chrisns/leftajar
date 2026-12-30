@@ -834,15 +834,10 @@ If homework on a site you have not listed has used fun time, the child's card sa
 A few things have no button. They are done by a small program beside the server, inside Home Assistant's container. In a terminal on the computer that runs it, paste this once. It takes the container to be called `homeassistant`, and the pictures to be at `/leftajar`:
 
 ```sh
-leftajar() {
-  docker exec -i homeassistant sh -c '
-    node=$(python3 -c "import nodejs_wheel; print(nodejs_wheel.__path__[0])")/bin/node
-    export LEFTAJAR_DATA_DIR=/leftajar/data LEFTAJAR_HOUSEHOLD="$(ls /tmp/leftajar-*/household.json)"
-    exec "$node" /config/custom_components/leftajar/server/admin.mjs "$@"' sh "$@"
-}
+leftajar() { docker exec homeassistant sh /config/custom_components/leftajar/admin.sh /leftajar "$@"; }
 ```
 
-On Kubernetes put `kubectl exec -i <pod> --` in place of `docker exec -i homeassistant`. Leftajar must be running. Then:
+On Kubernetes put `kubectl exec <pod> --` in place of `docker exec homeassistant`. Leftajar must be running. Then:
 
 ```sh
 leftajar laptops                 # every laptop and its id, removed ones too

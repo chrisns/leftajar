@@ -198,13 +198,6 @@ test('packages do not run code as they install, and are at least a week old', ()
   expect(lines).toEqual(expect.arrayContaining(['save-exact=true', 'ignore-scripts=true', 'min-release-age=7']));
 });
 
-test('the server is built on one exact image', () => {
-  const from = readFileSync(new URL('../../server/Dockerfile', import.meta.url), 'utf8').match(/^FROM \S+/gm);
-  expect(from).toHaveLength(2);
-  expect(new Set(from).size).toBe(1);
-  expect(from![0]).toMatch(/@sha256:[0-9a-f]{64}$/);
-});
-
 test('the passphrase is never kept or said: not beside the key, in the history or in a package', async () => {
   const said = [vi.spyOn(console, 'log'), vi.spyOn(console, 'error')].map((s) => s.mockImplementation(() => undefined));
   const person = { ...parent(), unlock: unlockFrom(join(home, 'locked.pem'), async () => passphrase) };

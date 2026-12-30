@@ -7,7 +7,8 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "live": "node test/live.ts",
-    "try": "node scripts/try.ts"
+    "try": "node scripts/try.ts",
+    "home": "node scripts/home.ts"
   },
   "dependencies": {
     "@leftajar/contract": "0.0.0"

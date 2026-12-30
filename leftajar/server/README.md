@@ -45,9 +45,7 @@ In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs 
 
 ## What `admin.mjs` does
 
-In Home Assistant, `INSTALL.md` says how to run these: "Jobs with no page yet". There `leftajar` stands for `node admin.mjs`.
-
-`node admin.mjs` lists laptops, prints who looked at what, and removes a lost laptop when the parent page is down (**Cut off this laptop** does it there). It works while the server runs.
+Inside Home Assistant's container, `sh /config/custom_components/leftajar/admin.sh /leftajar <job>` does what is written here as `node admin.mjs <job>`. It lists laptops, prints who looked at what, and removes a lost laptop when the parent page is down (**Cut off this laptop** does it there). `INSTALL.md` has them as short commands: "Jobs with no page yet". It works while the server runs.
 
 `node admin.mjs forget <childId> <from> <to>` deletes pictures early, with their titles and addresses, for when something was pictured that should not have been. It leaves an ordinary "Not pictured" and one line in the record, saved first, that says only which child and when the command was run. It cannot be undone, and it cannot reach pictures still waiting on the laptop, so run it again when they have arrived.
 
