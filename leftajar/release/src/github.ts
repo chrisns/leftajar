@@ -24,17 +24,17 @@ export function passedOnGitHub(root: string, run = runIn(root)): boolean {
   return found.check_runs.some(({ conclusion, app }) => conclusion === 'success' && app.slug === 'github-actions');
 }
 
-export const proofType = 'https://github.com/chrisns/leftajar/blob/main/leftajar/release/KMS.md#proof';
+export const proofType = 'https://github.com/chrisns/leftajar/signed-release/v1';
 export type Made = { commit: string; version: string; code: string };
 
 /**
  * GitHub's proof of where a package came from, made with Sigstore: a key that lasts minutes, and a public log. Chrome never looks at it, so we do.
- * gh checks that this file was made by release.yml of this repository, on main. The words inside say which commit, version and code.
+ * gh checks that this file was made by release.yml of this repository, on main: the whole name must match, as gh before 2.102 took a longer one too. The words inside say which commit, version and code.
  */
 export function checkProof(run: Run, package_: string, wanted: Made, ref = 'refs/heads/main'): void {
   const repository = run(minutes, 'gh', 'repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner');
-  const proofs = JSON.parse(run(minutes, 'gh', 'attestation', 'verify', package_, '--repo', repository, '--signer-workflow', `${repository}/.github/workflows/release.yml`,
-    '--source-ref', ref, '--deny-self-hosted-runners', '--predicate-type', proofType, '--format', 'json')) as { verificationResult: { statement: { predicate: Partial<Made> } } }[];
+  const proofs = JSON.parse(run(2 * minutes, process.execPath, join(import.meta.dirname, 'reach.ts'), 'gh', 'attestation', 'verify', package_, '--repo', repository,
+    '--cert-identity', `https://github.com/${repository}/.github/workflows/release.yml@${ref}`, '--deny-self-hosted-runners', '--predicate-type', proofType, '--format', 'json')) as { verificationResult: { statement: { predicate: Partial<Made> } } }[];
   const right = proofs.some(({ verificationResult: { statement: { predicate } } }) => (['commit', 'version', 'code'] as const).every((name) => predicate[name] === wanted[name]));
   if (!right) throw new Error(`GitHub's proof for this package is not about ${wanted.version} from ${wanted.commit}`);
 }

@@ -28,8 +28,11 @@ Each package has a GitHub attestation: a Sigstore signature, made with a key tha
 
 ```
 gh attestation verify kept/leftajar-<version>.crx --repo chrisns/leftajar \
-  --predicate-type https://github.com/chrisns/leftajar/blob/main/leftajar/release/KMS.md#proof
+  --cert-identity https://github.com/chrisns/leftajar/.github/workflows/release.yml@refs/heads/main \
+  --predicate-type https://github.com/chrisns/leftajar/signed-release/v1
 ```
+
+If that hangs, the network offers IPv6 and does not carry it. Put `node src/reach.ts` in front.
 
 Laptops do not check it. Chrome looks only at the key.
 

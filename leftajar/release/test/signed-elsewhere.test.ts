@@ -48,13 +48,13 @@ describe("GitHub's proof", () => {
   const wanted = { commit: 'c'.repeat(40), version: '0.3.0', code: 'd'.repeat(32) };
   const saying = (...predicates: object[]) => {
     const calls: string[][] = [];
-    const run: Run = (_patience, ...words) => { calls.push(words); return words[1] === 'repo' ? 'made-up/repo' : JSON.stringify(predicates.map((predicate) => ({ verificationResult: { statement: { predicate } } }))); };
+    const run: Run = (_patience, ...words) => { calls.push(words); return words[0] === 'gh' ? 'made-up/repo' : JSON.stringify(predicates.map((predicate) => ({ verificationResult: { statement: { predicate } } }))); };
     return { run, calls };
   };
   test('must be from the signing workflow, on main', () => {
     const { run, calls } = saying({ ...wanted, version: '0.2.0' }, wanted);
     checkProof(run, 'a.crx', wanted);
-    expect(calls[1]!.join(' ')).toContain('attestation verify a.crx --repo made-up/repo --signer-workflow made-up/repo/.github/workflows/release.yml --source-ref refs/heads/main');
+    expect(calls[1]!.join(' ')).toContain('gh attestation verify a.crx --repo made-up/repo --cert-identity https://github.com/made-up/repo/.github/workflows/release.yml@refs/heads/main ');
   });
   test('must be about this commit, version and code', () => {
     for (const wrong of [{ commit: 'e'.repeat(40) }, { version: '0.3.1' }, { code: 'f'.repeat(32) }]) expect(() => { checkProof(saying({ ...wanted, ...wrong }).run, 'a.crx', wanted); }).toThrow('not about 0.3.0');
