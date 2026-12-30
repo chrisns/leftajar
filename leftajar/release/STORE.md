@@ -7,10 +7,11 @@ A private item, shown only to accounts in the family's own Google Workspace. Goo
 Google lets nothing but a person make a new item.
 
 1. `npm run store-package -- 0.3.0 leftajar-0.3.0.zip`
-2. In the [developer dashboard](https://chrome.google.com/webstore/devconsole), signed in with an account of that Workspace: **New item**, and the zip.
-3. Fill in the pages below. Leave the family's name, address and server out of all of it.
-4. **Distribution > Visibility: Private**, and choose "Everyone at" your organisation. **Not** public or unlisted.
-5. **Submit for review.** Keep the item ID: it is the new extension ID.
+2. The publisher is the company: on the dashboard's **Account** page, the publisher name is `cns.me Limited`. Whoever signs in needs an account in the Workspace that the laptops' accounts are in, or "Everyone at" is not offered. If the company's is another Workspace, use **Settings > Organization publishing > Generate approval link**, and approve it as an administrator of the laptops' one.
+3. In the [developer dashboard](https://chrome.google.com/webstore/devconsole), signed in with an account of that Workspace: **New item**, and the zip.
+4. Fill in the pages below. Leave the family's name, address and server out of all of it.
+5. **Distribution > Visibility: Private**, and choose "Everyone at" your organisation. **Not** public or unlisted.
+6. **Submit for review.** Keep the item ID: it is the new extension ID.
 
 ## Store listing
 
@@ -24,7 +25,7 @@ Google lets nothing but a person make a new item.
 >
 > It is made to leave out banks, sign-in and password pages, video calls and a list of help sites, and the parent is never told which page was left out. A page it does not recognise may be pictured. The camera and microphone are never used.
 >
-> It needs the family's own Leftajar server, and sends to nowhere else. The developer is a parent in the family that this listing is for, and sees its pictures as a parent.
+> It needs the family's own Leftajar server, and sends to nowhere else. The publisher, cns.me Limited, cannot see any pictures. The person who wrote it is also a parent who uses it, and sees only their own children's.
 
 **Category:** Tools. **Language:** English (UK). **Homepage:** `https://chrisns.github.io/leftajar/`
 
@@ -55,7 +56,7 @@ Google lets nothing but a person make a new item.
 
 ## Test instructions
 
-> This is a private extension for one family. The developer is a parent in it. It sends only to that family's own server, which is kept inside the home network and holds a child's pictures, so I cannot give a login to it. If you need to see the whole thing work, please ask, and I will set up a test server with a made-up family.
+> This is a private extension for one family. The publisher, cns.me Limited, cannot see its pictures. The person who wrote it is a parent in that family, and sees them only as a parent. It sends only to the family's own server, which is kept inside the home network and holds a child's pictures, so no login can be given to it. If you need to see the whole thing work, please ask, and a test server with a made-up family can be set up.
 >
 > Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.
 >

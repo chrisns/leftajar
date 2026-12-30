@@ -8,7 +8,9 @@ steps: no
 
 Leftajar is for a family. It takes a picture of the Chrome windows on a child’s Chromebook once a minute, and sends it to a server that the family runs at home. The laptop shows what it does before it starts, for a parent to read out to the child, and the child can see the pictures too.
 
-**I wrote Leftajar, and I also use it as a parent.** So I see the pictures from my own family’s laptops, on our own server, as any parent who uses it does. If another family runs Leftajar on a server of their own, nothing from it comes to me.
+**cns.me Limited publishes Leftajar, and cannot see anybody’s pictures.** Nothing is sent to the company, and it has no way in to any family’s server.
+
+The person who wrote Leftajar is also a parent who uses it. They see their own children’s pictures, on their own family’s server, as any parent who uses it does. They cannot see any other family’s.
 
 ## What it collects
 
@@ -39,7 +41,7 @@ While the server cannot be reached, pictures wait on the laptop for up to seven 
 
 ## Who sees it
 
-The parents who can sign in to the family’s server, whoever looks after that server, and the child, on the laptop. In my own family that includes me. I cannot see what is on any other family’s server.
+The parents who can sign in to the family’s server, whoever looks after that server, and the child, on the laptop. cns.me Limited is not one of them.
 
 ## Consent
 
@@ -57,4 +59,4 @@ The use of information received from Google APIs will adhere to the [Chrome Web 
 
 ## Questions
 
-Write to me at the address in the [security policy](https://github.com/chrisns/leftajar/blob/main/SECURITY.md). If this policy changes, the change is shown here, and in the [history of this page](https://github.com/chrisns/leftajar/commits/main/docs-site/pages/privacy.md).
+Write to cns.me Limited at the address in the [security policy](https://github.com/chrisns/leftajar/blob/main/SECURITY.md). If this policy changes, the change is shown here, and in the [history of this page](https://github.com/chrisns/leftajar/commits/main/docs-site/pages/privacy.md).
