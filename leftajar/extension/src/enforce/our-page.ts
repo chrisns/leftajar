@@ -8,7 +8,7 @@ import { notOpen } from './network-name.ts';
 import { judgeAt } from './judge.ts';
 import { within } from './small.ts';
 import { State } from './state.ts';
-import { asYouTube } from './address.ts';
+import { asYouTube, filmPage } from './address.ts';
 import { viewOf } from './view.ts';
 import { button, codeBox, statusLine, wordsOn } from './page/box.ts';
 
@@ -80,6 +80,8 @@ async function show(): Promise<void> {
   why.placeholder = 'Say why, if you like';
   why.setAttribute('aria-label', 'Say why, if you like');
   why.maxLength = 300;
+  const films = p('');
+  films.append(Object.assign(document.createElement('a'), { href: filmPage, textContent: 'Films on this laptop' }));
   const parts: (HTMLElement | null | false)[] = [
     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
     p(title, 'h1'),
@@ -93,7 +95,7 @@ async function show(): Promise<void> {
     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
     alone ? p('Leftajar is not answering, so nothing new can open. Homework sites still work. It is not your fault. Please tell a grown-up. If the laptop is nearly full, make room before turning it off.', 'p', 'soft') : null,
-    talkTo,
+    films, talkTo,
     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
   ];
   main.replaceChildren(...parts.filter((x) => x instanceof HTMLElement));

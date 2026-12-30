@@ -1,6 +1,6 @@
 import { builtInSites, closest, copied, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
 import { opensAt, usedNow } from '@leftajar/rules';
-import { asYouTube, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
+import { asYouTube, films, filmSite, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
 import { allOrders, type Claimed, type State } from './state.ts';
 import type { Why } from './cover-words.ts';
 import { whenAt } from './words.ts';
@@ -52,7 +52,7 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
 
   function one(url: string, pressed: boolean): Judged {
     const claim = pressed ? claimOn(url) : null;
-    const question: Question = { rules, now: at, url, orders, used, claim: claim && asked(claim) };
+    const question: Question = { rules: rules && url === films ? { ...rules, sites: [...rules.sites, filmSite] } : rules, now: at, url, orders, used, claim: claim && asked(claim) };
     const verdict = decide(question);
     return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
   }

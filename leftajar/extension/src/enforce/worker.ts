@@ -1,7 +1,7 @@
 import { Ask, Claim, clockAt, copied, describePage, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
-import { asYouTube, elsewhere, isAtHome } from './address.ts';
+import { asYouTube, isAtHome, isFilmPage, isNoAddress } from './address.ts';
 import { coolDown, useCode } from './codes.ts';
 import { deliver, forPage, notOpenPage, withHelp, unlistedToday, type Told } from './deliver.ts';
 import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
@@ -333,7 +333,7 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
   function ask({ data }: State, url: string, title: string, what: Extract<Act, { what: 'ask' }>, at: number): void {
     const base = { id: crypto.randomUUID(), at: new Date(at).toISOString(), words: what.words?.trim().slice(0, 300) || null };
-    const page = url === elsewhere ? null : reportableUrl(url); // a saved page has no address to ask for
+    const page = isNoAddress(url) ? null : reportableUrl(url); // a saved page has no address to ask for
     if (what.for === 'site' && (page === null || isHelpSite(url))) throw new Error('That page cannot be asked for.');
     const made = Ask.safeParse(what.for === 'time' ? { ...base, kind: 'time', minutes: 15 } : { ...base, kind: 'site', url: page, title });
     if (!made.success) throw new Error('That page cannot be asked for.');
@@ -385,7 +385,8 @@ export function startEnforcing(deps: Deps): Enforcer {
 
   // ---------- Listeners ----------
   chrome.runtime.onMessage.addListener((message: FromPage | FromOurs, sender, reply: (r: Reply) => void) => {
-    const ours = sender.url?.startsWith(chrome.runtime.getURL('')) ?? false;
+    const root = chrome.runtime.getURL('');
+    const ours = !!sender.url?.startsWith(root) && !isFilmPage(sender.url, root); // the films are judged like a page on the web
     if (sender.id !== chrome.runtime.id || message.kind !== (ours ? 'leftajar-ours' : 'leftajar-page')) return false; // for ../worker.ts, or nobody
     const answer = message.kind === 'leftajar-ours' ? fromOurs(message) : fromPage(message, sender);
     answer.then((value) => { reply({ ok: true, value }); }, (error: unknown) => { reply({ ok: false, message: plain(error) }); });

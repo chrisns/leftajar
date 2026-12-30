@@ -1,5 +1,5 @@
 import { isHelpSite, readAddress } from '@leftajar/contract';
-import { madeElsewhere } from './address.ts';
+import { films, madeElsewhere } from './address.ts';
 import type { Judge, Judged } from './judge.ts';
 import { within } from './small.ts';
 import { onShow, type Placed } from '../windows.ts';
@@ -75,7 +75,8 @@ async function inside(tab: chrome.tabs.Tab, judge: Judge, front: chrome.tabs.Tab
   const worth = !discarded && !isHelpSite(url) && (readAddress(url).kind === 'web' || isBlank(shown) || elsewhere !== null) && (inFront || audible || verdict.deadline !== null || verdict.uses !== null);
   // Searching a whole page is slow on a big one. It only finds a moving video, which only matters on a page in front with nobody
   // touching the laptop, and not when it can be heard anyway.
-  const frames = worth ? await inFrames(id, lookInside, idle && inFront && !audible) : null;
+  // Chrome lets nobody put a script in our own page, so the films are asked.
+  const frames = !worth ? null : url === films ? await askFilm(id) : await inFrames(id, lookInside, idle && inFront && !audible);
   const main = frames?.find((f) => f.frameId === 0)?.result;
   return {
     id, windowId: tab.windowId, title: tab.title ?? '', shown, url, inFront, hidden: main?.hidden ?? false, discarded,
@@ -126,6 +127,11 @@ export function whoOpenedThis(): string {
   return self.origin + '/'; // a blank page keeps the origin of whoever opened it
 }
 
+export type InPage = ReturnType<typeof lookInside>;
+async function askFilm(tabId: number): Promise<{ frameId: number; result: InPage }[] | null> {
+  const result = await within(chrome.tabs.sendMessage<{ kind: 'leftajar-film' }, InPage | undefined>(tabId, { kind: 'leftajar-film' }, { frameId: 0 }), patienceMs);
+  return result ? [{ frameId: 0, result }] : null;
+}
 /** Runs inside the page, in each frame, on its own. "Playing" means what it does in ../page.ts. */
 /** deep: look for a video in every part of the page with its own root. */
 function lookInside(deep: boolean): { hidden: boolean; playing: boolean; floating: boolean; boxed: boolean; touched: boolean } {
