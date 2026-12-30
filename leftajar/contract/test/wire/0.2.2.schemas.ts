@@ -697,7 +697,7 @@ var ChildControl = z15.object({
     deviceId: Id,
     /** false for 0.1. Say so: it takes pictures and does nothing else. */
     canObey: z15.boolean(),
-    /** What it said last. 0 is none. */
+    /** What it said last. 0 is none. Refused is also why home holds the newest back from it: see new-limits.ts. */
     rulesVersion: Count,
     rulesRefused: ShortText.nullable(),
     lastCheckIn: Instant.nullable(),
@@ -708,6 +708,7 @@ var ChildControl = z15.object({
 
 // src/routes.ts
 var Nothing = z16.object({});
+var knows = z16.array(ShortText).max(200).optional();
 var route = (caller, input, output) => ({ caller, input, output });
 var PressInput = z16.discriminatedUnion("kind", [
   z16.object({ kind: z16.literal("give"), minutes: z16.number().int().min(1).max(240) }),
@@ -731,11 +732,12 @@ var added = {
       rulesRefused: ShortText.nullable(),
       done: z16.array(OrderAnswer).max(200),
       /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
-      codes: Count.optional()
+      codes: Count.optional(),
+      knows
     }),
     z16.object({
       serverTime: Instant,
-      /** The newest there is, 0 for none. If it is higher than the laptop's, call myRules. */
+      /** The newest there is for this laptop, 0 for none. If it is higher than the laptop's, call myRules. */
       rulesVersion: Count,
       /** All that still matter, never only the new ones. */
       orders: z16.array(Order),
@@ -749,8 +751,8 @@ var added = {
       codes: CodeSetting.optional().catch(void 0)
     })
   ),
-  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
-  myRules: route("laptop", Nothing, z16.object({ rules: z16.array(Rules).max(2) })),
+  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any that it knows how to keep. */
+  myRules: route("laptop", z16.object({ knows }), z16.object({ rules: z16.array(Rules).max(2) })),
   /**
    * The reply has every day these fall on, and already counts them. Save it and drop them in one step, or a minute is counted
    * twice or not at all. No limit on days: after a fortnight away there are many, and a refusal would block the queue for ever.

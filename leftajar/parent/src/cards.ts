@@ -44,7 +44,7 @@ export function drawTime(child: ShownChild, at: string, timeZone: string, sender
     ${unlisted > 0 && html`<p>${minutesOf(unlisted)} of today's fun went on sites on no list. The day below shows which. Was it homework? Give it back there.</p>`}
     ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
-    ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
+    ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. ${l.rulesVersion > 0 ? 'It keeps the old ones.' : 'It has none, so it counts and shuts nothing.'}</p>`)}
     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
     ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
     <div class="buttons">${giveButton(childId, name, control, at, sender)}

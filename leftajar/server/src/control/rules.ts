@@ -1,5 +1,5 @@
 import {
-  addDays, ApiError, builtInSites, closest, firstToKnowUnlisted, isNewer, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
+  addDays, ApiError, builtInSites, closest, firstToKnowUnlisted, isNewer, newLimits, notKnown, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
 } from '@leftajar/contract';
 import { close, dayNow, isSame, open, parent, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
@@ -23,12 +23,33 @@ const rowOn = (core: ControlCore, childId: string, day: string): Row | undefined
 /** Does not open them, so rules that cannot be read never stop an order. 0 for none. */
 export const newestVersion = (core: ControlCore, childId: string): number => newestRow(core, childId)?.version ?? 0;
 /**
+ * What one laptop may be sent of these rows, newest first: null if it knows none of them. See new-limits.ts in the contract. Opened only for a
+ * laptop that is behind, and one that cannot be opened counts as known, so that no fault in stored rules stops an order.
+ */
+export type Reader = { knows?: readonly string[] | undefined };
+const missing = (core: ControlCore, row: Row, { knows }: Reader): string[] => {
+  if (newLimits.every((l) => knows?.includes(l.id))) return [];
+  try { return notKnown(draftOf(core, row), knows).map((l) => l.words); } catch { return []; }
+};
+function newestFor(core: ControlCore, childId: string, day: string | null, reader: Reader | null): Row | undefined {
+  const newest = day === null ? newestRow(core, childId) : rowOn(core, childId, day);
+  if (!newest || !reader || missing(core, newest, reader).length === 0) return newest;
+  return all<Row>(core.db, 'SELECT * FROM rules WHERE child_id = ? AND version < ? AND starts_on <= ? ORDER BY version DESC', childId, newest.version, day ?? '9999-12-31')
+    .find((row) => missing(core, row, reader).length === 0);
+}
+/** Why a laptop is not sent the newest, for its parents, or null if it is. */
+export function heldBack(core: ControlCore, childId: string, reader: Reader): string | null {
+  const newest = newestRow(core, childId);
+  const words = newest ? missing(core, newest, reader) : [];
+  return words.length > 0 ? `it must update first, to know about ${words.join(' and ')}`.slice(0, 300) : null;
+}
+/**
  * The number to tell a laptop that holds `held`. It fetches only what is higher. If it holds more than our newest, this server
  * was put back from an old copy: then any higher number makes it fetch, and it goes on with ours. Nothing is renumbered, so a faulty
  * laptop cannot use the numbers up. The next save is held + 1, and must not be the number of rules it has just refused.
  */
-export function versionToTell(core: ControlCore, childId: string, held: number): number {
-  const newest = newestVersion(core, childId);
+export function versionToTell(core: ControlCore, childId: string, held: number, reader: Reader): number {
+  const newest = newestFor(core, childId, null, reader)?.version ?? 0;
   return newest > 0 && held > newest && held < highestBelieved ? held + newest + 1 : newest;
 }
 /** null: none had started by then, and then nothing is timed or stopped. */
@@ -36,9 +57,9 @@ export function rulesOn(core: ControlCore, childId: string, day: string): Rules 
   const row = rowOn(core, childId, day);
   return row ? readRow(core, row) : null;
 }
-/** What a laptop should hold: today's, and the newest if that starts later. */
-export function rulesToHold(core: ControlCore, childId: string): Rules[] {
-  const rows = [rowOn(core, childId, dayNow(core)), newestRow(core, childId)].filter((r) => r !== undefined);
+/** What a laptop should hold: today's, and the newest if that starts later. For a parent (no reader), whatever any laptop knows. */
+export function rulesToHold(core: ControlCore, childId: string, reader: Reader | null = null): Rules[] {
+  const rows = [newestFor(core, childId, dayNow(core), reader), newestFor(core, childId, null, reader)].filter((r) => r !== undefined);
   return rows.filter((r, i) => rows.findIndex((other) => other.version === r.version) === i).map((r) => readRow(core, r));
 }
 
