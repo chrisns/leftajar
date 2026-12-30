@@ -1,11 +1,14 @@
 """Who is asking? Home Assistant cannot keep one login from an entity that another may see, so everything that matters asks here."""
 
+from collections import deque
+
 from aiohttp import web
 
 from homeassistant.components import websocket_api
 from homeassistant.components.http import KEY_HASS_USER
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import Context
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
+from homeassistant.const import ATTR_DOMAIN, ATTR_SERVICE, EVENT_CALL_SERVICE
+from homeassistant.core import Context, Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.http import current_request
 
@@ -13,6 +16,9 @@ from .const import CONF_LOGINS, DOMAIN
 
 # What the child sees beside something that an automation did.
 NOBODY = "Home Assistant"
+
+# Automations that somebody who is no parent ran by hand, by the context they were called with. The newest ones only.
+_by_hand: deque[str] = deque(maxlen=10_000)
 
 
 def parent_for(entry: ConfigEntry, user_id: str | None) -> str | None:
@@ -22,9 +28,30 @@ def parent_for(entry: ConfigEntry, user_id: str | None) -> str | None:
     return name if name in entry.runtime_data.parents else None
 
 
+@callback
+def watch_for_runs_by_hand(hass: HomeAssistant) -> None:
+    """Any login may run any automation by hand, with its trigger and its conditions left out, and the run itself no longer says whose it was."""
+
+    @callback
+    def look(event: Event) -> None:
+        if (event.data[ATTR_DOMAIN], event.data[ATTR_SERVICE]) != ("automation", "trigger"):
+            return
+        user, before = event.context.user_id, event.context.parent_id
+        if user is None:
+            # One automation that runs another.
+            refused = before in _by_hand
+        else:
+            entry = next(iter(hass.config_entries.async_entries(DOMAIN)), None)
+            refused = entry is None or entry.state is not ConfigEntryState.LOADED or parent_for(entry, user) is None
+        if refused:
+            _by_hand.append(event.context.id)
+
+    hass.bus.async_listen(EVENT_CALL_SERVICE, look)
+
+
 def parent_acting(entry: ConfigEntry, context: Context | None) -> str:
-    """For a button, switch or action. No login means an automation, which only an administrator can write."""
-    if context is None or context.user_id is None:
+    """For a button, switch or action. No login means an automation, which only an administrator can write. It must have started by itself."""
+    if context is None or (context.user_id is None and context.parent_id not in _by_hand):
         return NOBODY
     if name := parent_for(entry, context.user_id):
         return name
