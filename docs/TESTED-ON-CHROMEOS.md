@@ -168,3 +168,13 @@ Found, to be mended in 0.2.4:
 
 - Our own pages opening again after an update. The version before 0.2.3 does not note them, so only the next update can show it.
 - A restart, a PIN, the lid, a real call, a second parent, and paper out of a printer.
+
+# Leftajar 0.2.4 on a real Chromebook, 30 December 2026
+
+| Check | Result | Seen |
+|---|---|---|
+| Self-update from 0.2.3 | Pass | In by itself about three minutes after it was offered |
+| Our own pages through an update | Pass | "My pictures" and a "This site is closed" page were open before it, and open and working after it |
+| The child's list, and the time left | Pass | The same as before the update |
+
+The three faults found in 0.2.3 are mended. The lost digit and the stopped code's end were checked in Chromium, and the news of a stop by a test. None was seen again on the Chromebook, because nobody tried to repeat them there.
