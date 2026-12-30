@@ -1,6 +1,6 @@
 # Leftajar
 
-Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, on its own server at home. From 0.2 it also counts fun time and shuts fun when it is used up. Homework is never limited unless a parent sets a time, and help sites never are. Until a parent saves limits, nothing is counted or shut.
+Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, inside its own Home Assistant. From 0.2 it also counts fun time and shuts fun when it is used up. Homework is never limited unless a parent sets a time, and help sites never are. Until a parent saves limits, nothing is counted or shut.
 
 ## The parts
 
@@ -13,7 +13,7 @@ Pictures a child's Chromebook once a minute, so a parent can see what it is used
 | `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
 | `release/` | Builds and signs a new version of the extension |
 | `proof/` | Runs all of it together |
-| `home-assistant/` | The same server inside Home Assistant instead, with its times, controls and pictures as Home Assistant's own |
+| `home-assistant/` | Runs the server inside Home Assistant, with its times, controls and pictures as Home Assistant's own |
 
 To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../docs/FIRST-CHROMEBOOK.md`.
 
@@ -111,7 +111,7 @@ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port 
 
 ## Not settled
 
-- Parents and children live in the household file, which has no page.
+- Parents and children live in the household, which is changed as JSON in Home Assistant.
 - The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
 - "Not looked at yet" on a strip goes once any parent opens a picture in it. Home keeps only which pictures have been opened, never by whom or when, and deletes that with the picture. The child's own notes carry it too, as they carry all that the parents' do.
 - The lists in `contract/src/private.ts` need a parent to open and check each site.
