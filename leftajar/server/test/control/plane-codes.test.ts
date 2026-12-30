@@ -1,6 +1,8 @@
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { expect, test } from 'vitest';
 import { all, openDatabase } from '../../src/db.ts';
+import { sixthStep } from '../../src/control/tables.ts';
 import { at, checking, day, failsAs, minute, ready } from './helpers.ts';
 
 const what = (from: string, to: string, minutes = 60) => ({ kind: 'code' as const, from, to, gives: [{ day: '2026-12-08', minutes }] });
@@ -19,6 +21,26 @@ test('a secret is made once, given to its own laptop only, and never said again'
   expect(JSON.stringify(await control())).not.toContain(secret);
   const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
   for (const table of ['code_secrets', 'record']) expect(all(db, `SELECT * FROM ${table}`).map((row) => Object.values(row as object).map((v) => (v instanceof Uint8Array ? Buffer.from(v).toString('latin1') : String(v))).join()).join()).not.toContain(secret);
+  db.close();
+});
+test('a parent is told that a laptop from before codes must update first, also after an undo', async () => {
+  const { alex, blue, control } = await ready();
+  const canUse = async (): Promise<unknown> => (await control()).laptops[0]!.codes!.canUse;
+  expect(await canUse()).toBe(false); // never heard
+  await blue.call('checkIn', checking());
+  expect(await canUse()).toBe(false);
+  await blue.call('checkIn', checking({ codes: 0 }));
+  expect(await canUse()).toBe(true);
+  await alex.call('setCodes', { deviceId: blue.deviceId, change: { what: 'make', minutes: 60 } });
+  await blue.call('checkIn', checking()); // older code, sent out again
+  expect(await canUse()).toBe(false);
+});
+test('a laptop that already held codes when home was updated is still known to use them', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec(`CREATE TABLE check_ins (laptop_id TEXT); CREATE TABLE code_secrets (laptop_id TEXT, held INTEGER);
+    INSERT INTO check_ins VALUES ('has them'), ('never got them'), ('none'); INSERT INTO code_secrets VALUES ('has them', 5), ('never got them', 0);`);
+  db.exec(sixthStep);
+  expect(db.prepare('SELECT laptop_id FROM check_ins WHERE knows_codes = 1').all().map((r) => r['laptop_id'])).toEqual(['has them']);
   db.close();
 });
 test('it can be replaced, given other minutes, and stopped', async () => {

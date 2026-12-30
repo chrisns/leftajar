@@ -765,7 +765,7 @@ Then check that a private window cannot be opened, and that **End process** is g
 1. On your page, under **Limits and sites**, press **Set up codes** for that laptop. Choose how much fun one code gives. It is 1 hour unless you change it.
 2. Copy the key. In 1Password, edit or make an item, add a **one-time password**, and paste it in. Share the item with the other parent. The key is shown only this once.
 3. Type the code that 1Password shows into the page, to check it.
-4. Leave the laptop on until your page no longer says "Not on the laptop yet". Then use up one code on the laptop, to see it work.
+4. Leave the laptop on until your page no longer says "Not on the laptop yet". If it says that the laptop must update first, leave it on at home: it updates by itself. Then use up one code on the laptop, to see it work.
 
 On the plane, the child opens a page that is shut, or presses the Leftajar button. There is a box for a code there. Read them the six numbers. Fun opens at once, for the time you chose, even after bedtime or **Stop fun**, and the laptop says how much it gave. Each code works once. A second one adds the same again. A code never opens a site you have closed. Once home, your page lists the codes that were used.
 

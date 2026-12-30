@@ -60,7 +60,8 @@ const card = (page: Page, child: string) => page.getByRole('region', { name: chi
 const changed = (page: Page) => page.getByRole('region', { name: 'Changed today' });
 const sheet = (page: Page) => page.locator('dialog.sheet');
 const said = (home: Pretend, name: string): Record<string, unknown>[] => home.said.filter((s) => s.name === name).map((s) => s.input);
-const gone = (page: Page): Promise<void> => sheet(page).waitFor({ state: 'hidden' });
+/** Shut, and wiped. The wiping comes a moment after the shutting, and until then its words can still be found. */
+const gone = (page: Page): Promise<unknown> => page.waitForFunction(() => { const it = document.querySelector<HTMLDialogElement>('dialog.sheet'); return !it?.open && !it?.textContent; });
 /** The page's own minute, without waiting for one. */
 const aMinuteLater = (page: Page): Promise<unknown> => page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }).then(() => page.waitForTimeout(400));
 const loaded = (page: Page): Promise<unknown> => page.waitForFunction(() => {
@@ -582,8 +583,7 @@ await check('too late for today: the button names both days, and a lost correcti
   await gone(page);
   assert.equal(home.kids['juniper']!.answers.length, 1);
   assert.deepEqual(home.kids['juniper']!.corrections.map((c) => [c.day, c.minutes]), [['2026-12-23', tomorrow]]);
-  // Not the whole page: a sheet that has shut keeps its last words, hidden, and may hold this line too.
-  await page.getByRole('region', { name: 'Juniper', exact: true }).getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
+  await page.getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
 });
 await check('say the marked part was school: free minutes top up, and no computer says what it was', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
@@ -962,6 +962,18 @@ await check('codes for a plane: made once, checked, and never shown again; then 
   await sheet(page).getByText('No code will work').waitFor();
   await sheet(page).getByRole('button', { name: 'Stop codes' }).last().click();
   await row.getByText('stopped, but the laptop has not heard yet').waitFor();
+});
+await check('codes for a plane: a laptop that cannot use them yet says that it must update first', { before: (h) => { h.codes = { 'juniper-laptop': { setting: null, canUse: false, onLaptop: true, used: [] } }; } }, async (page, home) => {
+  const row = page.locator('[data-key="codes-juniper-laptop"]');
+  await row.getByText('The laptop must update first').waitFor();
+  assert.equal(await row.getByRole('button').count(), 0);
+  await row.scrollIntoViewIfNeeded();
+  await shot(page, 'codes-too-old');
+  home.codes['juniper-laptop'] = { setting: { minutes: 60, by: 'Alex', at: now }, canUse: false, onLaptop: false, used: [] };
+  await page.reload();
+  await row.getByText('1 h each, but it cannot use them yet. The laptop must update first').waitFor();
+  assert.equal(await row.getByText('Not on the laptop yet').count(), 0);
+  await row.getByRole('button', { name: 'See or change the codes' }).waitFor();
 });
 await check('the child types a code on their own page', { child: true, size: desktop, before: (h) => { h.codes = { 'juniper-laptop': { setting: { minutes: 60, by: 'Alex', at: now }, onLaptop: true, used: [] } }; } }, async (page) => {
   await page.getByRole('button', { name: 'Use a code' }).click();
