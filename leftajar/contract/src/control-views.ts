@@ -2,6 +2,7 @@ import * as z from 'zod';
 import { Ask, AskAnswer } from './asks.ts';
 import { Answer, Claim, Correction } from './claims.ts';
 import { Arrival, Order } from './orders.ts';
+import { CodeView } from './plane-codes.ts';
 import { Counted, Used } from './pot.ts';
 import { Rules } from './rules.ts';
 import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
@@ -55,6 +56,8 @@ export const ChildControl = z.object({
     canObey: z.boolean(),
     /** What it said last. 0 is none. */
     rulesVersion: Count, rulesRefused: ShortText.nullable(), lastCheckIn: Instant.nullable(),
+    /** One-time codes for when it is away. Not there from a server that has none. */
+    codes: CodeView.optional(),
   })),
 });
 export type ChildControl = z.infer<typeof ChildControl>;

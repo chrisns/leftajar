@@ -1,6 +1,6 @@
-import { clockAt, localDate, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
+import { clockAt, givenBy, localDate, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
-import type { Data } from './state.ts';
+import { allOrders, type Data } from './state.ts';
 
 /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
 export const minutes = (seconds: number): string => hoursAnd(Math.ceil(seconds / 60));
@@ -44,11 +44,14 @@ export function whenAt(instant: string, now: string, timeZone: string): string {
   const clock = clockAt(instant, timeZone);
   return days === 0 ? clock : days === 1 ? clock + ' tomorrow' : clock + ' on ' + new Date(then).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 }
+/** Said when a code is taken, and to the child's other laptops when they hear. */
+export const codeGave = (what: CodeOrder, now: string, timeZone: string): string => `The code gave you ${hoursAnd(givenBy(what))} of fun. It is open until ${whenAt(what.to, now, timeZone)} at home.`;
 /** A parent's order, told to the child. */
 export function news({ by, what }: Order, now: string, timeZone: string): string {
   const until = (to: string): string => whenAt(to, now, timeZone);
   switch (what.kind) {
     case 'give': return `${by} gave you ${what.minutes} more minutes of fun.`;
+    case 'code': return codeGave(what, now, timeZone);
     case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}. Save before then.` : `${by} has stopped fun until ${until(what.to)}.`;
     case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
     case 'open-site': return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.`;
@@ -56,10 +59,11 @@ export function news({ by, what }: Order, now: string, timeZone: string): string
   }
 }
 /** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
-const overHomework: Record<Order['what']['kind'], boolean> = { give: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
+const overHomework: Record<Order['what']['kind'], boolean> = { give: true, code: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
 export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
 /** What has not been said yet, in words that are true now, because it may have waited. */
-export function freshNews({ news: all, orders }: Pick<Data, 'news' | 'orders'>, now: number, timeZone: string): Fresh[] {
+export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' | 'given'>, now: number, timeZone: string): Fresh[] {
+  const orders = allOrders(held);
   return all.filter((n) => !n.said).flatMap(({ id, text }): Fresh[] => {
     const order = orders.find((o) => 'order-' + o.id === id);
     if (!order) return [{ id, text, overHomework: id.startsWith('ask-'), stop: false }];

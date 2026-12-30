@@ -50,7 +50,9 @@ export function funNow({ day, rules: held, orders, used }: Held, at: string): Fu
   const normally = momentOf(day, laptopCloses !== null && !slip && laptopCloses < plan.funCloses ? laptopCloses : plan.funCloses, rules.timeZone);
   // The newest that has begun today takes the place of those before it, even if it ends sooner.
   const longer = newest(orders, 'fun-until', (o) => Date.parse(o.what.from) <= Date.parse(at) && playDay(o.what.from, rules.timeZone) === day);
-  const shuts = longer && Date.parse(longer.what.to) > Date.parse(normally) ? longer.what.to : normally;
+  // A code from a grown-up goes over the hours while it runs.
+  const code = ofKind(orders, 'code').filter((o) => within(o.what, at)).map((o) => o.what.to);
+  const shuts = [normally, ...(longer ? [longer.what.to] : []), ...code].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
   const stops = ofKind(orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > Date.parse(at));
   const running = stops.filter((o) => within(o.what, at)).sort((a, b) => Date.parse(b.what.to) - Date.parse(a.what.to))[0];
   const coming = stops.sort((a, b) => Date.parse(a.what.from) - Date.parse(b.what.from))[0];

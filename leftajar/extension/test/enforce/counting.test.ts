@@ -450,3 +450,11 @@ test('fun has gone and free minutes are left: the warning does not call them fun
   expect(said(tab)).toContain('About 3 min until this page closes. Save now.');
   expect(said(tab).join()).not.toContain('of fun left');
 });
+test('a call takes from nothing, so no warning over it says that fun is running out', async () => {
+  const laptop = new Laptop({ rules: [{ ...juniper, trustMinutes: 2, unlistedAfter: 'uses-fun' }], used: leaving(4) });
+  const call = laptop.chrome.open('https://meet.google.com/abc-defg-hij');
+  await laptop.boot();
+  await laptop.pass(8 * 60);
+  expect([said(call), told(call)?.cover]).toEqual([[], null]);
+  expect(told(call)?.strip).toMatchObject({ counts: 'nothing', time: 'Not using fun time (4 min left)' });
+});

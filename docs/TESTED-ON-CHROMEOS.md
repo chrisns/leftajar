@@ -55,3 +55,29 @@ The two updates that went in with hands off would take up to an hour with a chil
 - Hours for calls. Only the choice of service was tried.
 - Pressing "I still need this page", and watching free minutes turn into fun time. Both pass in the browser checks on a Mac.
 - A full-screen game, and typed work under the bedtime cover.
+
+# One-time codes on ChromeOS, 30 December 2026
+
+**Every check run passed.** The same virtual machine and Chrome 160, a throwaway key and a throwaway secret, a pretend child and stand-in pages. Version 0.2.8 of the test line, updated from 0.2.7 with a database from before codes. The codes were worked out on another computer by Node's own `crypto`. **Not a real Chromebook, and not 1Password itself.** Times are UK.
+
+| Check | Result | Seen |
+|---|---|---|
+| The secret arrives | Pass | Home said it was on the laptop at the next check-in |
+| A code with the network cable out | Pass | 00:27, long after fun had closed. The saved game came back by itself, with "The code gave you 1 hr of fun. It is open until 01:27 at home" |
+| A code from half an hour before | Pass | Refused |
+| The used code, with the clock put back to when it was new | Pass | "That code has been used" |
+| The next code | Pass | A second hour, on the end of the first |
+| The first code, after a second had been used and the clock had gone a day forward and back within seconds | Pass | Refused, as it is after any newer code. Leftajar may not have looked while the clock was wrong, so this proves little about clocks. The tests on a Mac do that |
+| Restart, with home still away | Pass | The time left was remembered, the game opened, and the first code was still refused |
+| Three wrong codes | Pass | "Too many wrong codes. You can try again in 1 min" |
+| Home comes back | Pass | Both codes were told once, with their times |
+| The parent takes both back | Pass | Accepted by home. The page was not looked at afterwards |
+| A web game that keeps itself on the laptop | Pass | Opened with no network |
+| A film opened from Files, with fun closed | **Not stopped** | Chrome's Gallery opened over everything. Leftajar cannot cover it. The test image has an empty Gallery, so whether the film plays was not seen |
+
+## Not run
+
+- A real Chromebook, 1Password on a phone, a real plane, and the lid shut for hours.
+- Another time zone. It passes in the tests on a Mac.
+- The settings from step 4 of INSTALL.md. Only the few that the test machine needs were on.
+- YouTube downloads, Google Docs with no network, and a plane's own Wi-Fi.
