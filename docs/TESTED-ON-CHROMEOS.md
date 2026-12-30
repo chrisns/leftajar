@@ -225,3 +225,29 @@ Found on the way: with Gallery turned off, the space bar in Files still plays a 
 ## Not run
 
 - A real film, Dolby sound, and the lid. Subtitles and a real Chromebook came later: see below.
+
+# VLC's engine behind its wall, on the ChromeOS test machine, 30 December 2026
+
+**An `.avi` and films with Dolby sound play with no internet, shut at bedtime, and open with a code.** ChromiumOS 160 in a virtual machine, a made-up child, and test pictures of 10 minutes with a tone. It is not a real Chromebook. The version was made for this trial, from the commit "The package check holds VLC's wall and files to what was agreed", before that was put on top of 0.2.6. "No internet" is the machine's network link cut, from 11:25:23 to the end of the last row but one.
+
+**The engine is the ready-made one**, from the npm package `libvlc-wasm` 0.2.1. It was not built here from VLC's own source. Its scripts were only put together differently, so that they start behind the wall.
+
+| Check | Result | Seen |
+|---|---|---|
+| An `.avi` (MPEG-4, MP3), an `.mkv` (H.264, Dolby Digital) and an `.mp4` (H.264, Dolby Digital Plus), opened from Files | Pass | Each played, with the sound sign on its tab. ChromeOS asked once for each |
+| All three at once | Pass | They went on playing in three tabs |
+| Kept in Leftajar | Pass | The `.avi` and the `.mkv` were kept. The `.mp4` was not tried |
+| The 3-minute warning over a full-screen film | Pass | Shown at 11:30:02 |
+| Bedtime at 11:33, all three playing, one full screen | Pass | Playing at 11:32:55. At 11:33:03 out of full screen and covered, and the tabs muted |
+| Keys under the cover | Pass | Space and K start nothing |
+| A code at 11:33 | Pass | Open until 12:33. The film was back at 5 min 17 s, where bedtime stopped it, and waited for a press |
+| A kept film after that | Pass | The `.avi` went on from where bedtime stopped it |
+| The internet back | Pass | Home was told of the code |
+
+After bedtime the crossed-out sound mark stayed, very faint, on the front tab until the page was next drawn. The page VLC is in was gone, and Leftajar had muted the tab.
+
+In Chromium on a Mac, not here: with that page stuck for good while it plays, "Stop fun" still covers the film and takes the page away, and the tab was silent 3 seconds later. `films-browser.ts --part hung` checks it.
+
+## Not run
+
+- A real Chromebook, a real film, DTS sound, subtitles in VLC on ChromeOS, the lid, and heat over a whole film.
