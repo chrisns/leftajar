@@ -3,14 +3,29 @@
  * How version 0.2.1 of the extension reads each reply. NEVER EDIT THIS AFTER 0.2.1 HAS BEEN RELEASED, and never import it
  * outside the tests. It is the contract bundled as it stood, and imports nothing of ours, so that a change in contract/src cannot change it too.
  */
-// src/api.ts
-import * as z18 from "zod";
-
-// src/calls.ts
-import * as z3 from "zod";
-
-// src/address.ts
+// contract/src/primitives.ts
 import * as z from "zod";
+z.config({ jitless: true });
+var Id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
+var Instant = z.iso.datetime();
+var LocalDate = z.iso.date();
+var ShortText = z.string().trim().min(1).max(300);
+var Count = z.number().int().min(0);
+
+// contract/src/version.ts
+import * as z2 from "zod";
+var Version = z2.string().regex(/^(0|[1-9]\d{0,4})(\.(0|[1-9]\d{0,4})){0,3}$/, "Use a version such as 0.1.0").refine((v) => v.split(".").every((part) => Number(part) <= 65535), "No part may be over 65535").refine((v) => v.split(".").some((part) => part !== "0"), "Chrome refuses a version of all zeros");
+var Release = z2.object({
+  extensionId: z2.string().regex(/^[a-p]{32}$/),
+  version: Version,
+  /** A name in the same directory, never a path. */
+  file: z2.string().regex(/^leftajar-[0-9.]+\.crx$/),
+  sha256: z2.string().regex(/^[0-9a-f]{64}$/),
+  minimumChrome: Version
+});
+
+// contract/src/address.ts
+import * as z3 from "zod";
 var systemSchemes = ["about:", "chrome:", "chrome-extension:", "chrome-untrusted:", "devtools:", "file:"];
 function readAddress(url) {
   let parsed;
@@ -35,22 +50,14 @@ function reportableUrl(url) {
   return origin + pathname;
 }
 var maySend = (url) => url.length <= longest && /^https?:\/\/[^/?#@]+(\/[^?#]*)?$/i.test(url) && readAddress(url).kind === "web";
-var Page = z.object({
-  url: z.string().refine(maySend, "Send the output of reportableUrl(): no query, fragment or credentials"),
-  title: z.string().max(300)
+var Page = z3.object({
+  url: z3.string().refine(maySend, "Send the output of reportableUrl(): no query, fragment or credentials"),
+  title: z3.string().max(300)
 });
 
-// src/primitives.ts
-import * as z2 from "zod";
-z2.config({ jitless: true });
-var Id = z2.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
-var Instant = z2.iso.datetime();
-var LocalDate = z2.iso.date();
-var ShortText = z2.string().trim().min(1).max(300);
-var Count = z2.number().int().min(0);
-
-// src/calls.ts
-var CallKind = z3.enum(["meet", "teams", "zoom", "other"]);
+// contract/src/calls.ts
+import * as z4 from "zod";
+var CallKind = z4.enum(["meet", "teams", "zoom", "other"]);
 var callKinds = CallKind.options;
 var services = [
   { id: "meet", name: "Google Meet", kind: "meet", sites: ["meet.google.com"], always: true, joins: /^\/([a-z]{3}-[a-z]{4}-[a-z]{3}|lookup\/[^/]+|new)\/?$/i },
@@ -68,32 +75,86 @@ var services = [
   { id: "slack", name: "Slack", kind: "other", sites: ["app.slack.com"], always: false }
 ];
 var callSites = services.filter((s) => s.always).flatMap((s) => s.sites);
-var CallSeen = z3.object({ id: Id, service: Id, from: Instant, to: Instant }).refine((c) => Date.parse(c.from) <= Date.parse(c.to), "A call cannot end before it starts");
-var Tell = z3.object({ id: Id, at: Instant });
-var seen = z3.object({ by: ShortText, at: Instant }).nullable();
-var CallView = z3.object({ callId: Id, service: ShortText, from: Instant, to: Instant, seen });
-var TellView = z3.object({ tellId: Id, at: Instant, seen });
-var ClockTime = z3.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use a time such as 16:30");
-var CallHours = z3.union([z3.literal("any"), z3.literal("none"), z3.object({ from: ClockTime, to: ClockTime }).refine((h) => h.from < h.to, "It must end after it starts")]);
-var CallRules = z3.object({ allowed: z3.array(CallKind).max(callKinds.length), weekdays: CallHours, weekend: CallHours });
+var CallSeen = z4.object({ id: Id, service: Id, from: Instant, to: Instant }).refine((c) => Date.parse(c.from) <= Date.parse(c.to), "A call cannot end before it starts");
+var Tell = z4.object({ id: Id, at: Instant });
+var seen = z4.object({ by: ShortText, at: Instant }).nullable();
+var CallView = z4.object({ callId: Id, service: ShortText, from: Instant, to: Instant, seen });
+var TellView = z4.object({ tellId: Id, at: Instant, seen });
+var ClockTime = z4.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use a time such as 16:30");
+var CallHours = z4.union([z4.literal("any"), z4.literal("none"), z4.object({ from: ClockTime, to: ClockTime }).refine((h) => h.from < h.to, "It must end after it starts")]);
+var CallRules = z4.object({ allowed: z4.array(CallKind).max(callKinds.length), weekdays: CallHours, weekend: CallHours });
 var goodbyeMs = 10 * 6e4;
 
-// src/laptop.ts
+// contract/src/help-sites.ts
+var helpSites = [
+  "beateatingdisorders.org.uk",
+  "ceop.police.uk",
+  "ceopeducation.co.uk",
+  "childbereavementuk.org",
+  "childline.org.uk",
+  "childrenscommissioner.gov.uk",
+  "coramkidscape.org.uk",
+  "giveusashout.org",
+  "hopeagain.org.uk",
+  "kooth.com",
+  "nacoa.org.uk",
+  "nationalbullyinghelpline.co.uk",
+  "nspcc.org.uk",
+  "refuge.org.uk",
+  "samaritans.org",
+  "themix.org.uk",
+  "winstonswish.org",
+  "youngminds.org.uk",
+  "iwf.org.uk",
+  // Report Remove, where Childline hands a child on
+  "nationaldahelpline.org.uk",
+  // Refuge's chat
+  "safecall.org.uk",
+  // was Runaway Helpline
+  "solunaapp.com",
+  // Kooth's new name and address, September 2026
+  "talkgrief.org",
+  // Child Bereavement UK, ages 13 to 25
+  // Not help sites, but where a help site sends a child. Exact hosts only. Never show these names to a child.
+  "childbereavementuk.tfaforms.net",
+  // Child Bereavement UK's message form
+  "secure.callhandling.co.uk",
+  // Beat's chat window
+  "validate.perfdrive.com"
+  // the robot check in front of CEOP
+];
+
+// contract/src/private.ts
+function inner(url) {
+  const address = readAddress(url);
+  if (address.kind !== "web" || url.startsWith("blob:")) return [];
+  const { host, path } = address;
+  const { search, searchParams } = new URL(url);
+  const whole = (found) => /^https?:\/\//i.test(found) ? found : "https://" + found;
+  const full = (found) => found ? [whole(found) + search] : [];
+  const named = (...names) => names.flatMap((n) => searchParams.getAll(n)).filter((found) => /^https?:\/\//i.test(found));
+  if (host.endsWith(".translate.goog")) return full(host.slice(0, -".translate.goog".length).replace(/--|-/g, (dash) => dash === "-" ? "." : "-") + path);
+  if (/^translate\.google\./.test(host)) return searchParams.getAll("u").filter(Boolean).map(whole);
+  if (/^(www\.)?translatetheweb\.com$/.test(host)) return searchParams.getAll("a").filter(Boolean).map(whole);
+  if (/^(www\.)?google\./.test(host) && path === "/url") return named("q", "url");
+  if (/^(www\.)?google\./.test(host) && path === "/imgres") return named("imgurl", "imgrefurl");
+  if (/^((www|m|music)\.)?youtube\.com$/.test(host) && path === "/redirect") return named("q");
+  if (host === "web.archive.org") return full(/^\/(?:web|save)\/(?:[^/.:]+\/)?(.+?)\**$/.exec(path)?.[1]?.replace(/^(https?):\/+/i, "$1://"));
+  if (/(^|\.)(cdn\.ampproject\.org|bing-amp\.com)$/.test(host)) return full(/^\/\w+\/(?:s\/)?(.+)$/.exec(path)?.[1]);
+  if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
+  return [];
+}
+function unwrap(url) {
+  const all = [url];
+  let last = [url];
+  for (let depth = 1; depth < 4; depth += 1) all.push(...last = last.flatMap(inner));
+  return { all, tooDeep: last.some((u) => inner(u).length > 0) };
+}
+var layers = (url) => unwrap(url).all;
+var isHelpSite = (url) => layers(url).some((u) => isOnSite(u, helpSites));
+
+// contract/src/laptop.ts
 import * as z5 from "zod";
-
-// src/version.ts
-import * as z4 from "zod";
-var Version = z4.string().regex(/^(0|[1-9]\d{0,4})(\.(0|[1-9]\d{0,4})){0,3}$/, "Use a version such as 0.1.0").refine((v) => v.split(".").every((part) => Number(part) <= 65535), "No part may be over 65535").refine((v) => v.split(".").some((part) => part !== "0"), "Chrome refuses a version of all zeros");
-var Release = z4.object({
-  extensionId: z4.string().regex(/^[a-p]{32}$/),
-  version: Version,
-  /** A name in the same directory, never a path. */
-  file: z4.string().regex(/^leftajar-[0-9.]+\.crx$/),
-  sha256: z4.string().regex(/^[0-9a-f]{64}$/),
-  minimumChrome: Version
-});
-
-// src/laptop.ts
 var PairingCode = z5.string().regex(/^[A-HJ-NP-Z2-9]{8}$/);
 var PairRequest = z5.object({
   code: PairingCode,
@@ -202,64 +263,21 @@ var HeartbeatReply = z5.object({
   /** The household's, so that the child's page has the right times when the server cannot be reached. */
   timeZone: ShortText.optional(),
   /** What a parent allows, or null for no limits. Left out by an older server. One we cannot read must not cost us the rest. */
-  callRules: CallRules.nullable().optional().catch(void 0),
-  /** May this laptop copy the comments shown in Google documents? Only a plain yes counts. Left out by an older server. */
-  copyMessages: z5.boolean().optional().catch(void 0)
+  callRules: CallRules.nullable().optional().catch(void 0)
 });
 
-// src/routes.ts
-import * as z16 from "zod";
-
-// src/asks.ts
-import * as z7 from "zod";
-
-// src/sites.ts
+// contract/src/times.ts
 import * as z6 from "zod";
+z6.config({ jitless: true });
+var ClockTime2 = z6.string().regex(/^(0[4-9]|1\d|2[0-3]):[0-5]\d$/, "Use a time from 04:00 to 23:59");
+var forwards2 = (s) => Date.parse(s.from) < Date.parse(s.to);
 
-// src/help-sites.ts
-var helpSites = [
-  "beateatingdisorders.org.uk",
-  "ceop.police.uk",
-  "ceopeducation.co.uk",
-  "childbereavementuk.org",
-  "childline.org.uk",
-  "childrenscommissioner.gov.uk",
-  "coramkidscape.org.uk",
-  "giveusashout.org",
-  "hopeagain.org.uk",
-  "kooth.com",
-  "nacoa.org.uk",
-  "nationalbullyinghelpline.co.uk",
-  "nspcc.org.uk",
-  "refuge.org.uk",
-  "samaritans.org",
-  "themix.org.uk",
-  "winstonswish.org",
-  "youngminds.org.uk",
-  "iwf.org.uk",
-  // Report Remove, where Childline hands a child on
-  "nationaldahelpline.org.uk",
-  // Refuge's chat
-  "safecall.org.uk",
-  // was Runaway Helpline
-  "solunaapp.com",
-  // Kooth's new name and address, September 2026
-  "talkgrief.org",
-  // Child Bereavement UK, ages 13 to 25
-  // Not help sites, but where a help site sends a child. Exact hosts only. Never show these names to a child.
-  "childbereavementuk.tfaforms.net",
-  // Child Bereavement UK's message form
-  "secure.callhandling.co.uk",
-  // Beat's chat window
-  "validate.perfdrive.com"
-  // the robot check in front of CEOP
-];
-
-// src/sites.ts
-var Domain = z6.string().max(253).regex(/^(?=.*[a-z])[a-z0-9-]+(\.[a-z0-9-]+)+$/, "Use a bare lower-case domain such as example.org").refine((d) => !d.startsWith("www."), "Leave out www: example.org already covers www.example.org");
-var PathStart = z6.string().max(500).regex(/^(\/[^/?#\s]+)+$/, "Use a path such as /games, with no trailing slash");
-var Site = z6.object({ domain: Domain, path: PathStart.nullable() });
-var SiteKind = z6.enum([
+// contract/src/sites.ts
+import * as z7 from "zod";
+var Domain = z7.string().max(253).regex(/^(?=.*[a-z])[a-z0-9-]+(\.[a-z0-9-]+)+$/, "Use a bare lower-case domain such as example.org").refine((d) => !d.startsWith("www."), "Leave out www: example.org already covers www.example.org");
+var PathStart = z7.string().max(500).regex(/^(\/[^/?#\s]+)+$/, "Use a path such as /games, with no trailing slash");
+var Site = z7.object({ domain: Domain, path: PathStart.nullable() });
+var SiteKind = z7.enum([
   /** The homework list. Free, no button, and nothing of ours shuts it but laptop hours, if the parents set any. */
   "school",
   /** Neither: search results, the library. Free, no button, and its minutes are not recorded. */
@@ -298,169 +316,33 @@ var frontDoors = [
 var builtInSites = [...homeworkItself, ...frontDoors];
 var neverShut = homeworkItself.filter((s) => s.kind !== "either");
 
-// src/private.ts
-function inner(url) {
-  const address = readAddress(url);
-  if (address.kind !== "web" || url.startsWith("blob:")) return [];
-  const { host, path } = address;
-  const { search, searchParams } = new URL(url);
-  const whole = (found) => /^https?:\/\//i.test(found) ? found : "https://" + found;
-  const full = (found) => found ? [whole(found) + search] : [];
-  const named = (...names) => names.flatMap((n) => searchParams.getAll(n)).filter((found) => /^https?:\/\//i.test(found));
-  if (host.endsWith(".translate.goog")) return full(host.slice(0, -".translate.goog".length).replace(/--|-/g, (dash) => dash === "-" ? "." : "-") + path);
-  if (/^translate\.google\./.test(host)) return searchParams.getAll("u").filter(Boolean).map(whole);
-  if (/^(www\.)?translatetheweb\.com$/.test(host)) return searchParams.getAll("a").filter(Boolean).map(whole);
-  if (/^(www\.)?google\./.test(host) && path === "/url") return named("q", "url");
-  if (/^(www\.)?google\./.test(host) && path === "/imgres") return named("imgurl", "imgrefurl");
-  if (/^((www|m|music)\.)?youtube\.com$/.test(host) && path === "/redirect") return named("q");
-  if (host === "web.archive.org") return full(/^\/(?:web|save)\/(?:[^/.:]+\/)?(.+?)\**$/.exec(path)?.[1]?.replace(/^(https?):\/+/i, "$1://"));
-  if (/(^|\.)(cdn\.ampproject\.org|bing-amp\.com)$/.test(host)) return full(/^\/\w+\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  return [];
-}
-function unwrap(url) {
-  const all = [url];
-  let last = [url];
-  for (let depth = 1; depth < 4; depth += 1) all.push(...last = last.flatMap(inner));
-  return { all, tooDeep: last.some((u) => inner(u).length > 0) };
-}
-var layers = (url) => unwrap(url).all;
-var isHelpSite = (url) => layers(url).some((u) => isOnSite(u, helpSites));
-
-// src/asks.ts
-var base = {
-  id: Id,
-  at: Instant,
-  /** The child's own. */
-  words: ShortText.nullable()
-};
-var Ask = z7.discriminatedUnion("kind", [
-  z7.object({ ...base, kind: z7.literal("time"), minutes: z7.number().int().min(1).max(120) }),
-  z7.object({
-    ...base,
-    kind: z7.literal("site"),
-    title: z7.string().max(300),
-    url: z7.string().refine((url) => reportableUrl(url) === url && !isHelpSite(url), "Send the output of reportableUrl(), and never a help site")
-  })
-]);
-var AskAnswerInput = z7.object({
-  askId: Id,
-  says: z7.enum(["yes", "no"]),
-  note: ShortText.nullable(),
-  /** A yes needs one of these. The server makes the order or changes the rules. */
-  minutes: z7.number().int().min(1).max(240).nullable(),
-  open: z7.object({
-    site: Site,
-    as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]),
-    /** null is always. */
-    until: Instant.nullable()
-  }).nullable()
-}).refine((a) => a.says === "yes" === (a.minutes !== null || a.open !== null), "A yes gives something, and a no gives nothing");
-var AskAnswer = z7.object({ askId: Id, says: z7.enum(["yes", "no"]), note: ShortText.nullable(), by: ShortText, at: Instant });
-
-// src/claims.ts
-import * as z9 from "zod";
-
-// src/times.ts
+// contract/src/rules.ts
 import * as z8 from "zod";
-z8.config({ jitless: true });
-var ClockTime2 = z8.string().regex(/^(0[4-9]|1\d|2[0-3]):[0-5]\d$/, "Use a time from 04:00 to 23:59");
-var forwards2 = (s) => Date.parse(s.from) < Date.parse(s.to);
-
-// src/claims.ts
-var Button = z9.enum(["for-school", "finding-out"]);
-var Claim = z9.object({
-  id: Id,
-  button: Button,
-  /** May start up to five minutes before the press. A press after the time it speaks of ("that was for school") changes no count. */
-  from: Instant,
-  to: Instant,
-  pressedAt: Instant,
-  /** null while it goes on: the laptop moves `to` along. */
-  finishedAt: Instant.nullable(),
-  /** The child's own: "volcano poster". */
-  words: ShortText.nullable(),
-  /** For a 'play' site, the one page it covers. null covers every 'either' page. The laptop tells two videos apart itself: the address here has no "?v=". */
-  page: Page.nullable()
-}).refine(forwards2, "Must end after it starts");
-var span2 = { deviceId: Id, from: Instant, to: Instant };
-var AnswerInput = z9.object({ id: Id, childId: Id, ...span2, says: z9.enum(["school", "own-interest", "not-sure"]) }).refine(forwards2, "Must end after it starts");
-var Answer = AnswerInput.safeExtend({ by: ShortText, at: Instant });
-var CorrectionInput = z9.object({
-  id: Id,
-  childId: Id,
-  ...span2,
-  /** That parent's own answer, which this follows. */
-  answerId: Id,
-  way: z9.enum(["give-back", "take"]),
-  minutes: z9.number().int().min(1).max(1440),
-  /** The day of play it changes. */
-  day: LocalDate
-}).refine(forwards2, "Must end after it starts");
-var Correction = CorrectionInput.safeExtend({ by: ShortText, at: Instant });
-
-// src/orders.ts
-import * as z10 from "zod";
-var span3 = { from: Instant, to: Instant };
-var give = z10.object({ kind: z10.literal("give"), day: LocalDate, minutes: z10.number().int().min(1).max(240) });
-var stopFun = z10.object({ kind: z10.literal("stop-fun"), ...span3 });
-var funUntil = z10.object({ kind: z10.literal("fun-until"), ...span3 });
-var openSite = z10.object({ kind: z10.literal("open-site"), site: Site, as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]), ...span3 });
-var Press = z10.discriminatedUnion("kind", [give, stopFun, funUntil, openSite]).refine((p) => p.kind === "give" || forwards2(p), "Must end after it starts");
-var CodeOrder = z10.object({
-  kind: z10.literal("code"),
-  ...span3,
-  gives: z10.array(z10.object({ day: LocalDate, minutes: z10.number().int().min(1).max(240) })).min(1).max(2)
-}).refine(forwards2, "Must end after it starts");
-var correct = z10.object({ kind: z10.literal("correct"), day: LocalDate, minutes: z10.number().int().min(-1440).max(1440).refine((m) => m !== 0, "Must move something"), correctionId: Id });
-var Known = z10.object({
-  id: Id,
-  by: ShortText,
-  at: Instant,
-  what: z10.union([Press, correct, CodeOrder])
-});
-var Order = z10.union([Known, z10.object({ id: Id }).transform(({ id }) => ({ id, by: null, at: null, what: null }))]);
-var OrderAnswer = z10.object({ id: Id, at: Instant, result: z10.enum(["done", "cannot"]) });
-var Arrival = z10.enum([
-  "waiting",
-  "done",
-  "cannot",
-  /** It ended before the laptop heard of it. */
-  "too-late",
-  /** Older than 0.2.0. It will hear nothing until it updates. */
-  "laptop-too-old"
-]);
-
-// src/pot.ts
-import * as z12 from "zod";
-
-// src/rules.ts
-import * as z11 from "zod";
-var DayType = z11.enum(["school", "weekend", "holiday"]);
-var Dates = z11.object({ from: LocalDate, to: LocalDate }).refine((d) => d.from <= d.to, "Ends before it starts");
-var Calendar = z11.object({
-  terms: z11.array(Dates).max(20),
+var DayType = z8.enum(["school", "weekend", "holiday"]);
+var Dates = z8.object({ from: LocalDate, to: LocalDate }).refine((d) => d.from <= d.to, "Ends before it starts");
+var Calendar = z8.object({
+  terms: z8.array(Dates).max(20),
   /** Half terms, bank holidays, training days. */
-  daysOff: z11.array(z11.object({ name: ShortText, dates: Dates })).max(60),
+  daysOff: z8.array(z8.object({ name: ShortText, dates: Dates })).max(60),
   /** After this, Monday to Friday count as school days. Warn the parents 60 days before. */
   knownUntil: LocalDate,
   /** A parent's word for one date, such as a snow day. Beats everything. */
-  chosen: z11.array(z11.object({ date: LocalDate, type: DayType })).max(100)
+  chosen: z8.array(z8.object({ date: LocalDate, type: DayType })).max(100)
 });
-var DayPlan = z11.object({
-  funMinutes: z11.number().int().min(0).max(1440),
+var DayPlan = z8.object({
+  funMinutes: z8.number().int().min(0).max(1440),
   funOpens: ClockTime2,
   /** null: homework may start at any hour. */
   laptopOpens: ClockTime2.nullable()
 });
-var Night = z11.object({
+var Night = z8.object({
   funCloses: ClockTime2,
   /** null: homework never closes. Homework is unlimited, so this is the default until the parents choose a time. */
   laptopCloses: ClockTime2.nullable()
 });
-var minutes = z11.number().int().min(0).max(1440);
-var RulesDraft = z11.object({
-  timeZone: z11.string().refine((timeZone) => {
+var minutes = z8.number().int().min(0).max(1440);
+var RulesDraft = z8.object({
+  timeZone: z8.string().refine((timeZone) => {
     try {
       return Boolean(new Intl.DateTimeFormat("en-GB", { timeZone }));
     } catch {
@@ -468,26 +350,26 @@ var RulesDraft = z11.object({
     }
   }, "Not a time zone"),
   /** The homework list is the ones that say 'school'. builtInSites are in force as well. */
-  sites: z11.array(SiteRule).max(2e3),
+  sites: z8.array(SiteRule).max(2e3),
   /** What a site on no list is. */
   unlisted: SiteKind.extract(["either", "just-play", "ask"]),
   calendar: Calendar,
-  days: z11.object({ school: DayPlan, weekend: DayPlan, holiday: DayPlan }),
+  days: z8.object({ school: DayPlan, weekend: DayPlan, holiday: DayPlan }),
   /** Closing times look at tomorrow: Sunday is a night before school, and Friday is not. */
-  nights: z11.object({ beforeSchool: Night, other: Night }),
+  nights: z8.object({ beforeSchool: Night, other: Night }),
   /** Free minutes a day for sites on no list, or before unlistedAfter was chosen for the two buttons, shared. */
   trustMinutes: minutes,
   /** For school, once those are gone: still free, or fun time that a parent can give back? Just finding out always becomes fun. */
-  schoolPastTrust: z11.enum(["stays-free", "uses-fun"]),
+  schoolPastTrust: z8.enum(["stays-free", "uses-fun"]),
   /**
    * What a page on no list does once the day's free minutes are gone, for whichever way the parents choose. Not there: the two buttons, as
    * before. A family starts with 'uses-fun', and the limits sheet changes it.
    */
-  unlistedAfter: z11.enum(["uses-fun", "stays-free"]).optional(),
+  unlistedAfter: z8.enum(["uses-fun", "stays-free"]).optional(),
   /** May a parent's answer take minutes from another day? If not, answers only give back. */
-  mayTakeMinutes: z11.boolean(),
+  mayTakeMinutes: z8.boolean(),
   /** Say how long is left at these many minutes. */
-  warnAt: z11.array(z11.number().int().min(1).max(60)).max(5)
+  warnAt: z8.array(z8.number().int().min(1).max(60)).max(5)
 }).superRefine((draft, ctx) => {
   const wrong = (path, message) => {
     ctx.addIssue({ code: "custom", path, message });
@@ -507,14 +389,102 @@ var RulesDraft = z11.object({
 var Rules = RulesDraft.safeExtend({
   childId: Id,
   /** Goes up with each save. After a restored backup the server must start above the highest any laptop reports. */
-  version: z11.number().int().min(1),
+  version: z8.number().int().min(1),
   /** The day of play it starts. Tomorrow unless a parent says today. */
   startsOn: LocalDate,
   savedBy: ShortText,
   savedAt: Instant
 });
 
-// src/pot.ts
+// contract/src/orders.ts
+import * as z9 from "zod";
+var span2 = { from: Instant, to: Instant };
+var give = z9.object({ kind: z9.literal("give"), day: LocalDate, minutes: z9.number().int().min(1).max(240) });
+var stopFun = z9.object({ kind: z9.literal("stop-fun"), ...span2 });
+var funUntil = z9.object({ kind: z9.literal("fun-until"), ...span2 });
+var openSite = z9.object({ kind: z9.literal("open-site"), site: Site, as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]), ...span2 });
+var Press = z9.discriminatedUnion("kind", [give, stopFun, funUntil, openSite]).refine((p) => p.kind === "give" || forwards2(p), "Must end after it starts");
+var CodeOrder = z9.object({
+  kind: z9.literal("code"),
+  ...span2,
+  gives: z9.array(z9.object({ day: LocalDate, minutes: z9.number().int().min(1).max(240) })).min(1).max(2)
+}).refine(forwards2, "Must end after it starts");
+var correct = z9.object({ kind: z9.literal("correct"), day: LocalDate, minutes: z9.number().int().min(-1440).max(1440).refine((m) => m !== 0, "Must move something"), correctionId: Id });
+var Known = z9.object({
+  id: Id,
+  by: ShortText,
+  at: Instant,
+  what: z9.union([Press, correct, CodeOrder])
+});
+var Order = z9.union([Known, z9.object({ id: Id }).transform(({ id }) => ({ id, by: null, at: null, what: null }))]);
+var OrderAnswer = z9.object({ id: Id, at: Instant, result: z9.enum(["done", "cannot"]) });
+var Arrival = z9.enum([
+  "waiting",
+  "done",
+  "cannot",
+  /** It ended before the laptop heard of it. */
+  "too-late",
+  /** Older than 0.2.0. It will hear nothing until it updates. */
+  "laptop-too-old"
+]);
+
+// contract/src/plane-codes.ts
+import * as z10 from "zod";
+var CodeSecret = z10.string().regex(/^[A-Z2-7]{32}$/);
+var minutes2 = z10.number().int().min(5).max(240);
+var CodeSetting = z10.object({ version: Count, secret: CodeSecret.nullable(), minutes: minutes2 });
+var CodeChange = z10.discriminatedUnion("what", [
+  z10.object({ what: z10.literal("make"), minutes: minutes2 }),
+  z10.object({ what: z10.literal("minutes"), minutes: minutes2 }),
+  z10.object({ what: z10.literal("stop") })
+]);
+var UsedCode = z10.object({ id: Id, at: Instant, what: CodeOrder });
+var CodeView = z10.object({
+  /** null: none, or stopped. */
+  setting: z10.object({ minutes: minutes2, by: ShortText, at: Instant }).nullable(),
+  /** Has the laptop got it as it is now? */
+  onLaptop: z10.boolean(),
+  /** Newest first, for as long as pictures are kept. */
+  used: z10.array(z10.object({ at: Instant, minutes: minutes2 }))
+});
+
+// contract/src/pot.ts
+import * as z12 from "zod";
+
+// contract/src/claims.ts
+import * as z11 from "zod";
+var Button = z11.enum(["for-school", "finding-out"]);
+var Claim = z11.object({
+  id: Id,
+  button: Button,
+  /** May start up to five minutes before the press. A press after the time it speaks of ("that was for school") changes no count. */
+  from: Instant,
+  to: Instant,
+  pressedAt: Instant,
+  /** null while it goes on: the laptop moves `to` along. */
+  finishedAt: Instant.nullable(),
+  /** The child's own: "volcano poster". */
+  words: ShortText.nullable(),
+  /** For a 'play' site, the one page it covers. null covers every 'either' page. The laptop tells two videos apart itself: the address here has no "?v=". */
+  page: Page.nullable()
+}).refine(forwards2, "Must end after it starts");
+var span3 = { deviceId: Id, from: Instant, to: Instant };
+var AnswerInput = z11.object({ id: Id, childId: Id, ...span3, says: z11.enum(["school", "own-interest", "not-sure"]) }).refine(forwards2, "Must end after it starts");
+var Answer = AnswerInput.safeExtend({ by: ShortText, at: Instant });
+var CorrectionInput = z11.object({
+  id: Id,
+  childId: Id,
+  ...span3,
+  /** That parent's own answer, which this follows. */
+  answerId: Id,
+  way: z11.enum(["give-back", "take"]),
+  minutes: z11.number().int().min(1).max(1440),
+  /** The day of play it changes. */
+  day: LocalDate
+}).refine(forwards2, "Must end after it starts");
+var Correction = CorrectionInput.safeExtend({ by: ShortText, at: Instant });
+
+// contract/src/pot.ts
 var Counted = z12.object({
   /** On the minute, by the server's clock. */
   at: Instant.refine((at) => Date.parse(at) % 6e4 === 0, "Must be on the minute"),
@@ -526,30 +496,39 @@ var Counted = z12.object({
 });
 var Used = z12.object({ day: LocalDate, funSeconds: z12.number().int().min(0), trustSeconds: z12.number().int().min(0) });
 
-// src/plane-codes.ts
+// contract/src/asks.ts
 import * as z13 from "zod";
-var CodeSecret = z13.string().regex(/^[A-Z2-7]{32}$/);
-var minutes2 = z13.number().int().min(5).max(240);
-var CodeSetting = z13.object({ version: Count, secret: CodeSecret.nullable(), minutes: minutes2 });
-var CodeChange = z13.discriminatedUnion("what", [
-  z13.object({ what: z13.literal("make"), minutes: minutes2 }),
-  z13.object({ what: z13.literal("minutes"), minutes: minutes2 }),
-  z13.object({ what: z13.literal("stop") })
+var base = {
+  id: Id,
+  at: Instant,
+  /** The child's own. */
+  words: ShortText.nullable()
+};
+var Ask = z13.discriminatedUnion("kind", [
+  z13.object({ ...base, kind: z13.literal("time"), minutes: z13.number().int().min(1).max(120) }),
+  z13.object({
+    ...base,
+    kind: z13.literal("site"),
+    title: z13.string().max(300),
+    url: z13.string().refine((url) => reportableUrl(url) === url && !isHelpSite(url), "Send the output of reportableUrl(), and never a help site")
+  })
 ]);
-var UsedCode = z13.object({ id: Id, at: Instant, what: CodeOrder });
-var CodeView = z13.object({
-  /** null: none, or stopped. */
-  setting: z13.object({ minutes: minutes2, by: ShortText, at: Instant }).nullable(),
-  /** Has the laptop got it as it is now? */
-  onLaptop: z13.boolean(),
-  /** Newest first, for as long as pictures are kept. */
-  used: z13.array(z13.object({ at: Instant, minutes: minutes2 }))
-});
+var AskAnswerInput = z13.object({
+  askId: Id,
+  says: z13.enum(["yes", "no"]),
+  note: ShortText.nullable(),
+  /** A yes needs one of these. The server makes the order or changes the rules. */
+  minutes: z13.number().int().min(1).max(240).nullable(),
+  open: z13.object({
+    site: Site,
+    as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]),
+    /** null is always. */
+    until: Instant.nullable()
+  }).nullable()
+}).refine((a) => a.says === "yes" === (a.minutes !== null || a.open !== null), "A yes gives something, and a no gives nothing");
+var AskAnswer = z13.object({ askId: Id, says: z13.enum(["yes", "no"]), note: ShortText.nullable(), by: ShortText, at: Instant });
 
-// src/control-views.ts
-import * as z15 from "zod";
-
-// src/words.ts
+// contract/src/words.ts
 import * as z14 from "zod";
 var Posted = z14.object({
   kind: z14.enum(["comment", "reply", "suggestion", "chat"]),
@@ -648,160 +627,9 @@ var Flag = z14.object({
   seen: z14.object({ by: ShortText, at: Instant }).nullable()
 });
 
-// src/control-views.ts
-var lookOrder = ["flag", "messages", "said-school", "nobody-said", "new", "at-random", "the-rest"];
-var LookRow = z15.object({ kind: z15.enum(lookOrder), why: ShortText, deviceId: Id, from: Instant, to: Instant, pictureIds: z15.array(Id) });
-var DayNotes = z15.object({
-  localDate: LocalDate,
-  claims: z15.array(Claim.safeExtend({ deviceId: Id })),
-  answers: z15.array(Answer),
-  corrections: z15.array(Correction),
-  counted: z15.array(Counted.extend({ deviceId: Id })),
-  messages: z15.array(PageMessages),
-  marks: z15.array(Mark),
-  suggestions: z15.array(Suggestion),
-  flags: z15.array(Flag),
-  toLookAt: z15.array(LookRow),
-  /** "3 more, not shown here." Must be put on the page. */
-  notShown: z15.array(z15.object({ kind: z15.enum(lookOrder), rows: Count })),
-  /** Has a computer read the words in the pictures? Must be shown: a picture nobody has read is not an empty one. */
-  reading: z15.object({ on: z15.boolean(), notReadYet: Count, couldNotRead: Count }),
-  words: FamilyWords,
-  /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
-  searches: z15.array(Searched).optional(),
-  /** The parents have messages off for this child, so none were copied or read, as agreed. Not there otherwise. */
-  messagesOff: z15.boolean().optional(),
-  /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
-  opened: z15.array(Id).optional()
-});
-var ChildControl = z15.object({
-  childId: Id,
-  /** The day of play now. */
-  day: LocalDate,
-  /** Today's and perhaps tomorrow's. Empty until a parent saves some, and then nothing is timed or stopped. */
-  rules: z15.array(Rules).max(2),
-  used: Used,
-  orders: z15.array(z15.object({ order: Order, laptops: z15.array(z15.object({ deviceId: Id, arrival: Arrival })) })),
-  /** Taken back while some laptop had it, or may have, and not heard of there yet. Not there if there are none, or from a server before 0.3. */
-  takenBack: z15.array(z15.object({ order: Order, by: ShortText, waiting: z15.array(Id).min(1) })).optional(),
-  /** Unanswered, then today's answered ones. */
-  asks: z15.array(z15.object({ ask: Ask, deviceId: Id, answer: AskAnswer.nullable() })),
-  unseenFlags: z15.array(Flag),
-  laptops: z15.array(z15.object({
-    deviceId: Id,
-    /** false for 0.1. Say so: it takes pictures and does nothing else. */
-    canObey: z15.boolean(),
-    /** What it said last. 0 is none. */
-    rulesVersion: Count,
-    rulesRefused: ShortText.nullable(),
-    lastCheckIn: Instant.nullable(),
-    /** One-time codes for when it is away. Not there from a server that has none. */
-    codes: CodeView.optional()
-  }))
-});
-
-// src/routes.ts
-var Nothing = z16.object({});
-var route = (caller, input, output) => ({ caller, input, output });
-var PressInput = z16.discriminatedUnion("kind", [
-  z16.object({ kind: z16.literal("give"), minutes: z16.number().int().min(1).max(240) }),
-  /** 0 is now. Ends after forMinutes, or at 04:00 if null. */
-  z16.object({ kind: z16.literal("stop-fun"), inMinutes: z16.number().int().min(0).max(60), forMinutes: z16.number().int().min(1).max(1440).nullable() }),
-  z16.object({ kind: z16.literal("fun-until"), to: Instant }),
-  z16.object({ kind: z16.literal("open-site"), site: Site, as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]), to: Instant })
-]);
-var added = {
-  /**
-   * Apart from the heartbeat, so that no fault here can stop an update. The server may hold the reply for waitSeconds and
-   * answers at once if there is news. Never add what is on screen now.
-   */
-  checkIn: route(
-    "laptop",
-    z16.object({
-      waitSeconds: z16.number().int().min(0).max(25).default(0),
-      /** The newest held, 0 for none. */
-      rulesVersion: Count,
-      /** Why the newest from home were not believed. */
-      rulesRefused: ShortText.nullable(),
-      done: z16.array(OrderAnswer).max(200),
-      /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
-      codes: Count.optional()
-    }),
-    z16.object({
-      serverTime: Instant,
-      /** The newest there is, 0 for none. If it is higher than the laptop's, call myRules. */
-      rulesVersion: Count,
-      /** All that still matter, never only the new ones. */
-      orders: z16.array(Order),
-      /** Today and yesterday. */
-      used: z16.array(Used),
-      /** The last seven days'. */
-      askAnswers: z16.array(AskAnswer),
-      /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
-      codes: CodeSetting.optional().catch(void 0)
-    })
-  ),
-  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
-  myRules: route("laptop", Nothing, z16.object({ rules: z16.array(Rules).max(2) })),
-  /**
-   * The reply has every day these fall on, and already counts them. Save it and drop them in one step, or a minute is counted
-   * twice or not at all. No limit on days: after a fortnight away there are many, and a refusal would block the queue for ever.
-   */
-  sendCounted: route("laptop", z16.object({ minutes: z16.array(Counted).min(1).max(500) }), z16.object({ used: z16.array(Used) })),
-  sendClaims: route("laptop", z16.object({ claims: z16.array(Claim).min(1).max(100) }), Nothing),
-  /** One-time codes used while away. Each becomes an order under its own id, so the next check-in has it. */
-  sendCodes: route("laptop", z16.object({ codes: z16.array(UsedCode).min(1).max(100) }), Nothing),
-  ask: route("laptop", Ask, Nothing),
-  sendPageWords: route("laptop", z16.object({ pages: z16.array(PageWords).min(1).max(8) }), Nothing),
-  /** "We have told them" may be shown only once this has answered. */
-  raiseFlag: route("laptop", z16.object({ id: Id, at: Instant, pictureId: Id.nullable(), what: Trouble }), Nothing),
-  myNotes: route("laptop", z16.object({ localDate: LocalDate.nullable() }), DayNotes),
-  control: route("parent", Nothing, z16.object({
-    serverTime: Instant,
-    children: z16.array(ChildControl),
-    /** Has the household turned searching on? Not there from a server before 0.3. */
-    maySearch: z16.boolean().optional()
-  })),
-  /** The page makes the id at the tap and keeps it when it tries again. */
-  press: route("parent", z16.object({ childId: Id, id: Id, press: PressInput }), Nothing),
-  takeBack: route("parent", z16.object({ childId: Id, orderId: Id }), Nothing),
-  /** One-time codes for one laptop. The secret comes back once, when it is made, and never again. */
-  setCodes: route("parent", z16.object({ deviceId: Id, change: CodeChange }), z16.object({ secret: CodeSecret.nullable() })),
-  answerAsk: route("parent", AskAnswerInput, AskAnswer),
-  /** 'conflict' if somebody has saved since `basedOn`. From tomorrow unless a parent says today. */
-  saveRules: route("parent", z16.object({
-    childId: Id,
-    basedOn: Count,
-    from: z16.enum(["today", "tomorrow"]),
-    draft: RulesDraft,
-    /** Only with a draft for today, while others wait for tomorrow: what is to wait in their place. Both are saved or neither, and the reply is this one. */
-    tomorrow: RulesDraft.optional()
-  }), Rules),
-  notes: route("parent", z16.object({ childId: Id, localDate: LocalDate.nullable() }), DayNotes),
-  answer: route("parent", AnswerInput, Answer),
-  correct: route("parent", CorrectionInput, Correction),
-  /** 'conflict' if the lists are no longer what this parent was looking at. A page from before 0.3 does not say. */
-  saveWords: route("parent", FamilyWords.extend({ basedOn: FamilyWords.optional() }), Nothing),
-  /** Every day still held. 'not-found' unless the household has turned it on. */
-  search: route("parent", z16.object({ childId: Id, words: ShortText }), SearchResult),
-  /** A parent tapped it open, or stopped on it. Kept with the picture and gone with it. */
-  openedPicture: route("parent", z16.object({ pictureId: Id }), Nothing),
-  flagPicture: route("parent", z16.object({ id: Id, childId: Id, pictureId: Id, words: ShortText }), Nothing),
-  sawFlag: route("parent", z16.object({ childId: Id, flagId: Id }), Nothing)
-};
-var addedBodyLimits = {
-  "/api/checkIn": 6e4,
-  "/api/sendCounted": 2e5,
-  "/api/sendClaims": 4e5,
-  "/api/sendPageWords": mostWordsBytes,
-  "/api/saveRules": 4e6,
-  "/api/saveWords": 2e6
-};
-if (Object.values(addedBodyLimits).some((most) => most > limits.bodyBytes)) throw new Error("Bigger than the proxy in front lets through");
-
-// src/views.ts
-import * as z17 from "zod";
-var Kept = z17.object({
+// contract/src/views.ts
+import * as z15 from "zod";
+var Kept = z15.object({
   keepId: Id,
   by: ShortText,
   keptAt: Instant,
@@ -818,28 +646,26 @@ var Kept = z17.object({
   reviewOn: LocalDate,
   goesOn: LocalDate
 });
-var DayView = z17.object({
+var DayView = z15.object({
   childName: ShortText,
   localDate: LocalDate,
   today: LocalDate,
   /** Days that still hold something, newest first. */
-  days: z17.array(LocalDate),
-  timeZone: z17.string(),
+  days: z15.array(LocalDate),
+  timeZone: z15.string(),
   keptDays: Count,
   /** Apart, because two laptops can be on at once. Oldest first within each. */
-  laptops: z17.array(z17.object({ deviceId: Id, name: ShortText, minutes: z17.array(Minute), gaps: z17.array(ShownGap) })),
+  laptops: z15.array(z15.object({ deviceId: Id, name: ShortText, minutes: z15.array(Minute), gaps: z15.array(ShownGap) })),
   /** Everything kept for this child, whichever day it is. Left out by an older server. */
-  kept: z17.array(Kept).optional(),
+  kept: z15.array(Kept).optional(),
   /** Some pictures are locked away. Nothing else about them, not even how many. Left out by an older server. */
-  putAway: z17.boolean().optional(),
+  putAway: z15.boolean().optional(),
   /** That day's calls, and each time the child said that one upset them. All left out by an older server. */
-  calls: z17.array(CallView).optional(),
-  tells: z17.array(TellView).optional(),
-  callRules: CallRules.nullable().optional(),
-  /** Have the parents turned messages on for this child? Left out by a server that cannot say. */
-  copyMessages: z17.boolean().optional()
+  calls: z15.array(CallView).optional(),
+  tells: z15.array(TellView).optional(),
+  callRules: CallRules.nullable().optional()
 });
-var LaptopView = z17.object({
+var LaptopView = z15.object({
   deviceId: Id,
   name: ShortText,
   /** When it first joined. One that nobody remembers joining should be cut off. Left out by an older server. */
@@ -850,41 +676,193 @@ var LaptopView = z17.object({
   lastHeardAt: Instant.nullable(),
   lastPictureAt: Instant.nullable(),
   waiting: Count,
-  picturesFailing: z17.boolean(),
+  picturesFailing: z15.boolean(),
   /** Left out until the laptop has said. */
-  chrome: z17.object({ version: z17.string(), firstSeen: Instant }).optional(),
+  chrome: z15.object({ version: z15.string(), firstSeen: Instant }).optional(),
   /** False for a version that cannot tell of calls or limit them. Left out by an older server. */
-  watchesCalls: z17.boolean().optional()
+  watchesCalls: z15.boolean().optional()
 });
-var Overview = z17.object({
+var Overview = z15.object({
   serverTime: Instant,
   /** The newest that any child's laptops are offered. Only for a page or a server from before each child had their own. */
   newestVersion: Version.nullable(),
   /** The parent who is signed in here. Missing from an older server, which does not say. */
   you: ShortText.optional(),
-  children: z17.array(z17.object({
+  children: z15.array(z15.object({
     childId: Id,
     name: ShortText,
-    laptops: z17.array(LaptopView),
+    laptops: z15.array(LaptopView),
     /** What this child's laptops are offered, null for nothing. Left out by an older server. */
     newestVersion: Version.nullable().optional(),
     /** Only what no parent has said they have seen. Left out by an older server. */
-    calls: z17.array(CallView).optional(),
-    tells: z17.array(TellView).optional(),
+    calls: z15.array(CallView).optional(),
+    tells: z15.array(TellView).optional(),
     callRules: CallRules.nullable().optional()
   })),
   /**
    * Once for each press of "Lock this away". Never the title, nor when it was on screen. Left out by an older server.
    * The addresses are for parents only: without them nobody could report one, or have it pictured again.
    */
-  lockedAway: z17.array(z17.object({ childId: Id, at: Instant, by: ShortText, pictures: Count, addresses: z17.array(z17.string()) })).optional(),
+  lockedAway: z15.array(z15.object({ childId: Id, at: Instant, by: ShortText, pictures: Count, addresses: z15.array(z15.string()) })).optional(),
   /** Pages that home keeps no new picture of since a lock. Left out by an older server. */
-  notPictured: z17.array(z17.object({ childId: Id, address: z17.string() })).optional(),
+  notPictured: z15.array(z15.object({ childId: Id, address: z15.string() })).optional(),
   /** Soon there will be no room for pictures. Left out by an older server. */
-  homeNearlyFull: z17.boolean().optional()
+  homeNearlyFull: z15.boolean().optional()
 });
 
-// src/api.ts
+// contract/src/control-views.ts
+import * as z16 from "zod";
+var lookOrder = ["flag", "messages", "said-school", "nobody-said", "new", "at-random", "the-rest"];
+var LookRow = z16.object({ kind: z16.enum(lookOrder), why: ShortText, deviceId: Id, from: Instant, to: Instant, pictureIds: z16.array(Id) });
+var DayNotes = z16.object({
+  localDate: LocalDate,
+  claims: z16.array(Claim.safeExtend({ deviceId: Id })),
+  answers: z16.array(Answer),
+  corrections: z16.array(Correction),
+  counted: z16.array(Counted.extend({ deviceId: Id })),
+  messages: z16.array(PageMessages),
+  marks: z16.array(Mark),
+  suggestions: z16.array(Suggestion),
+  flags: z16.array(Flag),
+  toLookAt: z16.array(LookRow),
+  /** "3 more, not shown here." Must be put on the page. */
+  notShown: z16.array(z16.object({ kind: z16.enum(lookOrder), rows: Count })),
+  /** Has a computer read the words in the pictures? Must be shown: a picture nobody has read is not an empty one. */
+  reading: z16.object({ on: z16.boolean(), notReadYet: Count, couldNotRead: Count }),
+  words: FamilyWords,
+  /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
+  searches: z16.array(Searched).optional(),
+  /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
+  opened: z16.array(Id).optional()
+});
+var ChildControl = z16.object({
+  childId: Id,
+  /** The day of play now. */
+  day: LocalDate,
+  /** Today's and perhaps tomorrow's. Empty until a parent saves some, and then nothing is timed or stopped. */
+  rules: z16.array(Rules).max(2),
+  used: Used,
+  orders: z16.array(z16.object({ order: Order, laptops: z16.array(z16.object({ deviceId: Id, arrival: Arrival })) })),
+  /** Taken back while some laptop had it, or may have, and not heard of there yet. Not there if there are none, or from a server before 0.3. */
+  takenBack: z16.array(z16.object({ order: Order, by: ShortText, waiting: z16.array(Id).min(1) })).optional(),
+  /** Unanswered, then today's answered ones. */
+  asks: z16.array(z16.object({ ask: Ask, deviceId: Id, answer: AskAnswer.nullable() })),
+  unseenFlags: z16.array(Flag),
+  laptops: z16.array(z16.object({
+    deviceId: Id,
+    /** false for 0.1. Say so: it takes pictures and does nothing else. */
+    canObey: z16.boolean(),
+    /** What it said last. 0 is none. */
+    rulesVersion: Count,
+    rulesRefused: ShortText.nullable(),
+    lastCheckIn: Instant.nullable(),
+    /** One-time codes for when it is away. Not there from a server that has none. */
+    codes: CodeView.optional()
+  }))
+});
+
+// contract/src/routes.ts
+import * as z17 from "zod";
+var Nothing = z17.object({});
+var route = (caller, input, output) => ({ caller, input, output });
+var PressInput = z17.discriminatedUnion("kind", [
+  z17.object({ kind: z17.literal("give"), minutes: z17.number().int().min(1).max(240) }),
+  /** 0 is now. Ends after forMinutes, or at 04:00 if null. */
+  z17.object({ kind: z17.literal("stop-fun"), inMinutes: z17.number().int().min(0).max(60), forMinutes: z17.number().int().min(1).max(1440).nullable() }),
+  z17.object({ kind: z17.literal("fun-until"), to: Instant }),
+  z17.object({ kind: z17.literal("open-site"), site: Site, as: SiteKind.extract(["school", "neutral", "either", "play", "just-play"]), to: Instant })
+]);
+var added = {
+  /**
+   * Apart from the heartbeat, so that no fault here can stop an update. The server may hold the reply for waitSeconds and
+   * answers at once if there is news. Never add what is on screen now.
+   */
+  checkIn: route(
+    "laptop",
+    z17.object({
+      waitSeconds: z17.number().int().min(0).max(25).default(0),
+      /** The newest held, 0 for none. */
+      rulesVersion: Count,
+      /** Why the newest from home were not believed. */
+      rulesRefused: ShortText.nullable(),
+      done: z17.array(OrderAnswer).max(200),
+      /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
+      codes: Count.optional()
+    }),
+    z17.object({
+      serverTime: Instant,
+      /** The newest there is, 0 for none. If it is higher than the laptop's, call myRules. */
+      rulesVersion: Count,
+      /** All that still matter, never only the new ones. */
+      orders: z17.array(Order),
+      /** Today and yesterday. */
+      used: z17.array(Used),
+      /** The last seven days'. */
+      askAnswers: z17.array(AskAnswer),
+      /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
+      codes: CodeSetting.optional().catch(void 0)
+    })
+  ),
+  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
+  myRules: route("laptop", Nothing, z17.object({ rules: z17.array(Rules).max(2) })),
+  /**
+   * The reply has every day these fall on, and already counts them. Save it and drop them in one step, or a minute is counted
+   * twice or not at all. No limit on days: after a fortnight away there are many, and a refusal would block the queue for ever.
+   */
+  sendCounted: route("laptop", z17.object({ minutes: z17.array(Counted).min(1).max(500) }), z17.object({ used: z17.array(Used) })),
+  sendClaims: route("laptop", z17.object({ claims: z17.array(Claim).min(1).max(100) }), Nothing),
+  /** One-time codes used while away. Each becomes an order under its own id, so the next check-in has it. */
+  sendCodes: route("laptop", z17.object({ codes: z17.array(UsedCode).min(1).max(100) }), Nothing),
+  ask: route("laptop", Ask, Nothing),
+  sendPageWords: route("laptop", z17.object({ pages: z17.array(PageWords).min(1).max(8) }), Nothing),
+  /** "We have told them" may be shown only once this has answered. */
+  raiseFlag: route("laptop", z17.object({ id: Id, at: Instant, pictureId: Id.nullable(), what: Trouble }), Nothing),
+  myNotes: route("laptop", z17.object({ localDate: LocalDate.nullable() }), DayNotes),
+  control: route("parent", Nothing, z17.object({
+    serverTime: Instant,
+    children: z17.array(ChildControl),
+    /** Has the household turned searching on? Not there from a server before 0.3. */
+    maySearch: z17.boolean().optional()
+  })),
+  /** The page makes the id at the tap and keeps it when it tries again. */
+  press: route("parent", z17.object({ childId: Id, id: Id, press: PressInput }), Nothing),
+  takeBack: route("parent", z17.object({ childId: Id, orderId: Id }), Nothing),
+  /** One-time codes for one laptop. The secret comes back once, when it is made, and never again. */
+  setCodes: route("parent", z17.object({ deviceId: Id, change: CodeChange }), z17.object({ secret: CodeSecret.nullable() })),
+  answerAsk: route("parent", AskAnswerInput, AskAnswer),
+  /** 'conflict' if somebody has saved since `basedOn`. From tomorrow unless a parent says today. */
+  saveRules: route("parent", z17.object({
+    childId: Id,
+    basedOn: Count,
+    from: z17.enum(["today", "tomorrow"]),
+    draft: RulesDraft,
+    /** Only with a draft for today, while others wait for tomorrow: what is to wait in their place. Both are saved or neither, and the reply is this one. */
+    tomorrow: RulesDraft.optional()
+  }), Rules),
+  notes: route("parent", z17.object({ childId: Id, localDate: LocalDate.nullable() }), DayNotes),
+  answer: route("parent", AnswerInput, Answer),
+  correct: route("parent", CorrectionInput, Correction),
+  /** 'conflict' if the lists are no longer what this parent was looking at. A page from before 0.3 does not say. */
+  saveWords: route("parent", FamilyWords.extend({ basedOn: FamilyWords.optional() }), Nothing),
+  /** Every day still held. 'not-found' unless the household has turned it on. */
+  search: route("parent", z17.object({ childId: Id, words: ShortText }), SearchResult),
+  /** A parent tapped it open, or stopped on it. Kept with the picture and gone with it. */
+  openedPicture: route("parent", z17.object({ pictureId: Id }), Nothing),
+  flagPicture: route("parent", z17.object({ id: Id, childId: Id, pictureId: Id, words: ShortText }), Nothing),
+  sawFlag: route("parent", z17.object({ childId: Id, flagId: Id }), Nothing)
+};
+var addedBodyLimits = {
+  "/api/checkIn": 6e4,
+  "/api/sendCounted": 2e5,
+  "/api/sendClaims": 4e5,
+  "/api/sendPageWords": mostWordsBytes,
+  "/api/saveRules": 4e6,
+  "/api/saveWords": 2e6
+};
+if (Object.values(addedBodyLimits).some((most) => most > limits.bodyBytes)) throw new Error("Bigger than the proxy in front lets through");
+
+// contract/src/api.ts
+import * as z18 from "zod";
 var Nothing2 = z18.object({});
 var route2 = (caller, input, output) => ({ caller, input, output });
 var whichDay = LocalDate.nullable();
@@ -948,6 +926,9 @@ var statuses = { "bad-request": 400, unauthorised: 401, forbidden: 403, "not-fou
 var ErrorBody = z18.object({
   error: z18.object({ code: z18.enum(Object.keys(statuses)), message: z18.string() })
 });
+
+// contract/src/handler.ts
+import * as z19 from "zod";
 
 // <stdin>
 var replies = Object.fromEntries(Object.entries({ ...routes, ...added }).filter(([name, r]) => r.caller === "laptop" || name === "pair").map(([name, r]) => [name, r.output]));

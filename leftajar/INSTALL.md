@@ -857,7 +857,7 @@ The `childId` is in the household: **Settings > Devices & services > Leftajar > 
 **Off for every child until you turn it on, and not yet tried in a real Google document.** When it is on, the laptop copies the comments that show beside a Google document as each picture is taken. Your page lists them, and you can search the days you keep. The child sees the same list and every search.
 
 1. Tell the child first. Their laptop already says that you may turn it on.
-2. Check that their laptop is on 0.2.1 or later.
+2. Check that their laptop is on 0.2.2 or later.
 3. Open **Settings > Devices & services > Leftajar > Reconfigure**. In **The household (JSON)**, add `"copyMessages": true` to that child's line, with a comma before it:
    ```json
    { "childId": "child-1", "name": "Juniper", "updates": "child-1", "copyMessages": true }

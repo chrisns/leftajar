@@ -1,5 +1,5 @@
 {
-  "shape": "c8f2a0540e74871d",
+  "shape": "2c22c2c4aa72db33",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -314,8 +314,7 @@
           "to": "18:00"
         },
         "weekend": "any"
-      },
-      "copyMessages": true
+      }
     },
     "sendMinute": {},
     "sendGaps": {},
@@ -475,8 +474,7 @@
           "at": "2026-12-08T17:21:00Z",
           "seen": null
         }
-      ],
-      "copyMessages": true
+      ]
     },
     "checkIn": {
       "serverTime": "2026-12-08T17:00:00Z",
@@ -911,8 +909,7 @@
         "topics": [
           "volcanoes"
         ]
-      },
-      "messagesOff": true
+      }
     },
     "sendCalls": {},
     "tell": {},
