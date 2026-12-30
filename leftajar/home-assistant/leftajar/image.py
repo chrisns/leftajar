@@ -1,7 +1,6 @@
-"""The newest picture as an entity. OFF until somebody turns it on in the entity's own settings.
+"""The newest picture as an entity. Every login can see it, a child's too: Home Assistant gives them all the key to every image entity.
 
-Home Assistant gives every login the key to every image entity, a child's login too, and has no way to stop it. The same picture in
-the media browser, or in a picture card with media-source://leftajar/newest/<laptop>, is for parents only.
+So it is only ever the newest one, never a locked one. All the others are in media_source.py, for parents only.
 """
 
 from datetime import datetime
@@ -18,8 +17,6 @@ from .parents import NOBODY
 
 
 class NewestPicture(LaptopEntity, ImageEntity):
-    _attr_entity_registry_enabled_default = False
-
     def __init__(self, hass: HomeAssistant, coordinator: LeftajarCoordinator, child_id: str, device_id: str) -> None:
         LaptopEntity.__init__(self, coordinator, "newest_picture", child_id, device_id)
         ImageEntity.__init__(self, hass)

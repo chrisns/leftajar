@@ -14,7 +14,7 @@ import { makeCertificates } from '../../server/test/certificates.ts';
 import { talkTo } from './talk.ts';
 import '../scripts/build.ts';
 
-const image = process.env['HOME_ASSISTANT_IMAGE'] ?? 'ghcr.io/home-assistant/home-assistant:2026.12.4';
+const homeAssistant = process.env['HOME_ASSISTANT_IMAGE'] ?? 'ghcr.io/home-assistant/home-assistant:2026.12.4';
 const name = 'leftajar-live-' + randomUUID().slice(0, 8);
 const work = mkdtempSync(join(tmpdir(), 'leftajar-ha-'));
 const config = join(work, 'config');
@@ -47,7 +47,7 @@ try {
     '  use_x_forwarded_for: true', '  trusted_proxies: [172.16.0.0/12, 192.168.0.0/16, 10.0.0.0/8, 127.0.0.1]', '',
   ].join('\n'));
   docker('volume', 'create', name);
-  docker('run', '-d', '--name', name, '-p', '127.0.0.1::8123', '-v', config + ':/config', '-v', name + ':/leftajar', image);
+  docker('run', '-d', '--name', name, '-p', '127.0.0.1::8123', '-v', config + ':/config', '-v', name + ':/leftajar', homeAssistant);
   findOrigin();
   await started();
   const user = { name: 'Alex', username: 'alex', password: randomUUID(), client_id: origin + '/', language: 'en' };
@@ -230,10 +230,16 @@ try {
   for (const id of [seen.media_content_id, newest]) await assert.rejects(resolve(young, id), /for parents/);
   assert.equal((await fetch(`${origin}/api/leftajar/picture/${id1}/full`, { headers: { authorization: 'Bearer ' + young } })).status, 404);
   assert.equal((await fetch(`${origin}/api/leftajar/picture/${id1}/full`)).status, 401);
-  assert.equal((await states()).some((s) => s.entity_id.startsWith('image.')), false);
+  // But for one: the newest, which is an entity, and so is everybody's.
+  const image = await until('the newest picture', async () => { const s = await state('image.juniper_blue_laptop_newest_picture'); return s && s.state !== 'unknown' ? s : null; }, 30);
+  const everybodys = origin + String(image.attributes['entity_picture']);
+  const newestShown = await fetch(everybodys, { headers: { authorization: 'Bearer ' + young } });
+  assert.equal(newestShown.status, 200);
+  const bigPictures = big.windows.flatMap((w) => (w.pictured ? [w.picture.full] : []));
+  assert.ok(bigPictures.includes(Buffer.from(await newestShown.arrayBuffer()).toString('base64')));
   const childSees = JSON.stringify(await json(fetch(origin + '/api/states', { headers: { authorization: 'Bearer ' + young } })));
   for (const secret of [mark, id1, 'upset', 'spoke_up']) assert.equal(childSees.includes(secret), false, secret);
-  passed('a child\'s login finds no picture anywhere, and nothing of what anybody said');
+  passed('a child\'s login finds no picture but the newest, and nothing of what anybody said');
 
   const { exposed_entities: exposed } = await command<{ exposed_entities: Record<string, Record<string, boolean>> }>(administrator, { type: 'homeassistant/expose_entity/list' });
   assert.deepEqual(Object.entries(exposed).filter(([entity, to]) => entity.includes('juniper') && Object.values(to).some(Boolean)), []);
@@ -245,6 +251,7 @@ try {
   await parent('lockPictures', { pictureIds: [id1] });
   assert.equal((await fetch(origin + url)).status, 404);
   assert.equal((await fetch(origin + latest)).status, 404, 'the same page, so it was locked away too');
+  assert.notEqual((await fetch(everybodys)).status, 200, 'nor in the entity');
   await until('Home Assistant to forget it', async () => resolve(administrator, newest).then(() => false, () => true), 30);
   const left: string[] = [];
   const walk = async (id: string): Promise<void> => { for (const c of (await browse(administrator, id)).children ?? []) { left.push(c.media_content_id); if (c.can_expand) await walk(c.media_content_id); } };
@@ -356,7 +363,7 @@ try {
   await running();
   assert.equal((await fetch(`${origin}/api/picture/${id2}/full`, { headers: { cookie } })).status, 200);
   passed('taken out and put back, it still has its key');
-  console.log('All passed on ' + image);
+  console.log('All passed on ' + homeAssistant);
 } catch (error) {
   console.error(spawnSync('docker', ['logs', '--tail', '40', name], { encoding: 'utf8' }).stderr);
   console.error(spawnSync('docker', ['logs', '--tail', '40', name], { encoding: 'utf8' }).stdout);
@@ -364,7 +371,7 @@ try {
 } finally {
   spawnSync('docker', ['rm', '-f', name]);
   // What Home Assistant wrote belongs to root where Docker keeps owners as they are, and then only root can remove it.
-  spawnSync('docker', ['run', '--rm', '--entrypoint', 'sh', '-v', config + ':/config', image, '-c', 'rm -rf /config/* /config/.[!.]*']);
+  spawnSync('docker', ['run', '--rm', '--entrypoint', 'sh', '-v', config + ':/config', homeAssistant, '-c', 'rm -rf /config/* /config/.[!.]*']);
   spawnSync('docker', ['volume', 'rm', name]);
   certificates.remove();
   rmSync(work, { recursive: true, force: true });

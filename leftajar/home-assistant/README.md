@@ -15,6 +15,7 @@ It is a custom integration, not an add-on, so it works in every kind of Home Ass
 | Numbers and times | Fun minutes, when fun opens and shuts, when homework shuts. **From tomorrow**, as on the parents' page |
 | Call switches | Which calls are allowed |
 | Actions | `leftajar.give_time`, `leftajar.stop_fun`, `leftajar.fun_until`, for automations |
+| **Newest picture** | An image of each laptop's screen, a minute or so old. **Every login can see it** |
 | Media | Every picture, by child, day and hour. For parents only |
 
 The parents' page is still there, at `/leftajar`, with its own passphrase. Only that page has: the first limits, sites, answers to questions, **Keep this**, **Lock this away**, call hours and joining a laptop.
@@ -46,17 +47,17 @@ npm run try -w @leftajar/home-assistant -- --remove
 
 Give it your computer's own address. It makes a Home Assistant in Docker with made-up children. The logins are written to `dist/try/logins.txt`.
 
-To put the newest picture on a dashboard, add a picture card with `media-source://leftajar/newest/<laptop>`. The media browser shows it under the child. A parent sees the picture and anybody else sees an empty card. Not on a tablet on the wall that is signed in as a parent: everybody would see it there. Each look is written down, as on the parents' page.
+To put the newest picture on a dashboard for parents only, add a picture card with `media-source://leftajar/newest/<laptop>`. The media browser shows it under the child. A parent sees the picture and anybody else sees an empty card. Not on a tablet on the wall that is signed in as a parent: everybody would see it there. Each look is written down, as on the parents' page.
 
 ## Who can see what
 
-Home Assistant cannot hide an entity from a login. **Every login, a child's too, can see** the times left, the limits, when a laptop was last heard from, calls, and **Something to look at**. Its history keeps them, for 10 days unless you changed that.
+Home Assistant cannot hide an entity from a login. **Every login, a child's too, can see** the newest picture from each laptop, the times left, the limits, when a laptop was last heard from, calls, and **Something to look at**. Its history keeps them, for 10 days unless you changed that.
 
 Leftajar checks these for itself:
 
-- **Pictures** are for a login that you said is a parent's. Another administrator is refused as well.
+- **All other pictures** are for a login that you said is a parent's. Another administrator is refused as well.
 - **Controls** work for a parent's login and for automations. The child is told who pressed: the parent's name, or "Home Assistant".
-- **Pictures, addresses, titles, searches and messages are in no entity,** so not in history, the logbook or a backup.
+- **Addresses, titles, searches and messages are in no entity.** No picture is in history, the logbook or a backup.
 - **What a child said upset them** is not told in so many words unless you choose it, under **Configure**. Every login would see it.
 - **Voice assistants** are given none of it, unless you turn one on yourself.
 - **Locked away** or past its days means gone from media at once, even from a link made before.
@@ -65,7 +66,7 @@ What it cannot stop:
 
 - **An administrator** can make any login a parent's, read the picture key in `.storage`, or install something that reads everything. Never make a child one.
 - **An automation speaks for a parent.** If a child can start it, the child can use what it does.
-- **Newest picture** is an image entity that is off. Turn it on and every login can see it.
+- **Newest picture** shows one child's screen to a brother or sister with a login. To stop that, turn the entity off in its own settings, and use the picture card above instead.
 - **A link to a picture** from the media browser works for up to a day for whoever holds it.
 - **A backup** holds the picture key, but no picture.
 
