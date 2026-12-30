@@ -79,6 +79,9 @@ jobs:
           - name: Inside Home Assistant
             run: node home-assistant/test/live.ts
             browser: true
+          - name: Two whole evenings inside Home Assistant
+            run: node home-assistant/test/evenings.ts
+            browser: true
           - name: Fresh install
             run: node proof/scripts/all.ts proof/scripts/fresh-install.ts
             browser: false

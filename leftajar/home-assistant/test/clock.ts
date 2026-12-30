@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { BrowserContext, Worker } from 'playwright';
 
@@ -75,8 +75,10 @@ export class Clock {
     const start = join(directory, 'run.mjs');
     writeFileSync(start, forServer + readFileSync(start, 'utf8'));
   }
-  /** directory: the built extension. Before Chromium opens it, each time. */
-  inExtension(directory: string): void {
+  /** directory: the built extension. profile: Chromium's own. Before Chromium opens them, each time. */
+  inExtension(directory: string, profile: string): void {
+    // Chromium keeps the worker's script, and would start it with the clock of the day before.
+    rmSync(join(profile, 'Default/Service Worker'), { recursive: true, force: true });
     for (const file of readdirSync(directory).filter((name) => name.endsWith('.js'))) {
       const path = join(directory, file);
       const code = readFileSync(path, 'utf8').replace(/^\/\/ made-up clock\n[\s\S]*?\n\/\/ end\n/, '');

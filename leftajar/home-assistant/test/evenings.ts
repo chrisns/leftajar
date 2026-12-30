@@ -1,4 +1,4 @@
-// Two made-up evenings from start to finish, in a real Home Assistant: npm run evenings -w @leftajar/home-assistant     About five minutes, at any hour.
+// Two made-up evenings from start to finish, in a real Home Assistant: npm run evenings -w @leftajar/home-assistant     About six minutes, at any hour.
 // A Tuesday and a Wednesday in term time, by a clock that this test holds: see clock.ts. An hour of play passes in two minutes, tea at once.
 // Home Assistant runs in Docker with the integration in it. The laptop is Playwright's Chromium with the built extension. One parent uses Leftajar's
 // own page on a phone, and Home Assistant's buttons.
@@ -8,7 +8,7 @@
 // --extension directory   plays with this build in place of today's, such as one that is on a laptop already. What it never had is left out
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
@@ -47,7 +47,12 @@ let laptop = null as BrowserContext | null;
 try {
   console.log('Starting Home Assistant');
   const home = await startHomeAssistant({ name, out, address: '127.0.0.1', port: await freePort(), owner: { name: 'Alex', username: 'alex' } });
-  clock.inServer(out + 'config/custom_components/leftajar');
+  const integration = out + 'config/custom_components/leftajar/';
+  clock.inServer(integration);
+  // A limit from some later version, that no laptop of today has heard of: seven free minutes.
+  const family = readFileSync(integration + 'server/family.mjs', 'utf8');
+  assert.equal(family.split('var newLimits = [').length, 2);
+  writeFileSync(integration + 'server/family.mjs', family.replace('var newLimits = [', "var newLimits = [{ id: 'made-up', words: 'seven free minutes', uses: (rules) => rules.trustMinutes === 7 }, "));
   const passphrase = password();
   const { flow_id: id } = await home.flow({ handler: 'leftajar' });
   await home.flow({ next_step_id: 'new' }, id);
@@ -85,7 +90,7 @@ try {
   const hasCodes = readFileSync(path(built, 'worker.js'), 'utf8').includes('sendCodes');
   console.log(`Version ${version} of the extension, ${hasCodes ? 'with' : 'without'} one-time codes`);
   const openLaptop = async (): Promise<BrowserContext> => {
-    clock.inExtension(built);
+    clock.inExtension(built, profile);
     const context = laptop = await chromium.launchPersistentContext(profile, {
       channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
       // Set to another time zone than home's. The times must be home's all the same.
@@ -345,7 +350,16 @@ try {
       await until('the pictures that waited', 60, async () => (await saved<unknown[] | undefined>('enforce.unsent') ?? []).length === 0);
     });
   }
-  await step('bedtime again', async () => {
+  await step('limits with something in them that this laptop has never heard of are held back, and the parent reads why', async () => {
+    const { childId: _c, version, startsOn: _s, savedBy: _b, savedAt: _a, ...now } = (await control()).rules.at(-1)!;
+    await alex('saveRules', { childId, basedOn: version, from: 'today', draft: { ...now, trustMinutes: 7, nights: { ...now.nights, beforeSchool: { ...now.nights.beforeSchool, laptopCloses: '21:30' } } } });
+    await clock.pace(fast);
+    await seenOnPhone('the reason', async () => /it must update first, to know about seven free minutes/i.test(await phone.locator('main').innerText()));
+    await clock.pace(1);
+    await shot(phone, '5-held-back');
+    assert.equal(Math.max(...(await saved<{ version: number }[]>('enforce.rules')).map((r) => r.version)), version);
+  });
+  await step('bedtime again, by the limits it has', async () => {
     await again.bringToFront();
     await away('20:28', wednesday);
     await clock.pace(fast);
