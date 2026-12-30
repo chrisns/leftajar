@@ -148,7 +148,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     if (warned.length > 0 && !warned.some((t) => heard.has(t.id))) data.told = toldBefore;
     for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) {
       n.said = true;
-      if (n.id === messagesNews) data.messagesTold = true;
+      if (n.id.startsWith(messagesNews)) data.messagesTold = true;
     }
     stopAt.clear();
     for (const { id, url } of seen.tabs) { const order = orders.get(id); if (order?.stop && !order.cover) stopAt.set(id, { url, at: now + order.stop.inMs }); }
@@ -156,10 +156,10 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
   /** null: could not be read just now, so nothing changes. Turned off, it is forgotten, so that the child hears of it again the next time. */
   function newsOfMessages(data: State['data'], on: boolean | null, now: number): void {
-    if (on && !data.messagesTold) addNews(data, messagesNews, now, messagesOnWords);
+    if (on && !data.messagesTold && !data.news.some((n) => !n.said && n.id.startsWith(messagesNews))) addNews(data, messagesNews + crypto.randomUUID(), now, messagesOnWords);
     if (on !== false) return;
     data.messagesTold = false;
-    data.news = data.news.filter((n) => n.id !== messagesNews);
+    data.news = data.news.filter((n) => !n.id.startsWith(messagesNews));
   }
   /** An order goes when it is over. That the page may hold work does not. */
   function remember(data: State['data'], now: number): void {
@@ -202,7 +202,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     // Homework, searching and the like have no deadline. What does not touch them waits for another page.
     const calm = (t: OpenTab): boolean => { const j = judged.get(t.id)!; return j.shut === null && j.deadline === null; };
     const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London')
-      .filter((n) => n.id !== messagesNews || !nobody); // Copying begins once it is said, so it must be said to somebody.
+      .filter((n) => !n.id.startsWith(messagesNews) || !nobody); // Copying begins once it is said, so it must be said to somebody.
     const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
     // The one that stops soonest speaks for all: what is left is shared.
     const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)

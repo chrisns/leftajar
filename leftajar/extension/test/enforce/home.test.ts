@@ -151,6 +151,13 @@ test('a site made fun for today is told as that, by name, and does not come up o
   await laptop.pass(60);
   expect(laptop.saved.news.at(-1)?.said).toBe(true);
 });
+test('a homework site made fun is told as a change, and not as good news', () => {
+  const what = { kind: 'open-site', site: { domain: 'sums.example', path: null }, as: 'just-play', to: '2026-12-08T18:00:00.000Z' } as const;
+  const told = (kind: 'school' | 'neutral' | 'closed'): string => news({ id: 'o', by: 'Alex', at: '2026-12-08T17:00:00.000Z', what } as Parameters<typeof news>[0], '2026-12-08T17:00:00.000Z', 'Europe/London', { rules: [{ ...juniper, childId: 'child-1', version: 1, startsOn: '2026-12-01', savedBy: 'Alex', savedAt: '2026-12-01T09:00:00.000Z', sites: [{ domain: 'sums.example', path: null, kind }] }], asks: [] });
+  expect([told('school'), told('neutral'), told('closed')]).toEqual([
+    'sums.example uses fun time from now until 18:00. Alex decided.', 'sums.example uses fun time from now until 18:00. Alex decided.', 'Alex opened sums.example until 18:00. It uses fun time.',
+  ]);
+});
 test('a site that was shut and is opened as fun is told as opened, and over homework', async () => {
   const { laptop, alex } = await joined();
   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, sites: [...juniper.sites, { domain: 'shut.example', path: null, kind: 'closed' }] } });

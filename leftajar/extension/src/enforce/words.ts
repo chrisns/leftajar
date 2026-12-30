@@ -50,8 +50,8 @@ const dayWords = (day: string, now: string, timeZone: string): string => {
   return day === today ? 'today' : day === addDays(today, 1) ? 'tomorrow' : new Date(day).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 };
 export const gaveBackWords = (by: string, given: number, day = 'today'): string => `${by} gave you ${given} ${given === 1 ? 'minute' : 'minutes'} back, for ${day}.`;
-/** Its id, and what is said the first time that messages are found to be on. */
-export const messagesNews = 'messages-on';
+/** How its id begins, and what is said when messages are found to be on. Each time has an id of its own: a page left open shows one id only once, and still says that it heard. */
+export const messagesNews = 'messages-on-';
 export const messagesOnWords = 'Your grown-ups can now read and search the comments in your Google documents.';
 /** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
 const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
@@ -62,7 +62,8 @@ function madeFun(order: Order, { rules, asks }: Held, now: string, timeZone: str
   const { what } = order;
   if (what.kind !== 'open-site' || what.as !== 'just-play' || askedOf(order, asks)) return false;
   const inForce = rulesFor(rules, playDay(now, timeZone));
-  return (closest([...builtInSites, ...(inForce?.sites ?? [])], `https://${what.site.domain}${what.site.path ?? '/'}`)?.kind ?? inForce?.unlisted) === 'either';
+  const usual = closest([...builtInSites, ...(inForce?.sites ?? [])], `https://${what.site.domain}${what.site.path ?? '/'}`)?.kind ?? inForce?.unlisted;
+  return usual === 'school' || usual === 'neutral' || usual === 'either';
 }
 /** Said when a code is taken, and to the child's other laptops when they hear. */
 export const codeGave = (what: CodeOrder, now: string, timeZone: string): string => `The code gave you ${hoursAnd(givenBy(what))} of fun. It is open until ${whenAt(what.to, now, timeZone)} at home.`;
@@ -91,7 +92,7 @@ export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' |
     // It waited overnight, and "for today" is no longer so.
     if (id.startsWith('gave-')) return playDay(new Date(at).toISOString(), timeZone) === playDay(new Date(now).toISOString(), timeZone) ? [{ id, text, overHomework: true, stop: false }] : [];
     const order = orders.find((o) => 'order-' + o.id === id);
-    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || id === messagesNews, stop: false }];
+    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || id.startsWith(messagesNews), stop: false }];
     if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
     const said = new Date(now).toISOString();
     return [{ id, text: news(order, said, timeZone, held), overHomework: overHomework[order.what.kind] && !madeFun(order, held, said, timeZone), stop: order.what.kind === 'stop-fun' }];

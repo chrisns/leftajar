@@ -566,7 +566,9 @@ test('messages turned on: said once over homework to a child who is there, count
   expect([await laptop.enforcer.toldOfMessages(), laptop.saved.news]).toEqual([false, []]);
   laptop.messagesOn = async () => true;
   await laptop.pass(60);
-  expect([await laptop.enforcer.toldOfMessages(), doc.page.heard.flatMap((h) => h.say ?? []).filter((s) => s.id === 'messages-on').length > 1]).toEqual([true, true]);
+  // The page is the same one, and shows no id twice, so the second time needs an id of its own.
+  const ids = new Set(doc.page.heard.flatMap((h) => h.say ?? []).filter((s) => s.text === words).map((s) => s.id));
+  expect([await laptop.enforcer.toldOfMessages(), ids.size]).toEqual([true, 2]);
 });
 test('with no limits nobody can be told, so messages stay uncopied', async () => {
   const laptop = new Laptop({ rules: [] });

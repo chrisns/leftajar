@@ -578,7 +578,14 @@ Then follow the card.
 The server is part of the integration, so this is how it is updated. Do it before the laptops, on another day. Laptops keep their pictures while Home Assistant restarts.
 
 1. Make a backup in Home Assistant. It holds the picture key and the household, but no picture.
-2. In `leftajar/`, for a container called `homeassistant`:
+2. Copy the database and the pictures, with the server stopped, for a container called `homeassistant`:
+   ```sh
+   docker stop homeassistant
+   docker cp homeassistant:/leftajar/data ./leftajar-before
+   docker start homeassistant
+   ```
+   The copy holds pictures and nothing deletes it. Keep it where only parents can open it, outside the code, and remove it once the new server works.
+3. In `leftajar/`:
    ```sh
    npm ci
    npm run build -w @leftajar/home-assistant
@@ -586,9 +593,9 @@ The server is part of the integration, so this is how it is updated. Do it befor
    docker cp home-assistant/dist/leftajar homeassistant:/config/custom_components/leftajar
    docker restart homeassistant
    ```
-3. Open the parents' page and see a new picture arrive. If it does not come back, **Settings > Devices & services > Leftajar** says why.
+4. Open the parents' page and see a new picture arrive. If it does not come back, **Settings > Devices & services > Leftajar** says why.
 
-**There is no going back to an older server.** It refuses to start on the newer database, on purpose. If a new one is bad, mend it and go forward. You have a week before laptops lose pictures.
+**There is no going back to an older server.** It refuses to start on the newer database, on purpose: 0.2.2 makes it version 10, and the server of 0.2.1 refuses that. If a new one is bad, mend it and go forward. The only other way is the older server with the copy from step 2, and then everything that came after the copy is lost. You have a week before laptops lose pictures.
 
 ## A child's laptop: aim for ten minutes, allow twenty
 
@@ -876,7 +883,7 @@ The `childId` is in the household: **Settings > Devices & services > Leftajar > 
 
 To turn it off, change `true` to `false`. The copied comments are then deleted within the hour. The pictures stay for their usual days. A picture you keep for longer does not keep its comments.
 
-**A server from before 0.2.2 will not start with `copyMessages` in the household.** If you ever bring one back, such as from a backup, take the word out of every child's line first.
+**A server from before 0.2.2 will not start with `copyMessages` in the household.** If you ever bring one back, such as from a backup, take the word out of every child's line first. It will not open the newer database either: see "A new version of the server".
 
 ## Backing out
 
