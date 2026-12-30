@@ -56,7 +56,7 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
   };
 }
 
-/** Under a tenth free. At a twentieth Kubernetes stops us, and may delete our image. A disk that will not say must not shut the page. */
+/** Under a tenth free. Home Assistant is on the same machine and needs some too. A disk that will not say must not shut the page. */
 const nearlyFull = (core: Core): Promise<boolean> => statfs(core.pictureDir).then(({ bavail, blocks }) => bavail / blocks < 0.1, () => false);
 
 const whoIs = (caller: Caller): { kind: Caller['kind']; name: string } =>
