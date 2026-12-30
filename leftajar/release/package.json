@@ -13,7 +13,9 @@
     "status": "node src/cli.ts status",
     "restage": "node src/cli.ts restage",
     "create-key": "node src/cli.ts create-key",
-    "store-package": "node src/cli.ts store-package"
+    "store-package": "node src/cli.ts store-package",
+    "store-send": "node src/cli.ts store-send",
+    "store-publish": "node src/cli.ts store-publish"
   },
   "dependencies": {
     "@leftajar/contract": "0.0.0"

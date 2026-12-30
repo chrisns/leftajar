@@ -39,22 +39,35 @@ export function checkProof(run: Run, package_: string, wanted: Made, ref = 'refs
   if (!right) throw new Error(`GitHub's proof for this package is not about ${wanted.version} from ${wanted.commit}`);
 }
 
-export function signedOnGitHub(root: string, extensionId: string, run = runIn(root), wait = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); })): Elsewhere {
+const sleep = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
+
+/** Starts a workflow on main, and comes back with its number once it has passed. */
+async function onGitHub(run: Run, wait: typeof sleep, workflow: string, inputs: Record<string, string>): Promise<number> {
+  const request = randomUUID();
+  run(minutes, 'gh', 'workflow', 'run', workflow, '--ref', 'main', ...Object.entries({ ...inputs, request }).flatMap(([name, value]) => ['-f', `${name}=${value}`]));
+  for (let i = 0; i < 40; i += 1) {
+    await wait(3000);
+    const runs = JSON.parse(run(minutes, 'gh', 'run', 'list', '--workflow', workflow, '--limit', '20', '--json', 'databaseId,displayTitle')) as { databaseId: number; displayTitle: string }[];
+    const id = runs.find(({ displayTitle }) => displayTitle.includes(request))?.databaseId;
+    if (id === undefined) continue;
+    console.log(`GitHub has begun: run ${id}`);
+    run(15 * minutes, 'gh', 'run', 'watch', String(id), '--exit-status', '--interval', '5');
+    return id;
+  }
+  throw new Error('GitHub never began');
+}
+
+/** Asks .github/workflows/store.yml to build this commit again and send it for review, or to let out what was approved. */
+export async function storeOnGitHub(root: string, what: 'send' | 'publish', version: string, code: string, run = runIn(root), wait = sleep): Promise<void> {
+  await onGitHub(run, wait, 'store.yml', { what, commit: commitNow(run), version, code });
+}
+
+export function signedOnGitHub(root: string, extensionId: string, run = runIn(root), wait = sleep): Elsewhere {
   return {
     extensionId,
     commit: () => commitNow(run),
     async signedPackage(version, code, commit) {
-      const request = randomUUID();
-      run(minutes, 'gh', 'workflow', 'run', 'release.yml', '--ref', 'main', '-f', `commit=${commit}`, '-f', `version=${version}`, '-f', `code=${code}`, '-f', `request=${request}`);
-      let id: number | undefined;
-      for (let i = 0; id === undefined; i += 1) {
-        if (i === 40) throw new Error('GitHub never began to sign');
-        await wait(3000);
-        const runs = JSON.parse(run(minutes, 'gh', 'run', 'list', '--workflow', 'release.yml', '--limit', '20', '--json', 'databaseId,displayTitle')) as { databaseId: number; displayTitle: string }[];
-        id = runs.find(({ displayTitle }) => displayTitle.includes(request))?.databaseId;
-      }
-      console.log(`GitHub is building and signing ${version}: run ${id}`);
-      run(15 * minutes, 'gh', 'run', 'watch', String(id), '--exit-status', '--interval', '5');
+      const id = await onGitHub(run, wait, 'release.yml', { commit, version, code });
       const folder = mkdtempSync(join(tmpdir(), 'leftajar-signed-'));
       try {
         run(2 * minutes, 'gh', 'run', 'download', String(id), '--name', 'package', '--dir', folder);
