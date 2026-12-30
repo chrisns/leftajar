@@ -1,0 +1,75 @@
+# On the Chrome Web Store, privately
+
+A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Not submitted yet.** Until Google approves it and a laptop has been moved, releases go out as `INSTALL.md` says.
+
+## The first upload, by hand
+
+Google lets nothing but a person make a new item.
+
+1. `npm run store-package -- 0.3.0 leftajar-0.3.0.zip`
+2. In the [developer dashboard](https://chrome.google.com/webstore/devconsole), signed in with an account of that Workspace: **New item**, and the zip.
+3. Fill in the pages below. Leave the family's name, address and server out of all of it.
+4. **Distribution > Visibility: Private**, and choose "Everyone at" your organisation. **Not** public or unlisted.
+5. **Submit for review.** Keep the item ID: it is the new extension ID.
+
+## Store listing
+
+**Description**
+
+> THIS EXTENSION IS PUBLISHED TO (your domain) ONLY.
+>
+> Leftajar takes a picture of the Chrome windows on a child's Chromebook once a minute and sends it to a server that the family runs at home. It is open about it: the child is told in plain words before it starts, its sign stays in the toolbar, and the child can see every picture that their parents can.
+>
+> Parents can also set limits on fun time and sites. The child sees the same limits, is told why a page closed, and can ask for more time. Films saved on the laptop play inside Leftajar, so that they count as fun time too.
+>
+> Banks, sign-in and password pages, video calls and a list of help sites are never pictured, and the parent is never told which page was left out. The camera and microphone are never used.
+>
+> It needs the family's own Leftajar server. Nothing is sent to the developer.
+
+**Category:** Tools. **Language:** English (UK). **Homepage:** `https://chrisns.github.io/leftajar/`
+
+## Privacy
+
+**Single purpose**
+
+> THIS EXTENSION IS PUBLISHED TO (your domain) ONLY. It lets a parent and child look at the child's time online together, and keep to limits that both can see.
+
+| Asked for | Why |
+|---|---|
+| `alarms` | The one-minute timer |
+| `declarativeNetRequest` | Closes sites that a parent has shut, by an exact rule, without reading what is visited |
+| `idle` | No picture is taken while the laptop is locked or nobody is using it |
+| `scripting` | Looks for a password or card box in a page before it is pictured, so that the page can be left out |
+| `storage` | The settings, and the address of the family's server |
+| `system.display` | Where the screens are, to know which windows can be seen |
+| `tabs` | The address and name of the page pictured, and taking the picture |
+| `unlimitedStorage` | Pictures wait on the laptop while the server at home cannot be reached. Films kept for a trip |
+| `webNavigation` | Finds the frames in a page, so that one holding a bank or help site is left out. Applies limits when a page changes |
+| Host permission, all sites | A child may visit any site. Pictures, limits and the check for private pages must work on each. Help sites get no content script |
+
+**Remote code:** no. All of it is in the package, with the film engine.
+
+**Data collected:** personally identifiable information, authentication information (no, unless a page shows it), personal communications, web history, user activity, website content. Read the words beside each box and tick what is true. If in doubt, tick it: a picture can show anything on a page.
+
+**Privacy policy:** `https://chrisns.github.io/leftajar/privacy.html`
+
+## Test instructions
+
+> This is a private extension for one family. It sends only to their own server at home, which cannot be reached from outside, so there is no login to give.
+>
+> Without a server you can see: the setup page, which opens by itself and has the full disclosure and the consent button; and that nothing is pictured or sent before that button has been pressed and the laptop has joined.
+>
+> The server and all of the source are public, to run or to read: https://github.com/chrisns/leftajar
+>
+> vlc/libvlc.wasm is VLC, built from its public source and not changed or hidden by us. The source, patches and build steps are in leftajar/extension/vlc-engine in that repository. It runs in a sandboxed page with no Chrome powers and no network, and plays only films saved on the laptop.
+
+## Pictures
+
+An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the made-up family.
+
+## After approval
+
+- **Trial, then each child:** in the Admin console, pin the version on each child's unit, and leave the trial unit unpinned. Move the pin when the trial is happy.
+- **Undo:** the store puts an earlier version back under a new number, with no review. It goes to everybody, whatever is pinned: try this before it is needed.
+- **A new extension ID** means that each laptop is set up again, as in `KMS.md`, "The switch". The policy then takes the extension from the Chrome Web Store, with no address of ours.
+- **Uploads from GitHub** can begin once the item exists.
