@@ -470,7 +470,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 | Press | It does |
 |---|---|
 | The button for 15 minutes | Gives 15 more minutes of fun |
-| **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept |
+| **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept, but not the rest of a one-time code |
 | **Open a site** | Opens one site that is shut |
 
 **To give fun time back,** look under a day's pictures, at **Time that counted**, and press **Give back** beside the stretch. You need give no reason. For less than all of it, press **Only part of it** under the pictures. What it cost comes back at once. A day from before you chose what becomes of sites on no list has the older button, **What was it?**, instead. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
@@ -779,7 +779,7 @@ On the plane, the child opens a page that is shut, or presses the Leftajar butto
 - **If a code is refused,** wait for the next one. Keep your phone's time on automatic: if you set it by hand, 1Password shows the wrong codes. The laptop may be up to 10 minutes slow or 2 minutes fast. The refusal says what time the laptop thinks it is at home. If that is wrong, codes will not work until it has been home again.
 - **After two wrong codes** the laptop makes the child wait: 1 minute at first, and up to 15.
 - **The time zone does not matter to the codes.** Limits go by the time at home, wherever you are. In New York, a bedtime of 19:00 comes at 14:00.
-- **Stop fun ends a code that is running,** if you press it after the code was used and the laptop can hear from home. A stop from before the code goes on again when the code ends.
+- **Stop fun ends a code that is running,** if you press it after the code was used and the laptop can hear from home. The rest of that code is lost, even if you stopped fun for only a while. A stop you pressed before the code goes on again when the code ends. If the two come within a few minutes of each other, the laptop's clock may put them in the wrong order. Then press **Stop fun** again, or read out the next code.
 - **If the key gets out,** press **Make a new secret** at home. The old one stops when the laptop hears.
 - If the laptop was shut off with "This laptop is not set up yet", or Leftajar is not answering, no code helps.
 

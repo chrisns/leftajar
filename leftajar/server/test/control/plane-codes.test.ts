@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { addDays, playDay } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { all, openDatabase } from '../../src/db.ts';
 import { sixthStep } from '../../src/control/tables.ts';
@@ -57,6 +58,27 @@ test('it can be replaced, given other minutes, and stopped', async () => {
   expect((await set({ what: 'stop' })).secret).toBe(null);
   expect((await heard()).secret).toBe(null);
   await expect(alex.call('setCodes', { deviceId: 'nobody', change: { what: 'make', minutes: 60 } })).rejects.toEqual(failsAs('not-found'));
+});
+test('a stop that ended a code is sent for as long as the code is, and one that did not is let go', async () => {
+  const { alex, blue, clock } = await ready();
+  clock.now = Date.parse(at('03:00')) + day; // in the night after
+  const from = new Date(clock.now).toISOString();
+  const today = playDay(from, 'Europe/London');
+  const gives = [{ day: today, minutes: 60 }, { day: addDays(today, 1), minutes: 60 }];
+  await alex.call('press', { childId: 'juniper', id: 'before', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
+  clock.now += minute;
+  const typed = new Date(clock.now).toISOString();
+  await blue.call('sendCodes', { codes: [{ id: 'code-1', at: typed, what: { kind: 'code', from: typed, to: new Date(clock.now + 120 * minute).toISOString(), gives } }] });
+  clock.now += 39 * minute;
+  await alex.call('press', { childId: 'juniper', id: 'after', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
+  const sent = async (): Promise<string[]> => (await blue.call('checkIn', checking())).orders.map((o) => o.id);
+  expect(await sent()).toEqual(['before', 'code-1', 'after']);
+  clock.now += 21 * minute; // past 04:00
+  expect(await sent()).toEqual(['code-1', 'after']);
+  clock.now += 22 * 60 * minute;
+  expect(await sent()).toEqual(['code-1', 'after']);
+  clock.now += 2 * 60 * minute;
+  expect(await sent()).toEqual([]);
 });
 test('a used code is told once, counts in the sums at home, and stays on the list for as long as pictures', async () => {
   const { alex, blue, control, clock } = await ready();

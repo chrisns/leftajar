@@ -1,4 +1,4 @@
-import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output } from '@leftajar/contract';
+import { ApiError, playDay, whatIsWrongWith, withCodesCut, type Call, type Order, type Output } from '@leftajar/contract';
 import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
 import { plain } from './small.ts';
 import type { Data, State } from './state.ts';
@@ -207,7 +207,7 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
   }
   // A promise must not disappear without a word. The laptop is not told who took it back.
   const sent = new Set(orders.map((o) => o.id));
-  for (const { id, what } of data.orders) {
+  for (const { id, what } of withCodesCut(data.orders)) {
     const lost = what.kind === 'give' ? [what] : what.kind === 'code' ? what.gives : [];
     const today = lost.find((g) => g.day === playDay(at, zone));
     if (today && !sent.has(id)) addNews(data, 'back-' + id, Date.parse(at), `${today.minutes} minutes of fun you were given have been taken back. Go and ask why.`);

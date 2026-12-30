@@ -315,12 +315,15 @@ export function startEnforcing(deps: Deps): Enforcer {
         background(sendCodes(tools).catch(() => undefined));
         break;
       // Its title goes home only where its picture could: a call's or a bank's has names in it, and a search's has the question.
-      case 'ask':
+      case 'ask': {
         // Of a copy, the site inside may be what is shut. Then a yes must name that one, or it would open nothing. The title is still judged by the copy.
-        ask(s, copied(url).find((u) => u === j.question?.url) ?? url, describePage(url, title, tabId === null ? [] : await addressesIn(tabId) ?? [])?.title ?? '', what, now);
+        // Where Chrome will not say what is framed in it, it may be a bank, so no title.
+        const frames = tabId === null ? [] : await addressesIn(tabId);
+        ask(s, copied(url).find((u) => u === j.question?.url) ?? url, (frames && describePage(url, title, frames)?.title) ?? '', what, now);
         background(sendAsks(tools).catch(() => undefined));
         said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.';
         break;
+      }
     }
     await review(s);
     return said;
