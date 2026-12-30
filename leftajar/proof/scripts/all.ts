@@ -1,6 +1,6 @@
 // Everything that needs a browser, after the checks: npm run prove
 // Give some of them by name to run only those, or --list to see the names. GitHub runs each on a computer of its own.
-// --together runs them side by side, which takes as long as the slowest. Most of the time is real minutes passing. Without it, one at a time.
+// --together runs them side by side, five at a time, which takes little longer than the slowest. Most of the time is real minutes passing. Without it, one at a time.
 // Real minutes pass, so leave this computer alone and unlocked. It carries on after a failure, so one run says all that is wrong.
 import { spawn } from 'node:child_process';
 import { beginTests } from '@leftajar/release';
@@ -43,7 +43,13 @@ const run = (script: string): Promise<Result> => new Promise((done) => {
 // All of them, unit tests too: fresh-install.ts runs those. So a pass is noted, and a release of this code need not test it again.
 const noteThePass = wanted.length === 0 ? beginTests(root) : null;
 const results: Result[] = [];
-if (together) results.push(...await Promise.all(scripts.map(run)));
+if (together) {
+  // Five at a time, longest first. All fourteen at once kept a busy Mac so short of time that checks with a deadline failed, and took no less long.
+  const longest = ['browser.ts --part pages', 'enforce', 'scripts/prove', 'fresh', '--part clock', '--part offline', 'extension/scripts/mended'];
+  const place = (script: string): number => (longest.findIndex((part) => script.includes(part)) + longest.length + 1) % (longest.length + 1);
+  const waiting = [...scripts].sort((a, b) => place(a) - place(b));
+  await Promise.all(Array.from({ length: 5 }, async () => { for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) results.push(await run(next)); }));
+}
 else for (const script of scripts) results.push(await run(script));
 const passed = results.every(({ ok }) => ok);
 console.log(['', ...results.map(({ line }) => line), passed ? 'Everything passed' : 'NOT READY'].join('\n'));
