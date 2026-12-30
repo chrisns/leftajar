@@ -1,12 +1,14 @@
 // A Home Assistant that stays on this computer, with a server that ran somewhere else brought into it.
 //   npm run home -w @leftajar/home-assistant -- <folder> <this computer's address> <the address laptops use>
 //   npm run home -w @leftajar/home-assistant -- <folder> --update        this code in place of what it runs. Its data stays
+//   npm run home -w @leftajar/home-assistant -- <folder> --certificate <this computer's address>        a new one, for when the old runs out
 //   npm run home -w @leftajar/home-assistant -- <folder> --remove        its pictures and its key go too
 // The folder must hold household.json, picture.key, and copies of the old server's data and releases, in data/ and releases/. Stop the old one first.
 // Whatever answers at the laptops' address must lead here over https, and trust <folder>/home/authority.pem.
+import { X509Certificate } from 'node:crypto';
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { docker, startHomeAssistant, takeAway } from './start.ts';
+import { certify, docker, startHomeAssistant, takeAway } from './start.ts';
 
 const name = 'leftajar-home';
 const port = 8124;
@@ -16,6 +18,25 @@ const out = from + 'home/';
 if (address === '--remove') {
   takeAway(name, out);
   console.log('Taken away');
+  process.exit();
+}
+async function untilItAnswers(): Promise<void> {
+  const inside = (): string => docker('exec', name, 'python3', '-c', "import ssl,urllib.request as u; print(u.urlopen('https://localhost:8123/leftajar',context=ssl._create_unverified_context()).status)");
+  for (let left = 60; ; left -= 1) {
+    try { if (inside() === '200') return; } catch { /* Not up yet. */ }
+    if (left === 0) throw new Error('It did not come back. See: docker logs ' + name);
+    await new Promise((done) => { setTimeout(done, 1000); });
+  }
+}
+/** When its certificate runs out. */
+const lasts = (): Date => new Date(new X509Certificate(readFileSync(out + 'config/fullchain.pem')).validTo);
+if (address === '--certificate') {
+  if (laptops === '') throw new Error("Say this computer's address too");
+  if (!existsSync(out + 'config')) throw new Error('There is none in ' + out);
+  certify(out, laptops);
+  docker('restart', '-t', '60', name);
+  await untilItAnswers();
+  console.log(`It has a new certificate, until ${lasts().toDateString()}. Laptops cannot reach it until whatever sits in front trusts the new ${out}authority.pem`);
   process.exit();
 }
 if (address === '--update') {
@@ -29,13 +50,9 @@ if (address === '--update') {
   rmSync(component, { recursive: true });
   cpSync(import.meta.dirname + '/../dist/leftajar', component, { recursive: true });
   docker('start', name);
-  const inside = (): string => docker('exec', name, 'python3', '-c', "import ssl,urllib.request as u; print(u.urlopen('https://localhost:8123/leftajar',context=ssl._create_unverified_context()).status)");
-  for (let left = 60; ; left -= 1) {
-    try { if (inside() === '200') break; } catch { /* Not up yet. */ }
-    if (left === 0) throw new Error('It did not come back. See: docker logs ' + name);
-    await new Promise((done) => { setTimeout(done, 1000); });
-  }
+  await untilItAnswers();
   console.log('It runs this code now. The data from before is in ' + out + 'before');
+  if (lasts().getTime() < Date.now() + 180 * 86_400_000) console.log(`ITS CERTIFICATE RUNS OUT on ${lasts().toDateString()}, and laptops then lose home. Make a new one with --certificate`);
   process.exit();
 }
 if (laptops === '') throw new Error('Say the folder, this computer\'s address and the address laptops use');

@@ -43,7 +43,11 @@ try {
   writeFileSync(join(config, 'privkey.pem'), certificates.named.good.key);
   writeFileSync(join(config, 'configuration.yaml'), [
     'recorder:', 'history:', 'logbook:', 'media_source:', 'backup:', 'config:', 'frontend:', 'automation:', '  - alias: Treat', '    triggers: [{ trigger: event, event_type: treat }]',
-    '    actions: [{ action: button.press, target: { entity_id: button.juniper_give_15_more_minutes } }]', '  - alias: Chain', '    triggers: [{ trigger: event, event_type: chain }]', '    actions: [{ action: automation.trigger, target: { entity_id: automation.treat } }]', 'logger:', '  default: info', 'homeassistant:', '  time_zone: Europe/London',
+    '    actions: [{ action: button.press, target: { entity_id: button.juniper_give_15_more_minutes } }]', '  - alias: Chain', '    triggers: [{ trigger: event, event_type: chain }]', '    actions: [{ action: automation.trigger, target: { entity_id: automation.treat } }]',
+    '  - alias: Sends', '    triggers: [{ trigger: event, event_type: sends }]', '    actions: [{ event: treat }]',
+    '  - alias: Turns', '    triggers: [{ trigger: event, event_type: turns }]', '    actions: [{ action: input_boolean.toggle, target: { entity_id: input_boolean.helper } }]',
+    '  - alias: Turned', '    triggers: [{ trigger: state, entity_id: input_boolean.helper }]', '    actions: [{ action: button.press, target: { entity_id: button.juniper_give_15_more_minutes } }]',
+    'input_boolean:', '  helper:', 'logger:', '  default: info', 'homeassistant:', '  time_zone: Europe/London',
     'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem',
     '  use_x_forwarded_for: true', '  trusted_proxies: [172.16.0.0/12, 192.168.0.0/16, 10.0.0.0/8, 127.0.0.1]', '',
   ].join('\n'));
@@ -209,15 +213,15 @@ try {
   assert.equal((await orderBy()).length, count);
   passed('a child\'s login can press none of them');
   // Home Assistant lets any login run an automation by hand, and the run no longer says whose it was.
-  for (const automation of ['automation.treat', 'automation.chain']) await act(young, 'automation.trigger', { entity_id: automation });
+  for (const automation of ['automation.treat', 'automation.chain', 'automation.sends', 'automation.turns']) await act(young, 'automation.trigger', { entity_id: automation });
   await new Promise((resolve) => { setTimeout(resolve, 2000); });
   assert.equal((await orderBy()).length, count);
-  for (const [i, automation] of ['automation.treat', 'automation.chain'].entries()) {
+  for (const [i, automation] of ['automation.treat', 'automation.chain', 'automation.sends', 'automation.turns'].entries()) {
     assert.ok((await act(administrator, 'automation.trigger', { entity_id: automation })).ok);
     await until(automation, async () => (await orderBy()).length === count + i + 1, 15);
   }
   await json(post('/api/events/chain', {}, bearer));
-  await until('an automation that runs another', async () => (await orderBy()).length === count + 3, 15);
+  await until('an automation that runs another', async () => (await orderBy()).length === count + 5, 15);
   passed('nor by running an automation by hand, which a parent still can');
 
   type Media = { media_content_id: string; title: string; thumbnail: string | null; can_expand: boolean; children?: Media[] };
