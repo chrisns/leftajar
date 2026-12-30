@@ -72,9 +72,8 @@ test('nothing is read or kept from a pictured search for a help service, so no l
   expect(read).toHaveBeenCalledTimes(1); // the school page, which is not a search
   expect((await alex.call('search', { childId: 'juniper', words: 'hurting' })).found.map((f) => f.pictureId)).toEqual(['page']);
   const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
-  // Marked as done, so it is not tried again. It is the older of the two, so it comes last.
-  await vi.waitFor(() => { expect(all(db, 'SELECT picture_id FROM picture_words')).toHaveLength(2); }, { timeout: 8000 });
-  expect(read).toHaveBeenCalledTimes(1);
+  // The search was never kept, by the server's own rule, so there is nothing to read.
+  expect(all(db, 'SELECT id FROM pictures')).toEqual([{ id: 'page' }]);
   db.close();
 });
 

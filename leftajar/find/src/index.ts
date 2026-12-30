@@ -23,4 +23,3 @@ export const findInDay: FindInDay = (input) => {
 };
 
 export { searchWords } from './search.ts';
-export { isHelpSearch } from './day.ts';

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
 import { buildPage, buildPages } from '../scripts/build.ts';
-import { clockAt, codesFor, stepAt } from '@leftajar/contract';
+import { clockAt, codesFor, stepAt, type DayNotes } from '@leftajar/contract';
 import { funLeft, now, pretendHousehold, today, type Pretend } from './control-household.ts';
 import { minutes } from './household.ts';
 import { withLaptop } from './control-laptop.ts';
@@ -512,6 +512,54 @@ await check('not looked at yet, until a parent opens a picture in that strip; an
   await page.reload();
   await fresh.first().waitFor();
   assert.equal(await fresh.count(), all - 1, 'home remembers');
+});
+const url = 'https://docs.google.com/document/d/rivers/edit';
+/** What find/ would give, for one document with a comment on it. */
+const unkind = (off = false): Partial<DayNotes> => ({
+  ...(off ? { messagesOff: true } : {}),
+  messages: off ? [] : [{ page: { url, title: 'Rivers project' }, notRead: 2, messages: [{ from: 'page', deviceId: 'juniper-laptop', pictureIds: ['p1'], first: now, last: now, copies: 1, noLongerOnPage: false,
+    message: { kind: 'comment', author: 'Linden Example', timeShown: '4:12 PM Today', text: 'your part is rubbish' } }] }],
+  toLookAt: [{ kind: off ? 'at-random' : 'messages', deviceId: 'juniper-laptop', from: now, to: now, pictureIds: ['p1'], why: off ? 'Picked by chance, so that every page has a turn.' : '1 message on “Rivers project”.' }],
+  notShown: [{ kind: 'new', rows: 3 }],
+});
+await check('messages: a parent sees them, searches, and is told first that the child will see it', { before: (h) => { h.maySearch = true; h.kids['juniper']!.found = unkind(); h.kids['rowan']!.found = unkind(true); } }, async (page, home) => {
+  const juniper = page.getByRole('region', { name: 'Juniper', exact: true });
+  await juniper.getByText('your part is rubbish').waitFor();
+  await juniper.getByText('They are in the pictures below.').waitFor();
+  await page.getByRole('region', { name: 'Rowan', exact: true }).getByText('Messages are not copied or read, as agreed.').waitFor();
+  assert.equal(await button(page, "Search Rowan's days").count(), 0);
+  await button(page, "Search Juniper's days").click();
+  await sheet(page).getByText('Juniper will see that you looked, and for what.').waitFor();
+  await sheet(page).getByLabel('Look for').fill('rubbish');
+  await shot(page, 'search');
+  await button(page, 'Search').click();
+  await sheet(page).getByText('Linden Example: rubbish').waitFor();
+  await sheet(page).getByText('3 pictures not read, so it may still be there.').waitFor();
+  await shot(page, 'search-found');
+  await audit(page);
+  assert.deepEqual(said(home, 'search'), [{ childId: 'juniper', words: 'rubbish' }]);
+});
+await check('messages: the child has the same list under their pictures, shut, with a warning, and a refresh does not shut it', { child: true, size: desktop, before: (h) => { h.kids['juniper']!.found = { ...unkind(), searches: [{ by: 'Alex', at: now, words: 'rubbish' }] }; } }, async (page) => {
+  const list = page.getByRole('region', { name: 'What your grown-ups look at first' });
+  await list.getByText('Alex searched for “rubbish”').waitFor(); // in sight without opening anything
+  assert.equal(await page.getByText('your part is rubbish').isVisible(), false);
+  const [pictures, under] = await Promise.all([page.locator('.strip').last(), list].map(async (l) => (await l.boundingBox())!.y));
+  assert.ok(under! > pictures!, 'under the pictures');
+  await shot(page, 'child-messages-shut', true);
+  await list.getByText('Messages, and what your grown-ups look at first').click();
+  await list.getByText('This list can have unkind words in it. You can open it with a grown-up.').waitFor();
+  await list.getByText('They are in the pictures above.').waitFor();
+  await page.getByText('your part is rubbish').waitFor();
+  await aMinuteLater(page);
+  assert.equal(await page.getByText('your part is rubbish').isVisible(), true);
+  await shot(page, 'child-messages-open', true);
+  await audit(page);
+});
+await check('messages off: the child is not warned of a list that is not there', { child: true, size: desktop, before: (h) => { h.kids['juniper']!.found = unkind(true); } }, async (page) => {
+  await page.getByText('What your grown-ups look at first', { exact: true }).click();
+  await page.getByText('Messages are not copied or read, as agreed.').waitFor();
+  assert.equal(await page.getByText('unkind words').count(), 0);
+  await audit(page);
 });
 // Three minutes before fun shuts: three can still be played, and the rest waits for tomorrow.
 const nearlyShut = (h: Pretend): void => {

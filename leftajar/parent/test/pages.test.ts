@@ -117,7 +117,7 @@ test('the words are true of what a Chromebook really does', () => {
   expect(gapWords('not-pictured').long).toMatch(/video calls/);
   // The words cannot say one thing while the rule does another.
   for (const site of callSites) expect(mayPicture(`https://${site}/`, []), site).toBe(false);
-  const told = notice(7).join(' ');
+  const told = notice(7, null).join(' ');
   expect(told).toMatch(/most searches naming a help service/i); // Not all: what is typed inside a chat cannot be told.
   expect(told).toMatch(/other searches/i);
 });

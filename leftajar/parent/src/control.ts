@@ -10,6 +10,7 @@ import { createSheets } from './sheet.ts';
 import { codesSheet, codesWords } from './sheets/codes.ts';
 import { giveSheet } from './sheets/give.ts';
 import { limitsSheet } from './sheets/limits.ts';
+import { searchSheet } from './sheets/search.ts';
 import { openSiteSheet, sayNoSheet } from './sheets/open-site.ts';
 import { sessionSheet } from './sheets/session.ts';
 import { sitesSheet } from './sheets/sites.ts';
@@ -38,6 +39,7 @@ export function createControl(options: ControlOptions) {
   let children: ShownChild[] = [];
   /** 'old' is a server with none of this. Then the page is 0.1's. */
   let state: 'asking' | 'on' | 'old' | 'lost' = 'asking';
+  let maySearch = false;
   let notes = new Map<string, DayNotes>();
   /** Whose last rows are open. */
   const restOf = new Set<string>();
@@ -60,6 +62,7 @@ export function createControl(options: ControlOptions) {
       const control = reply.children.find((c) => c.childId === childId);
       return control ? [{ childId, name, laptops, control }] : [];
     });
+    maySearch = reply.maySearch ?? false;
     state = 'on';
   }
   const again = async (withNotes = true): Promise<void> => {
@@ -183,8 +186,7 @@ export function createControl(options: ControlOptions) {
       const [day, known] = [options.day(childId), notes.get(childId)];
       const child = children.find((c) => c.childId === childId);
       if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate) return false;
-      return html`${drawLook(day, known, { owner: childId, showRest: restOf.has(childId) })}
-`;
+      return html`${drawLook(day, known, { owner: childId, showRest: restOf.has(childId) })}${maySearch && !known.messagesOff && html`<button class="quiet" data-key="search" data-do="search" data-owner="${childId}">Search ${child.name}'s days</button>`}`;
     },
     /** A parent's own tap has these on show. It is only a mark, so a fault says nothing and the next look tries again. */
     opened(pictureIds: string[]): void {
@@ -242,6 +244,7 @@ export function createControl(options: ControlOptions) {
         case 'limits': { const mine = edits.get(owner) ?? new Map<string, Edit>(); edits.set(owner, mine); sheets.open(limitsSheet(host, owner, mine)); return true; }
         case 'codes': sheets.open(codesSheet(host, owner, laptop)); return true;
         case 'sites': sheets.open(sitesSheet(host)); return true;
+        case 'search': sheets.open(searchSheet(host, owner)); return true;
         case 'look-rest': restOf.add(owner); options.changed(); return true;
         case 'what': sheets.open(sessionSheet(host, { childId: owner, deviceId: laptop, from: Date.parse(from), to: Date.parse(to),
           day: () => options.day(owner) ?? null, notes: () => notes.get(owner) ?? null,

@@ -294,6 +294,8 @@ dialog { color: var(--ink); border: 0; }
 .look li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; gap: 10px; align-items: start; font-size: .9375rem; }
 .look li > div { flex: 1 1 auto; min-width: 0; }
 .look li .frame { flex: none; width: 96px; } .look li > .quiet { flex: none; }
+.look summary { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; }
+.look details[open] > * + * { margin-top: 8px; }
 .look li small { display: block; color: var(--soft); }
 .look p small { display: inline; }
 .look .listed, .not-read { font-weight: 600; } .look li .listed { color: var(--ink); }
