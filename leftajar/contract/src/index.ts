@@ -1,6 +1,7 @@
 export * from './primitives.ts';
 export * from './version.ts';
 export * from './address.ts';
+export * from './copies.ts';
 export * from './calls.ts';
 export * from './help-sites.ts';
 export * from './private.ts';
@@ -9,6 +10,8 @@ export * from './times.ts';
 export * from './sites.ts';
 export * from './rules.ts';
 export * from './orders.ts';
+export * from './totp.ts';
+export * from './plane-codes.ts';
 export * from './pot.ts';
 export * from './claims.ts';
 export * from './corrections.ts';

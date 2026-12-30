@@ -61,6 +61,8 @@ An older way, with a hosts file, is in `docs/desktop-shots/rig/setup.sh`.
 - **`stage-vm.ts` looks stuck for about ten minutes** after its unit tests. It is running the browser suites and prints nothing until they end.
 - **An update waits while Shift is pressed every 20 seconds.** Move `present` away for two minutes, then put it back.
 - Google's, Qwant's and ChatGPT's names need https: `pages.py` answers on 8443 with a made-up certificate and `login.sh` tells Chrome to accept it.
+- **Chromium leaves out the file checks that Google's own Chrome has.** Without `--extension-content-verification=enforce_strict` a damaged Leftajar stays damaged here, and a real Chromebook would have mended it. `login.sh` gives it. Give it to `login.py` too. Leftajar must also be installed while it is on: that is when Chrome notes what each file should hold.
+- **To cut the power:** `docker kill` the container and start it again. New files can wait in memory for 10 minutes or more before ChromeOS writes them to the disk, so a cut soon after an update empties them. Run `sync` inside first if you do not want that.
 - To move both clocks: `stop tlsdated`, `date -s "+6 days"` in the VM, and start the family server with a changed `Date.now`.
 
 - **Judge from what the servers saw, never from a screenshot.** `q shot` has returned old frames. If you must look, take two, a second apart.

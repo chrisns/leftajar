@@ -151,5 +151,7 @@ export const HeartbeatReply = z.object({
   timeZone: ShortText.optional(),
   /** What a parent allows, or null for no limits. Left out by an older server. One we cannot read must not cost us the rest. */
   callRules: CallRules.nullable().optional().catch(undefined),
+  /** May this laptop copy the comments shown in Google documents? Only a plain yes counts. Left out by an older server. */
+  copyMessages: z.boolean().optional().catch(undefined),
 });
 export type HeartbeatReply = z.infer<typeof HeartbeatReply>;

@@ -16,8 +16,10 @@ export class TestServer {
   heartbeats: Input<'heartbeat'>[] = [];
   minutes: (MinuteUpload & { deviceId: string; arrived: number })[] = [];
   gaps = new Map<string, Gap & { deviceId: string }>();
-  /** false is a 0.1 server. */
-  takesWords = false;
+  /** Has it the call for them? */
+  takesWords = true;
+  /** What a parent has set. undefined: a server from before there was a choice. */
+  copyMessages: boolean | undefined = undefined;
   words: PageWords[] = [];
   batches: number[] = [];
   refuseWords: (pages: PageWords[]) => ApiError | null = () => null;
@@ -62,7 +64,7 @@ export class TestServer {
       },
       heartbeat: async (input) => {
         this.heartbeats.push(input);
-        return { serverTime: new Date(this.now()).toISOString(), newestVersion: this.newestVersion, keptDays: this.keptDays, timeZone: this.timeZone, ...(this.callRules !== undefined && { callRules: this.callRules }) };
+        return { serverTime: new Date(this.now()).toISOString(), newestVersion: this.newestVersion, keptDays: this.keptDays, timeZone: this.timeZone, ...(this.callRules !== undefined && { callRules: this.callRules }), ...(this.copyMessages !== undefined && { copyMessages: this.copyMessages }) };
       },
       sendCalls: async ({ calls }, { caller }) => { this.#knowsCalls(); for (const c of calls) this.calls.set(c.id, { ...c, deviceId: caller.deviceId }); return {}; },
       tell: async ({ id, at }, { caller }) => { this.#knowsCalls(); this.tells.set(id, { at, deviceId: caller.deviceId }); return {}; },
@@ -91,6 +93,15 @@ export class TestServer {
         };
       },
       signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody, ...unknown,
+      sendPageWords: async ({ pages }) => {
+        if (!this.takesWords) throw new ApiError('not-found', 'No such call');
+        this.batches.push(pages.length);
+        const refused = this.refuseWords(pages);
+        if (refused) throw refused;
+        for (const p of pages) if (!this.minutes.some((m) => m.windows.some((w) => w.pictured && w.picture.id === p.pictureId))) this.problems.push('Words came before their picture');
+        this.words.push(...pages);
+        return {};
+      },
     } satisfies Handlers,
   });
 }

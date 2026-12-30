@@ -22,6 +22,8 @@ export type Deps = {
   quiet: () => Promise<boolean>;
   /** The laptop belongs to this place from now on. What the limits held for another child goes. */
   becomes: (deviceId: string) => Promise<void>;
+  /** Has the child been told that messages are on? Until then none are copied. */
+  toldOfMessages: () => Promise<boolean>;
 };
 const timer = 'minute';
 /** Chrome fires a late alarm late, never early, so half a period tells a repeat from the next one. */
@@ -269,13 +271,14 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     let reason: GapReason | 'asleep' | null = null;
     let ordinary: Outcome['ordinary'] = 'none';
     try {
-      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), showSign: (tabId, off) => showSign(tabId, off, state) });
+      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), copyMessages: state.data.copyMessages === true && await deps.toldOfMessages().catch(() => false), showSign: (tabId, off) => showSign(tabId, off, state) });
       if (!current()) return;
       ordinary = outcome.ordinary;
       if ('gap' in outcome) reason = outcome.gap;
       else {
         const dropped = await deps.shelf.addMinute(outcome.minute, deviceId);
         if (dropped > 0) problem('Too many pictures were waiting, so the oldest were dropped.');
+        if (outcome.words.length > 0) await deps.shelf.addWords(id, outcome.words).catch((error: unknown) => { problem('The words of a page could not be saved: ' + words(error)); });
       }
     } catch (error) {
       const full = /quota/i.test(String(error));
@@ -336,7 +339,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
       if (offset !== null) d.homeOffsetMs = d.clockOffsetMs = Math.abs(offset) > 2000 ? Math.round(offset) : 0;
       Object.assign(d, { jumps: [], doubts: [] });
       if (!samePlace) refileCalls(d, reply.deviceId, old?.childId !== undefined && old.childId === reply.childId);
-      if (!samePlace) Object.assign(d, { lastMinute: null, openGap: null, gapsToShelve: [] });
+      if (!samePlace) Object.assign(d, { lastMinute: null, openGap: null, gapsToShelve: [], /* It may be another child's. The heartbeat says. */ copyMessages: null });
     });
     if (!samePlace) await remember({ minute: null, callTabs: {} });
     // A different place may mean a different child. What the last one did is never sent as this one's: it goes by place.

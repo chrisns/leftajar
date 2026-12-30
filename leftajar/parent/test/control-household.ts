@@ -2,7 +2,7 @@
 import {
   added, addDays, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, dayUsed, firstToObey, playDay, pot, RulesDraft, Rules,
   whatIsWrongWith, whatIsWrongWithCorrection,
-  type AddedHandlers, type Answer, type Ask, type AskAnswer, type Caller, type ChildControl, type Claim, type Correction, type Counted, type DayNotes, type DayView,
+  type AddedHandlers, type Answer, type Ask, type AskAnswer, type Caller, type ChildControl, type Claim, type CodeView, type Correction, type Counted, type DayNotes, type DayView,
   type Handlers, type Order, type Used,
 } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
@@ -20,7 +20,7 @@ type Child = {
 export type Pretend = Older & {
   kids: Record<string, Child>;
   /** Do the laptops answer? */ hears: boolean; /** What they have done stays done. */ done: Set<string>;
-  /** This is 0.1's server. */ old: boolean; maySearch: boolean;
+  /** This is 0.1's server. */ old: boolean; maySearch: boolean; codes: Record<string, CodeView>;
   /** Does it, and then the reply is lost, once for each name here. */ loses: string[];
   /** Each of 0.2's calls and what it said. */ said: { name: string; input: never }[];
   counted: (childId: string) => DayNotes['counted']; control: (childId: string) => ChildControl; childNow: () => ChildNow;
@@ -65,7 +65,7 @@ export function pretendHousehold(): Pretend {
     return {
       childId, day, rules: child.rules, used: usedBy(childId), asks: child.asks, unseenFlags: [],
       orders: child.orders.map((order) => ({ order, laptops: laptops.map((l) => ({ deviceId: l.deviceId, arrival: arrival(l.version, canObey(l.version) && (home.done.has(order.id) || (home.hears && home.done.add(order.id))) ? { id: order.id, at: now, result: 'done' as const } : null, order.what.kind !== 'give' && order.what.kind !== 'correct' && Date.parse(order.what.to) <= Date.parse(now)) })) })),
-      laptops: laptops.map((l) => ({ deviceId: l.deviceId, canObey: canObey(l.version), rulesVersion: canObey(l.version) ? child.rules.at(-1)?.version ?? 0 : 0, rulesRefused: null, lastCheckIn: canObey(l.version) ? l.lastHeardAt : null })),
+      laptops: laptops.map((l) => ({ deviceId: l.deviceId, canObey: canObey(l.version), rulesVersion: canObey(l.version) ? child.rules.at(-1)?.version ?? 0 : 0, rulesRefused: null, lastCheckIn: canObey(l.version) ? l.lastHeardAt : null, codes: home.codes[l.deviceId] ?? { setting: null, onLaptop: true, used: [] } })),
     };
   };
   const notes = (childId: string, wanted: string | null): DayNotes => {
@@ -82,6 +82,11 @@ export function pretendHousehold(): Pretend {
   const after = (from: number, length: number): string => new Date(from + length * 60_000).toISOString();
   const notMade = async (): Promise<never> => { throw new Error('The pages never make this call'); };
   const handlers: AddedHandlers = {
+    sendCodes: notMade,
+    setCodes: async ({ deviceId, change }, { caller }) => {
+      home.codes = { ...home.codes, [deviceId]: { setting: change.what === 'stop' ? null : { minutes: change.minutes, by: caller.name, at: now }, onLaptop: false, used: [] } };
+      return { secret: change.what === 'make' ? 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ' : null };
+    },
     checkIn: notMade, myRules: notMade, sendCounted: notMade, sendPageWords: notMade, raiseFlag: notMade, saveWords: async (next) => { words = next; return {}; },
     search: async ({ childId, words: asked }, { caller }) => { const { found } = find(childId); found.searches = [...found.searches ?? [], { by: caller.name, at: now, words: asked }]; return { found: [{ pictureId: 'p1', localDate: today, foundIn: 'message', line: 'Linden Example: ' + asked }], more: false, notRead: 3 }; },
     openedPicture: async ({ pictureId }) => { opened.add(pictureId); return {}; }, flagPicture: notMade, sawFlag: notMade,
@@ -150,8 +155,8 @@ export function pretendHousehold(): Pretend {
   });
   const olderFetch = base.fetch;
   const home: Pretend = Object.assign(base, {
-    kids, hears: true, done: new Set<string>(), old: false, maySearch: false, loses: [] as string[], said: [] as Pretend['said'], counted, control,
-    childNow: (): ChildNow => ({ at: now, day, rules: kids['juniper']!.rules, orders: kids['juniper']!.orders, used: usedBy('juniper'), asks: kids['juniper']!.asks.map(({ ask, answer }) => ({ ask, answer, sent: true })) }),
+    kids, hears: true, done: new Set<string>(), old: false, maySearch: false, codes: {} as Record<string, CodeView>, loses: [] as string[], said: [] as Pretend['said'], counted, control,
+    childNow: (): ChildNow => ({ codes: Boolean(home.codes['juniper-laptop']?.setting), at: now, day, rules: kids['juniper']!.rules, orders: kids['juniper']!.orders, used: usedBy('juniper'), asks: kids['juniper']!.asks.map(({ ask, answer }) => ({ ask, answer, sent: true })) }),
     fetch: async (request: Request): Promise<Response> => {
       const name = new URL(request.url).pathname.replace('/api/', '');
       if (!Object.hasOwn(added, name) || home.down || home.old) return olderFetch(request);

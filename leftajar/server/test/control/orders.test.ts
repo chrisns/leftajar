@@ -172,7 +172,7 @@ test('a 0.1 laptop beside a 0.2 one: the parent is told it is too old, and once 
   await blue.call('checkIn', checking({ done: [{ id: 'gift', at: at('17:00'), result: 'cannot' }] }));
   const { orders, laptops } = await control();
   expect(Object.fromEntries(orders[0]!.laptops.map((l) => [l.deviceId, l.arrival]))).toEqual({ [blue.deviceId]: 'cannot', [old.deviceId]: 'laptop-too-old' });
-  expect(laptops.find((l) => l.deviceId === old.deviceId)).toEqual({ deviceId: old.deviceId, canObey: false, rulesVersion: 0, rulesRefused: null, lastCheckIn: null });
+  expect(laptops.find((l) => l.deviceId === old.deviceId)).toEqual({ deviceId: old.deviceId, canObey: false, rulesVersion: 0, rulesRefused: null, lastCheckIn: null, codes: { setting: null, canUse: false, onLaptop: true, used: [] } });
   await old.call('heartbeat', beat('0.2.0'));
   expect((await old.call('checkIn', checking({ rulesVersion: 0 }))).orders).toHaveLength(1);
   expect((await old.call('myRules', {})).rules).toHaveLength(1);

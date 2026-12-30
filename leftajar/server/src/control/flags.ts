@@ -2,13 +2,17 @@ import { ApiError, type FamilyWords, type Flag, type Input, type Laptop, type Pa
 import { close, isSame, open, parent, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
 import { childNamed } from '../laptops.ts';
-import { iso, keptSince, record } from '../core.ts';
+import { iso, keptSince, messagesOn, record } from '../core.ts';
 
 // ---------- Words copied from the page ----------
 
 const aboutWords = (pictureId: string): string => `page-words:${pictureId}`;
-/** Of a picture this laptop did not send, or that we do not hold, nothing is kept and nothing is said. */
+/**
+ * Of a picture this laptop did not send, or that we do not hold, nothing is kept and nothing is said. Nor with messages off:
+ * a laptop that has not heard yet then clears what it was holding.
+ */
 export function savePageWords(core: ControlCore, laptop: Laptop, pages: readonly PageWords[]): void {
+  if (!messagesOn(core, laptop.childId)) return;
   transaction(core.db, () => {
     for (const page of pages) {
       run(core.db, `INSERT INTO page_words (picture_id, sealed) SELECT id, ? FROM pictures WHERE id = ? AND laptop_id = ? AND child_id = ? AND at > ? ON CONFLICT DO NOTHING`,
@@ -16,7 +20,7 @@ export function savePageWords(core: ControlCore, laptop: Laptop, pages: readonly
     }
   });
 }
-export const pageWordsBetween = (core: ControlCore, childId: string, from: number, to: number): PageWords[] =>
+export const pageWordsBetween = (core: ControlCore, childId: string, from: number, to: number): PageWords[] => !messagesOn(core, childId) ? [] :
   all<{ picture_id: string; sealed: Uint8Array }>(core.db,
     'SELECT picture_id, page_words.sealed FROM page_words JOIN pictures ON pictures.id = picture_id WHERE child_id = ? AND at >= ? AND at < ? AND at > ? ORDER BY at, picture_id',
     childId, from, to, keptSince(core)).map((r) => open<PageWords>(core, r.sealed, aboutWords(r.picture_id)));

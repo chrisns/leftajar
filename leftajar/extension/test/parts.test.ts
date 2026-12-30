@@ -30,7 +30,7 @@ it('works out which windows show', () => {
 
 it('has a stand-in shelf that behaves', async () => { 
   const shelf = new MemoryShelf();
-  expect(await checkShelf(shelf, async (id) => { shelf.damaged.add(id); })).toHaveLength(18);
+  expect(await checkShelf(shelf, async (id) => { shelf.damaged.add(id); })).toHaveLength(28);
 });
 
 it('drops by number and by size, oldest first, and by age whichever clock is slow', () => {

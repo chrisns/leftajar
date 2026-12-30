@@ -9,7 +9,7 @@ const root = new URL('../../', import.meta.url).pathname;
 // A Mac left alone would sleep, and a sleeping one pictures nothing. This ends when we do.
 if (process.platform === 'darwin' && process.argv[2] !== '--list') spawn('caffeinate', ['-di', '-w', String(process.pid)], { stdio: 'ignore' }).unref();
 /** Only prove.ts writes server/dist and parent/dist, and the two in parent/ write different shots, so they can run together. */
-const known = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts --part clock', 'extension/scripts/browser.ts --part pages', 'extension/scripts/browser.ts --part offline', 'extension/scripts/browser.ts --part boxes', 'extension/scripts/known-page.ts', 'extension/scripts/enforce-browser.ts', 'extension/scripts/mended-browser.ts', 'extension/scripts/resist-browser.ts', 'parent/test/control-browser.ts', 'parent/test/mended-browser.ts', 'proof/scripts/fresh-install.ts'];
+const known = ['proof/scripts/prove.ts', 'parent/test/browser.ts', 'parent/test/with-server.ts', 'extension/scripts/browser.ts --part clock', 'extension/scripts/browser.ts --part pages', 'extension/scripts/browser.ts --part offline', 'extension/scripts/browser.ts --part boxes', 'extension/scripts/known-page.ts', 'extension/scripts/enforce-browser.ts', 'extension/scripts/codes-browser.ts', 'extension/scripts/mended-browser.ts', 'extension/scripts/resist-browser.ts', 'parent/test/control-browser.ts', 'parent/test/mended-browser.ts', 'proof/scripts/fresh-install.ts'];
 
 if (process.argv[2] === '--list') { console.log(known.join('\n')); process.exit(); }
 const together = process.argv.includes('--together');

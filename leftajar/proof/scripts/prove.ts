@@ -129,7 +129,8 @@ try {
   await step('a picture arrives by itself and is on the parent page', async () => {
     await until('it arrives', 20, async () => (await minutes()).length > 0);
     await phone.reload();
-    await phone.getByRole('button', { name: clock(first) + ', Page at docs.example' }).waitFor();
+    // Pictures are at least 30 seconds apart, so the one after joining and the timer's own can both be from this minute.
+    await phone.getByRole('button', { name: clock(first) + ', Page at docs.example' }).first().waitFor();
   });
   await step('two windows side by side are both pictured', async () => {
     const [opened] = await Promise.all([context.waitForEvent('page'), onLaptop(async () => {

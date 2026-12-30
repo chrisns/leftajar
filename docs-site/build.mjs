@@ -15,12 +15,13 @@ const require = createRequire(import.meta.url);
 const fail = (message) => { throw new Error(message); };
 const read = (path) => readFileSync(join(repo, path), 'utf8').replaceAll('\r\n', '\n');
 const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const version = JSON.parse(read('leftajar/extension/package.json')).version;
 const slug = (s) => s.toLowerCase().replace(/[`*"'“”‘’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const sources = {
   install: 'leftajar/INSTALL.md', first: 'docs/FIRST-CHROMEBOOK.md', readme: 'leftajar/README.md',
-  server: 'leftajar/server/README.md', deploy: 'leftajar/deploy/README.md', extension: 'leftajar/extension/README.md',
-  vm: 'docs/TESTED-ON-CHROMEOS.md',
+  server: 'leftajar/server/README.md', ha: 'leftajar/home-assistant/README.md', extension: 'leftajar/extension/README.md',
+  find: 'leftajar/find/README.md', vm: 'docs/TESTED-ON-CHROMEOS.md',
 };
 
 const text = Object.fromEntries(Object.entries(sources).map(([key, path]) => [key, read(path)]));
@@ -43,12 +44,12 @@ function after(source, words) {
   return text[source].slice(at + words.length).split(/\n#{1,4} /)[0].trim();
 }
 
-/** The lines the child is read and the words for a gap, taken from the program itself. */
+/** The lines the child is read and the words for a gap, taken from the program itself. Messages are off for every child, so their line is the one for off. */
 const words = read('leftajar/parent/src/words.ts');
 const literal = (s) => s.slice(1, -1).replaceAll("\\'", "'");
 function notice() {
   const body = /export const notice[^[]*\[\] => \[\n([\s\S]*?)\n\];/.exec(words)?.[1] ?? fail('Cannot find the notice in words.ts');
-  const lines = body.split('\n').map((l) => l.trim().replace(/,$/, '')).map((l) => (l.startsWith("'") ? literal(l) : /days?'\)\}\.`/.test(l) ? 'The pictures are kept for 7 days.' : fail('A line of the notice this build cannot read: ' + l)));
+  const lines = body.split('\n').map((l) => l.trim().replace(/,$/, '')).map((l) => (l.startsWith("'") ? literal(l) : /^messages \? /.test(l) ? literal(l.slice(l.lastIndexOf(" : '") + 3)) : /days?'\)\}\.`/.test(l) ? 'The pictures are kept for 7 days.' : fail('A line of the notice this build cannot read: ' + l)));
   return lines.map((l) => '- ' + l).join('\n');
 }
 function gaps() {
@@ -167,6 +168,8 @@ function linkUp(html, page) {
     });
     if (page.steps !== 'no') s = s.replace(/(?<![\w-])([Ss]tep)s? ([1-9])(?![\d.])/g, (whole, _w, n) => { const to = step(n); return to && !to.startsWith(page.file) ? `<a href="${to}">${whole}</a>` : whole; });
     return s.replaceAll('<code>../docs/FIRST-CHROMEBOOK.md</code>', '<a href="setup-first-try.html">the first try</a>')
+      .replaceAll('<code>home-assistant/README.md</code>', '<a href="setup-home-assistant.html">the Home Assistant page</a>')
+      .replaceAll('<code>server/README.md</code>', '<a href="ref-server.html">the servers</a>')
       .replaceAll('<code>INSTALL.md</code>', '<a href="setup-plan.html">the setup guide</a>');
   }).join('');
 }
@@ -200,12 +203,12 @@ const head = (page) => `<!DOCTYPE html>
 const guilloche = `<svg class="masthead-guilloche" aria-hidden="true" viewBox="0 0 1600 120" preserveAspectRatio="xMidYMid slice"><defs><pattern id="weave" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 0 24 Q 12 0 24 24 T 48 24" fill="none" stroke="currentColor" stroke-width="0.5"/><path d="M 0 24 Q 12 48 24 24 T 48 24" fill="none" stroke="currentColor" stroke-width="0.5"/></pattern></defs><g class="guilloche-drift"><rect x="-200" y="0" width="2000" height="120" fill="url(#weave)"/></g></svg>`;
 const masthead = `<header class="masthead">${guilloche}
 <div class="rule top"></div>
-<div class="masthead-row"><a class="brand" href="index.html"><span class="brand-cns">left</span><span class="brand-dot"></span><span class="brand-me">ajar</span><span class="brand-blog">/ docs</span></a><span class="masthead-meta"><em>Version 0.1</em></span></div>
+<div class="masthead-row"><a class="brand" href="index.html"><span class="brand-cns">left</span><span class="brand-dot"></span><span class="brand-me">ajar</span><span class="brand-blog">/ docs</span></a><span class="masthead-meta"><em>Version ${version}</em></span></div>
 <div class="rule"></div>
 <nav class="masthead-nav" aria-label="Main"><div class="nav-left"><a href="setup-plan.html">Set up</a><a href="use-parent-page.html">Use it</a><a href="fix-quiet.html">Put it right</a><a href="ref-how.html">Reference</a></div><div class="search"><label class="sr" for="q">Search the documentation</label><input class="field" id="q" type="search" placeholder="Search" autocomplete="off"><div id="results" class="results" hidden></div></div></nav>
 <div class="rule"></div></header>`;
 const nav = (page) => groups.map((g, i) => `<p class="side-h"><span class="numeral">§${String(i + 1).padStart(2, '0')}</span> ${escape(g.name)}</p><ul>${g.pages.map((p) => { const full = pages.find((x) => x.id === p.id); return `<li><a href="${full.file}"${p.id === page.id ? ' aria-current="page"' : ''}>${escape(full.nav)}</a></li>`; }).join('')}</ul>`).join('');
-const colophon = `<footer class="colophon"><div class="orn" aria-hidden="true">❦</div><p class="cl-foot">Leftajar 0.1. No real family is shown on any page. Set in the CNS design system.</p></footer>`;
+const colophon = `<footer class="colophon"><div class="orn" aria-hidden="true">❦</div><p class="cl-foot">Leftajar ${version}. No real family is shown on any page. Set in the CNS design system.</p></footer>`;
 
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'assets'), { recursive: true });

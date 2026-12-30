@@ -65,3 +65,20 @@ export const thirdStep = `
 export const fourthStep = `
   CREATE TABLE opened (picture_id TEXT PRIMARY KEY REFERENCES pictures(id) ON DELETE CASCADE) STRICT;
 `;
+
+/** The fifth: one-time codes for a laptop that is away. held is the version it says it has. */
+export const fifthStep = `
+  CREATE TABLE code_secrets (
+    laptop_id TEXT PRIMARY KEY REFERENCES laptops(id) ON DELETE CASCADE, version INTEGER NOT NULL, sealed BLOB, minutes INTEGER NOT NULL,
+    by_parent TEXT NOT NULL, at INTEGER NOT NULL, held INTEGER NOT NULL
+  ) STRICT;
+  CREATE TABLE codes_used (
+    id TEXT PRIMARY KEY, laptop_id TEXT NOT NULL REFERENCES laptops(id) ON DELETE CASCADE, child_id TEXT NOT NULL, at INTEGER NOT NULL, minutes INTEGER NOT NULL
+  ) STRICT;
+`;
+
+/** The sixth: whether a laptop spoke of codes when it was last heard. Not its version: an undo sends older code out under a higher one. */
+export const sixthStep = `
+  ALTER TABLE check_ins ADD COLUMN knows_codes INTEGER NOT NULL DEFAULT 0;
+  UPDATE check_ins SET knows_codes = 1 WHERE laptop_id IN (SELECT laptop_id FROM code_secrets WHERE held > 0);
+`;

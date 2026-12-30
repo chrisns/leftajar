@@ -11,6 +11,9 @@ import { coverFor } from './cover-words.ts';
 import { behind, leftOf, notUsed, thenFun, untilShut, warning } from './words.ts';
 
 const withTime = (cover: Cover, opens: string | null): Cover => (opens ? { ...cover, opens } : cover);
+/** A code opens what the minutes, the hours or a stop have shut, and nothing else. */
+export const withBox = (cover: Cover, { shut }: Pick<Judged, 'shut'>, { codes }: Pick<Judge, 'codes'>): Cover =>
+  (codes && (shut === 'no-time-left' || shut === 'fun-closed' || shut === 'stopped' || shut === 'laptop-closed') ? { ...cover, code: true } : cover);
 export const notOpenPage = (url: string): string => chrome.runtime.getURL(notOpen) + '#' + url;
 
 /** What a second on this page is taken from, by the same sum as pot(). */
@@ -66,7 +69,7 @@ export function forPage(judge: Judge, tab: { shown: string; url: string; showing
   const inMs = until === null ? 0 : Math.max(0, until - now);
   return {
     kind: 'leftajar-page', say,
-    cover: judged.shut && graceUntil === null ? withTime(coverFor(judged.shut, judged.buttons, judged.site, stillAt(judged)), judge.opens(judged)) : null,
+    cover: judged.shut && graceUntil === null ? withTime(withBox(coverFor(judged.shut, judged.buttons, judged.site, stillAt(judged)), judged, judge), judge.opens(judged)) : null,
     // Only a site the parents themselves put down as a game. One that is merely on no list may hold a drawing.
     game: closest(judge.sites, tab.url)?.kind === 'just-play' && !judge.heldWork(tab.url),
     inside: isBlank(tab.shown) && tab.url !== tab.shown ? tab.url : null,

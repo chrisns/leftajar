@@ -1,7 +1,7 @@
-import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
+import { builtInSites, closest, copied, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
 import { opensAt, usedNow } from '@leftajar/rules';
 import { asYouTube, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
-import type { Claimed, State } from './state.ts';
+import { allOrders, type Claimed, type State } from './state.ts';
 import type { Why } from './cover-words.ts';
 import { whenAt } from './words.ts';
 
@@ -12,6 +12,8 @@ export type Judge = {
   /** There are some and they cannot be used, or a grown-up must join this laptop first. Fun is shut by the lists alone. */
   broken: boolean;
   sites: readonly SiteRule[];
+  /** Can a one-time code be typed here? */
+  codes: boolean;
   /** pressed: may what the child said with a button count here? See judgeTab() in look.ts. */
   of: (url: string, pressed?: boolean) => Judged;
   /** When a shut page opens by itself, in words. null: it does not, or we cannot say. */
@@ -35,6 +37,7 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
   const used = zone ? usedNow(now, zone, data.used, data.notes, data.unsent) : null;
   const sites = rules?.sites ?? state.salvaged;
   const unjoined = data.unjoined && !rules && !state.broken;
+  const orders = allOrders(data);
   const running = data.claims.filter((c) => c.claim.finishedAt === null);
 
   function claimOn(url: string): Claimed | null {
@@ -49,12 +52,20 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
 
   function one(url: string, pressed: boolean): Judged {
     const claim = pressed ? claimOn(url) : null;
-    const question: Question = { rules, now: at, url, orders: data.orders, used, claim: claim && asked(claim) };
+    const question: Question = { rules, now: at, url, orders, used, claim: claim && asked(claim) };
     const verdict = decide(question);
     return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
   }
+  /**
+   * A translator or an archive shows another site under its own name. Where that site is on the list as fun or closed, so is the copy.
+   * It can only make the answer stricter: a copy of homework is not homework, since anybody can write such an address.
+   */
+  const listed = (url: string): string[] => copied(url).filter((u) => {
+    const kind = closest([...builtInSites, ...sites], u)?.kind;
+    return kind !== undefined && kind !== 'school' && kind !== 'neutral';
+  });
   return {
-    rules, broken: state.broken || unjoined, sites,
+    rules, broken: state.broken || unjoined, sites, codes: rules !== null && !!data.codes?.secret,
     heldWork: (url) => data.work.some((site) => covers(site, url)),
     opens({ shut, question }) {
       // Tomorrow never comes for a site that is closed.
@@ -74,11 +85,12 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
       try {
         if (state.broken) throw new Error('The saved rules cannot be read');
         const other = straightened(url);
-        return [one(url, pressed), ...(other === null ? [] : [one(other, pressed)])].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
+        // A button is for the page itself, never for a copy of it.
+        return [one(url, pressed), ...(other === null ? [] : [one(other, pressed)]), ...listed(url).map((u) => one(u, false))].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
       } catch (error) {
         data.trouble = 'The rules could not be used: ' + (error instanceof Error ? error.message : String(error)).replace(/[a-z-]+:\/\/\S+/gi, '(address)').slice(0, 200);
         // What a parent opened as homework is on no list, and must not be shut by a fault of ours.
-        const opened = data.orders.flatMap(({ what }) => (what.kind === 'open-site' && within(what, at) ? [{ ...what.site, kind: what.as }] : []));
+        const opened = orders.flatMap(({ what }) => (what.kind === 'open-site' && within(what, at) ? [{ ...what.site, kind: what.as }] : []));
         return isAtHome([...sites, ...opened], url) ? without('neutral', null) : without('ask', 'fault');
       }
     },

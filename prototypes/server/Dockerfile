@@ -2,13 +2,13 @@
 #   docker build -f server/Dockerfile -t leftajar-server .
 # It will not start in production until passkey sign-in is finished. See README.md.
 
-FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS build
 WORKDIR /build
 COPY . .
 RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund \
  && npx esbuild server/src/main.ts --bundle --platform=node --target=node22 --format=esm --outfile=/build/out/server.mjs
 
-FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 ENV NODE_ENV=production \
     PROTOTYPE_MODE=production \
     PROTOTYPE_HOST=0.0.0.0 \

@@ -31,6 +31,8 @@ export const DayView = z.object({
   /** That day's calls, and each time the child said that one upset them. All left out by an older server. */
   calls: z.array(CallView).optional(), tells: z.array(TellView).optional(),
   callRules: CallRules.nullable().optional(),
+  /** Have the parents turned messages on for this child? Left out by a server that cannot say. */
+  copyMessages: z.boolean().optional(),
 });
 export type DayView = z.infer<typeof DayView>;
 

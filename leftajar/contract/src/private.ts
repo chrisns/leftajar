@@ -1,5 +1,6 @@
 import { isOnSite, readAddress, reportableUrl, type Page } from './address.ts';
 import { callSites } from './calls.ts';
+import { inner } from './copies.ts';
 import { helpSites } from './help-sites.ts';
 
 
@@ -63,8 +64,11 @@ const helpNames = /* @__PURE__ */ (() => new RegExp([
   /\b(?:chilline|childilne|childine|childlien|childlne|childlnie|samaratans|samaritens|samaritins|samaratins|sammaritans|samartians|samaritons|samaritains|nspc|nsppc|npscc|nscpp)\b/,
   /\bsamaritan\s+(?:help\s*line|phone|number|chat)\b/,
 ].map((name) => name.source).join('|'), 'i'))();
-/** Letters nobody can see, such as a soft hyphen, can come with a copied word. And wide letters are the same letters. */
-const namesHelp = (text: string): boolean => helpNames.test(text.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
+/**
+ * Letters nobody can see, such as a soft hyphen, can come with a copied word. And wide letters are the same letters.
+ * find/ asks it too, of words copied from a page or read from a picture.
+ */
+export const namesHelp = (text: string): boolean => helpNames.test(text.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
 function searchesForHelp(url: string, title: string): boolean {
   const address = readAddress(url);
   const place = address.kind === 'web' ? searches.find((s) => s.host.test(address.host) && s.path.test(address.path)) : undefined;
@@ -77,31 +81,6 @@ const partsOf = (path: string): string[] => path.split('/').filter((part) => !/^
   try { return decodeURIComponent(part.replaceAll('+', ' ')); } catch { return part; }
 });
 
-/**
- * The page that another site is showing a copy of, or is about to send somebody to: Google Translate, the Internet Archive, a
- * fast copy for phones, or a "you are leaving" page. With its question, which may be a search.
- */
-function inner(url: string): string[] {
-  const address = readAddress(url);
-  if (address.kind !== 'web' || url.startsWith('blob:')) return [];
-  const { host, path } = address;
-  const { search, searchParams } = new URL(url);
-  const whole = (found: string): string => (/^https?:\/\//i.test(found) ? found : 'https://' + found);
-  const full = (found: string | undefined): string[] => (found ? [whole(found) + search] : []);
-  const named = (...names: string[]): string[] => names.flatMap((n) => searchParams.getAll(n)).filter((found) => /^https?:\/\//i.test(found));
-  if (host.endsWith('.translate.goog')) return full(host.slice(0, -'.translate.goog'.length).replace(/--|-/g, (dash) => (dash === '-' ? '.' : '-')) + path);
-  if (/^translate\.google\./.test(host)) return searchParams.getAll('u').filter(Boolean).map(whole);
-  if (/^(www\.)?translatetheweb\.com$/.test(host)) return searchParams.getAll('a').filter(Boolean).map(whole);
-  if (/^(www\.)?google\./.test(host) && path === '/url') return named('q', 'url');
-  if (/^(www\.)?google\./.test(host) && path === '/imgres') return named('imgurl', 'imgrefurl');
-  if (/^((www|m|music)\.)?youtube\.com$/.test(host) && path === '/redirect') return named('q');
-  // The archive's own address may have lost a slash from "https://" on the way.
-  // The date is often left out. A first part with a dot or a colon is no date but the page itself.
-  if (host === 'web.archive.org') return full(/^\/(?:web|save)\/(?:[^/.:]+\/)?(.+?)\**$/.exec(path)?.[1]?.replace(/^(https?):\/+/i, '$1://'));
-  if (/(^|\.)(cdn\.ampproject\.org|bing-amp\.com)$/.test(host)) return full(/^\/\w+\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  if (/^www\.(google|bing)\./.test(host)) return full(/^\/amp\/(?:s\/)?(.+)$/.exec(path)?.[1]);
-  return [];
-}
 /** The address, and that of any page inside it: four deep, and tooDeep if there are more. */
 function unwrap(url: string): { all: string[]; tooDeep: boolean } {
   const all = [url];

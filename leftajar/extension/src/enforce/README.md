@@ -9,7 +9,7 @@ The extension's second worker. It counts, warns, shuts and asks. `rules/` decide
 | `npx vitest run extension/test/enforce` | Against a hand-written Chrome, with the real rules and the real server |
 | `node extension/scripts/enforce-browser.ts --keep <directory>` | Six minutes in Playwright's Chromium, with a WebRTC stream standing in for a streamed game |
 
-`node extension/scripts/mended-browser.ts` is three minutes more, on what people who tried to break it found: who hears what a child types to us, what holds back an update, and homework at odd addresses with our worker dead. `node extension/scripts/resist-browser.ts` is two more, on pages that tear our cover down, refuse to be left or flood us with made-up events.
+`node extension/scripts/codes-browser.ts` is two minutes on codes, with home switched off. `node extension/scripts/mended-browser.ts` is three minutes more, on what people who tried to break it found: who hears what a child types to us, what holds back an update, and homework at odd addresses with our worker dead. `node extension/scripts/resist-browser.ts` is two more, on pages that tear our cover down, refuse to be left or flood us with made-up events.
 
 ## What still holds when a part has died
 
@@ -41,6 +41,17 @@ A page is left only if it was never open, or if the parents listed it as `just-p
 - "Is there half-typed work?" is answered inside the page. The words are never saved or sent.
 - What a child types into a box of ours is meant to be unheard by the page. There is one known exception, which loading the page again ends.
 - The `?` part of an address stays on the laptop. Two videos differ only there.
+
+## Codes for a plane
+
+A parent reads out a one-time code (RFC 6238) and `codes.ts` checks it here, with nobody to ask. What it gives is an order of its own kind, laid beside home's until home has told it back.
+
+- **It works once.** Only a code from after the newest one taken will do. Home time decides, and that does not go back with the laptop's clock. So an unused code that a child saw earlier fails too, unless the laptop was off or shut when they saw it.
+- **It is saved before it is said.** With no room on the disk it is refused.
+- **Guesses:** 25 codes in a million are right at any moment. After two wrong ones come waits of 1, 2, 5, 10 and then 15 minutes, by the steady clock. That is under one chance in 350 for a day and a night of trying.
+- **The secret stays in the worker,** in `chrome.storage.local`, which no page or page script of ours may read. It is not sealed further. What keeps a child from it is Google Admin: developer tools off, and no developer mode. Anybody who gets past those can read it, and could also turn the limits off.
+- **A clock put forward with home away stays forward,** so true codes fail until home is heard. The refusal says what time it takes it to be.
+- **Just before 04:00** at home, a page may warn that fun is about to close while a code still runs. It does not close.
 
 ## Beside the pictures
 

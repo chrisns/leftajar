@@ -34,6 +34,8 @@ test('everything we say is sealed can be read back through the server, and none 
   await alex.call('flagPicture', { id: 'flag-2', childId: 'juniper', pictureId: 'p1', words: secret.parentFlag });
   await alex.call('keepPicture', { keepId: '11111111-1111-4111-8111-111111111111', pictureId: 'p1', note: secret.keepNote, reviewOn: null });
   await blue.call('sendCalls', { calls: [{ id: 'call-1', service: 'zoom', from: at('16:20'), to: at('16:40') }] });
+  // Its secret is random, so plane-codes.test.ts is what looks for that on the disk.
+  await alex.call('setCodes', { deviceId: blue.deviceId, change: { what: 'make', minutes: 60 } });
   // Another page, long after: locking takes its picture, name and address away from everybody.
   await blue.call('sendMinute', pictured(start - 3 * minute, `https://${lockedPage}/`, 'zq-locked-title', 'p2'));
   await alex.call('lockPictures', { pictureIds: ['p2'] });

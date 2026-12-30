@@ -7,6 +7,7 @@ import { Rules, RulesDraft } from './rules.ts';
 import { Site, SiteKind } from './sites.ts';
 import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
 import { limits } from './laptop.ts';
+import { CodeChange, CodeSecret, CodeSetting, UsedCode } from './plane-codes.ts';
 import { ChildControl, DayNotes } from './control-views.ts';
 import { FamilyWords, mostWordsBytes, PageWords, SearchResult, Trouble } from './words.ts';
 
@@ -42,6 +43,8 @@ export const added = {
       /** Why the newest from home were not believed. */
       rulesRefused: ShortText.nullable(),
       done: z.array(OrderAnswer).max(200),
+      /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
+      codes: Count.optional(),
     }),
     z.object({
       serverTime: Instant,
@@ -53,6 +56,10 @@ export const added = {
       used: z.array(Used),
       /** The last seven days'. */
       askAnswers: z.array(AskAnswer),
+      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. One we cannot read must not cost us the rest. Not there if there is none, or from a server before 0.2.2. */
+      gaveBack: z.array(z.object({ id: Id, by: ShortText, minutes: z.number().int().min(1), day: LocalDate })).optional().catch(undefined),
+      /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
+      codes: CodeSetting.optional().catch(undefined),
     })),
   /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
   myRules: route('laptop', Nothing, z.object({ rules: z.array(Rules).max(2) })),
@@ -62,6 +69,8 @@ export const added = {
    */
   sendCounted: route('laptop', z.object({ minutes: z.array(Counted).min(1).max(500) }), z.object({ used: z.array(Used) })),
   sendClaims: route('laptop', z.object({ claims: z.array(Claim).min(1).max(100) }), Nothing),
+  /** One-time codes used while away. Each becomes an order under its own id, so the next check-in has it. */
+  sendCodes: route('laptop', z.object({ codes: z.array(UsedCode).min(1).max(100) }), Nothing),
   ask: route('laptop', Ask, Nothing),
   sendPageWords: route('laptop', z.object({ pages: z.array(PageWords).min(1).max(8) }), Nothing),
   /** "We have told them" may be shown only once this has answered. */
@@ -74,6 +83,8 @@ export const added = {
   /** The page makes the id at the tap and keeps it when it tries again. */
   press: route('parent', z.object({ childId: Id, id: Id, press: PressInput }), Nothing),
   takeBack: route('parent', z.object({ childId: Id, orderId: Id }), Nothing),
+  /** One-time codes for one laptop. The secret comes back once, when it is made, and never again. */
+  setCodes: route('parent', z.object({ deviceId: Id, change: CodeChange }), z.object({ secret: CodeSecret.nullable() })),
   answerAsk: route('parent', AskAnswerInput, AskAnswer),
   /** 'conflict' if somebody has saved since `basedOn`. From tomorrow unless a parent says today. */
   saveRules: route('parent', z.object({ childId: Id, basedOn: Count, from: z.enum(['today', 'tomorrow']), draft: RulesDraft,

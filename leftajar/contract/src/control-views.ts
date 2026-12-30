@@ -2,6 +2,7 @@ import * as z from 'zod';
 import { Ask, AskAnswer } from './asks.ts';
 import { Answer, Claim, Correction } from './claims.ts';
 import { Arrival, Order } from './orders.ts';
+import { CodeView } from './plane-codes.ts';
 import { Counted, Used } from './pot.ts';
 import { Rules } from './rules.ts';
 import { Count, Id, Instant, LocalDate, ShortText } from './primitives.ts';
@@ -29,8 +30,14 @@ export const DayNotes = z.object({
   words: FamilyWords,
   /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
   searches: z.array(Searched).optional(),
+  /** The parents have messages off for this child, so none were copied or read, as agreed. Not there otherwise. */
+  messagesOff: z.boolean().optional(),
   /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
   opened: z.array(Id).optional(),
+  /** What the parents had chosen for sites on no list on this day. Not there if they had chosen nothing, or from a server before 0.2.2. */
+  unlistedAfter: z.enum(['uses-fun', 'stays-free']).optional(),
+  /** Parents who have looked at this day, by name and no more: never when, or how often. A child is not told who has not. Not there from a server before 0.2.2. */
+  lookedBy: z.array(ShortText).optional(),
 });
 export type DayNotes = z.infer<typeof DayNotes>;
 
@@ -53,6 +60,8 @@ export const ChildControl = z.object({
     canObey: z.boolean(),
     /** What it said last. 0 is none. */
     rulesVersion: Count, rulesRefused: ShortText.nullable(), lastCheckIn: Instant.nullable(),
+    /** One-time codes for when it is away. Not there from a server that has none. */
+    codes: CodeView.optional(),
   })),
 });
 export type ChildControl = z.infer<typeof ChildControl>;

@@ -19,10 +19,10 @@ export function button(label: string, press: () => void, className = ''): HTMLBu
   return made;
 }
 /** What the child is told. My pictures shows the same words. */
-export function notice(keptDays: number | null): HTMLElement {
+export function notice(keptDays: number | null, messages: boolean): HTMLElement {
   const card = el('section', '', 'card');
   const list = el('ul');
-  list.append(...told(keptDays).map((line) => el('li', line)));
+  list.append(...told(keptDays, messages).map((line) => el('li', line)));
   card.append(el('h2', 'What this laptop does'), list);
   return card;
 }

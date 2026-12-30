@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { exampleRules } from '@leftajar/contract/example';
 import type { Order, Rules } from '@leftajar/contract';
-import { drawRules, funWords } from '../src/cards.ts';
+import { drawRules, drawTime, funWords } from '../src/cards.ts';
 import { firstRules } from '../src/saving.ts';
 import { endOfDay, funNow, momentOf, type Held } from '../src/fun.ts';
 import { minutes, orderWords, trustWords, unlistedWords } from '../src/say.ts';
@@ -57,6 +57,25 @@ test('a stop wins over everything, tells who, and ends by itself', () => {
   const stopped = held({ orders: [order({ kind: 'stop-fun', from: '2026-12-22T16:00:00Z', to: '2026-12-22T17:00:00Z' }), order({ kind: 'fun-until', from: '2026-12-22T16:00:00Z', to: '2026-12-22T21:00:00Z' })] });
   expect(funWords(now(stopped, '16:30'), zone)).toMatchObject({ big: 'Stopped', small: 'until 17:00, by Alex' });
   expect(now(stopped, '17:00').now).toBe('open');
+});
+test('a code read out after a stop opens fun until it ends, and "Stop fun" is there to press. A stop after the code wins', () => {
+  const [stopAt, codeAt, codeTo] = ['2026-12-22T16:00:00Z', '2026-12-22T16:30:00Z', '2026-12-22T17:30:00Z'];
+  const stop = (from: string) => order({ kind: 'stop-fun', from, to: '2026-12-23T04:00:00Z' }, from, 'stop' + from);
+  const code = order({ kind: 'code', from: codeAt, to: codeTo, gives: [{ day, minutes: 60 }] }, codeAt, 'code');
+  const buttons = (orders: Order[], clock: string): string => {
+    const child = { childId: 'juniper', name: 'Juniper', control: { day, rules: [exampleRules.juniper], orders: orders.map((o) => ({ order: o, laptops: [] })), used: null, laptops: [], takenBack: [] } };
+    return drawTime(child as never, `2026-12-22T${clock}:00Z`, zone, undefined).text;
+  };
+  const before = held({ orders: [stop(stopAt), code] });
+  expect(now(before, '16:20')).toMatchObject({ now: 'stopped' });
+  expect(now(before, '16:40')).toMatchObject({ now: 'open', stop: { from: codeTo, after: 'code' } });
+  expect(funWords(now(before, '16:40'), zone).lines[0]).toBe('Stops at 17:30, by Alex');
+  expect(now(before, '17:40')).toMatchObject({ now: 'stopped' });
+  expect(buttons([stop(stopAt), code], '16:40')).toContain('data-do="stop"');
+  for (const orders of [[code, stop('2026-12-22T16:35:00Z')], [stop(stopAt), code, stop('2026-12-22T16:35:00Z')]]) {
+    expect(now(held({ orders }), '16:40')).toMatchObject({ now: 'stopped', stop: { after: null } });
+    expect(buttons(orders, '16:40')).toContain('Start fun again');
+  }
 });
 test('fun may go on later: the newest wins, and it never closes earlier than the rules', () => {
   const longer = (to: string, at: string) => order({ kind: 'fun-until', from: '2026-12-22T16:00:00Z', to }, at);
