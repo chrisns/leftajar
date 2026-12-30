@@ -15,9 +15,10 @@ async function withInside(rules: Partial<RulesDraft> = {}) {
   const home = await setUp();
   const child = await home.laptop();
   const parent = await home.parent();
+  // Its version first: what becomes of sites on no list cannot be chosen for a laptop too old to know it.
+  await child.call('heartbeat', beat({ version: '0.2.0' }));
   await parent.call('saveRules', { childId: 'juniper', basedOn: 0, from: 'today', draft: RulesDraft.parse({ ...exampleRules.juniper, ...rules }) });
   await child.call('sendMinute', minuteAt(start, [shown('https://secret-address.example/', 'secret title')]));
-  await child.call('heartbeat', beat({ version: '0.2.0' }));
   await child.call('sendCalls', { calls: [{ id: 'c1', service: 'meet', from: new Date(start).toISOString(), to: new Date(start).toISOString() }] });
   await child.call('tell', { id: 't1', at: new Date(start).toISOString() });
   await home.close();
