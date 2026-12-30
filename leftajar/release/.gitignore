@@ -4,3 +4,4 @@ changes.diff
 tested.json
 !kept/*.crx
 !retired/kept/*.crx
+store-last.zip

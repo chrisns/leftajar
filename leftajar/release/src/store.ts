@@ -8,5 +8,8 @@ import type { Files } from './zip.ts';
 export function forStore(files: Files, version: string, hidden: Private): Files {
   const problems = problemsIn(files, version, hidden);
   if (problems.length > 0) throw new Error(`This must not go to the store:\n${problems.map((p) => '  - ' + p).join('\n')}`);
-  return withManifest(files, { update_url: undefined });
+  return withoutAddress(files);
 }
+
+/** What GitHub builds, with no list of names to check against. It must come to the code that was checked and agreed here. */
+export const withoutAddress = (files: Files): Files => withManifest(files, { update_url: undefined });

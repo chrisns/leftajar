@@ -1,0 +1,75 @@
+# Sends one commit of the extension to our private item in the Chrome Web Store, or lets out what the store has approved. There is no secret here:
+# Google trusts a short pass from GitHub that says which repository and environment is asking, and gives a token that lasts minutes.
+# `npm run store-send` and `npm run store-publish` start it. Google signs what goes to a laptop.
+#
+# Set up once: leftajar/release/STORE.md. The environment `store` must take the main branch only.
+name: The Chrome Web Store
+run-name: Store ${{ inputs.what }} ${{ inputs.version }} for ${{ inputs.request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: Send for review or publish, required: true, type: choice, options: [send, publish] }
+      commit: { description: The whole commit, required: true, type: string }
+      version: { description: The version, required: true, type: string }
+      code: { description: The code of the files that were agreed to. Not needed to publish, required: false, type: string }
+      request: { description: A word to find this run by, required: true, type: string }
+
+permissions: {}
+concurrency: { group: store }
+
+jobs:
+  store:
+    name: Send or publish
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    environment: store
+    permissions:
+      contents: read
+      checks: read
+      id-token: write # to say who is asking, to Google
+    defaults:
+      run:
+        working-directory: leftajar
+    env:
+      WHAT: ${{ inputs.what }}
+      COMMIT: ${{ inputs.commit }}
+      VERSION: ${{ inputs.version }}
+      CODE: ${{ inputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: It is on main, and every check has passed on it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$WHAT" == publish || "$CODE" =~ ^[0-9a-f]{32}$ ]]
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          git merge-base --is-ancestor "$COMMIT" "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs?check_name=CI%20passed" \
+            --jq '.check_runs[] | select(.conclusion == "success" and .app.slug == "github-actions") | .id' | grep -q .
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - run: npm ci
+      # Only now, so that nothing before this could reach the store.
+      - id: google
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.STORE_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.STORE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 900s
+          create_credentials_file: false
+      - run: node release/src/cli.ts store-here "$WHAT" "$VERSION" "$CODE"
+        env:
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_ITEM: ${{ vars.STORE_ITEM }}
+          STORE_TOKEN: ${{ steps.google.outputs.access_token }}
