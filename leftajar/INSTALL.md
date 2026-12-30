@@ -1040,6 +1040,14 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - A closed site was also shut when seen through an archive. A translated Childline page was left alone.
 - Fun time given back from the parents' page arrived.
 
+**Seen working on the same Chromebook** (version 0.2.3, the same morning):
+
+- It updated itself from 0.2.2, once a document with typed words in it was closed.
+- A code used after **Stop fun** gave its hour and no more. A code used after **Stop fun in 5 min** kept fun open.
+- A wrong code, and the same code twice, were refused.
+- The print window showed no strip of ours, and only the cover of a page that is shut.
+- With `"helpLine": "none"`, the child's pages named nobody.
+
 **Seen working in Home Assistant** (2026.12.4 in Docker, by a test that GitHub runs too): joining, pictures, updates, every control and action, an automation giving time, and a child's login and another administrator being refused the pictures and the controls.
 
 **Unproven on a real Chromebook:**
@@ -1057,7 +1065,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - The licensing steps and the **Override**.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - What a controller or a real streamed game does when fun ends.
-- Printing.
+- Paper out of a printer. Only the print window was looked at.
 - A closed site seen through a translator.
 - Messages in Google documents: not in a real signed-in document either.
 - The other controls in Home Assistant, such as the call switches, with a real Chromebook listening.
