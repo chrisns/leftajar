@@ -78,7 +78,8 @@ const [stopNow, takeBack] = [() => press({ kind: 'stop-fun', inMinutes: 0, forMi
 // ---- The browser ----
 const open = async (): Promise<BrowserContext> => {
   const context = await chromium.launchPersistentContext(profile, {
-    channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
+    // macOS may keep a browser that is new to it off the local network, and then no stream arrives. CHECK_CHROMIUM names one that is let through.
+    ...(process.env['CHECK_CHROMIUM'] ? { executablePath: process.env['CHECK_CHROMIUM'] } : { channel: 'chromium' }), headless: true, viewport: null, ignoreHTTPSErrors: true,
     args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768',
       `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
   });
