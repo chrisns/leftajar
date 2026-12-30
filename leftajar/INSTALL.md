@@ -678,6 +678,31 @@ Then check that a private window cannot be opened, and that **End process** is g
 
 **The day before.** Leave the laptop open and signed in on the home Wi-Fi until your page no longer says "Still to arrive" for it, and Version says "the newest". Send out no new version in the last few days before you go: a bad one could not be put right until you are home.
 
+**Set up codes, if the laptop has limits.** From version 0.2. A code from 1Password gives fun time with no internet at all, such as on a plane. Do this at home, a day or more before you go:
+
+1. On your page, under **Limits and sites**, press **Set up codes** for that laptop. Choose how much fun one code gives. It is 1 hour unless you change it.
+2. Copy the key. In 1Password, edit or make an item, add a **one-time password**, and paste it in. Share the item with the other parent. The key is shown only this once.
+3. Type the code that 1Password shows into the page, to check it.
+4. Leave the laptop on until your page no longer says "Not on the laptop yet". Then use up one code on the laptop, to see it work.
+
+On the plane, the child opens a page that is shut, or presses the Leftajar button. There is a box for a code there. Read them the six numbers. Fun opens at once, for the time you chose, even after bedtime or **Stop fun**, and the laptop says how much it gave. Each code works once. A second one adds the same again. A code never opens a site you have closed. Once home, your page lists the codes that were used.
+
+- **If a code is refused,** wait for the next one. Keep your phone's time on automatic: if you set it by hand, 1Password shows the wrong codes. The laptop may be up to 10 minutes slow or 2 minutes fast. The refusal says what time the laptop thinks it is at home. If that is wrong, codes will not work until it has been home again.
+- **After two wrong codes** the laptop makes the child wait: 1 minute at first, and up to 15.
+- **The time zone does not matter to the codes.** Limits go by the time at home, wherever you are. In New York, a bedtime of 19:00 comes at 14:00.
+- **If the key gets out,** press **Make a new secret** at home. The old one stops when the laptop hears.
+- If the laptop was shut off with "This laptop is not set up yet", or Leftajar is not answering, no code helps.
+
+**What can be watched or played with no internet.** Try each one at home with the Wi-Fi off. All of this is **unproven** on a real Chromebook.
+
+| What | With the settings in step 4 |
+|---|---|
+| A film saved as a file, opened from the Files app | It opens in Chrome's own Gallery. **It needs no code, is not counted, and Leftajar cannot close it, even at bedtime.** Take it off the laptop afterwards |
+| A web game that keeps itself on the laptop | Works, with a code. Few do. A streamed game, such as on Luna, never can |
+| YouTube downloads | Google offers them in Chrome with YouTube Premium. Nobody has tried it on a managed account |
+| Netflix, Disney+ and Prime Video downloads | No. They need the Android apps, which are off. Leftajar cannot limit or picture those |
+| Google Docs, Slides and Sheets | If offline use is turned on for the account and the file. Google's own offline extension may be blocked by step 4 |
+
 **While you are away.** No pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. A child who has never signed in on that laptop needs the internet the first time.
 
 **A week or longer?** The first days' pictures will go, and your page will not mention them. That is the promise made to the children: 7 days from when they were taken, then deleted. Tell the child so. One exception: if the laptop was off for more than three days while away, it cannot tell that from a changed clock. Pictures already waiting can then stay on it for up to 7 more days of the clock, or until it is home. If you want to talk about something, look at the laptop together while you are away.

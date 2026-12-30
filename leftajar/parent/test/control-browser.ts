@@ -847,12 +847,12 @@ await check('codes for a plane: made once, checked, and never shown again; then 
   await shot(page, 'codes-first');
   await audit(page);
   await sheet(page).getByRole('button', { name: 'Set up codes' }).click();
-  const address = await sheet(page).locator('.secret').textContent() ?? '';
-  assert.match(address, /^otpauth:\/\/totp\/Leftajar[^?]*\?secret=[A-Z2-7]{32}&/);
+  const key = await sheet(page).locator('.secret').textContent() ?? '';
+  assert.match(key, /^[A-Z2-7]{32}$/);
   await sheet(page).getByLabel(/type the code 1Password shows/).fill('000000');
   await button(page, 'Check it').click();
   await sheet(page).getByText('That is not the code for this laptop').waitFor();
-  const [code] = await codesFor(/secret=([A-Z2-7]+)/.exec(address)![1]!, [stepAt(Date.now())]);
+  const [code] = await codesFor(key, [stepAt(Date.now())]);
   await sheet(page).getByLabel(/type the code 1Password shows/).fill(code!);
   await button(page, 'Check it').click();
   await sheet(page).getByText('That is right.').waitFor();
@@ -861,7 +861,7 @@ await check('codes for a plane: made once, checked, and never shown again; then 
   await audit(page);
   await page.keyboard.press('Escape');
   await gone(page);
-  assert.ok(!(await page.content()).includes(/secret=([A-Z2-7]+)/.exec(address)![1]!));
+  assert.ok(!(await page.content()).includes(key));
   await row.getByText(/ each\. Not on the laptop yet/).waitFor();
   home.codes['juniper-laptop'] = { ...home.codes['juniper-laptop']!, onLaptop: true, used: [{ at: now, minutes: 60 }] };
   await page.reload();

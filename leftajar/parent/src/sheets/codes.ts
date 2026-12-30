@@ -29,8 +29,8 @@ export function codesSheet(host: Host, childId: string, deviceId: string): Sheet
       const now = view();
       if (secret) {
         return html`<p>In 1Password, open or make an item, choose <b>Edit</b>, add a <b>one-time password</b>, and paste this in. Share the item with the other grown-ups.</p>
-          <p class="secret"><code>${setupAddress(secret, laptop())}</code></p>
-          <div class="chips"><button type="button" data-tap="copy" data-value="address">Copy it</button><button type="button" data-tap="copy" data-value="key">Copy only the key</button></div>${copied && html`<p role="status">${copied}</p>`}
+          <p class="secret"><code>${secret}</code></p>
+          <div class="chips"><button type="button" data-tap="copy" data-value="key">Copy it</button><button type="button" data-tap="copy" data-value="address">Copy it as an otpauth address</button></div>${copied && html`<p role="status">${copied}</p>`}
           <p class="soft">It is shown only now. Anybody who has it can make codes. If it gets out, make a new one here.</p>
           ${field('typed', 'Now type the code 1Password shows, to check', typed, { hint: '123 456', max: 9, mode: 'numeric' })}
           ${checked === 'right' && html`<p role="status"><b>That is right.</b> ${now?.onLaptop ? 'The laptop has it too.' : 'The laptop has not got it yet. Leave it open at home until this page says it has.'} Then try one code on the laptop, before you go.</p>`}
