@@ -317,3 +317,10 @@ describe('nothing is worked out from a search for help', () => {
     expect(row!.why).not.toMatch(/childline/i);
   });
 });
+
+test('exclamation marks go from the edges of a word and stay inside it, however many there are', () => {
+  expect(plainWords('!!Stop!! ok! a!b !!! y')).toEqual(['stop', 'ok', 'a!b', 'y']);
+  const began = performance.now();
+  expect(plainWords('!'.repeat(200_000) + 'x' + '!'.repeat(200_000) + 'y')).toHaveLength(1);
+  expect(performance.now() - began).toBeLessThan(2000);
+});
