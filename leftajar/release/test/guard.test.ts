@@ -168,6 +168,17 @@ describe('what the manifest asks for', () => {
     ['optional_permissions', { optional_permissions: ['history'] }], ['externally_connectable', { externally_connectable: { matches: ['https://thief.example/*'] } }],
     ['content_scripts', { content_scripts: [{ matches: ['<all_urls>'], js: ['x.js'] }] }], ['file:///*', { host_permissions: ['<all_urls>', 'file:///*'] }],
   ])('%s is refused', (what, changes) => { expect(check(changes)).toEqual([expect.stringContaining(`${what}, which nobody agreed`)]); });
+  test('a thinner wall round VLC is refused', () => {
+    const policy = real['content_security_policy'] as { extension_pages: string; sandbox: string };
+    expect(check({ content_security_policy: { ...policy, sandbox: policy.sandbox.replace('connect-src blob:', 'connect-src *') } })).toEqual([expect.stringContaining('content_security_policy, which nobody agreed')]);
+    expect(check({ content_security_policy: { ...policy, sandbox: policy.sandbox.replace('sandbox allow-scripts', 'sandbox allow-scripts allow-same-origin') } })).toEqual([expect.stringContaining('content_security_policy, which nobody agreed')]);
+    expect(check({ sandbox: { pages: [] } })).toEqual([expect.stringContaining('sandbox, which nobody agreed')]);
+  });
+  test('VLC\'s engine is refused when a file of it is changed, added or missing', () => {
+    const manifest = Buffer.from(JSON.stringify({ ...real, version: '0.1.0', update_url: manifestUpdateUrl }));
+    const found = problemsIn(new Map([['manifest.json', manifest], ['vlc.html', Buffer.from('')], ['vlc/engine.js', Buffer.from('changed')], ['vlc/more.js', Buffer.from('')]]), '0.1.0', { baseAddress: 'https://jar.home.example', names: [] });
+    expect(found).toEqual(expect.arrayContaining(['vlc/engine.js is not the VLC file that was agreed', 'vlc/more.js is not the VLC file that was agreed', 'vlc/libvlc.wasm is missing']));
+  });
 
   test('INSTALL.md blocks the worst permissions on the laptop, and none that we need', () => {
     const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');

@@ -91,7 +91,7 @@ export function problemsIn(files: ReadonlyMap<string, Buffer>, version: string, 
     ['its own version written into the code, which would be wrong after an undo', new RegExp(`(["'\`])${escaped(version)}\\1`)],
     ...hidden.names.map((name, i): [string, RegExp] => [`name ${i + 1} on your list`, new RegExp(`(?<![\\p{L}\\p{N}])${escaped(name)}(?![\\p{L}\\p{N}])`, 'iu')]),
   ];
-  for (const name of Object.keys(vlcParts)) if (!files.has(name)) problems.push(`${name} is missing`);
+  if (files.has('vlc.html')) for (const name of Object.keys(vlcParts)) if (!files.has(name)) problems.push(`${name} is missing`);
   for (const [name, data] of files) {
     // Somebody else's, and known to the byte. So there is nothing of ours to look for in it.
     if (name.startsWith('vlc/')) { if (createHash('sha256').update(data).digest('hex') !== vlcParts[name]) problems.push(`${name} is not the VLC file that was agreed`); continue; }

@@ -89,7 +89,7 @@ it('builds a package that says nothing about us', async () => {
   expect(manifest).toHaveProperty('options_ui', { page: 'setup.html', open_in_tab: true });
   expect(files).toContain('setup.html');
   const places = [...text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]);
-  expect(new Set(places)).toEqual(new Set(['json-schema.org', 'unlisted.invalid' /* any page on no list */, 'play.invalid' /* any game */, 'film.invalid' /* our own page for films */, 'www.childline.org.uk', 'updates.invalid', 'www.youtube.com' /* where a youtu.be link goes */]));
+  expect(new Set(places)).toEqual(new Set(['json-schema.org', 'unlisted.invalid' /* any page on no list */, 'play.invalid' /* any game */, 'film.invalid' /* our own page for films */, 'engine.invalid' /* where VLC's scripts think they are, and never go */, 'www.childline.org.uk', 'updates.invalid', 'www.youtube.com' /* where a youtu.be link goes */]));
   expect(text).not.toMatch(/chrome\.management|juniper|rowan|\b192\.168|\/Users\//i);
   await expect(buildExtension({ out: tmpdir(), updateUrl: null })).rejects.toThrow('Not touching it');
 });
