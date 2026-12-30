@@ -241,6 +241,19 @@ try {
   for (const secret of [mark, id1, 'upset', 'spoke_up']) assert.equal(childSees.includes(secret), false, secret);
   passed('a child\'s login finds no picture but the newest, and nothing of what anybody said');
 
+  // A made-up code: the laptop checks them, so home only has to make the secret, hand it over, and hear what was used.
+  const { secret } = await parent('setCodes', { deviceId, change: { what: 'make', minutes: 60 } });
+  const ask = { rulesVersion: 0, rulesRefused: null, done: [], holdSeconds: 0 };
+  const { codes } = await laptop('checkIn', { ...ask, codes: 0 } as never);
+  assert.deepEqual([secret?.length, codes?.secret, codes?.minutes], [32, secret, 60]);
+  await laptop('checkIn', { ...ask, codes: codes!.version } as never);
+  const usedAt = new Date().toISOString();
+  await laptop('sendCodes', { codes: [{ id: randomUUID(), at: usedAt, what: { kind: 'code', from: usedAt, to: new Date(Date.now() + 3_600_000).toISOString(), gives: [{ day: localDate, minutes: 60 }] } }] });
+  const told = (await parent('control', {})).children.find((c) => c.childId === child!.childId)!.laptops.find((l) => l.deviceId === deviceId)!.codes!;
+  assert.deepEqual([told.onLaptop, told.used.map((u) => u.minutes)], [true, [60]]);
+  assert.equal(JSON.stringify(await json(fetch(origin + '/api/states', { headers: bearer }))).includes(secret!), false);
+  passed('one-time codes: the secret goes to the laptop and to no entity, and a used code is heard of');
+
   const { exposed_entities: exposed } = await command<{ exposed_entities: Record<string, Record<string, boolean>> }>(administrator, { type: 'homeassistant/expose_entity/list' });
   assert.deepEqual(Object.entries(exposed).filter(([entity, to]) => entity.includes('juniper') && Object.values(to).some(Boolean)), []);
   passed('no voice assistant is told of them');
