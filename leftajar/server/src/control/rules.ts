@@ -1,9 +1,9 @@
 import {
-  addDays, ApiError, builtInSites, closest, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
+  addDays, ApiError, builtInSites, closest, firstToKnowUnlisted, isNewer, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
 } from '@leftajar/contract';
 import { close, dayNow, isSame, open, parent, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
-import { childNamed } from '../laptops.ts';
+import { childNamed, laptopsOf } from '../laptops.ts';
 import { iso, keptSince, record } from '../core.ts';
 
 type Row = { child_id: string; version: number; based_on: number; starts_on: string; saved_by: string; saved_at: number; sealed: Uint8Array };
@@ -61,10 +61,13 @@ export function saveRules(core: ControlCore, by: string, { childId, basedOn, fro
       throw new ApiError('conflict', 'Somebody has changed the rules since you opened them');
     }
     const before = newest && draftOf(core, newest);
-    if (!tomorrow) return add(core, by, childId, basedOn, startsOn, draft, before);
+    if (!tomorrow) { mustBeKnown(core, childId, draft, before); return add(core, by, childId, basedOn, startsOn, draft, before); }
     // A page left open while the day turned: what waited has begun, and its "today" is yesterday's.
     if (!inForce || inForce.version === newest?.version) throw new ApiError('conflict', 'Nothing waits for tomorrow any more');
-    add(core, by, childId, basedOn, today, draft, draftOf(core, inForce));
+    const inForceNow = draftOf(core, inForce);
+    mustBeKnown(core, childId, draft, inForceNow);
+    mustBeKnown(core, childId, tomorrow, before);
+    add(core, by, childId, basedOn, today, draft, inForceNow);
     return add(core, by, childId, basedOn, next, tomorrow, before);
   });
 }
@@ -96,6 +99,12 @@ function mustBeRight(core: ControlCore, draft: RulesDraft): void {
   const wrong = !checked.success ? checked.error.issues[0]?.message ?? 'Not rules'
     : draft.timeZone !== timeZone ? `The time zone must be the household's, ${timeZone}` : whatIsWrongWith(draft);
   if (wrong) throw new ApiError('bad-request', wrong);
+}
+/** Only the choice itself waits for the laptops. A laptop that joins later with an old version stops no other save. */
+function mustBeKnown(core: ControlCore, childId: string, draft: RulesDraft, before: RulesDraft | undefined): void {
+  if (draft.unlistedAfter === undefined || draft.unlistedAfter === before?.unlistedAfter) return;
+  const old = laptopsOf(core, childId).filter((l) => l.removed_at === null && isNewer(firstToKnowUnlisted, l.version)).map((l) => l.name);
+  if (old.length > 0) throw new ApiError('bad-request', `${old.join(' and ')} ${old.length > 1 ? 'are' : 'is'} too old to know what becomes of sites on no list. It must update first`);
 }
 
 function add(core: ControlCore, by: string, childId: string, basedOn: number, startsOn: string, draft: RulesDraft, before: RulesDraft | undefined): Rules {
