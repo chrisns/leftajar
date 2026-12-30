@@ -1,4 +1,4 @@
-import { addDays, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
+import { addDays, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, withCodesCut, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
 import { allOrders, type Data } from './state.ts';
 
@@ -82,9 +82,9 @@ export function news(order: Order, now: string, timeZone: string, held: Held = {
     case 'correct': return what.minutes > 0 ? `${gaveBackWords(by, what.minutes, dayWords(what.day, now, timeZone))} Sorry it was late.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
   }
 }
-/** Has a code read out after this stop taken its place? Then the stop will never be felt, and to speak of it would frighten for nothing. */
+/** Has a code read out after this stop taken its place, and not been stopped itself? Then fun is open, and to speak of the stop would frighten for nothing. */
 const givenUp = (stop: Order, orders: readonly Order[]): boolean => stop.what.kind === 'stop-fun'
-  && orders.some(({ what }) => what.kind === 'code' && Date.parse(what.from) >= Date.parse(stop.at) && Date.parse(what.to) >= Date.parse((stop.what as { to: string }).to));
+  && withCodesCut(orders).some(({ what }) => what.kind === 'code' && Date.parse(what.from) >= Date.parse(stop.at) && Date.parse(what.to) >= Date.parse((stop.what as { to: string }).to));
 /** What was said before, for our own page; null for a stop that a code has taken the place of. "For tomorrow" and "will stop" are put right once that time has come. The rest stands as it was said. */
 export function newsNow({ id, text }: { id: string; text: string }, data: Pick<Data, 'orders' | 'given'>, now: string, timeZone: string): string | null {
   const orders = allOrders(data);

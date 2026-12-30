@@ -556,4 +556,7 @@ test('a stop that a code has taken the place of is not spoken of; one that outla
   const words = 'Alex will stop fun at 17:00. Save before then.';
   expect(said(code('2026-12-07T16:56:00.000Z', '2026-12-07T17:20:00.000Z'))).toEqual([words, 1]);
   expect(said(code('2026-12-07T16:50:00.000Z', '2026-12-07T17:50:00.000Z'))).toEqual([words, 1]); // typed before the stop was pressed
+  const later = { ...stop, id: 'later', at: '2026-12-07T16:56:30.000Z', what: { ...stop.what, from: '2026-12-07T16:56:30.000Z', to: '2026-12-07T17:05:00.000Z' } } as unknown as Order;
+  // The code was stopped itself, so the first stop is felt again once the second is over.
+  expect(newsNow({ id: 'order-stop', text: '' }, { orders: [stop as unknown as Order, later], given: [{ order: code('2026-12-07T16:56:00.000Z', '2026-12-07T17:56:00.000Z') }] as never }, '2026-12-07T17:10:00.000Z', 'Europe/London')).toBe('Alex has stopped fun until 17:30.');
 });
