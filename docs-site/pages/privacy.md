@@ -37,11 +37,15 @@ For one purpose: so that a parent and child can look at the child’s time onlin
 
 The extension sends it to the family’s own server, at the address that a parent sets, over an encrypted (HTTPS) connection. It sends it nowhere else. It is not sold, and not used for advertising, credit or training AI. There are no analytics.
 
+The server is a machine that the family runs. They may let it be opened from the internet, so that a parent can sign in when away from home.
+
 While the server cannot be reached, pictures wait on the laptop for up to seven days.
 
 ## Who sees it
 
 The parents who can sign in to the family’s server, whoever looks after that server, and the child, on the laptop. cns.me Limited is not one of them.
+
+If the server runs inside Home Assistant, anybody with a login to that Home Assistant can also see each laptop’s newest picture, unless a parent turns that off, and things such as the time left, the limits and that there was a call. Older pictures are for the parents only.
 
 ## Consent
 
