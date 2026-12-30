@@ -76,7 +76,7 @@ An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the m
 
 ## Uploads from GitHub
 
-Not connected or tried yet. The store has only been played by our own tests, and Google describes a service account for this, but not one used from GitHub.
+Not tried yet. The store has only been played by our own tests, and Google describes a service account for this, but not one used from GitHub. `npm run store-status` asks how the item stands, and changes nothing.
 
 Once, by the owner of the Google Cloud project:
 

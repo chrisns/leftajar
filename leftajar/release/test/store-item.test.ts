@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { letOut, sendForReview } from '../src/store-item.ts';
+import { letOut, sendForReview, standing } from '../src/store-item.ts';
 
 // The store is played by the test, from Google's reference for its API v2. The real one is tried once the item exists: STORE.md.
 
@@ -54,6 +54,12 @@ describe('sending a version to the store', () => {
     await expect(send(store({ refuse: 'upload' }))).rejects.toThrow(/^(?!.*do-not-repeat-me)[^]*403[^]*Not yours[^]*WHY/);
     await expect(sendForReview({ ...item, item: '../x' }, zip, '0.3.1', 't')).rejects.toThrow('item ID');
   });
+});
+
+test('says how it stands, and only looks', async () => {
+  const it = store({ statuses: [{ submittedItemRevisionStatus: revision('PENDING_REVIEW', '0.3.0') }] });
+  expect(await standing(item, 't', it.tools)).toBe('Sent: 0.3.0 PENDING_REVIEW. Out: nothing.');
+  expect(it.did()).toEqual(['fetchStatus']);
 });
 
 describe('letting out what was approved', () => {

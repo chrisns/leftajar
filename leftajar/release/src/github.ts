@@ -58,8 +58,9 @@ async function onGitHub(run: Run, wait: typeof sleep, workflow: string, inputs: 
 }
 
 /** Asks .github/workflows/store.yml to build this commit again and send it for review, or to let out what was approved. */
-export async function storeOnGitHub(root: string, what: 'send' | 'publish', version: string, code: string, run = runIn(root), wait = sleep): Promise<void> {
-  await onGitHub(run, wait, 'store.yml', { what, commit: commitNow(run), version, code });
+export async function storeOnGitHub(root: string, what: 'send' | 'publish' | 'status', version: string, code: string, run = runIn(root), wait = sleep): Promise<void> {
+  const id = await onGitHub(run, wait, 'store.yml', { what, commit: commitNow(run), version, code });
+  if (what === 'status') console.log(run(minutes, 'gh', 'run', 'view', String(id), '--log').split('\n').find((line) => line.includes('Sent: '))?.replace(/^.*?(?=Sent: )/, '') ?? 'GitHub did not say');
 }
 
 export function signedOnGitHub(root: string, extensionId: string, run = runIn(root), wait = sleep): Elsewhere {
