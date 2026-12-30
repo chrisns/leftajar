@@ -1,5 +1,6 @@
 """Who is asking? Home Assistant cannot keep one login from an entity that another may see, so everything that matters asks here."""
 
+import asyncio
 from collections import deque
 
 from aiohttp import web
@@ -17,7 +18,8 @@ from .const import CONF_LOGINS, DOMAIN
 # What the child sees beside something that an automation did.
 NOBODY = "Home Assistant"
 
-# Automations that somebody who is no parent ran by hand, by the context they were called with. The newest ones only.
+EVENT_AUTOMATION_TRIGGERED = "automation_triggered"
+# Automations that somebody who is no parent ran by hand, and what those set off in turn, by context. The newest ones only.
 _by_hand: deque[str] = deque(maxlen=10_000)
 
 
@@ -36,22 +38,27 @@ def watch_for_runs_by_hand(hass: HomeAssistant) -> None:
     def look(event: Event) -> None:
         if (event.data[ATTR_DOMAIN], event.data[ATTR_SERVICE]) != ("automation", "trigger"):
             return
-        user, before = event.context.user_id, event.context.parent_id
-        if user is None:
-            # One automation that runs another.
-            refused = before in _by_hand
-        else:
-            entry = next(iter(hass.config_entries.async_entries(DOMAIN)), None)
-            refused = entry is None or entry.state is not ConfigEntryState.LOADED or parent_for(entry, user) is None
-        if refused:
+        if (user := event.context.user_id) is None:
+            return
+        entry = next(iter(hass.config_entries.async_entries(DOMAIN)), None)
+        if entry is None or entry.state is not ConfigEntryState.LOADED or parent_for(entry, user) is None:
+            _by_hand.append(event.context.id)
+
+    @callback
+    def follow(event: Event) -> None:
+        """What it sets off, by a call, an event or a helper it changed, names it as the one before."""
+        if event.context.parent_id in _by_hand:
             _by_hand.append(event.context.id)
 
     hass.bus.async_listen(EVENT_CALL_SERVICE, look)
+    hass.bus.async_listen(EVENT_AUTOMATION_TRIGGERED, follow)
 
 
-def parent_acting(entry: ConfigEntry, context: Context | None) -> str:
+async def parent_acting(entry: ConfigEntry, context: Context | None) -> str:
     """For a button, switch or action. No login means an automation, which only an administrator can write. It must have started by itself."""
-    if context is None or (context.user_id is None and context.parent_id not in _by_hand):
+    # One automation can set off the next, and that one press this, before Home Assistant has told anybody that they ran.
+    await asyncio.sleep(0)
+    if context is None or (context.user_id is None and context.id not in _by_hand):
         return NOBODY
     if name := parent_for(entry, context.user_id):
         return name

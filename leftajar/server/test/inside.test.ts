@@ -92,6 +92,22 @@ test('fun stops and starts again, once each. Minutes are given once however ofte
   expect((await now()).fun.leftSeconds - before).toBe(15 * 60);
 });
 
+test('a code read out after a stop opens fun, and the stop can be pressed again over it', async () => {
+  const { ask, now, home, child } = await withInside();
+  const stop = async () => { expect((await ask('/inside/fun/juniper', { stopped: true })).status).toBe(200); home.clock.now += 1000; };
+  await stop();
+  const [from, to] = [home.clock.now, home.clock.now + 3_600_000].map((ms) => new Date(ms).toISOString());
+  const code = { id: 'code-1', at: from, what: { kind: 'code', from, to, gives: [{ day: from!.slice(0, 10), minutes: 60 }] } };
+  expect((await ask('/api/sendCodes', { codes: [code] }, { 'content-type': 'application/json', authorization: 'Bearer ' + child.token })).status).toBe(200);
+  home.clock.now += 1000;
+  expect((await now()).fun).toMatchObject({ now: 'open', stopped: false });
+  await stop();
+  expect((await now()).fun).toMatchObject({ now: 'stopped', stopped: true });
+  // Off takes back both stops.
+  expect((await ask('/inside/fun/juniper', { stopped: false })).status).toBe(200);
+  expect((await now()).fun).toMatchObject({ now: 'open', stopped: false });
+});
+
 test('one call can be shut without touching the others', async () => {
   const { ask, now } = await withInside();
   expect((await ask('/inside/set/juniper', { kind: 'calls', service: 'zoom', value: false })).status).toBe(200);

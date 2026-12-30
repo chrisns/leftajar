@@ -28,6 +28,22 @@ type Wanted = {
   owner: { name: string; username: string };
 };
 
+/**
+ * A certificate for this computer's address, and the authority that whatever sits in front must trust. Ten years, because when one runs
+ * out laptops lose home and nobody is told. A new pair needs the new authority.pem given to whatever sits in front.
+ */
+export function certify(out: string, address: string): void {
+  const openssl = (...args: string[]): void => { execFileSync('openssl', args, { cwd: out, stdio: 'ignore' }); };
+  const subject = `${isIP(address) ? 'IP' : 'DNS'}:${address}`;
+  writeFileSync(out + 'leaf.cnf', `subjectAltName=${subject}\nbasicConstraints=CA:FALSE\nextendedKeyUsage=serverAuth\n`);
+  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'authority.key', '-out', 'authority.pem', '-days', '3650', '-subj', '/CN=Leftajar try-out authority',
+    '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign');
+  openssl('req', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'config/privkey.pem', '-out', 'leaf.csr', '-subj', '/CN=Leftajar try-out');
+  openssl('x509', '-req', '-in', 'leaf.csr', '-CA', 'authority.pem', '-CAkey', 'authority.key', '-set_serial', '1', '-days', '3649', '-extfile', 'leaf.cnf', '-out', 'config/fullchain.pem');
+  // So nobody can make another certificate that a laptop trusting this one would take.
+  for (const file of ['authority.key', 'leaf.csr', 'leaf.cnf']) rmSync(out + file);
+}
+
 /** A Home Assistant in Docker that stays, with the integration in place but not yet added, and somebody who can sign in. */
 export async function startHomeAssistant({ name, out, address, port, proxies = [], owner }: Wanted) {
   if (docker('ps', '-aq', '--filter', `name=^${name}$`) !== '') throw new Error('There is one already. Take it away first, with --remove');
@@ -36,15 +52,7 @@ export async function startHomeAssistant({ name, out, address, port, proxies = [
   rmSync(out, { recursive: true, force: true });
   mkdirSync(config + 'custom_components', { recursive: true });
   cpSync(import.meta.dirname + '/../dist/leftajar', config + 'custom_components/leftajar', { recursive: true });
-  const openssl = (...args: string[]): void => { execFileSync('openssl', args, { cwd: out, stdio: 'ignore' }); };
-  const subject = `${isIP(address) ? 'IP' : 'DNS'}:${address}`;
-  writeFileSync(out + 'leaf.cnf', `subjectAltName=${subject}\nbasicConstraints=CA:FALSE\nextendedKeyUsage=serverAuth\n`);
-  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'authority.key', '-out', 'authority.pem', '-days', '90', '-subj', '/CN=Leftajar try-out authority',
-    '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign');
-  openssl('req', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'config/privkey.pem', '-out', 'leaf.csr', '-subj', '/CN=Leftajar try-out');
-  openssl('x509', '-req', '-in', 'leaf.csr', '-CA', 'authority.pem', '-CAkey', 'authority.key', '-set_serial', '1', '-days', '89', '-extfile', 'leaf.cnf', '-out', 'config/fullchain.pem');
-  // So nobody can make another certificate that a laptop trusting this one would take.
-  for (const file of ['authority.key', 'leaf.csr', 'leaf.cnf']) rmSync(out + file);
+  certify(out, address);
   setDefaultCACertificates([readFileSync(out + 'authority.pem', 'utf8')]);
   writeFileSync(config + 'configuration.yaml', [
     'default_config:', 'homeassistant:', '  time_zone: Europe/London', 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem',

@@ -50,7 +50,7 @@ class ChildEntity(LeftajarEntity):
 
     async def _change(self, what: str, body: dict[str, Any]) -> None:
         """Only a login that belongs to a parent, or an automation. Home Assistant itself would let any login press."""
-        who = parent_acting(self.coordinator.config_entry, self._context)
+        who = await parent_acting(self.coordinator.config_entry, self._context)
         await self.coordinator.inside.change(what, self.child_id, who, body)
         await self.coordinator.async_request_refresh()
 
