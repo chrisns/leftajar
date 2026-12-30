@@ -13,7 +13,8 @@
     "server",
     "parent",
     "release",
-    "proof"
+    "proof",
+    "home-assistant"
   ],
   "scripts": {
     "test": "vitest run",

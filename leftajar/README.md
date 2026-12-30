@@ -14,6 +14,7 @@ Pictures a child's Chromebook once a minute, so a parent can see what it is used
 | `release/` | Builds and signs a new version of the extension |
 | `proof/` | Runs all of it together |
 | `deploy/` | The server on Kubernetes |
+| `home-assistant/` | The same server inside Home Assistant instead, with its times, controls and pictures as Home Assistant's own |
 
 To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../docs/FIRST-CHROMEBOOK.md`.
 

@@ -26,6 +26,8 @@ Everything is an environment variable. A missing or unsafe one stops the program
 | `LEFTAJAR_PICTURE_KEY` | family | 32 bytes in base64 |
 | `LEFTAJAR_HOST`, `LEFTAJAR_PORT` | both | `127.0.0.1` unless told otherwise |
 
+`LEFTAJAR_INSIDE_TOKEN` is for `home-assistant/` alone, which makes a new one at each start. It opens `/inside`, where whoever holds it speaks as any parent. **Never set it anywhere else.**
+
 The household file says which folder of releases each child's laptops follow (`updates`). It must be the folder in that laptop's policy. Otherwise the laptop is told of a version Chrome cannot find.
 
 Plain http works on `localhost` only, and never in the image. The extension takes it from the laptop's own `localhost` or `127.0.0.1` as well, so a test machine that reaches the servers through a tunnel needs no certificate. From anywhere else it insists on https.

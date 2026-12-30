@@ -1,0 +1,82 @@
+# Leftajar inside Home Assistant
+
+The same two servers as `server/`, run and looked after by Home Assistant. Each child and each laptop becomes a device. It needs no other server.
+
+It is a custom integration, not an add-on, so it works in every kind of Home Assistant, a plain container included. Tested with 2026.12.4.
+
+## What you get
+
+| In Home Assistant | What it does |
+|---|---|
+| Sensors | Fun time left and used, when fun opens and shuts, questions waiting, when each laptop was last heard from |
+| **Something to look at** | Turns on for a question, a call or a child speaking up. It does not say which |
+| **Video call** | An event with the service and the time, and nothing else |
+| Buttons and **Fun stopped for today** | 15 or 30 more minutes, and stopping fun. At once |
+| Numbers and times | Fun minutes, when fun opens and shuts, when homework shuts. **From tomorrow**, as on the parents' page |
+| Call switches | Which calls are allowed |
+| Actions | `leftajar.give_time`, `leftajar.stop_fun`, `leftajar.fun_until`, for automations |
+| Media | Every picture, by child, day and hour. For parents only |
+
+The parents' page is still there, at `/leftajar`, with its own passphrase. Only that page has: the first limits, sites, answers to questions, **Keep this**, **Lock this away**, call hours and joining a laptop.
+
+## Before you start
+
+1. **https.** Laptops refuse anything else. A real name with a real certificate needs nothing more. For a number such as `https://192.0.2.10:8123` you must make a certificate, and every laptop must be given its authority through Google's Admin console.
+2. **A disk of its own for the pictures.** Home Assistant backs up its own folders, so pictures there would outlive their seven days. It refuses those, network disks and the inside of its own container. In Docker add `-v leftajar:/leftajar`. On Kubernetes add a volume to the pod.
+3. **A login for each parent, and another for each child.** Never share one.
+
+## Put it in
+
+1. `npm ci`, then `npm run build -w @leftajar/home-assistant`.
+2. Copy `home-assistant/dist/leftajar` into `custom_components` in Home Assistant's configuration folder. Restart Home Assistant.
+3. **Settings, Devices & services, Add integration, Leftajar.** Choose **Start afresh**, or **Bring over a server**.
+4. Copy what is inside `release/staged` to `releases` in the pictures folder.
+5. Laptops find it at the address in `baseAddress`, in `release/settings.json`. Google's policy must name the same one: `INSTALL.md`.
+
+At its first start Home Assistant downloads Node, as `nodejs-wheel-binaries` from PyPI. Node's own makers do not publish that package.
+
+**To bring a server over,** stop the old one first. Copy its data folder to `data` and its releases to `releases`, and have the household file and the picture key ready. If the address stays the same, the laptops notice nothing.
+
+## Try it first
+
+```sh
+npm run try -w @leftajar/home-assistant -- 192.0.2.10
+npm run try -w @leftajar/home-assistant -- --remove
+```
+
+Give it your computer's own address. It makes a Home Assistant in Docker with made-up children. The logins are written to `dist/try/logins.txt`.
+
+To put the newest picture on a dashboard, add a picture card with `media-source://leftajar/newest/<laptop>`. The media browser shows it under the child. A parent sees the picture and anybody else sees an empty card.
+
+## Who can see what
+
+Home Assistant cannot hide an entity from a login. **Every login, a child's too, can see** the times left, the limits, when a laptop was last heard from, calls, and **Something to look at**. Its history keeps them, for 10 days unless you changed that.
+
+Leftajar checks these for itself:
+
+- **Pictures** are for a login that you said is a parent's. Another administrator is refused as well.
+- **Controls** work for a parent's login and for automations. The child is told who pressed: the parent's name, or "Home Assistant".
+- **Pictures, addresses, titles, searches and messages are in no entity,** so not in history, the logbook or a backup.
+- **What a child said upset them** is not told in so many words unless you choose it, under **Configure**. Every login would see it.
+- **Voice assistants** are given none of it, unless you turn one on yourself.
+- **Locked away** or past its days means gone from media at once, even from a link made before.
+
+What it cannot stop:
+
+- **An administrator** can make any login a parent's, read the picture key in `.storage`, or install something that reads everything. Never make a child one.
+- **An automation speaks for a parent.** If a child can start it, the child can use what it does.
+- **Newest picture** is an image entity that is off. Turn it on and every login can see it.
+- **A link to a picture** from the media browser works for up to a day for whoever holds it.
+- **A backup** holds the picture key, but no picture.
+
+## If you take it out
+
+The pictures stay on their disk, and **nothing deletes old ones any more.** Empty the folder yourself. The key stays too, so adding it again carries on.
+
+## Test it
+
+```sh
+npm run live -w @leftajar/home-assistant
+```
+
+It takes two minutes and needs Docker. It makes a real Home Assistant, tries all of the above and takes it away. `HOME_ASSISTANT_IMAGE` picks another version.

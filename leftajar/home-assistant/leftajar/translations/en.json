@@ -1,0 +1,325 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Leftajar",
+        "description": "The home server for Leftajar: the parents' page, the pictures and the updates for each laptop.",
+        "menu_options": {
+          "carry_on": "Carry on with what was here before",
+          "new": "Start afresh",
+          "bring": "Bring over a server that ran somewhere else"
+        }
+      },
+      "new": {
+        "title": "Start afresh",
+        "data": {
+          "address": "Address the laptops will use",
+          "folder": "Folder for the pictures",
+          "children": "Children",
+          "updates": "Folder of releases their laptops follow"
+        },
+        "data_description": {
+          "address": "This Home Assistant's own https address, such as https://home.example.org or https://192.0.2.10:8123. Every laptop must trust its certificate.",
+          "folder": "A disk of its own, not inside Home Assistant's configuration, media or share folders: those are backed up, and pictures would outlive their seven days.",
+          "updates": "The same as in the laptops' policy, such as trial."
+        }
+      },
+      "parent": {
+        "title": "A parent",
+        "description": "A name and passphrase for Leftajar's own page, and the Home Assistant login that is this parent's.",
+        "data": {
+          "name": "Name",
+          "passphrase": "Passphrase",
+          "another": "Add another parent after this one",
+          "login": "Their Home Assistant login"
+        },
+        "data_description": {
+          "passphrase": "At least 12 characters. It cannot be read back.",
+          "login": "This login may see pictures in Home Assistant's media browser and use the controls. Leave it empty if they have none. Never choose a login that a child uses."
+        }
+      },
+      "bring": {
+        "title": "Bring over a server",
+        "description": "Stop the old server first. Then copy its data folder to `data`, and its releases to `releases`, inside the folder below.",
+        "data": {
+          "address": "Address the laptops will use",
+          "folder": "Folder for the pictures",
+          "household": "The household file (JSON)",
+          "key": "Picture key"
+        }
+      },
+      "carry_on": {
+        "title": "Carry on",
+        "description": "The key, the parents and the children are still here.",
+        "data": {
+          "address": "Address the laptops will use",
+          "folder": "Folder for the pictures"
+        }
+      },
+      "reconfigure": {
+        "title": "Change Leftajar",
+        "description": "Never change a childId: the pictures are filed under it. Tell the children before you raise keptDays. A new passphrase signs that parent out everywhere.",
+        "data": {
+          "address": "Address the laptops will use",
+          "folder": "Folder for the pictures",
+          "household": "The household (JSON)",
+          "name": "Parent to add, or to give a new passphrase",
+          "passphrase": "Their passphrase"
+        }
+      }
+    },
+    "error": {
+      "address": "It must be like https://home.example.org, with nothing after the name or port.",
+      "children": "Name at least one child.",
+      "name": "Give a name that no other parent has.",
+      "passphrase": "At least 12 characters.",
+      "household": "That is not a household file.",
+      "key": "That is not a picture key. It is 32 bytes in base64.",
+      "folder_missing": "There is no such folder, or Home Assistant cannot write to it.",
+      "folder_backed_up": "Home Assistant backs up or shows what is in there, and pictures would outlive their seven days. Give it a disk of its own.",
+      "folder_in_container": "That is inside Home Assistant's own container, and would be lost at its next update. Give it a disk of its own.",
+      "folder_on_network": "The database cannot be on a network disk.",
+      "folder_in_use": "There are pictures in there already. Go back and choose to carry on, or to bring over a server."
+    },
+    "abort": {
+      "single_instance_allowed": "Leftajar is already here.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "exceptions": {
+    "no_secrets": {
+      "message": "The picture key is not in Home Assistant's storage. Remove Leftajar and bring it over again with the key."
+    },
+    "folder_missing": {
+      "message": "The folder for the pictures is not there, or cannot be written to."
+    },
+    "folder_backed_up": {
+      "message": "The folder for the pictures is one that Home Assistant backs up or shows."
+    },
+    "folder_in_container": {
+      "message": "The folder for the pictures is inside Home Assistant's container. Is its disk missing?"
+    },
+    "folder_on_network": {
+      "message": "The folder for the pictures is on a network disk, which the database cannot use."
+    },
+    "not_a_parent": {
+      "message": "This login is not a parent's. An administrator can choose which is, under Settings, Devices & services, Leftajar, Configure."
+    },
+    "not_running": {
+      "message": "Leftajar is not running."
+    },
+    "not_a_child": {
+      "message": "Choose a child, not a laptop."
+    }
+  },
+  "options": {
+    "step": {
+      "login": {
+        "title": "{parent}",
+        "description": "Which Home Assistant login is {parent}'s? It may see pictures in the media browser and use the controls. No other login can, an administrator's included.",
+        "data": {
+          "login": "Home Assistant login"
+        },
+        "data_description": {
+          "login": "Leave it empty for none. Never choose a login that a child uses."
+        }
+      },
+      "tell": {
+        "title": "When a child speaks up",
+        "description": "Home Assistant shows every entity to every login, brothers and sisters included, and keeps a history. Without this, only \"Something to look at\" turns on, which does not say what.",
+        "data": {
+          "tell_upset": "Make an event when a child says something upset them"
+        }
+      }
+    },
+    "error": {
+      "login_taken": "That login is already another parent."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fun": {
+        "name": "Fun",
+        "state": {
+          "not_yet": "Not open yet",
+          "open": "Open",
+          "used_up": "Used up",
+          "shut": "Shut for today",
+          "stopped": "Stopped by a parent"
+        }
+      },
+      "fun_left": {
+        "name": "Fun time left"
+      },
+      "fun_used": {
+        "name": "Fun time used"
+      },
+      "free_left": {
+        "name": "Free minutes left"
+      },
+      "fun_opens": {
+        "name": "Fun opens"
+      },
+      "fun_shuts": {
+        "name": "Fun shuts"
+      },
+      "questions": {
+        "name": "Questions waiting"
+      },
+      "last_heard": {
+        "name": "Last heard from"
+      },
+      "pictures_waiting": {
+        "name": "Pictures waiting to be sent"
+      }
+    },
+    "binary_sensor": {
+      "to_look_at": {
+        "name": "Something to look at"
+      },
+      "heard": {
+        "name": "Being heard"
+      },
+      "pictures_failing": {
+        "name": "Pictures failing"
+      }
+    },
+    "button": {
+      "give_15": {
+        "name": "Give 15 more minutes"
+      },
+      "give_30": {
+        "name": "Give 30 more minutes"
+      }
+    },
+    "switch": {
+      "fun_stopped": {
+        "name": "Fun stopped for today"
+      },
+      "calls_meet": {
+        "name": "Google Meet calls allowed"
+      },
+      "calls_teams": {
+        "name": "Microsoft Teams calls allowed"
+      },
+      "calls_zoom": {
+        "name": "Zoom calls allowed"
+      },
+      "calls_other": {
+        "name": "Other calls allowed"
+      }
+    },
+    "number": {
+      "fun_minutes_school": {
+        "name": "Fun on a school day"
+      },
+      "fun_minutes_weekend": {
+        "name": "Fun at the weekend"
+      },
+      "fun_minutes_holiday": {
+        "name": "Fun in the holidays"
+      },
+      "free_minutes": {
+        "name": "Free minutes for other sites"
+      }
+    },
+    "time": {
+      "fun_opens_school": {
+        "name": "Fun opens on a school day"
+      },
+      "fun_opens_weekend": {
+        "name": "Fun opens at the weekend"
+      },
+      "fun_opens_holiday": {
+        "name": "Fun opens in the holidays"
+      },
+      "fun_shuts_before_school": {
+        "name": "Fun shuts before a school day"
+      },
+      "fun_shuts_other": {
+        "name": "Fun shuts on other nights"
+      },
+      "homework_shuts_before_school": {
+        "name": "Homework shuts before a school day"
+      },
+      "homework_shuts_other": {
+        "name": "Homework shuts on other nights"
+      }
+    },
+    "event": {
+      "call": {
+        "name": "Video call",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "call": "Call"
+            }
+          }
+        }
+      },
+      "upset": {
+        "name": "Spoke up",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "spoke_up": "Spoke up"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "newest_picture": {
+        "name": "Newest picture"
+      }
+    }
+  },
+  "services": {
+    "give_time": {
+      "name": "Give fun time",
+      "description": "Gives more fun minutes, for today only.",
+      "fields": {
+        "device_id": {
+          "name": "Child",
+          "description": "Whose laptop."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "How many more."
+        }
+      }
+    },
+    "stop_fun": {
+      "name": "Stop fun",
+      "description": "Homework and help stay open.",
+      "fields": {
+        "device_id": {
+          "name": "Child",
+          "description": "Whose laptop."
+        },
+        "in_minutes": {
+          "name": "Starting in",
+          "description": "Warns the child first. 0 is now."
+        },
+        "for_minutes": {
+          "name": "For",
+          "description": "Left out, it is until 04:00."
+        }
+      }
+    },
+    "fun_until": {
+      "name": "Fun until",
+      "description": "Lets fun stay open later tonight. It gives no more minutes.",
+      "fields": {
+        "device_id": {
+          "name": "Child",
+          "description": "Whose laptop."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Until when, 04:00 at the latest."
+        }
+      }
+    }
+  }
+}

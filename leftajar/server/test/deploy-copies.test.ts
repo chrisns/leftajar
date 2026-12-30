@@ -64,7 +64,10 @@ test('each server is given exactly the settings it reads', () => {
   const reads = (main: string): string[] => found(read(`server/src/${main}.ts`) + read('server/src/settings.ts'), /\benv(?:, |\[)'(LEFTAJAR_\w+)'/g).sort();
   const given = (file: string): string[] => found(read(file), /^ +- name: (LEFTAJAR_\w+)$/gm);
   const inTheImage = found(read('server/Dockerfile'), /^ENV .*\b(LEFTAJAR_\w+)=/gm);
-  expect([...given('deploy/family.yaml'), ...inTheImage].sort()).toEqual(reads('family-main'));
+  // The one setting that is for Home Assistant alone: it opens a way in that must never be opened here.
+  const inside = 'LEFTAJAR_INSIDE_TOKEN';
+  expect(reads('family-main')).toContain(inside);
+  expect([...given('deploy/family.yaml'), ...inTheImage].sort()).toEqual(reads('family-main').filter((name) => name !== inside));
   // This one refuses the key, the pictures and the household, so none of them may be here either.
   expect(given('deploy/updates.yaml').sort()).toEqual(reads('updates-main'));
 });

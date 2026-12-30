@@ -78,6 +78,10 @@ jobs:
           - name: Time limits, on the parent page
             run: node proof/scripts/all.ts parent/test/control-browser.ts parent/test/mended-browser.ts
             browser: true
+          # Not in the list above: it needs Docker, and a release from a person's own computer should not.
+          - name: Inside Home Assistant
+            run: node home-assistant/test/live.ts
+            browser: true
           - name: Fresh install
             run: node proof/scripts/all.ts proof/scripts/fresh-install.ts
             browser: false
