@@ -7,6 +7,7 @@ import { parseArgs } from 'node:util';
 import { helpSites, Version } from '@leftajar/contract';
 import { build } from 'esbuild';
 import { icon } from './icons.ts';
+import { putVlc } from './vlc.ts';
 
 const here = new URL('..', import.meta.url).pathname;
 export type Options = {
@@ -40,6 +41,7 @@ export async function buildExtension({ out, updateUrl, version: asked }: Options
     },
     outdir: out, bundle: true, format: 'iife', platform: 'browser', target: 'chrome' + minimumChrome, charset: 'utf8', legalComments: 'none', logLevel: 'warning',
   });
+  await putVlc(out);
   return { directory: out, version, minimumChrome };
 }
 

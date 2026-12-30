@@ -12,7 +12,7 @@ export const known: Known[] = [
   ...parts('extension/scripts/enforce-browser.ts', 'real', { dead: 80, pictures: 70 }),
   ...parts('extension/scripts/mended-browser.ts', 'real', { update: 75 }),
   { script: 'extension/scripts/codes-browser.ts', kind: 'real', seconds: 125 },
-  { script: 'extension/scripts/films-browser.ts', kind: 'real', seconds: 110 },
+  ...parts('extension/scripts/films-browser.ts', 'real', { chrome: 110, vlc: 115 }),
   ...parts('extension/scripts/known-page.ts', 'real', { old: 70, black: 40, again: 40 }),
   ...parts('extension/scripts/browser.ts', 'quick', { hiding: 56, calls: 44, 'boxes-1': 43, 'boxes-2': 43, moves: 25, 'left-out': 18, windows: 15, offline: 15, day: 14, forgotten: 11 }),
   ...parts('extension/scripts/enforce-browser.ts', 'quick', { counting: 50, inside: 47, stopping: 46, floating: 44, 'blank-homework': 40, blank: 39, strip: 37, clock: 20, buttons: 20, tricks: 20, morning: 18 }),
