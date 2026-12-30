@@ -1,5 +1,6 @@
 """Who is asking? Home Assistant cannot keep one login from an entity that another may see, so everything that matters asks here."""
 
+import asyncio
 from collections import deque
 
 from aiohttp import web
@@ -45,7 +46,7 @@ def watch_for_runs_by_hand(hass: HomeAssistant) -> None:
 
     @callback
     def follow(event: Event) -> None:
-        """Said before a run does anything. What it sets off, by a call, an event or a helper it changed, names it as the one before."""
+        """What it sets off, by a call, an event or a helper it changed, names it as the one before."""
         if event.context.parent_id in _by_hand:
             _by_hand.append(event.context.id)
 
@@ -53,8 +54,10 @@ def watch_for_runs_by_hand(hass: HomeAssistant) -> None:
     hass.bus.async_listen(EVENT_AUTOMATION_TRIGGERED, follow)
 
 
-def parent_acting(entry: ConfigEntry, context: Context | None) -> str:
+async def parent_acting(entry: ConfigEntry, context: Context | None) -> str:
     """For a button, switch or action. No login means an automation, which only an administrator can write. It must have started by itself."""
+    # One automation can set off the next, and that one press this, before Home Assistant has told anybody that they ran.
+    await asyncio.sleep(0)
     if context is None or (context.user_id is None and context.id not in _by_hand):
         return NOBODY
     if name := parent_for(entry, context.user_id):
