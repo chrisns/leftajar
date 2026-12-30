@@ -702,6 +702,7 @@ On the plane, the child opens a page that is shut, or presses the Leftajar butto
 | A web game that keeps itself on the laptop | Works, with a code. Few do. A streamed game, such as on Luna, never can |
 | YouTube downloads | Google offers them in Chrome with YouTube Premium. Nobody has tried it on a managed account |
 | Netflix, Disney+ and Prime Video downloads | No. They need the Android apps, which are off. Leftajar cannot limit or picture those |
+| VLC | No. It is an Android app, and those are off. Try the film from the Files app first. If you allowed VLC, Leftajar could not limit it, picture it or close it at bedtime |
 | Google Docs, Slides and Sheets | If offline use is turned on for the account and the file. Google's own offline extension may be blocked by step 4 |
 
 **While you are away.** No pictures reach home, even on good Wi-Fi, and your own page does not open. The laptop saves the pictures, and the child can see the newest 30 minutes of them there. A child who has never signed in on that laptop needs the internet the first time.
@@ -888,7 +889,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - The licensing steps and the **Override**.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - Time limits, on a real Chromebook: that fun is counted, warned of and closed, that a request reaches a parent, and what a controller or a real streamed game does.
-- Codes from 1Password, on a real Chromebook and with the real 1Password app, and everything in the table of what works with no internet.
+- Codes from 1Password, on a real Chromebook and with the real 1Password app, and everything in the table of what works with no internet. The steps to try, with VLC among them, are in `docs/PLANE-TEST-PLAN.md`.
 - Calls, on a real Chromebook: that Meet, Teams and Zoom are left out and told of, and that a call that is not allowed closes.
 - What the pictures cost in battery and smoothness. Our sums say 1% to 3% more battery with one window.
 - That a second Google account is refused inside the managed one, and that a school account opens there if you leave that setting open.
