@@ -248,6 +248,24 @@ After bedtime the crossed-out sound mark stayed, very faint, on the front tab un
 
 In Chromium on a Mac, not here: with that page stuck for good while it plays, "Stop fun" still covers the film and takes the page away, and the tab was silent 3 seconds later. `films-browser.ts --part hung` checks it.
 
+### The same, with the engine built from VLC's source
+
+30 December 2026, the same test machine, made-up version 0.2.14, no internet from 12:12:47. The engine was built from VLC's own source with the published recipe. It is close to the ready-made one, but not the same file. This branch still has the ready-made one.
+
+| Check | Result | Seen |
+|---|---|---|
+| The same three films, all at once | Pass | Each played, with the sound sign on its tab |
+| Kept in Leftajar | Pass | The `.avi` and the `.mkv` |
+| The 3-minute warning over a full-screen film | Pass | Shown at 12:17:03 |
+| Bedtime at 12:20, all three playing, one full screen | Pass | Playing at 12:19:54. At 12:20:04 out of full screen and covered, and the tabs muted |
+| Keys under the cover | Pass | Space and K start nothing |
+| A code at 12:20 | Pass | Open until 13:20. The film was back at 5 min 31 s and waited for a press |
+| A kept film after that | Pass | The `.avi` went on from where it stopped |
+| The internet back | Pass | Home was told of the code |
+| The picture after a pause | Once wrong | Mostly grey blocks about 3 seconds after a pause, play and full screen, with three films going. It was right again 13 seconds later, when next looked at |
+
+The grey blocks did not come back in 24 more tries with this engine on this machine: 12 pauses and 6 full screens on a page that read the picture several times a second, and 6 full screens in Leftajar's own player with two pictures each. Six full screens with the ready-made engine did not show them either. The cause is not known, and neither is whether the ready-made engine can do it too.
+
 ## Not run
 
 - A real Chromebook, a real film, DTS sound, subtitles in VLC on ChromeOS, the lid, and heat over a whole film.
