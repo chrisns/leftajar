@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { ApiError, CallKind, callKinds, canObey, Id, PressInput, RulesDraft, ShortText, statuses, type ChildControl, type Parent, type Rules } from '@leftajar/contract';
+import { ApiError, CallKind, callKinds, canObey, costOf, Id, PressInput, RulesDraft, ShortText, statuses, type ChildControl, type Parent, type Rules } from '@leftajar/contract';
 import { funNow, heldBy, ofKind, type Fun } from '@leftajar/parent/fun';
 import * as z from 'zod';
 import { callRulesOf, callsUnseen, saveCallRules, tellsUnseen } from './calls.ts';
@@ -126,7 +126,7 @@ function summary(core: Core, { childId, name }: { childId: string; name: string 
   return {
     childId, name,
     fun: fun && {
-      now: fun.now, leftSeconds: fun.pot.funLeft, usedSeconds: control.used.funSeconds, freeLeftSeconds: fun.pot.trustLeft,
+      now: fun.now, leftSeconds: fun.pot.funLeft, usedSeconds: costOf(fun.rules, control.used), freeLeftSeconds: fun.pot.trustLeft,
       opens: fun.opens, shuts: fun.shuts, stopped: stoppedNow(fun, core.now()),
     },
     limits: newest ? {
