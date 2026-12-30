@@ -271,8 +271,6 @@ dialog { color: var(--ink); border: 0; }
 .asked .address { max-width: 100%; font-size: .875rem; color: var(--soft); }
 .reel { margin: 0 -18px; min-width: 0; padding-inline: 18px; gap: 4px; }
 .facts { list-style: none; padding: 0; display: grid; gap: 4px; font-size: .9375rem; }
-.guess { border-left: 3px solid var(--edge); padding-left: 12px; font-size: .9375rem; }
-.guess ul { padding-left: 1.1rem; }
 .nudges { display: grid; gap: 8px; }
 .nudge { display: grid; grid-template-columns: 3rem 48px 4.5rem 48px; align-items: center; gap: 8px; }
 .nudge b { text-align: center; font-variant-numeric: tabular-nums; }

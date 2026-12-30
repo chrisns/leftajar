@@ -536,9 +536,10 @@ await check('too late for today: the button names both days, and a lost correcti
   assert.deepEqual(home.kids['juniper']!.corrections.map((c) => [c.day, c.minutes]), [['2026-12-23', tomorrow]]);
   await page.getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
 });
-await check('say the marked part was school: free minutes top up, and the guess sits under the pictures', {}, async (page, home) => {
+await check('say the marked part was school: free minutes top up, and no computer says what it was', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
-  await sheet(page).getByText('This may be school.').waitFor();
+  await sheet(page).getByText(/volcano poster/).waitFor();
+  assert.equal(await page.getByText(/guess|may be school/i).count(), 0);
   await sheet(page).getByRole('button', { name: /What was marked/ }).click();
   await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
   await sheet(page).getByText('Free minutes left for the buttons: 24 min now, 30 min after.').waitFor();

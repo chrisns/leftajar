@@ -1,5 +1,5 @@
 import {
-  addDays, builtInSites, clockAt, closest, playDay, rulesFor, within, type Answer, type DayNotes, type DayView, type Suggestion,
+  addDays, builtInSites, clockAt, closest, playDay, rulesFor, within, type Answer, type DayNotes, type DayView,
 } from '@leftajar/contract';
 import type { Split } from '@leftajar/rules';
 import { html, type Html } from '../html.ts';
@@ -97,14 +97,12 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       const zone = host.timeZone();
       const clock = hasClock(host.child(childId).control);
       const inside = stops().filter((s) => s.from >= from && s.from < to);
-      const suggestion = notes.suggestions.find((g) => g.deviceId === deviceId && Date.parse(g.from) < to && Date.parse(g.to) > from);
       const claims = claimsIn(notes, span());
       const nudge = (edge: string, label: string, at: number) => html`<div class="nudge" role="group" aria-label="${label}"><span>${label}</span><button type="button" data-tap="${edge}" data-value="-1" aria-label="${label} one minute earlier">&minus;</button><b>${clockAt(iso(at), zone)}</b><button type="button" data-tap="${edge}" data-value="1" aria-label="${label} one minute later">+</button></div>`;
       const main = inside.map((s) => siteOf(s.main.page.url)).find((site) => { const rule = closest([...builtInSites, ...(newestRules(host.child(childId).control)?.sites ?? [])], 'https://' + site + '/'); return site && rule?.kind !== 'school' && !site.endsWith('google.com'); });
       return html`<div class="film reel" tabindex="-1">${inside.map((s) => html`<button type="button" class="frame" data-key="${s.key}" data-tap="look" data-value="${s.key}" aria-label="${clockAt(iso(s.from), zone)}, ${s.main.page.title}">${picture(s.main.picture.id, s.main.picture.hasSmall ? 'small' : 'full')}<time>${clockAt(iso(s.from), zone)}</time></button>`)}</div>
         <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone, clock)}</li>`)}${claims.length === 0 && html`<li>${host.child(childId).name} did not mark this.</li>`}
           <li>${countedLine(countedAs(notes, span()), clock)}</li>${answerLines(notes, span(), zone).map((l) => html`<li>${l}</li>`)}</ul>
-        ${suggestion && suggested(suggestion)}
         ${parts().length > 1 && chips('part', 'Which part?', parts(), `${from}/${to}`)}
         <div class="nudges">${nudge('from', 'From', from)}${nudge('to', 'To', to)}</div>
         ${chips('says', 'You say it was', [{ value: 'school', words: 'School' }, { value: 'own-interest', words: 'Own interest' }, { value: 'not-sure', words: 'Not sure' }], says)}
@@ -180,9 +178,3 @@ export function partsOf(stops: readonly MinuteStop[], claims: DayNotes['claims']
 }
 const floor = (ms: number): number => Math.floor(ms / minute) * minute;
 const ceil = (ms: number): number => Math.ceil(ms / minute) * minute;
-
-/** Under the pictures, as a guess with its reasons. It fills nothing in. */
-function suggested(s: Suggestion): Html {
-  const words = { school: 'This may be school.', 'own-interest': 'This may be their own interest.', 'changed-part-way': 'This may have changed part way.', 'cannot-tell': 'The computer cannot tell.' }[s.says];
-  return html`<div class="guess"><p><b>${words}</b> Only a guess, from page names.</p>${s.reasons.length > 0 ? html`<ul>${s.reasons.map((r) => html`<li>${r.text}</li>`)}</ul>` : html`<p>${s.because}</p>`}</div>`;
-}

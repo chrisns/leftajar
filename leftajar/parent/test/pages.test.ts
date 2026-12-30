@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { callSites, createClient, DayView, mayPicture, type DayView as Day, type ShownGap } from '@leftajar/contract';
+import { callSites, createClient, DayNotes, DayView, mayPicture, type DayView as Day, type ShownGap } from '@leftajar/contract';
 import { dateBar, drawDay, drawKey } from '../src/day.ts';
 import { home as drawHome, laptopLine } from '../src/parent-page.ts';
 import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
@@ -9,6 +9,10 @@ import { steps } from '../src/care.ts';
 import { drawKept, dueSoon, keeping, putAwayWords } from '../src/kept.ts';
 import { desktop, minuteView } from '../src/viewer.ts';
 import { gapWords, notice } from '../src/words.ts';
+import { drawTold } from '../src/told.ts';
+import { sessionSheet } from '../src/sheets/session.ts';
+import type { Host } from '../src/host.ts';
+import { now as moment, pretendHousehold as controlled } from './control-household.ts';
 import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
 
 const laptop = (m: ReturnType<typeof minutes>, gaps: ShownGap[] = []) => ({ deviceId: 'one', name: 'One', minutes: m, gaps });
@@ -348,4 +352,25 @@ test('a laptop says which Chrome it runs, once it has told us', () => {
   const drawn = (more: object): string => laptopLine({ ...overview.children[0]!.laptops[0]!, chrome: undefined, ...more }, overview.newestVersion, now, timeZone).text;
   expect(drawn({ chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' } })).toContain('<dt>Chrome</dt><dd>160, first seen Yesterday at 07:41</dd>');
   expect(drawn({})).not.toContain('<dt>Chrome</dt>');
+});
+
+/** What is said of Juniper's marked stretch, on both pages and in the sheet, with nothing drawn by a browser. */
+function saidOf(home: ReturnType<typeof controlled>): { parent: string; child: string; sheet: string } {
+  const kid = home.kids['juniper']!;
+  const notes = DayNotes.parse({ localDate: today, claims: kid.claims, answers: kid.answers, corrections: kid.corrections, suggestions: kid.suggestions, counted: home.counted('juniper'),
+    messages: [], marks: [], flags: [], toLookAt: [], notShown: [], reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words: { marked: [], topics: [] } });
+  const span = { deviceId: 'juniper-laptop', from: `${today}T16:08:00Z`, to: `${today}T16:16:00Z` };
+  const host = { child: () => ({ name: 'Juniper', control: home.control('juniper') }), me: () => 'Alex', now: () => moment, timeZone: () => timeZone } as unknown as Host;
+  const sheet = sessionSheet(host, { childId: 'juniper', deviceId: span.deviceId, from: Date.parse(span.from), to: Date.parse(span.to), day: () => null, notes: () => notes, look: () => undefined });
+  return { parent: drawTold(notes, span, 'Juniper', timeZone, false).text, child: drawTold(notes, span, 'You', timeZone, false).text, sheet: sheet.body().text };
+}
+test('what a computer makes of a stretch is on neither page, and what was said and counted still is', () => {
+  const home = controlled();
+  expect(home.kids['juniper']!.suggestions.map((s) => s.says)).toEqual(['school']);
+  const said = saidOf(home);
+  for (const text of Object.values(said)) {
+    expect(text).not.toMatch(/may be|may have|guess|cannot tell|match "volcano"/i);
+    expect(text).toContain('volcano poster');
+    expect(text).toContain('Counted: ');
+  }
 });

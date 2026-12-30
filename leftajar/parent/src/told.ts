@@ -30,11 +30,8 @@ export const answerLines = (notes: DayNotes, span: Span, timeZone: string): stri
   ...(freedIn(notes, span) > 0 ? [`${minutes(freedIn(notes, span))} no longer count as fun.`] : []),
   ...correctionsIn(notes, span).map((c) => (c.way === 'give-back' ? `${c.by} gave ${minutesOf(c.minutes)} back${c.day > playDay(c.at, timeZone) ? ' ' + forDay(c.day, playDay(c.at, timeZone)) : ''}.` : `${c.by} took ${minutesOf(c.minutes)} off.`)),
 ];
-const guessWords = { school: 'this may be school', 'own-interest': 'this may be own interest', 'changed-part-way': 'this may have changed part way', 'cannot-tell': '' };
 /** Goes under a strip. `clock`: the parents have chosen one for sites on no list. `who` is "Juniper", or "You" on the child's own page. */
 export function drawTold(notes: DayNotes, span: Span, who: string, timeZone: string, button: Html | false, first: readonly string[] = [], clock = false): Html {
-  const guess = notes.suggestions.find((g) => g.deviceId === span.deviceId && Date.parse(g.from) < Date.parse(span.to) && Date.parse(g.to) > Date.parse(span.from) && g.says !== 'cannot-tell');
-  const lines = [...first, ...claimsIn(notes, span).map((c) => claimLine(c, who, timeZone, clock)), countedLine(countedAs(notes, span), clock), ...answerLines(notes, span, timeZone),
-    ...(guess ? [`Only a guess, from page names: ${guessWords[guess.says]}.`] : [])];
+  const lines = [...first, ...claimsIn(notes, span).map((c) => claimLine(c, who, timeZone, clock)), countedLine(countedAs(notes, span), clock), ...answerLines(notes, span, timeZone)];
   return html`<div class="told-under"><div>${lines.map((l) => html`<p>${l}</p>`)}</div>${button}</div>`;
 }
