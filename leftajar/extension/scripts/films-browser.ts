@@ -211,6 +211,27 @@ try {
       if (moving || (!vlc && at > left + 2) || await page.locator('iframe').count() > 0) throw new Error(`It went on from ${left} to ${at}${moving ? ', and moves' : ''}`);
       await shot(page, 'film-shut');
     });
+    // Chrome gives what one of our pages says to every other page of ours as well, not only to the worker.
+    if (!vlc) await check('a press on the cover of one film leaves the cover of another film alone', async () => {
+      const other = await browser.newPage();
+      await other.goto(page.url());
+      await until('its cover', 15, async () => (await cover(other)).includes('Use a code'));
+      let lifted = false;
+      const looking = setInterval(() => { void cover(other).then((c) => { lifted ||= c === ''; }); }, 100);
+      const before = await cover(page);
+      await page.bringToFront();
+      await pressOurs(page, 'leftajar-cover', box);
+      await page.keyboard.type('000000', { delay: 30 });
+      await page.keyboard.press('Enter');
+      await until('the answer', 10, async () => (await cover(page)) !== before);
+      await pause(2000);
+      clearInterval(looking);
+      const said = await cover(page);
+      await other.close();
+      if (lifted) throw new Error('The other cover was lifted');
+      if (said.includes('is not iterable') || said.includes('undefined')) throw new Error('It said: ' + said);
+      return said.split('\n').at(-1);
+    });
     http.closeAllConnections();
     await new Promise((done) => { http.close(done); });
     await check('opened anew it is covered as well, and no part of it plays', async () => {
