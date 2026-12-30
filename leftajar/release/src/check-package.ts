@@ -48,7 +48,7 @@ const agreed = {
     content_scripts: [{ matches: ['http://*/*', 'https://*/*'], js: ['page.js'], run_at: 'document_start', exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }],
     // Plays a film saved on the laptop, so that it is counted and shuts at bedtime. ChromeOS offers it in Files.
     file_handlers: [{ action: '/film.html', name: 'Leftajar films', accept: { 'video/mp4': ['.mp4', '.m4v'], 'video/x-matroska': ['.mkv'], 'video/webm': ['.webm'], 'video/quicktime': ['.mov'], 'video/x-msvideo': ['.avi'] } }],
-    // VLC's engine, for a film that Chrome cannot play, and the wall round it: no chrome.*, no storage, no network. See vlc.html.
+    // VLC's engine, for a film that Chrome cannot play, and the wall round it: no chrome.* and no storage. See vlc.html.
     // frame-src: without it that page could send itself to a site, with what it knows in the address.
     sandbox: { pages: ['vlc.html'] },
     content_security_policy: { extension_pages: "script-src 'self'; object-src 'self'; frame-src 'self'", sandbox: "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob:; style-src 'unsafe-inline'" },

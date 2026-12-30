@@ -68,7 +68,8 @@ try {
     channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
     // Muted, no tab ever counts as sounding. So this one sounds, into no loudspeaker.
     ...(part === 'hung' && { ignoreDefaultArgs: ['--mute-audio'] }),
-    args: [...(part === 'hung' ? ['--disable-audio-output'] : []), '--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
+    // The real Chromebook gave VLC's page no sound until somebody pressed inside it, and VLC waits for its sound. This Chromium does so only when told.
+    args: [...(part === 'hung' ? ['--disable-audio-output'] : []), ...(part === 'vlc' ? ['--autoplay-policy=user-gesture-required'] : []), '--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
   });
   const browser = context;
   const worker = await until('the worker', 15, () => browser.serviceWorkers()[0]);
@@ -98,11 +99,27 @@ try {
   const now = (): Promise<typeof none> => vlc ? inVlc() : inChrome();
   const play = async (): Promise<void> => { if (vlc) await walled()?.evaluate('void player.play()').catch(() => undefined); else await page.locator('video').evaluate((v) => { void (v as unknown as Playing).play().catch(() => undefined); }); };
   const pick = (...file: string[]): Promise<void> => page.locator('input[type=file]').setInputFiles(file);
+  const press = 'Press the picture to start the film.';
+  /** In VLC the film waits for one real press. Nothing may be asked of VLC's page before that: asking counts as a press there. */
+  const start = async (): Promise<void> => {
+    if (part !== 'vlc') return;
+    await page.getByText(press).waitFor({ timeout: 20_000 });
+    await page.locator('iframe').click();
+    await page.getByText(press).waitFor({ state: 'hidden', timeout: 10_000 });
+  };
 
   await check('a film plays, and its strip says that it uses fun', async () => {
     await page.goto(base + 'film.html');
     await page.bringToFront();
     await pick(film, words);
+    if (part === 'vlc') {
+      await page.getByText(press).waitFor({ timeout: 20_000 });
+      await pause(4000);
+      const asked = await worker.evaluate(async (url) => { const { tabs } = (globalThis as unknown as { chrome: { tabs: { query: (q: object) => Promise<{ id: number }[]>; sendMessage: (id: number, m: object) => Promise<{ playing: boolean }> } } }).chrome; return tabs.sendMessage((await tabs.query({ url }))[0]!.id, { kind: 'leftajar-film' }); }, base + 'film.html');
+      if (asked.playing) throw new Error('It takes fun time while it waits for a press');
+      await shot(page, 'film-waits');
+    }
+    await start();
     await until('the film to move', 10, async () => { const { at, moving, sound } = await now(); return moving && sound && at > 1; });
     const said = await until('the strip', 15, async () => { const all = await reads(page, 'leftajar-strip'); return all.includes('fun left') && all; });
     await shot(page, 'film');
@@ -131,10 +148,11 @@ try {
       await page.getByText('is kept in Leftajar').waitFor({ timeout: 15_000 });
       await page.reload();
       await page.getByRole('button', { name: 'film', exact: true }).click();
+      await start();
       await until('it to move', 10, async () => { const { moving, sound, words: shown } = await now(); return moving && sound && shown === (vlc ? 1 : 2); });
       await shot(page, 'film-kept');
     });
-    if (vlc) await check('VLC has none of our powers, no storage and no network', async () => {
+    if (vlc) await check('VLC has none of our powers and no storage, and the ways we know of to the internet are shut', async () => {
       const found = await walled()!.evaluate<string[]>(`(async () => {
         const got = [];
         for (const name of ['storage', 'tabs', 'scripting', 'windows', 'management']) if (globalThis.chrome?.[name]) got.push('chrome.' + name);
@@ -170,9 +188,11 @@ try {
       const broken = path(work, 'broken.avi');
       writeFileSync(broken, 'This is not a film. '.repeat(500));
       await pick(broken);
+      await start();
       await page.getByText('This laptop cannot play this film').waitFor({ timeout: 20_000 });
       if (await page.getByRole('button', { name: 'Keep this film' }).isVisible()) throw new Error('It offers to keep it');
       await page.getByRole('button', { name: 'film', exact: true }).click();
+      await start();
       await until('the other to play again', 15, async () => (await now()).moving && (await page.getByRole('status').innerText()) === '');
     });
     await check('home counts it as fun', async () => {
@@ -205,8 +225,8 @@ try {
       await page.keyboard.type(shown(secret), { delay: 30 });
       await page.keyboard.press('Enter');
       await until('the cover to go', 10, async () => (await cover(page)) === '');
-      if (vlc) await until('VLC again, not playing', 15, async () => { const { at, moving } = await now(); return at > left - 2 && !moving; });
-      await play();
+      // One press, not one for the sound and one more to play.
+      if (vlc) { await start(); await until('it to move', 10, async () => { const { at, moving } = await now(); return moving && at > left - 2; }); } else await play();
       await pause(1500);
       const { at, moving } = await now();
       if (!moving || at < left - 11) throw new Error(`It was at ${left} and is at ${at}`);
@@ -214,8 +234,10 @@ try {
     });
     for (const name of films ? readdirSync(films).filter((n) => !n.startsWith('.')) : []) {
       await pick(path(films!, name));
-      await pause(9000);
+      await pause(5000);
       const inIt = walled() !== undefined;
+      if (inIt) await start();
+      await pause(5000);
       const { at, sound } = await (inIt ? inVlc() : inChrome());
       console.log(`      ${name}: ${at > 3 ? 'plays' : 'does not play'} in ${inIt ? 'VLC' : 'Chrome'}, sound ${sound ? 'yes' : 'no'}. "${await page.getByRole('status').innerText()}"`);
     }

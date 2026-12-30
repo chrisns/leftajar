@@ -70,6 +70,7 @@ function open(files: readonly File[]): void {
  */
 type Vlc = { frame: HTMLIFrameElement; at: number; length: number; playing: boolean; heard: number };
 let vlc: Vlc | null = null;
+const [moment, press] = ['One moment.', 'Press the picture to start the film.'];
 /** Which film is behind the cover, to be put back when that goes. */
 let covered: File | null = null;
 const shut = (): boolean => document.body.inert;
@@ -86,7 +87,7 @@ async function useVlc(play: boolean): Promise<void> {
   video.hidden = true;
   if (shut()) { covered = one; return; }
   covered = null;
-  said.textContent = 'One moment.';
+  said.textContent = moment;
   const frame = Object.assign(document.createElement('iframe'), { title: 'Film', src: 'vlc.html', allow: 'cross-origin-isolated *; autoplay *; fullscreen *; screen-wake-lock *' });
   const mine: Vlc = { frame, at, length: 0, playing: false, heard: Date.now() };
   vlc = mine;
@@ -103,10 +104,12 @@ addEventListener('message', ({ data, source }: MessageEvent<{ what?: unknown; at
   if (!vlc || source !== vlc.frame.contentWindow) return;
   vlc.heard = Date.now();
   if (data.what === 'failed') giveUp();
+  // It says so all the while, so that is not silence, and no fun time goes on a film that has not begun.
+  if (data.what === 'waits' && said.textContent === moment) said.textContent = press;
   if (data.what !== 'at' || typeof data.at !== 'number' || typeof data.length !== 'number') return;
   const stopped = vlc.playing && data.playing !== true;
   Object.assign(vlc, { at: data.at, length: data.length, playing: data.playing === true });
-  if (said.textContent === 'One moment.') said.textContent = '';
+  if (said.textContent === moment || said.textContent === press) said.textContent = '';
   if (stopped) remember();
 });
 new MutationObserver(() => {
