@@ -1,7 +1,7 @@
 import { Release, Version, isNewer } from '@leftajar/contract';
 import { existsSync, readFileSync } from 'node:fs';
 import type { KeyObject } from 'node:crypto';
-import { manifestUpdateUrl, problemsIn, readManifest, withManifest } from './check-package.ts';
+import { manifestUpdateUrl, problemsIn, readManifest, withManifest, type Private } from './check-package.ts';
 import { signCrx } from './crx.ts';
 import { codeOf as codeOfFiles, showChanges, type Agree } from './changes.ts';
 import { extensionIdOf } from './key.ts';
@@ -71,6 +71,12 @@ function needsNewestHistory(bench: Bench): void {
 const codeOf = (past: Past): string => past.codeOf ?? past.version;
 /** Chrome takes up to 65535. An undo needs a number above the last. */
 const mostPatch = 65_000;
+
+/** What must never be in a package. */
+export function hiddenIn(home: string): Private {
+  const { settings, names } = open(home);
+  return { baseAddress: settings.baseAddress, names };
+}
 
 /** 'patch', 'minor', 'major' or an exact version. */
 export function nextVersion(wanted: string, inSource: string, last: string | null): string {

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { ask, askQuietly, needsAPerson } from './ask.ts';
 import { createLockedKey, unlockFrom } from './key.ts';
 import { NotStaged, Records, pathOf, type Settings } from './records.ts';
-import { promote, release, restage, undo, type Made, type Person } from './release.ts';
+import { hiddenIn, promote, release, restage, undo, type Made, type Person } from './release.ts';
 import { updateUrl } from './update-xml.ts';
 import { fromOnePassword } from './one-password.ts';
 import { codeOf } from './changes.ts';
@@ -12,6 +12,7 @@ import { signCrxWith } from './crx.ts';
 import { passedOnGitHub, proofType, signedOnGitHub } from './github.ts';
 import { kmsSigner } from './kms.ts';
 import { idOfPublicKey, openCrx } from './verify.ts';
+import { forStore } from './store.ts';
 import { root, workspace } from './workspace.ts';
 import { zip, type Files } from './zip.ts';
 import { keptIn } from './passphrase-cache.ts';
@@ -22,6 +23,7 @@ npm run promote -- <channel>                         give a child what the first
 npm run undo -- <version> [channel ...]              publish an older version's code again, under a new number
 npm run status                                       what each channel has, and the address for its policy
 npm run restage                                      write staged/ again from history.json and kept/, or finish a command that could not
+npm run store-package -- <version> <file.zip>        the package to upload to the Chrome Web Store: STORE.md
 npm run create-key                                   once, ever
 
 With signOn in settings.json, release and undo are signed on GitHub instead: KMS.md. Otherwise
@@ -133,6 +135,13 @@ async function main([command, ...given]: string[]): Promise<void> {
       return;
     }
     case 'id-of': if (!given[0]) throw new Error(usage); console.log(idOfPublicKey(createPublicKey(readFileSync(given[0])).export({ type: 'spki', format: 'der' }))); return;
+    case 'store-package': {
+      const [version, out] = given;
+      if (!version || !out) throw new Error(usage);
+      writeFileSync(out, zip(forStore(filesAt(version), version, hiddenIn(home))));
+      console.log(`${out} holds ${version}. Nothing has left this computer.`);
+      return;
+    }
     // For .github/workflows/release.yml, which has no history and no names. What it makes is checked again by the release that asked for it.
     case 'code': console.log(codeOf(filesAt(given[0] ?? workspace.version()))); return;
     case 'proof-type': console.log(proofType); return;

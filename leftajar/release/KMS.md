@@ -1,5 +1,7 @@
 # Signing on GitHub, with a key nobody holds
 
+**On hold since 30 December 2026.** The plan is now a private Chrome Web Store item: `STORE.md`. This stays in case Google refuses it.
+
 The signing key is made inside Google Cloud KMS and can never be taken out. GitHub asks Google to sign, and proves who it is with a pass that lasts minutes. There is no key file, no passphrase and no stored secret.
 
 Chrome takes an update only if the extension's own key signed it, so signing with no lasting key at all (Sigstore, cosign) cannot replace that. It is added on top, for us: see "Proof".
