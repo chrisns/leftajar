@@ -11,7 +11,7 @@ type Known = Pick<DayNotes, 'answers' | 'counted'>;
 
 /**
  * Every counted minute that was not on the homework list is in just one row, so a missing picture hides no time. The words on a page are
- * never looked at: it would be a guess about homework, and a title is the page's own to choose. Not drawn yet.
+ * never looked at: it would be a guess about homework, and a title is the page's own to choose.
  */
 export function giveRows(day: Pick<DayView, 'laptops'>, notes: Known, rules: RulesDraft): GiveRow[] {
   // A minute after a press costs nothing and still shows. The homework list has no button, so it is never one of these.

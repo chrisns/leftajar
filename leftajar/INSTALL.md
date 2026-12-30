@@ -444,7 +444,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 | **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept |
 | **Open a site** | Opens one site that is shut |
 
-**To give fun time back,** press **Say what this was** under a day's pictures, choose the part, then **School**. What it cost comes back at once. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
+**To give fun time back,** look under a day's pictures, at **Time that counted**, and press **Give back** beside the stretch. You need give no reason. For less than all of it, press **Only part of it** under the pictures. What it cost comes back at once. A day from before you chose what becomes of sites on no list has the older button, **What was it?**, instead. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
 
 If the card says "Not on the laptop yet", the laptop has not heard. When it is away from home it goes by the last limits it had.
 
@@ -731,7 +731,7 @@ What the first limits leave open, so that nobody is surprised:
 | Google Docs, Slides and Drive | Always homework, even with a film inside. The pictures show it |
 | Small games inside Google Search | Free, and not counted. The pictures show them |
 
-If homework on a site you have not listed has used fun time, the child's card says how many minutes went that way. Press **What was it?** under that part of the day, then **School**, and the minutes come back. Put the site on the list as **Homework** and it never happens again there. If "I still need this page" is used to play after you have talked about it, list that site as **Fun**.
+If homework on a site you have not listed has used fun time, the child's card says how many minutes went that way. Press **Give back** beside it, under **Time that counted**, and the minutes come back. Put the site on the list as **Homework** and it never happens again there. If "I still need this page" is used to play after you have talked about it, list that site as **Fun**.
 
 ## Backing out
 

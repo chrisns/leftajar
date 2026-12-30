@@ -555,6 +555,46 @@ await check('say the marked part was school: free minutes top up, and no compute
   await gone(page);
   assert.equal(home.kids['juniper']!.orders.length, 0);
 });
+const withClock = (h: Pretend): void => { Object.assign(h.kids['juniper']!.rules[0]!, { unlistedAfter: 'uses-fun', trustMinutes: 0 }); };
+await check('give-back rows: one tap gives a row back, once, and the other rows know of it', { before: withClock }, async (page, home) => {
+  const rows = page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('region', { name: 'Time that counted' });
+  await rows.waitFor();
+  assert.equal(await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).count(), 0);
+  await shot(page, 'give-back');
+  await audit(page);
+  const give = rows.getByRole('button', { name: /^Give \d+ back/ });
+  const [many, words] = [await give.count(), await give.first().innerText()];
+  const before = funLeft(home, 'juniper');
+  await give.first().click();
+  await rows.getByText('Alex gave this back.').first().waitFor();
+  assert.ok(home.kids['juniper']!.answers.every((a) => a.says === 'school'));
+  assert.equal(funLeft(home, 'juniper') - before, Number(/\d+/.exec(words)![0]));
+  assert.ok(await give.count() < many);
+  // Sam gives the next one a moment before Alex taps it: nothing is sent twice.
+  const next = give.first();
+  const answers = home.kids['juniper']!.answers;
+  answers.push({ ...answers[0]!, id: 'sam-all', from: '2026-12-22T04:00:00Z', to: '2026-12-22T17:00:00Z', by: 'Sam' });
+  const sent = said(home, 'answer').length;
+  await next.click();
+  await rows.getByText('Nothing was given. Look at the button again.').waitFor();
+  assert.equal(said(home, 'answer').length, sent);
+});
+await check('give-back rows: a lost reply is tried again, and only part of a stretch can go back', { before: withClock, expect: /./ }, async (page, home) => {
+  const rows = page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('region', { name: 'Time that counted' });
+  await rows.waitFor();
+  home.loses.push('answer');
+  await rows.getByRole('button', { name: /^Give \d+ back/ }).first().click();
+  await rows.getByRole('button', { name: 'Try again' }).click();
+  await rows.getByText('Alex gave this back.').first().waitFor();
+  assert.equal(new Set(said(home, 'answer').map((a) => a['id'])).size, said(home, 'answer').length - 1);
+  await button(page, /^Give back only part of it/).first().click();
+  await sheet(page).getByRole('button', { name: 'From one minute later' }).click();
+  assert.equal(await sheet(page).getByText(/school|own interest/i).count(), 0);
+  await shot(page, 'give-back-part');
+  await sheet(page).getByRole('button', { name: /^Give \d+ back/ }).click();
+  await gone(page);
+  await page.getByText('Alex gave part of this back.').first().waitFor();
+});
 const openMarked = (page: Page): Promise<void> => page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
 const mayTake = (h: Pretend): void => { h.kids['juniper']!.rules[0]!.mayTakeMinutes = true; };
 const samSaysSchool = (h: Pretend): void => { h.kids['juniper']!.answers.push({ id: 'sam-1', childId: 'juniper', deviceId: 'juniper-laptop', from: '2026-12-22T16:08:00Z', to: '2026-12-22T16:16:00Z', says: 'school', by: 'Sam', at: '2026-12-22T16:42:10Z' }); };

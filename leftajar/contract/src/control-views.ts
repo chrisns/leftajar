@@ -31,6 +31,8 @@ export const DayNotes = z.object({
   searches: z.array(Searched).optional(),
   /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
   opened: z.array(Id).optional(),
+  /** What the parents had chosen for sites on no list on this day. Not there if they had chosen nothing, or from a server before 0.3. */
+  unlistedAfter: z.enum(['uses-fun', 'stays-free']).optional(),
 });
 export type DayNotes = z.infer<typeof DayNotes>;
 

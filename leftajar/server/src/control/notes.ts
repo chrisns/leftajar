@@ -21,10 +21,11 @@ export function dayNotes(core: ControlCore, caller: Caller, childId: string, wan
   const said = { claims: claimsBetween(...between), answers: answersBetween(...between), flags: flagsBetween(...between), words: familyWords(core) };
   const pages = pageWordsBetween(...between);
   const pictures = core.readPictures?.(shown(day).map((s) => s.pictureId)) ?? new Map();
+  const rules = rulesOn(core, childId, day.localDate);
   const found = core.findInDay?.({
-    ...said, day, pages, pictures, reading: core.readPictures !== null, rules: rulesOn(core, childId, day.localDate), before: seenBefore(core, childId, from),
+    ...said, day, pages, pictures, reading: core.readPictures !== null, rules, before: seenBefore(core, childId, from),
   }) ?? notLookedAt(day);
-  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between) };
+  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between), ...(rules?.unlistedAfter && { unlistedAfter: rules.unlistedAfter }) };
   record(core, { kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId }, 'opened-notes', childId, day.localDate);
   return notes;
 }

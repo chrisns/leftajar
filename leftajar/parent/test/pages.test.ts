@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { callSites, createClient, DayNotes, DayView, mayPicture, type DayView as Day, type ShownGap } from '@leftajar/contract';
+import { callSites, createClient, dayUsed, DayNotes, DayView, mayPicture, type Answer, type DayView as Day, type Rules, type ShownGap } from '@leftajar/contract';
 import { dateBar, drawDay, drawKey } from '../src/day.ts';
 import { home as drawHome, laptopLine } from '../src/parent-page.ts';
 import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
@@ -9,10 +9,14 @@ import { steps } from '../src/care.ts';
 import { drawKept, dueSoon, keeping, putAwayWords } from '../src/kept.ts';
 import { desktop, minuteView } from '../src/viewer.ts';
 import { gapWords, notice } from '../src/words.ts';
-import { drawTold } from '../src/told.ts';
+import { html } from '../src/html.ts';
+import type { Held } from '../src/fun.ts';
+import { drawGives, givesOf } from '../src/give.ts';
+import { clockOn, drawTold } from '../src/told.ts';
 import { sessionSheet } from '../src/sheets/session.ts';
 import type { Host } from '../src/host.ts';
 import { now as moment, pretendHousehold as controlled } from './control-household.ts';
+import { evening, game, parts, races, usesFun, type Part } from './evening.ts';
 import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
 
 const laptop = (m: ReturnType<typeof minutes>, gaps: ShownGap[] = []) => ({ deviceId: 'one', name: 'One', minutes: m, gaps });
@@ -373,4 +377,74 @@ test('what a computer makes of a stretch is on neither page, and what was said a
     expect(text).toContain('volcano poster');
     expect(text).toContain('Counted: ');
   }
+});
+
+/** A Tuesday at home: 60 of fun, 45 free, fun shuts at 19:00. `used` is what home would answer at that moment. */
+function tuesday(clock: string, played: Part[] = parts, day = '2026-12-08') {
+  const { day: { laptops }, notes: known } = evening(played);
+  const rules: Rules = { ...usesFun, childId: 'juniper', version: 1, startsOn: '2026-12-01', savedBy: 'Alex', savedAt: '2026-12-01T17:00:00Z',
+    days: { ...usesFun.days, school: { ...usesFun.days.school, funMinutes: 60 } }, nights: { ...usesFun.nights, beforeSchool: { ...usesFun.nights.beforeSchool, funCloses: '19:00' } } };
+  const notes = DayNotes.parse({ localDate: '2026-12-08', claims: [], ...known, corrections: [], suggestions: [], messages: [], marks: [], flags: [], toLookAt: [], notShown: [],
+    reading: { on: false, notReadYet: 0, couldNotRead: 0 }, words: { marked: [], topics: [] } });
+  const held = (): Held => ({ day, rules: [rules], orders: [], used: dayUsed(day, notes.counted, rules, notes) });
+  const view = { ...pretendHousehold().days.juniper!, localDate: '2026-12-08', today: day, timeZone, laptops } as DayView;
+  const gives = () => givesOf({ day: view, notes, held: held(), by: 'Alex', at: `${day}T${clock}:00Z` });
+  return { view, notes, rules, held, gives, page: () => (drawGives(gives(), { day: view, owner: 'juniper', today: day }) || html``).text };
+}
+const buttons = (page: string): string[] => [...page.matchAll(/<button[^>]*data-do="give-back"[^>]*>(.*?)<\/button>/gs)].map(([, words]) => words!);
+const given = (from: string, to: string, by: string, says: Answer['says'] = 'school', time = '17:35'): Answer =>
+  ({ id: by + from + time, childId: 'juniper', deviceId: 'a', from: `2026-12-08T${from}:00Z`, to: `2026-12-08T${to}:00Z`, says, by, at: `2026-12-08T${time}:00Z` });
+
+test('under the day, each stretch has the time, a picture, and one button that says what it gives and until when', () => {
+  const { page, notes } = tuesday('17:15');
+  expect(buttons(page())).toEqual(['Give 20 back, fun until 18:05', 'Give 20 back, fun until 18:05', 'Give 10 back, fun until 17:55']);
+  expect(page()).toContain('15:45 to 16:30, 45 min');
+  expect(page().match(/data-do="open"/g)).toHaveLength(3);
+  notes.answers.push(given('16:40', '17:00', 'Alex', 'school', '17:14'));
+  const after = page();
+  expect(buttons(after)).toEqual(['Give 10 back, fun until 18:15']);
+  expect(after).toContain('Alex gave this back.');
+  expect(after).toContain('Nothing left to give back.');
+  for (const site of ['doodle.example', 'tableracers.example', 'games.example']) expect(after).toContain(site); // Sam still sees every row
+});
+test('nothing about a stretch is called school, own interest or play, on the page or in the sheet', () => {
+  const evening = tuesday('17:15');
+  evening.notes.answers.push(given('15:45', '16:30', 'Alex', 'own-interest'), given('15:45', '16:30', 'Sam', 'not-sure'), given('16:40', '17:00', 'Sam'));
+  const span = { deviceId: 'a', from: '2026-12-08T15:45:00Z', to: '2026-12-08T17:15:00Z' };
+  const host = { child: () => ({ name: 'Juniper', control: { ...evening.held(), orders: [] } }), me: () => 'Alex', now: () => '2026-12-08T17:15:00Z', timeZone: () => timeZone } as unknown as Host;
+  const sheet = sessionSheet(host, { childId: 'juniper', deviceId: 'a', from: Date.parse(span.from), to: Date.parse(span.to), day: () => evening.view, notes: () => evening.notes, look: () => undefined });
+  const all = [evening.page(), drawTold(evening.notes, span, 'Juniper', timeZone, false, [], true).text, sheet.title() + sheet.body().text + sheet.foot!().text + sheet.main()!.words];
+  for (const text of all) expect(text.replace(/[a-z-]+="[^"]*"/g, '')).not.toMatch(/\bschool|own interest|\bplay|not sure|homework/i);
+  expect(all[1]).toContain('Sam gave part of this back.');
+  expect(all[2]).toContain('data-tap="part"');
+});
+test('late, the button says so first', () => {
+  expect(buttons(tuesday('18:50').page())[0]).toBe('Give 20 back, for tomorrow'); // 30 of fun are left, and ten minutes of evening
+  const played: Part[] = [...parts, [game, '17:15', 30, 'fun']];
+  expect(buttons(tuesday('18:20', played).page())[0]).toBe('Give 20 back, fun until 18:40');
+  expect(buttons(tuesday('18:50', played).page())[0]).toBe('Give 20 back: 10 today, 10 tomorrow');
+  expect(buttons(tuesday('18:50', played, '2026-12-09').page())[0]).toMatch(/^Give 20 back/);
+});
+test('minutes after a press are said as that, and cost nothing', () => {
+  const page = tuesday('19:30', [[races, '19:00', 23, 'school', 'press']]).page();
+  expect(page).toContain('Carried on after fun ended, 23 min.');
+  expect(buttons(page)).toEqual([]);
+});
+test('counted time with no picture is one row, and gives back all of it at once', () => {
+  const evening = tuesday('17:15');
+  evening.view.laptops = [];
+  expect(evening.page()).toContain('Other counted time, no picture');
+  expect(buttons(evening.page())).toEqual(['Give 30 back, fun until 18:15']);
+  expect(evening.gives()[0]!.spans.map((s) => s.from.slice(11, 16))).toEqual(['15:45', '16:40', '17:05']);
+  expect(evening.page()).not.toContain('data-do="open"');
+});
+test('a day from before the parents chose is drawn as it was', () => {
+  const evening = tuesday('17:15');
+  evening.rules.unlistedAfter = undefined;
+  expect(clockOn(evening.notes, evening.held())).toBe(false);
+  // What was in force that day, and not what is now.
+  evening.rules.unlistedAfter = 'uses-fun';
+  evening.rules.startsOn = '2026-12-09';
+  expect(clockOn(evening.notes, evening.held())).toBe(false);
+  expect(clockOn({ ...evening.notes, unlistedAfter: 'uses-fun' }, evening.held())).toBe(true);
 });

@@ -327,7 +327,7 @@ export function home(state: State): Html {
     ${control?.orders()}
     ${shown && html`${dateBar(views, shown)}<div class="days" aria-busy="${String(moving)}">${overview.children.map(({ childId, name }) => {
       const day = days.get(childId);
-      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${control?.look(childId)}${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId), ...(control ? { under: control.under(childId) } : {}) }) : html`<p class="nothing">${notLoaded}</p>`}${day && drawCalls(day, true)}${day && drawKept(day, true)}</section>`;
+      return html`<section class="day" data-key="${childId}" aria-label="${name}"><h2>${name}</h2>${control?.look(childId)}${day ? drawDay(day, { owner: childId, showAll: state.showAll.has(childId), ...(control ? { under: control.under(childId) } : {}) }) : html`<p class="nothing">${notLoaded}</p>`}${control?.gives(childId)}${day && drawCalls(day, true)}${day && drawKept(day, true)}</section>`;
     })}</div>${drawKey()}${worried(shown.keptDays)}`}
     ${limits}
     ${settled && html`<section class="laptops" aria-label="Laptops"><h2>Laptops</h2>
