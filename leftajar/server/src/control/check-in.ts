@@ -32,7 +32,7 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
   // Removed, or handed to another child, while it waited.
   if (tokenOf(core, laptop) !== token) throw new ApiError('unauthorised', 'Unknown or missing sign-in');
   const today = dayNow(core);
-  const gaveBack = gaveBackToday(core, laptop.childId);
+  const gaveBack = toldOfGiveBack(core, laptop.childId);
   const codes = codesToTell(core, laptop, said.codes);
   const reply = {
     serverTime: iso(core.now()), rulesVersion: versionToTell(core, laptop.childId, said.rulesVersion), orders: ordersNow(core, laptop.childId),
@@ -40,6 +40,11 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
   };
   news.told(laptop, gone);
   return reply;
+}
+
+/** A courtesy to the child, reckoned from rules that may be unreadable. It must never cost them an order. The laptop's own myRules says what is wrong. */
+function toldOfGiveBack(core: ControlCore, childId: string): ReturnType<typeof gaveBackToday> {
+  try { return gaveBackToday(core, childId); } catch { return []; }
 }
 
 const tokenOf = (core: ControlCore, { deviceId }: Laptop): string | null =>
