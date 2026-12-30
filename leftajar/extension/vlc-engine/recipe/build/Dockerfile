@@ -3,7 +3,7 @@
 # Derived from VideoLAN's own CI image (code.videolan.org/videolan/docker-images,
 # vlc-debian-wasm-emscripten), which is published for amd64 only. This one builds
 # natively on arm64 as well, so an Apple Silicon machine does not pay for emulation.
-FROM debian:trixie-slim
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 ARG EMSDK_VERSION=6.0.0
 
