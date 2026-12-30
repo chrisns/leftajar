@@ -643,7 +643,8 @@ A shut laptop and a broken one look the same from your phone. Use this when you 
    - **A "!":** click it. If it asks for a code, do "Join the laptop" again, with a new code for the same child. If it opens the child's pictures instead, Leftajar is running but its pictures fail. The laptop may be full, so do the next line. Then right-click the sign, choose **Options**, and open **Notes for a grown-up**, at the bottom.
      If it began on the day of a new version, see "A bad version".
    - **"Pictures are on":** check that the laptop's clock is right, and that Settings > System preferences > Storage management shows room. If it is nearly full, make room first: a full Chromebook can delete the account of somebody who is signed out. Then sign out and in. **Unproven** on a real Chromebook.
-5. Do **not** remove the extension or the child from the laptop. That deletes pictures still waiting.
+5. **Was it forced off, or did the battery run flat, soon after a new version?** The new files can be lost. Chrome should notice when the child signs in and fetch Leftajar again by itself, still joined. It needs the internet and our update address for that, and until then there are no pictures and no limits. Leave it signed in and online for half an hour. If that does not mend it, send out a newer version. **Unproven** on a real Chromebook.
+6. Do **not** remove the extension or the child from the laptop. That deletes pictures still waiting.
 
 | The note says | Likely cause |
 |---|---|
@@ -881,6 +882,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - Leftajar itself running for days: sleep, lid, low memory, a full disk, and the pictures of two screens or Android apps.
 - Taking back a version that cannot start: that signing out and in cures it, and that locking the screen is quicker.
 - A real power cut at the server. Only the program was killed in the test above, which is gentler.
+- The power cut soon after an update. It mends itself on the test machine with Chrome's file checks on (`docs/TESTED-ON-CHROMEOS.md`).
 - An update after a night asleep, and Chrome's own check for one, about every five hours, with no word from our server.
 - Signing out and in to get an update that Chrome has put off.
 - The licensing steps and the **Override**.
