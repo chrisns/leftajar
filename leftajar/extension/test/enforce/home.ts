@@ -10,13 +10,16 @@ const passphrase = 'correct horse battery';
 const passphraseHash = await hashPassphrase(passphrase);
 
 /** The real family server with an empty disk and made-up people. No port: requests go straight in. */
-export async function openHome(now: () => number, { old = false } = {}) {
+/** A zone where it is about noon now. Fun closes in the evening, so in London the browser checks would say other things late at night. */
+export function noonZone(now: number): string { const ahead = 12 - new Date(now).getUTCHours(); return ahead === 0 ? 'Etc/GMT' : 'Etc/GMT' + (ahead > 0 ? '-' : '+') + Math.abs(ahead); }
+
+export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London' } = {}) {
   const [dataDir, releaseDir] = [mkdtempSync(join(tmpdir(), 'leftajar-enforce-')), mkdtempSync(join(tmpdir(), 'leftajar-enforce-'))];
   const problems: unknown[] = [];
   const family = await (old ? openOldFamily : openFamily)({
     dataDir, releaseDir, parentDir: null, pictureKey: randomBytes(32), now, onInternalError: (e) => { problems.push(e); }, onProblem: () => undefined,
     household: {
-      timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
+      timeZone, keptDays: 7, parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
       children: [{ childId: 'child-1', name: 'Juniper', updates: 'trial' }, { childId: 'child-2', name: 'Rowan', updates: 'trial' }],
     },
   });
