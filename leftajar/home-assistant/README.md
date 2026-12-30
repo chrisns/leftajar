@@ -46,7 +46,7 @@ npm run try -w @leftajar/home-assistant -- --remove
 
 Give it your computer's own address. It makes a Home Assistant in Docker with made-up children. The logins are written to `dist/try/logins.txt`.
 
-To put the newest picture on a dashboard, add a picture card with `media-source://leftajar/newest/<laptop>`. The media browser shows it under the child. A parent sees the picture and anybody else sees an empty card.
+To put the newest picture on a dashboard, add a picture card with `media-source://leftajar/newest/<laptop>`. The media browser shows it under the child. A parent sees the picture and anybody else sees an empty card. Not on a tablet on the wall that is signed in as a parent: everybody would see it there. Each look is written down, as on the parents' page.
 
 ## Who can see what
 

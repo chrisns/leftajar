@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto';
+import { join } from 'node:path';
 import { exampleRules } from '@leftajar/contract/example';
 import { RulesDraft } from '@leftajar/contract';
 import { expect, onTestFinished, test, vi } from 'vitest';
+import { all, openDatabase } from '../src/db.ts';
 import { openFamily } from '../src/index.ts';
 import { beat, household, listen, minuteAt, setUp, shown, start } from './helpers.ts';
 
@@ -94,4 +96,19 @@ test('one call can be shut without touching the others', async () => {
   const { ask, now } = await withInside();
   expect((await ask('/inside/set/juniper', { kind: 'calls', service: 'zoom', value: false })).status).toBe(200);
   expect((await now()).calls).toEqual({ meet: true, zoom: false, teams: true, other: true });
+});
+
+test('a day or a picture that a parent opens from Home Assistant is written down in their name', async () => {
+  const { ask, home, now } = await withInside();
+  const { id } = (await now()).laptops[0].newestPicture;
+  const db = openDatabase(join(home.dataDir, 'leftajar.sqlite'));
+  onTestFinished(() => { db.close(); });
+  const looks = () => all(db, "SELECT who FROM record WHERE who = 'Zoë'").length;
+  expect((await ask('/inside/days/juniper')).status).toBe(200);
+  expect(looks(), 'the list of days shows nothing that was on screen').toBe(0);
+  expect((await ask(`/api/picture/${id}/full`)).status).toBe(200);
+  expect(looks()).toBe(1);
+  const later = { 'content-type': 'application/json', 'x-leftajar-inside': token, 'x-leftajar-who': named('Sam') };
+  expect((await ask('/api/day', { childId: 'juniper', localDate: '2026-12-08' }, later)).status).toBe(200);
+  expect(all(db, "SELECT who FROM record WHERE who = 'Sam'")).toHaveLength(1);
 });
