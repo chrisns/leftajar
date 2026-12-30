@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { join as path } from 'node:path';
-import type { DayNotes, Output } from '@leftajar/contract';
+import { within, type DayNotes, type Output } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { join, pause, until, worker } from '@leftajar/extension/rig';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
@@ -89,8 +89,10 @@ export async function shortEvening({ work, built, sitesPort, phones, gives, shot
     const { counted, answers, corrections } = await notes();
     const seconds = (as: string): number => counted.filter((c) => c.as === as).reduce((sum, c) => sum + c.seconds, 0);
     const played = seconds('fun');
-    // Of fun, what the unlisted sites did not take. Given back, that much more was played.
-    const wanted = fun * 60 - Math.max(0, seconds('trust') - free * 60) + given * 60;
+    // Fun is what the unlisted sites did not take, and what was given back they did not take. By the second: the button rounds up.
+    const unlisted = counted.filter((c) => c.as === 'trust' && !answers.some((a) => a.says === 'school' && within(a, c.at))).reduce((sum, c) => sum + c.seconds, 0);
+    const wanted = fun * 60 - Math.max(0, unlisted - free * 60);
+    assert.equal(answers.length > 0, gives);
     assert.ok(Math.abs(played - wanted) <= 45, `${played} s played, wanted about ${wanted}`);
     if (!gives) {
       assert.deepEqual([answers, corrections], [[], []]);

@@ -3,6 +3,7 @@
 import type { Call } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { expect, onTestFinished, test } from 'vitest';
+import { pictured } from '../../../server/test/control/helpers.ts';
 import { draftOf, openHome } from './home.ts';
 import { cloudgame, homework, Laptop, told } from './laptop.ts';
 
@@ -29,10 +30,9 @@ async function evening({ gives, sam = false, lost = false, title = 'Table races'
       const taken = laptop.time;
       await laptop.pass(Math.min(60, (at(clock) - taken) / 1000));
       sent += 1;
-      if (lost && sent % 2 === 0) continue;
-      const area = { left: 0, top: 0, width: 1366, height: 720 };
-      await place.call('sendMinute', { minute: { id: 'm' + sent, at: new Date(taken).toISOString(), screens: [area], otherAppInFront: false,
-        windows: [{ pictured: true, source: { kind: 'window', windowId: 1, area, front: true }, page: { url: tab.url, title }, picture: { id: 'p' + sent, takenAt: new Date(taken).toISOString(), width: 1366, height: 720, hasSmall: false } }] } } as never).catch(() => undefined);
+      // Our own page is never pictured.
+      if ((lost && sent % 2 === 0) || !tab.url.startsWith('https:')) continue;
+      await place.call('sendMinute', pictured(taken, tab.url, title));
     }
   };
   const go = async (clock: string, url: string): Promise<void> => { await until(clock); laptop.chrome.go(tab, url); };
@@ -58,7 +58,9 @@ async function evening({ gives, sam = false, lost = false, title = 'Table races'
   laptop.chrome.go(tab, quiz);
   await until('18:50');
   const after = (await alex('control', {})).children[0]!.used;
-  return { shut, heard, used, offered: instead && cover?.still === true && cover.buttons.length === 1, open: tab.url === quiz && told(tab)?.cover === null, cost: after.funSeconds + after.trustSeconds - used.funSeconds - used.trustSeconds, notes: await alex('notes', { childId: 'child-1', localDate: '2026-12-08' }) };
+  const day = await alex('day', { childId: 'child-1', localDate: '2026-12-08' });
+  const pages = day.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [w.page.title] : []));
+  return { pages, shut, heard, used, offered: instead && cover?.still === true && cover.buttons.length === 1, open: tab.url === quiz && told(tab)?.cover === null, cost: after.funSeconds + after.trustSeconds - used.funSeconds - used.trustSeconds, notes: await alex('notes', { childId: 'child-1', localDate: '2026-12-08' }) };
 }
 /** Three hours, a minute at a time. */
 const slow = { timeout: 180_000 };
@@ -78,5 +80,9 @@ test('Thursday: nobody does anything, the game shuts at 17:45, and nothing anywh
 });
 test('with half the pictures lost, with Sam tapping too, and with other words on the page, every minute is the same', slow, async () => {
   const [plain, ...others] = [await evening({ gives: true }), await evening({ gives: true, lost: true }), await evening({ gives: true, sam: true }), await evening({ gives: true, title: 'Vikings homework, due Friday' })];
+  const [whole, half, , named] = [plain!, ...others].map((e) => e.pages);
+  expect(whole!.length).toBeGreaterThan(120);
+  expect(Math.abs(half!.length - whole!.length / 2)).toBeLessThanOrEqual(2);
+  expect(new Set(named)).toEqual(new Set(['Vikings homework, due Friday']));
   for (const other of others) expect([other.shut, other.used, other.heard, other.cost]).toEqual([plain!.shut, plain!.used, plain!.heard, plain!.cost]);
 });
