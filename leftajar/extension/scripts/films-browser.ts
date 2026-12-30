@@ -1,6 +1,7 @@
-// Usage: node scripts/films-browser.ts [--part chrome|vlc] [--keep directory] [--films directory]     About a minute, at any hour.
+// Usage: node scripts/films-browser.ts [--part chrome|vlc|hung] [--keep directory] [--films directory]     About a minute, at any hour.
 // A film saved on the laptop, in Leftajar's own player, in Playwright's Chromium with the real family server. The film is a test picture and a tone.
 // --part vlc: the same with an .avi, which Chrome cannot play and VLC's engine can, behind its wall.
+// --part hung: VLC's page is made to hang while it plays, and fun time must still shut.
 // --films: also says of every film in there whether it plays, with a picture and with sound. That is this Chromium, and a Chromebook may differ.
 import { createHmac } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,9 +17,9 @@ import { buildExtension } from './build.ts';
 import { openSites, pressOurs, reads } from './made-up.ts';
 
 const { keep, films, part } = parseArgs({ options: { keep: { type: 'string' }, films: { type: 'string' }, part: { type: 'string', default: 'chrome' } } }).values;
-const parts = ['chrome', 'vlc'];
+const parts = ['chrome', 'vlc', 'hung'];
 if (!parts.includes(part)) throw new Error('--part is one of ' + parts.join(', '));
-const vlc = part === 'vlc';
+const vlc = part !== 'chrome';
 if (keep) mkdirSync(keep, { recursive: true });
 const work = mkdtempSync(path(tmpdir(), 'leftajar-films-browser-'));
 const [out, profile] = [path(work, 'built'), path(work, 'profile')];
@@ -65,7 +66,9 @@ const box = 'One-time code from a grown-up';
 try {
   context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium', headless: true, viewport: null, ignoreHTTPSErrors: true,
-    args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
+    // Muted, no tab ever counts as sounding. So this one sounds, into no loudspeaker.
+    ...(part === 'hung' && { ignoreDefaultArgs: ['--mute-audio'] }),
+    args: [...(part === 'hung' ? ['--disable-audio-output'] : []), '--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768', `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
   });
   const browser = context;
   const worker = await until('the worker', 15, () => browser.serviceWorkers()[0]);
@@ -105,92 +108,111 @@ try {
     await shot(page, 'film');
     return said;
   });
-  await check('kept in Leftajar, it is listed and plays with no file picked, and its subtitles with it', async () => {
-    await page.getByRole('button', { name: 'Keep this film' }).click();
-    await page.getByText('is kept in Leftajar').waitFor({ timeout: 15_000 });
-    await page.reload();
-    await page.getByRole('button', { name: 'film', exact: true }).click();
-    await until('it to move', 10, async () => { const { moving, sound, words: shown } = await now(); return moving && sound && shown === (vlc ? 1 : 2); });
-    await shot(page, 'film-kept');
-  });
-  if (vlc) await check('VLC has none of our powers, no storage and no network', async () => {
-    const found = await walled()!.evaluate<string[]>(`(async () => {
-      const got = [];
-      for (const name of ['storage', 'tabs', 'scripting', 'windows', 'management']) if (globalThis.chrome?.[name]) got.push('chrome.' + name);
-      if (globalThis.chrome?.runtime?.id) got.push('chrome.runtime');
-      const tries = {
-        localStorage: () => localStorage.length, files: () => navigator.storage.getDirectory(), 'our page': () => parent.document.title,
-        'a site': () => fetch('https://game.example/', { mode: 'no-cors' }), 'the server': () => fetch('http://127.0.0.1:${port}/', { mode: 'no-cors' }),
-        'a picture': () => new Promise((yes, no) => { Object.assign(new Image(), { onload: yes, onerror: no, src: 'https://game.example/a.png' }); }),
-        'a socket': () => new Promise((yes, no) => { Object.assign(new WebSocket('ws://127.0.0.1:${port}/'), { onopen: yes, onerror: no }); }),
-      };
-      for (const [name, go] of Object.entries(tries)) { try { await go(); got.push(name); } catch { /* as it should be */ } }
-      return got;
-    })()`);
-    if (found.length > 0) throw new Error('It has ' + found.join(', '));
-  });
-  if (!vlc) await check('neither menu offers to save a kept film back into Files', async () => {
-    if ((await page.locator('video').getAttribute('controlslist'))?.includes('nodownload') !== true) throw new Error('The menu of the player has Download in it');
-    await page.evaluate(() => { const all = globalThis as unknown as { menus: boolean[]; addEventListener: (type: string, heard: (event: { defaultPrevented: boolean }) => void) => void }; all.menus = []; all.addEventListener('contextmenu', (event) => { all.menus.push(event.defaultPrevented); }); });
-    await page.locator('video').click({ button: 'right' });
-    await page.getByRole('heading').first().click({ button: 'right' });
-    const menus = await page.evaluate(() => (globalThis as unknown as { menus: boolean[] }).menus);
-    if (menus.length !== 2 || menus.includes(false)) throw new Error('A right click opens a menu: ' + JSON.stringify(menus));
-    await play();
-    await shot(page, 'film-menus');
-  });
-  await check('one that neither can play says so, and is not offered to keep', async () => {
-    const broken = path(work, 'broken.avi');
-    writeFileSync(broken, 'This is not a film. '.repeat(500));
-    await pick(broken);
-    await page.getByText('This laptop cannot play this film').waitFor({ timeout: 20_000 });
-    if (await page.getByRole('button', { name: 'Keep this film' }).isVisible()) throw new Error('It offers to keep it');
-    await page.getByRole('button', { name: 'film', exact: true }).click();
-    await until('the other to play again', 15, async () => (await now()).moving && (await page.getByRole('status').innerText()) === '');
-  });
-  await check('home counts it as fun', async () => {
-    const seconds = await until('fun time used', 150, async () => { const used = (await alex('control', {})).children[0]!.used; return used && used.funSeconds >= 30 && used.funSeconds; });
-    return `${seconds} s`;
-  });
-  let left = 0;
-  await check('"Stop fun" covers it and stops it, and it cannot be started again', async () => {
-    await alex('press', { childId: 'child-1', id: 'stop-1', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
-    await until('the cover', 40, async () => (await cover(page)).includes('Use a code'));
-    left = vlc ? (JSON.parse(await page.evaluate<string>("localStorage.getItem('films')")) as { name: string; at: number }[]).find((f) => f.name.startsWith('film'))!.at : (await now()).at;
-    if (vlc && await page.locator('iframe').count() > 0) throw new Error('The page VLC is in was not taken away');
-    for (let i = 0; i < 4; i += 1) { await play(); await page.keyboard.press('Space'); await pause(1000); }
+  // Any answer from the page for films, or none within two seconds. A page that is stuck itself never gives one.
+  const soon = <T>(ask: Promise<T>): Promise<T | null> => Promise.race([ask.catch(() => null), pause(2000).then(() => null)]);
+  const sounding = (): Promise<number> => worker.evaluate(async () => (await (globalThis as unknown as { chrome: { tabs: { query: (q: object) => Promise<object[]> } } }).chrome.tabs.query({ audible: true })).length);
+  if (part === 'hung') await check('with VLC stuck for good while it plays, "Stop fun" still covers it, takes its page away and ends the sound', async () => {
+    await until('the sound sign on the tab', 10, async () => await sounding() === 1);
+    await walled()!.evaluate('setTimeout(() => { for (;;); }, 0)');
     await pause(500);
-    const { at, moving } = await now();
-    if (moving || (!vlc && at > left + 2) || await page.locator('iframe').count() > 0) throw new Error(`It went on from ${left} to ${at}${moving ? ', and moves' : ''}`);
-    await shot(page, 'film-shut');
+    if (await soon(walled()!.evaluate('1')) !== null) throw new Error('VLC is not stuck, so this shows nothing');
+    if (await soon(page.evaluate('1')) !== 1) throw new Error('The page for films is stuck with it');
+    const still = await sounding();
+    await alex('press', { childId: 'child-1', id: 'stop-1', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
+    await until('the cover', 40, async () => (await soon(cover(page)))?.includes('Use a code'));
+    if (await page.locator('iframe').count() > 0) throw new Error('The page VLC is in was not taken away');
+    const from = Date.now();
+    await until('the sound to end', 15, async () => await sounding() === 0);
+    return `it ${still ? 'was still sounding' : 'was silent'} while stuck, and silent ${Math.ceil((Date.now() - from) / 1000)} s after the cover`;
   });
-  http.closeAllConnections();
-  await new Promise((done) => { http.close(done); });
-  await check('opened anew it is covered as well, and no part of it plays', async () => {
-    await page.reload();
-    await pick(film).catch((error: unknown) => { throw new Error(`${page.url()}: ${String(error)}`); });
-    await until('the cover', 15, async () => (await cover(page)).includes('Use a code'));
-    await pause(2000);
-    if ((await now()).moving || await page.locator('iframe').count() > 0) throw new Error('It plays under the cover');
-  });
-  await check('with home gone, a code opens it, and it goes on from where it was', async () => {
-    await pressOurs(page, 'leftajar-cover', 'One-time code from a grown-up');
-    await page.keyboard.type(shown(secret), { delay: 30 });
-    await page.keyboard.press('Enter');
-    await until('the cover to go', 10, async () => (await cover(page)) === '');
-    if (vlc) await until('VLC again, not playing', 15, async () => { const { at, moving } = await now(); return at > left - 2 && !moving; });
-    await play();
-    await pause(1500);
-    const { at, moving } = await now();
-    if (!moving || at < left - 11) throw new Error(`It was at ${left} and is at ${at}`);
-    return `left at ${Math.round(left)} s, now at ${Math.round(at)} s`;
-  });
-  for (const name of films ? readdirSync(films).filter((n) => !n.startsWith('.')) : []) {
-    await pick(path(films!, name));
-    await pause(9000);
-    const inIt = walled() !== undefined;
-    const { at, sound } = await (inIt ? inVlc() : inChrome());
-    console.log(`      ${name}: ${at > 3 ? 'plays' : 'does not play'} in ${inIt ? 'VLC' : 'Chrome'}, sound ${sound ? 'yes' : 'no'}. "${await page.getByRole('status').innerText()}"`);
+  else {
+    await check('kept in Leftajar, it is listed and plays with no file picked, and its subtitles with it', async () => {
+      await page.getByRole('button', { name: 'Keep this film' }).click();
+      await page.getByText('is kept in Leftajar').waitFor({ timeout: 15_000 });
+      await page.reload();
+      await page.getByRole('button', { name: 'film', exact: true }).click();
+      await until('it to move', 10, async () => { const { moving, sound, words: shown } = await now(); return moving && sound && shown === (vlc ? 1 : 2); });
+      await shot(page, 'film-kept');
+    });
+    if (vlc) await check('VLC has none of our powers, no storage and no network', async () => {
+      const found = await walled()!.evaluate<string[]>(`(async () => {
+        const got = [];
+        for (const name of ['storage', 'tabs', 'scripting', 'windows', 'management']) if (globalThis.chrome?.[name]) got.push('chrome.' + name);
+        if (globalThis.chrome?.runtime?.id) got.push('chrome.runtime');
+        const tries = {
+          localStorage: () => localStorage.length, files: () => navigator.storage.getDirectory(), 'our page': () => parent.document.title,
+          'a site': () => fetch('https://game.example/', { mode: 'no-cors' }), 'the server': () => fetch('http://127.0.0.1:${port}/', { mode: 'no-cors' }),
+          'a picture': () => new Promise((yes, no) => { Object.assign(new Image(), { onload: yes, onerror: no, src: 'https://game.example/a.png' }); }),
+          'a socket': () => new Promise((yes, no) => { Object.assign(new WebSocket('ws://127.0.0.1:${port}/'), { onopen: yes, onerror: no }); }),
+        };
+        for (const [name, go] of Object.entries(tries)) { try { await go(); got.push(name); } catch { /* as it should be */ } }
+        return got;
+      })()`);
+      if (found.length > 0) throw new Error('It has ' + found.join(', '));
+    });
+    if (!vlc) await check('neither menu offers to save a kept film back into Files', async () => {
+      if ((await page.locator('video').getAttribute('controlslist'))?.includes('nodownload') !== true) throw new Error('The menu of the player has Download in it');
+      await page.evaluate(() => { const all = globalThis as unknown as { menus: boolean[]; addEventListener: (type: string, heard: (event: { defaultPrevented: boolean }) => void) => void }; all.menus = []; all.addEventListener('contextmenu', (event) => { all.menus.push(event.defaultPrevented); }); });
+      await page.locator('video').click({ button: 'right' });
+      await page.getByRole('heading').first().click({ button: 'right' });
+      const menus = await page.evaluate(() => (globalThis as unknown as { menus: boolean[] }).menus);
+      if (menus.length !== 2 || menus.includes(false)) throw new Error('A right click opens a menu: ' + JSON.stringify(menus));
+      await play();
+      await shot(page, 'film-menus');
+    });
+    await check('one that neither can play says so, and is not offered to keep', async () => {
+      const broken = path(work, 'broken.avi');
+      writeFileSync(broken, 'This is not a film. '.repeat(500));
+      await pick(broken);
+      await page.getByText('This laptop cannot play this film').waitFor({ timeout: 20_000 });
+      if (await page.getByRole('button', { name: 'Keep this film' }).isVisible()) throw new Error('It offers to keep it');
+      await page.getByRole('button', { name: 'film', exact: true }).click();
+      await until('the other to play again', 15, async () => (await now()).moving && (await page.getByRole('status').innerText()) === '');
+    });
+    await check('home counts it as fun', async () => {
+      const seconds = await until('fun time used', 150, async () => { const used = (await alex('control', {})).children[0]!.used; return used && used.funSeconds >= 30 && used.funSeconds; });
+      return `${seconds} s`;
+    });
+    let left = 0;
+    await check('"Stop fun" covers it and stops it, and it cannot be started again', async () => {
+      await alex('press', { childId: 'child-1', id: 'stop-1', press: { kind: 'stop-fun', inMinutes: 0, forMinutes: null } });
+      await until('the cover', 40, async () => (await cover(page)).includes('Use a code'));
+      left = vlc ? (JSON.parse(await page.evaluate<string>("localStorage.getItem('films')")) as { name: string; at: number }[]).find((f) => f.name.startsWith('film'))!.at : (await now()).at;
+      if (vlc && await page.locator('iframe').count() > 0) throw new Error('The page VLC is in was not taken away');
+      for (let i = 0; i < 4; i += 1) { await play(); await page.keyboard.press('Space'); await pause(1000); }
+      await pause(500);
+      const { at, moving } = await now();
+      if (moving || (!vlc && at > left + 2) || await page.locator('iframe').count() > 0) throw new Error(`It went on from ${left} to ${at}${moving ? ', and moves' : ''}`);
+      await shot(page, 'film-shut');
+    });
+    http.closeAllConnections();
+    await new Promise((done) => { http.close(done); });
+    await check('opened anew it is covered as well, and no part of it plays', async () => {
+      await page.reload();
+      await pick(film).catch((error: unknown) => { throw new Error(`${page.url()}: ${String(error)}`); });
+      await until('the cover', 15, async () => (await cover(page)).includes('Use a code'));
+      await pause(2000);
+      if ((await now()).moving || await page.locator('iframe').count() > 0) throw new Error('It plays under the cover');
+    });
+    await check('with home gone, a code opens it, and it goes on from where it was', async () => {
+      await pressOurs(page, 'leftajar-cover', 'One-time code from a grown-up');
+      await page.keyboard.type(shown(secret), { delay: 30 });
+      await page.keyboard.press('Enter');
+      await until('the cover to go', 10, async () => (await cover(page)) === '');
+      if (vlc) await until('VLC again, not playing', 15, async () => { const { at, moving } = await now(); return at > left - 2 && !moving; });
+      await play();
+      await pause(1500);
+      const { at, moving } = await now();
+      if (!moving || at < left - 11) throw new Error(`It was at ${left} and is at ${at}`);
+      return `left at ${Math.round(left)} s, now at ${Math.round(at)} s`;
+    });
+    for (const name of films ? readdirSync(films).filter((n) => !n.startsWith('.')) : []) {
+      await pick(path(films!, name));
+      await pause(9000);
+      const inIt = walled() !== undefined;
+      const { at, sound } = await (inIt ? inVlc() : inChrome());
+      console.log(`      ${name}: ${at > 3 ? 'plays' : 'does not play'} in ${inIt ? 'VLC' : 'Chrome'}, sound ${sound ? 'yes' : 'no'}. "${await page.getByRole('status').innerText()}"`);
+    }
   }
 } finally {
   await context?.close().catch(() => undefined);
