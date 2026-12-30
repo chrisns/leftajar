@@ -1,13 +1,20 @@
+import { createPublicKey, type KeyObject } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ask, askQuietly, needsAPerson } from './ask.ts';
 import { createLockedKey, unlockFrom } from './key.ts';
-import { NotStaged, Records, pathOf } from './records.ts';
+import { NotStaged, Records, pathOf, type Settings } from './records.ts';
 import { promote, release, restage, undo, type Made, type Person } from './release.ts';
 import { updateUrl } from './update-xml.ts';
 import { fromOnePassword } from './one-password.ts';
+import { codeOf } from './changes.ts';
+import { signCrxWith } from './crx.ts';
+import { passedOnGitHub, proofType, signedOnGitHub } from './github.ts';
+import { kmsSigner } from './kms.ts';
+import { idOfPublicKey, openCrx } from './verify.ts';
+import { root, workspace } from './workspace.ts';
+import { zip, type Files } from './zip.ts';
 import { keptIn } from './passphrase-cache.ts';
-import { workspace } from './workspace.ts';
 
 const usage = `npm run release -- [patch | minor | major | 0.2.0]   test, build, sign and publish to the first channel
 npm run release -- <the same> --agree <code>         with nobody at the keyboard: sign the changes that a first run showed
@@ -17,6 +24,7 @@ npm run status                                       what each channel has, and 
 npm run restage                                      write staged/ again from history.json and kept/, or finish a command that could not
 npm run create-key                                   once, ever
 
+With signOn in settings.json, release and undo are signed on GitHub instead: KMS.md. Otherwise
 release, undo and create-key ask for the passphrase of the signing key, so a person must run them. With passphraseFrom in
 settings.local.json, release and undo take it from 1Password instead. A release with nobody there stops once, unsigned, to have its
 changes read, and gives the code for --agree.`;
@@ -52,14 +60,20 @@ function agreedIn(given: string[]): string | null {
   return code!;
 }
 
+function keyHere({ signingKey, passphraseFrom, passphraseCache }: Settings): () => Promise<KeyObject> {
+  const path = pathOf(signingKey);
+  if (passphraseFrom === undefined) return unlockFrom(path, askQuietly);
+  if (passphraseCache === undefined) return unlockFrom(path, fromOnePassword(passphraseFrom), 1);
+  console.error(`FOR DEVELOPMENT ONLY: the passphrase is kept in ${passphraseCache}. Before a child has Leftajar, delete it and make a new key and passphrase.`);
+  return unlockFrom(path, keptIn(pathOf(passphraseCache), fromOnePassword(passphraseFrom)), 2);
+}
+
 /** Looks at the key now, so that a missing or unlocked one is refused before the tests, and gets its passphrase last. */
-function person(wanted: string, agreed: string | null): Person {
+function person(wanted: string, agreed: string | null, onGitHub = false): Person {
   const settings = new Records(home).settings();
-  const { passphraseFrom, passphraseCache } = settings;
-  if (passphraseFrom === undefined) needsAPerson();
-  const unlock = passphraseFrom === undefined ? unlockFrom(pathOf(settings.signingKey), askQuietly) : passphraseCache === undefined ? unlockFrom(pathOf(settings.signingKey), fromOnePassword(passphraseFrom), 1)
-    : unlockFrom(pathOf(settings.signingKey), keptIn(pathOf(passphraseCache), fromOnePassword(passphraseFrom)), 2);
-  if (passphraseCache !== undefined) console.error(`FOR DEVELOPMENT ONLY: the passphrase is kept in ${passphraseCache}. Before a child has Leftajar, delete it and make a new key and passphrase.`);
+  const { passphraseFrom } = settings;
+  if (passphraseFrom === undefined && !onGitHub) needsAPerson();
+  const unlock = onGitHub ? () => Promise.resolve(signedOnGitHub(root, settings.extensionId)) : keyHere(settings);
   return {
     unlock,
     agree: async (what, { code, diff }) => {
@@ -74,15 +88,35 @@ function person(wanted: string, agreed: string | null): Person {
   };
 }
 
+function filesAt(version: string): Files {
+  const before = workspace.version();
+  workspace.setVersion(version);
+  try { return workspace.filesToSign(); } finally { workspace.setVersion(before); }
+}
+
+async function signHere([version, code, out]: string[]): Promise<void> {
+  const { LEFTAJAR_KMS_KEY: key, LEFTAJAR_KMS_TOKEN: token } = process.env;
+  if (!version || !code || !out || !key || !token) throw new Error('sign-here needs a version, a code, a file to write, and the KMS key and token in the environment');
+  const files = filesAt(version);
+  if (codeOf(files) !== code) throw new Error(`This commit builds to ${codeOf(files)}, not to the ${code} that was agreed`);
+  const { extensionId } = JSON.parse(readFileSync(join(home, 'settings.json'), 'utf8')) as { extensionId: string };
+  const crx = await signCrxWith(zip(files), await kmsSigner(key, token));
+  if (openCrx(crx).extensionId !== extensionId) throw new Error('The KMS key does not give the extension ID in settings.json');
+  writeFileSync(out, crx);
+  console.log(`Signed ${version}, ${code}`);
+}
+
 async function main([command, ...given]: string[]): Promise<void> {
   switch (command) {
     case 'release': {
       const agreed = agreedIn(given);
       const wanted = given[0] ?? 'patch';
-      return say(await release(home, workspace, person(wanted, agreed), wanted));
+      const onGitHub = new Records(home).settings().signOn === 'github';
+      const test = (): void => { if (onGitHub && passedOnGitHub(root)) console.log('GitHub has passed every test on this commit, so they are not run here.'); else workspace.test(); };
+      return say(await release(home, { ...workspace, test }, person(wanted, agreed, onGitHub), wanted));
     }
     case 'promote': if (!given[0]) throw new Error(usage); return say(promote(home, given[0]));
-    case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person('', null), given[0], given.slice(1)));
+    case 'undo': if (!given[0]) throw new Error(usage); return say(await undo(home, workspace, person('', null, new Records(home).settings().signOn === 'github'), given[0], given.slice(1)));
     case 'status': return status();
     case 'restage': {
       const { failed } = restage(home);
@@ -98,6 +132,11 @@ async function main([command, ...given]: string[]): Promise<void> {
       console.log(`Extension ID ${id}\nPut it in release/settings.json, and in INSTALL.md wherever the old one is.`);
       return;
     }
+    case 'id-of': if (!given[0]) throw new Error(usage); console.log(idOfPublicKey(createPublicKey(readFileSync(given[0])).export({ type: 'spki', format: 'der' }))); return;
+    // For .github/workflows/release.yml, which has no history and no names. What it makes is checked again by the release that asked for it.
+    case 'code': console.log(codeOf(filesAt(given[0] ?? workspace.version()))); return;
+    case 'proof-type': console.log(proofType); return;
+    case 'sign-here': return signHere(given);
     default: throw new Error(usage);
   }
 }

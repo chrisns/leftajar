@@ -35,7 +35,7 @@ export async function showChanges(before: Files | null | string, after: Files, a
 }
 
 /** Names and lengths go in too, so that no two packages give the same one. */
-function codeOf(files: Files): string {
+export function codeOf(files: Files): string {
   const all = createHash('sha256');
   for (const name of [...files.keys()].sort()) all.update(JSON.stringify([name, files.get(name)!.length])).update(files.get(name)!);
   return all.digest('hex').slice(0, 32);

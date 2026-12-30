@@ -543,6 +543,8 @@ Then copy what is inside `staged` to Home Assistant, as in "Before you start", 5
 
 **What that gives away:** any program that runs as you, while 1Password is unlocked and `op` is allowed, can get the passphrase, and with the key file it can put code on the laptops. 1Password may ask for your fingerprint when it is time to sign: after two minutes with no answer nothing is signed, and the second command can be run again. Without this setting only a person can sign. To go back, take the line out.
 
+**To sign on GitHub, with no key or fingerprint needed here,** see `release/KMS.md`.
+
 **While Leftajar is still being made, and no child has it,** `"passphraseCache": "~/Library/Caches/leftajar/passphrase"` in the same file keeps the passphrase there after 1Password has given it once, so no build waits for you. Any program that runs as you can then read it and sign. **Before the first child's laptop,** delete that file and the line, and change both the passphrase and the key. A new key is a new extension ID, so every test laptop starts again.
 
 **After each release,** commit it, then run `git bundle create <file> --all` onto a disk kept offline.

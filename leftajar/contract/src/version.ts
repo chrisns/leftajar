@@ -20,6 +20,9 @@ export function isNewer(candidate: string, than: string): boolean {
  * release.json, written last by the release package beside the signed file. The server reads it for the newest version
  * and builds update.xml from it, so the two cannot disagree and no release holds the server's address.
  */
+/** A whole Git commit. */
+export const Commit = z.string().regex(/^[0-9a-f]{40}$/);
+
 export const Release = z.object({
   extensionId: z.string().regex(/^[a-p]{32}$/),
   version: Version,

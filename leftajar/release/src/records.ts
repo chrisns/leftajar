@@ -1,4 +1,4 @@
-import { Instant, Release, Version, isNewer } from '@leftajar/contract';
+import { Commit, Instant, Release, Version, isNewer } from '@leftajar/contract';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -19,6 +19,8 @@ export type Settings = {
   signingKey: string;
   /** A file of names that must not be in the package. Kept outside the project, as it holds the names. */
   neverShip: string;
+  /** 'github': a release is built and signed there, with the key in Google Cloud KMS. Without it, signingKey signs here. */
+  signOn?: 'github';
   /** Where 1Password has the passphrase of the signing key, as op://vault/item/field or op-environment://<its ID>/NAME. Only from settings.local.json. Without it, a person types it. */
   passphraseFrom?: string;
   /** For development only: a file outside the project that keeps the passphrase, so 1Password is asked once. Only from settings.local.json. */
@@ -26,7 +28,7 @@ export type Settings = {
 };
 
 function readSettings(given: Partial<Record<keyof Settings, unknown>>): Settings {
-  const { baseAddress, channels, extensionId, signingKey, neverShip, passphraseFrom, passphraseCache } = given;
+  const { baseAddress, channels, extensionId, signingKey, neverShip, passphraseFrom, passphraseCache, signOn } = given;
   const need = (ok: boolean, what: string): void => { if (!ok) throw new Error('settings.json: ' + what); };
   const url = typeof baseAddress === 'string' ? URL.parse(baseAddress) : null;
   need(url?.protocol === 'https:' && url.origin === baseAddress, 'baseAddress must be like https://name.example, with nothing after it');
@@ -35,11 +37,12 @@ function readSettings(given: Partial<Record<keyof Settings, unknown>>): Settings
   need(Release.shape.extensionId.safeParse(extensionId).success, 'extensionId is not set. It comes from create-key.');
   need(typeof signingKey === 'string' && typeof neverShip === 'string', 'signingKey and neverShip must be paths');
   need(passphraseFrom === undefined || isReference(passphraseFrom), 'passphraseFrom must be like op://vault/item/password or op-environment://<its ID>/NAME');
+  need(signOn === undefined || signOn === 'github', 'signOn can only be github');
   need(passphraseCache === undefined || (passphraseFrom !== undefined && typeof passphraseCache === 'string' && isAbsolute(pathOf(passphraseCache)) && relative(project, pathOf(passphraseCache)).startsWith('..')), 'passphraseCache needs passphraseFrom, and must be a whole path outside this project');
-  return { baseAddress, channels, extensionId, signingKey, neverShip, ...(passphraseFrom === undefined ? {} : { passphraseFrom }), ...(passphraseCache === undefined ? {} : { passphraseCache }) } as Settings;
+  return { baseAddress, channels, extensionId, signingKey, neverShip, ...(signOn === undefined ? {} : { signOn }), ...(passphraseFrom === undefined ? {} : { passphraseFrom }), ...(passphraseCache === undefined ? {} : { passphraseCache }) } as Settings;
 }
 
-const Past = Release.extend({ at: Instant, /** Set by an undo: the version whose code this is. */ codeOf: Version.nullable() });
+const Past = Release.extend({ at: Instant, /** Set by an undo: the version whose code this is. */ codeOf: Version.nullable(), /** The commit GitHub built it from, so that an undo can build it there again. */ commit: Commit.optional() });
 export type Past = ReturnType<typeof Past.parse>;
 /** history.json, which only the commands write. Losing it loses the rule that a version never falls. */
 export type History = {

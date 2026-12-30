@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import type { KeyObject } from 'node:crypto';
 import { manifestUpdateUrl, problemsIn, readManifest, withManifest } from './check-package.ts';
 import { signCrx } from './crx.ts';
-import { showChanges, type Agree } from './changes.ts';
+import { codeOf as codeOfFiles, showChanges, type Agree } from './changes.ts';
 import { extensionIdOf } from './key.ts';
 import { NotStaged, Records, highest, pathOf, type History, type Past, type Settings } from './records.ts';
 import { openCrx } from './verify.ts';
@@ -26,9 +26,11 @@ export type Workspace = {
 export type Made = { release: Release; channels: string[]; warnings: string[]; found: string[]; raisedChrome: { from: string; to: string } | null };
 
 /** What only a person can do. Asked last, when everything else has passed. */
+/** Signs somewhere else. The key never comes here, so what comes back is checked as if a stranger had sent it. */
+export type Elsewhere = { extensionId: string; commit: () => string; signedPackage: (version: string, code: string, commit: string) => Promise<Buffer> };
 export type Person = {
-  /** Opens the signing key. */
-  unlock: () => Promise<KeyObject>;
+  /** Opens the signing key, or says who signs instead. */
+  unlock: () => Promise<KeyObject | Elsewhere>;
   /** Shown what changed since the last release. Only a yes goes on. */
   agree: Agree;
 };
@@ -212,10 +214,15 @@ function mayGoOut({ settings, names }: Bench, files: Files, version: string, kno
 async function publish(bench: Bench, files: Files, version: string, codeOf: string | null, channels: string[], unlock: Person['unlock'], now: Date, known: readonly string[] = []): Promise<Made> {
   const { records, settings, history } = bench;
   const key = await unlock();
-  if (extensionIdOf(key) !== settings.extensionId) throw new Error('The signing key does not give the extension ID in settings.json. Laptops would see a different extension.');
-  const crx = signCrx(zip(files), key);
+  const elsewhere = 'signedPackage' in key;
+  if ((elsewhere ? key.extensionId : extensionIdOf(key)) !== settings.extensionId) throw new Error('The signing key does not give the extension ID in settings.json. Laptops would see a different extension.');
+  // An undo is built there again, from the commit that its code first went out from.
+  const commit = !elsewhere ? undefined : codeOf === null ? key.commit() : find(history, codeOf).commit;
+  if (elsewhere && commit === undefined) throw new Error(`${codeOf} was not signed on GitHub, so GitHub cannot build it again`);
+  const crx = elsewhere ? await key.signedPackage(version, codeOfFiles(files), commit!) : signCrx(zip(files), key);
   const opened = openCrx(crx);
   if (opened.extensionId !== settings.extensionId) throw new Error('The signed package has a different extension ID');
+  if (codeOfFiles(opened.files) !== codeOfFiles(files)) throw new Error('The signed package does not hold the files that were built here');
   mayGoOut(bench, opened.files, version, known);
 
   const made = Release.parse({
@@ -228,7 +235,7 @@ async function publish(bench: Bench, files: Files, version: string, codeOf: stri
   records.add(made, crx);
   history.baseAddress = settings.baseAddress;
   history.extensionId = settings.extensionId;
-  const past: Past = { ...made, at, codeOf };
+  const past: Past = { ...made, at, codeOf, ...(commit === undefined ? {} : { commit }) };
   history.releases.push(past);
   const raisedChrome = raised(history, channels, made.minimumChrome);
   for (const channel of channels) history.channels[channel] = { version, at };

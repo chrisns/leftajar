@@ -2,11 +2,12 @@ import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { manifestUpdateUrl } from './check-package.ts';
+import { manifestUpdateUrl, withManifest } from './check-package.ts';
 import type { Workspace } from './release.ts';
+import type { Files } from './zip.ts';
 import { hasPassed } from './tested.ts';
 
-const root = new URL('../../', import.meta.url).pathname;
+export const root = new URL('../../', import.meta.url).pathname;
 const source = join(root, 'extension/package.json');
 
 /** Without these, a pass would mean nothing. */
@@ -15,7 +16,7 @@ export const mustBeTested = ['contract', 'extension', 'server', 'parent'];
 /**
  * The real workspace. extension/scripts/build.ts does the building, with the version from extension/package.json.
  */
-export const workspace: Workspace = {
+export const workspace: Workspace & { filesToSign(): Files } = {
   version: () => (JSON.parse(readFileSync(source, 'utf8')) as { version: string }).version,
 
   setVersion(version) {
@@ -34,6 +35,9 @@ export const workspace: Workspace = {
     // npm run prove has, so it need not be run first. It notes the pass.
     run('whole');
   },
+
+  /** The build with what a release adds to it, for signing on GitHub. */
+  filesToSign: () => withManifest(workspace.build(), { update_url: manifestUpdateUrl }),
 
   build() {
     // A new, empty place each time, so an old build cannot pass for this one.
