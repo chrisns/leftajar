@@ -22,7 +22,7 @@ export const createControl: CreateControl<ControlCore> = (core) => {
   const news = createNews(core);
   const handlers: AddedHandlers = {
     checkIn: (said, { caller, request }) => checkIn(core, news, caller, said, request.signal),
-    myRules: async (_, { caller }) => ({ rules: rulesToHold(core, caller.childId) }),
+    myRules: async ({ knows }, { caller }) => ({ rules: rulesToHold(core, caller.childId, { knows }) }),
     async sendCounted({ minutes }, { caller }) { saveCounted(core, caller, minutes); return { used: usedOnDaysOf(core, caller.childId, minutes) }; },
     async sendClaims({ claims }, { caller }) { saveClaims(core, caller, claims); return {}; },
     async sendCodes({ codes }, { caller }) { saveUsedCodes(core, caller, codes); news.tell(caller.childId); return {}; },

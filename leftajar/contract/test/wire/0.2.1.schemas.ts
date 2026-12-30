@@ -764,6 +764,7 @@ var ChildControl = z16.object({
 // contract/src/routes.ts
 import * as z17 from "zod";
 var Nothing = z17.object({});
+var knows = z17.array(ShortText).max(200).optional();
 var route = (caller, input, output) => ({ caller, input, output });
 var PressInput = z17.discriminatedUnion("kind", [
   z17.object({ kind: z17.literal("give"), minutes: z17.number().int().min(1).max(240) }),
@@ -787,11 +788,12 @@ var added = {
       rulesRefused: ShortText.nullable(),
       done: z17.array(OrderAnswer).max(200),
       /** The version of the one-time codes it holds, 0 for none. Left out by a laptop that knows nothing of them. */
-      codes: Count.optional()
+      codes: Count.optional(),
+      knows
     }),
     z17.object({
       serverTime: Instant,
-      /** The newest there is, 0 for none. If it is higher than the laptop's, call myRules. */
+      /** The newest there is for this laptop, 0 for none. If it is higher than the laptop's, call myRules. */
       rulesVersion: Count,
       /** All that still matter, never only the new ones. */
       orders: z17.array(Order),
@@ -803,8 +805,8 @@ var added = {
       codes: CodeSetting.optional().catch(void 0)
     })
   ),
-  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any. */
-  myRules: route("laptop", Nothing, z17.object({ rules: z17.array(Rules).max(2) })),
+  /** On its own, so that rules a laptop cannot read never stop an order reaching it. Empty: no parent has saved any that it knows how to keep. */
+  myRules: route("laptop", z17.object({ knows }), z17.object({ rules: z17.array(Rules).max(2) })),
   /**
    * The reply has every day these fall on, and already counts them. Save it and drop them in one step, or a minute is counted
    * twice or not at all. No limit on days: after a fortnight away there are many, and a refusal would block the queue for ever.

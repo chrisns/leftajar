@@ -52,7 +52,7 @@ export const ChildControl = z.object({
     deviceId: Id,
     /** false for 0.1. Say so: it takes pictures and does nothing else. */
     canObey: z.boolean(),
-    /** What it said last. 0 is none. */
+    /** What it said last. 0 is none. Refused is also why home holds the newest back from it: see new-limits.ts. */
     rulesVersion: Count, rulesRefused: ShortText.nullable(), lastCheckIn: Instant.nullable(),
     /** One-time codes for when it is away. Not there from a server that has none. */
     codes: CodeView.optional(),
