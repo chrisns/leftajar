@@ -534,7 +534,8 @@ await check('too late for today: the button names both days, and a lost correcti
   await gone(page);
   assert.equal(home.kids['juniper']!.answers.length, 1);
   assert.deepEqual(home.kids['juniper']!.corrections.map((c) => [c.day, c.minutes]), [['2026-12-23', tomorrow]]);
-  await page.getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
+  // Not the whole page: a sheet that has shut keeps its last words, hidden, and may hold this line too.
+  await page.getByRole('region', { name: 'Juniper', exact: true }).getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
 });
 await check('say the marked part was school: free minutes top up, and the guess sits under the pictures', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
