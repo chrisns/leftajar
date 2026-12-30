@@ -60,7 +60,7 @@ test('it can be replaced, given other minutes, and stopped', async () => {
   await expect(alex.call('setCodes', { deviceId: 'nobody', change: { what: 'make', minutes: 60 } })).rejects.toEqual(failsAs('not-found'));
 });
 test('a stop that ended a code is sent for as long as the code is, and one that did not is let go', async () => {
-  const { alex, blue, clock } = await ready();
+  const { alex, blue, control, clock } = await ready();
   clock.now = Date.parse(at('03:00')) + day; // in the night after
   const from = new Date(clock.now).toISOString();
   const today = playDay(from, 'Europe/London');
@@ -75,6 +75,9 @@ test('a stop that ended a code is sent for as long as the code is, and one that 
   expect(await sent()).toEqual(['before', 'code-1', 'after']);
   clock.now += 21 * minute; // past 04:00
   expect(await sent()).toEqual(['code-1', 'after']);
+  // It heard only once the stop was over, so it was too late, though it did take it.
+  await blue.call('checkIn', checking({ done: [{ id: 'after', at: new Date(clock.now).toISOString(), result: 'done' }] }));
+  expect((await control()).orders.find((o) => o.order.id === 'after')!.laptops[0]!.arrival).toBe('too-late');
   clock.now += 22 * 60 * minute;
   expect(await sent()).toEqual(['code-1', 'after']);
   clock.now += 2 * 60 * minute;
