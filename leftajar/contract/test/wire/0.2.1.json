@@ -153,7 +153,7 @@
           "result": "cannot"
         }
       ],
-      "codes": 2
+      "codes": 0
     },
     "myRules": {},
     "sendCounted": {
@@ -301,7 +301,7 @@
     },
     "heartbeat": {
       "serverTime": "2026-12-08T17:00:00Z",
-      "newestVersion": "0.2.1",
+      "newestVersion": "0.2.0",
       "keptDays": 7,
       "timeZone": "Europe/London",
       "callRules": {
@@ -540,7 +540,7 @@
         },
         {
           "id": "code-1",
-          "by": "Juniper",
+          "by": "A code",
           "at": "2026-12-08T17:00:00Z",
           "what": {
             "kind": "code",
@@ -572,8 +572,8 @@
         }
       ],
       "codes": {
-        "version": 3,
-        "secret": "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
+        "version": 1796749200000,
+        "secret": "LEFTAJARLEFTAJARLEFTAJARLEFTAJAR",
         "minutes": 60
       }
     },

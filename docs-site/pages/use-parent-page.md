@@ -1,15 +1,17 @@
 ---
 nav: The parent’s page
 title: The parent’s *page*
-lede: A web page for your phone. It opens only on the home Wi-Fi, and it is the only place the pictures can be seen, apart from the child’s own laptop.
+lede: A web page for your phone. It opens wherever your Home Assistant does, at the same address with `/leftajar` on the end.
 ---
 ## Sign in
 
-Open your own address and save it as a bookmark. Always open it from there. You stay signed in for 30 days, so never sign in on a child’s laptop: it shows every child’s pictures.
+Open your Home Assistant’s address with `/leftajar` on the end, and save it as a bookmark. Always open it from there. You stay signed in for 30 days, so never sign in on a child’s laptop: it shows every child’s pictures.
 
 @@shots psignin, paway
 
 After ten wrong tries in ten minutes you have to wait. If you see that and have made none, somebody else may be guessing: see "If a passphrase may be known, or a parent's phone is lost".
+
+Some of what is here can be done from Home Assistant too, and parents can see the pictures there: [In Home Assistant](use-home-assistant.html).
 
 ## Look at a day
 
@@ -44,4 +46,4 @@ The page has the short answer. The long one is [If you find something](use-worry
 
 ## What is written down
 
-Each time a parent opens a day, the server notes who, which child and when. It does not note which picture. Nothing is written down when the child looks at their own. Neither parents nor children can read that record on a page yet: `node admin.mjs record` prints it.
+Each time a parent opens a day, the server notes who, which child and when. It does not note which picture. Nothing is written down when the child looks at their own. Neither parents nor children can read that record on a page yet: "Jobs with no page yet" says how to print it.

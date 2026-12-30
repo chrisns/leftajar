@@ -1,9 +1,10 @@
 // A Home Assistant that stays on this computer, with a server that ran somewhere else brought into it.
 //   npm run home -w @leftajar/home-assistant -- <folder> <this computer's address> <the address laptops use>
+//   npm run home -w @leftajar/home-assistant -- <folder> --update        this code in place of what it runs. Its data stays
 //   npm run home -w @leftajar/home-assistant -- <folder> --remove        its pictures and its key go too
 // The folder must hold household.json, picture.key, and copies of the old server's data and releases, in data/ and releases/. Stop the old one first.
 // Whatever answers at the laptops' address must lead here over https, and trust <folder>/home/authority.pem.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { docker, startHomeAssistant, takeAway } from './start.ts';
 
@@ -15,6 +16,26 @@ const out = from + 'home/';
 if (address === '--remove') {
   takeAway(name, out);
   console.log('Taken away');
+  process.exit();
+}
+if (address === '--update') {
+  await import('./build.ts');
+  const component = out + 'config/custom_components/leftajar';
+  if (!existsSync(component)) throw new Error('There is none in ' + out);
+  docker('stop', '-t', '60', name);
+  // A copy from just before, because an older server refuses a database that a newer one has changed.
+  rmSync(out + 'before', { recursive: true, force: true });
+  docker('cp', name + ':/leftajar/data', out + 'before');
+  rmSync(component, { recursive: true });
+  cpSync(import.meta.dirname + '/../dist/leftajar', component, { recursive: true });
+  docker('start', name);
+  const inside = (): string => docker('exec', name, 'python3', '-c', "import ssl,urllib.request as u; print(u.urlopen('https://localhost:8123/leftajar',context=ssl._create_unverified_context()).status)");
+  for (let left = 60; ; left -= 1) {
+    try { if (inside() === '200') break; } catch { /* Not up yet. */ }
+    if (left === 0) throw new Error('It did not come back. See: docker logs ' + name);
+    await new Promise((done) => { setTimeout(done, 1000); });
+  }
+  console.log('It runs this code now. The data from before is in ' + out + 'before');
   process.exit();
 }
 if (laptops === '') throw new Error('Say the folder, this computer\'s address and the address laptops use');

@@ -6,3 +6,4 @@ alias: Afterwards
 ---
 @@from install | Afterwards | no heading
 @@under If the sign shows a **!** => cStorage
+@@from install | A new version of the server

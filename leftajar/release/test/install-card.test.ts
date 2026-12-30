@@ -38,7 +38,7 @@ test('words the card says will be on a screen are words the product says', () =>
 });
 
 test('the day before runs in the order that works, and never makes a new picture key', () => {
-  const jobs = ['npm run promote -- child-1', 'Each release of the extension', "first child's address", 'kubectl apply -k deploy', 'restarts what reads it', 'On `Child 1`, add the extension', 'Make the account in `Child 1`'];
+  const jobs = ['npm run promote -- child-1', 'copy what is inside `staged` to Home Assistant', "first child's address", 'choose **Reconfigure**', 'restarts the server by itself', 'On `Child 1`, add the extension', 'Make the account in `Child 1`'];
   const places = jobs.map((job) => card.indexOf(job));
   expect(places.every((at) => at >= 0), String(places)).toBe(true);
   expect(places).toEqual(places.toSorted((a, b) => a - b));

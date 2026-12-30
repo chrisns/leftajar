@@ -66,11 +66,11 @@ test('US4: nine full-size sends at once stay inside the container limit of 1 GiB
 
   const peak = Number(/peak-kib (\d+)/.exec(await stop())![1]) * 1024;
   console.log(`US4: the server held at most ${Math.round(peak / 1024 ** 2)} MiB`);
-  expect(peak).toBeLessThan(1024 ** 3); // The limit in deploy/family.yaml.
+  expect(peak).toBeLessThan(1024 ** 3); // What a small machine can spare.
 });
 
 test('US6: after a long time off, 3,000 pictures past their days are gone and /health answers within three minutes', { timeout: 240_000 }, async () => {
-  // The startup probe in deploy/family.yaml gives five minutes. Three leaves room for a slower disk, not for much slower code.
+  // Home waits that long at most. It leaves room for a slower disk, not for much slower code.
   const mostMs = 180_000;
   const { dataDir, key, deviceId } = await joined();
   // Straight into the database and the folder: the server would not take pictures this old. Deleting never opens them.
