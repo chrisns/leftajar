@@ -18,7 +18,8 @@
     "@leftajar/contract": "0.0.0",
     "@leftajar/find": "0.0.0",
     "@leftajar/parent": "0.0.0",
-    "@leftajar/rules": "0.0.0"
+    "@leftajar/rules": "0.0.0",
+    "libvlc-wasm": "0.2.1"
   },
   "devDependencies": {
     "@leftajar/server": "0.0.0"

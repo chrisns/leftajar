@@ -46,4 +46,4 @@ A picture can show other people: friends in a shared document, or a class on a c
 
 ## Licence
 
-[MIT](LICENSE). The documentation site uses fonts under the SIL Open Font License, which are fetched when it is built.
+[MIT](LICENSE), for what is written here. The built extension also has VLC's engine in it, for films that Chrome cannot play. That is under the GPL, version 2 or later. I built it from VLC's source with the recipe from [libvlc-wasm](https://github.com/lucasgelfond/libvlc-wasm). [Where that source is, and how to build it](leftajar/extension/vlc-engine/README.md). The documentation site uses fonts under the SIL Open Font License, which are fetched when it is built.

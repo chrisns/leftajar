@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<title>VLC</title>
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; } vlc-player { width: 100%; height: 100%; }
+body.waits { cursor: pointer; } body.waits::after { content: '▶'; position: fixed; inset: 0; display: grid; place-items: center; color: #fff; font-size: 96px; pointer-events: none; }</style>
+<body>
+<script>
+// VLC's engine is somebody else's program, and this page is the wall round it: "sandbox" in manifest.json. It has no chrome.*, no storage,
+// no cookies, and the ways we know of to the internet are shut. It is handed only its own scripts, one film, and that film's subtitles.
+// film.ts believes nothing it says that matters. To stop the film it takes this whole page away.
+const say = (what, more) => parent.postMessage({ what, ...more }, '*');
+const address = (part, type = 'text/javascript') => URL.createObjectURL(new Blob([part], { type }));
+// A call connection is a way out that no rule in manifest.json closes, so it goes before anything of VLC's runs.
+for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection']) delete globalThis[name];
+let player;
+let seeking = false;
+async function begin({ page, worker, engine, worklet, wasm, font, film, words, at, play }) {
+  await new Promise((done, failed) => { document.body.append(Object.assign(document.createElement('script'), { src: address(page), onload: done, onerror: failed })); });
+  const vlc = await leftajarVlc.sharedVLC({
+    workerUrl: address(`self.leftajarEngine = ${JSON.stringify(address(engine))};\n${worker}`),
+    wasmUrl: address(wasm, 'application/wasm'), fonts: [address(font, 'font/ttf')],
+  });
+  vlc._urls.worklet = address(worklet);
+  player = document.createElement('vlc-player');
+  player.setAttribute('controls', '');
+  player.addEventListener('error', () => { say('failed'); });
+  document.body.append(player);
+  const inner = await player.ready;
+  if (await pressed(inner.audioContext)) play = true;
+  // Not with its own startTime: it then calls that moment 0.
+  if (at > 0) {
+    seeking = true;
+    player.addEventListener('playing', () => { inner.seek(at).catch(() => undefined).then(() => { seeking = false; if (!play) void player.pause(); }); }, { once: true });
+  }
+  if (!play && at === 0) player.addEventListener('playing', () => { void player.pause(); }, { once: true });
+  if (!play) { player.muted = true; player.addEventListener('pause', () => { player.muted = false; }, { once: true }); }
+  await inner.open(film, { autoplay: true, ...(words && { subtitles: words }) });
+  setInterval(tell, 250);
+}
+/** Chrome gives this page no sound until somebody presses inside it, and VLC plays nothing without. Says whether a press was needed. */
+async function pressed(sound) {
+  const on = () => !sound || sound.state === 'running';
+  for (let i = 0; i < 10 && !on(); i += 1) await new Promise((done) => { setTimeout(done, 50); });
+  if (on()) return false;
+  let press = false;
+  // The press is for this only. The player would take it for a pause.
+  const heard = (event) => {
+    if (event.type === 'keydown' && (event.ctrlKey || event.altKey || event.metaKey || ['Tab', 'Escape', 'Shift'].includes(event.key))) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    press = true;
+    sound.resume().catch(() => undefined);
+  };
+  const kinds = ['click', 'dblclick', 'keydown'];
+  for (const kind of kinds) addEventListener(kind, heard, { capture: true });
+  document.body.classList.add('waits');
+  // Said again and again: if this page goes quiet, film.ts takes the film to be playing.
+  const again = setInterval(() => { say('waits'); }, 250);
+  await new Promise((done) => { sound.addEventListener('statechange', () => { if (on()) done(); }); if (on()) done(); });
+  clearInterval(again);
+  document.body.classList.remove('waits');
+  for (const kind of kinds) removeEventListener(kind, heard, { capture: true });
+  return press;
+}
+const tell = () => { if (!seeking) say('at', { at: player.currentTime, length: player.duration || 0, playing: !player.paused && !player.ended }); };
+addEventListener('message', ({ data, source }) => {
+  if (source !== parent) return;
+  if (data.what === 'begin') begin(data).catch(() => { say('failed'); });
+  if (data.what === 'words') void player?.ready.then((p) => p.addSubtitles(data.words)).catch(() => undefined);
+}, false);
+addEventListener('contextmenu', (event) => { event.preventDefault(); }, { capture: true });
+</script>
+</html>

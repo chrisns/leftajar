@@ -19,7 +19,7 @@ video.setAttribute('controlslist', 'nodownload noremoteplayback');
 addEventListener('contextmenu', (event) => { event.preventDefault(); }, { capture: true });
 const said = el('p');
 said.setAttribute('role', 'status');
-const picker = Object.assign(el('input'), { type: 'file', multiple: true, accept: 'video/*,.mkv,.srt,.vtt', hidden: true });
+const picker = Object.assign(el('input'), { type: 'file', multiple: true, accept: 'video/*,.mkv,.avi,.ts,.wmv,.flv,.srt,.vtt', hidden: true });
 picker.addEventListener('change', () => { open([...picker.files ?? []]); picker.value = ''; });
 const heading = el('h1', 'Films');
 const hint = el('p', 'A film uses fun time, and shuts at bedtime. For subtitles, pick the .srt file together with the film.', 'soft');
@@ -42,6 +42,7 @@ function open(files: readonly File[]): void {
   if (beside || next) words = beside;
   if (next) {
     remember();
+    leaveVlc();
     addresses.forEach((a) => { URL.revokeObjectURL(a); });
     addresses = [];
     film = next;
@@ -55,12 +56,65 @@ function open(files: readonly File[]): void {
     video.play().catch(() => undefined); // it waits for a press, or is covered
   }
   if (!words || !film) return;
+  if (vlc) { vlc.frame.contentWindow?.postMessage({ what: 'words', words }, '*'); return; }
   void words.text().then((text) => {
     const track = Object.assign(el('track'), { kind: 'subtitles', label: 'Subtitles', default: true, src: address(new Blob([subtitles(text)], { type: 'text/vtt' })) });
     video.replaceChildren(track);
     track.track.mode = 'showing';
   });
 }
+
+/**
+ * VLC's engine, for a film that Chrome cannot play. It is somebody else's program, so it is kept in a page with none of our powers: see
+ * static/vlc.html. It is not told to stop when the cover comes. Its whole page is taken away, so it makes no odds whether it would obey.
+ */
+type Vlc = { frame: HTMLIFrameElement; at: number; length: number; playing: boolean; heard: number };
+let vlc: Vlc | null = null;
+const [moment, press] = ['One moment.', 'Press the picture to start the film.'];
+/** Which film is behind the cover, to be put back when that goes. */
+let covered: File | null = null;
+const shut = (): boolean => document.body.inert;
+function leaveVlc(): void { vlc?.frame.remove(); vlc = covered = null; }
+function giveUp(): void { leaveVlc(); said.textContent = cannot; keep.hidden = true; }
+const part = async (name: string): Promise<Response> => fetch(chrome.runtime.getURL('vlc/' + name));
+async function useVlc(play: boolean): Promise<void> {
+  const one = film;
+  if (!one || vlc) return;
+  const at = video.readyState > 0 ? video.currentTime : placeOf(readPlaces(localStorage.getItem(places)), one);
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.hidden = true;
+  if (shut()) { covered = one; return; }
+  covered = null;
+  said.textContent = moment;
+  const frame = Object.assign(document.createElement('iframe'), { title: 'Film', src: 'vlc.html', allow: 'cross-origin-isolated *; autoplay *; fullscreen *; screen-wake-lock *' });
+  const mine: Vlc = { frame, at, length: 0, playing: false, heard: Date.now() };
+  vlc = mine;
+  const loaded = new Promise((done) => { frame.addEventListener('load', done, { once: true }); });
+  video.after(frame);
+  const texts = Promise.all(['page.js', 'worker.js', 'engine.js', 'worklet.js'].map(async (name) => (await part(name)).text()));
+  const bytes = Promise.all(['libvlc.wasm', 'NotoSans-Regular.ttf'].map(async (name) => (await part(name)).arrayBuffer()));
+  try {
+    const [[page, worker, engine, worklet], [wasm, font]] = await Promise.all([texts, bytes, loaded]);
+    if (vlc === mine) frame.contentWindow!.postMessage({ what: 'begin', page, worker, engine, worklet, wasm, font, film: one, words, at, play }, '*', [wasm!, font!]);
+  } catch { if (vlc === mine) giveUp(); }
+}
+addEventListener('message', ({ data, source }: MessageEvent<{ what?: unknown; at?: unknown; length?: unknown; playing?: unknown }>) => {
+  if (!vlc || source !== vlc.frame.contentWindow) return;
+  vlc.heard = Date.now();
+  if (data.what === 'failed') giveUp();
+  // It says so all the while, so that is not silence, and no fun time goes on a film that has not begun.
+  if (data.what === 'waits' && said.textContent === moment) said.textContent = press;
+  if (data.what !== 'at' || typeof data.at !== 'number' || typeof data.length !== 'number') return;
+  const stopped = vlc.playing && data.playing !== true;
+  Object.assign(vlc, { at: data.at, length: data.length, playing: data.playing === true });
+  if (said.textContent === moment || said.textContent === press) said.textContent = '';
+  if (stopped) remember();
+});
+new MutationObserver(() => {
+  if (shut() && vlc) { remember(); leaveVlc(); covered = film; } else if (!shut() && covered && covered === film) void useVlc(false);
+}).observe(document.body, { attributeFilter: ['inert'] });
 
 const titleOf = ({ name }: File): string => name.replace(/\.\w{2,4}$/, '');
 async function showKept(): Promise<void> {
@@ -89,24 +143,23 @@ async function keepIt(): Promise<void> {
 void clearHalfCopied().then(showKept).catch(() => undefined);
 
 function remember(): void {
-  const { currentTime, duration } = video;
+  const { currentTime, duration } = vlc ? { currentTime: vlc.at, duration: vlc.length } : video;
   if (!film || !duration) return;
   try { localStorage.setItem(places, JSON.stringify(placeAfter(readPlaces(localStorage.getItem(places)), film, currentTime, duration))); } catch { /* a full laptop: it begins again next time */ }
 }
 video.addEventListener('pause', remember);
-setInterval(() => { if (!video.paused) remember(); }, 10_000);
+setInterval(() => { if (vlc ? vlc.playing : !video.paused) remember(); }, 10_000);
 addEventListener('pagehide', remember);
 
 const cannot = 'This laptop cannot play this film. Ask a grown-up to save it again as an .mp4 (H.264 with AAC sound).';
-video.addEventListener('error', () => { if (video.error) { said.textContent = cannot; keep.hidden = true; } });
-/** Chrome plays what it can of a film and says nothing of a picture or a sound that it cannot. */
+video.addEventListener('error', () => { if (video.error && !vlc) void useVlc(true); });
+/** Chrome plays what it can of a film and says nothing of a picture or a sound that it cannot. A film with no sound at all goes to VLC too, and is none the worse. */
 const counts = video as HTMLVideoElement & { webkitAudioDecodedByteCount?: number };
 video.addEventListener('timeupdate', () => {
   // Only once it has really gone on for a while: one that starts in the middle has a time before it has a picture.
   if (video.currentTime < begun) begun = video.currentTime;
   if (video.readyState < 3 || video.currentTime - begun < 3 || said.textContent) return;
-  if (video.videoWidth === 0) said.textContent = 'This laptop can play the sound of this film and not its picture. Ask a grown-up to save it again as an .mp4 (H.264 with AAC sound).';
-  else if (counts.webkitAudioDecodedByteCount === 0) said.textContent = 'No sound found in this film. If it should have some, ask a grown-up to save it again as an .mp4 (H.264 with AAC sound).';
+  if (video.videoWidth === 0 || counts.webkitAudioDecodedByteCount === 0) void useVlc(true);
 });
 let begun = 0;
 for (const type of ['playing', 'seeked']) video.addEventListener(type, () => { begun = video.currentTime; });
@@ -115,7 +168,8 @@ for (const type of ['playing', 'seeked']) video.addEventListener(type, () => { b
 chrome.runtime.onMessage.addListener((message: { kind?: string }, _sender, reply: (found: InPage) => void) => {
   if (message.kind !== 'leftajar-film') return;
   const small = document.pictureInPictureElement !== null;
-  const playing = !video.paused && !video.ended && video.readyState > 2;
+  // One that has gone quiet is taken to be playing: it is not ours to believe.
+  const playing = vlc ? vlc.playing || Date.now() - vlc.heard > 3000 : !video.paused && !video.ended && video.readyState > 2;
   reply({ hidden: document.visibilityState === 'hidden', playing, floating: small && playing, boxed: small, touched: false });
 });
 launchQueue?.setConsumer(({ files }) => { if (files?.length) void Promise.all(files.map((f) => f.getFile())).then(open, () => { said.textContent = 'That file could not be opened.'; }); });

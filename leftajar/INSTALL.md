@@ -787,7 +787,7 @@ On the plane, the child opens a page that is shut, or presses the Leftajar butto
 
 | What | With the settings in step 4 |
 |---|---|
-| A film kept in Leftajar | Works, with a code. It uses fun time and shuts at bedtime, like a game. Films saved as `.mp4`, `.mkv` and `.webm` play. An `.avi`, or one with Dolby sound, does not |
+| A film kept in Leftajar | Works, with a code. It uses fun time and shuts at bedtime, like a game. Films saved as `.mp4`, `.mkv` and `.webm` play in Chrome's own player. VLC's engine plays what that cannot, such as an `.avi`, or one with Dolby sound. It is another project's program, so it runs in a page with none of Leftajar's access and no way to the internet |
 | A film left in Files | **It needs no code, is not counted, and Leftajar cannot close it, even at bedtime.** Chrome's Gallery plays it, and so does the preview in Files |
 | A web game that keeps itself on the laptop | Works, with a code. Few do. A streamed game, such as on Luna, never can |
 | YouTube downloads | Google offers them in Chrome with YouTube Premium. Nobody has tried it on a managed account |

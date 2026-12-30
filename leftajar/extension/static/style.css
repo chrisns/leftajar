@@ -22,3 +22,4 @@ button.main { background: var(--leaf); border-color: var(--leaf); color: var(--o
 .film video[hidden], .film input[hidden] { display: none; }
 .films { list-style: none; padding: 0; }
 .films li { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 8px 0; }
+.film iframe { display: block; border: 0; width: 100%; height: min(78vh, 56vw); background: #000; border-radius: 8px; }

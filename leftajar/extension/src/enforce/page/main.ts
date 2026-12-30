@@ -100,8 +100,9 @@ function start(typed: Typed, seenOpen: boolean): Copy {
     }
   };
 
-  chrome.runtime.onMessage.addListener((message: ForPage | { kind: 'leftajar-typed' }, _sender, reply: (r: boolean) => void) => {
-    if (signal.aborted) return;
+  chrome.runtime.onMessage.addListener((message: ForPage | { kind: 'leftajar-typed' }, sender, reply: (r: boolean) => void) => {
+    // Our own pages hear what the others say to the worker. Only the worker is in no tab, and only it is to be obeyed.
+    if (signal.aborted || sender.tab) return;
     if (message.kind === 'leftajar-page') reply(hear(message)); else if (message.kind === 'leftajar-typed') reply(typed.holdsWords());
   });
   typed.listen(signal);

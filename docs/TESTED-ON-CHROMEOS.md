@@ -225,3 +225,95 @@ Found on the way: with Gallery turned off, the space bar in Files still plays a 
 ## Not run
 
 - A real film, Dolby sound, and the lid. Subtitles and a real Chromebook came later: see below.
+
+# VLC's engine behind its wall, on the ChromeOS test machine, 30 December 2026
+
+**An `.avi` and films with Dolby sound play with no internet, shut at bedtime, and open with a code.** ChromiumOS 160 in a virtual machine, a made-up child, and test pictures of 10 minutes with a tone. It is not a real Chromebook. The version was made for this trial, from the commit "The package check holds VLC's wall and files to what was agreed", before that was put on top of 0.2.6. "No internet" is the machine's network link cut, from 11:25:23 to the end of the last row but one.
+
+**The engine is the ready-made one**, from the npm package `libvlc-wasm` 0.2.1. It was not built here from VLC's own source. Its scripts were only put together differently, so that they start behind the wall.
+
+| Check | Result | Seen |
+|---|---|---|
+| An `.avi` (MPEG-4, MP3), an `.mkv` (H.264, Dolby Digital) and an `.mp4` (H.264, Dolby Digital Plus), opened from Files | Pass | Each played, with the sound sign on its tab. ChromeOS asked once for each |
+| All three at once | Pass | They went on playing in three tabs |
+| Kept in Leftajar | Pass | The `.avi` and the `.mkv` were kept. The `.mp4` was not tried |
+| The 3-minute warning over a full-screen film | Pass | Shown at 11:30:02 |
+| Bedtime at 11:33, all three playing, one full screen | Pass | Playing at 11:32:55. At 11:33:03 out of full screen and covered, and the tabs muted |
+| Keys under the cover | Pass | Space and K start nothing |
+| A code at 11:33 | Pass | Open until 12:33. The film was back at 5 min 17 s, where bedtime stopped it, and waited for a press |
+| A kept film after that | Pass | The `.avi` went on from where bedtime stopped it |
+| The internet back | Pass | Home was told of the code |
+
+After bedtime the crossed-out sound mark stayed, very faint, on the front tab until the page was next drawn. The page VLC is in was gone, and Leftajar had muted the tab.
+
+In Chromium on a Mac, not here: with that page stuck for good while it plays, "Stop fun" still covers the film and takes the page away, and the tab was silent 3 seconds later. `films-browser.ts --part hung` checks it.
+
+### The same, with the engine built from VLC's source
+
+30 December 2026, the same test machine, made-up version 0.2.14, no internet from 12:12:47. The engine was built from VLC's own source with the published recipe. It is close to the ready-made one, but not the same file. It is the one in the package now: see `leftajar/extension/vlc-engine`.
+
+| Check | Result | Seen |
+|---|---|---|
+| The same three films, all at once | Pass | Each played, with the sound sign on its tab |
+| Kept in Leftajar | Pass | The `.avi` and the `.mkv` |
+| The 3-minute warning over a full-screen film | Pass | Shown at 12:17:03 |
+| Bedtime at 12:20, all three playing, one full screen | Pass | Playing at 12:19:54. At 12:20:04 out of full screen and covered, and the tabs muted |
+| Keys under the cover | Pass | Space and K start nothing |
+| A code at 12:20 | Pass | Open until 13:20. The film was back at 5 min 31 s and waited for a press |
+| A kept film after that | Pass | The `.avi` went on from where it stopped |
+| The internet back | Pass | Home was told of the code |
+| The picture after a pause | Once wrong | Mostly grey blocks about 3 seconds after a pause, play and full screen, with three films going. It was right again 13 seconds later, when next looked at |
+
+The grey blocks did not come back in 24 more tries with this engine on this machine: 12 pauses and 6 full screens on a page that read the picture several times a second, and 6 full screens in Leftajar's own player with two pictures each. Six full screens with the ready-made engine did not show them either. The cause is not known, and neither is whether the ready-made engine can do it too.
+
+### On a real Chromebook, version 0.2.7
+
+30 December 2026, Chrome 158 on a Celeron, with Wi-Fi off. Test films of 25 minutes at 720p, with the engine built from VLC's source.
+
+| Check | Result | Seen |
+|---|---|---|
+| A film starts when it is opened | **Fail** | The `.avi` and the Dolby `.mkv` stayed black, with "One moment.", for 45 to 80 seconds. One click on the picture started them. Chrome gives VLC's page no sound until somebody presses inside it. Version 0.2.8 says to press the picture |
+| Dolby Digital `.mkv`, Dolby Digital Plus `.mp4`, DTS `.mkv` | Pass | Each played with sound after that press |
+| An `.avi` with its `.srt` subtitles | Pass | About 40% of one core. 15 minutes of film took 15 minutes |
+| Pause, play and full screen | Pass | 3 pauses and 3 changes to full screen, with no grey blocks |
+| The 10-minute and 3-minute warnings over a full-screen film | Pass | 13:33 and 13:40 |
+| Bedtime at 13:43, full screen | Pass | Playing at 13:42:55. Out of full screen and covered by 13:43:01 |
+| Keys under the cover | Pass | Space, K, the media play key and F5 start nothing |
+| Kept in Leftajar | Pass | The `.avi` and the Dolby `.mkv` |
+
+### On the same Chromebook, version 0.2.8
+
+The same day, with Wi-Fi off from 13:55.
+
+| Check | Result | Seen |
+|---|---|---|
+| A Dolby `.mkv` opened from Files | Pass | "Press the picture to start the film." One press started it, at 1 min 52 s, where it had been left |
+| A film opened in a tab that had been pressed before | Pass | It started by itself |
+| A broken `.avi` | Pass | It asks for a press, then says that it cannot play. It is not offered to keep |
+| Bedtime at 14:00, two films playing, one full screen | Pass | Playing at 13:59:56. Both covered and muted at 14:00:01 |
+| A code with two film tabs open | **Fail** | It said "next.say is not iterable", and the code was lost. In this and in 0.2.6, pressing anything on one film's cover could also lift the cover of the other. Mended for 0.2.9 |
+| A code with one film tab open, at 14:02 | Pass | Open until 15:02. The `.avi` was back at about 20 min 30 s, where it stopped, with its subtitles |
+
+### On the same Chromebook, version 0.2.9
+
+The same day, two film windows side by side: an `.avi` and a Dolby film, both playing.
+
+| Check | Result | Seen |
+|---|---|---|
+| "Stop fun" from the parent page | Pass | Both covered and muted |
+| A wrong code in one | Pass | Refused in plain words. The other stayed covered |
+| The right code | Pass | Both opened until 15:40, and both films came back where they had stopped |
+| A paused film in a tab at the back | Pass | Over 7 minutes there used no fun time |
+| Taking the next version with a paused VLC film open | **Fail** | 0.2.9 did not go in for about 15 minutes, until that tab was closed. A press on VLC's picture was taken for typing, and Leftajar does not update while somebody types. Mended for 0.2.10 |
+
+### On the same Chromebook, version 0.2.10
+
+A kept Dolby film played with sound from where it was left, and paused on a press.
+
+The mend for the update that a paused film held back is proved in Chromium only. On the laptop the fault was seen, but not the mend: that needs one more update to arrive while a pressed, paused film is open.
+
+Two ways for VLC's page to reach the internet were found and shut before these trials: sending itself to a site, and opening a call connection. Those are the ways I know of. This does not show that there are no others.
+
+## Not run
+
+- A real film, the lid, a restart, a right click with a real mouse, and heat over a whole film.
