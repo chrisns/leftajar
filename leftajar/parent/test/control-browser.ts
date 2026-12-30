@@ -560,6 +560,7 @@ await check('give-back rows: one tap gives a row back, once, and the other rows 
   const rows = page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('region', { name: 'Time that counted' });
   await rows.waitFor();
   assert.equal(await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).count(), 0);
+  await rows.evaluate((el) => { el.scrollIntoView(); });
   await shot(page, 'give-back');
   await audit(page);
   const give = rows.getByRole('button', { name: /^Give \d+ back/ });

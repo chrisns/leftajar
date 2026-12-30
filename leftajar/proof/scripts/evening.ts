@@ -1,4 +1,5 @@
-// One made-up evening, from start to finish: npm run evening     About twelve minutes, because the minutes are real ones.
+// One made-up evening, from start to finish, then two short ones that differ only in what a parent does: npm run evening
+// About half an hour, because the minutes are real ones.
 // Not between 22:30 and 04:00: fun is shut then in any rules.
 // The family server is the built program, killed outright part way. The laptop is Playwright's Chromium with the built extension,
 // and the parent is a second browser the size of a phone, which only ever taps the page.
@@ -17,6 +18,7 @@ import { cloudgamePage, openSites, pressOurs, reads } from '@leftajar/extension/
 import { join, pause, until, worker } from '@leftajar/extension/rig';
 import { chromium, type BrowserContext, type Page } from 'playwright';
 import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
+import { shortEvening } from './two-evenings.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
 if (keep) mkdirSync(keep, { recursive: true });
@@ -347,6 +349,9 @@ try {
     await family.stop('SIGTERM');
     return 'notes for a grown-up: ' + ((await saved<{ what: string }[]>('problems')).map((p) => p.what).join(' | ') || 'none');
   });
+  const short = (gives: boolean) => (): Promise<string> => shortEvening({ work: path(work, gives ? 'tuesday' : 'thursday'), built, sitesPort: sites.port, phones, gives, shot });
+  await step('Tuesday: a parent gives the races back, the game goes on for that much longer, and new homework opens with one press', short(true));
+  await step('Thursday: the same evening, nobody does anything, and nothing says that a no was given', short(false));
   console.log(`The whole evening passed in ${Math.round((Date.now() - began) / 60_000)} minutes`);
 } catch (error) {
   console.log('How busy this computer is, for the last 1, 5 and 15 minutes: ' + loadavg().map((n) => n.toFixed(0)).join(', '));
