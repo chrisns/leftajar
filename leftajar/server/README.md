@@ -1,6 +1,6 @@
 # The servers
 
-Two programs from one image. They share no process, no key and no data.
+Two programs. They share no process, no key and no data. Home Assistant runs them both: `home-assistant/` puts them in its container, starts them and passes on what each address is for. They can be run by hand as well, as below, which is how the tests do it.
 
 | | Family server, `family.mjs` | Update server, `updates.mjs` |
 |---|---|---|
@@ -21,8 +21,8 @@ Everything is an environment variable. A missing or unsafe one stops the program
 | `LEFTAJAR_UPDATE_ORIGIN` | updates | Its https address: `baseAddress` in `release/settings.json` |
 | `LEFTAJAR_RELEASE_DIR` | both | A copy of `release/staged` |
 | `LEFTAJAR_DATA_DIR` | family | Database and pictures. A local disk, not NFS |
-| `LEFTAJAR_PARENT_DIR` | family | `parent/dist`. The image sets it |
-| `LEFTAJAR_HOUSEHOLD` | family | Path of a file like `deploy/household.example.json` |
+| `LEFTAJAR_PARENT_DIR` | family | `parent/dist`. Home Assistant sets it |
+| `LEFTAJAR_HOUSEHOLD` | family | Path of a file like `household.example.json`, here. Home Assistant writes its own |
 | `LEFTAJAR_PICTURE_KEY` | family | 32 bytes in base64 |
 | `LEFTAJAR_HOST`, `LEFTAJAR_PORT` | both | `127.0.0.1` unless told otherwise |
 
@@ -30,7 +30,7 @@ Everything is an environment variable. A missing or unsafe one stops the program
 
 The household file says which folder of releases each child's laptops follow (`updates`). It must be the folder in that laptop's policy. Otherwise the laptop is told of a version Chrome cannot find.
 
-Plain http works on `localhost` only, and never in the image. The extension takes it from the laptop's own `localhost` or `127.0.0.1` as well, so a test machine that reaches the servers through a tunnel needs no certificate. From anywhere else it insists on https.
+Plain http works on `localhost` only. The extension takes it from the laptop's own `localhost` or `127.0.0.1` as well, so a test machine that reaches the servers through a tunnel needs no certificate. From anywhere else it insists on https.
 
 ## Try it here
 
@@ -43,7 +43,9 @@ LEFTAJAR_ORIGIN=http://localhost:8080 ... node server/dist/family.mjs
 
 In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs no port.
 
-## Jobs with no page yet
+## What `admin.mjs` does
+
+In Home Assistant, `INSTALL.md` says how to run these: "Jobs with no page yet". There `leftajar` stands for `node admin.mjs`.
 
 `node admin.mjs` lists laptops, prints who looked at what, and removes a lost laptop when the parent page is down (**Cut off this laptop** does it there). It works while the server runs.
 
@@ -53,7 +55,7 @@ In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs 
 
 ## What it promises
 
-- **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment, and on k3s it sits in a Secret on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
+- **Sealed.** Pictures, small copies, addresses and titles are AES-256-GCM. Times, laptop names, gap reasons and picture ids are not. **This protects a copy of the data directory alone.** The key is in the server's environment and in Home Assistant's own storage, on the same machine, so whoever steals or breaks into the whole server can open everything. A different key is refused at the start. There is no way to change the key yet.
 - **Told first.** Raising `keptDays` also keeps pictures the child was told would go. Those already past the old number when the server starts are deleted first. Tell them, wait the old number of days, then change the file.
 - **Deleted.** After `keptDays`, counted in hours from when a picture was taken, nothing will show it. The files and rows go within the hour, and at every start before anyone is answered. If a file will not go, its title and address do, nothing can show it, and it is tried every hour while the server runs. The log says so. The log also says when the database was too busy to wipe deleted words off the disk. A file from an upload that was cut off can stay for about two hours. A solid-state disk can keep old blocks, and so can snapshots and backups.
 - **Kept.** "Keep this" holds that child's pictures from ten minutes before to five after, from all their laptops, until the day a parent chose to look again (14 days, 90 at most each time) and seven days more, counted from when home noticed the day had come. Then they are deleted. Nothing already past its days comes back. The gaps around them still go at `keptDays`. Either parent may keep them longer. It ends early only when both let go. Both parents and the child see who, when, any note and until when. The note is sealed. **There is no second copy.**
