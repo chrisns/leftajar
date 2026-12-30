@@ -192,7 +192,7 @@ describe('code that has passed everything is not tested again', () => {
     // Between them the shares of a fresh install run every unit test, and one of them the types and the builds.
     const { known } = await import('../../proof/scripts/known.ts');
     const installs = known.map(({ script }) => script).filter((script) => script.startsWith('proof/scripts/fresh-install.ts'));
-    expect(installs).toEqual(['ci', 'install'].flatMap((name) => ['1/2', '2/2'].map((share) => `proof/scripts/fresh-install.ts --with ${name} --share ${share}`)));
+    expect(installs).toEqual(['ci', 'install'].flatMap((name) => ['1/3', '2/3', '3/3'].map((share) => `proof/scripts/fresh-install.ts --with ${name} --share ${share}`)));
     expect(read('proof/scripts/fresh-install.ts')).toContain("run('npm', 'test', '--', '--shard=' + share)");
     expect(read('proof/scripts/fresh-install.ts')).toContain("run('npm', 'run', 'check')");
   });

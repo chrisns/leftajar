@@ -229,7 +229,7 @@ try {
     await step('nothing anywhere names the help site or a query', async () => {
       const places = {
         // Not its script, which holds the list of help sites so as never to ask for one.
-        'the parent page': (await phone.content()).replace(/<script[^]*?<\/script>/g, ''), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
+        'the parent page': await phone.evaluate(() => { const page = document.documentElement.cloneNode(true) as HTMLElement; for (const script of page.querySelectorAll('script')) script.remove(); return page.outerHTML; }), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
         'the laptop': held.join(),
       };
       // Ordinary pages do turn up there, so the search is looking in the right place.

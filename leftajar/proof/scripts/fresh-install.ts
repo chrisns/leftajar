@@ -1,5 +1,5 @@
 // US10: a fresh copy installs, checks and builds, with npm ci and then with npm install, under the two lines in .npmrc.
-// --with ci or --with install does only that one, and --share 1/2 only that share of the unit tests, so that they can run side by side.
+// --with ci or --with install does only that one, and --share 1/3 only that share of the unit tests, so that they can run side by side.
 // npm run prove runs it. It works in a copy of its own, and takes what npm has already fetched before asking the registry.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -10,7 +10,9 @@ import { parseArgs } from 'node:util';
 const { with: only, share } = parseArgs({ options: { with: { type: 'string' }, share: { type: 'string' } } }).values;
 const installs = ['ci', 'install'].filter((name) => only === undefined || name === only);
 if (installs.length === 0) throw new Error('--with is ci or install');
-if (share !== undefined && !/^[12]\/2$/.test(share)) throw new Error('--share is 1/2 or 2/2');
+if (share !== undefined && !/^[1-9]\/[1-9]$/.test(share)) throw new Error('--share is like 1/3');
+/** Does what is done once, besides the unit tests. */
+const first = share === undefined || share.startsWith('1/');
 const root = new URL('../../', import.meta.url).pathname;
 const copy = mkdtempSync(join(tmpdir(), 'leftajar-fresh-'));
 
@@ -31,13 +33,13 @@ try {
     rmSync(copy, { recursive: true, force: true });
     for (const file of files) cpSync(root + file, join(copy, file));
     run('npm', install, '--prefer-offline');
-    // The other share does not check the types and build again.
+    // The other shares do not check the types and build again.
     if (share === undefined) run('npm', 'run', 'check');
     else {
-      if (share === '1/2') run('npm', 'run', 'typecheck');
+      if (first) run('npm', 'run', 'typecheck');
       run('npm', 'test', '--', '--shard=' + share);
     }
-    if (share === '2/2') continue;
+    if (!first) continue;
     run('npm', 'run', 'build', '--workspace', '@leftajar/server', '--workspace', '@leftajar/extension');
     // The parent page has no build of its own: the server's image makes it.
     run(process.execPath, 'parent/scripts/build.ts');

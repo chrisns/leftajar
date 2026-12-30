@@ -21,7 +21,7 @@ export const known: Known[] = [
   ...parts('parent/test/mended-browser.ts', 'quick', { 1: 40, 2: 40 }, '--half'),
   { script: 'parent/test/control-browser.ts', kind: 'quick', seconds: 49 },
   { script: 'parent/test/with-server.ts', kind: 'quick', seconds: 4 },
-  ...['ci', 'install'].flatMap((name) => [1, 2].map((n): Known => ({ script: `proof/scripts/fresh-install.ts --with ${name} --share ${n}/2`, kind: 'install', seconds: 90 }))),
+  ...['ci', 'install'].flatMap((name) => [1, 2, 3].map((n): Known => ({ script: `proof/scripts/fresh-install.ts --with ${name} --share ${n}/3`, kind: 'install', seconds: 60 }))),
 ];
 
 /** The names in one share of these, longest first. The next longest always goes to the share with the least to do. */

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { known, notRun, shareOf } from '../../proof/scripts/known.ts';
+import { filesOf } from '../../scripts/shares.ts';
 import { manifestUpdateUrl, problemsIn } from '../src/check-package.ts';
 import { signCrx } from '../src/crx.ts';
 import { createKey, extensionIdOf, readKey } from '../src/key.ts';
@@ -616,7 +617,7 @@ test('npm run prove leaves out nothing that opens a browser', () => {
     else if (text.includes('--half')) expect(mine.toSorted()).toEqual([['--half', '1'], ['--half', '2']]);
     else expect(mine).toEqual([[]]);
   }
-  expect(names.filter((name) => name.startsWith('proof/scripts/fresh-install.ts')).toSorted()).toEqual(['ci', 'install'].flatMap((name) => [1, 2].map((n) => `proof/scripts/fresh-install.ts --with ${name} --share ${n}/2`)));
+  expect(names.filter((name) => name.startsWith('proof/scripts/fresh-install.ts')).toSorted()).toEqual(['ci', 'install'].flatMap((name) => [1, 2, 3].map((n) => `proof/scripts/fresh-install.ts --with ${name} --share ${n}/3`)));
 });
 
 test('whatever the shares, each check is in just one of them, and a share that GitHub would not run is noticed', () => {
@@ -626,4 +627,9 @@ test('whatever the shares, each check is in just one of them, and a share that G
   expect(notRun(jobs.join('\n'))).toEqual([]);
   expect(notRun(jobs.slice(1).join('\n'))).toEqual(['quick']);
   expect(notRun(jobs.slice(0, 2).join('\n'))).toEqual(['install', 'real']);
+});
+
+test('whatever the shares, each file of unit tests is in just one of them', () => {
+  const files = [...Array.from({ length: 40 }, (_, i) => `a/test/${i}.test.ts`), 'rules/test/properties.test.ts', 'server/test/guesses.test.ts'].toSorted();
+  for (const of of [1, 2, 3, 7]) expect(Array.from({ length: of }, (_, i) => filesOf(files, i + 1, of)).flat().toSorted()).toEqual(files);
 });
