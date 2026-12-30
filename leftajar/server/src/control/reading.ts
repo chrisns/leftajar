@@ -1,7 +1,7 @@
 import type { PictureWords } from '@leftajar/contract';
 import { close, open, type ControlCore } from './shared.ts';
 import { get, run } from '../db.ts';
-import { keptSince } from '../core.ts';
+import { keptSince, messagesOn } from '../core.ts';
 import { readPicture } from '../picture-files.ts';
 
 /** The program that reads the words in a picture. find/src/ocr.ts has the real one. */
@@ -21,16 +21,18 @@ export function wordsRead(core: ControlCore, pictureIds: readonly string[]): Map
 }
 
 /**
- * Reads every picture held, one at a time and the newest first, until the server stops. It is apart from saving, so a laptop
- * never waits for it, and whatever goes wrong here costs only the words. Resolves once it has let go of the database.
+ * Reads every picture held of a child with messages on, one at a time and the newest first, until the server stops. It is
+ * apart from saving, so a laptop never waits for it, and whatever goes wrong here costs only the words. Resolves once it has let go of the database.
  */
 export async function keepReading(core: ControlCore, reader: Reader, onError: (error: unknown) => void): Promise<void> {
   const { stopping } = core;
   const stopped = new Promise<'stopped'>((resolve) => { stopping.addEventListener('abort', () => { resolve('stopped'); }, { once: true }); if (stopping.aborted) resolve('stopped'); });
+  const on = core.household.children.filter((c) => messagesOn(core, c.childId)).map((c) => c.childId);
+  if (on.length === 0) return;
   while (!stopping.aborted) {
     try {
-      const next = get<{ id: string; full_file: string }>(core.db, `SELECT id, full_file FROM pictures WHERE at > ?
-        AND NOT EXISTS (SELECT 1 FROM picture_words WHERE picture_id = pictures.id) ORDER BY at DESC, id LIMIT 1`, keptSince(core));
+      const next = get<{ id: string; full_file: string }>(core.db, `SELECT id, full_file FROM pictures WHERE at > ? AND child_id IN (${on.map(() => '?').join(', ')})
+        AND NOT EXISTS (SELECT 1 FROM picture_words WHERE picture_id = pictures.id) ORDER BY at DESC, id LIMIT 1`, keptSince(core), ...on);
       if (!next) { await pause(lookAgainMs, stopping); continue; }
       const picture = await readPicture(core, next.full_file, next.id, 'full');
       const words = await Promise.race([picture ? reader.read(picture) : { state: 'could-not-read' as const }, stopped]);

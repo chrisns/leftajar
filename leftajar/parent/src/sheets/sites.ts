@@ -8,10 +8,10 @@ import { chips, well, type Sheet } from '../sheet.ts';
 import { createPicker } from './pick-site.ts';
 
 /** The homework list, and every other site the parents have named. One list for the house, each line saying whose it is. */
-export function sitesSheet(host: Host, start: { url?: string; childId?: string; kind?: SiteKind } = {}): Sheet {
+export function sitesSheet(host: Host, start: { url?: string; childId?: string; /** null: nothing chosen. */ kind?: SiteKind | null } = {}): Sheet {
   const sender = senderFor(host, (e) => (e.code === 'conflict' ? 'The other parent has just changed these. Nothing of yours was lost. Look, then save again.' : null));
   let picker = createPicker(start.url ?? '', true);
-  let kind: SiteKind | null = start.kind ?? (start.url ? 'school' : null);
+  let kind: SiteKind | null = start.kind !== undefined ? start.kind : start.url ? 'school' : null;
   let from: 'today' | 'tomorrow' = 'today';
   const ready = () => host.children().filter((c) => newestRules(c.control) !== null);
   let who = new Set(start.childId ? [start.childId] : ready().map((c) => c.childId));

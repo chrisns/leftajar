@@ -1,4 +1,5 @@
 import { addDays, ApiError, type ChildControl, type Input, type Laptop, type Output } from '@leftajar/contract';
+import { gaveBackToday } from './answers.ts';
 import { recentAnswers } from './asks.ts';
 import type { News } from './news.ts';
 import { allConfirmed, heardBack, ordersNow } from './orders.ts';
@@ -33,13 +34,19 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
   // Removed, or handed to another child, while it waited.
   if (tokenOf(core, laptop) !== token) throw new ApiError('unauthorised', 'Unknown or missing sign-in');
   const today = dayNow(core);
+  const gaveBack = toldOfGiveBack(core, laptop.childId);
   const codes = codesToTell(core, laptop, said.codes);
   const reply = {
     serverTime: iso(core.now()), rulesVersion: versionToTell(core, laptop.childId, said.rulesVersion, said), orders: ordersNow(core, laptop.childId),
-    used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId), ...(codes && { codes }),
+    used: [addDays(today, -1), today].map((day) => usedOn(core, laptop.childId, day)), askAnswers: recentAnswers(core, laptop.childId), ...(codes && { codes }), ...(gaveBack.length > 0 && { gaveBack }),
   };
   news.told(laptop, gone);
   return reply;
+}
+
+/** A courtesy to the child, reckoned from rules that may be unreadable. It must never cost them an order. The laptop's own myRules says what is wrong. */
+function toldOfGiveBack(core: ControlCore, childId: string): ReturnType<typeof gaveBackToday> {
+  try { return gaveBackToday(core, childId); } catch { return []; }
 }
 
 const tokenOf = (core: ControlCore, { deviceId }: Laptop): string | null =>

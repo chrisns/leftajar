@@ -45,8 +45,6 @@ export async function openFamily(options: {
   readPictures?: ControlCore['readPictures'];
   /** Or the program itself. Then every picture is read in its own time, and the words are kept with it. */
   reader?: Reader | null;
-  /** Off unless the parents have settled that they may. */
-  maySearch?: boolean;
   /** Only for a program that this one runs inside, on the same computer. null for nobody. */
   inside?: Inside | null;
 }): Promise<Family> {
@@ -57,7 +55,7 @@ export async function openFamily(options: {
   const stopping = new AbortController();
   const core: ControlCore = {
     db, household, seal: createSeal(options.pictureKey), pictureDir, now: options.now ?? Date.now, looks: new Map(), going: new Set(),
-    stopping: stopping.signal, findInDay: options.findInDay ?? null, readPictures: options.readPictures ?? null, maySearch: options.maySearch ?? false,
+    stopping: stopping.signal, findInDay: options.findInDay ?? null, readPictures: options.readPictures ?? null,
   };
   const { reader } = options;
   if (reader) core.readPictures = (ids) => wordsRead(core, ids);

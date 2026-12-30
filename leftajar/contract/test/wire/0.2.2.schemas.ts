@@ -265,7 +265,9 @@ var HeartbeatReply = z5.object({
   /** The household's, so that the child's page has the right times when the server cannot be reached. */
   timeZone: ShortText.optional(),
   /** What a parent allows, or null for no limits. Left out by an older server. One we cannot read must not cost us the rest. */
-  callRules: CallRules.nullable().optional().catch(void 0)
+  callRules: CallRules.nullable().optional().catch(void 0),
+  /** May this laptop copy the comments shown in Google documents? Only a plain yes counts. Left out by an older server. */
+  copyMessages: z5.boolean().optional().catch(void 0)
 });
 
 // contract/src/times.ts
@@ -665,7 +667,9 @@ var DayView = z15.object({
   /** That day's calls, and each time the child said that one upset them. All left out by an older server. */
   calls: z15.array(CallView).optional(),
   tells: z15.array(TellView).optional(),
-  callRules: CallRules.nullable().optional()
+  callRules: CallRules.nullable().optional(),
+  /** Have the parents turned messages on for this child? Left out by a server that cannot say. */
+  copyMessages: z15.boolean().optional()
 });
 var LaptopView = z15.object({
   deviceId: Id,
@@ -734,8 +738,14 @@ var DayNotes = z16.object({
   words: FamilyWords,
   /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
   searches: z16.array(Searched).optional(),
+  /** The parents have messages off for this child, so none were copied or read, as agreed. Not there otherwise. */
+  messagesOff: z16.boolean().optional(),
   /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
-  opened: z16.array(Id).optional()
+  opened: z16.array(Id).optional(),
+  /** What the parents had chosen for sites on no list on this day. Not there if they had chosen nothing, or from a server before 0.2.2. */
+  unlistedAfter: z16.enum(["uses-fun", "stays-free"]).optional(),
+  /** Parents who have looked at this day, by name and no more: never when, or how often. A child is not told who has not. Not there from a server before 0.2.2. */
+  lookedBy: z16.array(ShortText).optional()
 });
 var ChildControl = z16.object({
   childId: Id,
@@ -803,6 +813,8 @@ var added = {
       used: z17.array(Used),
       /** The last seven days'. */
       askAnswers: z17.array(AskAnswer),
+      /** Fun time a parent gave back today for today. It is no order, as the day is only added up again, so without this the child would not hear of it. No site and no reason. Not there if there is none, or from a server before 0.2.2. */
+      gaveBack: z17.array(z17.object({ id: Id, by: ShortText, minutes: z17.number().int().min(1), day: LocalDate })).optional(),
       /** Only if the laptop holds another version. One we cannot read must not cost us the rest. */
       codes: CodeSetting.optional().catch(void 0)
     })

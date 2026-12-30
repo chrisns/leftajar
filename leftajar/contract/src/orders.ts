@@ -56,8 +56,11 @@ export type OrderAnswer = z.infer<typeof OrderAnswer>;
 export const firstToObey = '0.2';
 export const canObey = (version: string): boolean => !isNewer(firstToObey, version);
 
-/** The first that shows a child each search a parent made. Before one of their laptops can, there is no searching. Written short for the same reason. */
-export const firstToShowSearches = '0.3';
+/** The first after 0.2.1, and it shows a child each search a parent made. Before one of their laptops can, there is no searching. Written short for the same reason. */
+export const firstToShowSearches = '0.2.1.1';
+
+/** The first that knows `unlistedAfter`. An older one drops it without a word and runs another clock than the parents chose. Written short for the same reason. */
+export const firstToKnowUnlisted = '0.2';
 
 /** What a parent is told of one order on one laptop. "Waiting" must never be for ever. */
 export const Arrival = z.enum(['waiting', 'done', 'cannot',

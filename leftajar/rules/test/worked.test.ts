@@ -209,3 +209,15 @@ test('nonsense is refused, not guessed', () => {
   expect(() => decide({ ...question, used: { day: D, funSeconds: NaN, trustSeconds: 0 } })).toThrow(/zero or more/);
   expect(() => decide({ ...question, orders: [{ id: 'x', by: 'Alex', at: T('16:00'), what: { kind: 'stop-fun', from: T('16:00'), to: 'bedtime' } }] })).toThrow(/Not a moment/);
 });
+
+test('"Fun from now, today" on a site on no list: it uses fun and has no button, the next day it is on no list again, and homework stays homework', () => {
+  const clocked: Rules = { ...juniper, unlistedAfter: 'uses-fun', trustMinutes: 45 };
+  const races = 'https://www.tableracers.example/go';
+  const orders = [open('tableracers.example', 'just-play', null, T('17:00'), T('04:00', '2026-12-09'))];
+  const seen = (url: string, now: string, funUsed: number) => decide({ url, now, rules: clocked, orders, used: { day: now.slice(0, 10), funSeconds: funUsed * 60, trustSeconds: 0 }, claim: null });
+  expect(seen(races, T('16:59'), 0).uses).toBe('trust'); // Nothing reaches backwards.
+  expect(seen(races, T('17:01'), 0)).toMatchObject({ shut: null, uses: 'fun', buttons: [] });
+  expect(seen(races, T('17:01'), 60)).toMatchObject({ shut: 'no-time-left', buttons: [] });
+  expect(seen(races, T('16:00', '2026-12-09'), 0).uses).toBe('trust');
+  expect(seen(doc, T('17:01'), 60)).toMatchObject({ shut: null, uses: 'school' });
+});

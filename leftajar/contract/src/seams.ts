@@ -56,7 +56,11 @@ export type CreateControl<Core> = (core: Core) => { handlers: AddedHandlers; /**
 // ---------- find/ ----------
 
 /** From a picture, by the program that reads them. An id with none is not read yet. */
-export type PictureWords = { state: 'read'; lines: { text: string; x: number; y: number; width: number; height: number }[] } | { state: 'could-not-read' };
+export type PictureWords = { state: 'could-not-read' } | {
+  state: 'read'; lines: { text: string; x: number; y: number; width: number; height: number }[];
+  /** A line under a time named a help service and was not kept. Never its words. */
+  leftOut?: true;
+};
 export type FindInput = {
   day: DayView; pages: readonly PageWords[]; pictures: ReadonlyMap<string, PictureWords>; reading: boolean;
   claims: DayNotes['claims']; answers: readonly Answer[]; flags: readonly Flag[];
@@ -64,6 +68,8 @@ export type FindInput = {
   rules: Rules | null; words: FamilyWords;
   /** From earlier days. null if not known, and then nothing is called new. */
   before: { names: ReadonlySet<string>; sites: ReadonlySet<string> } | null;
+  /** The parents have messages off for this child: nothing was copied or read, as agreed, and that is no fault. */
+  messagesOff?: boolean;
 };
 export type Found = Pick<DayNotes, 'messages' | 'marks' | 'suggestions' | 'toLookAt' | 'notShown' | 'reading'>;
 export type FindInDay = (input: FindInput) => Found;

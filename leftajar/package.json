@@ -14,7 +14,8 @@
     "parent",
     "release",
     "proof",
-    "home-assistant"
+    "home-assistant",
+    "find"
   ],
   "scripts": {
     "test": "vitest run",

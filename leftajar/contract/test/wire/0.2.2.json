@@ -1,5 +1,5 @@
 {
-  "shape": "58b9ec0e7c493c54",
+  "shape": "476b87897b7a6b49",
   "laptopSends": {
     "pair": {
       "code": "ABCD2345",
@@ -317,7 +317,8 @@
           "to": "18:00"
         },
         "weekend": "any"
-      }
+      },
+      "copyMessages": true
     },
     "sendMinute": {},
     "sendGaps": {},
@@ -477,7 +478,8 @@
           "at": "2026-12-08T17:21:00Z",
           "seen": null
         }
-      ]
+      ],
+      "copyMessages": true
     },
     "checkIn": {
       "serverTime": "2026-12-08T17:00:00Z",
@@ -576,7 +578,15 @@
         "version": 1796749200000,
         "secret": "LEFTAJARLEFTAJARLEFTAJARLEFTAJAR",
         "minutes": 60
-      }
+      },
+      "gaveBack": [
+        {
+          "id": "answer-1",
+          "by": "Alex",
+          "minutes": 12,
+          "day": "2026-12-08"
+        }
+      ]
     },
     "myRules": {
       "rules": [
@@ -912,7 +922,12 @@
         "topics": [
           "volcanoes"
         ]
-      }
+      },
+      "unlistedAfter": "uses-fun",
+      "lookedBy": [
+        "Alex"
+      ],
+      "messagesOff": true
     },
     "sendCalls": {},
     "tell": {},

@@ -9,24 +9,28 @@ import { count } from './words.ts';
 const kindTitles: Record<LookRow['kind'], string> = {
   flag: 'Flagged', messages: 'Messages', 'said-school': 'Marked for school', 'nobody-said': 'Not marked', new: 'New', 'at-random': 'Picked by chance', 'the-rest': 'Also that day',
 };
-type Options = { owner: string; /** The rows at the end, that are there only so that nothing is left out. */ showRest: boolean };
+type Options = { owner: string; /** The rows at the end, that are there only so that nothing is left out. */ showRest: boolean; /** On the child's own page: under the pictures, and shut until it is opened. */ child?: boolean };
 type Found = DayNotes['messages'][number]['messages'][number];
 
-export function drawLook(day: DayView, notes: DayNotes, { owner, showRest }: Options): Html | false {
+export function drawLook(day: DayView, notes: DayNotes, { owner, showRest, child = false }: Options): Html | false {
   if (notes.toLookAt.length === 0 && notes.messages.length === 0 && !notes.searches?.length) return false;
   const [first, rest] = [notes.toLookAt.filter((r) => r.kind !== 'the-rest'), notes.toLookAt.filter((r) => r.kind === 'the-rest')];
   const zone = day.timeZone;
-  return html`<section class="look" aria-label="To look at"><h3>To look at</h3>
-    <p class="soft">${readingWords(notes.reading)}</p>
+  const list = html`<p class="soft">${readingWords(notes)}</p>
     ${first.length > 0 && html`<ul>${first.map((row, i) => drawRow(row, day, owner, i))}</ul>`}
-    ${notes.notShown.map(({ kind, rows }) => html`<p class="soft">${kindTitles[kind]}: ${rows} more, not shown here. They are in the pictures below.</p>`)}
+    ${notes.notShown.map(({ kind, rows }) => html`<p class="soft">${kindTitles[kind]}: ${rows} more, not shown here. They are in the pictures ${child ? 'above' : 'below'}.</p>`)}
     ${rest.length > 0 && (showRest ? html`<ul>${rest.map((row, i) => drawRow(row, day, owner, i))}</ul>` : html`<button class="quiet wide" data-do="look-rest" data-owner="${owner}">Show ${count(rest.length, 'more page')}</button>`)}
-    ${notes.messages.length > 0 && html`<h3>Every message</h3>${notes.messages.map((page) => drawPage(page, notes, day, owner))}`}
-    ${(notes.searches ?? []).map((s) => html`<p class="searched">${s.by} searched for “${s.words}” at ${clockAt(s.at, zone)}.</p>`)}</section>`;
+    ${notes.messages.length > 0 && html`<h3>Every message</h3>${notes.messages.map((page) => drawPage(page, notes, day, owner))}`}`;
+  const searches = (notes.searches ?? []).map((s) => html`<p class="searched">${s.by} searched for “${s.words}” at ${clockAt(s.at, zone)}.</p>`);
+  if (!child) return html`<section class="look" data-key="look" aria-label="To look at"><h3>To look at</h3>${list}${searches}</section>`;
+  const listed = notes.toLookAt.length + notes.messages.length > 0;
+  return html`<section class="look" data-key="look" aria-label="What your grown-ups look at first">${listed && html`<details data-key="look-list"><summary>${notes.messagesOff ? 'What your grown-ups look at first' : 'Messages, and what your grown-ups look at first'}</summary>
+    ${!notes.messagesOff && html`<p>This list can have unkind words in it. You can open it with a grown-up.</p>`}${list}</details>`}${searches}</section>`;
 }
 
 /** Never lets a picture nobody has read pass for an empty one. */
-function readingWords({ on, notReadYet, couldNotRead }: DayNotes['reading']): string {
+function readingWords({ messagesOff, reading: { on, notReadYet, couldNotRead } }: DayNotes): string {
+  if (messagesOff) return 'Messages are not copied or read, as agreed. Look at the pictures.';
   if (!on) return 'No computer reads the words in the pictures here. Look at the pictures.';
   const lines = [notReadYet > 0 && `${count(notReadYet, 'picture')} not read yet.`, couldNotRead > 0 && `${count(couldNotRead, 'picture')} could not be read.`].filter((l) => l !== false);
   return 'A computer at home reads the words in the pictures, and it misses some. Chat in games is not listed. ' + (lines.length > 0 ? lines.join(' ') : 'All of these have been read.');

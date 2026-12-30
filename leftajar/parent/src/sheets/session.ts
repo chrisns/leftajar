@@ -1,7 +1,8 @@
 import {
-  addDays, builtInSites, clockAt, closest, playDay, rulesFor, within, type Answer, type DayNotes, type DayView, type Suggestion,
+  addDays, builtInSites, clockAt, closest, playDay, rulesFor, within, type Answer, type DayNotes, type DayView,
 } from '@leftajar/contract';
 import type { Split } from '@leftajar/rules';
+import { givingOf, giveWords as backWords, nothingWords, totalOf } from '../give.ts';
 import { html, type Html } from '../html.ts';
 import { heldOf, newestRules, senderFor, type Host } from '../host.ts';
 import { answersIn, claimsIn, correctionsIn, countedAs, outcomeOf, type Change, type Says, type Span } from '../judge.ts';
@@ -9,7 +10,7 @@ import { picture } from '../pictures.ts';
 import { dayName, minutes, minutesOf } from '../say.ts';
 import { newId, type Step } from '../sender.ts';
 import { chips, well, type Choice, type Sheet } from '../sheet.ts';
-import { answerLines, claimLine, countedLine, freedIn, hasClock } from '../told.ts';
+import { answerLines, claimLine, clockOn, countedLine, freedIn } from '../told.ts';
 import { siteOf, stopsOf, type MinuteStop } from '../strips.ts';
 import { sitesSheet } from './sites.ts';
 
@@ -27,7 +28,9 @@ export function sessionSheet(host: Host, session: Session): Sheet {
   const { childId, deviceId } = session;
   const sender = senderFor(host, (e) => (e.code === 'conflict' || e.code === 'bad-request' ? `Home would not do this: ${e.message}. Look at the minutes again.` : null));
   let [from, to] = [session.from, session.to];
-  let says: Says | null = null;
+  /** With a clock chosen there is one thing to do here: give back only part of a stretch. */
+  const clock = (): boolean => { const notes = session.notes(); return notes !== null && clockOn(notes, host.child(childId).control); };
+  let says: Says | null = clock() ? 'school' : null;
   let moves = true;
   let take = 0;
   const span = (): Span => ({ deviceId, from: iso(from), to: iso(to) });
@@ -67,9 +70,9 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       const total = totalOf(back);
       if (total > 0) lines.push(`${name} gets ${minutesOf(total)} back${back.later ? (back.today > 0 ? `: ${splitWords(back, day)}` : ` ${day(back.later.day)}`) : ''}.`);
       if (back.later) lines.push(back.today > 0 ? 'The rest does not fit into today.' : 'It does not fit into today.');
-      if (totalOf(most.back) === 0) lines.push(countedAs(notes, span()).fun === 0 ? 'It cost no fun time.' : freedIn(notes, span()) > 0 ? 'What it cost has been given back already.' : 'Another laptop was used for fun in the same minutes, so they still count.');
+      if (totalOf(most.back) === 0) lines.push(clock() ? nothingWords(notes) + '.' : countedAs(notes, span()).fun === 0 ? 'It cost no fun time.' : freedIn(notes, span()) > 0 ? 'What it cost has been given back already.' : 'Another laptop was used for fun in the same minutes, so they still count.');
       else lines.push(funLine(before, after));
-      if (before.trustLeft !== after.trustLeft) lines.push(freeLine(before, after));
+      if (before.trustLeft !== after.trustLeft && !clock()) lines.push(freeLine(before, after));
     } else if (says === 'own-interest') {
       const first = kinder(notes);
       if (first) lines.push(`${first.by} said school, and the kinder answer stands. Nothing moves unless ${first.by} changes it.`);
@@ -85,38 +88,36 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       lines.push(before.funLeft === after.funLeft ? `No minutes move. What ${name} said stands.` : funLine(before, after));
       if (before.trustLeft !== after.trustLeft) lines.push(freeLine(before, after));
     }
-    return { result: well(...lines), choices: html`${says === 'school' && over && totalOf(most.back) > 0 && chips('moves', 'The fun time it used', [{ value: 'yes', words: `Give ${minutesOf(totalOf(most.back))} back` }, { value: '', words: 'Leave it' }], moves ? 'yes' : '')}
+    return { result: well(...lines), choices: html`${says === 'school' && over && !clock() && totalOf(most.back) > 0 && chips('moves', 'The fun time it used', [{ value: 'yes', words: `Give ${minutesOf(totalOf(most.back))} back` }, { value: '', words: 'Leave it' }], moves ? 'yes' : '')}
       ${says === 'own-interest' && canTake > 0 && !kinder(notes) && chips('take', 'Take minutes off tomorrow?', [{ value: '0', words: 'No' }, ...[...new Set([5, 10, 15, canTake])].filter((m) => m <= canTake).sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) }))], String(take))}` };
   }
 
   return {
-    title: () => `What was ${host.child(childId).name} doing?`,
+    title: () => (clock() ? 'Give back only part of it' : `What was ${host.child(childId).name} doing?`),
     body: () => {
       const notes = session.notes();
       if (!notes) return well('Home has not said what was counted here. Close this and try again in a minute.');
       const zone = host.timeZone();
-      const clock = hasClock(host.child(childId).control);
       const inside = stops().filter((s) => s.from >= from && s.from < to);
-      const suggestion = notes.suggestions.find((g) => g.deviceId === deviceId && Date.parse(g.from) < to && Date.parse(g.to) > from);
       const claims = claimsIn(notes, span());
       const nudge = (edge: string, label: string, at: number) => html`<div class="nudge" role="group" aria-label="${label}"><span>${label}</span><button type="button" data-tap="${edge}" data-value="-1" aria-label="${label} one minute earlier">&minus;</button><b>${clockAt(iso(at), zone)}</b><button type="button" data-tap="${edge}" data-value="1" aria-label="${label} one minute later">+</button></div>`;
       const main = inside.map((s) => siteOf(s.main.page.url)).find((site) => { const rule = closest([...builtInSites, ...(newestRules(host.child(childId).control)?.sites ?? [])], 'https://' + site + '/'); return site && rule?.kind !== 'school' && !site.endsWith('google.com'); });
       return html`<div class="film reel" tabindex="-1">${inside.map((s) => html`<button type="button" class="frame" data-key="${s.key}" data-tap="look" data-value="${s.key}" aria-label="${clockAt(iso(s.from), zone)}, ${s.main.page.title}">${picture(s.main.picture.id, s.main.picture.hasSmall ? 'small' : 'full')}<time>${clockAt(iso(s.from), zone)}</time></button>`)}</div>
-        <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone, clock)}</li>`)}${claims.length === 0 && html`<li>${host.child(childId).name} did not mark this.</li>`}
-          <li>${countedLine(countedAs(notes, span()), clock)}</li>${answerLines(notes, span(), zone).map((l) => html`<li>${l}</li>`)}</ul>
-        ${suggestion && suggested(suggestion)}
+        <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone, clock())}</li>`)}${claims.length === 0 && !clock() && html`<li>${host.child(childId).name} did not mark this.</li>`}
+          <li>${countedLine(countedAs(notes, span()), clock())}</li>${answerLines(notes, span(), zone, clock()).map((l) => html`<li>${l}</li>`)}</ul>
         ${parts().length > 1 && chips('part', 'Which part?', parts(), `${from}/${to}`)}
         <div class="nudges">${nudge('from', 'From', from)}${nudge('to', 'To', to)}</div>
-        ${chips('says', 'You say it was', [{ value: 'school', words: 'School' }, { value: 'own-interest', words: 'Own interest' }, { value: 'not-sure', words: 'Not sure' }], says)}
+        ${!clock() && html`${chips('says', 'You say it was', [{ value: 'school', words: 'School' }, { value: 'own-interest', words: 'Own interest' }, { value: 'not-sure', words: 'Not sure' }], says)}
         ${effect(notes).choices}
         ${says === 'school' && main && html`<button type="button" class="quiet wide" data-tap="list" data-value="${main}">Put ${main} on the homework list</button>`}
-        ${says === 'own-interest' && main && html`<button type="button" class="quiet wide" data-tap="list-fun" data-value="${main}">Choose what ${main} is from now on</button>`}`;
+        ${says === 'own-interest' && main && html`<button type="button" class="quiet wide" data-tap="list-fun" data-value="${main}">Choose what ${main} is from now on</button>`}`}`;
     },
     foot: () => { const notes = session.notes(); return notes ? effect(notes).result : html``; },
     main: () => {
       const notes = session.notes();
       if (!notes) return null;
       const now = look(notes);
+      if (clock()) { const giving = givingOf([span()], { notes, held: heldOf(host, childId), by: host.me(), at: host.now() }); return giving && totalOf(giving.back) > 0 ? { words: backWords(giving, heldOf(host, childId).day, host.timeZone()) } : { words: nothingWords(notes), off: true }; }
       if (!says || !now) return { words: 'Say what it was first', off: true };
       return { words: says === 'school' ? giveWords(now.back, (date) => dayName(date, now.held.day)) : says === 'own-interest' ? (take > 0 ? `Own interest, and take ${minutesOf(take)}` : 'It was own interest') : 'I am not sure' };
     },
@@ -150,7 +151,6 @@ export function sessionSheet(host: Host, session: Session): Sheet {
     sender,
   };
 }
-const totalOf = (back: Split): number => back.today + (back.later?.minutes ?? 0);
 const funLine = (before: Change, after: Change): string =>
   (before.funLeft === after.funLeft ? `Fun left today stays at ${minutes(after.funLeft)}.` : `Fun left today: ${minutes(before.funLeft)} now, ${minutes(after.funLeft)} after.`);
 const freeLine = (before: Change, after: Change): string => `Free minutes left for the buttons: ${minutes(before.trustLeft)} now, ${minutes(after.trustLeft)} after.`;
@@ -180,9 +180,3 @@ export function partsOf(stops: readonly MinuteStop[], claims: DayNotes['claims']
 }
 const floor = (ms: number): number => Math.floor(ms / minute) * minute;
 const ceil = (ms: number): number => Math.ceil(ms / minute) * minute;
-
-/** Under the pictures, as a guess with its reasons. It fills nothing in. */
-function suggested(s: Suggestion): Html {
-  const words = { school: 'This may be school.', 'own-interest': 'This may be their own interest.', 'changed-part-way': 'This may have changed part way.', 'cannot-tell': 'The computer cannot tell.' }[s.says];
-  return html`<div class="guess"><p><b>${words}</b> Only a guess, from page names.</p>${s.reasons.length > 0 ? html`<ul>${s.reasons.map((r) => html`<li>${r.text}</li>`)}</ul>` : html`<p>${s.because}</p>`}</div>`;
-}

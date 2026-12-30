@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import type { FindInput, Input, RulesDraft } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { openDatabase } from '../../src/db.ts';
-import { at, checking, day, drafts, everything, failsAs, minute, pictured, ready, setUp, start } from './helpers.ts';
+import { at, beat, checking, day, drafts, everything, failsAs, minute, pictured, ready, setUp, start } from './helpers.ts';
 
 const save = (more: Partial<Input<'saveRules'>> = {}): Input<'saveRules'> => ({ childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: drafts.juniper, ...more });
 const trusting = (trustMinutes: number): RulesDraft => ({ ...drafts.juniper, trustMinutes });
@@ -194,4 +194,36 @@ test('changing rules over 90 days old keeps them for the days still held, and no
   clock.now = start + 107 * day;
   await family.cleanUp();
   expect(await usedFor(yesterday)).toBeUndefined();
+});
+
+/** A clock for sites on no list. */
+const clocked = (d: RulesDraft = drafts.juniper): RulesDraft => ({ ...d, unlistedAfter: 'uses-fun', trustMinutes: 45 });
+test('a clock for sites on no list is refused while a laptop of the child\'s is too old for it, and the parent reads which', async () => {
+  const { alex, laptop, control } = await ready();
+  const old = await laptop('juniper', '0.1.0');
+  await old.call('heartbeat', beat('0.1.0'));
+  const tooOld = failsAs('bad-request', 'Blue laptop is too old');
+  await expect(alex.call('saveRules', save({ draft: clocked() }))).rejects.toEqual(tooOld);
+  await expect(alex.call('saveRules', save({ from: 'today', draft: clocked() }))).rejects.toEqual(tooOld);
+  expect((await control()).rules.map((r) => r.version)).toEqual([1]);
+  // Anything else may be saved, and another child's laptop is no matter.
+  await alex.call('saveRules', save({ draft: trusting(5) }));
+  await laptop('rowan');
+  await alex.call('saveRules', save({ childId: 'rowan', basedOn: 0, from: 'today', draft: clocked(drafts.rowan) }));
+  // It has updated.
+  await old.call('heartbeat', beat('0.2.0'));
+  expect(await alex.call('saveRules', save({ basedOn: 2, draft: clocked() }))).toMatchObject({ version: 3, unlistedAfter: 'uses-fun' });
+});
+test('a laptop cut off holds nothing up, and once the clock is set an old one that joins stops no later save', async () => {
+  const { alex, laptop } = await ready();
+  const old = await laptop('juniper', '0.1.0');
+  await alex.call('removeLaptop', { deviceId: old.deviceId });
+  await alex.call('saveRules', save({ from: 'today', draft: clocked() }));
+  await laptop('juniper', '0.1.0');
+  await alex.call('saveRules', save({ basedOn: 2, from: 'today', draft: clocked({ ...drafts.juniper, warnAt: [10] }) }));
+  // Changing the clock itself is another matter.
+  await expect(alex.call('saveRules', save({ basedOn: 3, draft: { ...clocked(), unlistedAfter: 'stays-free' } }))).rejects.toEqual(failsAs('bad-request', 'too old'));
+  // Nor may today's be changed behind tomorrow's.
+  await alex.call('saveRules', save({ basedOn: 3, draft: { ...clocked(), trustMinutes: 5 } }));
+  await expect(alex.call('saveRules', save({ basedOn: 4, from: 'today', draft: { ...clocked(), unlistedAfter: 'stays-free' }, tomorrow: { ...clocked(), trustMinutes: 5 } }))).rejects.toEqual(failsAs('bad-request', 'too old'));
 });

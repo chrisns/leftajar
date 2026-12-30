@@ -1,4 +1,4 @@
-import type { Gap, GapReason, MinuteUpload } from '@leftajar/contract';
+import type { Gap, GapReason, MinuteUpload, PageWords } from '@leftajar/contract';
 
 /** Minutes and gaps waiting to be sent. Each belongs to the laptop's place at the time, so one child's never go to another. */
 export type Shelf = {
@@ -19,6 +19,13 @@ export type Shelf = {
   /** A gap that has grown since it was sent stays. */
   removeGaps(sent: readonly Gap[]): Promise<void>;
   count(deviceId: string): Promise<number>;
+  /** The words of a waiting minute's pages. Nothing is kept of a minute that is not waiting. They go if it is dropped. */
+  addWords(minuteId: string, words: readonly PageWords[]): Promise<void>;
+  /** Only of minutes that have been sent: the server drops words for a picture it does not hold. */
+  nextWords(deviceId: string, most: number): Promise<PageWords[]>;
+  removeWords(words: readonly PageWords[]): Promise<void>;
+  /** Behind the others, as putBack does. */
+  putWordsBack(words: readonly PageWords[]): Promise<void>;
   /** Newest first, for the child to see. */
   newest(deviceId: string, most: number): Promise<MinuteUpload[]>;
   forgetOthers(deviceId: string): Promise<void>;
@@ -30,6 +37,10 @@ export type Shelf = {
 
 /** Kept beside each minute, so counting never loads a picture. */
 export type Waiting = { id: string; deviceId: string; at: number; pictures: number; characters: number; tries: number };
+/** The words of one picture's page. id: the picture's. at: when its minute began. */
+export type KeptWords = { id: string; minuteId: string; deviceId: string; at: number; tries: number; words: PageWords };
+/** The oldest go first. */
+export const mostWords = 1000;
 export const minuteMs = 60_000;
 /** Whichever comes first. Room for a week away at four hours a day with two windows, or at two hours with the biggest pictures seen, so age normally ends it. */
 export const room = { pictures: 4000, characters: 600_000_000, days: 7 };
@@ -53,7 +64,7 @@ export const settableAfterMs = 3 * 3_600_000;
  * doubts: days that may never have passed are not counted against a picture taken before them. The days since still are, so it goes in the end.
  * Only the longest is left out: a laptop shut for days again and again would otherwise keep a picture for ever.
  */
-export const tooOld = (w: Waiting, now: number, days: number, latest = now, doubts: readonly Doubt[] = []): boolean => {
+export const tooOld = (w: Pick<Waiting, 'at'>, now: number, days: number, latest = now, doubts: readonly Doubt[] = []): boolean => {
   const doubted = Math.max(0, ...doubts.filter((d) => w.at < d.before).map((d) => d.ms));
   return Math.max(now - w.at - doubted, w.at - latest) > days * 86_400_000;
 };
@@ -67,6 +78,6 @@ export function overflow(waiting: readonly Waiting[], limits: Pick<typeof room, 
     return pictures > limits.pictures || characters > limits.characters;
   }).reverse();
 }
-export const sendingOrder = (a: Waiting, b: Waiting): number => a.tries - b.tries || a.at - b.at;
+export const sendingOrder = (a: Pick<Waiting, 'tries' | 'at'>, b: Pick<Waiting, 'tries' | 'at'>): number => a.tries - b.tries || a.at - b.at;
 export const gapFor = ({ id, at }: Waiting, reason: GapReason): Gap =>
   ({ id: 'lost-' + id, from: new Date(at).toISOString(), to: new Date(at + minuteMs).toISOString(), reason });

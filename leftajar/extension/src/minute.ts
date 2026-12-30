@@ -1,4 +1,5 @@
-import { limits, Page, type Area, type GapReason, type MinuteUpload, type PictureUpload } from '@leftajar/contract';
+import { limits, Page, type Area, type GapReason, type MinuteUpload, type PageWords, type PictureUpload } from '@leftajar/contract';
+import { copyWords } from '@leftajar/find/copy';
 import { lookAt, turnsOf, type Look } from './page.ts';
 import { minuteMs } from './shelf.ts';
 import { newId, within, words } from './small.ts';
@@ -22,13 +23,15 @@ export type Tools = {
   showSign: (tabId: number, off: boolean) => Promise<boolean>;
   /** Our own server's addresses. */
   ours: readonly string[];
+  /** Have the parents turned messages on for this child? */
+  copyMessages: boolean;
 };
 /**
  * ordinary: did pages that may be pictured work? 'none' if there were not any, and 'failed' if the one in use did not,
  * whatever the others did. 'blind' if nothing was pictured and Chrome would not let us look inside an ordinary page: for the
  * parent and in our notes that is 'not-pictured' like any other. asleep: the lid shut before a picture was taken.
  */
-export type Outcome = ({ minute: MinuteUpload } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'blind' | 'none' };
+export type Outcome = ({ minute: MinuteUpload; /** Of those pages, where there were any to copy. */ words: PageWords[] } | { gap: GapReason | 'asleep' }) & { ordinary: 'worked' | 'failed' | 'blind' | 'none' };
 type Window = MinuteUpload['windows'][number];
 /** split: where each half of a window split in two is. */
 type Open = Placed & { tab: chrome.tabs.Tab; split: Halves | null };
@@ -68,7 +71,7 @@ export async function takeMinute(id: string, tools: Tools): Promise<Outcome> {
   });
   const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked'
     : showing.some((w) => looks.get(w.id)?.blind) ? 'blind' : 'none';
-  if (camera.taken > 0) return { minute: { id, at: tools.stamp(began), screens, windows, otherAppInFront }, ordinary };
+  if (camera.taken > 0) return { minute: { id, at: tools.stamp(began), screens, windows, otherAppInFront }, words: camera.words, ordinary };
   if (camera.asleep) return { gap: 'asleep', ordinary: 'none' };
   if (camera.failed > 0) return { gap: 'failed', ordinary };
   return { gap: otherAppInFront ? 'other-app' : 'not-pictured', ordinary };
@@ -89,6 +92,7 @@ function inTurn(showing: Open[], front: number | undefined, now: number): Open[]
 class Camera {
   taken = 0;
   failed = 0;
+  readonly words: PageWords[] = [];
   #last = -Infinity;
   #characters = 0;
   #waited = false;
@@ -157,7 +161,16 @@ class Camera {
     this.#characters += full.length + (small?.length ?? 0);
     if (this.#characters > limits.minute) return null;
     this.taken += 1;
-    return { page: after.verdict.page, picture: { id: newId(), takenAt, mime: 'image/jpeg', full, small } };
+    const id = newId();
+    if (tools.copyMessages) {
+      // Google documents only. It asks the same judge again, before and after, and any failure costs only the words.
+      const words = await copyWords(after.tabId!, { id, page: after.verdict.page }, async (tabId) => {
+        const now = await this.#look(w);
+        return now?.tabId === tabId && now.verdict.may === 'yes' ? now.verdict.page : null;
+      }).catch(() => null);
+      if (words) this.words.push(words);
+    }
+    return { page: after.verdict.page, picture: { id, takenAt, mime: 'image/jpeg', full, small } };
   }
 
   async #look(w: Open): Promise<(Look & { url: string | undefined; tabId: number | undefined }) | null> {

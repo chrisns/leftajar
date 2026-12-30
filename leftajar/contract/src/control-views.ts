@@ -30,8 +30,14 @@ export const DayNotes = z.object({
   words: FamilyWords,
   /** Made on this day, whatever day they looked through. Not there from a server before 0.3. */
   searches: z.array(Searched).optional(),
+  /** The parents have messages off for this child, so none were copied or read, as agreed. Not there otherwise. */
+  messagesOff: z.boolean().optional(),
   /** Pictures a parent has opened, by any parent's own tap, never by whom or when. The page fetches many by itself, and those do not count. Not there from a server before 0.2 was finished. */
   opened: z.array(Id).optional(),
+  /** What the parents had chosen for sites on no list on this day. Not there if they had chosen nothing, or from a server before 0.2.2. */
+  unlistedAfter: z.enum(['uses-fun', 'stays-free']).optional(),
+  /** Parents who have looked at this day, by name and no more: never when, or how often. A child is not told who has not. Not there from a server before 0.2.2. */
+  lookedBy: z.array(ShortText).optional(),
 });
 export type DayNotes = z.infer<typeof DayNotes>;
 

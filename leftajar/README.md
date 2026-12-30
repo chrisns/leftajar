@@ -11,6 +11,7 @@ Pictures a child's Chromebook once a minute, so a parent can see what it is used
 | `extension/` | The Chrome extension, installed by policy. Takes pictures, queues them, shows the child their day |
 | `server/` | Two Node programs. The private one joins laptops, keeps pictures and serves the parent page. The public one serves updates and nothing else |
 | `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
+| `find/` | Copies the comments shown in a Google document, lists and searches them. Off for each child until a parent turns it on |
 | `release/` | Builds and signs a new version of the extension |
 | `proof/` | Runs all of it together |
 | `home-assistant/` | Runs the server inside Home Assistant, with its times, controls and pictures as Home Assistant's own |
@@ -112,6 +113,6 @@ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port 
 ## Not settled
 
 - Parents and children live in the household, which is changed as JSON in Home Assistant.
-- The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
+- The record of who looked at what, and when, can only be read with `admin.mjs`. The child's own page says which parents have looked at a day, by name, and no more.
 - "Not looked at yet" on a strip goes once any parent opens a picture in it. Home keeps only which pictures have been opened, never by whom or when, and deletes that with the picture. The child's own notes carry it too, as they carry all that the parents' do.
 - The lists in `contract/src/private.ts` need a parent to open and check each site.

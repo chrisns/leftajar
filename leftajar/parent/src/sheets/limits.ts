@@ -75,7 +75,7 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
         ${stepper('trust', 'Free minutes a day', minutesOf(rules.trustMinutes), rules.trustMinutes > 0, rules.trustMinutes < 120)}
         ${chips('after', 'When they are gone, a site on no list', [{ value: 'uses-fun', words: 'Uses fun time' }, { value: 'stays-free', words: 'Stays free' }], rules.unlistedAfter ?? '')}
         ${chips('past', rules.unlistedAfter ? 'And a video marked "For school"' : 'When they are gone, "For school"', [{ value: 'stays-free', words: 'Stays free' }, { value: 'uses-fun', words: 'Uses fun time' }], rules.schoolPastTrust)}
-        ${chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: 'Up to half a day' }], rules.mayTakeMinutes ? 'yes' : 'no')}
+        ${rules.unlistedAfter === undefined && chips('take', 'If it was not for school, may you take minutes?', [{ value: 'no', words: 'Never' }, { value: 'yes', words: 'Up to half a day' }], rules.mayTakeMinutes ? 'yes' : 'no')}
         ${chips('unlisted', 'A site on no list', [{ value: 'either', words: rules.unlistedAfter ? 'Free minutes first' : 'The child says' }, { value: 'just-play', words: 'Is fun' }, { value: 'ask', words: 'Ask first' }], rules.unlisted)}
         ${!(rules.unlistedAfter && rules.unlisted === 'either') && html`<p class="soft">${unlistedWords(rules)}</p>`}
         ${holidays(rules)}
