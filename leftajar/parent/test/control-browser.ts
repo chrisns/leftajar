@@ -60,7 +60,8 @@ const card = (page: Page, child: string) => page.getByRole('region', { name: chi
 const changed = (page: Page) => page.getByRole('region', { name: 'Changed today' });
 const sheet = (page: Page) => page.locator('dialog.sheet');
 const said = (home: Pretend, name: string): Record<string, unknown>[] => home.said.filter((s) => s.name === name).map((s) => s.input);
-const gone = (page: Page): Promise<void> => sheet(page).waitFor({ state: 'hidden' });
+/** Shut, and wiped. The wiping comes a moment after the shutting, and until then its words can still be found. */
+const gone = (page: Page): Promise<unknown> => page.waitForFunction(() => { const it = document.querySelector<HTMLDialogElement>('dialog.sheet'); return !it?.open && !it?.textContent; });
 /** The page's own minute, without waiting for one. */
 const aMinuteLater = (page: Page): Promise<unknown> => page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }).then(() => page.waitForTimeout(400));
 const loaded = (page: Page): Promise<unknown> => page.waitForFunction(() => {
@@ -534,8 +535,7 @@ await check('too late for today: the button names both days, and a lost correcti
   await gone(page);
   assert.equal(home.kids['juniper']!.answers.length, 1);
   assert.deepEqual(home.kids['juniper']!.corrections.map((c) => [c.day, c.minutes]), [['2026-12-23', tomorrow]]);
-  // Not the whole page: a sheet that has shut keeps its last words, hidden, and may hold this line too.
-  await page.getByRole('region', { name: 'Juniper', exact: true }).getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
+  await page.getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
 });
 await check('say the marked part was school: free minutes top up, and the guess sits under the pictures', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
