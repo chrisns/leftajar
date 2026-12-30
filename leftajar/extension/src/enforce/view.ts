@@ -6,7 +6,7 @@ import { asksToShow } from './my-time.ts';
 import type { View } from './messages.ts';
 import type { State } from './state.ts';
 import { coverFor, mayBeHomework } from './cover-words.ts';
-import { answered, asked, lapsedWords, leftOf } from './words.ts';
+import { answered, asked, lapsedWords, leftOf, newsNow } from './words.ts';
 
 /** What our own page shows. It works this out alone, from what is saved, when our worker does not answer. */
 export function viewOf(state: State, now: number, decide: Decide, url: string | null): View {
@@ -27,6 +27,6 @@ export function viewOf(state: State, now: number, decide: Decide, url: string | 
     still: judge.rules?.unlistedAfter !== undefined, code: judge.codes,
     asks: asksToShow(data, now, zone)
       .map(({ ask, unsent, answer, lapsed }) => ({ text: asked(ask), answer: lapsed ? lapsedWords(!unsent) : answer && answered(answer) })),
-    news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => n.text), trouble: data.trouble,
+    news: data.news.filter((n) => !n.id.startsWith('ask-')).slice(-5).map((n) => newsNow(n, data, at, zone)), trouble: data.trouble,
   };
 }

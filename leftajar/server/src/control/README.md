@@ -31,6 +31,7 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 - What becomes of sites on no list (`unlistedAfter`) cannot be set or changed while a laptop of the child's is too old to know it. The refusal names the laptop.
 - A minute dated in the future is kept at the time it came. A laptop's clock may be wrong and its picture is not.
 - A press, answer or yes is refused while no rules are in force: it would do nothing.
+- Rules with a limit that came after a laptop's version are held back from it, and its parents are told that it must update first. It keeps the last ones it knows. `newLimits` in the contract is the list.
 - Rules must use the household's time zone.
 - A yes to a site must open the page asked for. A yes to a time must give minutes.
 - "Always" makes new rules for today, and also for tomorrow if some are waiting.

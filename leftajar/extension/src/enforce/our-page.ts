@@ -1,5 +1,7 @@
+import { childlineSite, helpWords, usualHelpLine } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
 import { look } from '@leftajar/rules';
+import { readSaved } from '../state.ts';
 import type { FromOurs, Reply, View } from './messages.ts';
 import { apply, compile } from './network.ts';
 import { notOpen } from './network-name.ts';
@@ -48,6 +50,15 @@ function p(text: string, name: 'p' | 'h1' | 'h2' | 'li' = 'p', className = ''): 
   return made;
 }
 
+/** The home's help line, from the extension's own settings. If those cannot be read, nobody is named. */
+async function help(): Promise<HTMLElement | null> {
+  const line = await readSaved().then((saved) => saved.helpLine, () => null);
+  if (line !== usualHelpLine) { const words = helpWords(line); return words === null ? null : p(words); }
+  const made = p('Childline is always open, and nothing here records it: 0800 1111 or ');
+  made.append(Object.assign(document.createElement('a'), { href: childlineSite, textContent: 'childline.org.uk' }));
+  return made;
+}
+
 async function show(): Promise<void> {
   if (gone) return;
   const { view: v, alone, mayGo } = await view();
@@ -65,11 +76,6 @@ async function show(): Promise<void> {
   why.placeholder = 'Say why, if you like';
   why.setAttribute('aria-label', 'Say why, if you like');
   why.maxLength = 300;
-  const childline = p('Childline is always open, and nothing here records it: 0800 1111 or ');
-  const link = document.createElement('a');
-  link.href = 'https://www.childline.org.uk/';
-  link.textContent = 'childline.org.uk';
-  childline.append(link);
   const parts: (HTMLElement | null | false)[] = [
     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
     p(title, 'h1'),
@@ -83,7 +89,7 @@ async function show(): Promise<void> {
     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
     alone ? p('Leftajar is not answering, so nothing new can open. Homework sites still work. It is not your fault. Please tell a grown-up. If the laptop is nearly full, make room before turning it off.', 'p', 'soft') : null,
-    childline,
+    await help(),
     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
   ];
   main.replaceChildren(...parts.filter((x) => x instanceof HTMLElement));

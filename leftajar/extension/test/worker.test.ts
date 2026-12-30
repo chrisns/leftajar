@@ -1127,7 +1127,7 @@ it('opens the setup page once when installed, even with no window', async () => 
   l.boot();
   l.chrome.events.onInstalled.emit({ reason: 'update' });
   await l.worker.settled();
-  expect(l.chrome.tabs).toHaveLength(1);
+  expect(l.chrome.tabs).toEqual([]); // Chrome closed it, and an update is not an installation
 });
 
 // ---------- When the alarms stop ----------

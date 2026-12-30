@@ -1,4 +1,4 @@
-import { createClient, fetchPicture, localDate, type Call, type DayView, type Minute } from '@leftajar/contract';
+import { createClient, fetchPicture, helpWords, localDate, noHelpLine, type Call, type DayView, type Minute } from '@leftajar/contract';
 import { startChildPage } from '@leftajar/parent';
 import { connection } from './address.ts';
 import type { TellMessage, TellReply } from './messages.ts';
@@ -38,11 +38,11 @@ async function start(): Promise<void> {
     }) }));
     // Missed minutes count here too, or this would look like one unbroken run.
     const gaps = unsent.filter((g) => Date.parse(g.to) > Date.parse(oldest.at) && localDate(g.from, timeZone) === shown).map(({ from, to, reason }) => ({ from, to, reason }));
-    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }], callRules: saved.callRules, ...(saved.copyMessages !== null && { copyMessages: saved.copyMessages }) };
+    return { childName, localDate: shown, today, days, timeZone, keptDays, laptops: [{ deviceId, name: 'This laptop', minutes, gaps }], callRules: saved.callRules, ...(saved.copyMessages !== null && { copyMessages: saved.copyMessages }), helpLine: saved.helpLine ?? noHelpLine };
   }
 
   startChildPage({
-    root: document.getElementById('app')!, call, whenAway, controls: myControls(deviceId),
+    root: document.getElementById('app')!, helpLine: saved.helpLine, call, whenAway, controls: myControls(deviceId),
     tell: async () => {
       const message: TellMessage = { kind: 'tell' };
       const reply = await within(chrome.runtime.sendMessage<TellMessage, TellReply | undefined>(message), 25_000);
@@ -56,6 +56,7 @@ async function start(): Promise<void> {
   });
 }
 
-start().catch((error: unknown) => {
-  document.body.textContent = 'This page did not work. Please tell a grown-up. It is not your fault. You can call Childline on 0800 1111, or go to childline.org.uk. (' + String(error) + ')';
+start().catch(async (error: unknown) => {
+  const help = await readSaved().then((saved) => helpWords(saved.helpLine), () => null);
+  document.body.textContent = `This page did not work. Please tell a grown-up. It is not your fault. ${help ? help + ' ' : ''}(${String(error)})`;
 });

@@ -142,3 +142,29 @@ So the mend needs the update server, and while a damaged laptop cannot reach it,
 
 - The same code typed twice, a restart after a code, another time zone, and a game that works with no internet. The one tried, 2048, does not load.
 - Copying comments from a real Google document. It is off for every child.
+
+# Leftajar 0.2.3 on a real Chromebook, 30 December 2026
+
+**The faults that 0.2.3 mends are mended.** The same Chromebook, child and parent, with the server in Home Assistant. Times are UK. Three small faults were found, listed below.
+
+| Check | Result | Seen |
+|---|---|---|
+| Self-update from 0.2.2 | Pass | It waited while a document with typed words was open, as it should. It was in within two minutes of closing that |
+| A code after "Stop fun" | Pass | A code used at 08:22, fun stopped at 08:45, the next code used at 08:52: open until 09:52 |
+| "Stop fun in 5 min", then a code | Pass | Used at 08:54, before the stop at 08:58: open until 09:58, and the game stayed open past 08:58 |
+| A wrong code, and the same code twice | Pass | Each was refused in its own words. The digits did not stay on the screen |
+| Printing, in the print window only | Pass | Our time strip is not on the paper. A page that is shut prints its cover and nothing under it |
+| `"helpLine": "none"` | Pass | No page of the child's named anybody |
+| Old news on the child's page | Pass | "For today", and "has stopped fun until 09:15" |
+| Google Meet not allowed | Pass | Our own page stood in its place, and said when calls are open |
+
+Found, to be mended in 0.2.4:
+
+- Our "not open" page could be drawn again just as the child clicked the code box, and the first digit was lost.
+- The child's own list still gave the old end for a code that a parent had stopped. The parents' page, and the time itself, were right.
+- A code used after "Stop fun in 5 min" overrides it, but the laptop can still say "will stop fun at 08:58" next to it.
+
+## Not run
+
+- Our own pages opening again after an update. The version before 0.2.3 does not note them, so only the next update can show it.
+- A restart, a PIN, the lid, a real call, a second parent, and paper out of a printer.

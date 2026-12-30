@@ -1,5 +1,5 @@
 import {
-  builtInSites, closest, mayPicture, planFor, pot, readAddress, within,
+  builtInSites, closest, mayPicture, planFor, pot, readAddress, within, withCodesCut,
   type Button, type Claim, type Order, type Pot, type Question, type RulesDraft, type SiteKind, type SiteRule, type Used, type WhyShut,
 } from '@leftajar/contract';
 import { dayAt, endOfDay, iso, momentsIn, ms, playClock } from './moments.ts';
@@ -28,7 +28,7 @@ export function openCase({ rules, url, orders }: Known) {
   const { timeZone } = rules;
   /** A call, a bank and the like count for nothing, so no minutes run out there and nothing may warn that they will. See usesOf(). */
   const counted = mayPicture(url, []);
-  const each = [...new Map(orders.map((o) => [o.id, o])).values()].sort((a, b) => ms(a.at) - ms(b.at));
+  const each = withCodesCut([...new Map(orders.map((o) => [o.id, o])).values()]).sort((a, b) => ms(a.at) - ms(b.at));
   const usual = closest<SiteRule>([...builtInSites, ...rules.sites], url);
   const usualKind = usual?.kind ?? rules.unlisted;
   // data: and the like can be neither pictured nor counted, so a game in one would be free. The source of a page runs nothing, and a
@@ -53,9 +53,8 @@ export function openCase({ rules, url, orders }: Known) {
     const plan = planFor(rules, dayAt(at, timeZone));
     const clock = playClock(at, timeZone);
     const now = iso(at);
-    // A parent read it out for this very moment, so it goes over the hours, the end of the day and a stop from before. Not over one from after it.
-    const stops = each.flatMap(({ what }) => (what.kind === 'stop-fun' && ofToday(what, at) && within(what, now) ? [ms(what.from)] : []));
-    if (each.some(({ what }) => what.kind === 'code' && within(what, now) && stops.every((from) => from <= ms(what.from)))) return 'open';
+    // A parent read it out for this very moment, so it goes over the hours, the end of the day and a stop pressed before. One pressed after it has cut it short.
+    if (each.some(({ what }) => what.kind === 'code' && within(what, now))) return 'open';
     // The newest one that has begun, even if it is over: it took the place of those before it.
     const until = each.map((o) => o.what).findLast((w) => w.kind === 'fun-until' && ofToday(w, at));
     const longer = until?.kind === 'fun-until' && within(until, now);
@@ -66,7 +65,7 @@ export function openCase({ rules, url, orders }: Known) {
     const laptop = nonsense || ((laptopOpens === null || laptopOpens <= clock) && (laptopCloses === null || clock < laptopCloses || longer));
     // Homework is never more shut than fun.
     if (!laptop) return 'laptop-closed';
-    if (stops.length > 0) return 'stopped';
+    if (each.some(({ what }) => what.kind === 'stop-fun' && ofToday(what, at) && within(what, now))) return 'stopped';
     return plan.funOpens <= clock && (clock < plan.funCloses || longer) ? 'open' : 'fun-closed';
   }
 

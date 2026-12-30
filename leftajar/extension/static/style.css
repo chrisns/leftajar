@@ -8,7 +8,6 @@ h2 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
 p { margin: .3rem 0; }
 a { color: var(--leaf); }
 .soft { color: var(--soft); }
-.help { max-width: 60rem; margin: 0 auto; padding: .8rem 1rem 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; margin: .8rem 0; }
 .card h2 { margin-top: 0; }
 .card ul { margin: .3rem 0; padding-left: 1.2rem; }

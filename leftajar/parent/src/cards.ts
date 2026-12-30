@@ -1,4 +1,4 @@
-import { clockAt, costOf, playDay, readable, rulesFor, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
+import { clockAt, costOf, playDay, readable, rulesFor, withCodesCut, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
 import { funNow, heldBy, ofKind, type Fun, type Held } from './fun.ts';
 import { html, type Html } from './html.ts';
 import { waitingRules, type ShownChild } from './host.ts';
@@ -44,7 +44,7 @@ export function drawTime(child: ShownChild, at: string, timeZone: string, sender
     ${unlisted > 0 && html`<p>${minutesOf(unlisted)} of today's fun went on sites on no list. The day below shows which. Was it homework? Give it back there.</p>`}
     ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
-    ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. It keeps the old ones.</p>`)}
+    ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. ${l.rulesVersion > 0 ? 'It keeps the old ones.' : 'It has none, so it counts and shuts nothing.'}</p>`)}
     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
     ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
     <div class="buttons">${giveButton(childId, name, control, at, sender)}
@@ -70,8 +70,13 @@ const rulesComing = (control: ChildControl): Html | false => { const waiting = w
 export const nameOf = (child: ShownChild, deviceId: string): string => child.laptops.find((l) => l.deviceId === deviceId)?.name ?? 'A laptop';
 
 /** What has been pressed, and whether each laptop has heard. Nothing is called done before the laptop says so. */
+/** A code that was stopped says when it ended, and what it gave until then. */
+function shownOrders(child: ShownChild) {
+  const cut = new Map(withCodesCut(readable(child.control.orders.map((o) => o.order))).map((o) => [o.id, o]));
+  return child.control.orders.flatMap(({ order: { id }, laptops }) => { const order = cut.get(id); return order ? [{ child, order, laptops }] : []; });
+}
 export function drawOrders(children: readonly ShownChild[], at: string, timeZone: string, senders: ReadonlyMap<string, Sender>): Html | false {
-  const rows = children.flatMap((child) => child.control.orders.flatMap(({ order, laptops }) => (order.what === null || playDay(order.at, timeZone) !== child.control.day ? [] : [{ child, order, laptops }])))
+  const rows = children.flatMap((child) => shownOrders(child).filter(({ order }) => playDay(order.at, timeZone) === child.control.day))
     .sort((a, b) => Date.parse(b.order.at) - Date.parse(a.order.at));
   // One taken back still counts on a laptop that has not heard of it.
   const gone = children.flatMap((child) => (child.control.takenBack ?? []).flatMap(({ order, by, waiting }) => (order.what === null ? [] : [{ child, order, by, waiting }])));

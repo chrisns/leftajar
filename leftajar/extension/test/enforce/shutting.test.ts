@@ -578,3 +578,15 @@ test('with no limits nobody can be told, so messages stay uncopied', async () =>
   await laptop.pass(120);
   expect(await laptop.enforcer.toldOfMessages()).toBe(false);
 });
+test('the help line of the home is on every cover and on the one a page keeps, and with none there is nothing', async () => {
+  for (const words of ['Ring Auntie Sam', null]) {
+    const laptop = new Laptop({ rules: [juniper], used: leaving(1) });
+    laptop.helpLine = async () => words;
+    const tab = laptop.chrome.open(cloudgame);
+    await laptop.boot();
+    expect(told(tab)?.stop?.cover.help).toBe(words ?? undefined);
+    await laptop.pass(61);
+    expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
+    expect(told(tab)?.cover?.help).toBe(words ?? undefined);
+  }
+});

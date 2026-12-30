@@ -41,6 +41,8 @@ const Saved = z.object({
   callRules: CallRules.nullable().catch(null),
   /** May the comments shown in Google documents be copied? As last heard. null, from a server that does not say, is no. */
   copyMessages: z.boolean().nullable().catch(null),
+  /** The home's help line: help-line.ts in contract/. null until home has been heard from, and then our pages name nobody. */
+  helpLine: z.string().nullable().catch(null),
   /** Calls not told of yet, or still going. Which service and when, and nothing else. */
   calls: z.array(z.object({ call: CallSeen, deviceId: Id, sent: z.boolean() })).catch([]),
   /** "Something on a call upset me", until home has it. */
@@ -141,6 +143,8 @@ export type Session = {
   /** When Chrome last called us for anything, and the times it did not for so long that the laptop was asleep. */
   sign: number;
   slept: Span[];
+  /** Our own pages were noted while an update waits. See own-pages.ts. */
+  pagesNoted: boolean;
   /** The timer was found missing or stuck, so missed time was our fault and not sleep. */
   timerLost: boolean;
   /** The last try to reach home worked. Until it does, a jump in the time may be the clock and not sleep. */

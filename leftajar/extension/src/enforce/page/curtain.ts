@@ -73,7 +73,7 @@ export class Curtain {
       area.setAttribute('aria-label', 'What you typed');
       card.append(el('p', 'Your words are safe while this page stays open. To keep them, copy them into a document:', 'margin:1rem 0 .3rem'), area);
     }
-    card.append(el('p', 'Childline is always open: 0800 1111 or childline.org.uk', 'margin:1.2rem 0 0'));
+    if (cover.help) card.append(el('p', cover.help, 'margin:1.2rem 0 0'));
     root.append(card);
     this.#raise();
   }

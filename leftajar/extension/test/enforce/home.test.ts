@@ -1,8 +1,8 @@
-import { ApiError } from '@leftajar/contract';
+import { ApiError, type Order } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { expect, onTestFinished, test, vi } from 'vitest';
 import { draftOf, openHome } from './home.ts';
-import { freshNews, news } from '../../src/enforce/words.ts';
+import { freshNews, news, newsNow } from '../../src/enforce/words.ts';
 import { hamsters, homework, Laptop, cloudgame, said, told } from './laptop.ts';
 
 const juniper = draftOf(exampleRules.juniper);
@@ -529,4 +529,16 @@ test('a line for today that waited overnight is not said', () => {
   const at = Date.parse('2026-12-08T20:00:00Z');
   const data = { news: [{ id: 'gave-1', at, text: 'Alex gave you 20 minutes back, for today.', said: false }], orders: [], given: [], asks: [], rules: [] };
   expect([freshNews(data, at + 60_000, 'Europe/London').length, freshNews(data, at + 20 * 3_600_000, 'Europe/London').length]).toEqual([1, 0]);
+});
+
+test("our own page puts old news right once its time has come, and leaves the rest as it was said", () => {
+  const sent = { by: 'Alex', at: '2026-12-07T16:55:00.000Z' };
+  const orders = [
+    { ...sent, id: 'stop', what: { kind: 'stop-fun', from: '2026-12-07T17:00:00.000Z', to: '2026-12-07T18:00:00.000Z' } },
+    { ...sent, id: 'back', what: { kind: 'correct', day: '2026-12-08', minutes: 7 } },
+  ] as unknown as Order[];
+  const now = (id: string, at: string): string => newsNow({ id, text: 'as it was' }, { orders, given: [] }, at, 'Europe/London');
+  expect([now('order-stop', '2026-12-07T16:56:00.000Z'), now('order-stop', '2026-12-07T17:01:00.000Z')]).toEqual(['Alex will stop fun at 17:00. Save before then.', 'Alex has stopped fun until 18:00.']);
+  expect([now('order-back', '2026-12-07T17:01:00.000Z'), now('order-back', '2026-12-08T08:00:00.000Z')]).toEqual(['Alex gave you 7 minutes back, for tomorrow. Sorry it was late.', 'Alex gave you 7 minutes back, for today. Sorry it was late.']);
+  expect(now('order-gone', '2026-12-08T08:00:00.000Z')).toBe('as it was');
 });

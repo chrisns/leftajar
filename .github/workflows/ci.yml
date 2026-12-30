@@ -45,6 +45,8 @@ jobs:
           - { name: "Real minutes", kind: real, share: 1/1 }
           # Not in known.ts: it needs Docker, and a release from a person's own computer should not.
           - { name: "Inside Home Assistant", kind: home-assistant, share: 1/1 }
+          # Six minutes, no longer than the real minutes above.
+          - { name: "Two evenings inside Home Assistant", kind: evenings, share: 1/1 }
     steps:
       # It takes seconds. Once it hung for 17 minutes and left the tests no time, so it is stopped at 3 and tried once more.
       - id: checkout
@@ -68,7 +70,9 @@ jobs:
         if: matrix.kind != 'install'
       - run: node home-assistant/test/live.ts
         if: matrix.kind == 'home-assistant'
-      - if: matrix.kind != 'home-assistant'
+      - run: node home-assistant/test/evenings.ts
+        if: matrix.kind == 'evenings'
+      - if: matrix.kind != 'home-assistant' && matrix.kind != 'evenings'
         run: node proof/scripts/all.ts --together --only ${{ matrix.kind }} --share ${{ matrix.share }} --at-once ${{ matrix.kind == 'real' && 10 || 6 }}
 
   # The one check to require. A job that was skipped or cancelled counts as failed.

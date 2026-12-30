@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setDefaultCACertificates } from 'node:tls';
@@ -65,6 +65,9 @@ try {
   passed('Home Assistant is up, with an administrator');
 
   const bearer = { authorization: 'Bearer ' + administrator };
+  const { version } = JSON.parse(readFileSync(import.meta.dirname + '/../../extension/package.json', 'utf8')) as { version: string };
+  assert.equal((await command<{ version: string }>(administrator, { type: 'manifest/get', integration: 'leftajar' })).version, version);
+  passed("it shows the extension's own version number, " + version);
   const flow = (body: object, id = ''): Promise<Step> => json<Step>(post('/api/config/config_entries/flow' + (id && '/' + id), body, bearer));
   const menu = await flow({ handler: 'leftajar' });
   assert.deepEqual(menu.menu_options, ['new', 'bring']);

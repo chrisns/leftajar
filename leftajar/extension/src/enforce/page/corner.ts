@@ -1,5 +1,5 @@
 import type { Act, Counts, Say, Strip } from '../messages.ts';
-import { box, button, buttonWords, el, ourNotes, statusLine, wordsOn } from './box.ts';
+import { box, button, buttonWords, el, notOnPaper, ourNotes, statusLine, wordsOn } from './box.ts';
 
 const noteMs = 12_000;
 const signsOfLife = ['pointermove', 'pointerdown', 'keydown', 'wheel'];
@@ -44,6 +44,7 @@ export class Corner {
     if (this.#said.has(id) || !text) return;
     this.#said.add(id);
     const { host, root } = box('leftajar-note', `inset:${1 + this.#notes.size * 5}rem auto auto 50%;transform:translateX(-50%);max-width:34rem;padding:.8rem 1.4rem;border-radius:.8rem;background:#1f2933;color:#fff;font-size:22px;pointer-events:none;box-shadow:0 2px 12px #0008`);
+    notOnPaper(root);
     const line = el('div', text);
     line.setAttribute('role', 'status');
     root.append(line);
@@ -69,6 +70,7 @@ export class Corner {
     if (!strip || !document.documentElement) return;
     const see = strip.buttons.length === 0 && !strip.claim;
     const { host, root } = box('leftajar-strip', 'inset:auto 1rem .4rem auto;padding:.3rem .5rem;border-radius:.8rem;background:#fbfaf7;font-size:16px;box-shadow:0 1px 8px #0006;max-width:26rem' + (see ? ';pointer-events:none' : ''));
+    notOnPaper(root);
     const status = statusLine();
     const [word, colour] = kinds[strip.counts];
     const line = see ? el('div') : el('button', '', 'all:unset;outline:revert;cursor:pointer');

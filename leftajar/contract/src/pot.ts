@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import type { Order } from './orders.ts';
+import { withCodesCut, type Order } from './orders.ts';
 import { standing, type Answer } from './claims.ts';
 import { playDay } from './times.ts';
 import { planFor, type RulesDraft } from './rules.ts';
@@ -70,7 +70,7 @@ export type Pot = { day: string; funSeconds: number; funLeft: number; trustSecon
 /** The one sum. The laptop, the server and both pages use it, so they cannot tell different stories. */
 export function pot(rules: RulesDraft, day: string, orders: readonly Order[], used: Used | null): Pot {
   if (used && !(used.funSeconds >= 0 && used.trustSeconds >= 0)) throw new Error('Time used must be zero or more'); // NaN would be endless time
-  const once = new Map(orders.map((o) => [o.id, o.what]));
+  const once = new Map(withCodesCut(orders).map((o) => [o.id, o.what]));
   const moved = [...once.values()].flatMap((what) => (what.kind === 'code' ? what.gives : what.kind === 'give' || what.kind === 'correct' ? [what] : []))
     .reduce((sum, { day: of, minutes }) => (of === day ? sum + minutes : sum), 0);
   const funSeconds = Math.max(0, planFor(rules, day).funMinutes + moved) * 60;

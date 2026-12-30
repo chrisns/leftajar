@@ -82,6 +82,11 @@ export function news(order: Order, now: string, timeZone: string, held: Held = {
     case 'correct': return what.minutes > 0 ? `${gaveBackWords(by, what.minutes, dayWords(what.day, now, timeZone))} Sorry it was late.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
   }
 }
+/** What was said before, for our own page. "For tomorrow" and "will stop" are put right once that time has come. The rest stands as it was said. */
+export function newsNow({ id, text }: { id: string; text: string }, data: Pick<Data, 'orders' | 'given'>, now: string, timeZone: string): string {
+  const order = allOrders(data).find((o) => 'order-' + o.id === id);
+  return order && (order.what.kind === 'correct' || order.what.kind === 'stop-fun') ? news(order, now, timeZone) : text;
+}
 /** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
 const overHomework: Record<Order['what']['kind'], boolean> = { give: true, code: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
 export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };

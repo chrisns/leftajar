@@ -378,7 +378,7 @@ The laptop **and your phone** must be on the home Wi-Fi. Join only a Chromebook.
 
 1. On your phone, at home, open `https://leftajar.example.com/leftajar` and save it as a bookmark. Always open it from there. Sign in, and choose **Join a laptop** under the pretend child. A code appears. It works once and only for a few minutes.
 2. On the laptop, choose the Leftajar sign. Read the page out loud, as you would with the real child. Then say: "Press the sign any time to see what we see."
-   With a real child, say this too: "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." The last part is a promise. Both parents must mean to keep it, so agree it first.
+   With a real child, say this too, unless you have changed the help line (see "The help line on the child's pages"): "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." The last part is a promise. Both parents must mean to keep it, so agree it first.
 3. Name the laptop, without a child's name in it. Type the code. Choose **We have read this. Join and start pictures**.
 
 You should see "This laptop has joined. It belongs to" and **the right name**, and the **!** goes from the sign.
@@ -470,7 +470,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 | Press | It does |
 |---|---|
 | The button for 15 minutes | Gives 15 more minutes of fun |
-| **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept |
+| **Stop fun** | Stops fun now, or in 5 or 10 minutes, for as long as you choose. The time left is kept, but not the rest of a one-time code |
 | **Open a site** | Opens one site that is shut |
 
 **To give fun time back,** look under a day's pictures, at **Time that counted**, and press **Give back** beside the stretch. You need give no reason. For less than all of it, press **Only part of it** under the pictures. What it cost comes back at once. A day from before you chose what becomes of sites on no list has the older button, **What was it?**, instead. If fun shuts before all of it could be used, the button says how much is for today and how much for the next day with fun.
@@ -636,7 +636,7 @@ Have the new account's password. Your phone must be on the home Wi-Fi and signed
 **Say, at 5:**
 
 - "Press the sign any time to see what we see."
-- "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." Only if both parents mean to keep it.
+- "If you ever want to talk to someone who is not us, click the sign, then the Childline button. Or ring 0800 1111 from any phone. We will not ask you about gaps." Only if both parents mean to keep it. Leave out the button if you have changed the help line.
 - "Lock the laptop when you leave it. Anyone who picks it up can see your pictures, and what they do goes in with yours."
 - "If a page shouts at you, says you have won, or asks for a password, shut the lid and come and find us. You are not in trouble."
 - "If Google asks for your birthday, do not fill it in. Leave the page there and get one of us."
@@ -779,7 +779,7 @@ On the plane, the child opens a page that is shut, or presses the Leftajar butto
 - **If a code is refused,** wait for the next one. Keep your phone's time on automatic: if you set it by hand, 1Password shows the wrong codes. The laptop may be up to 10 minutes slow or 2 minutes fast. The refusal says what time the laptop thinks it is at home. If that is wrong, codes will not work until it has been home again.
 - **After two wrong codes** the laptop makes the child wait: 1 minute at first, and up to 15.
 - **The time zone does not matter to the codes.** Limits go by the time at home, wherever you are. In New York, a bedtime of 19:00 comes at 14:00.
-- **Stop fun ends a code that is running,** if you press it after the code was used and the laptop can hear from home. A stop from before the code goes on again when the code ends.
+- **Stop fun ends a code that is running,** if you press it after the code was used and the laptop can hear from home. The rest of that code is lost, even if you stopped fun for only a while. A stop you pressed before the code goes on again when the code ends. If the two come within a few minutes of each other, the laptop's clock may put them in the wrong order. Then press **Stop fun** again, or read out the next code.
 - **If the key gets out,** press **Make a new secret** at home. The old one stops when the laptop hears.
 - If the laptop was shut off with "This laptop is not set up yet", or Leftajar is not answering, no code helps.
 
@@ -869,6 +869,28 @@ leftajar delete-locked <id> "<who>" "<reference>" 2026-12-08   # only once the p
 ```
 
 The `childId` is in the household: **Settings > Devices & services > Leftajar > Reconfigure**. `server/README.md` says what each one does and does not do.
+
+## The help line on the child's pages
+
+Unless you say otherwise, the child's pages name Childline, with its number: beside their pictures, and on what they see when a page or a call is shut. You choose what they say instead. It is one setting for the whole home, and it needs 0.2.3 or later on the server.
+
+Open **Settings > Devices & services > Leftajar > Reconfigure**. In **The household (JSON)**, add a line beside `"keptDays"`:
+
+```json
+"helpLine": "none",
+```
+
+| `helpLine` | The child's pages show |
+|---|---|
+| Left out, or `"childline"` | Childline, its number and a link |
+| `"none"` | Nobody |
+| Any other words, such as `"Ring Auntie Sam"` | Those words, up to 300 letters |
+
+Saving it restarts the server, and the laptops change within a minute or two. A laptop on 0.2.2 or older goes on naming Childline until it has its update.
+
+**It changes only what those pages say.** Childline and the other help sites still open when fun is shut, and are still never pictured. **Something on a call upset me** still tells you. With `"none"`, no page of the child's says that help sites always open, so tell them yourself.
+
+**A server from before 0.2.3 will not start with `helpLine` in the household.** Take it out first if you ever bring one back.
 
 ## Messages in Google documents
 
@@ -1018,6 +1040,14 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - A closed site was also shut when seen through an archive. A translated Childline page was left alone.
 - Fun time given back from the parents' page arrived.
 
+**Seen working on the same Chromebook** (version 0.2.3, the same morning):
+
+- It updated itself from 0.2.2, once a document with typed words in it was closed.
+- A code used after **Stop fun** gave its hour and no more. A code used after **Stop fun in 5 min** kept fun open.
+- A wrong code, and the same code twice, were refused.
+- The print window showed no strip of ours, and only the cover of a page that is shut.
+- With `"helpLine": "none"`, the child's pages named nobody.
+
 **Seen working in Home Assistant** (2026.12.4 in Docker, by a test that GitHub runs too): joining, pictures, updates, every control and action, an automation giving time, and a child's login and another administrator being refused the pictures and the controls.
 
 **Unproven on a real Chromebook:**
@@ -1035,7 +1065,7 @@ Leftajar is not theft protection. It cannot find, lock or wipe a laptop, and a t
 - The licensing steps and the **Override**.
 - Pictures of real, signed-in Google pages, and of games streamed as video. Chrome's code gives no reason why not. 
 - What a controller or a real streamed game does when fun ends.
-- Printing.
+- Paper out of a printer. Only the print window was looked at.
 - A closed site seen through a translator.
 - Messages in Google documents: not in a real signed-in document either.
 - The other controls in Home Assistant, such as the call switches, with a real Chromebook listening.

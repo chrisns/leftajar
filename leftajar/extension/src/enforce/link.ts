@@ -1,4 +1,4 @@
-import { ApiError, playDay, whatIsWrongWith, type Call, type Order, type Output } from '@leftajar/contract';
+import { ApiError, limitsKnown, playDay, whatIsWrongWith, withCodesCut, type Call, type Order, type Output } from '@leftajar/contract';
 import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
 import { plain } from './small.ts';
 import type { Data, State } from './state.ts';
@@ -135,7 +135,7 @@ export async function sendAsks(tools: Tools, given?: Line): Promise<string | nul
 
 async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: string | null = null): Promise<void> {
   const said = await tools.change(({ data, broken }) => ({
-    waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200), codes: data.codes?.version ?? 0,
+    waitSeconds, rulesVersion: broken ? 0 : Math.max(0, ...data.rules.map((r) => r.version)), rulesRefused: data.rulesRefused, done: data.toAnswer.slice(0, 200), codes: data.codes?.version ?? 0, knows: limitsKnown(),
   }));
   // Those home had before we asked are in its answer, or a parent has taken them back.
   const toldHome = await tools.change((s) => s.data.given.filter((g) => g.sent).map((g) => g.order.id));
@@ -207,7 +207,7 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
   }
   // A promise must not disappear without a word. The laptop is not told who took it back.
   const sent = new Set(orders.map((o) => o.id));
-  for (const { id, what } of data.orders) {
+  for (const { id, what } of withCodesCut(data.orders)) {
     const lost = what.kind === 'give' ? [what] : what.kind === 'code' ? what.gives : [];
     const today = lost.find((g) => g.day === playDay(at, zone));
     if (today && !sent.has(id)) addNews(data, 'back-' + id, Date.parse(at), `${today.minutes} minutes of fun you were given have been taken back. Go and ask why.`);
@@ -221,7 +221,7 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
 
 async function fetchRules(tools: Tools, line: Line, version: number): Promise<void> {
   let wrong: string | null = null;
-  const reply = await line.call('myRules', {}, AbortSignal.timeout(20_000)).catch((error: unknown) => {
+  const reply = await line.call('myRules', { knows: limitsKnown() }, AbortSignal.timeout(20_000)).catch((error: unknown) => {
     if (error instanceof ApiError || error instanceof TypeError || (error instanceof Error && /abort|timeout/i.test(error.name))) throw error;
     wrong = 'This laptop could not read them';
     return null;
