@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "live": "node test/live.ts",
+    "evenings": "node test/evenings.ts",
     "try": "node scripts/try.ts",
     "home": "node scripts/home.ts"
   },
