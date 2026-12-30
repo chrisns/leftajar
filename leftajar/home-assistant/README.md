@@ -72,12 +72,14 @@ Leftajar checks these for itself:
 - **Addresses, titles, searches and messages are in no entity.** No picture is in history, the logbook or a backup.
 - **What a child said upset them** is not told in so many words unless you choose it, under **Configure**. Every login would see it.
 - **Voice assistants** are given none of it, unless you turn one on yourself.
+- **The newest picture cannot be saved** by `image.snapshot`, not even by an automation. The copy would never be deleted.
 - **Locked away** or past its days means gone from media at once, even from a link made before.
 
 What it cannot stop:
 
 - **An administrator** can make any login a parent's, read the picture key in `.storage`, or install something that reads everything. Never make a child one.
-- **An automation speaks for a parent.** If a child can start it, the child can use what it does.
+- **An automation speaks for a parent.** If a child can set it off, with a helper or a light switch, the child can use what it does. Running it by hand does not count: only a parent's login can give time that way.
+- **Any login can turn an automation off**, a child's too. Do not leave a limit to an automation: set it in Leftajar.
 - **Newest picture** shows one child's screen to a brother or sister with a login. To stop that, turn the entity off in its own settings, and use the picture card above instead.
 - **A link to a picture** from the media browser works for up to a day for whoever holds it.
 - **A backup** holds the picture key, but no picture.

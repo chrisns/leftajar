@@ -9,6 +9,7 @@ from homeassistant.components.image import ImageEntity
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.http import current_request
 from homeassistant.util import dt as dt_util
 
 from .coordinator import LeftajarCoordinator, LeftajarEntry
@@ -35,7 +36,10 @@ class NewestPicture(LaptopEntity, ImageEntity):
 
     async def async_image(self) -> bytes | None:
         """Asked for each time and never held here, so one that is deleted or locked away is gone at once."""
-        if self._picture_id is None:
+        # Only to be looked at. Any login may ask for image.snapshot, and what that saves is never deleted, goes in the
+        # backup, and in /config/www opens for anybody with no login at all.
+        request = current_request.get()
+        if self._picture_id is None or request is None or not request.path.startswith("/api/image_proxy"):
             return None
         try:
             return (await self.coordinator.inside.picture(self._picture_id, "full", NOBODY))[0]

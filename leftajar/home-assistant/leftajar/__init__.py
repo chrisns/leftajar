@@ -27,6 +27,7 @@ from .coordinator import LeftajarCoordinator, LeftajarEntry, Running
 from .doors import open_doors, read_calls
 from .folder import problem_with
 from .inside import Inside
+from .parents import watch_for_runs_by_hand
 from .program import CannotStart, Program, find_node
 from .secrets import store
 
@@ -44,6 +45,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         _LOGGER.error("%s", error)
         return False
     add_actions(hass)
+    watch_for_runs_by_hand(hass)
     return True
 
 
