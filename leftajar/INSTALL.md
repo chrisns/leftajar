@@ -886,6 +886,24 @@ To turn it off, change `true` to `false`. The copied comments are then deleted w
 
 **A server from before 0.2.2 will not start with `copyMessages` in the household.** If you ever bring one back, such as from a backup, take the word out of every child's line first. It will not open the newer database either: see "A new version of the server".
 
+### Words in pictures as well
+
+**Off for every child, and not yet tried on a real laptop.** When it is on, your Home Assistant machine reads the words in the child's pictures, so that a search finds them too. The reading is done by a small program beside the server. No picture and no word leaves that machine for it, and the words are locked with the same key as the pictures.
+
+1. Tell the child first, as above.
+2. Check that their laptop is on a version **after 0.2.2**. An older one cannot tell the child, so nothing is read.
+3. Turn messages on as above, and add `"readPictures": true` after `"copyMessages": true`. It does not work without messages, and the server will not start with it alone:
+   ```json
+   { "childId": "child-1", "name": "Juniper", "updates": "child-1", "copyMessages": true, "readPictures": true }
+   ```
+4. Saving it restarts the server. The laptop says once, over a page the child has in front of them, that a computer at home now reads the words in their pictures. **No picture from before that moment is read.**
+
+It reads English, one picture at a time, the newest first. It misses words and gets some wrong, mostly small or pale ones, so finding nothing does not mean that nothing was there. A search says how many pictures were not read.
+
+To turn it off, change `true` to `false`. The words are deleted when the server starts again. The pictures stay for their usual days.
+
+**A server from before this will not start with `readPictures` in the household.** Take it out first if you ever bring one back.
+
 ## Backing out
 
 Stop at whichever is enough.

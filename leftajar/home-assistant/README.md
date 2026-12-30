@@ -18,6 +18,8 @@ It is a custom integration, not an add-on, so it works in every kind of Home Ass
 | **Newest picture** | An image of each laptop's screen, a minute or so old. **Every login can see it** |
 | Media | Every picture, by child, day and hour. For parents only |
 
+A third program reads the words in pictures. It starts only when a child has that turned on: `INSTALL.md`, "Words in pictures as well". Whose work it is built from is in `NOTICES.md`.
+
 The parents' page is still there, at `/leftajar`, with its own passphrase. Only that page has: the first limits, sites, answers to questions, **Keep this**, **Lock this away**, call hours and joining a laptop.
 
 ## Before you start

@@ -10,7 +10,7 @@ Copies the messages shown in a Google document, lists them for a parent, and sea
 |---|---|---|
 | `@leftajar/find` | The family server | `findInDay` for the day's list, `searchWords` for a search |
 | `.../copy` | The extension's worker | `copyWords` for one picture, `inMessages` to split what is sent |
-| `.../ocr` | The family server | `tooBigToRead` and `wordsFromTsv`, for a reader of pictures. **No reader is built in yet**, so the page says no computer reads the pictures |
+| `.../ocr` | The family server and its reader | `tooBigToRead` and `wordsFromTsv`, for a reader of pictures. The reader itself is `server/src/reader-main.ts`, off until `readPictures` is `true` beside a child |
 
 ```sh
 npx vitest run find

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setDefaultCACertificates } from 'node:tls';
@@ -386,6 +386,49 @@ try {
   assert.equal((await fetch(`${origin}/api/picture/${id2}/full`, { headers: { cookie } })).status, 200);
   assert.equal(inside('pgrep -f "[s]erver/family.mjs" | wc -l'), '1');
   passed('and after Home Assistant restarts');
+
+  // Reading the words in pictures: off, so no reader runs. Then on for one child, as INSTALL.md says.
+  assert.equal(inside('pgrep -f "[s]erver/reader.mjs" | wc -l'), '0');
+  const change = async (edit: (household: { children: { childId: string; copyMessages?: boolean; readPictures?: boolean }[] }) => void): Promise<void> => {
+    const shown = await json<Step & { data_schema: { name: string; description?: { suggested_value?: string } }[] }>(post('/api/config/config_entries/flow', { handler: 'leftajar', entry_id: made.result!.entry_id }, bearer));
+    const now = Object.fromEntries(shown.data_schema.flatMap((field) => (field.description?.suggested_value === undefined ? [] : [[field.name, field.description.suggested_value]])));
+    const household = JSON.parse(now['household']!) as Parameters<typeof edit>[0];
+    edit(household);
+    assert.equal((await flow({ ...now, address: origin, household: JSON.stringify(household) }, shown.flow_id)).reason, 'reconfigure_successful');
+    await running();
+  };
+  await change((household) => { Object.assign(household.children.find((c) => c.childId === child!.childId)!, { copyMessages: true, readPictures: true }); });
+  const turnedOn = createClient({ origin, token, fetch });
+  const beat = await turnedOn('heartbeat', { sentAt: new Date().toISOString(), version: '0.2.3', waiting: 0, picturesFailing: false });
+  assert.deepEqual([beat.copyMessages, beat.readPictures], [true, true]);
+  const toldOfReading = new Date(Date.now() - 120_000).toISOString();
+  const worded = minute([1000]);
+  const wordedId = randomUUID();
+  worded.windows[0]!.pictured && Object.assign(worded.windows[0]!.picture, { id: wordedId, full: readFileSync(import.meta.dirname + '/../../server/test/stored/words.jpg').toString('base64') });
+  // Not the page that was locked away above, or this one is locked away with it.
+  worded.windows[0]!.pictured && (worded.windows[0]!.page.url = 'https://castles.example/');
+  const began = Date.now();
+  await turnedOn('sendMinute', worded);
+  const search = async (words: string) => { const { found } = await parentNow('search', { childId: child!.childId, words }); return found; };
+  const parentNow = createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
+  await until('the words in the picture', async () => {
+    // As a laptop does, each time: Home Assistant starts the servers twice after a change, and the second has not been told.
+    await turnedOn('checkIn', { waitSeconds: 0, rulesVersion: 0, rulesRefused: null, done: [], toldOfReading });
+    return (await search('moat')).length === 1;
+  }, 90);
+  assert.equal((await search('moat'))[0]!.pictureId, wordedId);
+  console.log(`      read ${Math.round((Date.now() - began) / 1000)} s after it was sent`);
+  // It has nothing it could give away, even to somebody who got inside it.
+  assert.equal(inside('tr "\\0" "\\n" < /proc/$(pgrep -f "[s]erver/reader.mjs" | head -1)/environ | grep -cE "LEFTAJAR_(PICTURE_KEY|INSIDE_TOKEN|DATA_DIR|HOUSEHOLD)" || true'), '0');
+  assert.match(inside('tr "\\0" " " < /proc/$(pgrep -f "[s]erver/reader.mjs" | head -1)/cmdline'), /--permission/);
+  assert.equal(spawnSync('docker', ['logs', name], { encoding: 'utf8' }).stderr.includes('moat'), false);
+  inside('kill -9 $(pgrep -f "[s]erver/reader.mjs")');
+  await until('a new reader', async () => inside('pgrep -f "[s]erver/reader.mjs" || true') !== '', 30);
+  assert.ok((await fetch(origin + '/leftajar')).ok);
+  await change((household) => { for (const c of household.children) delete c.readPictures; });
+  assert.equal(inside('pgrep -f "[s]erver/reader.mjs" | wc -l'), '0');
+  assert.deepEqual(await search('moat'), []);
+  passed('words in a picture are read by a program of its own, only while it is on, and are gone when it is off');
 
   // Taken away, then added again.
   assert.ok((await fetch(origin + '/api/config/config_entries/entry/' + made.result!.entry_id, { method: 'DELETE', headers: bearer })).ok);

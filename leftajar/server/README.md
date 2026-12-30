@@ -23,6 +23,7 @@ Everything is an environment variable. A missing or unsafe one stops the program
 | `LEFTAJAR_DATA_DIR` | family | Database and pictures. A local disk, not NFS |
 | `LEFTAJAR_PARENT_DIR` | family | `parent/dist`. Home Assistant sets it |
 | `LEFTAJAR_HOUSEHOLD` | family | Path of a file like `household.example.json`, here. Home Assistant writes its own |
+| `LEFTAJAR_READER` | family, reader | Path of a socket, in a folder that nobody else can open. Without it the family server reads no pictures |
 | `LEFTAJAR_PICTURE_KEY` | family | 32 bytes in base64 |
 | `LEFTAJAR_HOST`, `LEFTAJAR_PORT` | both | `127.0.0.1` unless told otherwise |
 
@@ -31,6 +32,8 @@ Everything is an environment variable. A missing or unsafe one stops the program
 The household file says which folder of releases each child's laptops follow (`updates`). It must be the folder in that laptop's policy. Otherwise the laptop is told of a version Chrome cannot find.
 
 `copyMessages` beside a child is `true` or `false`, and off if it is left out. On, the laptop copies the comments shown in Google documents, and parents can list and search them. Off, copied words are refused, and those already held are deleted at the next clean-up. `INSTALL.md`, "Messages in Google documents", has the steps, and telling the child is the first.
+
+`readPictures` beside a child, with `copyMessages`, has the words in their pictures read too. `src/reader-main.ts` does it, a third program that Home Assistant starts only when a child has this on. It has no key, no data and no picture on disk: the family server hands it one picture over a socket, and seals the words that come back. Only pictures taken after the child was told on that laptop are read. The laptop says so at each check-in, so a server that has just started reads nothing until it does. A picture that stops the program twice is marked as not read. One that never ends would hold up the rest until the server is started again.
 
 Plain http works on `localhost` only. The extension takes it from the laptop's own `localhost` or `127.0.0.1` as well, so a test machine that reaches the servers through a tunnel needs no certificate. From anywhere else it insists on https.
 
