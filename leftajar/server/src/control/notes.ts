@@ -25,13 +25,17 @@ export function dayNotes(core: ControlCore, caller: Caller, childId: string, wan
   const found = core.findInDay?.({
     ...said, day, pages, pictures, reading: core.readPictures !== null, rules, before: seenBefore(core, childId, from),
   }) ?? notLookedAt(day);
-  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between), ...(rules?.unlistedAfter && { unlistedAfter: rules.unlistedAfter }) };
+  const notes: DayNotes = { localDate: day.localDate, ...said, corrections: correctionsBetween(...between), counted: countedBetween(...between), ...found, searches: searchesBetween(...between), opened: openedBetween(...between), lookedBy: lookedBy(core, childId, day.localDate), ...(rules?.unlistedAfter && { unlistedAfter: rules.unlistedAfter }) };
   record(core, { kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId }, 'opened-notes', childId, day.localDate);
   return notes;
 }
 
 const shown = (day: Pick<DayView, 'laptops'>): { page: Page; pictureId: string }[] =>
   day.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured ? [{ page: w.page, pictureId: w.picture.id }] : []));
+
+/** Names only. Having the day open on a phone is a look. */
+const lookedBy = (core: ControlCore, childId: string, localDate: string): string[] => all<{ who: string }>(core.db,
+  "SELECT DISTINCT who FROM record WHERE who_kind = 'parent' AND did = 'opened-day' AND child_id = ? AND detail = ? ORDER BY who", childId, localDate).map((r) => r.who);
 
 /** With nothing to look for messages. It says that nobody has looked, never that there was nothing. */
 export function notLookedAt(day: Pick<DayView, 'laptops'>): Found {

@@ -14,6 +14,9 @@ export const hasClock = ({ rules, day }: Pick<Held, 'rules' | 'day'>): boolean =
 export const clockOn = (notes: Pick<DayNotes, 'localDate' | 'unlistedAfter'>, { rules }: Pick<Held, 'rules'>): boolean =>
   (notes.unlistedAfter ?? rulesFor(rules, notes.localDate)?.unlistedAfter) !== undefined;
 
+/** For the child. Names and no more. Nothing at all if home does not say, or if nobody has: who has not looked is not told. */
+export const lookedLine = ({ lookedBy = [] }: Pick<DayNotes, 'lookedBy'>): string | null => (lookedBy.length > 0 ? `${lookedBy.join(' and ')} looked at this day.` : null);
+
 export function claimLine(c: DayNotes['claims'][number], who: string, timeZone: string, clock = false): string {
   const late = Date.parse(c.pressedAt) > Date.parse(c.to);
   // Pressed on a page that was in front of them, it says only that. Said afterwards, on My pictures, it is still the child's own word.

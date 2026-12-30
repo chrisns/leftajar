@@ -112,6 +112,6 @@ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port 
 ## Not settled
 
 - Parents and children live in the household file, which has no page.
-- The record of who looked at what can only be read with `admin.mjs`. Neither parents nor children can see it on a page.
+- The record of who looked at what, and when, can only be read with `admin.mjs`. The child's own page says which parents have looked at a day, by name, and no more.
 - "Not looked at yet" on a strip goes once any parent opens a picture in it. Home keeps only which pictures have been opened, never by whom or when, and deletes that with the picture. The child's own notes carry it too, as they carry all that the parents' do.
 - The lists in `contract/src/private.ts` need a parent to open and check each site.

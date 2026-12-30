@@ -11,7 +11,7 @@ import { partsOf } from './sheets/session.ts';
 import { stopsOf, type MinuteStop } from './strips.ts';
 import { sayWhen } from './times.ts';
 import { drawLook } from './look.ts';
-import { clockOn, drawTold } from './told.ts';
+import { clockOn, drawTold, lookedLine } from './told.ts';
 import { readSite } from './typed-site.ts';
 
 /** What this laptop holds, so the child can see it with home out of reach. `used` includes minutes not sent yet. */
@@ -144,7 +144,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
       return drawTold(known, span, 'You', zone(), !clock && deviceId === controls.deviceId && now !== null && now.rules.length > 0 && html`<button class="quiet" data-do="what" data-laptop="${deviceId}" data-from="${span.from}" data-to="${span.to}" aria-label="Say what this was, ${strip.key}">What was it?</button>`, [], clock);
     },
     /** The same as a grown-up's, so that nothing is known about a child that the child cannot see. */
-    look: (): Html | false => { const shown = day(); return shown !== null && notes !== null && notes.localDate === shown.localDate && drawLook(shown, notes, { owner: 'me', showRest }); },
+    look: (): Html | false => { const shown = day(); if (!shown || notes?.localDate !== shown.localDate) return false; const looked = lookedLine(notes); return html`${looked && html`<p class="soft">${looked}</p>`}${drawLook(shown, notes, { owner: 'me', showRest })}`; },
     rules: (): Html | false => now !== null && now.rules.length > 0 && html`<section class="told my-rules"><h2>Your limits</h2>${drawRules(now)}</section>`,
     press(pressed: HTMLElement): boolean {
       const { laptop = '', from = '', to = '' } = pressed.dataset;

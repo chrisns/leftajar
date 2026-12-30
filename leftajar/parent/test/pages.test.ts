@@ -13,7 +13,7 @@ import { gapWords, notice } from '../src/words.ts';
 import { html } from '../src/html.ts';
 import type { Held } from '../src/fun.ts';
 import { drawGives, givesOf } from '../src/give.ts';
-import { clockOn, drawTold } from '../src/told.ts';
+import { clockOn, drawTold, lookedLine } from '../src/told.ts';
 import { sessionSheet } from '../src/sheets/session.ts';
 import type { Host } from '../src/host.ts';
 import { now as moment, pretendHousehold as controlled } from './control-household.ts';

@@ -27,6 +27,21 @@ test('the child and the parent get the same day, and it says that nobody has loo
   await expect(alex.call('notes', { childId: 'nobody', localDate: null })).rejects.toEqual(failsAs('not-found'));
 });
 
+test('a day says which parents have looked at it, by name and once each, and what they had chosen for sites on no list', async () => {
+  const { alex, sam, blue, clock } = await ready();
+  const mine = async () => await blue.call('myNotes', { localDate: '2026-12-08' });
+  await blue.call('myDay', { localDate: null });
+  expect(await mine()).toMatchObject({ lookedBy: [] }); // the child's own look is nobody's news
+  expect(await mine()).not.toHaveProperty('unlistedAfter');
+  await sam.call('day', { childId: 'juniper', localDate: '2026-12-08' });
+  await alex.call('day', { childId: 'juniper', localDate: null });
+  clock.now += 10 * minute;
+  await alex.call('day', { childId: 'juniper', localDate: null });
+  await alex.call('day', { childId: 'rowan', localDate: null });
+  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, unlistedAfter: 'uses-fun', trustMinutes: 45 } });
+  expect(await mine()).toMatchObject({ lookedBy: ['Alex', 'Sam'], unlistedAfter: 'uses-fun' });
+});
+
 test('find/ is handed one day of one child, with what was seen before', async () => {
   const given: FindInput[] = [];
   const asked: (readonly string[])[] = [];

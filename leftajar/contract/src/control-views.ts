@@ -33,6 +33,8 @@ export const DayNotes = z.object({
   opened: z.array(Id).optional(),
   /** What the parents had chosen for sites on no list on this day. Not there if they had chosen nothing, or from a server before 0.3. */
   unlistedAfter: z.enum(['uses-fun', 'stays-free']).optional(),
+  /** Parents who have looked at this day, by name and no more: never when, or how often. A child is not told who has not. Not there from a server before 0.3. */
+  lookedBy: z.array(ShortText).optional(),
 });
 export type DayNotes = z.infer<typeof DayNotes>;
 
