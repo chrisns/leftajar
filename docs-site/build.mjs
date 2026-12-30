@@ -21,7 +21,7 @@ const slug = (s) => s.toLowerCase().replace(/[`*"'“”‘’]/g, '').replace(/
 const sources = {
   install: 'leftajar/INSTALL.md', first: 'docs/FIRST-CHROMEBOOK.md', readme: 'leftajar/README.md',
   server: 'leftajar/server/README.md', ha: 'leftajar/home-assistant/README.md', extension: 'leftajar/extension/README.md',
-  vm: 'docs/TESTED-ON-CHROMEOS.md',
+  find: 'leftajar/find/README.md', vm: 'docs/TESTED-ON-CHROMEOS.md',
 };
 
 const text = Object.fromEntries(Object.entries(sources).map(([key, path]) => [key, read(path)]));
@@ -44,12 +44,12 @@ function after(source, words) {
   return text[source].slice(at + words.length).split(/\n#{1,4} /)[0].trim();
 }
 
-/** The lines the child is read and the words for a gap, taken from the program itself. */
+/** The lines the child is read and the words for a gap, taken from the program itself. Messages are off for every child, so their line is the one for off. */
 const words = read('leftajar/parent/src/words.ts');
 const literal = (s) => s.slice(1, -1).replaceAll("\\'", "'");
 function notice() {
   const body = /export const notice[^[]*\[\] => \[\n([\s\S]*?)\n\];/.exec(words)?.[1] ?? fail('Cannot find the notice in words.ts');
-  const lines = body.split('\n').map((l) => l.trim().replace(/,$/, '')).map((l) => (l.startsWith("'") ? literal(l) : /days?'\)\}\.`/.test(l) ? 'The pictures are kept for 7 days.' : fail('A line of the notice this build cannot read: ' + l)));
+  const lines = body.split('\n').map((l) => l.trim().replace(/,$/, '')).map((l) => (l.startsWith("'") ? literal(l) : /^messages \? /.test(l) ? literal(l.slice(l.lastIndexOf(" : '") + 3)) : /days?'\)\}\.`/.test(l) ? 'The pictures are kept for 7 days.' : fail('A line of the notice this build cannot read: ' + l)));
   return lines.map((l) => '- ' + l).join('\n');
 }
 function gaps() {

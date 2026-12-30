@@ -9,7 +9,7 @@ Leftajar takes a picture of a child's Chromebook screen once a minute and shows 
 Written for one household.
 
 - **It passed every check in a ChromeOS virtual machine**, with a pretend child and stand-in pages: [what was tested](docs/TESTED-ON-CHROMEOS.md).
-- **It has run on one real Chromebook with a real Google account**, pictures and time limits both, with a pretend child. Its server was not yet in Home Assistant that night. No real child has used it. Start with a pretend one, as the guide does: [what has been seen, and what has not](leftajar/INSTALL.md#proven-and-not).
+- **It has run on one real Chromebook with a real Google account**, pictures and time limits both, with a pretend child. That night its server moved into Home Assistant, and the laptop carried on. No real child has used it. Start with a pretend one, as the guide does: [what has been seen, and what has not](leftajar/INSTALL.md#proven-and-not).
 
 It needs a Chromebook that no school or company manages, a Google Workspace or Cloud Identity account with its own domain, and Home Assistant at home, on an https address.
 

@@ -27,7 +27,7 @@ lede: Leftajar takes a picture of a child’s Chromebook once a minute and shows
 
 ## How far it has got
 
-It has run on one real Chromebook with a real Google account, pictures and [time limits](child-limits.html) both, but **only with a pretend child**, and before its server moved into Home Assistant. So start with a pretend child, which is what the setup steps do.
+It has run on one real Chromebook with a real Google account, pictures and [time limits](child-limits.html) both, but **only with a pretend child**. Its server moved into Home Assistant that same night, and the laptop carried on. So start with a pretend child, which is what the setup steps do.
 
 - Where a step says **Unproven**, nobody has seen it work on a real Chromebook. [Tested, and not](status.html) has the list.
 - An empty frame marked “Still to capture” is a screen nobody has photographed yet. I have not drawn what it might look like. [They are all listed here](shots.html).

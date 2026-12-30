@@ -29,6 +29,16 @@ The times beside each address count only the window in front. Homework beside a 
 
 **What the gaps mean** is on the page itself, under the pictures. “No word” is not proof that anybody did anything: a shut laptop, a flat battery and a broken Leftajar all look the same from here.
 
+## Give fun time back
+
+Under the day’s pictures, **Time that counted** lists what used fun time, site by site. **Give back** returns a stretch of it at once, and you need give no reason. The child is told who gave it, and for which day.
+
+- **Only part of it** gives back less than all.
+- **Put on a list** makes that site homework or fun from then on.
+- **Fun from now, today** makes it fun for one day.
+
+This came with version 0.2.2. "Set time limits" has the rest.
+
 ## Laptops
 
 Near the bottom of the page. Each laptop shows its version, its Chrome, and how many pictures are still to arrive.
@@ -46,4 +56,4 @@ The page has the short answer. The long one is [If you find something](use-worry
 
 ## What is written down
 
-Each time a parent opens a day, the server notes who, which child and when. It does not note which picture. Nothing is written down when the child looks at their own. Neither parents nor children can read that record on a page yet: "Jobs with no page yet" says how to print it.
+Each time a parent opens a day, the server notes who, which child and when. It does not note which picture. Nothing is written down when the child looks at their own. From version 0.2.2 the child’s own page says which parents looked at a day, by name and no more. The full record is on no page: "Jobs with no page yet" says how to print it.
