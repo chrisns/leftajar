@@ -8,7 +8,7 @@ import type { JoinMessage, JoinReply, TellMessage, TellReply } from '../src/mess
  */
 /** inFrames: what is found inside a frame, by its address. Nothing, unless said. onShow: it is in sight, and more than a button. */
 export type FakePage = { frames: string[]; inFrames: Record<string, { password?: boolean; onShow?: boolean; live?: boolean }>; password: boolean; playing: boolean; /** A camera or a voice, live: a call. */ live?: boolean; hidden: boolean; ready: boolean; canLook: boolean; /** What find/ reads in a document. */ words?: unknown };
-type FakeTab = { id: number; windowId: number; url: string; pendingUrl?: string; title: string; active: boolean; audible: boolean; splitViewId: number; page: FakePage };
+type FakeTab = { id: number; windowId: number; index: number; url: string; pendingUrl?: string; title: string; active: boolean; audible: boolean; splitViewId: number; page: FakePage };
 type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
 const home = 'chrome-extension://fake/';
 const copy = <T>(value: T): T => (value === undefined ? value : JSON.parse(JSON.stringify(value)) as T);
@@ -24,6 +24,7 @@ class Area {
   accessLevel = '';
   get = async (key: string | null): Promise<Record<string, unknown>> => copy(key === null ? this.kept : key in this.kept ? { [key]: this.kept[key] } : {});
   set = async (values: Record<string, unknown>): Promise<void> => { Object.assign(this.kept, copy(values)); };
+  remove = async (key: string): Promise<void> => { delete this.kept[key]; };
   setAccessLevel = async ({ accessLevel }: { accessLevel: string }): Promise<void> => { this.accessLevel = accessLevel; };
 }
 
@@ -105,7 +106,7 @@ export class FakeChrome {
     windows: {
       onFocusChanged: this.events.onFocusChanged,
       getAll: async () => copy(this.windows.map((w) => ({ ...w, tabs: this.tabs.filter((t) => t.windowId === w.id) }))),
-      create: async ({ url }: { url: string }) => { this.open(url); }, update: async (id: number, { focused }: { focused?: boolean }) => { if (focused) this.focus(id); },
+      create: async ({ url }: { url: string }) => ({ id: this.open(url).windowId }), update: async (id: number, { focused }: { focused?: boolean }) => { if (focused) this.focus(id); },
     },
     webNavigation: {
       onCommitted: this.events.onCommitted, onHistoryStateUpdated: this.events.onHistoryStateUpdated, onReferenceFragmentUpdated: this.events.onReferenceFragmentUpdated,
@@ -130,10 +131,10 @@ export class FakeChrome {
       get: async (id: number) => copy(this.#tab(id)),
       query: async (wanted: { windowId?: number; active?: boolean; audible?: boolean; url?: string }) => copy(this.tabs.filter((t) =>
         Object.entries(wanted).every(([key, value]) => t[key as 'url'] === value))),
-      create: async ({ url }: { url: string }) => {
-        if (this.windows.length === 0) throw new Error('No current window');
-        this.tabs.push({ ...this.#newTab(url), windowId: this.windows[0]!.id, active: false });
-        this.turnTo(this.tabs.at(-1)!);
+      create: async ({ url, windowId = this.windows[0]?.id, active = true }: { url: string; windowId?: number; active?: boolean }) => {
+        if (!this.windows.some((w) => w.id === windowId)) throw new Error('No window with id: ' + windowId);
+        this.tabs.push({ ...this.#newTab(url), windowId: windowId!, active: false });
+        if (active) this.turnTo(this.tabs.at(-1)!);
       },
       update: async (id: number, { active, url }: { active?: boolean; url?: string }) => { if (active) this.turnTo(this.#tab(id)); if (url) this.go(this.#tab(id), url); },
       captureVisibleTab: async (windowId: number) => {
@@ -146,7 +147,7 @@ export class FakeChrome {
   };
 
   #newTab(url: string): FakeTab {
-    return { id: this.#next++, windowId: 0, url, title: 'A page', active: true, audible: false, splitViewId: -1, page: { frames: [], inFrames: {}, password: false, playing: false, hidden: false, ready: true, canLook: true } };
+    return { id: this.#next++, windowId: 0, index: 0, url, title: 'A page', active: true, audible: false, splitViewId: -1, page: { frames: [], inFrames: {}, password: false, playing: false, hidden: false, ready: true, canLook: true } };
   }
   /** A new window in front of the others, filling the screen unless told otherwise. */
   open(url: string, page: Partial<FakePage> = {}, place: Partial<FakeWindow> = {}): FakeTab {
@@ -196,7 +197,12 @@ export class FakeChrome {
     if (this.waitingUpdate) this.restartExtension(this.waitingUpdate);
   }
   #forget(): void { Object.values(this.events).forEach((e) => { e.forget(); }); }
-  /** What an update or runtime.reload() does. */
-  restartExtension(version = this.version): void { this.#forget(); this.waitingUpdate = null; this.session.kept = {}; this.alarm = null; this.lastRang = -Infinity; this.version = version; }
+  /** What an update or runtime.reload() does. Our own pages are closed. */
+  restartExtension(version = this.version): void {
+    this.#forget();
+    this.tabs = this.tabs.filter((t) => !t.url.startsWith(home));
+    this.windows = this.windows.filter((w) => this.tabs.some((t) => t.windowId === w.id));
+    this.waitingUpdate = null; this.session.kept = {}; this.alarm = null; this.lastRang = -Infinity; this.version = version;
+  }
   restartBrowser(): void { this.#forget(); this.session.kept = {}; this.lastRang = -Infinity; }
 }

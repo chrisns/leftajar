@@ -10,6 +10,7 @@ import { doubtfulMs, minuteMs, room, settableAfterMs, type Shelf } from './shelf
 import { showSign, showState, showTab, signs } from './sign.ts';
 import { newId, within, words } from './small.ts';
 import { recall, remember, State, type Saved } from './state.ts';
+import { noteOwnPages, openOwnPages } from './own-pages.ts';
 import { applyUpdate, askForUpdate, updateArrived } from './update.ts';
 
 export type Deps = {
@@ -129,6 +130,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     mending = true;
     // The right time first, or the next picture is filed hours out. Restart whatever happens.
     const going = within(ready.then(heartbeat), 25_000).then(() => undefined, () => undefined)
+      .then(() => within(noteOwnPages(deps.now()), 5000)).catch(() => undefined)
       .finally(() => { jobs.delete(going); chrome.runtime.reload(); });
     jobs.add(going);
   }
@@ -236,6 +238,8 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
   }
 
   async function restartIfQuiet({ state }: Worker): Promise<void> {
+    // Chrome may put it in at any moment that this worker stops, so they are noted while it waits too.
+    if (await recall('updateWaiting')) await noteOwnPages(deps.now()).catch(() => undefined);
     if (!busy()) await applyUpdate(state, deps.now(), deps.quiet);
   }
 
@@ -378,6 +382,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     } else await chrome.tabs.create({ url }).catch(() => chrome.windows.create({ url })); // there may be no window yet
   }
 
+  run('Our pages', () => openOwnPages(deps.now()));
   chrome.alarms.onAlarm.addListener((alarm) => { if (alarm.name === timer) run('Minute', everyMinute); });
   chrome.runtime.onStartup.addListener(() => { run('Starting', async () => undefined); });
   chrome.runtime.onInstalled.addListener(({ reason }) => {
