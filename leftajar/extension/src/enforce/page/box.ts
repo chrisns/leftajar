@@ -21,6 +21,12 @@ export function box(name: string, css: string): { host: HTMLElement; root: Shado
   host.style.cssText = hardened('position:fixed;margin:0;border:0;color:#1f2933;font:18px/1.5 system-ui,sans-serif;z-index:2147483647;' + css);
   return { host, root: host.attachShadow({ mode: 'closed' }), style: host.style.cssText };
 }
+/** Our notes stay off paper. Not the cover of a page that is shut: printing would then be a way to read it. */
+export function notOnPaper(root: ShadowRoot): void {
+  const sheet = new CSSStyleSheet(); // a page's own rules about styles do not reach this
+  sheet.replaceSync('@media print { :host, * { display: none !important } }');
+  root.adoptedStyleSheets = [sheet];
+}
 export function el<K extends keyof HTMLElementTagNameMap>(name: K, text = '', css = ''): HTMLElementTagNameMap[K] {
   const made = document.createElement(name);
   made.textContent = text;

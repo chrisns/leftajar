@@ -4,6 +4,7 @@ import { Corner, watchForSomebody } from '../../src/enforce/page/corner.ts';
 // Only how long a note stays. What it looks like, and what the curtain swallows, needs a real browser.
 const { up } = vi.hoisted(() => ({ up: new Set<string>() }));
 vi.mock('../../src/enforce/page/box.ts', () => ({
+  notOnPaper: () => undefined,
   ourNotes: new WeakSet(), // T17.2 marks its notes so that they may lie on the cover
   box: () => {
     let text = '';
