@@ -6,6 +6,7 @@ const strings = [
   '2026-12-08T17:00:00Z', '2026-12-08T17:05:00Z', '2026-12-08', '0.1.0', 'castles_1-A', '16:00', '18:00', 'https://docs.example/document/d/castles/edit',
   '', ' ', 'two words', 'Zoë 🏰', 'x'.repeat(31), 'x'.repeat(32), 'x'.repeat(64), 'x'.repeat(65), 'x'.repeat(300), 'x'.repeat(301),
   'maths.example', '/games', 'Europe/London', '2026-12-08T17:00:00+01:00', '2026-12-08T17:00', '0', '1.2.3.4', '1.2.3.4.5', '70000', '1.0-beta', 'data:text/plain,x', 'https://docs.example/find?q=castles',
+  'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',
 ];
 const numbers = [0, 1, 7, 1366, -1, -1366, 0.5, 1e9];
 

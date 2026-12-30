@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium, type Page } from 'playwright';
 import { buildPage, buildPages } from '../scripts/build.ts';
-import { clockAt } from '@leftajar/contract';
+import { clockAt, codesFor, stepAt, type DayNotes } from '@leftajar/contract';
 import { funLeft, now, pretendHousehold, today, type Pretend } from './control-household.ts';
 import { minutes } from './household.ts';
 import { withLaptop } from './control-laptop.ts';
@@ -60,7 +60,8 @@ const card = (page: Page, child: string) => page.getByRole('region', { name: chi
 const changed = (page: Page) => page.getByRole('region', { name: 'Changed today' });
 const sheet = (page: Page) => page.locator('dialog.sheet');
 const said = (home: Pretend, name: string): Record<string, unknown>[] => home.said.filter((s) => s.name === name).map((s) => s.input);
-const gone = (page: Page): Promise<void> => sheet(page).waitFor({ state: 'hidden' });
+/** Shut, and wiped. The wiping comes a moment after the shutting, and until then its words can still be found. */
+const gone = (page: Page): Promise<unknown> => page.waitForFunction(() => { const it = document.querySelector<HTMLDialogElement>('dialog.sheet'); return !it?.open && !it?.textContent; });
 /** The page's own minute, without waiting for one. */
 const aMinuteLater = (page: Page): Promise<unknown> => page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }).then(() => page.waitForTimeout(400));
 const loaded = (page: Page): Promise<unknown> => page.waitForFunction(() => {
@@ -391,7 +392,7 @@ await check('open a site for an hour, and what cannot be opened says why', {}, a
   assert.equal(await address.inputValue(), 'drawing.example');
   await sheet(page).getByRole('button', { name: 'Open it' }).click();
   await gone(page);
-  await changed(page).getByText('drawing.example open as fun until 17:42').waitFor();
+  await changed(page).getByText('drawing.example uses fun time until 17:42').waitFor();
   assert.equal(said(home, 'saveRules').length, 0);
 });
 await check('change limits, keep them through a closed sheet and another parent\'s save', { expect: /409/ }, async (page, home) => {
@@ -513,6 +514,54 @@ await check('not looked at yet, until a parent opens a picture in that strip; an
   await fresh.first().waitFor();
   assert.equal(await fresh.count(), all - 1, 'home remembers');
 });
+const url = 'https://docs.google.com/document/d/rivers/edit';
+/** What find/ would give, for one document with a comment on it. */
+const unkind = (off = false): Partial<DayNotes> => ({
+  ...(off ? { messagesOff: true } : {}),
+  messages: off ? [] : [{ page: { url, title: 'Rivers project' }, notRead: 2, messages: [{ from: 'page', deviceId: 'juniper-laptop', pictureIds: ['p1'], first: now, last: now, copies: 1, noLongerOnPage: false,
+    message: { kind: 'comment', author: 'Linden Example', timeShown: '4:12 PM Today', text: 'your part is rubbish' } }] }],
+  toLookAt: [{ kind: off ? 'at-random' : 'messages', deviceId: 'juniper-laptop', from: now, to: now, pictureIds: ['p1'], why: off ? 'Picked by chance, so that every page has a turn.' : '1 message on “Rivers project”.' }],
+  notShown: [{ kind: 'new', rows: 3 }],
+});
+await check('messages: a parent sees them, searches, and is told first that the child will see it', { before: (h) => { h.maySearch = true; h.kids['juniper']!.found = unkind(); h.kids['rowan']!.found = unkind(true); } }, async (page, home) => {
+  const juniper = page.getByRole('region', { name: 'Juniper', exact: true });
+  await juniper.getByText('your part is rubbish').waitFor();
+  await juniper.getByText('They are in the pictures below.').waitFor();
+  await page.getByRole('region', { name: 'Rowan', exact: true }).getByText('Messages are not copied or read, as agreed.').waitFor();
+  assert.equal(await button(page, "Search Rowan's days").count(), 0);
+  await button(page, "Search Juniper's days").click();
+  await sheet(page).getByText('Juniper will see that you looked, and for what.').waitFor();
+  await sheet(page).getByLabel('Look for').fill('rubbish');
+  await shot(page, 'search');
+  await button(page, 'Search').click();
+  await sheet(page).getByText('Linden Example: rubbish').waitFor();
+  await sheet(page).getByText('3 pictures not read, so it may still be there.').waitFor();
+  await shot(page, 'search-found');
+  await audit(page);
+  assert.deepEqual(said(home, 'search'), [{ childId: 'juniper', words: 'rubbish' }]);
+});
+await check('messages: the child has the same list under their pictures, shut, with a warning, and a refresh does not shut it', { child: true, size: desktop, before: (h) => { h.kids['juniper']!.found = { ...unkind(), searches: [{ by: 'Alex', at: now, words: 'rubbish' }] }; } }, async (page) => {
+  const list = page.getByRole('region', { name: 'What your grown-ups look at first' });
+  await list.getByText('Alex searched for “rubbish”').waitFor(); // in sight without opening anything
+  assert.equal(await page.getByText('your part is rubbish').isVisible(), false);
+  const [pictures, under] = await Promise.all([page.locator('.strip').last(), list].map(async (l) => (await l.boundingBox())!.y));
+  assert.ok(under! > pictures!, 'under the pictures');
+  await shot(page, 'child-messages-shut', true);
+  await list.getByText('Messages, and what your grown-ups look at first').click();
+  await list.getByText('This list can have unkind words in it. You can open it with a grown-up.').waitFor();
+  await list.getByText('They are in the pictures above.').waitFor();
+  await page.getByText('your part is rubbish').waitFor();
+  await aMinuteLater(page);
+  assert.equal(await page.getByText('your part is rubbish').isVisible(), true);
+  await shot(page, 'child-messages-open', true);
+  await audit(page);
+});
+await check('messages off: the child is not warned of a list that is not there', { child: true, size: desktop, before: (h) => { h.kids['juniper']!.found = unkind(true); } }, async (page) => {
+  await page.getByText('What your grown-ups look at first', { exact: true }).click();
+  await page.getByText('Messages are not copied or read, as agreed.').waitFor();
+  assert.equal(await page.getByText('unkind words').count(), 0);
+  await audit(page);
+});
 // Three minutes before fun shuts: three can still be played, and the rest waits for tomorrow.
 const nearlyShut = (h: Pretend): void => {
   const rules = h.kids['juniper']!.rules[0]!;
@@ -536,9 +585,10 @@ await check('too late for today: the button names both days, and a lost correcti
   assert.deepEqual(home.kids['juniper']!.corrections.map((c) => [c.day, c.minutes]), [['2026-12-23', tomorrow]]);
   await page.getByText(`Alex gave ${tomorrow} min back for the next day.`).waitFor();
 });
-await check('say the marked part was school: free minutes top up, and the guess sits under the pictures', {}, async (page, home) => {
+await check('say the marked part was school: free minutes top up, and no computer says what it was', {}, async (page, home) => {
   await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
-  await sheet(page).getByText('This may be school.').waitFor();
+  await sheet(page).getByText(/volcano poster/).waitFor();
+  assert.equal(await page.getByText(/guess|may be school/i).count(), 0);
   await sheet(page).getByRole('button', { name: /What was marked/ }).click();
   await sheet(page).getByRole('button', { name: 'School', exact: true }).click();
   await sheet(page).getByText('Free minutes left for the buttons: 24 min now, 30 min after.').waitFor();
@@ -553,6 +603,46 @@ await check('say the marked part was school: free minutes top up, and the guess 
   await sheet(page).getByRole('button', { name: 'It was own interest' }).click();
   await gone(page);
   assert.equal(home.kids['juniper']!.orders.length, 0);
+});
+const withClock = (h: Pretend): void => { Object.assign(h.kids['juniper']!.rules[0]!, { unlistedAfter: 'uses-fun', trustMinutes: 0 }); };
+await check('give-back rows: one tap gives a row back, once, and the other rows know of it', { before: withClock }, async (page, home) => {
+  const rows = page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('region', { name: 'Time that counted' });
+  await rows.waitFor();
+  assert.equal(await page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).count(), 0);
+  await shot(page, 'give-back');
+  await audit(page);
+  const give = rows.getByRole('button', { name: /^Give \d+ back/ });
+  const [many, words] = [await give.count(), await give.first().innerText()];
+  const before = funLeft(home, 'juniper');
+  await give.first().click();
+  await rows.getByText('Alex gave this back.').first().waitFor();
+  assert.ok(home.kids['juniper']!.answers.every((a) => a.says === 'school'));
+  assert.equal(funLeft(home, 'juniper') - before, Number(/\d+/.exec(words)![0]));
+  assert.ok(await give.count() < many);
+  // Sam gives the next one a moment before Alex taps it: nothing is sent twice.
+  const next = give.first();
+  const answers = home.kids['juniper']!.answers;
+  answers.push({ ...answers[0]!, id: 'sam-all', from: '2026-12-22T04:00:00Z', to: '2026-12-22T17:00:00Z', by: 'Sam' });
+  const sent = said(home, 'answer').length;
+  await next.click();
+  await rows.getByText('Nothing was given. Look at the button again.').waitFor();
+  assert.equal(said(home, 'answer').length, sent);
+});
+await check('give-back rows: a lost reply is tried again, and only part of a stretch can go back', { before: withClock, expect: /./ }, async (page, home) => {
+  const rows = page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('region', { name: 'Time that counted' });
+  await rows.waitFor();
+  home.loses.push('answer');
+  await rows.getByRole('button', { name: /^Give \d+ back/ }).first().click();
+  await rows.getByRole('button', { name: 'Try again' }).click();
+  await rows.getByText('Alex gave this back.').first().waitFor();
+  assert.equal(new Set(said(home, 'answer').map((a) => a['id'])).size, said(home, 'answer').length - 1);
+  await button(page, /^Give back only part of it/).first().click();
+  await sheet(page).getByRole('button', { name: 'From one minute later' }).click();
+  assert.equal(await sheet(page).getByText(/school|own interest/i).count(), 0);
+  await shot(page, 'give-back-part');
+  await sheet(page).getByRole('button', { name: /^Give \d+ back/ }).click();
+  await gone(page);
+  await page.getByText('Alex gave part of this back.').first().waitFor();
 });
 const openMarked = (page: Page): Promise<void> => page.getByRole('region', { name: 'Juniper', exact: true }).getByRole('button', { name: /Say what this was/ }).nth(1).click();
 const mayTake = (h: Pretend): void => { h.kids['juniper']!.rules[0]!.mayTakeMinutes = true; };
@@ -839,6 +929,62 @@ await check('a child with two laptops can only speak of this laptop\'s time', { 
   await page.locator('section.strip[aria-label="From 07:00"] .told-under').waitFor();
   const laptops = await page.getByRole('button', { name: /Say what this was/ }).evaluateAll((all) => all.map((b) => b.dataset['laptop']));
   assert.deepEqual([...new Set(laptops)], ['juniper-laptop']);
+});
+await check('codes for a plane: made once, checked, and never shown again; then changed and stopped', {}, async (page, home) => {
+  const row = page.locator('[data-key="codes-juniper-laptop"]');
+  await row.getByText('none.').waitFor();
+  await row.getByRole('button', { name: 'Set up codes' }).click();
+  await shot(page, 'codes-first');
+  await audit(page);
+  await sheet(page).getByRole('button', { name: 'Set up codes' }).click();
+  const key = await sheet(page).locator('.secret').textContent() ?? '';
+  assert.match(key, /^[A-Z2-7]{32}$/);
+  await sheet(page).getByLabel(/type the code 1Password shows/).fill('000000');
+  await button(page, 'Check it').click();
+  await sheet(page).getByText('That is not the code for this laptop').waitFor();
+  const [code] = await codesFor(key, [stepAt(Date.now())]);
+  await sheet(page).getByLabel(/type the code 1Password shows/).fill(code!);
+  await button(page, 'Check it').click();
+  await sheet(page).getByText('That is right.').waitFor();
+  await shot(page, 'codes-made');
+  assert.ok(await sheet(page).evaluate((s) => [s, ...s.querySelectorAll('*')].every((e) => e.scrollWidth <= Math.max(e.clientWidth, 1) + 1 || getComputedStyle(e).display === 'inline')), 'the address must not push the sheet wider than the phone');
+  await audit(page);
+  await page.keyboard.press('Escape');
+  await gone(page);
+  assert.ok(!(await page.content()).includes(key));
+  await row.getByText(/ each\. Not on the laptop yet/).waitFor();
+  home.codes['juniper-laptop'] = { ...home.codes['juniper-laptop']!, onLaptop: true, used: [{ at: now, minutes: 60 }] };
+  await page.reload();
+  await row.getByRole('button', { name: 'See or change the codes' }).click();
+  await shot(page, 'codes-later');
+  await audit(page);
+  await sheet(page).getByRole('button', { name: 'Stop codes' }).first().click();
+  await sheet(page).getByText('No code will work').waitFor();
+  await sheet(page).getByRole('button', { name: 'Stop codes' }).last().click();
+  await row.getByText('stopped, but the laptop has not heard yet').waitFor();
+});
+await check('codes for a plane: a laptop that cannot use them yet says that it must update first', { before: (h) => { h.codes = { 'juniper-laptop': { setting: null, canUse: false, onLaptop: true, used: [] } }; } }, async (page, home) => {
+  const row = page.locator('[data-key="codes-juniper-laptop"]');
+  await row.getByText('The laptop must update first').waitFor();
+  assert.equal(await row.getByRole('button').count(), 0);
+  await row.scrollIntoViewIfNeeded();
+  await shot(page, 'codes-too-old');
+  home.codes['juniper-laptop'] = { setting: { minutes: 60, by: 'Alex', at: now }, canUse: false, onLaptop: false, used: [] };
+  await page.reload();
+  await row.getByText('1 h each, but it cannot use them yet. The laptop must update first').waitFor();
+  assert.equal(await row.getByText('Not on the laptop yet').count(), 0);
+  await row.getByRole('button', { name: 'See or change the codes' }).waitFor();
+});
+await check('the child types a code on their own page', { child: true, size: desktop, before: (h) => { h.codes = { 'juniper-laptop': { setting: { minutes: 60, by: 'Alex', at: now }, onLaptop: true, used: [] } }; } }, async (page) => {
+  await page.getByRole('button', { name: 'Use a code' }).click();
+  await sheet(page).getByLabel('Code').fill('999999');
+  await button(page, 'Use it').click();
+  await sheet(page).getByText('That code did not work').waitFor();
+  await sheet(page).getByLabel('Code').fill('123 456');
+  await shot(page, 'child-code');
+  await audit(page);
+  await button(page, 'Use it').click();
+  await sheet(page).getByText('The code gave you 1 hr of fun').waitFor();
 });
 await check('the child\'s page with home out of reach still shows the time this laptop knows', { child: true, size: desktop, before: (h) => { h.down = true; }, expect: /502/ }, async (page) => {
   await page.getByRole('region', { name: 'My time' }).getByText('1 h 37 min').waitFor();

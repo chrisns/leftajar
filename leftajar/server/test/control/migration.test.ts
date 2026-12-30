@@ -50,13 +50,13 @@ test('a full 0.1 database opens as 0.2 with every row as it was, and everybody c
 
   const now = await setUp({ dataDir: old.dataDir, key: old.key, at: old.at });
   const db = openDatabase(join(old.dataDir, 'leftajar.sqlite'));
-  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 8 });
+  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 10 });
   expect([get(db, 'PRAGMA integrity_check'), all(db, 'PRAGMA foreign_key_check')]).toEqual([{ integrity_check: 'ok' }, []]);
   // Both ways of opening it must promise the same.
   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
   db.close();
-  // An older server says nothing of calls. This one says there have been none.
-  const plain = (seen: unknown): unknown => JSON.parse(JSON.stringify(seen), (_, v: unknown) => { if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k, none] of [['calls', '[]'], ['tells', '[]'], ['callRules', 'null'], ['watchesCalls', 'false']] as const) if (JSON.stringify((v as Record<string, unknown>)[k]) === none) delete (v as Record<string, unknown>)[k]; return v; });
+  // An older server says nothing of calls or messages. This one says there have been none, and that messages are off.
+  const plain = (seen: unknown): unknown => JSON.parse(JSON.stringify(seen), (_, v: unknown) => { if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k, none] of [['calls', '[]'], ['tells', '[]'], ['callRules', 'null'], ['watchesCalls', 'false'], ['copyMessages', 'false']] as const) if (JSON.stringify((v as Record<string, unknown>)[k]) === none) delete (v as Record<string, unknown>)[k]; return v; });
   expect(plain(await old.seen(now))).toEqual({ ...old.before, overview: { ...old.before.overview, you: 'Alex' } }); // The same cookie and token, and the same laptops, days, pictures and gaps.
   for (const id of ['held-1', 'held-299', 'two-days-ago', 'before-handing-on']) {
     const reply = await now.withCookie(old.alex.cookie).get(picturePath(id, 'full'));
@@ -118,9 +118,9 @@ test('there is no way back: 0.1 refuses a changed database, and so do we one fro
   const directory = temporary();
   const path = join(directory, 'leftajar.sqlite');
   openDatabase(path).close(); // A new one, from nothing.
-  expect(() => openOldDatabase(path)).toThrow('version 8');
+  expect(() => openOldDatabase(path)).toThrow('version 10');
   const db = new DatabaseSync(path);
-  db.exec('PRAGMA user_version = 9');
+  db.exec('PRAGMA user_version = 11');
   db.close();
-  expect(() => openDatabase(path)).toThrow('version 9');
+  expect(() => openDatabase(path)).toThrow('version 11');
 });

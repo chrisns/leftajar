@@ -53,6 +53,9 @@ export function openCase({ rules, url, orders }: Known) {
     const plan = planFor(rules, dayAt(at, timeZone));
     const clock = playClock(at, timeZone);
     const now = iso(at);
+    // A parent read it out for this very moment, so it goes over the hours, the end of the day and a stop from before. Not over one from after it.
+    const stops = each.flatMap(({ what }) => (what.kind === 'stop-fun' && ofToday(what, at) && within(what, now) ? [ms(what.from)] : []));
+    if (each.some(({ what }) => what.kind === 'code' && within(what, now) && stops.every((from) => from <= ms(what.from)))) return 'open';
     // The newest one that has begun, even if it is over: it took the place of those before it.
     const until = each.map((o) => o.what).findLast((w) => w.kind === 'fun-until' && ofToday(w, at));
     const longer = until?.kind === 'fun-until' && within(until, now);
@@ -63,7 +66,7 @@ export function openCase({ rules, url, orders }: Known) {
     const laptop = nonsense || ((laptopOpens === null || laptopOpens <= clock) && (laptopCloses === null || clock < laptopCloses || longer));
     // Homework is never more shut than fun.
     if (!laptop) return 'laptop-closed';
-    if (each.some(({ what }) => what.kind === 'stop-fun' && ofToday(what, at) && within(what, now))) return 'stopped';
+    if (stops.length > 0) return 'stopped';
     return plan.funOpens <= clock && (clock < plan.funCloses || longer) ? 'open' : 'fun-closed';
   }
 

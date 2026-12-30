@@ -11,7 +11,9 @@ on:
       - leftajar/INSTALL.md
       - leftajar/README.md
       - leftajar/server/README.md
-      - leftajar/deploy/README.md
+      - leftajar/home-assistant/README.md
+      - leftajar/find/README.md
+      - leftajar/extension/package.json
       - leftajar/extension/README.md
       - leftajar/parent/src/words.ts
       - leftajar/contract/src/private.ts

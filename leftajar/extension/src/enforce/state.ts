@@ -1,6 +1,7 @@
-import { Ask, AskAnswer, Claim, Counted, Id, Instant, Order, OrderAnswer, readable, Rules, SiteRule, Used } from '@leftajar/contract';
+import { Ask, AskAnswer, Claim, CodeSetting, Counted, Id, Instant, Order, OrderAnswer, readable, Rules, SiteRule, Used } from '@leftajar/contract';
 import type { Clock, Note, Told } from '@leftajar/rules';
 import * as z from 'zod';
+type ReadOrder = import('@leftajar/contract').Order;
 import { plain } from './small.ts';
 
 z.config({ jitless: true });
@@ -39,7 +40,19 @@ const Shape = z.object({
   /** What the time since the last look goes to. */
   inUse: z.object({ as: Counted.shape.as, claimId: Id.nullable() }).nullable().catch(null),
   told: z.object({ day: z.string(), points: z.record(z.string(), z.array(z.number())) }).nullable().catch(null),
+  /** One-time codes, for when home is out of reach. The secret never leaves the worker: see codes.ts. */
+  codes: CodeSetting.nullable().catch(null),
+  /** The step of the newest code taken. No code from then or before is ever taken again, whatever the clock says. */
+  lastStep: Millis.catch(0),
+  /** Wrong codes in a row, and how long until the next may be tried. Below zero is how long it has been quiet since. */
+  tries: z.object({ wrong: Millis, waitMs: Millis }).catch({ wrong: 0, waitMs: 0 }),
+  /** What codes gave. Laid beside `orders`, which home replaces each time, until home has told it back to us. */
+  given: list(z.object({ order: Order, sent: z.boolean() })).transform((all) => all.filter((g): g is { order: ReadOrder; sent: boolean } => g.order.what !== null)),
   claims: list(Claimed), asks: list(Asked), news: list(News),
+  /** Has the child been told, on a page in front of them, that messages are on? Nothing is copied before that. */
+  messagesTold: z.boolean().catch(false),
+  /** Give-backs the child has been told of, for as long as home still sends them. */
+  gaveBack: list(z.string()),
   /** Tabs we made silent, so that we give their sound back and nobody else's. */
   muted: list(z.number()),
   /** A page that may finish though its time has gone, and until when. Kept, so that the worker stopping does not take it away. */
@@ -49,6 +62,8 @@ const Shape = z.object({
   /** For a grown-up mending this. Never says which page. */
   trouble: z.string().nullable().catch(null),
 });
+/** Every order in force: home's, and what codes gave here that home has not told back yet. */
+export const allOrders = ({ orders, given }: Pick<Data, 'orders' | 'given'>): Data['orders'] => [...orders, ...given.flatMap(({ order }) => (orders.some((o) => o.id === order.id) ? [] : [order]))];
 export type Data = Omit<z.infer<typeof Shape>, 'told'> & { clock: Clock | null; notes: Note[]; told: Told | null };
 const prefix = 'enforce.';
 /** In session storage, which is memory: what the disk had no room for. It outlives the worker, and goes when Chrome or the extension restarts. */
@@ -103,6 +118,8 @@ export class State {
     if (this.#owed) await chrome.storage.session.remove(unsaved);
     this.#owed = false;
   }
+  /** Is the disk behind what we hold? Then a restart would forget it. */
+  get unsaved(): boolean { return this.#owed; }
   believe(rules: Rules[]): void { this.data.rules = rules; this.broken = false; this.salvaged = []; }
   /** Another child's laptop now. Nothing of the last one's may be shown, obeyed or sent. The time is nobody's, so it stays. */
   forget(deviceId: string | null): void {

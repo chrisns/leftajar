@@ -26,6 +26,8 @@ export const household: Household = {
   parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
   children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }, { childId: 'rowan', name: 'Rowan', updates: 'trial' }],
 };
+/** The same household, with messages turned on for these. They are off for everybody until a parent says. */
+export const withMessages = (...on: string[]): Household => ({ ...household, children: household.children.map((c) => (on.includes(c.childId) ? { ...c, copyMessages: true } : c)) });
 const draftOf = ({ childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft }: Rules): RulesDraft => draft;
 export const drafts = { juniper: draftOf(exampleRules.juniper), rowan: draftOf(exampleRules.rowan) };
 
@@ -38,7 +40,7 @@ export const pause = (ms: number): Promise<void> => new Promise((resolve) => { s
 
 /** One family server on a real port of this computer. `old` is version 0.1's own, untouched. */
 export async function setUp(options: {
-  dataDir?: string; key?: Buffer; at?: number; old?: boolean; household?: Household; reader?: Reader; maySearch?: boolean; findInDay?: ControlCore['findInDay']; readPictures?: ControlCore['readPictures'];
+  dataDir?: string; key?: Buffer; at?: number; old?: boolean; household?: Household; reader?: Reader; findInDay?: ControlCore['findInDay']; readPictures?: ControlCore['readPictures'];
 } = {}) {
   const dataDir = options.dataDir ?? temporary();
   const key = options.key ?? randomBytes(32);
@@ -47,7 +49,7 @@ export async function setUp(options: {
   const family = await (options.old ? openOldFamily : openFamily)({
     dataDir, releaseDir: temporary(), parentDir: null, household: options.household ?? household, pictureKey: key,
     now: () => clock.now, onInternalError, onProblem: () => {}, ...(options.findInDay ? { findInDay: options.findInDay } : {}), ...(options.readPictures ? { readPictures: options.readPictures } : {}),
-    ...(options.old ? {} : { reader: options.reader ?? null, maySearch: options.maySearch ?? false }),
+    ...(options.old ? {} : { reader: options.reader ?? null }),
   });
   const http = createHttpServer({ fetch: family.fetch, origin: 'http://server.test', onInternalError });
   let replying = 0;

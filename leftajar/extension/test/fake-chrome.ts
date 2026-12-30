@@ -7,7 +7,7 @@ import type { JoinMessage, JoinReply, TellMessage, TellReply } from '../src/mess
  * allowed. Anything not here throws.
  */
 /** inFrames: what is found inside a frame, by its address. Nothing, unless said. onShow: it is in sight, and more than a button. */
-export type FakePage = { frames: string[]; inFrames: Record<string, { password?: boolean; onShow?: boolean; live?: boolean }>; password: boolean; playing: boolean; /** A camera or a voice, live: a call. */ live?: boolean; hidden: boolean; ready: boolean; canLook: boolean };
+export type FakePage = { frames: string[]; inFrames: Record<string, { password?: boolean; onShow?: boolean; live?: boolean }>; password: boolean; playing: boolean; /** A camera or a voice, live: a call. */ live?: boolean; hidden: boolean; ready: boolean; canLook: boolean; /** What find/ reads in a document. */ words?: unknown };
 type FakeTab = { id: number; windowId: number; url: string; pendingUrl?: string; title: string; active: boolean; audible: boolean; splitViewId: number; page: FakePage };
 type FakeWindow = { id: number; left: number; top: number; width: number; height: number; state: string; focused: boolean; alwaysOnTop: boolean };
 const home = 'chrome-extension://fake/';
@@ -49,6 +49,8 @@ export class FakeChrome {
   mark(tab: { id: number }): string { return this.tabBadges.get(tab.id) ?? this.badge; }
   /** Which pages our script was run inside. */
   looked: string[] = [];
+  /** And which documents were read for their comments. */
+  read: string[] = [];
   /** What pointing at the sign shows on that tab. */
   shown(tab: { id: number }): string { return this.tabTitles.get(tab.id) ?? this.title; }
   captures: { windowId: number; at: number }[] = [];
@@ -116,6 +118,7 @@ export class FakeChrome {
         if (!page.canLook || !/^https?:/.test(url)) throw new Error('Cannot access contents of url "' + url + '"');
         if (frameIds && func.name !== 'liveInside') return frameIds.map((frameId) => ({ frameId, result: page.inFrames[page.frames[frameId - 1]!]?.onShow ?? false }));
         const { hidden, ready, playing, password, live = false } = page;
+        if (func.name === 'readDocs') { this.read.push(url); return [{ frameId: 0, result: page.words }]; }
         if (func.name === 'liveInside') return (frameIds ?? []).map((frameId) => { if (frameId > 0) this.looked.push(page.frames[frameId - 1]!); return { frameId, result: frameId === 0 ? live : page.inFrames[page.frames[frameId - 1]!]?.live ?? false }; });
         const inside = [{ url, hidden, ready, playing, secret: password, live }, ...page.frames.map((frame) => ({ url: frame, hidden, ready: true, playing: false, secret: page.inFrames[frame]?.password ?? false, live: page.inFrames[frame]?.live ?? false }))];
         // Chrome runs it in the main frame alone unless asked for them all.

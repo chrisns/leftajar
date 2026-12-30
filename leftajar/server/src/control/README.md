@@ -13,6 +13,7 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 | `check-in.ts`, `news.ts` | Orders to a laptop, held open until a parent does something |
 | `rules.ts`, `orders.ts`, `asks.ts` | What parents decide |
 | `counted.ts`, `used.ts`, `claims.ts`, `answers.ts` | Minutes, buttons, answers and corrections |
+| `plane-codes.ts` | The secret for one-time codes, and which were used. The laptop checks them by itself |
 | `flags.ts`, `notes.ts` | Flags, words from pages, one day for find/ |
 | `clean-up.ts` | What goes when |
 
@@ -27,6 +28,7 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 - A press that was taken back before the laptop heard of it goes with the child's row as `takenBack`, so a phone can say so.
 - Saving the family's words over somebody else's change is a `conflict`, if the page says what it began from.
 - Searching is refused until a laptop of the child's has a version that shows it to them.
+- What becomes of sites on no list (`unlistedAfter`) cannot be set or changed while a laptop of the child's is too old to know it. The refusal names the laptop.
 - A minute dated in the future is kept at the time it came. A laptop's clock may be wrong and its picture is not.
 - A press, answer or yes is refused while no rules are in force: it would do nothing.
 - Rules must use the household's time zone.
@@ -43,7 +45,9 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 | Counts, claims, answers, corrections, asks, seen flags, words from pages and pictures, searches | `keptDays`, like the pictures |
 | Orders | `keptDays` after they end |
 | Answers to asks | 7 days, as the contract promises |
+| Codes used | `keptDays` |
+| The secret for codes | Until it is replaced or stopped |
 | Rules | 90 days, and those in force always |
 | Who changed what | 90 days, in the record. Read it with `admin.mjs record` |
 
-Sealed: rules, orders, claims, asks, answers to asks, flags, page and picture words, searches, the family's words. Plain: times, ids, parents' names, minutes, day of play.
+Sealed: rules, orders, claims, asks, answers to asks, flags, page and picture words, searches, the family's words, the secret for codes. Plain: times, ids, parents' names, minutes, day of play.

@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import { notLookedAt } from '../../src/control/notes.ts';
 import { openDatabase } from '../../src/db.ts';
 import { all } from '../../src/db.ts';
-import { at, claim, counts, day, drafts, everything, failsAs, minute, pictured, ready, start } from './helpers.ts';
+import { at, claim, counts, day, drafts, everything, failsAs, minute, pictured, ready, start, withMessages } from './helpers.ts';
 
 const words = (pictureId: string, author = 'Linden Example', text = 'You can colour the lava'): PageWords =>
   ({ pictureId, comments: { state: 'read', messages: [{ kind: 'comment', author, timeShown: '4:12 PM Today', text }], cutShort: false }, chat: { state: 'shut' } });
@@ -27,11 +27,26 @@ test('the child and the parent get the same day, and it says that nobody has loo
   await expect(alex.call('notes', { childId: 'nobody', localDate: null })).rejects.toEqual(failsAs('not-found'));
 });
 
+test('a day says which parents have looked at it, by name and once each, and what they had chosen for sites on no list', async () => {
+  const { alex, sam, blue, clock } = await ready();
+  const mine = async () => await blue.call('myNotes', { localDate: '2026-12-08' });
+  await blue.call('myDay', { localDate: null });
+  expect(await mine()).toMatchObject({ lookedBy: [] }); // the child's own look is nobody's news
+  expect(await mine()).not.toHaveProperty('unlistedAfter');
+  await sam.call('day', { childId: 'juniper', localDate: '2026-12-08' });
+  await alex.call('day', { childId: 'juniper', localDate: null });
+  clock.now += 10 * minute;
+  await alex.call('day', { childId: 'juniper', localDate: null });
+  await alex.call('day', { childId: 'rowan', localDate: null });
+  await alex.call('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: { ...drafts.juniper, unlistedAfter: 'uses-fun', trustMinutes: 45 } });
+  expect(await mine()).toMatchObject({ lookedBy: ['Alex', 'Sam'], unlistedAfter: 'uses-fun' });
+});
+
 test('find/ is handed one day of one child, with what was seen before', async () => {
   const given: FindInput[] = [];
   const asked: (readonly string[])[] = [];
   const { alex, blue, laptop, clock } = await ready({
-    findInDay: (input) => { given.push(input); return nothingFound; },
+    household: withMessages('juniper', 'rowan'), findInDay: (input) => { given.push(input); return nothingFound; },
     readPictures: (ids) => { asked.push(ids); return new Map([['p2', { state: 'could-not-read' as const }]]); },
   });
   const red = await laptop('rowan');
@@ -52,7 +67,7 @@ test('find/ is handed one day of one child, with what was seen before', async ()
 
 test('words for a picture we do not hold are dropped without complaint, and a second copy changes nothing', async () => {
   const given: FindInput[] = [];
-  const { blue, laptop, dataDir } = await ready({ findInDay: (input) => { given.push(input); return nothingFound; } });
+  const { blue, laptop, dataDir } = await ready({ household: withMessages('juniper', 'rowan'), findInDay: (input) => { given.push(input); return nothingFound; } });
   const green = await laptop('juniper');
   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
   await green.call('sendPageWords', { pages: [words('p1', 'Somebody Else')] }); // Not the laptop that took it.
@@ -138,8 +153,22 @@ test('a picture that a parent keeps past its days can be marked as looked at the
   expect((await alex.call('notes', { childId: 'juniper', localDate: '2026-12-08' })).opened).toEqual(['kept']);
 });
 
+test('a picture kept for longer keeps its words no longer than the usual days', async () => {
+  const { alex, blue, clock, dataDir, family } = await ready({ household: withMessages('juniper') });
+  await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
+  await blue.call('sendPageWords', { pages: [words('p1')] });
+  await alex.call('keepPicture', { keepId: 'keep-1', pictureId: 'p1', note: null, reviewOn: null });
+  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
+  const held = (): number[] => ['pictures', 'page_words'].map((t) => all(db, `SELECT * FROM ${t}`).length);
+  expect(held()).toEqual([1, 1]);
+  clock.now = start + 8 * day;
+  await family.cleanUp();
+  expect(held()).toEqual([1, 0]);
+  db.close();
+});
+
 test('after seven days all that was said and counted is hidden at once, then off the disk', async () => {
-  const { alex, blue, clock, dataDir, family } = await ready();
+  const { alex, blue, clock, dataDir, family } = await ready({ household: withMessages('juniper') });
   await blue.call('sendMinute', pictured(start - minute, 'https://docs.example/castles', 'Castles', 'p1'));
   await blue.call('sendPageWords', { pages: [words('p1')] });
   await blue.call('sendClaims', { claims: [claim()] });
@@ -200,5 +229,16 @@ test('what a child said of a page that was locked away no longer names it, to a 
     expect(JSON.stringify(notes)).not.toMatch(/secret title|pictures\.example|my own words/);
     expect(notes.claims.find((c) => c.id === 'about-it')).toMatchObject({ button: 'for-school', page: null, words: null });
     expect(notes.claims.find((c) => c.id === 'about-maths')).toMatchObject({ words: 'sums', page: { title: 'Maths' } });
+  }
+});
+
+test('with earlier pictures but no page words held, find/ is told nothing was seen before, so that not everybody is "new". With messages off, sites still are', async () => {
+  for (const on of [true, false]) {
+    const given: FindInput[] = [];
+    const { alex, blue, clock } = await ready({ household: withMessages(...(on ? ['juniper'] : [])), findInDay: (input) => { given.push(input); return nothingFound; } });
+    await blue.call('sendMinute', pictured(start - minute, 'https://www.atlas.example/', 'Atlas', 'p1'));
+    clock.now = start + day;
+    await alex.call('notes', { childId: 'juniper', localDate: null });
+    expect(given.map((g) => g.before)).toEqual([on ? null : { names: new Set(), sites: new Set(['atlas.example']) }]);
   }
 });

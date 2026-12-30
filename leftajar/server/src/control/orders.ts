@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import {
-  ApiError, arrival, canObey, clockAt, playDay, type ChildControl, type Input, type Laptop, type Order, type OrderAnswer, type PressInput,
+  ApiError, arrival, canObey, clockAt, givenBy, playDay, type ChildControl, type Input, type Laptop, type Order, type OrderAnswer, type PressInput,
 } from '@leftajar/contract';
 import { mustBeOpenable, noRules, rulesOn } from './rules.ts';
 import { close, dayNow, endOfDay, isSame, open, parent, type ControlCore } from './shared.ts';
@@ -137,6 +137,7 @@ export function takenBackUnheard(core: ControlCore, childId: string, laptops: re
 function describe({ household: { timeZone } }: ControlCore, what: Order['what']): string {
   switch (what.kind) {
     case 'give': case 'correct': return `${what.kind} ${what.minutes} minutes for ${what.day}`;
+    case 'code': return `a code's ${givenBy(what)} minutes`;
     case 'open-site': return `open-site as ${what.as} until ${what.to}`;
     default: return `${what.kind} from ${clockAt(what.from, timeZone)} to ${clockAt(what.to, timeZone)}`;
   }

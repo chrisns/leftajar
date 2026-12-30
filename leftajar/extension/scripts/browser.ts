@@ -546,7 +546,7 @@ try {
           await request(indexedDB.deleteDatabase('leftajar'));
           const first = new DatabaseShelf();
           await first.addMinute(minute(1), 'one');
-          const newer = indexedDB.open('leftajar', 2);
+          const newer = indexedDB.open('leftajar', 9);
           newer.onupgradeneeded = () => { newer.result.createObjectStore('rules', { keyPath: 'id' }).put({ id: 'kept' }); };
           (await request(newer)).close();
           const shelf = new DatabaseShelf();

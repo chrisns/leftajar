@@ -25,8 +25,8 @@ export type Fun = {
   pot: Pot; rules: Rules; plan: ReturnType<typeof planFor>;
   /** Clock times today, after any order that moves them. */
   opens: string; shuts: string;
-  /** In force, or coming in a few minutes. */
-  stop: { from: string; until: string; by: string } | null;
+  /** In force, or coming in a few minutes. `after`: a code read out later goes over it, and it goes on when the code ends, at `from`. */
+  stop: { from: string; until: string; by: string; after: 'code' | null } | null;
   /** Seconds of fun hours still to come today, stops taken off. */
   room: number;
   /** Seconds that can really be used in them. 0 while fun is not open. */
@@ -50,17 +50,23 @@ export function funNow({ day, rules: held, orders, used }: Held, at: string): Fu
   const normally = momentOf(day, laptopCloses !== null && !slip && laptopCloses < plan.funCloses ? laptopCloses : plan.funCloses, rules.timeZone);
   // The newest that has begun today takes the place of those before it, even if it ends sooner.
   const longer = newest(orders, 'fun-until', (o) => Date.parse(o.what.from) <= Date.parse(at) && playDay(o.what.from, rules.timeZone) === day);
-  const shuts = longer && Date.parse(longer.what.to) > Date.parse(normally) ? longer.what.to : normally;
-  const stops = ofKind(orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > Date.parse(at));
-  const running = stops.filter((o) => within(o.what, at)).sort((a, b) => Date.parse(b.what.to) - Date.parse(a.what.to))[0];
-  const coming = stops.sort((a, b) => Date.parse(a.what.from) - Date.parse(b.what.from))[0];
-  const stop = running ?? coming;
+  // A code from a grown-up goes over the hours while it runs.
+  const codes = ofKind(orders, 'code').filter((o) => within(o.what, at)).map((o) => o.what);
+  const shuts = [normally, ...(longer ? [longer.what.to] : []), ...codes.map((c) => c.to)].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
+  // As rules/ has it: a code goes over a stop from before it, and a stop pressed after the code ends that.
+  const stops = ofKind(orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > Date.parse(at)).flatMap(({ by, what }): NonNullable<Fun['stop']>[] => {
+    const over = within(what, at) ? codes.filter((c) => Date.parse(c.from) >= Date.parse(what.from)).map((c) => c.to).sort((a, b) => Date.parse(b) - Date.parse(a))[0] : undefined;
+    if (over === undefined) return [{ from: what.from, until: what.to, by, after: null }];
+    return Date.parse(over) < Date.parse(what.to) ? [{ from: over, until: what.to, by, after: 'code' }] : [];
+  });
+  const running = stops.filter((s) => Date.parse(s.from) <= Date.parse(at)).sort((a, b) => Date.parse(b.until) - Date.parse(a.until))[0];
+  const stop = running ?? stops.sort((a, b) => Date.parse(a.from) - Date.parse(b.from))[0] ?? null;
   const { shut } = decide({ url: aGame, now: at, rules: { ...rules, unlisted: 'just-play' }, orders, used, claim: null });
   const room = roomForFun({ rules, orders, now: at });
   return {
     now: shut === null ? 'open' : shut === 'no-time-left' ? 'used-up' : running ? 'stopped' : Date.parse(at) < Date.parse(opens) ? 'not-yet' : 'shut',
     pot: sum, rules, plan, opens, shuts, room,
-    stop: stop ? { from: stop.what.from, until: stop.what.to, by: stop.by } : null,
+    stop,
     fits: shut === null ? Math.min(sum.funLeft, room) : 0,
   };
 }

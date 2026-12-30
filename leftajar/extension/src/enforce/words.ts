@@ -1,6 +1,6 @@
-import { clockAt, localDate, type Ask, type AskAnswer, type Order, type WhyShut } from '@leftajar/contract';
+import { addDays, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
-import type { Data } from './state.ts';
+import { allOrders, type Data } from './state.ts';
 
 /** With cover-words.ts, every word the child reads from here. A person is named when a person decided. */
 export const minutes = (seconds: number): string => hoursAnd(Math.ceil(seconds / 60));
@@ -44,27 +44,58 @@ export function whenAt(instant: string, now: string, timeZone: string): string {
   const clock = clockAt(instant, timeZone);
   return days === 0 ? clock : days === 1 ? clock + ' tomorrow' : clock + ' on ' + new Date(then).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 }
+/** "today", "tomorrow", or "Saturday" when there is no play before then. */
+const dayWords = (day: string, now: string, timeZone: string): string => {
+  const today = playDay(now, timeZone);
+  return day === today ? 'today' : day === addDays(today, 1) ? 'tomorrow' : new Date(day).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+};
+export const gaveBackWords = (by: string, given: number, day = 'today'): string => `${by} gave you ${given} ${given === 1 ? 'minute' : 'minutes'} back, for ${day}.`;
+/** How its id begins, and what is said when messages are found to be on. Each time has an id of its own: a page left open shows one id only once, and still says that it heard. */
+export const messagesNews = 'messages-on-';
+export const messagesOnWords = 'Your grown-ups can now read and search the comments in your Google documents.';
+/** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
+const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
+  asks.some(({ ask }) => ask.kind === 'site' && order.what.kind === 'open-site' && covers(order.what.site, ask.url));
+type Held = Pick<Data, 'rules'> & { asks: readonly Pick<Data['asks'][number], 'ask'>[] };
+/** Made fun by a parent, unasked, when it was open and free: a loss to the child. A site that was shut has been opened, and that is good news. */
+function madeFun(order: Order, { rules, asks }: Held, now: string, timeZone: string): boolean {
+  const { what } = order;
+  if (what.kind !== 'open-site' || what.as !== 'just-play' || askedOf(order, asks)) return false;
+  const inForce = rulesFor(rules, playDay(now, timeZone));
+  const usual = closest([...builtInSites, ...(inForce?.sites ?? [])], `https://${what.site.domain}${what.site.path ?? '/'}`)?.kind ?? inForce?.unlisted;
+  return usual === 'school' || usual === 'neutral' || usual === 'either';
+}
+/** Said when a code is taken, and to the child's other laptops when they hear. */
+export const codeGave = (what: CodeOrder, now: string, timeZone: string): string => `The code gave you ${hoursAnd(givenBy(what))} of fun. It is open until ${whenAt(what.to, now, timeZone)} at home.`;
 /** A parent's order, told to the child. */
-export function news({ by, what }: Order, now: string, timeZone: string): string {
+export function news(order: Order, now: string, timeZone: string, held: Held = { rules: [], asks: [] }): string {
+  const { by, what } = order;
   const until = (to: string): string => whenAt(to, now, timeZone);
   switch (what.kind) {
     case 'give': return `${by} gave you ${what.minutes} more minutes of fun.`;
+    case 'code': return codeGave(what, now, timeZone);
     case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}. Save before then.` : `${by} has stopped fun until ${until(what.to)}.`;
     case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
-    case 'open-site': return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.`;
-    case 'correct': return what.minutes > 0 ? `${by} gave you back ${what.minutes} minutes.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
+    case 'open-site':
+      if (madeFun(order, held, now, timeZone)) return `${what.site.domain}${what.site.path ?? ''} uses fun time from now${clockAt(what.to, timeZone) === '04:00' ? '' : ' until ' + until(what.to)}. ${by} decided.`;
+      return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.${what.as === 'just-play' && !askedOf(order, held.asks) ? ' It uses fun time.' : ''}`;
+    case 'correct': return what.minutes > 0 ? `${gaveBackWords(by, what.minutes, dayWords(what.day, now, timeZone))} Sorry it was late.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
   }
 }
 /** May it pop up over homework? Only what the child is waiting for. A new kind of order does not compile until somebody chooses. */
-const overHomework: Record<Order['what']['kind'], boolean> = { give: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
+const overHomework: Record<Order['what']['kind'], boolean> = { give: true, code: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
 export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
 /** What has not been said yet, in words that are true now, because it may have waited. */
-export function freshNews({ news: all, orders }: Pick<Data, 'news' | 'orders'>, now: number, timeZone: string): Fresh[] {
-  return all.filter((n) => !n.said).flatMap(({ id, text }): Fresh[] => {
+export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' | 'given' | 'asks' | 'rules'>, now: number, timeZone: string): Fresh[] {
+  const orders = allOrders(held);
+  return all.filter((n) => !n.said).flatMap(({ id, text, at }): Fresh[] => {
+    // It waited overnight, and "for today" is no longer so.
+    if (id.startsWith('gave-')) return playDay(new Date(at).toISOString(), timeZone) === playDay(new Date(now).toISOString(), timeZone) ? [{ id, text, overHomework: true, stop: false }] : [];
     const order = orders.find((o) => 'order-' + o.id === id);
-    if (!order) return [{ id, text, overHomework: id.startsWith('ask-'), stop: false }];
+    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || id.startsWith(messagesNews), stop: false }];
     if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
-    return [{ id, text: news(order, new Date(now).toISOString(), timeZone), overHomework: overHomework[order.what.kind], stop: order.what.kind === 'stop-fun' }];
+    const said = new Date(now).toISOString();
+    return [{ id, text: news(order, said, timeZone, held), overHomework: overHomework[order.what.kind] && !madeFun(order, held, said, timeZone), stop: order.what.kind === 'stop-fun' }];
   });
 }
 export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));

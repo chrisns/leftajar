@@ -41,8 +41,6 @@ jobs:
           while read -r part; do
             grep -qF -- "$part" ../.github/workflows/ci.yml || { echo "No job runs: $part"; exit 1; }
           done < "$RUNNER_TEMP/parts"
-      # Without kubectl the deploy tests would be left out and nobody would be told.
-      - run: kubectl version --client
       - run: npm run typecheck
       - run: npm test
 
@@ -72,10 +70,14 @@ jobs:
             run: node proof/scripts/all.ts parent/test/browser.ts parent/test/with-server.ts extension/scripts/known-page.ts
             browser: true
           - name: Time limits, in the extension
-            run: node proof/scripts/all.ts extension/scripts/enforce-browser.ts extension/scripts/mended-browser.ts extension/scripts/resist-browser.ts
+            run: node proof/scripts/all.ts extension/scripts/enforce-browser.ts extension/scripts/codes-browser.ts extension/scripts/mended-browser.ts extension/scripts/resist-browser.ts
             browser: true
           - name: Time limits, on the parent page
             run: node proof/scripts/all.ts parent/test/control-browser.ts parent/test/mended-browser.ts
+            browser: true
+          # Not in the list above: it needs Docker, and a release from a person's own computer should not.
+          - name: Inside Home Assistant
+            run: node home-assistant/test/live.ts
             browser: true
           - name: Fresh install
             run: node proof/scripts/all.ts proof/scripts/fresh-install.ts

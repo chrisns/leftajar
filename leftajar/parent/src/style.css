@@ -199,6 +199,7 @@ dialog { color: var(--ink); border: 0; }
 .big { font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .small { font-weight: 600; margin-bottom: 4px; }
 .soft { font-size: .875rem; color: var(--soft); }
+.secret { overflow-wrap: anywhere; user-select: all; }
 .time { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; font-size: .875rem; color: var(--soft); }
 .time .big, .time .small { color: var(--ink); }
 .buttons { display: grid; gap: 8px; margin-top: 10px; }
@@ -271,12 +272,17 @@ dialog { color: var(--ink); border: 0; }
 .asked .address { max-width: 100%; font-size: .875rem; color: var(--soft); }
 .reel { margin: 0 -18px; min-width: 0; padding-inline: 18px; gap: 4px; }
 .facts { list-style: none; padding: 0; display: grid; gap: 4px; font-size: .9375rem; }
-.guess { border-left: 3px solid var(--edge); padding-left: 12px; font-size: .9375rem; }
-.guess ul { padding-left: 1.1rem; }
 .nudges { display: grid; gap: 8px; }
 .nudge { display: grid; grid-template-columns: 3rem 48px 4.5rem 48px; align-items: center; gap: 8px; }
 .nudge b { text-align: center; font-variant-numeric: tabular-nums; }
 .nudge button { padding: 0; font-size: 1.25rem; }
+
+/* Counted time a parent may give back */
+.gives { background: var(--card); border-radius: 16px; padding: 12px; margin-top: 12px; }
+.gives h3 { font-size: 1rem; }
+.gives ul { list-style: none; padding: 0; }
+.gives li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9375rem; }
+.gives li > div { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
 
 /* The child's own time */
 .my-time { gap: 12px; margin-bottom: 4px; }
@@ -293,6 +299,8 @@ dialog { color: var(--ink); border: 0; }
 .look li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; gap: 10px; align-items: start; font-size: .9375rem; }
 .look li > div { flex: 1 1 auto; min-width: 0; }
 .look li .frame { flex: none; width: 96px; } .look li > .quiet { flex: none; }
+.look summary { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; }
+.look details[open] > * + * { margin-top: 8px; }
 .look li small { display: block; color: var(--soft); }
 .look p small { display: inline; }
 .look .listed, .not-read { font-weight: 600; } .look li .listed { color: var(--ink); }

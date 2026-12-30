@@ -1,28 +1,8 @@
-import type { Answer, Counted, DayView, RulesDraft } from '@leftajar/contract';
-import { exampleRules } from '@leftajar/contract/example';
+import type { Answer } from '@leftajar/contract';
 import { expect, test } from 'vitest';
 import { giveRows, type GiveRow } from '../src/rows.ts';
+import { at, evening, game, parts, races, usesFun, type Part } from './evening.ts';
 
-type Laptop = DayView['laptops'][number];
-type Here = Counted & { deviceId: string };
-type Part = [url: string, from: string, length: number, as: Counted['as'], claimId?: string];
-const usesFun: RulesDraft = { ...exampleRules.juniper, unlistedAfter: 'uses-fun', trustMinutes: 45 };
-const at = (clock: string, i = 0) => new Date(Date.parse(`2026-12-08T${clock}:00Z`) + i * 60_000);
-const area = { left: 0, top: 0, width: 1366, height: 720 };
-
-function evening(parts: Part[], deviceId = 'a'): { day: { laptops: Laptop[] }; notes: { answers: Answer[]; counted: Here[] } } {
-  const all = parts.flatMap(([url, from, length, as, claimId]) => Array.from({ length }, (_, i) => ({ url, when: at(from, i), as, claimId: claimId ?? null })));
-  return {
-    day: { laptops: [{ deviceId, name: 'Laptop', gaps: [], minutes: all.map(({ url, when }, i) => ({
-      // Taken some way into the minute that is counted.
-      id: `${deviceId}${i}`, at: new Date(when.getTime() + 23_000).toISOString(), screens: [area], otherAppInFront: false,
-      windows: [{ pictured: true as const, source: { kind: 'window' as const, windowId: 1, area, front: true }, page: { url, title: 'Page ' + i }, picture: { id: `${deviceId}p${i}`, takenAt: when.toISOString(), width: 1, height: 1, hasSmall: true } }],
-    })) as unknown as Laptop['minutes'] }] },
-    notes: { answers: [], counted: all.map(({ when, as, claimId }) => ({ at: when.toISOString(), as, claimId, seconds: 60, deviceId })) },
-  };
-}
-const [doodle, races, game] = ['https://doodle.example/', 'https://www.tableracers.example/go?class=4', 'https://games.example/play'];
-const parts: Part[] = [[doodle, '15:45', 45, 'trust'], [races, '16:40', 20, 'trust'], [game, '17:05', 10, 'fun']];
 const short = (rows: GiveRow[]) => rows.map((r) => [r.site, r.spans.map((s) => s.from.slice(11, 16) + '-' + s.to.slice(11, 16)).join(' '), r.seconds / 60, r.returns / 60]);
 const total = (rows: GiveRow[]) => rows.reduce((sum, r) => sum + r.seconds, 0);
 

@@ -699,6 +699,10 @@ await check('cut off a lost or stolen laptop, only after a yes', { expect: /502/
   await page.getByText('You have been signed out. Sign in again.').waitFor();
 });
 await check('a minute later: new pictures, same place', {}, async (page, home) => {
+  // A page fetches on past what is in sight. The first one's would be counted with the next one's, and what is still on its way when the
+  // clock jumps a minute has taken too long, and is rightly asked for again.
+  const quiet = async (): Promise<void> => { for (let was = -1; was !== home.calls.length; await new Promise((done) => setTimeout(done, 700))) was = home.calls.length; };
+  await quiet();
   await page.clock.install();
   const before = home.calls.length;
   await page.reload();
@@ -707,6 +711,7 @@ await check('a minute later: new pictures, same place', {}, async (page, home) =
   const place = await keepPlace(page, 'Rowan'); // further down than the strip that is about to grow by a line
   const height = (): Promise<number> => day(page, 'Juniper').evaluate((d) => d.getBoundingClientRect().height);
   const short = await height();
+  await quiet();
   home.days.juniper![today]![0]!.minutes.push(...minutes('16:42', 1, ['race']));
   await page.clock.runFor(61_000);
   await page.getByRole('region', { name: 'Juniper now' }).getByText('Kart Cup').waitFor();

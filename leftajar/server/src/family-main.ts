@@ -1,3 +1,4 @@
+import { findInDay } from '@leftajar/find';
 import { openFamily } from './family.ts';
 import { readHousehold } from './household.ts';
 import { readPictureKey } from './seal.ts';
@@ -12,7 +13,9 @@ const family = await openFamily({
   dataDir: need(env, 'LEFTAJAR_DATA_DIR'), releaseDir: need(env, 'LEFTAJAR_RELEASE_DIR'), parentDir: need(env, 'LEFTAJAR_PARENT_DIR'),
   household: readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD')),
   pictureKey: readPictureKey(need(env, 'LEFTAJAR_PICTURE_KEY')),
-  onInternalError: logError, onProblem: logProblem,
+  // Set by the Home Assistant integration alone, to a token it makes at each start.
+  inside: env['LEFTAJAR_INSIDE_TOKEN'] ? { token: env['LEFTAJAR_INSIDE_TOKEN'] } : null,
+  onInternalError: logError, onProblem: logProblem, findInDay,
 });
 const hourly = setInterval(() => {
   family.cleanUp().catch((error: unknown) => { logProblem('Old pictures were NOT all deleted. Trying again in an hour'); logError(error); });
