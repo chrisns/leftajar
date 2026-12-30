@@ -581,10 +581,10 @@ The server is part of the integration, so this is how it is updated. Do it befor
 2. Copy the database and the pictures, with the server stopped, for a container called `homeassistant`:
    ```sh
    docker stop homeassistant
-   docker cp homeassistant:/leftajar/data ./leftajar-before
+   docker cp homeassistant:/leftajar/data ~/leftajar-before
    docker start homeassistant
    ```
-   The copy holds pictures and nothing deletes it. Keep it where only parents can open it, outside the code, and remove it once the new server works.
+   The copy holds pictures and nothing deletes it. Keep it where only parents can open it, never in a folder of code, and remove it once the new server works.
 3. In `leftajar/`:
    ```sh
    npm ci
