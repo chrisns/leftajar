@@ -29,6 +29,8 @@ export type UsedCode = z.infer<typeof UsedCode>;
 export const CodeView = z.object({
   /** null: none, or stopped. */
   setting: z.object({ minutes, by: ShortText, at: Instant }).nullable(),
+  /** Did it say, when last heard, that it knows what codes are? If not it must update first. Not there from 0.2.1's server. */
+  canUse: z.boolean().optional(),
   /** Has the laptop got it as it is now? */
   onLaptop: z.boolean(),
   /** Newest first, for as long as pictures are kept. */

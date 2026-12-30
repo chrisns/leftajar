@@ -22,9 +22,9 @@ export async function checkIn(core: ControlCore, news: News, laptop: Laptop, sai
   transaction(core.db, () => {
     heardBack(core, laptop, said.done);
     heardCodes(core, laptop, said.codes);
-    run(core.db, `INSERT INTO check_ins (laptop_id, at, rules_version, refused) VALUES (?, ?, ?, ?)
-      ON CONFLICT DO UPDATE SET at = excluded.at, rules_version = excluded.rules_version, refused = excluded.refused`,
-    laptop.deviceId, core.now(), said.rulesVersion, said.rulesRefused === null ? null : close(core, said.rulesRefused, about(laptop.deviceId)));
+    run(core.db, `INSERT INTO check_ins (laptop_id, at, rules_version, refused, knows_codes) VALUES (?, ?, ?, ?, ?)
+      ON CONFLICT DO UPDATE SET at = excluded.at, rules_version = excluded.rules_version, refused = excluded.refused, knows_codes = excluded.knows_codes`,
+    laptop.deviceId, core.now(), said.rulesVersion, said.rulesRefused === null ? null : close(core, said.rulesRefused, about(laptop.deviceId)), Number(said.codes !== undefined));
   });
   const settled = allConfirmed(core, laptop) && codesToTell(core, laptop, said.codes) === undefined && (said.rulesRefused !== null || versionToTell(core, laptop.childId, said.rulesVersion) <= said.rulesVersion);
   await news.wait(laptop, settled ? said.waitSeconds * 1000 : Math.min(said.waitSeconds * 1000, shortWaitMs), gone);

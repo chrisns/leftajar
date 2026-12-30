@@ -76,3 +76,9 @@ export const fifthStep = `
     id TEXT PRIMARY KEY, laptop_id TEXT NOT NULL REFERENCES laptops(id) ON DELETE CASCADE, child_id TEXT NOT NULL, at INTEGER NOT NULL, minutes INTEGER NOT NULL
   ) STRICT;
 `;
+
+/** The sixth: whether a laptop spoke of codes when it was last heard. Not its version: an undo sends older code out under a higher one. */
+export const sixthStep = `
+  ALTER TABLE check_ins ADD COLUMN knows_codes INTEGER NOT NULL DEFAULT 0;
+  UPDATE check_ins SET knows_codes = 1 WHERE laptop_id IN (SELECT laptop_id FROM code_secrets WHERE held > 0);
+`;
