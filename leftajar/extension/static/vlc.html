@@ -10,6 +10,8 @@
 // film.ts believes nothing it says that matters. To stop the film it takes this whole page away.
 const say = (what, more) => parent.postMessage({ what, ...more }, '*');
 const address = (part, type = 'text/javascript') => URL.createObjectURL(new Blob([part], { type }));
+// A call connection is a way out that no rule in manifest.json closes, so it goes before anything of VLC's runs.
+for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection']) delete globalThis[name];
 let player;
 let seeking = false;
 async function begin({ page, worker, engine, worklet, wasm, font, film, words, at, play }) {

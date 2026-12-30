@@ -145,10 +145,16 @@ try {
           'a picture': () => new Promise((yes, no) => { Object.assign(new Image(), { onload: yes, onerror: no, src: 'https://game.example/a.png' }); }),
           'a socket': () => new Promise((yes, no) => { Object.assign(new WebSocket('ws://127.0.0.1:${port}/'), { onopen: yes, onerror: no }); }),
         };
+        if ('RTCPeerConnection' in globalThis || 'webkitRTCPeerConnection' in globalThis) got.push('calls');
         for (const [name, go] of Object.entries(tries)) { try { await go(); got.push(name); } catch { /* as it should be */ } }
         return got;
       })()`);
       if (found.length > 0) throw new Error('It has ' + found.join(', '));
+      let left = false;
+      http.on('request', ({ url }) => { if (url === '/leaving') left = true; });
+      await walled()!.evaluate(`location.href = 'http://127.0.0.1:${port}/leaving'`).catch(() => undefined);
+      await pause(1500);
+      if (left) throw new Error('It can send itself to a site');
     });
     if (!vlc) await check('neither menu offers to save a kept film back into Files', async () => {
       if ((await page.locator('video').getAttribute('controlslist'))?.includes('nodownload') !== true) throw new Error('The menu of the player has Download in it');
