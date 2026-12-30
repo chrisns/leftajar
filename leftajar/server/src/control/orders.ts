@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import {
-  ApiError, arrival, canObey, clockAt, givenBy, playDay, type ChildControl, type Input, type Laptop, type Order, type OrderAnswer, type PressInput,
+  ApiError, arrival, canObey, clockAt, endsCode, givenBy, playDay, type ChildControl, type Input, type Laptop, type Order, type OrderAnswer, type PressInput,
 } from '@leftajar/contract';
 import { mustBeOpenable, noRules, rulesOn } from './rules.ts';
 import { close, dayNow, endOfDay, isSame, open, parent, type ControlCore } from './shared.ts';
@@ -77,12 +77,16 @@ export function takeBack(core: ControlCore, by: string, { childId, orderId }: In
 /**
  * Everything that still matters, oldest first. A "fun until" that is over still matters while one it replaced would be running:
  * a laptop goes by the newest it is given, so without it the older, longer one would come back. That older one ends by 04:00, so a day back is enough.
+ * A stop that is over still matters while we send a code that it ended, or the code would come back. That can be for the whole of the next day, and one day has 25 hours.
  */
 export function ordersNow(core: ControlCore, childId: string): Order[] {
   const now = core.now();
   let olderRuns = false;
-  return read(core, childId, now - dayMs).filter(({ order: { what }, row }) => {
-    const runs = row.ends_at > now;
+  const kept = read(core, childId, now - 2 * dayMs);
+  const codes = kept.flatMap(({ order: { what }, row }) => (what.kind === 'code' && row.ends_at > now ? [what] : []));
+  return kept.filter(({ order, row }) => {
+    const { what } = order;
+    const runs = row.ends_at > now || codes.some((c) => endsCode(order, c));
     if (what.kind !== 'fun-until') return runs;
     olderRuns ||= runs;
     return olderRuns;
@@ -105,6 +109,7 @@ export function heardBack(core: ControlCore, laptop: Laptop, answers: readonly O
 export const allConfirmed = (core: ControlCore, laptop: Laptop): boolean => get(core.db, `SELECT 1 FROM orders WHERE child_id = ? AND ends_at > ? AND taken_back_at IS NULL
   AND NOT EXISTS (SELECT 1 FROM order_answers WHERE order_id = orders.id AND laptop_id = ?)`, laptop.childId, core.now(), laptop.deviceId) === undefined;
 
+const inTime = (answer: OrderAnswer | undefined, endsAt: number): OrderAnswer | null => (answer && Date.parse(answer.at) < endsAt ? answer : null);
 /** For a parent: also those that ended in the last day, as one may have come too late. */
 export function ordersWithArrivals(core: ControlCore, childId: string, laptops: readonly LaptopRow[]): ChildControl['orders'] {
   return read(core, childId, core.now() - dayMs).map(({ order, row }) => {
@@ -112,9 +117,9 @@ export function ordersWithArrivals(core: ControlCore, childId: string, laptops: 
       'SELECT laptop_id, at, result FROM order_answers WHERE order_id = ?', order.id).map((a) => [a.laptop_id, { id: order.id, at: iso(a.at), result: a.result }]));
     return {
       order,
-      // One that joined after the order had ended was never meant to hear of it.
+      // One that joined after the order had ended was never meant to hear of it. One that heard only then was too late, whatever it answered.
       laptops: laptops.filter((l) => l.paired_at < row.ends_at)
-        .map((l) => ({ deviceId: l.id, arrival: arrival(l.version, answers.get(l.id) ?? null, row.ends_at <= core.now()) })),
+        .map((l) => ({ deviceId: l.id, arrival: arrival(l.version, inTime(answers.get(l.id), row.ends_at), row.ends_at <= core.now()) })),
     };
   });
 }

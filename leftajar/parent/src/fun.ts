@@ -1,5 +1,5 @@
 import {
-  addDays, clockAt, dayTurnsAt, localDate, planFor, playDay, pot, readable, rulesFor, within,
+  addDays, clockAt, dayTurnsAt, localDate, planFor, playDay, pot, readable, rulesFor, within, withCodesCut,
   type ChildControl, type Order, type Pot, type Rules, type Used,
 } from '@leftajar/contract';
 import { decide, roomForFun } from '@leftajar/rules';
@@ -38,7 +38,8 @@ const aGame = 'https://play.invalid/';
  * rules/ says whether a game would be open, so the card and the laptop cannot differ. The clock times are only for the words. null if no parent has ever saved rules, and then nothing is timed.
  * The minutes are pot()'s, so this cannot tell a different story from the laptop.
  */
-export function funNow({ day, rules: held, orders, used }: Held, at: string): Fun | null {
+export function funNow({ day, rules: held, orders: all, used }: Held, at: string): Fun | null {
+  const orders = withCodesCut(all);
   const rules = rulesFor(held, day);
   if (!rules) return null;
   const plan = planFor(rules, day);
@@ -53,9 +54,9 @@ export function funNow({ day, rules: held, orders, used }: Held, at: string): Fu
   // A code from a grown-up goes over the hours while it runs.
   const codes = ofKind(orders, 'code').filter((o) => within(o.what, at)).map((o) => o.what);
   const shuts = [normally, ...(longer ? [longer.what.to] : []), ...codes.map((c) => c.to)].reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
-  // As rules/ has it: a code goes over a stop from before it, and a stop pressed after the code ends that.
+  // As rules/ has it: a code goes over a stop pressed before it. One pressed after it has cut it short, so it does not reach past that.
   const stops = ofKind(orders, 'stop-fun').filter((o) => Date.parse(o.what.to) > Date.parse(at)).flatMap(({ by, what }): NonNullable<Fun['stop']>[] => {
-    const over = within(what, at) ? codes.filter((c) => Date.parse(c.from) >= Date.parse(what.from)).map((c) => c.to).sort((a, b) => Date.parse(b) - Date.parse(a))[0] : undefined;
+    const over = codes.map((c) => c.to).filter((to) => Date.parse(to) > Math.max(Date.parse(what.from), Date.parse(at))).sort((a, b) => Date.parse(b) - Date.parse(a))[0];
     if (over === undefined) return [{ from: what.from, until: what.to, by, after: null }];
     return Date.parse(over) < Date.parse(what.to) ? [{ from: over, until: what.to, by, after: 'code' }] : [];
   });
@@ -74,6 +75,13 @@ export function funNow({ day, rules: held, orders, used }: Held, at: string): Fu
 export function withMore({ day, rules: held, orders, used }: Held, fun: Fun, minutes: number, at: string): number {
   const gift: Order = { id: 'not-sent-yet', by: '?', at, what: { kind: 'give', day, minutes } };
   return pot(rulesFor(held, day) ?? fun.rules, day, [...orders, gift], used).funLeft;
+}
+
+/** What would be left if fun were stopped from then. The unused minutes of a code that is running go with it. */
+export function keptAfter({ day, rules: held, orders, used }: Held, at: string, from: string): number {
+  const rules = rulesFor(held, day);
+  const stop: Order = { id: 'not-sent-yet', by: '?', at, what: { kind: 'stop-fun', from, to: endOfDay(day, rules?.timeZone ?? 'Europe/London') } };
+  return rules ? pot(rules, day, [...orders, stop], used).funLeft : 0;
 }
 
 type Kind = Order['what']['kind'];

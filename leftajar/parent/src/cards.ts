@@ -1,4 +1,4 @@
-import { clockAt, costOf, playDay, readable, rulesFor, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
+import { clockAt, costOf, playDay, readable, rulesFor, withCodesCut, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
 import { funNow, heldBy, ofKind, type Fun, type Held } from './fun.ts';
 import { html, type Html } from './html.ts';
 import { waitingRules, type ShownChild } from './host.ts';
@@ -70,8 +70,13 @@ const rulesComing = (control: ChildControl): Html | false => { const waiting = w
 export const nameOf = (child: ShownChild, deviceId: string): string => child.laptops.find((l) => l.deviceId === deviceId)?.name ?? 'A laptop';
 
 /** What has been pressed, and whether each laptop has heard. Nothing is called done before the laptop says so. */
+/** A code that was stopped says when it ended, and what it gave until then. */
+function shownOrders(child: ShownChild) {
+  const cut = new Map(withCodesCut(readable(child.control.orders.map((o) => o.order))).map((o) => [o.id, o]));
+  return child.control.orders.flatMap(({ order: { id }, laptops }) => { const order = cut.get(id); return order ? [{ child, order, laptops }] : []; });
+}
 export function drawOrders(children: readonly ShownChild[], at: string, timeZone: string, senders: ReadonlyMap<string, Sender>): Html | false {
-  const rows = children.flatMap((child) => child.control.orders.flatMap(({ order, laptops }) => (order.what === null || playDay(order.at, timeZone) !== child.control.day ? [] : [{ child, order, laptops }])))
+  const rows = children.flatMap((child) => shownOrders(child).filter(({ order }) => playDay(order.at, timeZone) === child.control.day))
     .sort((a, b) => Date.parse(b.order.at) - Date.parse(a.order.at));
   // One taken back still counts on a laptop that has not heard of it.
   const gone = children.flatMap((child) => (child.control.takenBack ?? []).flatMap(({ order, by, waiting }) => (order.what === null ? [] : [{ child, order, by, waiting }])));

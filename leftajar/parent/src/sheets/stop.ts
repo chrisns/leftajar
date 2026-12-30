@@ -1,5 +1,5 @@
 import { clockAt } from '@leftajar/contract';
-import { endOfDay, funNow } from '../fun.ts';
+import { endOfDay, funNow, keptAfter } from '../fun.ts';
 import { html } from '../html.ts';
 import { heldOf, senderFor, type Host } from '../host.ts';
 import { minutes, minutesOf, stillWords } from '../say.ts';
@@ -22,11 +22,12 @@ export function stopSheet(host: Host, childId: string): Sheet {
       const fun = funNow(heldOf(host, childId), host.now());
       const zone = host.timeZone();
       const from = Date.parse(host.now()) + Number(wait) * 60_000;
+      const kept = keptAfter(heldOf(host, childId), host.now(), new Date(from).toISOString());
       const last = Date.parse(endOfDay(control.day, zone));
       const until = length === '' ? last : Math.min(last, from + Number(length) * 60_000);
       return html`${chips('wait', 'When?', waits, wait)}${chips('length', 'For how long?', lengths, length)}
         ${well(`Fun stops ${wait === '0' ? 'at once' : 'at ' + clockAt(new Date(from).toISOString(), zone)}${until === last ? ' and stays off for the rest of today.' : ` and may start again at ${clockAt(new Date(until).toISOString(), zone)}.`}`,
-          fun && fun.pot.funLeft > 0 && until < Date.parse(fun.shuts) && `${name} keeps the ${minutes(fun.pot.funLeft)} left.`)}
+          fun && kept > 0 && until < Date.parse(fun.shuts) && `${name} keeps the ${minutes(kept)} left.`)}
         ${wait === '0' && html`<p class="heads-up">A game that is open can close at once, saved or not. "In 5 min" gives time to save.</p>`}
         <p class="soft">Homework sites and help stay open. So does a page ${name} ${hasClock(host.child(childId).control) ? html`opens again with "${stillWords}"` : html`marks "For school"`}: to shut that one, put its site on the list as Fun, from today. If the laptop is shut or away, fun stops when it next hears from home.</p>`;
     },

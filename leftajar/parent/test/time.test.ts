@@ -3,7 +3,7 @@ import { exampleRules } from '@leftajar/contract/example';
 import type { Order, Rules } from '@leftajar/contract';
 import { drawRules, drawTime, funWords } from '../src/cards.ts';
 import { firstRules } from '../src/saving.ts';
-import { endOfDay, funNow, momentOf, type Held } from '../src/fun.ts';
+import { endOfDay, funNow, keptAfter, momentOf, type Held } from '../src/fun.ts';
 import { minutes, orderWords, trustWords, unlistedWords } from '../src/say.ts';
 
 const zone = 'Europe/London';
@@ -52,6 +52,18 @@ test('what fits is what is left, or the hours of fun still to come today, on bot
   expect(now(held({ orders: [order({ kind: 'stop-fun', from: '2026-12-22T12:05:00Z', to: '2026-12-22T13:05:00Z' })] }), '12:00').fits).toBe(7200);
   expect(now(held({ orders: [order({ kind: 'stop-fun', from: '2026-12-22T19:10:00Z', to: '2026-12-22T19:40:00Z' })] }), '19:00').fits).toBe(1800);
   expect(now(held(), '21:00').fits).toBe(0);
+});
+test('a code goes over a stop pressed before it, and one pressed after it ends it with its unused minutes', () => {
+  const code = order({ kind: 'code', from: '2026-12-22T16:05:00Z', to: '2026-12-22T17:05:00Z', gives: [{ day, minutes: 60 }] }, '2026-12-22T16:05:00Z');
+  const stop = (pressed: string, from: string) => order({ kind: 'stop-fun', from: `2026-12-22T${from}:00Z`, to: '2026-12-23T04:00:00Z' }, `2026-12-22T${pressed}:00Z`);
+  const soon = held({ orders: [stop('16:00', '16:10'), code] });
+  expect([now(soon, '16:06'), now(soon, '16:30')].map((f) => [f.now, f.stop?.from, f.stop?.after])).toEqual([['open', '2026-12-22T17:05:00Z', 'code'], ['open', '2026-12-22T17:05:00Z', 'code']]);
+  expect(now(soon, '17:05')).toMatchObject({ now: 'stopped' });
+  const ended = held({ orders: [code, stop('16:20', '16:25')] });
+  expect(now(ended, '16:21')).toMatchObject({ now: 'open', stop: { from: '2026-12-22T16:25:00Z', after: null }, pot: { funLeft: 7200 + 1200 } });
+  expect(now(ended, '16:25').now).toBe('stopped');
+  expect(keptAfter(held({ orders: [code] }), '2026-12-22T16:20:00Z', '2026-12-22T16:25:00Z')).toBe(7200 + 1200);
+  expect(keptAfter(held(), '2026-12-22T16:20:00Z', '2026-12-22T16:25:00Z')).toBe(7200);
 });
 test('a stop wins over everything, tells who, and ends by itself', () => {
   const stopped = held({ orders: [order({ kind: 'stop-fun', from: '2026-12-22T16:00:00Z', to: '2026-12-22T17:00:00Z' }), order({ kind: 'fun-until', from: '2026-12-22T16:00:00Z', to: '2026-12-22T21:00:00Z' })] });

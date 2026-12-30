@@ -29,6 +29,33 @@ export const CodeOrder = z.object({
 export type CodeOrder = z.infer<typeof CodeOrder>;
 export const givenBy = (what: CodeOrder): number => what.gives.reduce((sum, g) => sum + g.minutes, 0);
 
+/**
+ * A stop pressed after a code was typed ends that code for good, from the moment the stop begins, also once the stop itself is over.
+ * It goes by when it was pressed: "stop in 10 minutes", and then a code read out, is a parent who has changed their mind.
+ */
+export const endsCode = (stop: Order, code: CodeOrder): boolean => stop.what.kind === 'stop-fun'
+  && Date.parse(stop.at) > Date.parse(code.from) && Date.parse(stop.what.from) < Date.parse(code.to);
+
+/** Every order, with each code that was stopped cut short: open only until the stop, and only the minutes up to there. The rest are lost. Doing it twice changes nothing. */
+export function withCodesCut(orders: readonly Order[]): Order[] {
+  return orders.map((order) => {
+    const { what } = order;
+    if (what.kind !== 'code') return order;
+    const stops = orders.filter((o) => endsCode(o, what)).map((o) => (o.what as { from: string }).from);
+    if (stops.length === 0) return order;
+    const to = stops.reduce((a, b) => (Date.parse(b) < Date.parse(a) ? b : a));
+    // One typed while another ran has its minutes at the end. A minute begun is a whole one.
+    const begins = Date.parse(what.to) - givenBy(what) * 60_000;
+    let left = Math.max(0, Math.ceil((Date.parse(to) - begins) / 60_000));
+    const gives = what.gives.flatMap(({ day, minutes }) => {
+      const some = Math.min(minutes, left);
+      left -= some;
+      return some > 0 ? [{ day, minutes: some }] : [];
+    });
+    return { ...order, what: { ...what, to, gives } };
+  });
+}
+
 /** From a parent's correction. Below zero takes: only ever made by a parent, and only if the rules allow it. */
 const correct = z.object({ kind: z.literal('correct'), day: LocalDate, minutes: z.number().int().min(-1440).max(1440).refine((m) => m !== 0, 'Must move something'), correctionId: Id });
 const Known = z.object({

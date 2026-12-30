@@ -39,6 +39,26 @@ test('with no way home a code opens the game for an hour, says so, and works onc
   await laptop.pass(2 * 60);
   expect(told(tab)?.cover?.title).toBe("Today's fun time is used up");
 });
+test('a code after a stop is open for its own time and no longer', async () => {
+  const { laptop, tab, type } = await away({ codes: { ...codes, minutes: 120 } });
+  await type(await shown(laptop.time));
+  await laptop.pass(20 * 60);
+  const pressed = new Date(laptop.time).toISOString();
+  laptop.chrome.killWorker();
+  const saved = laptop.saved;
+  expect(saved.given).toHaveLength(1);
+  const again = new Laptop({ rules: [exampleRules.juniper], codes, given: saved.given, used: [{ day: '2026-12-08', funSeconds: 3600 + 1200, trustSeconds: 0 }],
+    orders: [{ id: 'stop', by: 'Alex', at: pressed, what: { kind: 'stop-fun', from: pressed, to: '2026-12-09T04:00:00.000Z' } }] });
+  again.time = laptop.time + 10 * minute;
+  const page = again.chrome.open(cloudgame);
+  await again.boot();
+  expect(told(page)?.cover).not.toBe(null);
+  expect(await again.act({ what: 'code', typed: await shown(again.time) }, page)).toBe('The code gave you 1 hr of fun. It is open until 18:30 at home.');
+  expect(told(page)?.cover).toBe(null);
+  await again.pass(61 * 60);
+  expect(told(page)?.cover).not.toBe(null);
+  expect(told(tab)).toBeDefined();
+}, 60_000);
 test('the secret and the codes reach no page', async () => {
   const { laptop, tab, type } = await away();
   await type(await shown(laptop.time));

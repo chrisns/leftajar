@@ -1,4 +1,4 @@
-import { codesFor, stepAt, type CodeOrder, type Order } from '@leftajar/contract';
+import { codesFor, stepAt, type Order } from '@leftajar/contract';
 import { giftsFrom } from '@leftajar/rules';
 import { addNews } from './link.ts';
 import { allOrders, type Data, type State } from './state.ts';
@@ -49,8 +49,7 @@ export async function useCode(state: State, typed: string, now: number, clockAtH
     throw new Error(`That code did not work. Try the next one. For a grown-up: the time at home should be ${clockAtHome} now.`);
   }
 
-  const running = allOrders(data).flatMap(({ what }): CodeOrder[] => (what.kind === 'code' && Date.parse(what.to) > now ? [what] : []));
-  const what = giftsFrom(now, data.codes.minutes, running, zone);
+  const what = giftsFrom(now, data.codes.minutes, allOrders(data), zone);
   const order: Order = { id: crypto.randomUUID(), by: 'A code', at: what.from, what };
   const before = { lastStep: data.lastStep, tries: data.tries, given: data.given };
   Object.assign(data, { lastStep: step, tries: { wrong: 0, waitMs: 0 }, given: [...data.given, { order, sent: false }] });
