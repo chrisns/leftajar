@@ -136,7 +136,8 @@ try {
 
   const first = await nextMinute();
   await step('a picture arrives by itself and is on the parent page', async () => {
-    await until('it arrives', 20, async () => (await minutes()).length > 0);
+    // The one from joining can be a minute older. The page asks home once a minute, so it is loaded again only when this minute's is there.
+    await until('it arrives', 20, async () => (await minutes()).some((m) => clock(Date.parse(m.at)) === clock(first)));
     await phone.reload();
     // Pictures are at least 30 seconds apart, so the one after joining and the timer's own can both be from this minute.
     await phone.getByRole('button', { name: clock(first) + ', Page at docs.example' }).first().waitFor();
