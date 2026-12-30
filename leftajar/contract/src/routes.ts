@@ -12,7 +12,7 @@ import { ChildControl, DayNotes } from './control-views.ts';
 import { FamilyWords, mostWordsBytes, PageWords, SearchResult, Trouble } from './words.ts';
 
 const Nothing = z.object({});
-/** The ids in new-limits.ts that the laptop knows. Left out by 0.2.0, which knows none. */
+/** The ids in new-limits.ts that the laptop knows. Left out by 0.2.1 and before, which know none. */
 const knows = z.array(ShortText).max(200).optional();
 const route = <C extends 'laptop' | 'parent', I extends z.ZodType, O extends z.ZodType>(caller: C, input: I, output: O) => ({ caller, input, output });
 

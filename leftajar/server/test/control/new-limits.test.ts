@@ -16,7 +16,7 @@ async function twoLaptops() {
   pretendNew();
   const server = await ready();
   const { alex, blue, laptop, control } = server;
-  const green = await laptop('juniper', '0.2.1');
+  const green = await laptop('juniper', '0.2.2');
   await alex.call('saveRules', save(1, plain(2)));
   const knows = limitsKnown();
   const [old, now] = [
