@@ -18,13 +18,13 @@ Google lets nothing but a person make a new item.
 
 > THIS EXTENSION IS PUBLISHED TO (your domain) ONLY.
 >
-> Leftajar takes a picture of the Chrome windows on a child's Chromebook once a minute and sends it to a server that the family runs at home. It is open about it: the child is told in plain words before it starts, its sign stays in the toolbar, and the child can see every picture that their parents can.
+> Leftajar takes a picture of the Chrome windows on a child's Chromebook once a minute and sends it to a server that the family runs at home. It is open about it: the laptop shows in plain words what it does before it starts, it has a sign in the toolbar, and the child can see the pictures too.
 >
 > Parents can also set limits on fun time and sites. The child sees the same limits, is told why a page closed, and can ask for more time. Films saved on the laptop play inside Leftajar, so that they count as fun time too.
 >
-> Banks, sign-in and password pages, video calls and a list of help sites are never pictured, and the parent is never told which page was left out. The camera and microphone are never used.
+> It is made to leave out banks, sign-in and password pages, video calls and a list of help sites, and the parent is never told which page was left out. A page it does not recognise may be pictured. The camera and microphone are never used.
 >
-> It needs the family's own Leftajar server. Nothing is sent to the developer.
+> It needs the family's own Leftajar server, and sends to nowhere else. The developer is a parent in the family that this listing is for, and sees its pictures as a parent.
 
 **Category:** Tools. **Language:** English (UK). **Homepage:** `https://chrisns.github.io/leftajar/`
 
@@ -39,29 +39,29 @@ Google lets nothing but a person make a new item.
 | `alarms` | The one-minute timer |
 | `declarativeNetRequest` | Closes sites that a parent has shut, by an exact rule, without reading what is visited |
 | `idle` | No picture is taken while the laptop is locked or nobody is using it |
-| `scripting` | Looks for a password or card box in a page before it is pictured, so that the page can be left out |
-| `storage` | The settings, and the address of the family's server |
+| `scripting` | Looks for a password or card box in a page before it is pictured, so that the page can be left out. Shows the time left on a page. Copies document comments, if a parent has turned that on |
+| `storage` | The settings, the limits, and the family's server and the laptop's pass to it |
 | `system.display` | Where the screens are, to know which windows can be seen |
 | `tabs` | The address and name of the page pictured, and taking the picture |
 | `unlimitedStorage` | Pictures wait on the laptop while the server at home cannot be reached. Films kept for a trip |
 | `webNavigation` | Finds the frames in a page, so that one holding a bank or help site is left out. Applies limits when a page changes |
-| Host permission, all sites | A child may visit any site. Pictures, limits and the check for private pages must work on each. Help sites get no content script |
+| Host permission, all sites | A child may visit any site. Pictures, limits and the check for private pages must work on each. The help sites on its list get no content script |
 
 **Remote code:** no. All of it is in the package, with the film engine.
 
-**Data collected:** personally identifiable information, authentication information (no, unless a page shows it), personal communications, web history, user activity, website content. Read the words beside each box and tick what is true. If in doubt, tick it: a picture can show anything on a page.
+**Data collected:** tick web history, user activity, website content and personal communications. A picture can show anything on a page, so tick the others too, such as names, health, money and location, wherever the words beside the box fit that. Then the three promises about how data is used, once you have read them.
 
 **Privacy policy:** `https://chrisns.github.io/leftajar/privacy.html`
 
 ## Test instructions
 
-> This is a private extension for one family. It sends only to their own server at home, which cannot be reached from outside, so there is no login to give.
+> This is a private extension for one family. The developer is a parent in it. It sends only to that family's own server, which is kept inside the home network and holds a child's pictures, so I cannot give a login to it. If you need to see the whole thing work, please ask, and I will set up a test server with a made-up family.
 >
-> Without a server you can see: the setup page, which opens by itself and has the full disclosure and the consent button; and that nothing is pictured or sent before that button has been pressed and the laptop has joined.
+> Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.
 >
-> The server and all of the source are public, to run or to read: https://github.com/chrisns/leftajar
+> All of the source, with the server, is public: https://github.com/chrisns/leftajar
 >
-> vlc/libvlc.wasm is VLC, built from its public source and not changed or hidden by us. The source, patches and build steps are in leftajar/extension/vlc-engine in that repository. It runs in a sandboxed page with no Chrome powers and no network, and plays only films saved on the laptop.
+> vlc/libvlc.wasm is VLC compiled to WebAssembly, to play films saved on the laptop that Chrome cannot. It is a changed VLC, with 33 patches from the public libvlc-wasm project. They make VLC and its libraries build for a browser, and mend how it opens, times, seeks and decodes some films and sound. One patch lets libdvdcss build, which unlocks DVDs: this engine was built without libdvdcss, and has no other library for unlocking discs. The patches, the list of sources and the build steps are in leftajar/extension/vlc-engine. It runs in a sandboxed page with no Chrome powers, and its content security policy lets it connect to nothing outside the package.
 
 ## Pictures
 
