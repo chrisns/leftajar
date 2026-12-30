@@ -1,4 +1,4 @@
-import { builtInSites, closest, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
+import { builtInSites, closest, copied, covers, destination, isHelpSite, playDay, readAddress, rulesFor, within, type Claim, type Decide, type Question, type Rules, type SiteRule, type Verdict } from '@leftajar/contract';
 import { opensAt, usedNow } from '@leftajar/rules';
 import { asYouTube, isAlone, isAtHome, isOneSite, onePage, oneSite, straightened } from './address.ts';
 import { allOrders, type Claimed, type State } from './state.ts';
@@ -56,6 +56,14 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
     const verdict = decide(question);
     return { ...verdict, buttons: !pressed || (verdict.site === 'play' && !isAlone(url)) ? [] : verdict.buttons, question, claim: claim && speaksFor(claim, verdict.site) ? claim : null };
   }
+  /**
+   * A translator or an archive shows another site under its own name. Where that site is on the list as fun or closed, so is the copy.
+   * It can only make the answer stricter: a copy of homework is not homework, since anybody can write such an address.
+   */
+  const listed = (url: string): string[] => copied(url).filter((u) => {
+    const kind = closest([...builtInSites, ...sites], u)?.kind;
+    return kind !== undefined && kind !== 'school' && kind !== 'neutral';
+  });
   return {
     rules, broken: state.broken || unjoined, sites, codes: rules !== null && !!data.codes?.secret,
     heldWork: (url) => data.work.some((site) => covers(site, url)),
@@ -77,7 +85,8 @@ export function judgeAt(state: State, now: number, decide: Decide): Judge {
       try {
         if (state.broken) throw new Error('The saved rules cannot be read');
         const other = straightened(url);
-        return [one(url, pressed), ...(other === null ? [] : [one(other, pressed)])].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
+        // A button is for the page itself, never for a copy of it.
+        return [one(url, pressed), ...(other === null ? [] : [one(other, pressed)]), ...listed(url).map((u) => one(u, false))].reduce((a, b) => (strictness(b) > strictness(a) ? b : a));
       } catch (error) {
         data.trouble = 'The rules could not be used: ' + (error instanceof Error ? error.message : String(error)).replace(/[a-z-]+:\/\/\S+/gi, '(address)').slice(0, 200);
         // What a parent opened as homework is on no list, and must not be shut by a fault of ours.
