@@ -1,6 +1,6 @@
 # Leftajar
 
-Leftajar takes a picture of a child's Chromebook screen once a minute and shows it to their parents, openly. The child is told before it starts, can always see the sign, and can look at the same pictures. It can also limit fun time, and never homework. The pictures stay at home, inside Home Assistant, and are deleted after a few days.
+Leftajar takes a picture of a child's Chromebook screen once a minute and shows it to their parents, openly. The child is told before it starts, can always see the sign, and can look at the same pictures. It can also limit fun time. Homework stays open unless a parent sets a bedtime for it. The pictures stay at home, inside Home Assistant, and are deleted after a few days.
 
 **Read the documentation: https://chrisns.github.io/leftajar/**
 
