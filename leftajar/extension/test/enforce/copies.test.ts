@@ -1,5 +1,6 @@
 import { exampleRules } from '@leftajar/contract/example';
-import { expect, test } from 'vitest';
+import { expect, onTestFinished, test } from 'vitest';
+import { draftOf, openHome } from './home.ts';
 import { cloudgame, homework, juniper, Laptop, told, video } from './laptop.ts';
 
 const copies: [string, (url: string) => string][] = [
@@ -36,4 +37,31 @@ test.each(copies)('a copy by %s of homework, or of a site on no list, is like an
     expect(l.counted).toEqual((await opened('https://hamsters.example/care', '17:00')).l.counted);
   }
   expect(told((await opened(copy(homework), '17:00', exampleRules.rowan)).tab)?.cover).toMatchObject({ ask: 'site' });
+});
+
+test('asked for on a copy of a closed site, the question names the site inside, and the yes opens the copy', async () => {
+  const l = new Laptop({});
+  const home = await openHome(() => l.time);
+  onTestFinished(() => home.close());
+  const alex = await home.parent();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: draftOf(usesFun) });
+  const place = await home.join();
+  l.line = async () => place;
+  await l.boot();
+  await l.pass(60);
+  const tab = l.chrome.open('https://web.archive.org/web/2024/https://www.youtube.com/shorts/abc');
+  await l.look();
+  expect(told(tab)?.cover).toMatchObject({ ask: 'site' });
+  await l.act({ what: 'ask', for: 'site', words: null }, tab);
+  await l.pass(60);
+  const [asked] = (await alex('control', {})).children[0]!.asks;
+  expect(asked!.ask).toMatchObject({ kind: 'site', url: 'https://www.youtube.com/shorts/abc', title: 'A page' });
+  await alex('answerAsk', { askId: asked!.ask.id, says: 'yes', note: null, minutes: null, open: { site: { domain: 'youtube.com', path: '/shorts' }, as: 'play', until: null } });
+  await l.pass(60);
+  expect(told(tab)?.cover).toBeNull();
+});
+test('an address that holds a help site as well as a closed one is left alone', async () => {
+  const url = 'https://translate.google.com/translate?u=' + encodeURIComponent('https://www.childline.org.uk/') + '&u=' + encodeURIComponent('https://www.youtube.com/shorts/abc');
+  const { l, tab } = await opened(url, '17:00');
+  expect([told(tab), l.counted]).toEqual([undefined, {}]);
 });

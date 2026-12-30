@@ -1,4 +1,4 @@
-import { Ask, Claim, clockAt, describePage, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
+import { Ask, Claim, clockAt, copied, describePage, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
 import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, elsewhere, isAtHome } from './address.ts';
@@ -299,7 +299,12 @@ export function startEnforcing(deps: Deps): Enforcer {
         background(sendCodes(tools).catch(() => undefined));
         break;
       // Its title goes home only where its picture could: a call's or a bank's has names in it, and a search's has the question.
-      case 'ask': ask(s, url, describePage(url, title, tabId === null ? [] : await addressesIn(tabId) ?? [])?.title ?? '', what, now); background(sendAsks(tools).catch(() => undefined)); said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.'; break;
+      case 'ask':
+        // Of a copy, the site inside may be what is shut. Then a yes must name that one, or it would open nothing. The title is still judged by the copy.
+        ask(s, copied(url).find((u) => u === j.question?.url) ?? url, describePage(url, title, tabId === null ? [] : await addressesIn(tabId) ?? [])?.title ?? '', what, now);
+        background(sendAsks(tools).catch(() => undefined));
+        said = 'Saved for your grown-ups. The answer will pop up here. You can go and ask, too.';
+        break;
     }
     await review(s);
     return said;
