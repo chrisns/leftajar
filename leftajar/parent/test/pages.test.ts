@@ -8,6 +8,7 @@ import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
 import { steps } from '../src/care.ts';
 import { drawKept, dueSoon, keeping, putAwayWords } from '../src/kept.ts';
 import { desktop, minuteView } from '../src/viewer.ts';
+import { orderWords } from '../src/say.ts';
 import { gapWords, notice } from '../src/words.ts';
 import { html } from '../src/html.ts';
 import type { Held } from '../src/fun.ts';
@@ -16,7 +17,7 @@ import { clockOn, drawTold } from '../src/told.ts';
 import { sessionSheet } from '../src/sheets/session.ts';
 import type { Host } from '../src/host.ts';
 import { now as moment, pretendHousehold as controlled } from './control-household.ts';
-import { evening, game, parts, races, usesFun, type Part } from './evening.ts';
+import { doodle, evening, game, parts, races, usesFun, type Part } from './evening.ts';
 import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './household.ts';
 
 const laptop = (m: ReturnType<typeof minutes>, gaps: ShownGap[] = []) => ({ deviceId: 'one', name: 'One', minutes: m, gaps });
@@ -447,4 +448,24 @@ test('a day from before the parents chose is drawn as it was', () => {
   evening.rules.startsOn = '2026-12-09';
   expect(clockOn(evening.notes, evening.held())).toBe(false);
   expect(clockOn({ ...evening.notes, unlistedAfter: 'uses-fun' }, evening.held())).toBe(true);
+});
+
+test('a site on no list has two buttons, once, and neither says what the time was', () => {
+  const evening = tuesday('17:15', [...parts, [doodle, '17:15', 5, 'trust']]);
+  const has = (page: string, what: string): string[] => [...page.matchAll(new RegExp(`data-do="${what}"[^>]*data-site="([^"]*)"`, 'g'))].map(([, site]) => site!);
+  const page = evening.page();
+  expect(page).toContain('Fun from now, today');
+  expect(page).toContain('Put on a list');
+  expect([has(page, 'fun-from-now'), has(page, 'put-on-list')]).toEqual([['doodle.example', 'tableracers.example'], ['doodle.example', 'tableracers.example']]); // the game is listed
+  evening.rules.sites = [...evening.rules.sites, { domain: 'doodle.example', path: null, kind: 'either' }];
+  expect(has(evening.page(), 'put-on-list')).toEqual(['tableracers.example']);
+});
+test('a site made fun for today reads as that, on both pages', () => {
+  const at = '2026-12-22T16:42:00Z';
+  const what = { kind: 'open-site' as const, site: { domain: 'doodle.example', path: null }, as: 'just-play' as const, from: at };
+  expect(orderWords({ id: 'o', by: 'Alex', at, what: { ...what, to: '2026-12-23T04:00:00Z' } }, timeZone, at)).toBe('doodle.example uses fun time until the end of today');
+});
+test('the child reads which parents looked at a day, and nothing of who did not', () => {
+  expect([lookedLine({ lookedBy: ['Alex'] }), lookedLine({ lookedBy: ['Alex', 'Sam'] })]).toEqual(['Alex looked at this day.', 'Alex and Sam looked at this day.']);
+  expect([lookedLine({ lookedBy: [] }), lookedLine({})]).toEqual([null, null]);
 });

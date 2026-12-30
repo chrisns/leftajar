@@ -717,7 +717,7 @@ Do this on the day you save the first limits for a real child, with the child th
    { "serverUrl": { "Value": "https://FAMILY_HOST" }, "mustJoin": { "Value": true } }
    ```
    From then on, a laptop that has not joined shuts fun and says "This laptop is not set up yet". Google's own homework pages, search, sign-in and help sites stay open. **Homework sites on your own list stay shut until you join it**, on the home Wi-Fi. A laptop that has joined does not change. **Unproven** on a Chromebook.
-2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Luna and YouTube are there from the start. A game on no list has the free minutes first, and can be opened again with "I still need this page" after fun has shut.
+2. **List the games.** On the parent page, open the list of sites. Put every game you know on it as **Fun**. Or, for a site that is on no list yet, press **Put on a list** beside it under **Time that counted**. **Fun from now, today** does it for one day. Neither changes minutes already counted. Luna and YouTube are there from the start. A game on no list has the free minutes first, and can be opened again with "I still need this page" after fun has shut.
 3. **Look at each one on the laptop.** The sign should say **Fun time**. If it says **Free time**, the game lives at another address: list that one too.
 4. **Settle the old account, and the homework account if there is one.** A child who can use both has two lots of time. See "The old account".
 

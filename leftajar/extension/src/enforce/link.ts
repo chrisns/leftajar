@@ -181,7 +181,7 @@ function takeOrders({ data }: State, orders: Output<'checkIn'>['orders'], at: st
     if (data.answered.includes(order.id)) continue;
     data.answered.push(order.id);
     data.toAnswer.push({ id: order.id, at, result: order.what ? 'done' : 'cannot' });
-    if (order.what) addNews(data, 'order-' + order.id, Date.parse(at), news(order as Order, at, zone));
+    if (order.what) addNews(data, 'order-' + order.id, Date.parse(at), news(order as Order, at, zone, data.asks));
   }
   // A promise must not disappear without a word. The laptop is not told who took it back.
   const sent = new Set(orders.map((o) => o.id));

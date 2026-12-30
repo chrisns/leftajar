@@ -46,7 +46,7 @@ export function orderWords({ what }: Order, timeZone: string, at: string): strin
     case 'correct': return what.minutes > 0 ? minutesOf(what.minutes) + ' given back' + when : minutesOf(-what.minutes) + ' taken off' + when;
     case 'stop-fun': return `Fun ${Date.parse(what.from) > Date.parse(at) ? 'stops at ' + clockAt(what.from, timeZone) : 'stopped'} until ${untilWords(what.to, timeZone, at)}`;
     case 'fun-until': return 'Fun may go on until ' + clockAt(what.to, timeZone);
-    case 'open-site': return `${siteWords(what.site)} open as ${kindWords[what.as].short.toLowerCase()} until ${untilWords(what.to, timeZone, at)}`;
+    case 'open-site': return what.as === 'just-play' ? `${siteWords(what.site)} uses fun time until ${untilWords(what.to, timeZone, at)}` : `${siteWords(what.site)} open as ${kindWords[what.as].short.toLowerCase()} until ${untilWords(what.to, timeZone, at)}`;
     default: throw new Error('No words for this order: ' + String(what satisfies never));
   }
 }

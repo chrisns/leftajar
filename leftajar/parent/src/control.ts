@@ -1,7 +1,7 @@
 import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
 import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven } from './cards.ts';
 import type { Strip } from './day.ts';
-import { funNow, heldBy, ofKind, withMore } from './fun.ts';
+import { endOfDay, funNow, heldBy, ofKind, withMore } from './fun.ts';
 import { html, type Html } from './html.ts';
 import type { Host, ShownChild } from './host.ts';
 import type { Edit } from './saving.ts';
@@ -69,7 +69,7 @@ export function createControl(options: ControlOptions) {
   const giver = (childId: string): Sender => {
     const id = 'give-back ' + childId;
     let sender = senders.get(id);
-    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, () => 'The minutes had changed, or somebody gave them back already. Look at the rows again.'));
+    if (!sender) senders.set(id, sender = createSender(options.changed, options.signedOut, (e) => (e.code === 'bad-request' ? 'The minutes had changed, or somebody gave them back already. Look at the rows again.' : null)));
     return sender;
   };
   /** Home is asked first how things are: the other parent may have tapped a moment ago. */
@@ -267,6 +267,13 @@ export function createControl(options: ControlOptions) {
         case 'press-again': void senderOf(owner).again().then(() => host.refresh()); return true;
         case 'open-site': sheets.open(openSiteSheet(host, owner)); return true;
         case 'give-back': { const said = drawn.get(owner + ' ' + pressed.dataset.row); if (said) giveBack(owner, said); return true; }
+        // Neither reaches backwards: what has been counted stays as it was.
+        case 'fun-from-now': {
+          const [id, to] = [newId(), endOfDay(host.child(owner).control.day, options.timeZone())];
+          void giver(owner).start([() => host.call('press', { childId: owner, id, press: { kind: 'open-site', site: { domain: pressed.dataset.site!, path: null }, as: 'just-play', to } })]).then(() => host.refresh());
+          return true;
+        }
+        case 'put-on-list': sheets.open(sitesSheet(host, { url: pressed.dataset.site!, childId: owner, kind: null })); return true;
         case 'give-back-again': void giver(owner).again().then(() => host.refresh()); return true;
         case 'yes': {
           if (asked?.ask.kind !== 'time') return true;

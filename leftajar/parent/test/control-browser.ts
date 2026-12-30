@@ -391,7 +391,7 @@ await check('open a site for an hour, and what cannot be opened says why', {}, a
   assert.equal(await address.inputValue(), 'drawing.example');
   await sheet(page).getByRole('button', { name: 'Open it' }).click();
   await gone(page);
-  await changed(page).getByText('drawing.example open as fun until 17:42').waitFor();
+  await changed(page).getByText('drawing.example uses fun time until 17:42').waitFor();
   assert.equal(said(home, 'saveRules').length, 0);
 });
 await check('change limits, keep them through a closed sheet and another parent\'s save', { expect: /409/ }, async (page, home) => {

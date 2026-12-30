@@ -114,6 +114,18 @@ test('one decision is one note, and news of fun waits for the homework to end', 
   await laptop.look();
   expect(said(doc)).toEqual(['Alex gave you 5 more minutes of fun.', 'Alex will stop fun at 17:06. Save before then.']);
 });
+test('a site made fun for today is told as that, by name, and does not come up over homework', async () => {
+  const { laptop, alex } = await joined();
+  await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: { ...juniper, unlistedAfter: 'uses-fun', trustMinutes: 45 } });
+  const tab = laptop.chrome.open(homework);
+  await laptop.boot();
+  await alex('press', { childId: 'child-1', id: 'fun', press: { kind: 'open-site', site: { domain: 'hamsters.example', path: null }, as: 'just-play', to: '2026-12-09T04:00:00.000Z' } });
+  await laptop.pass(60);
+  expect(laptop.saved.news.at(-1)).toMatchObject({ text: 'hamsters.example uses fun time from now. Alex decided.', said: false });
+  laptop.chrome.go(tab, hamsters);
+  await laptop.pass(60);
+  expect(laptop.saved.news.at(-1)?.said).toBe(true);
+});
 test('a yes to a site is one note, also when it is opened for good', async () => {
   const { laptop, alex, control } = await joined();
   await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: juniper });
