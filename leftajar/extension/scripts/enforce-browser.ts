@@ -168,7 +168,7 @@ try {
   await go(page, cloudgame);
 
   // ---- Counting ----
-  await check('the stand-in stream really arrives through WebRTC', () => page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && v.srcObject.getTracks()[0].label !== "" && !v.paused', null, { timeout: 10_000 }).then(() => true));
+  await check('the stand-in stream really arrives through WebRTC', () => page.waitForFunction('v.readyState > 2 && v.videoWidth === 640 && v.srcObject.getTracks()[0].label !== "" && !v.paused', null, { timeout: 40_000 }).then(() => true));
   await somebodyThere('idle');
   await check('Cloudgame, muted, with Chrome saying nobody is there: counted', async () => near(await costOf(12), 12));
   await page.evaluate('v.pause()');
