@@ -34,7 +34,7 @@ const [left, right] = [{ ...full, width: 683 }, { ...full, left: 683, width: 683
 
 // Just past noon there whenever this runs, so fun is open and the day is young.
 const timeZone = noonZone(Date.now());
-const { origin, token, until, flow, addLogin, makeDashboard, parentCall, signIn, ownerId } =
+const { origin, token, bearer, post, json, command, until, flow, addLogin, makeDashboard, parentCall, signIn, ownerId } =
   await startHomeAssistant({ name, out, address: 'localhost', port: 8126, owner: { name: 'Alex', username: 'alex' }, timeZone });
 const sam = await addLogin('Sam', 'sam');
 const browser = await chromium.launch();
@@ -66,7 +66,8 @@ try {
   });
   // Whatever the form above began is left, and never sent.
   const { flow_id: id } = await flow({ handler: 'leftajar' });
-  if ((await flow({ address: origin, folder: '/leftajar', parents: [ownerId, sam.id], children: ['Juniper', 'Rowan'] }, id)).type !== 'create_entry') throw new Error('It was not added');
+  const added = await flow({ address: origin, folder: '/leftajar', parents: [ownerId, sam.id], children: ['Juniper', 'Rowan'] }, id);
+  if (added.type !== 'create_entry') throw new Error('It was not added');
   const parent = parentCall(token);
   await until('the server', () => parent('overview', {}));
 
@@ -98,14 +99,16 @@ try {
       { from: 31, to: 28, gap: 'not-pictured' }, { from: 28, to: 18, shows: ['hamsters'], as: 'trust' }, /* No word. */ { from: 12, to: 0, shows: ['race'], as: 'fun' }] },
     Rowan: { laptop: 'Red laptop', hour: [{ from: 40, to: 25, shows: ['film'], as: 'fun' }, { from: 25, to: 10, gap: 'not-in-use' }, { from: 10, to: 0, shows: ['doc'], as: 'school' }] },
   };
+  const laptops = new Map<string, ReturnType<typeof createClient>>();
   for (const { childId, name: child } of (await parent('overview', {})).children) {
     const first = child === 'Juniper';
     const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = first ? exampleRules.juniper : exampleRules.rowan;
-    await parent('saveRules', { childId, basedOn: 0, from: 'today', draft: RulesDraft.parse({ ...draft, timeZone, unlistedAfter: 'uses-fun' }) });
+    await parent('saveRules', { childId, basedOn: 0, from: 'today', draft: RulesDraft.parse({ ...draft, calendar: { terms: [], daysOff: [], knownUntil: '2026-01-01', chosen: [] }, timeZone, unlistedAfter: 'uses-fun' }) });
     const { code } = await parent('makePairingCode', { childId });
     const { laptop: laptopName, hour } = days[child]!;
     const paired = await createClient({ origin, token: null, fetch })('pair', { code, installId: randomUUID(), laptopName, version: '0.3.0' });
     const laptop = createClient({ origin, token: paired.token, fetch });
+    laptops.set(childId, laptop);
     for (const { from, to, shows, gap, as } of hour) {
       if (gap) await laptop('sendGaps', { gaps: [{ id: randomUUID(), from: at(from), to: at(to), reason: gap }] });
       for (let back = from; shows && back > to; back -= 1) {
@@ -127,6 +130,25 @@ try {
     await laptop('heartbeat', { sentAt: new Date().toISOString(), version: '0.3.0', waiting: 0, picturesFailing: false, chrome: '143', watchesCalls: true });
     console.log(child + "'s laptop is in");
   }
+
+  // School holidays, from a calendar that both children share.
+  await flow({ calendar_name: 'School holidays', import: 'create_empty' }, (await flow({ handler: 'local_calendar' })).flow_id);
+  const calendar = 'calendar.school_holidays';
+  await until('the calendar', async () => (await command<{ entity_id: string }[]>(token, { type: 'get_states' })).find((s) => s.entity_id === calendar));
+  const dayFrom = (days: number): string => new Intl.DateTimeFormat('en-CA', { timeZone }).format(Date.now() + days * 1440 * minute);
+  for (const [summary, from, to] of [['Christmas holidays', 0, 5], ['Training day', 5, 6], ['Half term', 46, 51]] as const) { // The end is the day after.
+    const reply = await post('/api/services/calendar/create_event', { entity_id: calendar, summary, start_date: dayFrom(from), end_date: dayFrom(to) }, bearer);
+    if (!reply.ok) throw new Error('No event: ' + await reply.text());
+  }
+  const entry = added.result!.entry_id;
+  const childFlow = (body: object, of = ''): Promise<{ flow_id: string; reason?: string }> => json(post('/api/config/config_entries/subentries/flow' + (of && '/' + of), body, bearer));
+  for (const { subentry_id, title } of await command<{ subentry_id: string; title: string }[]>(token, { type: 'config_entries/subentries/list', entry_id: entry })) {
+    const { flow_id } = await childFlow({ handler: [entry, 'child'], subentry_id });
+    const { reason } = await childFlow({ name: title, holidays: [calendar], copy_messages: false, more: { updates: 'trial' } }, flow_id);
+    if (reason !== 'reconfigure_successful') throw new Error('The calendar was not chosen for ' + title);
+  }
+  await until('the holidays', async () => (await parent('control', {})).children.every((c) => c.rules.every((r) => r.calendar.daysOff.length === 3)));
+  for (const { childId, rules } of (await parent('control', {})).children) await laptops.get(childId)!('checkIn', { waitSeconds: 0, rulesVersion: Math.max(...rules.map((r) => r.version)), rulesRefused: null, done: [], codes: 0 });
 
   // ==== The page ====
   const phone = await open({ width: 390, height: 844 });
@@ -168,6 +190,7 @@ try {
   await step('limits', async () => {
     await into(phone, 'limits'); await shot(phone, 'p-limits-tab');
     await press(phone, "Change Juniper's limits"); await shot(phone, 'p-limits');
+    await phone.getByText('Days with no school').evaluate((e) => { (e as unknown as { scrollIntoView: () => void }).scrollIntoView(); }); await shot(phone, 'p-holidays');
     await into(phone, 'limits'); await press(phone, 'See and change the list'); await shot(phone, 'p-sites');
     await into(phone, 'limits'); await press(phone, 'Change calls'); await shot(phone, 'p-calls');
     await into(phone, 'limits'); await press(phone, 'Set up codes'); await shot(phone, 'p-codes');

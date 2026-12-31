@@ -46,7 +46,7 @@ They are all under **Settings > Devices & services > Leftajar**.
 
 | Press | It has |
 |---|---|
-| **Add child** | A first name. Also whether to copy [the comments in Google documents](use-messages.html), which is off |
+| **Add child** | A first name, and the [calendars with their school holidays](child-limits.html#say-when-school-is-out). Also whether to copy [the comments in Google documents](use-messages.html), which is off |
 | **Change child**, in a child’s own menu | The same, for a child who is there |
 | **Configure** | The parents, how many days pictures are kept, and who the child’s pages say they can talk to: Childline, nobody, or words of your own |
 | **Reconfigure** | A new address, or a new folder. Laptops go by the address in [their policy](setup-policies.html), so change that too |

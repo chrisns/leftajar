@@ -12,10 +12,27 @@ On [the parents’ page](use-parent-page.html), under **Limits**:
 1. For school days, weekends and holidays, choose how much fun, and when it opens and shuts. The numbers you see are only a place to start.
 2. Leave **Homework at night** on **Never shuts**, unless you want the laptop to stop for bed.
 3. Choose what a site on no list is: **Free minutes first**, **Is fun** or **Ask first**. It starts as 45 free minutes a day, all such sites together, and then they use fun time.
-4. Add the days with no school. Until you do, Monday to Friday are school days.
-5. Press **Save**. Limits start tomorrow unless you choose **Today**.
+4. Press **Save**. Limits start tomorrow unless you choose **Today**.
 
 @@shots limits
+
+## Say when school is out
+
+School holidays come from a calendar in Home Assistant. Until you choose one, Monday to Friday are school days.
+
+1. In Home Assistant, open **Settings > Devices & services > Leftajar**. In the child’s own menu choose **Change child**.
+2. Under **Calendars with their school holidays**, choose one or more. Each child can have their own.
+
+**Every all-day event in those calendars is a day with no school,** so choose calendars that hold nothing else. Anything with a time is left out.
+
+- **For a snow day,** add an all-day event for today. It counts today.
+- **The child’s laptop is sent the names of the events.** Name them as you would to the child.
+- **The days that are coming** are in the child’s limits, on the parents’ page. Look there after you choose.
+- **If the calendar cannot be read,** the days it last gave still count, and Home Assistant’s repairs say so.
+
+@@shots holidays
+
+**Unproven:** it was tried with Home Assistant’s own local calendar. Nobody has tried a Google calendar, or one you subscribe to.
 
 ## List the sites
 
