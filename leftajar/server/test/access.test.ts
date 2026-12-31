@@ -2,46 +2,12 @@ import { join } from 'node:path';
 import { picturePath } from '@leftajar/contract';
 import { expect, onTestFinished, test } from 'vitest';
 import { all, openDatabase } from '../src/db.ts';
-import { hashPassphrase } from '../src/index.ts';
-import { beat, day, failsAs, gap, household, minute, minuteAt, parentPage, passphrase, setUp, shown, start, temporary } from './helpers.ts';
+import { beat, failsAs, gap, household, minute, minuteAt, setUp, shown, start } from './helpers.ts';
 
-const cookieOf = (reply: Response): string => reply.headers.getSetCookie()[0] ?? '';
-
-test('a parent signs in and out, and the cookie is locked down', async () => {
-  const { post, origin } = await setUp();
-  const reply = await post('signIn', { name: 'alex', passphrase });
-  expect(await reply.json()).toEqual({ name: 'Alex' });
-  expect(cookieOf(reply)).toMatch(/^__Host-leftajar=[\w-]{43}; Path=\/; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict$/);
-  const cookie = cookieOf(reply).split(';')[0]!;
-  expect((await post('overview', {}, { cookie })).status).toBe(200);
-  expect(cookieOf(await post('signOut', {}, { cookie }))).toContain('Max-Age=0');
-  expect((await post('overview', {}, { cookie })).status).toBe(401);
-  expect((await fetch(origin + '/api/overview', { method: 'POST', body: '{}', headers: { cookie } })).status).toBe(400);
-});
-
-test('a sign-in ends thirty days after it began, whatever the browser still sends', async () => {
-  const { parent, post, clock } = await setUp();
-  const { cookie } = await parent();
-  clock.now = start + 30 * day - 1;
-  expect((await post('overview', {}, { cookie })).status).toBe(200);
-  clock.now += 1; // and being used a moment ago has not made it last longer
-  expect((await post('overview', {}, { cookie })).status).toBe(401);
-});
-
-test('the overview says which parent is signed in', async () => {
+test('the overview says which parent is asking', async () => {
   const { parent } = await setUp();
   const [alex, sam] = [await parent('Alex'), await parent('Sam')];
   expect([(await alex.call('overview', {})).you, (await sam.call('overview', {})).you]).toEqual(['Alex', 'Sam']);
-});
-
-test('a new passphrase signs that parent out everywhere, and only that parent', async () => {
-  const first = await setUp();
-  const [alex, sam] = [await first.parent('Alex'), await first.parent('Sam')];
-  await first.close();
-  const changed = { ...household, parents: [{ name: 'Alex', passphraseHash: await hashPassphrase('another long phrase') }, household.parents[1]!] };
-  const { post } = await setUp({ dataDir: first.dataDir, key: first.key, household: changed });
-  expect((await post('overview', {}, { cookie: alex.cookie })).status).toBe(401);
-  expect((await post('overview', {}, { cookie: sam.cookie })).status).toBe(200);
 });
 
 test('a pairing code works once, for ten minutes, and wrong ones from a stranger do not get in its way', async () => {
@@ -213,7 +179,7 @@ test('a day that cannot be written down is not shown, and the next try is still 
 test('if a look cannot be written down a parent gets no picture, and the child still gets their own', async () => {
   const { laptop, parent, clock, origin, dataDir, onInternalError } = await setUp();
   const child = await laptop();
-  const { cookie: other } = await parent('Alex');
+  const { get: alexLooks } = await parent('Alex');
   const window = shown();
   const { id, small } = window.picture;
   await child.call('sendMinute', minuteAt(start, [window]));
@@ -225,7 +191,7 @@ test('if a look cannot be written down a parent gets no picture, and the child s
     db.exec("CREATE TRIGGER cannot_write BEFORE INSERT ON record BEGIN SELECT RAISE(ABORT, 'cannot write it down'); END");
   } finally { db.close(); }
   expect((await child.call('myDay', { localDate: null })).laptops[0]!.minutes).toHaveLength(1);
-  const alex = await fetch(origin + picturePath(id, 'small'), { headers: { cookie: other } });
+  const alex = await alexLooks(picturePath(id, 'small'));
   expect(alex.status).toBe(500);
   for (const size of ['small', 'full'] as const) {
     expect((await child.get(picturePath(id, size))).status, size).toBe(200);
@@ -264,15 +230,6 @@ test('the overview says when each laptop first joined, so one that nobody rememb
   expect(joined).toEqual([[first.deviceId, new Date(start).toISOString()], [later.deviceId, new Date(start + 3 * minute).toISOString()]]);
 });
 
-test('the pages are served with the headers they were built with, and nothing beside them', async () => {
-  const { origin } = await setUp({ parentDir: parentPage() });
-  const page = await fetch(origin + '/');
-  expect(await page.text()).toContain('Leftajar');
-  expect(page.headers.get('content-security-policy')).toBe("default-src 'none'");
-  for (const path of ['/parent.html', '/pages.json', '/nothing', '/update/update.xml', '/leftajar.sqlite']) expect((await fetch(origin + path)).status, path).toBe(404);
-  await expect(setUp({ parentDir: temporary() })).rejects.toThrow('pages are not built');
-});
-
 test('the overview says which Chrome each laptop runs, and when that one was first seen', async () => {
   const { laptop, parent, clock } = await setUp();
   const child = await laptop();
@@ -293,29 +250,14 @@ test('a database from before that is brought up to date, with everything in it',
   await close();
   const path = join(dataDir, 'leftajar.sqlite');
   const old = openDatabase(path);
-  const first = ['key_check', 'laptops', 'codes', 'minutes', 'pictures', 'gaps', 'sessions', 'record'];
+  const first = ['key_check', 'laptops', 'codes', 'minutes', 'pictures', 'gaps', 'record'];
   old.exec('PRAGMA foreign_keys = OFF');
   for (const { name } of all<{ name: string }>(old, "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite%'")) if (!first.includes(name)) old.exec('DROP TABLE ' + name);
-  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; ALTER TABLE laptops DROP COLUMN watches_calls; PRAGMA user_version = 1');
+  old.exec('ALTER TABLE laptops DROP COLUMN chrome; ALTER TABLE laptops DROP COLUMN chrome_since; ALTER TABLE laptops DROP COLUMN watches_calls; CREATE TABLE sessions (x INTEGER); PRAGMA user_version = 1');
   old.close();
   const db = openDatabase(path);
   expect(all(db, 'SELECT id, name, chrome, chrome_since FROM laptops')).toEqual([{ id: child.deviceId, name: 'Blue laptop', chrome: null, chrome_since: null }]);
   db.close();
-});
-
-test("a page on another address cannot use a parent's sign-in, nor put a look in the record", async () => {
-  const { laptop, parent, family, dataDir } = await setUp();
-  const window = shown();
-  await (await laptop()).call('sendMinute', minuteAt(start, [window]));
-  const { cookie } = await parent('Alex');
-  const from = async (site: string | null) => (await family.fetch(new Request('http://server.test' + picturePath(window.picture.id, 'full'), { headers: { cookie, ...(site && { 'sec-fetch-site': site }) } }))).status;
-  const db = openDatabase(join(dataDir, 'leftajar.sqlite'));
-  onTestFinished(() => { db.close(); });
-  const looks = () => all(db, "SELECT seq FROM record WHERE did LIKE 'opened-%'").length;
-  for (const site of ['same-site', 'cross-site']) expect(await from(site), site).toBe(401);
-  expect(looks()).toBe(0);
-  for (const site of ['same-origin', 'none', null]) expect(await from(site), String(site)).toBe(200);
-  expect(looks()).toBe(1);
 });
 
 test("a picture of a child taken out of the household file does not open by its link, until they are put back", async () => {
@@ -330,27 +272,4 @@ test("a picture of a child taken out of the household file does not open by its 
   await without.close();
   const again = await setUp({ dataDir: first.dataDir, key: first.key });
   expect((await (await again.parent('Sam')).get(path)).status).toBe(200);
-});
-
-test('a sign-in that has ended stays ended when the old passphrase, or the parent, is put back', async () => {
-  for (const parents of [[{ name: 'Alex', passphraseHash: await hashPassphrase('another long phrase') }, household.parents[1]!], [household.parents[1]!]]) {
-    const first = await setUp();
-    const [alex, sam] = [await first.parent('Alex'), await first.parent('Sam')];
-    await first.close();
-    await (await setUp({ dataDir: first.dataDir, key: first.key, household: { ...household, parents } })).close();
-    const { post } = await setUp({ dataDir: first.dataDir, key: first.key });
-    expect((await post('overview', {}, { cookie: alex.cookie })).status).toBe(401);
-    expect((await post('overview', {}, { cookie: sam.cookie })).status).toBe(200);
-  }
-});
-
-test('signing in ends whoever was signed in on that browser, and a wrong try ends nothing', async () => {
-  const { parent, post } = await setUp();
-  const { cookie } = await parent('Alex');
-  const elsewhere = await parent('Alex');
-  expect((await post('signIn', { name: 'Sam', passphrase: 'wrong wrong wrong' }, { cookie })).status).toBe(401);
-  expect((await post('overview', {}, { cookie })).status).toBe(200);
-  expect((await post('signIn', { name: 'Sam', passphrase }, { cookie })).status).toBe(200);
-  expect((await post('overview', {}, { cookie })).status).toBe(401);
-  expect((await post('overview', {}, { cookie: elsewhere.cookie })).status).toBe(200);
 });

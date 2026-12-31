@@ -18,11 +18,11 @@ const whichDay = LocalDate.nullable();
  * optional or have a default; nothing already here may be removed, renamed or made stricter. A new gap reason or picture
  * source in a reply breaks myDay on older laptops until they update; the heartbeat, and so updating, carries on.
  * test/wire holds what each released version sends and must be able to read.
+ *
+ * A laptop has its token. A parent has no way in of their own: Home Assistant knows who is signed in to it, and asks for them.
  */
 export const routes = {
   pair: route('anyone', l.PairRequest, l.PairReply),
-  /** The server answers by setting a session cookie: HttpOnly, Secure, SameSite=Strict. */
-  signIn: route('anyone', z.object({ name: ShortText, passphrase: z.string().min(1).max(500) }), z.object({ name: ShortText })),
 
   heartbeat: route('laptop', l.Heartbeat, l.HeartbeatReply),
   /**
@@ -70,7 +70,6 @@ export const routes = {
   saveCallRules: route('parent', z.object({ childId: Id, rules: CallRules.nullable() }), Nothing),
   /** Calls and tells alike, by their ids. The child sees who. */
   sawCalls: route('parent', z.object({ childId: Id, ids: z.array(Id).min(1).max(500) }), Nothing),
-  signOut: route('parent', Nothing, Nothing),
 
   /** Everything from 0.2 on is in routes.ts, under the same rules. */
   ...added,
@@ -82,7 +81,7 @@ export type Output<R extends RouteName> = z.infer<Routes[R]['output']>;
 
 export const PictureSize = z.enum(['full', 'small']);
 export type PictureSize = z.infer<typeof PictureSize>;
-/** GET, so a parent's page can use it in an <img>. The id is random and says nothing. */
+/** GET, so it can be handed on as it is. The id is random and says nothing. */
 export const picturePath = (id: string, size: PictureSize): string => `/api/picture/${id}/${size}`;
 
 export const statuses = { 'bad-request': 400, unauthorised: 401, forbidden: 403, 'not-found': 404, conflict: 409, 'too-many': 429, internal: 500 } as const;

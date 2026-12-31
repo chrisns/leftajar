@@ -33,8 +33,7 @@ test('both built servers stop cleanly', async () => {
   const [data, live] = [join(work, 'data'), join(work, 'live')];
   mkdirSync(live);
   const family = await started('family', {
-    ...pretendFamily(work).settings, LEFTAJAR_ORIGIN: 'http://127.0.0.1:' + port, LEFTAJAR_PORT: port, LEFTAJAR_DATA_DIR: data, LEFTAJAR_RELEASE_DIR: live,
-    LEFTAJAR_PARENT_DIR: new URL('../../parent/dist', import.meta.url).pathname,
+    ...pretendFamily(work), LEFTAJAR_ORIGIN: 'http://127.0.0.1:' + port, LEFTAJAR_PORT: port, LEFTAJAR_DATA_DIR: data, LEFTAJAR_RELEASE_DIR: live,
   });
   expect(await family.stop('SIGTERM')).toEqual(cleanly);
   expect(await (await updates()).stop('SIGTERM')).toEqual(cleanly);

@@ -9,8 +9,6 @@ export type Caller = Laptop | Parent;
 export type Context<R extends RouteName> = {
   caller: Routes[R]['caller'] extends 'anyone' ? null : Extract<Caller, { kind: Routes[R]['caller'] }>;
   request: Request;
-  /** Added to the reply. signIn and signOut set the cookie here. */
-  replyHeaders: Headers;
 };
 export type HandlersFor<Name extends RouteName> = { [R in Name]: (input: Input<R>, context: Context<R>) => Promise<Output<R>> };
 export type Handlers = HandlersFor<RouteName>;
@@ -18,6 +16,8 @@ export type Handlers = HandlersFor<RouteName>;
 export type AddedHandlers = HandlersFor<AddedName>;
 export type FetchHandler = (request: Request) => Promise<Response>;
 
+/** Nothing about a child should sit in a cache. */
+const replyHeaders = { 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' };
 const picturePattern = /^\/api\/picture\/([^/]+)\/([^/]+)$/;
 
 /** Everything under /api as one function. Call it in a test; put it behind a socket later. */
@@ -25,20 +25,18 @@ export function createFetchHandler(options: {
   handlers: Handlers;
   /** JPEG bytes. Throw 'not-found' for a picture that is not this caller's, so nobody learns that it exists. */
   picture: (id: string, size: PictureSize, caller: Caller) => Promise<Uint8Array<ArrayBuffer>>;
-  /** A laptop sends "Authorization: Bearer <token>", a parent's browser sends the cookie. null if we know neither. */
+  /** A laptop sends "Authorization: Bearer <token>". Home Assistant asks for a parent. null if it is neither. */
   identify: (request: Request) => Promise<Caller | null>;
   onInternalError: (error: unknown) => void;
 }): FetchHandler {
   return async (request) => {
-    // On errors too: a cookie may need clearing, and nothing about a child should sit in a cache.
-    const replyHeaders = new Headers({ 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' });
     try {
       const { pathname } = new URL(request.url);
       const wanted = picturePattern.exec(pathname);
-      if (wanted) return await sendPicture(request, wanted[1], wanted[2], replyHeaders);
+      if (wanted) return await sendPicture(request, wanted[1], wanted[2]);
       const name = pathname.replace(/^\/api\//, '');
       if (!isRoute(name)) throw new ApiError('not-found', 'No such call');
-      return Response.json(await run(name, request, replyHeaders), { headers: replyHeaders });
+      return Response.json(await run(name, request), { headers: replyHeaders });
     } catch (error) {
       if (!(error instanceof ApiError)) options.onInternalError(error);
       const { code, message } = error instanceof ApiError ? error : new ApiError('internal', 'Something went wrong');
@@ -46,20 +44,18 @@ export function createFetchHandler(options: {
     }
   };
 
-  async function sendPicture(request: Request, id: unknown, size: unknown, headers: Headers): Promise<Response> {
+  async function sendPicture(request: Request, id: unknown, size: unknown): Promise<Response> {
     if (request.method !== 'GET') throw new ApiError('bad-request', 'Use GET');
     const caller = await known(request);
     const parsed = z.object({ id: Id, size: PictureSize }).safeParse({ id, size });
     if (!parsed.success) throw new ApiError('not-found', 'No such picture');
     const bytes = await options.picture(parsed.data.id, parsed.data.size, caller);
-    headers.set('content-type', 'image/jpeg');
-    return new Response(bytes, { headers });
+    return new Response(bytes, { headers: { ...replyHeaders, 'content-type': 'image/jpeg' } });
   }
 
-  async function run<R extends RouteName>(name: R, request: Request, replyHeaders: Headers): Promise<unknown> {
+  async function run<R extends RouteName>(name: R, request: Request): Promise<unknown> {
     const { caller: needed, input, output } = routes[name];
     if (request.method !== 'POST') throw new ApiError('bad-request', 'Use POST');
-    // Another website can make a browser post a form with our cookie, but not JSON.
     if (!/^application\/json\b/i.test(request.headers.get('content-type') ?? '')) throw new ApiError('bad-request', 'Send JSON');
     const caller = needed === 'anyone' ? null : await known(request);
     if (caller && caller.kind !== needed) throw new ApiError('forbidden', `Only a ${needed} may do this`);
@@ -67,7 +63,7 @@ export function createFetchHandler(options: {
     const parsed = input.safeParse(body);
     if (!parsed.success) throw new ApiError('bad-request', z.prettifyError(parsed.error));
     // The caller kind was checked above; TypeScript cannot follow that through the route table.
-    const context = { caller, request, replyHeaders } as unknown as Context<R>;
+    const context = { caller, request } as unknown as Context<R>;
     return output.parse(await options.handlers[name](parsed.data as Input<R>, context));
   }
 

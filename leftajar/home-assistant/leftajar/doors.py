@@ -1,10 +1,9 @@
-"""Home Assistant's web addresses that lead to the server.
+"""The web addresses that laptops use, and the one that pictures come from for parents.
 
-But for Picture, none of them asks for a Home Assistant login, and having one opens nothing. The server behind them does its own sign-in for
-parents and its own token for each laptop, as it does anywhere else.
+A laptop has no Home Assistant login. It has a token of its own, which the server behind these gave it and checks. Nothing here answers a
+parent without a login: the only calls it leads anywhere are the laptops' own.
 """
 
-import json
 import logging
 import re
 from http import HTTPStatus
@@ -20,18 +19,17 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.network import is_cloud_connection
 
-from .const import DOMAIN, HERE, PAGE_PATH
+from .const import DOMAIN
 from .media_source import picture_url
 from .parents import parent_of
 from .program import Program
 
 _LOGGER = logging.getLogger(__name__)
 
-# All that the server reads. A Home Assistant cookie or a proxy's notes are none of its business.
-ASKED = ("authorization", "content-length", "content-type", "sec-fetch-site")
+# All that the server reads of a laptop. The header that lets Home Assistant ask for a parent is never one of them.
+ASKED = ("authorization", "content-length", "content-type")
 PICTURE_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")  # Id in the contract
-COOKIES = "__Host-leftajar"
-# strict-transport-security: whether the rest of Home Assistant is always HTTPS is not for this page to say.
+# strict-transport-security: whether the rest of Home Assistant is always HTTPS is not for these to say.
 KEPT_BACK = {"connection", "date", "keep-alive", "server", "strict-transport-security", "transfer-encoding"}
 # A laptop's check-in is held for up to 25 seconds.
 TIMEOUT = aiohttp.ClientTimeout(total=None, connect=10, sock_read=90)
@@ -54,15 +52,13 @@ class Door(HomeAssistantView):
 
     async def _pass_on(self, request: web.Request, **_: Any) -> web.StreamResponse:
         if request.scheme != "https" and not is_cloud_connection(self.hass):
-            return web.Response(status=HTTPStatus.FORBIDDEN, text="Leftajar needs an https address: a passphrase or a picture would otherwise travel in the clear")
+            return web.Response(status=HTTPStatus.FORBIDDEN, text="Leftajar needs an https address: a picture would otherwise travel in the clear")
         program: Program | None = self.hass.data.get(DOMAIN, {}).get(self._program)
         if program is None or program.port is None:
             # Not one of the server's own refusals, so a laptop keeps what it has and tries again.
             return web.Response(status=HTTPStatus.SERVICE_UNAVAILABLE, text="Leftajar is not running", headers={"cache-control": "no-store"})
-        path = "/" if request.path.rstrip("/") == PAGE_PATH else request.rel_url.raw_path
+        path = request.rel_url.raw_path
         headers = {name: request.headers[name] for name in ASKED if name in request.headers}
-        if cookies := "; ".join(f"{name}={value}" for name, value in request.cookies.items() if name.startswith(COOKIES)):
-            headers["cookie"] = cookies
         reply: web.StreamResponse | None = None
         try:
             # In pieces both ways. Read whole, a minute of pictures can be more than Home Assistant takes, and it would sit in its memory.
@@ -93,7 +89,7 @@ class Door(HomeAssistantView):
 
 
 class Picture(HomeAssistantView):
-    """For the media browser. This one does want a Home Assistant login, and it has to be a parent's."""
+    """For the page and the media browser. This one wants a Home Assistant login, and it has to be a parent's."""
 
     url = picture_url("{picture_id}", "{size:full|small}")
     name = f"{DOMAIN}:picture"
@@ -115,16 +111,10 @@ class Picture(HomeAssistantView):
         return web.Response(body=content, content_type=kind, headers=headers)
 
 
-def read_calls() -> list[str]:
-    """Written by scripts/build.ts from the contract, so the two cannot differ."""
-    return json.loads((HERE / "server" / "calls.json").read_text(encoding="utf-8"))
-
-
 def open_doors(hass: HomeAssistant, calls: list[str]) -> None:
     """Once for each run of Home Assistant, because an address cannot be taken away again."""
     doors = [
-        Door(hass, "family", ("get", "head"), PAGE_PATH, PAGE_PATH + "/"),
-        Door(hass, "family", ("get", "head"), "/api/picture/{id}/{size}"),
+        Door(hass, "family", ("get", "head"), "/api/picture/{id}/{size}"),  # a child looking at their own
         Door(hass, "family", ("post",), *(f"/api/{name}" for name in calls)),
         Door(hass, "updates", ("get", "head"), "/update/{channel}/{file}"),
     ]

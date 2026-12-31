@@ -70,7 +70,9 @@ const migrations = [`
   ) STRICT;
   CREATE INDEX tells_by_child ON tells (child_id, at);
   CREATE TABLE call_rules (child_id TEXT PRIMARY KEY, rules TEXT NOT NULL, saved_by TEXT NOT NULL, saved_at INTEGER NOT NULL) STRICT;
-`, secondStep, thirdStep, fourthStep, fifthStep, sixthStep];
+`, secondStep, thirdStep, fourthStep, fifthStep, sixthStep, `
+  DROP TABLE sessions;
+`];
 
 export function openDatabase(path: string): Db {
   const db = new DatabaseSync(path, { timeout: 5000 });

@@ -7,7 +7,8 @@ import { all, get, openDatabase } from '../../src/db.ts';
 import { openDatabase as openOldDatabase } from '../stored/0.1.0-server.mjs';
 import { beat, checking, claim, day, drafts, failsAs, give, minute, pictured, pixels, setUp, start, temporary } from './helpers.ts';
 
-const tables = ['key_check', 'laptops', 'codes', 'minutes', 'pictures', 'gaps', 'sessions', 'record', 'kept_days'];
+/** All but the sign-ins, which went when Home Assistant took them over. */
+const tables = ['key_check', 'laptops', 'codes', 'minutes', 'pictures', 'gaps', 'record', 'kept_days'];
 const dump = (dataDir: string): Record<string, unknown[]> => {
   const db = new DatabaseSync(join(dataDir, 'leftajar.sqlite'), { readOnly: true });
   try { return Object.fromEntries(tables.map((t) => [t, all(db, `SELECT * FROM ${t} ORDER BY 1, 2`)])); } finally { db.close(); }
@@ -28,11 +29,14 @@ async function filled() {
     ({ id: 'gap-' + i, from: new Date(start - (i + 2) * 10 * minute).toISOString(), to: new Date(start - (i + 1) * 10 * minute).toISOString(), reason })) });
   await blue.call('heartbeat', { ...beat('0.1.0'), waiting: 4, picturesFailing: true });
   const { code } = await alex.call('makePairingCode', { childId: 'juniper' });
-  const seen = async (from: typeof old | Awaited<ReturnType<typeof setUp>>) => ({
-    overview: await from.withCookie(alex.cookie).call('overview', {}),
-    days: await Promise.all(['juniper', 'rowan'].flatMap((childId) => ['2026-12-08', '2026-12-06'].map((localDate) => from.withCookie(alex.cookie).call('day', { childId, localDate })))),
-    mine: await from.as(blue.token)('myDay', { localDate: null }),
-  });
+  const seen = async (from: typeof old | Awaited<ReturnType<typeof setUp>>) => {
+    const { call } = await from.parent('Alex');
+    return {
+      overview: await call('overview', {}),
+      days: await Promise.all(['juniper', 'rowan'].flatMap((childId) => ['2026-12-08', '2026-12-06'].map((localDate) => call('day', { childId, localDate })))),
+      mine: await from.as(blue.token)('myDay', { localDate: null }),
+    };
+  };
   const before = await seen(old);
   const at = old.clock.now;
   await old.close();
@@ -50,23 +54,23 @@ test('a full 0.1 database opens as 0.2 with every row as it was, and everybody c
 
   const now = await setUp({ dataDir: old.dataDir, key: old.key, at: old.at });
   const db = openDatabase(join(old.dataDir, 'leftajar.sqlite'));
-  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 10 });
+  expect(get(db, 'PRAGMA user_version')).toEqual({ user_version: 11 });
   expect([get(db, 'PRAGMA integrity_check'), all(db, 'PRAGMA foreign_key_check')]).toEqual([{ integrity_check: 'ok' }, []]);
   // Both ways of opening it must promise the same.
   expect([get(db, 'PRAGMA secure_delete'), get(db, 'PRAGMA foreign_keys'), get(db, 'PRAGMA synchronous')]).toEqual([{ secure_delete: 1 }, { foreign_keys: 1 }, { synchronous: 2 }]);
   db.close();
   // An older server says nothing of calls or messages. This one says there have been none, that messages are off, and that the help line is the usual one.
   const plain = (seen: unknown): unknown => JSON.parse(JSON.stringify(seen), (_, v: unknown) => { if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k, none] of [['calls', '[]'], ['tells', '[]'], ['callRules', 'null'], ['watchesCalls', 'false'], ['copyMessages', 'false'], ['helpLine', '"usual"']] as const) if (JSON.stringify((v as Record<string, unknown>)[k]) === none) delete (v as Record<string, unknown>)[k]; return v; });
-  expect(plain(await old.seen(now))).toEqual({ ...old.before, overview: { ...old.before.overview, you: 'Alex' } }); // The same cookie and token, and the same laptops, days, pictures and gaps.
+  expect(plain(await old.seen(now))).toEqual({ ...old.before, overview: { ...old.before.overview, you: 'Alex' } }); // The same token, and the same laptops, days, pictures and gaps.
+  const alex = await now.parent('Alex');
   for (const id of ['held-1', 'held-299', 'two-days-ago', 'before-handing-on']) {
-    const reply = await now.withCookie(old.alex.cookie).get(picturePath(id, 'full'));
+    const reply = await alex.get(picturePath(id, 'full'));
     expect(Buffer.from(await reply.arrayBuffer()).equals(pixels('PIXELWORDS ')), id).toBe(true);
   }
   await expect(now.as(old.handed.token)('heartbeat', beat('0.1.0'))).rejects.toEqual(failsAs('unauthorised'));
   expect((await now.as(null)('pair', { code: old.code, installId: 'new', laptopName: 'Green laptop', version: '0.1.0' })).childName).toBe('Juniper');
 
   // Nothing is timed until a parent saves rules. Then the same laptop, updated, obeys.
-  const alex = now.withCookie(old.alex.cookie);
   expect((await alex.call('control', {})).children[0]).toMatchObject({ rules: [], orders: [], asks: [], unseenFlags: [], used: { funSeconds: 0, trustSeconds: 0 } });
   const blue = now.as(old.blue.token);
   await blue('heartbeat', beat());
@@ -118,9 +122,9 @@ test('there is no way back: 0.1 refuses a changed database, and so do we one fro
   const directory = temporary();
   const path = join(directory, 'leftajar.sqlite');
   openDatabase(path).close(); // A new one, from nothing.
-  expect(() => openOldDatabase(path)).toThrow('version 10');
+  expect(() => openOldDatabase(path)).toThrow('version 11');
   const db = new DatabaseSync(path);
-  db.exec('PRAGMA user_version = 11');
+  db.exec('PRAGMA user_version = 12');
   db.close();
-  expect(() => openDatabase(path)).toThrow('version 11');
+  expect(() => openDatabase(path)).toThrow('version 12');
 });

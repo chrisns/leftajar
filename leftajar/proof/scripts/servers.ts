@@ -1,39 +1,48 @@
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { writeFileSync } from 'node:fs';
 import { createServer, type AddressInfo } from 'node:net';
 import { join } from 'node:path';
+import type { Browser, Page } from 'playwright';
+import { signedInAs, withLogins } from '../../parent/test/real-server.ts';
+import { parentsPage, prepare } from '../../parent/test/rig.ts';
+import { serve } from '../../parent/test/serve.ts';
 
 export const root = new URL('../../', import.meta.url).pathname;
 const { PATH = '', HOME = '' } = process.env;
 
-/** Where the built servers are, and the built pages. */
-export const built = { servers: root + 'server/dist', pages: root + 'parent/dist' };
-/** The same three files and the same page that go in the image. apart: in a directory of its own, for one that runs beside another that builds them too. */
+/** Where the built servers are. */
+export const built = { servers: root + 'server/dist' };
+/** The same three files that go into Home Assistant. apart: in a directory of its own, for one that runs beside another that builds them too. */
 export function buildServers(apart: string | null = null): void {
-  if (apart) Object.assign(built, { servers: join(apart, 'servers'), pages: join(apart, 'pages') });
-  for (const [command, ...args] of [['npm', 'run', '--silent', 'build', '-w', '@leftajar/server', '--', '--outdir=' + built.servers], [process.execPath, 'parent/scripts/build.ts', built.pages]] as [string, ...string[]][]) {
-    const done = spawnSync(command, args, { cwd: root, encoding: 'utf8' });
-    if (done.status !== 0) throw new Error('Building failed: ' + done.stdout + done.stderr);
-  }
+  if (apart) built.servers = apart;
+  const done = spawnSync('npm', ['run', '--silent', 'build', '-w', '@leftajar/server', '--', '--outdir=' + built.servers], { cwd: root, encoding: 'utf8' });
+  if (done.status !== 0) throw new Error('Building failed: ' + done.stdout + done.stderr);
 }
 
-/** A made-up family with one child, and what the family server needs to know about them. Returns its settings and the passphrase. */
-export function pretendFamily(directory: string, timeZone = 'Europe/London'): { settings: Record<string, string>; passphrase: string } {
-  const passphrase = randomBytes(12).toString('base64url');
-  const admin = (args: string[], input = ''): string => {
-    const done = spawnSync(process.execPath, [built.servers + '/admin.mjs', ...args], { input, encoding: 'utf8', env: { PATH } });
-    if (done.status !== 0) throw new Error('admin.mjs failed: ' + done.stderr);
-    return done.stdout.trim();
-  };
+/** A made-up family with one parent and one child, and what the family server needs to know about them. */
+export function pretendFamily(directory: string, timeZone = 'Europe/London'): Record<string, string> {
+  const key = spawnSync(process.execPath, [built.servers + '/admin.mjs', 'new-key'], { encoding: 'utf8', env: { PATH } });
+  if (key.status !== 0) throw new Error('admin.mjs failed: ' + key.stderr);
   const household = join(directory, 'household.json');
-  writeFileSync(household, JSON.stringify({
-    timeZone, keptDays: 7, parents: [{ name: 'Alex', passphraseHash: admin(['passphrase'], passphrase + '\n') }],
-    children: [{ childId: 'pretend', name: 'Juniper', updates: 'trial' }],
-  }, null, 2));
-  return { passphrase, settings: { LEFTAJAR_HOUSEHOLD: household, LEFTAJAR_PICTURE_KEY: admin(['new-key']) } };
+  writeFileSync(household, JSON.stringify({ timeZone, keptDays: 7, parents: [{ name: 'Alex' }], children: [{ childId: 'pretend', name: 'Juniper', updates: 'trial' }] }, null, 2));
+  return { LEFTAJAR_HOUSEHOLD: household, LEFTAJAR_PICTURE_KEY: key.stdout.trim(), LEFTAJAR_INSIDE_TOKEN: randomUUID() };
 }
+
+/** The parents' page in a pretend Home Assistant, in front of the family server, which may be dead. Alex has signed in there. The real one is in home-assistant/test/. */
+export async function parentsWay(family: string, settings: Record<string, string>, browser: Browser, timeZone: string): Promise<{ phone: Page; close: () => void }> {
+  const { origin, close } = await serve([await parentsPage()], withLogins(settings['LEFTAJAR_INSIDE_TOKEN']!, async (request) => {
+    const { pathname, search } = new URL(request.url);
+    return fetch(new Request(family + pathname + search, request)).catch(() => Response.json({ error: { code: 'not_running', message: 'Leftajar is not running' } }, { status: 503 }));
+  }));
+  const context = await browser.newContext({ baseURL: `${origin}/leftajar?zone=${timeZone}`, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce', ...signedInAs('Alex') });
+  await prepare(context);
+  const phone = await context.newPage();
+  phone.setDefaultTimeout(15_000);
+  return { phone, close };
+}
+export { to } from '../../parent/test/rig.ts';
 
 export async function freePort(): Promise<number> {
   const server = createServer().listen(0, '127.0.0.1');

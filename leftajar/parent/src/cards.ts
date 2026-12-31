@@ -4,6 +4,7 @@ import { html, type Html } from './html.ts';
 import { waitingRules, type ShownChild } from './host.ts';
 import { arrivalWords, askWhat, dayWords, homeworkWords, minutes, minutesOf, orderWords, siteWords, tomorrowOf, trustWords, unlistedWords } from './say.ts';
 import type { Sender } from './sender.ts';
+import { pathTo } from './tabs.ts';
 import { sayWhen } from './times.ts';
 
 /** The big number, and the one line under it that says what it means now. The same for a parent and a child. */
@@ -31,7 +32,7 @@ export function drawTime(child: ShownChild, at: string, timeZone: string, sender
   const { childId, name, control } = child;
   const fun = funNow(heldBy(control), at);
   if (!fun) {
-    return html`<div class="time"><p class="big">No limits</p><p class="small">Nothing is counted or shut.</p>${rulesComing(control)}${tooOld(child)}
+    return html`<div class="time"><p class="big">No limits</p><p class="small">Nothing is counted or shut.</p>${rulesComing(control)}${drawNotKept(child)}
       <button class="main wide" data-do="limits" data-owner="${childId}">Set limits</button></div>`;
   }
   const { big, small, lines } = funWords(fun, timeZone);
@@ -41,10 +42,10 @@ export function drawTime(child: ShownChild, at: string, timeZone: string, sender
   // The number already has the press in it, so say here, beside it, that the laptop does not.
   const unheard = rulesUnheard(control) || (control.takenBack ?? []).length > 0 || control.orders.some(({ order, laptops }) => order.what !== null && !('to' in order.what && Date.parse(order.what.to) <= Date.parse(at)) && laptops.some((l) => l.arrival === 'waiting'));
   return html`<div class="time"><p class="big">${big}</p><p class="small">${small}</p>
-    ${unlisted > 0 && html`<p>${minutesOf(unlisted)} of today's fun went on sites on no list. The day below shows which. Was it homework? Give it back there.</p>`}
+    ${unlisted > 0 && html`<p>${minutesOf(unlisted)} of today's fun went on sites on no list. <a href="${pathTo('pictures', childId)}" data-go>${name}'s pictures</a> show which. Was it homework? Give it back there.</p>`}
     ${lines.map((l) => html`<p>${l}</p>`)}<p>${homeworkWords(fun.plan)}</p>
     ${stale && html`<p>Counted up to ${Date.parse(at) - Date.parse(heard) < 12 * 3_600_000 ? clockAt(heard, timeZone) : sayWhen(heard, Date.parse(at), timeZone)}</p>`}
-    ${tooOld(child)}${control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. ${l.rulesVersion > 0 ? 'It keeps the old ones.' : 'It has none, so it counts and shuts nothing.'}</p>`)}
+    ${drawNotKept(child)}
     ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="press-again" data-owner="${childId}">Try again</button>`}</p>`}
     ${unheard && html`<p class="unheard">Not on the laptop yet</p>`}
     <div class="buttons">${giveButton(childId, name, control, at, sender)}
@@ -66,6 +67,8 @@ const rulesUnheard = (control: ChildControl): boolean => {
 };
 const tooOld = (child: ShownChild): Html[] => child.control.laptops.filter((l) => !l.canObey)
   .map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} is too old to count or stop anything. It takes pictures, and must update first.</p>`);
+/** Wherever limits are shown: a laptop that is not keeping to them, and why. */
+export const drawNotKept = (child: ShownChild): Html => html`${tooOld(child)}${child.control.laptops.filter((l) => l.rulesRefused).map((l) => html`<p class="alarm">${nameOf(child, l.deviceId)} did not take the new limits: ${l.rulesRefused}. ${l.rulesVersion > 0 ? 'It keeps the old ones.' : 'It has none, so it counts and shuts nothing.'}</p>`)}`;
 const rulesComing = (control: ChildControl): Html | false => { const waiting = waitingRules(control); return waiting !== null && html`<p>${waiting.savedBy} set some. They start tomorrow.</p>`; };
 export const nameOf = (child: ShownChild, deviceId: string): string => child.laptops.find((l) => l.deviceId === deviceId)?.name ?? 'A laptop';
 

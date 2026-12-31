@@ -27,7 +27,7 @@ export function createSender(changed: () => void, signedOut: () => void, refusal
       if (error instanceof ApiError && error.code === 'unauthorised') { signedOut(); return false; }
       console.warn(error);
       const refused = error instanceof ApiError && ['bad-request', 'conflict', 'not-found', 'forbidden'].includes(error.code) ? error : null;
-      if (refused) set('refused', refusal(refused) ?? (refused.code === 'not-found' ? 'The server at home is too old for this, or it has gone. Nothing was changed.' : 'Home would not do this: ' + refused.message));
+      if (refused) set('refused', refusal(refused) ?? (refused.code === 'not-found' ? 'It has gone. Nothing was changed.' : 'Home would not do this: ' + refused.message));
       else set('lost', 'This may not have got through.');
       return false;
     }

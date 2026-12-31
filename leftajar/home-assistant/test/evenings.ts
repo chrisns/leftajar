@@ -1,7 +1,7 @@
 // Two made-up evenings from start to finish, in a real Home Assistant: npm run evenings -w @leftajar/home-assistant     About six minutes, at any hour.
 // A Tuesday and a Wednesday in term time, by a clock that this test holds: see clock.ts. An hour of play passes in two minutes, tea at once.
-// Home Assistant runs in Docker with the integration in it. The laptop is Playwright's Chromium with the built extension. One parent uses Leftajar's
-// own page on a phone, and Home Assistant's buttons.
+// Home Assistant runs in Docker with the integration in it. The laptop is Playwright's Chromium with the built extension. One parent, who does
+// not look after Home Assistant, uses Leftajar's page inside it on a phone. The other presses Home Assistant's own buttons.
 // Stood in for: every site, the games, "somebody is there", and a Chromebook. So it shows that the parts join up, and not that a real site or
 // laptop is the same.
 // --keep directory        leaves pictures of what a parent and a child saw
@@ -13,13 +13,13 @@ import { createServer, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join as path } from 'node:path';
 import { parseArgs } from 'node:util';
-import { codesFor, createClient, stepAt, type DayView, type Output } from '@leftajar/contract';
+import { codesFor, stepAt, type DayView, type Output } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { chromium, type BrowserContext, type Page } from 'playwright';
 import { buildExtension } from '../../extension/scripts/build.ts';
 import { cloudgamePage, openSites, pressOurs, reads } from '../../extension/scripts/made-up.ts';
 import { pause, until, worker } from '../../extension/scripts/rig.ts';
-import { docker, password, startHomeAssistant, takeAway } from '../scripts/start.ts';
+import { docker, startHomeAssistant, takeAway } from '../scripts/start.ts';
 import { Clock } from './clock.ts';
 
 const { keep, extension } = parseArgs({ options: { keep: { type: 'string' }, extension: { type: 'string' } } }).values;
@@ -53,17 +53,14 @@ try {
   const family = readFileSync(integration + 'server/family.mjs', 'utf8');
   const holdsBack = family.includes('var newLimits = [');
   writeFileSync(integration + 'server/family.mjs', family.replace('var newLimits = [', "var newLimits = [{ id: 'made-up', words: 'seven free minutes', uses: (rules) => rules.trustMinutes === 7 }, "));
-  const passphrase = password();
+  const sam = await home.addLogin('Sam', 'sam');
   const { flow_id: id } = await home.flow({ handler: 'leftajar' });
-  await home.flow({ next_step_id: 'new' }, id);
-  await home.flow({ address: home.origin, folder: '/leftajar', children: ['Juniper'], updates: 'trial' }, id);
-  assert.equal((await home.flow({ name: 'Alex', passphrase, login: home.ownerId, another: false }, id)).type, 'create_entry');
-  await home.until('the family server', async () => (await fetch(home.origin + '/leftajar')).ok);
+  assert.equal((await home.flow({ address: home.origin, folder: '/leftajar', parents: [home.ownerId, sam.id], children: ['Juniper'] }, id)).type, 'create_entry');
 
-  // ---- What the parent has ----
-  const cookie = (await home.post('/api/signIn', { name: 'Alex', passphrase })).headers.getSetCookie()[0]!.split(';')[0]!;
+  // ---- What the parents have ----
   /** To look, to set the first limits, and to set up codes. Everything else is tapped, or pressed in Home Assistant. */
-  const alex = createClient({ origin: home.origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
+  const alex = home.parentCall(home.token);
+  await home.until('the server', () => alex('overview', {}));
   const { childId } = (await alex('overview', {})).children[0]!;
   const control = async (): Promise<Output<'control'>['children'][number]> => (await alex('control', {})).children[0]!;
   const day = (localDate: string): Promise<DayView> => alex('day', { childId, localDate });
@@ -76,13 +73,12 @@ try {
   const phone = await (await phones.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce', ignoreHTTPSErrors: true })).newPage();
   phone.setDefaultTimeout(15_000);
   const faults: string[] = [];
-  phone.on('pageerror', (e) => { faults.push(e.message); });
+  // Home Assistant's own, and only here: its certificate is made up.
+  phone.on('pageerror', (e) => { if (!/^Failed to register a ServiceWorker/.test(e.message)) faults.push(e.message); });
   const shot = async (page: Page, as: string): Promise<void> => { if (keep) await page.screenshot({ path: path(keep, as + '.png') }); };
-  /** The page asks again each minute, and whenever it comes to the front. */
-  const seenOnPhone = async (what: string, there: () => Promise<boolean>): Promise<void> => {
-    let last = 0;
-    await until(what, 30, async () => { if (Date.now() - last > 2000) { last = Date.now(); await phone.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); } return there(); });
-  };
+  const phonePage = phone.locator('leftajar-page');
+  /** Told as it happens, so nothing here has to ask again. */
+  const seenOnPhone = (what: string, there: () => Promise<boolean>): Promise<unknown> => until(what, 30, there);
 
   // ---- What the child has ----
   if (extension) cpSync(extension, built, { recursive: true }); else await buildExtension({ out: built, updateUrl: null });
@@ -138,24 +134,25 @@ try {
   // ==== Tuesday ====
   console.log('---- Tuesday ----');
   await step('a parent signs in and sets the first limits, and the laptop joins', async () => {
-    await phone.goto(home.origin + '/leftajar');
-    await phone.getByLabel('Your name').fill('Alex');
-    await phone.getByLabel('Passphrase').fill(passphrase);
-    await phone.getByRole('button', { name: 'Sign in' }).click();
-    await phone.getByRole('button', { name: 'Join a laptop' }).waitFor();
+    await phone.goto(home.origin + '/leftajar/laptops');
+    await phone.locator('input[name=username]').fill('sam');
+    await phone.locator('input[name=password]').fill(sam.password);
+    await phone.keyboard.press('Enter');
+    await phonePage.getByRole('button', { name: 'Join a laptop' }).waitFor();
     const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = exampleRules.juniper;
     await alex('saveRules', { childId, basedOn: 0, from: 'today', draft: { ...draft,
       sites: [...draft.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], trustMinutes: 5, unlistedAfter: 'uses-fun',
       days: { ...draft.days, school: { funMinutes: 20, funOpens: '16:00', laptopOpens: null } }, nights: { ...draft.nights, beforeSchool: { funCloses: '19:00', laptopCloses: '20:30' } } } });
-    await phone.getByRole('button', { name: 'Join a laptop' }).click();
-    const code = await phone.locator('.code').innerText();
+    await phonePage.getByRole('button', { name: 'Join a laptop' }).click();
+    const code = await phonePage.locator('.code').innerText();
     const setup = await ours('setup.html');
     await setup.getByLabel('Server address').fill(home.origin);
     await setup.getByLabel('A name for this laptop').fill('Blue laptop');
     await setup.getByLabel('Code from the parent page').fill(code);
     await setup.getByRole('button', { name: 'We have read this' }).click();
     await setup.getByText('This laptop has joined').waitFor();
-    await phone.getByRole('button', { name: 'Done' }).click();
+    await phonePage.getByRole('button', { name: 'Done' }).click();
+    await phonePage.getByRole('link', { name: 'Now', exact: true }).click();
     // It says which limits it holds the next time it checks in, a minute later.
     await clock.pace(fast);
     await until('the limits', 20, async () => (await control()).laptops[0]?.rulesVersion === 1);
@@ -214,13 +211,13 @@ try {
     await page.getByLabel('Say why, if you like').fill('one more race');
     await page.getByRole('button', { name: 'Ask for 15 more minutes' }).click();
     await says(page, /Saved for your grown-ups/);
-    await seenOnPhone('the ask', () => phone.getByRole('region', { name: 'Asked for' }).getByText('one more race').isVisible());
+    await seenOnPhone('the ask', () => phonePage.getByRole('region', { name: 'Asked for' }).getByText('one more race').isVisible());
     await shows('sensor.juniper_questions_waiting', '1');
     await shot(phone, '2-asked');
     assert.ok(isShut(page));
   });
   await step('the parent says yes, the game comes back, and the fifteen minutes run out too', async () => {
-    await phone.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
+    await phonePage.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
     await until('the game', 30, () => page.url() === game);
     assert.match(await until('the strip', 15, async () => { const all = await strip(page); return all.includes('of fun left') ? all : null; }), /^Fun time \| (14|15) min of fun left/);
     await clock.pace(fast);
@@ -354,7 +351,8 @@ try {
     const { childId: _c, version, startsOn: _s, savedBy: _b, savedAt: _a, ...now } = (await control()).rules.at(-1)!;
     await alex('saveRules', { childId, basedOn: version, from: 'today', draft: { ...now, trustMinutes: 7, nights: { ...now.nights, beforeSchool: { ...now.nights.beforeSchool, laptopCloses: '21:30' } } } });
     await clock.pace(fast);
-    await seenOnPhone('the reason', async () => /it must update first, to know about seven free minutes/i.test(await phone.locator('main').innerText()));
+    await phonePage.getByRole('link', { name: 'Limits', exact: true }).click();
+    await seenOnPhone('the reason', async () => /it must update first, to know about seven free minutes/i.test(await phonePage.locator('main').innerText()));
     await clock.pace(1);
     await shot(phone, '5-held-back');
     assert.equal(Math.max(...(await saved<{ version: number }[]>('enforce.rules')).map((r) => r.version)), version);
@@ -391,7 +389,23 @@ try {
   });
   await step('nothing names the help site, and nothing went wrong', async () => {
     const { stdout, stderr } = spawnSync('docker', ['logs', name], { encoding: 'utf8' });
-    const places = { 'the parents\' page': await phone.locator('main').innerText(), 'the server': JSON.stringify([await day(tuesday), await control(), await alex('overview', {})]), 'its log': stdout + stderr,
+    const onPage: string[] = [];
+    const nowOn = async (link: string, there: string | RegExp): Promise<void> => {
+      await phonePage.getByRole('link', { name: link, exact: true }).click();
+      await phonePage.locator('main').getByText(there).first().waitFor();
+      onPage.push(await phonePage.locator('main').innerText());
+    };
+    await nowOn('Limits', 'See and change the list');
+    await nowOn('Laptops', 'Cut off this laptop');
+    await nowOn('Now', 'Changed today');
+    await nowOn('Pictures', 'Time that counted');
+    await phonePage.getByRole('button', { name: 'Day before' }).click();
+    await phonePage.locator('main').getByText('Yesterday').first().waitFor();
+    await until('Tuesday', 30, async () => { const text = await phonePage.locator('main').innerText(); return /cloudgame/.test(text) && /Not pictured/.test(text); });
+    onPage.push(await phonePage.locator('main').innerText());
+    // So this is looking where the pages' names are.
+    assert.match(onPage.at(-1)!, /docs\.google\.com/);
+    const places = { 'the parents\' page': onPage.join('\n'), 'the server': JSON.stringify([await day(tuesday), await control(), await alex('overview', {})]), 'its log': stdout + stderr,
       'the laptop': JSON.stringify(await (await worker(context)).evaluate(async () => [await chrome.storage.local.get(null), await chrome.storage.session.get(null)])) };
     for (const [where, text] of Object.entries(places)) assert.doesNotMatch(text, /childline/i, where);
     assert.deepEqual(faults, []);

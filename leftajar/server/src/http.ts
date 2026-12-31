@@ -15,8 +15,7 @@ export function createHttpServer(options: {
     const request = asRequest(options.origin, incoming, gone.signal);
     if (!request) { outgoing.writeHead(400).end(); return; }
     const response = await options.fetch(request);
-    // There can be two cookies, and an object would keep only the last.
-    outgoing.writeHead(response.status, { ...Object.fromEntries(response.headers), ...(response.headers.has('set-cookie') ? { 'set-cookie': response.headers.getSetCookie() } : {}) });
+    outgoing.writeHead(response.status, Object.fromEntries(response.headers));
     // A body we refused unread would sit in the connection, and the next call on it would hang and then fail.
     if (!incoming.complete) { incoming.removeAllListeners('data'); incoming.resume(); }
     // Nothing to say to someone who asked for the headings only, or has already gone.

@@ -13,7 +13,7 @@ from homeassistant.core import Context, Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.http import current_request
 
-from .const import CONF_LOGINS, DOMAIN
+from .const import CONF_PARENTS, DOMAIN
 
 # What the child sees beside something that an automation did.
 NOBODY = "Home Assistant"
@@ -24,10 +24,8 @@ _by_hand: deque[str] = deque(maxlen=10_000)
 
 
 def parent_for(entry: ConfigEntry, user_id: str | None) -> str | None:
-    """An administrator is not a parent until somebody says which one."""
-    name = entry.options.get(CONF_LOGINS, {}).get(user_id) if user_id else None
-    # Somebody taken out of the household is no longer a parent here either.
-    return name if name in entry.runtime_data.parents else None
+    """An administrator is not a parent until somebody says so."""
+    return entry.options[CONF_PARENTS].get(user_id) if user_id else None
 
 
 @callback

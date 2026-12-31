@@ -1,11 +1,12 @@
-import { ApiError, CallRules, type Call, type DayView, type Kept, type Output, type Overview } from '@leftajar/contract';
+import { ApiError, CallRules, type Call, type DayView, type Kept, type LaptopView, type Output, type Overview } from '@leftajar/contract';
 import { readRules, rulesForm } from './calls.ts';
 import { html, show, type Html } from './html.ts';
 import { clock, longDate } from './times.ts';
 import { count } from './words.ts';
 
+type Child = Overview['children'][number];
 export type CareOptions = {
-  call: Call; signal: AbortSignal;
+  call: Call; signal: AbortSignal; timeZone: () => string;
   /** Takes every picture off the page at once. */ hide: () => void;
   /** Something has changed at home. */ refresh: () => void;
   signedOut: () => void;
@@ -13,13 +14,14 @@ export type CareOptions = {
 const addDays = (date: string, days: number): string => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
 const codeOf = (error: unknown): string | null => (error instanceof ApiError ? error.code : null);
 
-/** "Keep this", "Lock this away", and what a parent does about either later. */
-export function createCare(root: HTMLElement, { call, signal, hide, refresh, signedOut }: CareOptions) {
+/** "Keep this", "Lock this away", what a parent does about either later, and joining a laptop or cutting one off. */
+export function createCare(root: HTMLElement, { call, signal, timeZone, hide, refresh, signedOut }: CareOptions) {
   const dialog = document.createElement('dialog');
   dialog.className = 'care';
   root.append(dialog);
   let opened = 0;
-  let hidden = false;
+  /** What is behind the sheet may have changed because of it: pictures taken off the page, or a laptop that joined. */
+  let behind = false;
 
   /** Drawn afresh, so that a note typed for one picture is never under another. */
   function ask(inside: Html): number {
@@ -31,7 +33,7 @@ export function createCare(root: HTMLElement, { call, signal, hide, refresh, sig
   const shut = (): void => { opened += 1; dialog.close(); };
   dialog.addEventListener('click', (event) => { if ((event.target as Element).closest('[data-done]')) shut(); });
   // Cancelled or done, by any way out: what `hide` took off the page comes back, less anything locked.
-  dialog.addEventListener('close', () => { dialog.replaceChildren(); if (hidden) refresh(); hidden = false; });
+  dialog.addEventListener('close', () => { dialog.replaceChildren(); if (behind) refresh(); behind = false; });
   const done = html`<button class="wide" type="button" data-done>Done</button>`;
 
   /** Sends the form. A failure is said under it, and what was typed stays. */
@@ -100,7 +102,7 @@ export function createCare(root: HTMLElement, { call, signal, hide, refresh, sig
     /** The picture is off the screen before anything is asked: the first thing to do is to stop looking. */
     lock(day: DayView, at: string, pictureIds: string[]): void {
       hide();
-      hidden = true;
+      behind = true;
       // "Whole screen" takes every window in that minute: nobody should have to look again to choose.
       const pages = new Set(day.laptops.flatMap((l) => l.minutes).flatMap((m) => m.windows).flatMap((w) => (w.pictured && pictureIds.includes(w.picture.id) ? [w.page.url] : []))).size;
       const several = pages > 1;
@@ -119,7 +121,7 @@ export function createCare(root: HTMLElement, { call, signal, hide, refresh, sig
             refresh();
             if (mine !== opened) return;
             if (codeOf(error) === 'not-found') ask(steps('That picture is not here any more', 'It was deleted when its days were up, or it is locked away already. Still ring the police.'));
-            else { console.error(error); sure('It may not be locked. The server at home did not answer. Try again. If it still fails, ring the police all the same.'); }
+            else { console.error(error); sure('It may not be locked. Leftajar did not answer. Try again. If it still fails, ring the police all the same.'); }
           });
         });
       };
@@ -152,7 +154,31 @@ export function createCare(root: HTMLElement, { call, signal, hide, refresh, sig
       onSend(mine, async () => { await call('pictureAgain', { childId, address }, signal); return html`<h2>It will be pictured again</h2>${done}`; },
         (code) => (code === 'not-found' ? 'That page is pictured again already.' : noAnswer));
     },
-    callRules({ childId, name, callRules }: Overview['children'][number]): void {
+    /** A code for one laptop. */
+    async join({ childId, name }: Child): Promise<void> {
+      const title = html`<h2 tabindex="-1" autofocus>Join a laptop for ${name}</h2>`;
+      const mine = ask(html`${title}<p>Making a code</p>${done}`);
+      behind = true;
+      try {
+        const { code, expiresAt } = await call('makePairingCode', { childId }, signal);
+        // A late reply must not put one child's code where the other's is showing: that laptop's pictures would be kept under the wrong name.
+        if (mine === opened) ask(html`${title}<p>When the laptop asks for a code, type this one:</p><p class="code">${code.slice(0, 4)}-${code.slice(4)}</p>
+          <p>It works once, until ${clock(expiresAt, timeZone())}. Making another code for ${name}, on any phone, ends this one. Everything that laptop pictures will be kept under ${name}'s name.</p>${done}`);
+      } catch (error) {
+        if (signal.aborted) return;
+        if (codeOf(error) === 'unauthorised') { signedOut(); return; }
+        if (mine === opened) ask(html`${title}<p class="alarm" role="alert">Leftajar did not answer. Close this and try again.</p>${done}`);
+      }
+    },
+    /** Lost, stolen or given away. */
+    cutOff({ name }: Child, laptop: LaptopView): void {
+      const mine = ask(html`<h2 tabindex="-1" autofocus>Cut off ${laptop.name}?</h2><p>It is joined for ${name}. It can send nothing more here, and see nothing here. Pictures already here stay until their days are up. To use it again you need a new code.</p>
+        <p>This does not lock the laptop. If it was stolen, reset ${name}'s Google password too.</p>
+        <form><p class="alarm" role="alert" hidden></p><button class="main wide">Cut it off</button></form><button class="wide" type="button" data-done>Cancel</button>`);
+      onSend(mine, async () => { await call('removeLaptop', { deviceId: laptop.deviceId }, signal); return html`<h2>${laptop.name} is cut off</h2>${done}`; },
+        (code) => (code === 'not-found' ? 'It was cut off already.' : 'This may not have got through. If the laptop is still in the list, try again.'));
+    },
+    callRules({ childId, name, callRules }: Child): void {
       const mine = ask(html`<h2>Calls ${name} can make</h2><p>${name} can see what you choose. A call that is not allowed closes by itself. One already going when the time ends gets 10 minutes to say goodbye.</p>
         <p>This works in Chrome only, for the services we know. It cannot stop Android apps. Check with school before you stop Meet or Teams.</p>
         <form>${rulesForm(callRules ?? null)}<p class="alarm" role="alert" hidden></p><button class="main wide">Save</button></form><button class="wide" type="button" data-done>Cancel</button>`);
@@ -174,7 +200,7 @@ export const bare = (address: string): string => address.replace(/^https?:\/\//,
 
 /** What to do, in order. Take advice before changing it. */
 export const steps = (title: string, more = ''): Html => html`<h2>${title}</h2>${more && html`<p>${more}</p>`}<ol>
-  <li><b>Close this page.</b> Do not look for more.</li>
+  <li><b>Close this.</b> Do not look for more.</li>
   <li><b>Do not copy it, photograph it or send it</b> to anyone. Not the other parent, not the school, not the police.</li>
   <li><b>Ring the police today.</b> 999 if a child is in danger now, otherwise 101. Say what your home system did, that the picture is still on the computer at home, and that whoever runs that computer could still reach it. Ask if it should be kept, collected or deleted.</li>
   <li>Write down the time, the name, the reference and what they said.</li>

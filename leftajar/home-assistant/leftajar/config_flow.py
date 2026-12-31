@@ -1,28 +1,32 @@
-"""The questions asked when it is added, and when it is changed. Only a Home Assistant administrator sees them."""
+"""The questions asked when it is added, when it is changed, and for each child. Only a Home Assistant administrator sees them."""
 
-import json
 import re
 import secrets as random
+from collections.abc import Mapping
 from typing import Any
 from urllib.parse import urlsplit
 
-import voluptuous as vol
+import probatio
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFlow, ConfigFlowResult, ConfigSubentryData, ConfigSubentryFlow, OptionsFlow, SubentryFlowResult
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.selector import BooleanSelector, SelectOptionDict, SelectSelector, SelectSelectorConfig, SelectSelectorMode, TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.data_entry_flow import section
+from homeassistant.helpers.network import NoURLAvailableError, get_url
+from homeassistant.helpers.selector import BooleanSelector, NumberSelector, NumberSelectorConfig, NumberSelectorMode, SelectSelector, SelectSelectorConfig, SelectSelectorMode, TextSelector, TextSelectorConfig
 
-from .const import CONF_ADDRESS, CONF_FOLDER, CONF_LOGINS, CONF_TELL_UPSET, DOMAIN
-from .coordinator import LeftajarEntry
+from .const import CHILD, CONF_ADDRESS, CONF_CHILD_ID, CONF_COPY_MESSAGES, CONF_FOLDER, CONF_HELP_LINE, CONF_KEPT_DAYS, CONF_NAME, CONF_PARENTS, CONF_TELL_UPSET, CONF_UPDATES, DOMAIN
 from .folder import has_data, problem_with
-from .secrets import SHORTEST_PASSPHRASE, hash_passphrase, is_key, new_key, save, store
+from .keeping import keep_new_key, kept
+from .logins import NAME_LENGTH, asking, login_selector, named
 
-KEPT_DAYS = 7
 TEXT = TextSelector()
 NAMES = TextSelector(TextSelectorConfig(multiple=True))
-LINES = TextSelector(TextSelectorConfig(multiline=True))
-SECRET = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="new-password"))
-WHERE = {vol.Required(CONF_ADDRESS): TEXT, vol.Required(CONF_FOLDER, default="/leftajar"): TEXT}
+DAYS = NumberSelector(NumberSelectorConfig(min=1, max=30, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement="days"))
+# A list that takes your own words shows the chosen value itself, and never its translation. So these are the words, and what each means.
+HELP_LINES = {"Childline": "childline", "Nobody": "none"}
+HELP_LINE = SelectSelector(SelectSelectorConfig(options=list(HELP_LINES), custom_value=True, mode=SelectSelectorMode.DROPDOWN))
+USUAL = {CONF_KEPT_DAYS: 7, CONF_HELP_LINE: "childline", CONF_TELL_UPSET: False}
+MORE = "more"
 
 
 def tidy_address(text: str) -> str | None:
@@ -39,183 +43,166 @@ def tidy_address(text: str) -> str | None:
     return f"https://{parts.hostname}" + (f":{port}" if port not in (None, 443) else "")
 
 
-def read_household(text: str) -> dict[str, Any] | None:
-    """Only its shape. The server checks the rest at the start, and says what is wrong."""
-    try:
-        value = json.loads(text)
-        parents_ok = all(isinstance(parent["name"], str) for parent in value["parents"])
-        return value if parents_ok and isinstance(value["children"], list) else None
-    except (ValueError, KeyError, TypeError):
-        return None
+def new_child(name: str, updates: str = "trial", copy_messages: bool = False) -> dict[str, Any]:
+    return {CONF_CHILD_ID: "child-" + random.token_hex(4), CONF_NAME: name, CONF_UPDATES: updates, CONF_COPY_MESSAGES: copy_messages}
 
 
-async def logins(hass: HomeAssistant) -> SelectSelector:
-    """Every person who can sign in here."""
-    people = [user for user in await hass.auth.async_get_users() if user.is_active and not user.system_generated]
-    options = [SelectOptionDict(value=user.id, label=user.name or user.id) for user in people]
-    return SelectSelector(SelectSelectorConfig(options=options, mode=SelectSelectorMode.DROPDOWN))
+def as_subentry(child: Mapping[str, Any]) -> ConfigSubentryData:
+    return ConfigSubentryData(data=child, subentry_type=CHILD, title=child[CONF_NAME], unique_id=child[CONF_CHILD_ID])
 
 
 class LeftajarFlow(ConfigFlow, domain=DOMAIN):
-    VERSION = 1
+    VERSION = 2
 
     def __init__(self) -> None:
         self._where: dict[str, str] = {}
-        self._children: list[dict[str, str]] = []
-        self._parents: list[dict[str, str]] = []
-        self._logins: dict[str, str] = {}
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: LeftajarEntry) -> OptionsFlow:
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
         return LeftajarOptions()
 
-    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        options = ["new", "bring"]
-        if await store(self.hass).async_load():
-            options.insert(0, "carry_on")
-        return self.async_show_menu(step_id="user", menu_options=options)
+    @classmethod
+    @callback
+    def async_get_supported_subentry_types(cls, config_entry: ConfigEntry) -> dict[str, type[ConfigSubentryFlow]]:
+        return {CHILD: ChildFlow}
 
-    async def _check_where(self, given: dict[str, Any], errors: dict[str, str]) -> None:
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        if await kept(self.hass):
+            return self.async_show_menu(step_id="user", menu_options=["carry_on", "new"])
+        return await self.async_step_new()
+
+    async def _check(self, given: dict[str, Any], errors: dict[str, str]) -> None:
         address = tidy_address(given[CONF_ADDRESS])
         if address is None:
             errors[CONF_ADDRESS] = "address"
         folder = given[CONF_FOLDER].strip()
         if problem := await self.hass.async_add_executor_job(problem_with, self.hass, folder):
             errors[CONF_FOLDER] = problem
+        if CONF_PARENTS in given and not given[CONF_PARENTS]:
+            errors[CONF_PARENTS] = "parents"
         self._where = {CONF_ADDRESS: address or "", CONF_FOLDER: folder}
 
-    def _form(self, step: str, fields: dict[Any, Any], given: dict[str, Any] | None, errors: dict[str, str]) -> ConfigFlowResult:
-        schema = self.add_suggested_values_to_schema(vol.Schema(fields), given or {})
-        return self.async_show_form(step_id=step, data_schema=schema, errors=errors)
+    def _own_address(self) -> str:
+        try:
+            return get_url(self.hass, require_ssl=True, allow_cloud=False)
+        except NoURLAvailableError:
+            return ""
 
-    async def _finish(self, key: str, household: dict[str, Any]) -> ConfigFlowResult:
-        await save(self.hass, key, household)
-        return self.async_create_entry(title="Leftajar", data=self._where, options={CONF_LOGINS: self._logins, CONF_TELL_UPSET: False})
+    def _form(self, step: str, fields: dict[Any, Any], given: Mapping[str, Any], errors: dict[str, str]) -> ConfigFlowResult:
+        where = {probatio.Required(CONF_ADDRESS): TEXT, probatio.Required(CONF_FOLDER): TEXT}
+        schema = self.add_suggested_values_to_schema(probatio.Schema({**where, **fields}), given)
+        return self.async_show_form(step_id=step, data_schema=schema, errors=errors)
 
     async def async_step_new(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            await self._check_where(user_input, errors)
-            names = [name.strip() for name in user_input["children"] if name.strip()]
-            if not names:
-                errors["children"] = "children"
+            await self._check(user_input, errors)
             # New ids would hide what is there, and a new key could not open it.
             if not errors and await self.hass.async_add_executor_job(has_data, self._where[CONF_FOLDER]):
                 errors[CONF_FOLDER] = "folder_in_use"
             if not errors:
-                self._children = [{"childId": "child-" + random.token_hex(4), "name": name, "updates": user_input["updates"].strip()} for name in names]
-                return await self.async_step_parent()
-        fields = {**WHERE, vol.Required("children"): NAMES, vol.Required("updates", default="trial"): TEXT}
-        return self._form("new", fields, user_input, errors)
-
-    async def async_step_parent(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            name = user_input["name"].strip()
-            if not name or name.lower() in (parent["name"].lower() for parent in self._parents):
-                errors["name"] = "name"
-            if len(user_input["passphrase"]) < SHORTEST_PASSPHRASE:
-                errors["passphrase"] = "passphrase"
-            if not errors:
-                hashed = await self.hass.async_add_executor_job(hash_passphrase, user_input["passphrase"])
-                self._parents.append({"name": name, "passphraseHash": hashed})
-                if login := user_input.get("login"):
-                    self._logins[login] = name
-                if user_input["another"]:
-                    return await self.async_step_parent()
-                return await self._finish(new_key(), {
-                    "timeZone": self.hass.config.time_zone, "keptDays": KEPT_DAYS, "parents": self._parents, "children": self._children,
-                })
-        fields = {vol.Required("name"): TEXT, vol.Required("passphrase"): SECRET, vol.Optional("login"): await logins(self.hass), vol.Required("another", default=False): BooleanSelector()}
-        return self._form("parent", fields, {"name": user_input["name"]} if user_input else None, errors)
-
-    async def async_step_bring(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """From a server that ran somewhere else: its household file and its key. Its data folder is copied by hand."""
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            await self._check_where(user_input, errors)
-            household = read_household(user_input["household"])
-            key = user_input["key"].strip()
-            if household is None:
-                errors["household"] = "household"
-            if not is_key(key):
-                errors["key"] = "key"
-            if not errors:
-                return await self._finish(key, household)
-        fields = {**WHERE, vol.Required("household"): LINES, vol.Required("key"): SECRET}
-        shown = {name: value for name, value in (user_input or {}).items() if name != "key"}
-        return self._form("bring", fields, shown, errors)
+                await keep_new_key(self.hass)
+                names = {name.strip().lower(): name.strip()[:NAME_LENGTH] for name in user_input["children"] if name.strip()}
+                return self.async_create_entry(title="Leftajar", data=self._where, subentries=[as_subentry(new_child(name)) for name in names.values()],
+                    options={**USUAL, CONF_PARENTS: await named(self.hass, user_input[CONF_PARENTS], {})})
+        fields = {probatio.Required(CONF_PARENTS): await login_selector(self.hass), probatio.Optional("children", default=[]): NAMES}
+        shown = user_input or {CONF_ADDRESS: self._own_address(), CONF_FOLDER: "/leftajar", CONF_PARENTS: asking()}
+        return self._form("new", fields, shown, errors)
 
     async def async_step_carry_on(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """It was removed and is being added again."""
+        before = await kept(self.hass) or {"children": [], "options": {}}
+        parents = before["options"].get(CONF_PARENTS, {})
         errors: dict[str, str] = {}
         if user_input is not None:
-            await self._check_where(user_input, errors)
+            await self._check(user_input, errors)
             if not errors:
-                return self.async_create_entry(title="Leftajar", data=self._where)
-        return self._form("carry_on", WHERE, user_input, errors)
+                return self.async_create_entry(title="Leftajar", data=self._where, subentries=[as_subentry(child) for child in before["children"]],
+                    options={**USUAL, **before["options"], CONF_PARENTS: await named(self.hass, user_input[CONF_PARENTS], parents)})
+        fields = {probatio.Required(CONF_PARENTS): await login_selector(self.hass)}
+        shown = user_input or {CONF_ADDRESS: self._own_address(), CONF_FOLDER: "/leftajar", CONF_PARENTS: list(await named(self.hass, parents, parents)) or asking()}
+        return self._form("carry_on", fields, shown, errors)
 
     async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         entry = self._get_reconfigure_entry()
-        kept = await store(self.hass).async_load() or {}
         errors: dict[str, str] = {}
         if user_input is not None:
-            await self._check_where(user_input, errors)
-            household = read_household(user_input["household"])
-            name, passphrase = user_input.get("name", "").strip(), user_input.get("passphrase", "")
-            if household is None:
-                errors["household"] = "household"
-            if (name or passphrase) and len(passphrase) < SHORTEST_PASSPHRASE:
-                errors["passphrase"] = "passphrase"
-            if passphrase and not name:
-                errors["name"] = "name"
-            if not errors and household is not None:
-                if name:
-                    hashed = await self.hass.async_add_executor_job(hash_passphrase, passphrase)
-                    same = [parent for parent in household["parents"] if parent["name"].lower() == name.lower()]
-                    if same:
-                        same[0]["passphraseHash"] = hashed
-                    else:
-                        household["parents"].append({"name": name, "passphraseHash": hashed})
-                await save(self.hass, kept["key"], household)
-                return self.async_update_reload_and_abort(entry, data=self._where)
-        fields = {**WHERE, vol.Required("household"): LINES, vol.Optional("name"): TEXT, vol.Optional("passphrase"): SECRET}
-        shown = {**entry.data, "household": json.dumps(kept.get("household"), indent=2, ensure_ascii=False), **(user_input or {})}
-        shown.pop("passphrase", None)
-        return self._form("reconfigure", fields, shown, errors)
+            await self._check(user_input, errors)
+            if not errors:
+                # Loaded, it sees the change for itself. One that could not start is not listening.
+                if entry.state is not ConfigEntryState.LOADED:
+                    self.hass.config_entries.async_schedule_reload(entry.entry_id)
+                return self.async_update_and_abort(entry, data=self._where)
+        return self._form("reconfigure", {}, user_input or entry.data, errors)
 
 
 class LeftajarOptions(OptionsFlow):
-    """Which Home Assistant login is which parent, one parent at a time, and then what every login may be told."""
-
-    def __init__(self) -> None:
-        self._waiting: list[str] | None = None
-        self._logins: dict[str, str] = {}
+    """Who the parents are, and what goes for the whole home."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        kept = await store(self.hass).async_load() or {}
-        self._waiting = [parent["name"] for parent in kept.get("household", {}).get("parents", [])]
-        return await self.async_step_login()
-
-    async def async_step_login(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        now = self.config_entry.options
+        meant = {words.lower(): line for words, line in HELP_LINES.items()}
+        in_words = {line: words for words, line in HELP_LINES.items()}
         errors: dict[str, str] = {}
-        if user_input is not None and self._waiting:
-            if (login := user_input.get("login")) in self._logins:
-                errors["login"] = "login_taken"
-            else:
-                name = self._waiting.pop(0)
-                if login:
-                    self._logins[login] = name
-        if not self._waiting:
-            return await self.async_step_tell()
-        name = self._waiting[0]
-        before = next((login for login, parent in self.config_entry.options.get(CONF_LOGINS, {}).items() if parent == name), None)
-        schema = self.add_suggested_values_to_schema(vol.Schema({vol.Optional("login"): await logins(self.hass)}), {"login": before} if before else {})
-        return self.async_show_form(step_id="login", data_schema=schema, errors=errors, description_placeholders={"parent": name})
-
-    async def async_step_tell(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
-            return self.async_create_entry(data={CONF_LOGINS: self._logins, CONF_TELL_UPSET: user_input[CONF_TELL_UPSET]})
-        now = self.config_entry.options.get(CONF_TELL_UPSET, False)
-        return self.async_show_form(step_id="tell", data_schema=vol.Schema({vol.Required(CONF_TELL_UPSET, default=now): BooleanSelector()}))
+            if not user_input[CONF_PARENTS]:
+                errors[CONF_PARENTS] = "parents"
+            if not (line := user_input[CONF_HELP_LINE].strip()) or len(line) > NAME_LENGTH:
+                errors[CONF_HELP_LINE] = "help_line"
+            if not errors:
+                return self.async_create_entry(data={
+                    CONF_PARENTS: await named(self.hass, user_input[CONF_PARENTS], now[CONF_PARENTS]), CONF_KEPT_DAYS: int(user_input[CONF_KEPT_DAYS]),
+                    CONF_HELP_LINE: meant.get(line.lower(), line), CONF_TELL_UPSET: user_input[CONF_TELL_UPSET],
+                })
+        schema = probatio.Schema({
+            probatio.Required(CONF_PARENTS): await login_selector(self.hass), probatio.Required(CONF_KEPT_DAYS): DAYS,
+            probatio.Required(CONF_HELP_LINE): HELP_LINE, probatio.Required(CONF_TELL_UPSET): BooleanSelector(),
+        })
+        shown = user_input or {**now, CONF_HELP_LINE: in_words.get(now[CONF_HELP_LINE], now[CONF_HELP_LINE]), CONF_PARENTS: list(await named(self.hass, now[CONF_PARENTS], now[CONF_PARENTS]))}
+        return self.async_show_form(step_id="init", data_schema=self.add_suggested_values_to_schema(schema, shown), errors=errors)
+
+
+class ChildFlow(ConfigSubentryFlow):
+    """One child. Leftajar starts again after each, which laptops do not notice."""
+
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        others = self._others()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            child = new_child(**self._read(user_input, others, errors))
+            if not errors:
+                # Taken out and put back: the same child, with what days are left of their pictures, and their laptop still joined.
+                before = await kept(self.hass) or {"gone": []}
+                same = next((gone for gone in before["gone"] if gone[CONF_NAME].lower() == child[CONF_NAME].lower()), None)
+                if same:
+                    child[CONF_CHILD_ID] = same[CONF_CHILD_ID]
+                return self.async_create_entry(title=child[CONF_NAME], data=child, unique_id=child[CONF_CHILD_ID])
+        return self._form("user", user_input or {}, others[0][CONF_UPDATES] if others else "trial", errors)
+
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
+        subentry = self._get_reconfigure_subentry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            changed = self._read(user_input, [child for child in self._others() if child[CONF_CHILD_ID] != subentry.data[CONF_CHILD_ID]], errors)
+            if not errors:
+                return self.async_update_and_abort(self._get_entry(), subentry, title=changed[CONF_NAME], data_updates=changed)
+        return self._form("reconfigure", user_input or subentry.data, subentry.data[CONF_UPDATES], errors)
+
+    def _others(self) -> list[Mapping[str, Any]]:
+        return [subentry.data for subentry in self._get_entry().subentries.values() if subentry.subentry_type == CHILD]
+
+    def _read(self, given: dict[str, Any], others: list[Mapping[str, Any]], errors: dict[str, str]) -> dict[str, Any]:
+        name, updates = given[CONF_NAME].strip(), given[MORE][CONF_UPDATES].strip()
+        if not name or len(name) > NAME_LENGTH or name.lower() in (child[CONF_NAME].lower() for child in others):
+            errors[CONF_NAME] = "name"
+        if not re.fullmatch(r"[a-z0-9-]{1,20}", updates):  # isChannel in server/src/release.ts
+            errors["base"] = "updates"
+        return {CONF_NAME: name, CONF_COPY_MESSAGES: given[CONF_COPY_MESSAGES], CONF_UPDATES: updates}
+
+    def _form(self, step: str, given: Mapping[str, Any], updates: str, errors: dict[str, str]) -> SubentryFlowResult:
+        schema = probatio.Schema({
+            probatio.Required(CONF_NAME): TEXT, probatio.Required(CONF_COPY_MESSAGES, default=False): BooleanSelector(),
+            probatio.Required(MORE): section(probatio.Schema({probatio.Required(CONF_UPDATES, default=updates): TEXT}), {"collapsed": True}),
+        })
+        return self.async_show_form(step_id=step, data_schema=self.add_suggested_values_to_schema(schema, given), errors=errors)

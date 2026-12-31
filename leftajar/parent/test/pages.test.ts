@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { callSites, createClient, dayUsed, DayNotes, DayView, mayPicture, type Answer, type DayView as Day, type Rules, type ShownGap } from '@leftajar/contract';
 import { dateBar, drawDay, drawKey } from '../src/day.ts';
-import { home as drawHome, laptopLine } from '../src/parent-page.ts';
+import { drawPlace, goneQuiet, laptopLine, type Known } from '../src/views.ts';
+import type { Tab } from '../src/tabs.ts';
 import { rowsOf, siteOf, stopsOf, latestMinute, picturesIn, type Row } from '../src/strips.ts';
 import { clock, duration, sayDay, sayWhen } from '../src/times.ts';
 import { steps } from '../src/care.ts';
@@ -22,6 +23,12 @@ import { gap, laptopToken, minutes, pretendHousehold, timeZone, today } from './
 
 const laptop = (m: ReturnType<typeof minutes>, gaps: ShownGap[] = []) => ({ deviceId: 'one', name: 'One', minutes: m, gaps });
 const day = (...laptops: Day['laptops']): Day => DayView.parse({ childName: 'Juniper', localDate: today, today, days: [today], timeZone, keptDays: 7, laptops });
+const nothing = () => html``;
+/** One tab of the parents' page, with nothing in it that a parent can press for time. */
+const tabOf = (tab: Tab, overview: Known['overview'], more: Partial<Known> = {}): string => drawPlace({
+  overview, now: Date.parse('2026-12-22T16:42:00Z'), timeZone, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), problem: null, admin: false,
+  control: { asks: nothing, time: nothing, orders: nothing, under: () => nothing, gives: nothing, look: nothing, rules: nothing }, ...more,
+}, { tab, childId: null }).text;
 const shape = (rows: Row[]): string[] => rows.map((r) => (r.kind === 'break' ? r.stop.gap.reason : r.pictures + ' pictures'));
 const reasons = ['not-in-use', 'not-pictured', 'other-app', 'failed', 'no-room', 'no-word'] as const;
 
@@ -145,8 +152,7 @@ test('a laptop that is behind says how long Chrome can take, and one that is not
   const version = (running: string, newestVersion: string | null): string | undefined => {
     const [child] = overview.children;
     const children = [{ ...child!, laptops: [{ ...child!.laptops[0]!, version: running }] }];
-    const { text } = drawHome({ overview: { ...overview, newestVersion, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true });
-    return /<dt>Version<\/dt><dd>(.*?)<\/dd>/.exec(text)?.[1];
+    return /<dt>Version<\/dt><dd>(.*?)<\/dd>/.exec(tabOf('laptops', { ...overview, newestVersion, children }))?.[1];
   };
   // True before a parent has promoted the version to this child as well: the page is told only the newest that anyone has.
   expect(version('0.1.0', '0.1.1')).toBe('0.1.0, not the newest (0.1.1). Once this laptop is offered it, Chrome can take about 5 hours to fetch it. Signing out and in can be quicker.');
@@ -182,9 +188,9 @@ test("times are the household's, summer and winter", () => {
   expect([sayDay(today, today), sayDay('2026-12-21', today), sayDay('2026-12-19', today)]).toEqual(['Today', 'Yesterday', 'Saturday 19 December']);
   expect([1, 60, 90, 485].map((m) => duration(m * 60_000))).toEqual(['1 min', '1 h', '1 h 30 min', '8 h 5 min']);
 });
-test('failing pictures lead to the same page from the phone as from INSTALL.md, and that one leads on to a bad version', () => {
+test('failing pictures lead to the guide of the same name as INSTALL.md says, and that one leads on to a bad version', () => {
   const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
-  const title = /see "([^"]+)" in INSTALL\.md/.exec(read('../src/parent-page.ts'))?.[1];
+  const title = new RegExp(`<a href="${goneQuiet}"[^>]*>([^<]+)</a>`).exec(tabOf('laptops', { ...pretendHousehold().overview, children: pretendHousehold().overview.children.map((c) => ({ ...c, laptops: c.laptops.map((l) => ({ ...l, picturesFailing: true })) })) }))?.[1];
   const install = read('../../INSTALL.md');
   expect(title).toBe(/"Pictures are having trouble", see "([^"]+)"/.exec(install)?.[1]);
   const page = install.split(/^## /m).find((part) => part.startsWith(title + '\n'));
@@ -202,7 +208,7 @@ test("a laptop's version is measured against its own child's, not the newest tha
   const { overview } = pretendHousehold(); // Juniper's laptop has 0.1.0 and Rowan's 0.0.9.
   const said = (newest: string, ...own: (string | null | undefined)[]) => {
     const children = overview.children.map((c, i) => ({ ...c, newestVersion: own[i] }));
-    const { text } = drawHome({ overview: { ...overview, newestVersion: newest, children }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true });
+    const text = tabOf('laptops', { ...overview, newestVersion: newest, children });
     return [...text.matchAll(/<dt>Version<\/dt><dd>([^<]*)</g)].map((m) => m[1]);
   };
   const [upToDate, behind] = said('0.1.1', '0.1.0', '0.1.1');
@@ -299,16 +305,16 @@ test('the pretend server keeps to the contract, and a child gets only their own 
 });
 test('a full laptop: make room before a restart. A nearly full server says so, and only then', () => {
   const { overview } = pretendHousehold();
-  const drawn = (more: object = {}): string => drawHome({ overview: { ...overview, ...more }, fetched: Date.now(), date: null, days: new Map(), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true }).text;
-  expect(drawn()).not.toMatch(/trouble|nearly full/);
+  const drawn = (more: object = {}): string => tabOf('now', { ...overview, ...more });
+  expect(drawn() + tabOf('laptops', overview)).not.toMatch(/trouble|nearly full/);
   overview.children[0]!.laptops[0]!.picturesFailing = true;
-  const text = drawn();
-  expect(text).toContain('Pictures are having trouble. See Laptops, below.');
+  expect(drawn()).toMatch(/Pictures are having trouble\. <a href="\/leftajar\/laptops" data-go>See Laptops/);
+  const text = tabOf('laptops', overview);
   // ChromeOS can delete a signed-out account when a full laptop starts, so the order of these matters.
   expect(text).toMatch(/Before you restart the laptop.*make room first.*Then restart it\./s);
   expect(text).not.toContain('Try restarting');
-  expect(drawn({ homeNearlyFull: true })).toContain('The computer at home is nearly full.');
-  expect(drawn({ homeNearlyFull: false })).not.toContain('The computer at home is nearly full.');
+  expect(drawn({ homeNearlyFull: true })).toContain('The disk that keeps the pictures is nearly full.');
+  expect(drawn({ homeNearlyFull: false })).not.toContain('nearly full.');
 });
 test('a laptop says when it first joined, unless the server is too old to say', () => {
   const { overview } = pretendHousehold();
@@ -335,14 +341,14 @@ test('a picture is called kept inside the stretch only, both ends in', () => {
 });
 test('a parent is told when to look again, and that something is locked away, whichever day is on show', () => {
   const { overview } = pretendHousehold();
-  const text = drawHome({ overview: { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1, addresses: ['https://pictures.example/a'] }], notPictured: [{ childId: 'juniper', address: 'https://pictures.example/a' }] }, fetched: Date.now(), date: null, days: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]), todays: new Map(), showAll: new Set(), lost: false, checking: false, moving: false, unread: new Set(), control: null, settled: true }).text;
+  const text = tabOf('now', { ...overview, lockedAway: [{ childId: 'juniper', at: '2026-12-21T18:00:00Z', by: 'Sam', pictures: 1, addresses: ['https://pictures.example/a'] }], notPictured: [{ childId: 'juniper', address: 'https://pictures.example/a' }] }, { todays: new Map([['juniper', { ...day(), kept: [{ ...kept, reviewOn: '2026-12-23' }] }]]) });
   expect(text).toContain("1 picture from Juniper's laptop, locked away by Sam on Monday 21 December. The address: pictures.example/a. If nobody has rung the police");
   expect(text).toContain('No pictures of pictures.example/a are being kept for Juniper');
   expect(text).toContain("Juniper's kept pictures: look again by Wednesday 23 December");
 });
 test('locking away: close, do not copy or send, ring 999 or 101, and nothing that shames or frightens the child', () => {
   const text = steps('1 picture locked away').text;
-  for (const said of [/Close this page/, /Do not copy it, photograph it or send it/, /999 if a child is in danger now, otherwise 101/, /not in trouble/]) expect(text).toMatch(said);
+  for (const said of [/Close this\./, /Do not copy it, photograph it or send it/, /999 if a child is in danger now, otherwise 101/, /not in trouble/]) expect(text).toMatch(said);
   expect(putAwayWords).toBe('Some pictures are put away. A grown-up will talk to you.');
   expect(putAwayWords).not.toMatch(/police|naked|sexual|rude|bad|trouble|lock/i);
 });

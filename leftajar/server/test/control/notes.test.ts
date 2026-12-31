@@ -199,10 +199,10 @@ test('a laptop cannot do what a parent can, nor a parent what a laptop can, and 
   const press = { childId: 'juniper', id: 'mine', press: { kind: 'give', minutes: 60 } };
   expect((await post('press', press, bearer)).status).toBe(403);
   expect((await post('saveRules', { childId: 'juniper', basedOn: 1, from: 'today', draft: drafts.juniper }, bearer)).status).toBe(403);
-  expect((await post('myRules', {}, { cookie: alex.cookie })).status).toBe(403);
+  expect((await post('myRules', {}, alex.headers)).status).toBe(403);
   expect((await post('control', {})).status).toBe(401);
   // A name that the sender puts in is not believed.
-  await post('press', { ...press, by: 'Sam' }, { cookie: alex.cookie });
+  await post('press', { ...press, by: 'Sam' }, alex.headers);
   expect((await alex.call('control', {})).children[0]!.orders[0]!.order.by).toBe('Alex');
   expect((await post('sendCounted', { padding: 'A'.repeat(200_001) }, bearer)).status).toBe(400);
   await blue.call('myNotes', { localDate: null });

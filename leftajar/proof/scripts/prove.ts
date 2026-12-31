@@ -1,6 +1,6 @@
 // The parts together, on this computer: node proof/scripts/prove.ts, or npm run prove for this and every other browser test. About ten minutes, because the minutes are real ones.
 // The servers are the built programs, the extension is unpacked from a signed package that the update server handed over,
-// and the parent signs in with a browser. The laptop is Playwright's Chromium: it cannot install by policy or update itself.
+// and the parent has the page in a pretend Home Assistant, in a browser. The laptop is Playwright's Chromium: it cannot install by policy or update itself.
 // The version is the extension's own, and the update after it.
 // --part outage is the server killed for three minutes, and --part update is two windows and the next version. Each has a family and a laptop of
 // its own, so that they can run side by side. Without it, one after the other.
@@ -16,8 +16,9 @@ import type { DayView, Overview } from '@leftajar/contract';
 import { closeOthers, everythingKept, join, noonZone, openBrowser, someoneThere, until, worker } from '@leftajar/extension/rig';
 import { openCrx } from '@leftajar/release';
 import { chromium } from 'playwright';
-import { built, buildServers, freePort, pretendFamily, Program, stoppedCleanly } from './servers.ts';
+import { buildServers, freePort, parentsWay, pretendFamily, Program, stoppedCleanly, to } from './servers.ts';
 import { throwawayReleases } from './throwaway.ts';
+import { drawn, words } from '../../parent/test/rig.ts';
 import { watch } from './watch.ts';
 
 const { keep, part } = parseArgs({ options: { keep: { type: 'string' }, part: { type: 'string' } } }).values;
@@ -45,18 +46,17 @@ async function step(what: string, job: () => unknown): Promise<void> {
   } catch (error) { console.log('FAIL  ' + what); throw error; }
 }
 
-console.log('Building the servers, the page and two signed releases');
+console.log('Building the servers and two signed releases');
 buildServers(path(work, 'servers'));
 const releases = await throwawayReleases({ directory: path(work, 'made'), key: path(work, 'throwaway.pem'), versions: [current, next], test: () => undefined });
 const live = path(work, 'live');
 cpSync(releases.of(current), live, { recursive: true });
-const { settings, passphrase } = pretendFamily(work, timeZone);
+const settings = pretendFamily(work, timeZone);
 const [familyPort, updatesPort] = [await freePort(), await freePort()];
 const origin = 'http://127.0.0.1:' + familyPort;
 const updatesOrigin = 'http://127.0.0.1:' + updatesPort;
 const family = new Program('family', {
   ...settings, LEFTAJAR_ORIGIN: origin, LEFTAJAR_PORT: String(familyPort), LEFTAJAR_DATA_DIR: path(work, 'data'), LEFTAJAR_RELEASE_DIR: live,
-  LEFTAJAR_PARENT_DIR: built.pages,
 });
 const updates = new Program('updates', { LEFTAJAR_UPDATE_ORIGIN: updatesOrigin, LEFTAJAR_PORT: String(updatesPort), LEFTAJAR_RELEASE_DIR: live });
 
@@ -73,7 +73,10 @@ async function install(version: string, into: string): Promise<string> {
   return `${opened.files.size} files, ${Math.round(crx.length / 1024)} KB`;
 }
 
+const gone = 'Leftajar is not answering';
+let onPhone = async (): Promise<string> => 'The phone never opened';
 const phoneBrowser = await chromium.launch();
+let closeWay = (): void => undefined;
 const laptopFiles = path(work, 'extension');
 let laptop: Awaited<ReturnType<typeof openBrowser>> | null = null;
 /** All that the laptop held, at two moments. */
@@ -92,9 +95,10 @@ try {
   await updates.start();
   await step('the update server hands over the signed ' + current, () => install(current, laptopFiles));
 
-  const phone = await (await phoneBrowser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce' })).newPage();
-  phone.setDefaultTimeout(15_000);
-  await watch(phone, 'the parent page', faults);
+  const { phone, close } = await parentsWay(origin, settings, phoneBrowser, timeZone);
+  closeWay = close;
+  onPhone = () => words(phone);
+  await watch(phone, 'the parents\' page', faults);
   const asParent = <T>(name: string, input: object): Promise<T> => phone.evaluate(async ([to, body]) =>
     (await fetch(to!, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body! })).json(), ['/api/' + name, JSON.stringify(input)]) as Promise<T>;
   const today = (): Promise<DayView> => asParent<DayView>('day', { childId: 'pretend', localDate: null });
@@ -109,15 +113,14 @@ try {
   await page.goto('https://docs.example/castles?name=private');
   await closeOthers(context, page);
 
-  await step('a parent signs in, and the laptop joins with the code on their page', async () => {
-    await phone.goto(origin);
-    await phone.getByLabel('Your name').fill('Alex');
-    await phone.getByLabel('Passphrase').fill(passphrase);
-    await phone.getByRole('button', { name: 'Sign in' }).click();
+  await step('the laptop joins with the code on the parents\' page', async () => {
+    await phone.goto('');
+    await to(phone, 'Laptops');
     await phone.getByRole('button', { name: 'Join a laptop' }).click();
     await join(context, { origin }, await phone.locator('.code').innerText());
     await phone.getByRole('button', { name: 'Done' }).click();
     await phone.getByText(current + ', the newest').waitFor();
+    await to(phone, 'Pictures');
   });
 
   const lastMinute = (): Promise<{ at: number; ended: boolean } | null> => onLaptop(async () => ((await chrome.storage.session.get('minute')) as { minute?: { at: number; ended: boolean } }).minute ?? null);
@@ -135,7 +138,7 @@ try {
   const minutes = async (): Promise<DayView['laptops'][number]['minutes']> => (await today()).laptops.flatMap((l) => l.minutes);
 
   const first = await nextMinute();
-  await step('a picture arrives by itself and is on the parent page', async () => {
+  await step('a picture arrives by itself and is on the parents\' page', async () => {
     // The one from joining can be a minute older. The page asks home once a minute, so it is loaded again only when this minute's is there.
     await until('it arrives', 20, async () => (await minutes()).some((m) => clock(Date.parse(m.at)) === clock(first)));
     await phone.reload();
@@ -170,7 +173,7 @@ try {
       if (keep) await mine.screenshot({ path: path(keep, 'child-away.png') });
       await mine.close();
     });
-    await step('the parent page says it cannot reach home', async () => { await phone.getByText('Cannot reach home').waitFor({ timeout: 70_000 }); await shot('parent-server-gone'); });
+    await step('the parents\' page says that Leftajar is not answering', async () => { await phone.getByText(gone).waitFor({ timeout: 70_000 }); await shot('parent-server-gone'); });
 
     await family.start();
     await page.goto('https://docs.example/castles');
@@ -191,8 +194,8 @@ try {
       return pieces.map((p) => `${clock(p.from)} ${p.reason}`).join(', ');
     });
 
-    await step('the parent page shows it all, the help site only as "Not pictured"', async () => {
-      await phone.getByText('Cannot reach home').waitFor({ state: 'hidden', timeout: 70_000 });
+    await step('the parents\' page shows it all, the help site only as "Not pictured"', async () => {
+      await phone.getByText(gone).waitFor({ state: 'hidden', timeout: 70_000 });
       // The page asks home once a minute. If it asked while the laptop was still catching up, the rest comes with the next one.
       for (const [i, words] of [[0, 'Page at news.example'], [1, 'Not pictured'], [2, 'Page at game.example']] as const) {
         await phone.getByRole('button', { name: clock(during[i]!) + ', ' + words }).waitFor({ timeout: 70_000 });
@@ -200,7 +203,7 @@ try {
       await phone.locator('.day .strip').scrollIntoViewIfNeeded();
       await shot('parent-day');
       await phone.getByRole('button', { name: clock(during[0]!) + ', Page at news.example' }).click();
-      const width = await (await phone.waitForFunction(() => { const i = document.querySelector<HTMLImageElement>('dialog[open] .stage img'); return i?.naturalWidth || null; })).jsonValue();
+      const width = await (await phone.waitForFunction(() => { const i = window.ours().querySelector<HTMLImageElement>('dialog[open] .stage img'); return i?.naturalWidth || null; })).jsonValue();
       await shot('parent-picture');
       await phone.getByRole('button', { name: 'Later' }).click();
       await phone.getByRole('heading', { name: 'Not pictured' }).waitFor();
@@ -229,8 +232,7 @@ try {
     held.push(await everythingKept(context));
     await step('nothing anywhere names the help site or a query', async () => {
       const places = {
-        // Not its script, which holds the list of help sites so as never to ask for one.
-        'the parent page': await phone.evaluate(() => { const page = document.documentElement.cloneNode(true) as HTMLElement; for (const script of page.querySelectorAll('script')) script.remove(); return page.outerHTML; }), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
+        'the parents\' page': await drawn(phone), 'the server, unsealed': JSON.stringify([await today(), await asParent<Overview>('overview', {})]), 'the server output': family.output + updates.output,
         'the laptop': held.join(),
       };
       // Ordinary pages do turn up there, so the search is looking in the right place.
@@ -258,6 +260,7 @@ try {
     // ---- The next version ----
     cpSync(releases.of(next), live, { recursive: true });
     await step('a new release needs no restart: the laptop is told, and asks Chrome', async () => {
+      await to(phone, 'Laptops');
       await phone.reload();
       await phone.getByText(`${current}, not the newest (${next})`).waitFor();
       await nextMinute();
@@ -290,7 +293,7 @@ try {
 
   const notes = await onLaptop(async () => ((await chrome.storage.local.get('problems')) as { problems: { what: string }[] }).problems.map((p) => p.what));
   console.log('Notes the laptop left for a grown-up: ' + (notes.join(' | ') || 'none'));
-  await step("no faults on the parent page, the child's page or in either server", () => {
+  await step("no faults on the parents' page, the child's page or in either server", () => {
     assert.deepEqual(faults, []);
     assert.doesNotMatch(family.output + updates.output, /Internal error|NOT all deleted|refused/);
   });
@@ -301,11 +304,13 @@ try {
   console.log(`All passed in ${Math.round((Date.now() - began) / 60_000)} minutes`);
 } catch (error) {
   console.log(String(error instanceof Error ? error.stack : error) + '\nFaults on the pages: ' + (faults.join(' | ') || 'none') + '\nThe family server said:\n' + family.output);
+  console.log('On the phone: ' + (await onPhone().catch(String)).replaceAll('\n', ' | ').slice(0, 1500));
   console.log('The laptop: ' + await clues().catch((e: unknown) => 'could not be asked: ' + String(e)));
   process.exitCode = 1;
 } finally {
   await laptop?.close().catch(() => undefined);
   await phoneBrowser.close();
+  closeWay();
   await family.stop('SIGKILL');
   await updates.stop('SIGKILL');
   rmSync(work, { recursive: true, force: true });

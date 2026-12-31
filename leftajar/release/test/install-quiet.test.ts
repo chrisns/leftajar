@@ -16,7 +16,7 @@ test('a laptop that has gone quiet: the card names what is really on the screens
   const card = part('A laptop has gone quiet');
   const said: [words: string, source: string][] = [
     ['Pictures are on', 'extension/src/sign.ts'], ['Notes for a grown-up', 'extension/src/setup.ts'], ['No word', 'parent/src/words.ts'],
-    ['Cannot reach home', 'parent/src/parent-page.ts'], ['Still to arrive', 'parent/src/parent-page.ts'],
+    ['Leftajar is not answering', 'parent/src/views.ts'], ['Still to arrive', 'parent/src/views.ts'],
   ];
   for (const [words, source] of said) { expect(card, words).toContain(words); expect(read(source), source).toContain(words); }
   expect(card).toContain('Do **not** remove the extension or the child');

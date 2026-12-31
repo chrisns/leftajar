@@ -1,0 +1,146 @@
+
+/* ---------- Inside Home Assistant ----------
+   Everything takes its colour, corner and letters from Home Assistant's own theme, whichever that is. What follows a comma is for a theme that leaves one out. */
+:host {
+  --ground: var(--primary-background-color, #fafafa);
+  --card: var(--ha-card-background, var(--card-background-color, #fff));
+  --ink: var(--primary-text-color, #141414);
+  --soft: var(--secondary-text-color, #5e5e5e);
+  --line: var(--divider-color, #0000001f);
+  --edge: var(--ha-color-border-neutral-normal, var(--outline-hover-color, #0000003d));
+  --main: var(--primary-color, #006787);
+  --on-main: var(--text-primary-color, #fff);
+  --well: var(--ha-color-fill-neutral-normal-resting, var(--secondary-background-color, #e5e5e5));
+  --tint: var(--ha-color-fill-primary-normal-resting, var(--well));
+  --on-tint: var(--ha-color-on-primary-normal, var(--ink));
+  --fault: color-mix(in srgb, var(--error-color, #db4437) 16%, var(--card));
+  --ask: color-mix(in srgb, var(--warning-color, #ffa600) 18%, var(--card));
+  --corner: var(--ha-card-border-radius, var(--ha-border-radius-lg, 12px));
+  --pill: var(--ha-button-border-radius, var(--ha-border-radius-pill, 9999px));
+  --title: var(--ha-font-weight-medium, 500);
+  display: block; height: 100%; min-height: 0; padding: 0;
+  color: var(--ink); background: var(--ground);
+  font-family: var(--ha-font-family-body, Roboto, Noto, sans-serif); font-size: var(--ha-font-size-l, 1rem);
+  -webkit-font-smoothing: var(--ha-font-smoothing, antialiased);
+}
+:host([narrow]) { position: fixed; inset: 0; }
+h1, h2, h3, h4 { font-weight: var(--title); }
+b { font-weight: 600; }
+a { color: var(--on-tint); }
+button, .button { border-radius: var(--pill); font-weight: var(--title); font-size: var(--ha-font-size-m, .875rem); padding-inline: 16px; background: var(--tint); color: var(--on-tint); min-height: 44px; }
+button.quiet, .button { background: none; color: var(--on-tint); box-shadow: inset 0 0 0 1px var(--edge); }
+@media (hover: hover) { button:not(:disabled, .main, .frame, .latest, .one, .window):hover, .button:hover, .chip:hover { background: var(--ha-color-fill-primary-normal-hover, var(--tint)); } button.main:not(:disabled):hover { filter: brightness(.92); } }
+.buttons button, .told-under button, .changed button, .viewer .row button { color: var(--on-tint); }
+
+/* The bar along the top, and the tabs */
+.page-frame { display: flex; flex-direction: column; height: 100%; }
+.bar {
+  flex: none; display: flex; align-items: center; gap: 4px; box-sizing: border-box; border-bottom: 1px solid var(--line);
+  height: calc(var(--header-height, 56px) + var(--safe-area-inset-top, 0px)); padding: var(--safe-area-inset-top, 0px) calc(12px + var(--safe-area-inset-right, 0px)) 0 12px;
+  background: var(--sidebar-background-color, var(--card)); color: var(--sidebar-text-color, var(--ink));
+}
+:host([narrow]) .bar { padding-left: calc(4px + var(--safe-area-inset-left, 0px)); padding-right: calc(4px + var(--safe-area-inset-right, 0px)); }
+.bar h1 { font-size: var(--ha-font-size-xl, 1.25rem); font-weight: 400; margin-inline: 12px auto; }
+.round { flex: none; display: grid; place-content: center; width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%; background: none; box-shadow: none; color: var(--sidebar-icon-color, inherit); }
+.icon { display: block; width: 24px; height: 24px; }
+.tabs { display: flex; font-size: var(--ha-font-size-m, .875rem); }
+.bar .tabs { flex: 1; justify-content: center; align-self: stretch; } .bar:has(.tabs) h1 { margin-right: 0; }
+.tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 48px; padding: 0 20px; color: inherit; text-decoration: none; font-weight: var(--title); }
+.tabs a[aria-current] { color: var(--on-tint); } .tabs a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--main); }
+.tabs a:focus-visible { outline-offset: -3px; }
+.bar .tabs .icon { display: none; }
+.page-frame > .tabs {
+  flex: none; justify-content: space-around; border-top: 1px solid var(--line); background: var(--sidebar-background-color, var(--card)); color: var(--sidebar-text-color, var(--ink)); font-size: var(--ha-font-size-s, .75rem);
+  height: calc(var(--header-height, 56px) + var(--safe-area-inset-bottom, 0px)); padding: 0 var(--safe-area-inset-right, 0px) var(--safe-area-inset-bottom, 0px) var(--safe-area-inset-left, 0px);
+}
+.page-frame > .tabs a { flex: 1; min-width: 0; padding: 0 4px; font-size: min(1em, 4.5vw); }
+
+main { flex: 1; min-height: 0; width: 100%; max-width: none; overflow-y: auto; outline: none; padding: 16px max(16px, (100% - 1180px) / 2) calc(32px + var(--safe-area-inset-bottom, 0px)); }
+:host([narrow]) main { padding: 8px calc(8px + var(--safe-area-inset-right, 0px)) 24px calc(8px + var(--safe-area-inset-left, 0px)); }
+
+/* Cards */
+.card, .strip, .changed, .gives, .look, .kept, .told, .laptops > div, .rules > div, .key dl, .nothing, .checking, .asking, .alarm { border-radius: var(--corner); }
+.card, .strip, .changed, .gives, .look, .kept, .told, .laptops > div, .rules > div, .key dl, .nothing, .checking { border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--line)); box-shadow: var(--ha-card-box-shadow, none); }
+.alarm { border-left: 4px solid var(--error-color, #db4437); }
+.asking { border-left: 4px solid var(--warning-color, #ffa600); }
+.alarm button, .checking button { background: var(--card); }
+.nothing { max-width: 32rem; margin: 10vh auto 0; display: grid; gap: 12px; justify-items: center; } .day .nothing { margin: 0; max-width: none; } .nothing h2 { color: var(--ink); font-size: 1.25rem; }
+.card { background: var(--card); display: flex; flex-direction: column; min-width: 0; padding: 16px; } .card h2 { font-size: 1.25rem; }
+
+.now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 16px; }
+:host([narrow]) .now { grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); gap: 8px; } :host([narrow]) .card { padding: 12px; }
+.heard { font-size: .8125rem; color: var(--soft); margin-bottom: 8px; }
+.heard b { display: block; font-size: 1rem; color: var(--ink); }
+.card .alarm { font-size: .8125rem; padding: 6px 10px; margin: 6px 0; font-weight: 600; }
+.latest { display: block; padding: 0; background: none; color: var(--ink); text-align: left; width: 100%; border-radius: 8px; }
+.latest > span:last-child { display: block; padding-top: 6px; }
+.latest b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.latest time { display: block; font-size: .875rem; font-weight: 600; }
+.latest small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.all { align-self: start; margin-top: 10px; }
+.none { color: var(--soft); font-size: .875rem; padding: 16px 0; }
+
+.frame, .front { color: var(--ink); } .frame { border-radius: 6px; padding: 0; min-height: 0; }
+.shot { border-radius: 6px; } .film .shot img { object-position: left top; }
+.date { margin: 8px 0 12px; } .date button { background: var(--tint); }
+.who { margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--pill); box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink); text-decoration: none; font-size: var(--ha-font-size-m, .875rem); font-weight: var(--title); }
+.chip[aria-current] { background: var(--tint); color: var(--on-tint); box-shadow: none; }
+.give button:first-child { border-radius: var(--pill) 4px 4px var(--pill); } .give button:last-child { border-radius: 4px var(--pill) var(--pill) 4px; }
+
+.laptops { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); align-items: start; }
+.laptops > div { background: var(--card); padding: 16px; }
+.laptops h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.laptop { padding: 12px 0; border-top: 1px solid var(--line); }
+.laptop h3 { font-size: 1rem; margin-bottom: 4px; }
+.laptop dl { display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr); gap: 4px 16px; font-size: .875rem; }
+.laptop dt { color: var(--soft); } .laptop dd { overflow-wrap: anywhere; }
+.laptop button { margin-top: 12px; }
+.rules { margin: 0; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); align-items: start; } .rules > div { padding: 16px; } .rules h3 { font-size: 1.25rem; }
+main > footer { margin-top: 24px; font-size: .875rem; color: var(--soft); display: grid; gap: 12px; justify-items: start; }
+
+.changed { background: var(--card); padding: 12px 16px; margin-top: 16px; font-size: .875rem; color: var(--soft); }
+.changed h2 { font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+.changed ul { list-style: none; padding: 0; }
+.changed li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.changed li > div { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+.changed b, .where.not-yet { color: var(--ink); }
+.where.not-yet { font-weight: 600; }
+.asks { display: grid; gap: 10px; margin-bottom: 12px; }
+.asking { background: var(--ask); padding: 12px 14px; }
+.asking .quote { margin-top: 2px; }
+.asking .buttons { display: flex; flex-wrap: wrap; }
+.asking .buttons .main { flex: 1 1 8rem; } .asking .buttons button { flex: 1 1 4.5rem; }
+.asking button:not(.main) { background: none; box-shadow: inset 0 0 0 1px var(--edge); }
+
+/* Counted time a parent may give back */
+.gives { background: var(--card); padding: 12px; margin-top: 12px; }
+.gives h3 { font-size: 1rem; }
+.gives ul { list-style: none; padding: 0; }
+.gives li { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9375rem; }
+.gives li > div { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+
+/* Questions, over the page */
+.care { margin: auto; width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: var(--card); border-radius: var(--ha-dialog-border-radius, 24px); padding: 24px; }
+.care[open] { display: grid; gap: 12px; }
+.care h2 { font-size: 1.25rem; }
+/* Not a glimpse of the page behind: what they are asked about may be on it. */
+.care::backdrop { background: var(--ground); }
+.care form, .care label { display: grid; gap: 12px; } .care label { gap: 4px; font-weight: var(--title); }
+.care input { width: 100%; min-height: 48px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); padding: 8px 12px; font-weight: 400; }
+.care ol { padding-left: 1.2rem; display: grid; gap: 8px; }
+.care fieldset { border: 0; padding: 0; display: grid; gap: 8px; } .care legend { font-weight: 600; margin-bottom: 4px; }
+.care fieldset:not(:has(option[value=between]:checked)) label:has([type=time]) { display: none; }
+.care select { font: inherit; min-height: 44px; padding: 8px; border-radius: 10px; background: var(--card); color: inherit; }
+.care label.tick { display: flex; min-height: 44px; gap: 10px; align-items: center; font-weight: 400; } .care label.tick input { width: 22px; height: 22px; min-height: 0; accent-color: var(--main); }
+.code { font: 650 2.125rem/1.3 var(--ha-font-family-code, ui-monospace, Menlo, Consolas, monospace); text-align: center; letter-spacing: .04em; background: var(--ground); border-radius: 12px; padding: 12px 4px; user-select: all; }
+.sheet { border-radius: var(--ha-dialog-border-radius, 24px) var(--ha-dialog-border-radius, 24px) 0 0; }
+.sheet h2, .care h2 { outline: none; }
+.chips button { color: var(--ink); } .chips [aria-pressed=true] { background: var(--main); color: var(--on-main); }
+.sheet header button, .viewer header button { padding: 0; width: 44px; height: 44px; color: var(--ink); }
+.stepper button, .nudge button { padding: 0; min-height: 44px; }
+@media (min-width: 820px) { .sheet { border-radius: var(--ha-dialog-border-radius, 24px); } }
+
+/* Dark whatever the theme, so that the page in the picture is the bright thing. */
+.viewer { --ink: #eceff1; --soft: #aeb5ba; --well: #32373b; --tint: #32373b; --on-tint: #eceff1; --edge: #868e94; --main: #7cc4e8; }
+.one, .window { border-radius: 0; } .window { border-radius: 3px; }

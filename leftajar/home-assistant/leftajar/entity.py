@@ -11,7 +11,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
-from .coordinator import Child, Laptop, LeftajarCoordinator, LeftajarEntry
+from .coordinator import Child, Laptop, LeftajarCoordinator, LeftajarEntry, subentry_of
 from .parents import parent_acting
 
 
@@ -89,7 +89,7 @@ def add_as_they_come(
         known.clear()
         known.update(there)
         for who in sorted(new):
-            add(for_child(coordinator, *who) if len(who) == 1 else for_laptop(coordinator, *who))
+            add(for_child(coordinator, *who) if len(who) == 1 else for_laptop(coordinator, *who), config_subentry_id=subentry_of(entry, who[0]))
 
     look()
     entry.async_on_unload(coordinator.async_add_listener(look))

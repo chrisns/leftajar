@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { createClient, type Claim, type Counted, type Input, type MinuteUpload, type Rules, type RulesDraft } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { expect, onTestFinished, vi } from 'vitest';
-import { hashPassphrase } from '../../src/index.ts';
+import { askingFor } from '../../src/index.ts';
+import { oldParents, oldSignIn } from '../stored/0.1.0-parents.ts';
 import { openFamily as openOldFamily } from '../stored/0.1.0-server.mjs';
 import type { Reader } from '../../src/control/reading.ts';
 import type { ControlCore } from '../../src/control/shared.ts';
@@ -19,11 +20,10 @@ export const start = Date.parse('2026-12-08T17:00:00Z');
 export const minute = 60_000;
 export const day = 86_400_000;
 export const at = (clock: string, date = '2026-12-08'): string => `${date}T${clock}:00.000Z`;
-export const passphrase = 'correct horse battery';
-const passphraseHash = await hashPassphrase(passphrase);
+const token = 'made-afresh-at-each-start';
 export const household: Household = {
   timeZone: 'Europe/London', keptDays: 7,
-  parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
+  parents: [{ name: 'Alex' }, { name: 'Sam' }],
   children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }, { childId: 'rowan', name: 'Rowan', updates: 'trial' }],
 };
 /** The same household, with messages turned on for these. They are off for everybody until a parent says. */
@@ -46,10 +46,10 @@ export async function setUp(options: {
   const key = options.key ?? randomBytes(32);
   const clock = { now: options.at ?? start };
   const onInternalError = vi.fn();
-  const family = await (options.old ? openOldFamily : openFamily)({
-    dataDir, releaseDir: temporary(), parentDir: null, household: options.household ?? household, pictureKey: key,
-    now: () => clock.now, onInternalError, onProblem: () => {}, ...(options.findInDay ? { findInDay: options.findInDay } : {}), ...(options.readPictures ? { readPictures: options.readPictures } : {}),
-    ...(options.old ? {} : { reader: options.reader ?? null }),
+  const both = { dataDir, releaseDir: temporary(), pictureKey: key, now: () => clock.now, onInternalError, onProblem: () => {} };
+  const family = options.old ? await openOldFamily({ ...both, parentDir: null, household: { ...household, parents: oldParents } }) : await openFamily({
+    ...both, household: options.household ?? household, inside: { token }, reader: options.reader ?? null,
+    ...(options.findInDay ? { findInDay: options.findInDay } : {}), ...(options.readPictures ? { readPictures: options.readPictures } : {}),
   });
   const http = createHttpServer({ fetch: family.fetch, origin: 'http://server.test', onInternalError });
   let replying = 0;
@@ -72,21 +72,19 @@ export async function setUp(options: {
   const as = (token: string | null) => createClient({ origin, token, fetch: (request) => fetch(request) });
   const post = (name: string, body: unknown, headers: Record<string, string> = {}, signal?: AbortSignal) =>
     fetch(`${origin}/api/${name}`, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', ...headers }, ...(signal ? { signal } : {}) });
-  const withCookie = (cookie: string) => ({
-    cookie, get: (path: string) => fetch(origin + path, { headers: { cookie } }),
-    call: createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } }),
-  });
   async function parent(name = 'Alex') {
-    const reply = await post('signIn', { name, passphrase });
-    expect(reply.status).toBe(200);
-    return withCookie(reply.headers.get('set-cookie')!.split(';')[0]!);
+    const headers = options.old ? await oldSignIn(family.fetch, origin, name) : askingFor(token, name);
+    return {
+      headers, get: (path: string) => fetch(origin + path, { headers }),
+      call: createClient({ origin, token: null, fetch: (request) => { for (const [key, value] of Object.entries(headers)) request.headers.set(key, value); return fetch(request); } }),
+    };
   }
   async function laptop(childId = 'juniper', version = '0.2.0', installId: string = randomUUID()) {
     const { code } = await (await parent()).call('makePairingCode', { childId });
     const paired = await as(null)('pair', { code, installId, laptopName: 'Blue laptop', version });
     return { ...paired, installId, call: as(paired.token), get: (path: string) => fetch(origin + path, { headers: { authorization: 'Bearer ' + paired.token } }) };
   }
-  return { dataDir, key, clock, onInternalError, family, origin, as, post, withCookie, parent, laptop, close };
+  return { dataDir, key, clock, onInternalError, family, origin, as, post, parent, laptop, close };
 }
 /** A parent, a laptop of 0.2 and rules that began today. */
 export async function ready(options: Parameters<typeof setUp>[0] = {}) {

@@ -5,7 +5,7 @@ Two programs. They share no process, no key and no data. Home Assistant runs the
 | | Family server, `family.mjs` | Update server, `updates.mjs` |
 |---|---|---|
 | Who should reach it | The household only | Anyone |
-| Serves | The parent page (`/`), `/api`, pictures, `/health` | `/update/<folder>/update.xml`, the signed `.crx`, `/health` |
+| Serves | `/api`, pictures, `/inside`, `/health`. It has no page | `/update/<folder>/update.xml`, the signed `.crx`, `/health` |
 | Holds | Database, pictures, picture key, household file | A read-only copy of what `release/` staged |
 | Usual port | 8080 | 8081 |
 
@@ -21,12 +21,12 @@ Everything is an environment variable. A missing or unsafe one stops the program
 | `LEFTAJAR_UPDATE_ORIGIN` | updates | Its https address: `baseAddress` in `release/settings.json` |
 | `LEFTAJAR_RELEASE_DIR` | both | A copy of `release/staged` |
 | `LEFTAJAR_DATA_DIR` | family | Database and pictures. A local disk, not NFS |
-| `LEFTAJAR_PARENT_DIR` | family | `parent/dist`. Home Assistant sets it |
-| `LEFTAJAR_HOUSEHOLD` | family | Path of a file like `household.example.json`, here. Home Assistant writes its own |
+| `LEFTAJAR_HOUSEHOLD` | family | Path of a file like `household.example.json`, here. Home Assistant writes it |
+| `LEFTAJAR_INSIDE_TOKEN` | family | A new one at each start. See below |
 | `LEFTAJAR_PICTURE_KEY` | family | 32 bytes in base64 |
 | `LEFTAJAR_HOST`, `LEFTAJAR_PORT` | both | `127.0.0.1` unless told otherwise |
 
-`LEFTAJAR_INSIDE_TOKEN` is for `home-assistant/` alone, which makes a new one at each start. It opens `/inside`, where whoever holds it speaks as any parent. **Never set it anywhere else.**
+**Nobody signs in here.** Home Assistant signs parents in, and holds `LEFTAJAR_INSIDE_TOKEN`. Whoever sends that in `x-leftajar-inside`, with a parent's name in `x-leftajar-who`, is taken to be that parent. So `home-assistant/` makes a new one at each start, keeps it in memory, and never passes on either header from outside. A laptop has a secret of its own, which opens its own child's calls and no parent's.
 
 The household file says which folder of releases each child's laptops follow (`updates`). It must be the folder in that laptop's policy. Otherwise the laptop is told of a version Chrome cannot find.
 
@@ -39,17 +39,16 @@ Plain http works on `localhost` only. The extension takes it from the laptop's o
 ## Try it here
 
 ```sh
-npm run build -w @leftajar/server && node parent/scripts/build.ts
+npm run build -w @leftajar/server
 node server/dist/admin.mjs new-key
-node server/dist/admin.mjs passphrase
 LEFTAJAR_ORIGIN=http://localhost:8080 ... node server/dist/family.mjs
 ```
 
-In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs no port.
+That has no page. For one, see `npm run try` in `home-assistant/README.md`. In a test, `openFamily(...)` and `createUpdates(...)` give a `fetch` that needs no port.
 
 ## What `admin.mjs` does
 
-Inside Home Assistant's container, `sh /config/custom_components/leftajar/admin.sh /leftajar <job>` does what is written here as `node admin.mjs <job>`. It lists laptops, prints who looked at what, and removes a lost laptop when the parent page is down (**Cut off this laptop** does it there). `INSTALL.md` has them as short commands: "Jobs with no page yet". It works while the server runs.
+Inside Home Assistant's container, `sh /config/custom_components/leftajar/admin.sh /leftajar <job>` does what is written here as `node admin.mjs <job>`. It lists laptops, prints who looked at what, and removes a lost laptop when the parents' page is down (**Cut off this laptop** does it there). `INSTALL.md` has them as short commands: "Jobs with no page yet". It works while the server runs.
 
 `node admin.mjs forget <childId> <from> <to>` deletes pictures early, with their titles and addresses, for when something was pictured that should not have been. It leaves an ordinary "Not pictured" and one line in the record, saved first, that says only which child and when the command was run. It cannot be undone, and it cannot reach pictures still waiting on the laptop, so run it again when they have arrived.
 
@@ -65,6 +64,6 @@ Inside Home Assistant's container, `sh /config/custom_components/leftajar/admin.
 - **Written down.** Each day that a parent opens, or any picture of it, before it is handed over. The same parent opening the same day again within the hour is not written twice. Which picture is never written. **A child's own looks are never written down,** and they are shown their day even if nothing can be written: it would be a diary of how often they open the page that leads to Childline. Kept 90 days, and a year for keeping, letting go, locking and forgetting: who, which child, when, and the date or an id. Never a site or a title.
 - **Apart.** A laptop reaches its own child only. Somebody else's picture gets the same answer as one that never was.
 - **Sent twice, kept once.** Only what can never succeed is `bad-request`. The laptop drops a gap that gets one. It keeps a minute and tries again, in case the fault is ours. A minute from the future is a `conflict`, to be sent again later.
-- **Signing in** allows ten wrong tries in ten minutes for each name typed, a parent's or not. A browser that has signed in before has its own ten, so a stranger who uses up the first cannot keep a parent out of it. On a new browser, during such an attack, a parent has to wait. A try refused because the server is busy does not count. Signing in ends whoever was signed in on that browser before, and a new passphrase ends that parent's sign-ins for good. A page on another address, even one under the home's own domain, cannot use a parent's sign-in. Wrong pairing codes are not limited: there are a million million, and each lives ten minutes.
+- **Joining codes** are not limited: there are a million million, and each lives ten minutes.
 - **Checked again.** A page that may not be pictured is stored as not pictured, and nothing says so. A site added to that list later does not remove pictures already held.
 - **`no-word`** is worked out when a day is opened. Under 45 seconds between two minutes is not a gap, and the last two and a half minutes of today are still on their way.

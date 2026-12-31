@@ -13,7 +13,7 @@ lede: Leftajar takes a picture of a child’s Chromebook once a minute and shows
 | Set the whole thing up | [The plan](setup-plan.html), then steps 1 to 9 in order |
 | Put it on a child’s laptop, once it all works | [The ten-minute card](child-card.html) |
 | Put the server in Home Assistant | [Home Assistant](setup-home-assistant.html) |
-| Look at the pictures | [The parent’s page](use-parent-page.html) |
+| Look at the pictures | [The parents’ page](use-parent-page.html) |
 | Deal with something worrying in a picture | [If you find something](use-worry.html) |
 | Find out why pictures have stopped | [A laptop has gone quiet](fix-quiet.html) |
 | Turn it all off | [Backing out](fix-back-out.html) |

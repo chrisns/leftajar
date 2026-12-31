@@ -236,8 +236,7 @@ test('the public server answers nothing else', async () => {
   const child = await laptop();
   const seen = shown();
   await child.call('sendMinute', minuteAt(start, [seen]));
-  const { cookie } = await parent();
-  const headers = { cookie, authorization: 'Bearer ' + child.token, 'content-type': 'application/json' };
+  const headers = { ...(await parent()).headers, authorization: 'Bearer ' + child.token, 'content-type': 'application/json' };
   for (const name of Object.keys(routes)) {
     expect((await fetch(`${publicOrigin}/api/${name}`, { method: 'POST', body: '{}', headers })).status, name).toBe(404);
   }

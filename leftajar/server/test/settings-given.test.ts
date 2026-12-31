@@ -1,18 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { parseHousehold } from '../src/household.ts';
-import { household } from './helpers.ts';
 
 const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const found = (text: string, pattern: RegExp): string[] => [...text.matchAll(pattern)].map((match) => match[1]!);
 const { channels } = JSON.parse(read('release/settings.json')) as { channels: string[] };
 
-test('the example household is one the server takes, once real passphrase hashes are in it', () => {
-  const example = JSON.parse(read('server/household.example.json')) as { parents: object[] };
-  const { passphraseHash } = household.parents[0]!;
-  const filledIn = { ...example, parents: example.parents.map((parent) => ({ ...parent, passphraseHash })) };
-  const taken = parseHousehold(filledIn);
-  expect(taken).toEqual(filledIn);
+test('the example household is one the server takes, and so is one with no child yet', () => {
+  const example = JSON.parse(read('server/household.example.json')) as object;
+  const taken = parseHousehold(example);
+  expect(taken).toEqual(example);
+  expect(parseHousehold({ ...example, children: [] }).children).toEqual([]);
+  expect(() => parseHousehold({ ...example, parents: [] })).toThrow('at least one parent');
   expect(channels).toEqual(expect.arrayContaining(taken.children.map((child) => child.updates)));
 });
 

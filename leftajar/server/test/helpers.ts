@@ -5,17 +5,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createClient, type Gap, type Input, type MinuteUpload } from '@leftajar/contract';
 import { expect, onTestFinished, vi } from 'vitest';
-import { createHttpServer, createUpdates, hashPassphrase, openFamily, type Household } from '../src/index.ts';
+import { askingFor, createHttpServer, createUpdates, openFamily, type Household } from '../src/index.ts';
 
 /** A Tuesday in term time, 17:00 in London. Made-up children. */
 export const start = Date.parse('2026-12-08T17:00:00Z');
 export const minute = 60_000;
 export const day = 86_400_000;
-export const passphrase = 'correct horse battery';
-const passphraseHash = await hashPassphrase(passphrase);
+/** As Home Assistant would, which has signed them in. */
+export const token = 'made-afresh-at-each-start';
+export const as = (name: string): Record<string, string> => askingFor(token, name);
 export const household: Household = {
   timeZone: 'Europe/London', keptDays: 7,
-  parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
+  parents: [{ name: 'Alex' }, { name: 'Sam' }],
   children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }, { childId: 'rowan', name: 'Rowan', updates: 'trial' }],
 };
 
@@ -45,7 +46,7 @@ export function putRelease(directory: string, version: string, change: object = 
 }
 
 /** Both servers behind real sockets. */
-export async function setUp(options: { dataDir?: string; releaseDir?: string; key?: Buffer; household?: Household; at?: number; parentDir?: string } = {}) {
+export async function setUp(options: { dataDir?: string; releaseDir?: string; key?: Buffer; household?: Household; at?: number } = {}) {
   const dataDir = options.dataDir ?? temporary();
   const releaseDir = options.releaseDir ?? temporary();
   const key = options.key ?? randomBytes(32);
@@ -54,7 +55,7 @@ export async function setUp(options: { dataDir?: string; releaseDir?: string; ke
   const onProblem = (message: string): void => { problems.push(message); };
   const onInternalError = vi.fn();
   const family = await openFamily({
-    dataDir, releaseDir, parentDir: options.parentDir ?? null, household: options.household ?? household, pictureKey: key,
+    dataDir, releaseDir, household: options.household ?? household, pictureKey: key, inside: { token },
     now: () => clock.now, onInternalError, onProblem,
   });
   let open = true;
@@ -63,24 +64,21 @@ export async function setUp(options: { dataDir?: string; releaseDir?: string; ke
   const origin = await listen(family.fetch, onInternalError);
   const publicOrigin = await listen(createUpdates({ origin: 'https://updates.example.org', releaseDir, onProblem }), onInternalError);
 
-  const as = (token: string | null) => createClient({ origin, token, fetch: (request) => fetch(request) });
+  const asLaptop = (its: string | null) => createClient({ origin, token: its, fetch: (request) => fetch(request) });
   const post = (name: string, body: unknown, headers: Record<string, string> = {}) =>
     fetch(`${origin}/api/${name}`, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', ...headers } });
   async function parent(name = 'Alex') {
-    const reply = await post('signIn', { name, passphrase });
-    expect(reply.status).toBe(200);
-    const cookie = reply.headers.get('set-cookie')!.split(';')[0]!;
-    const call = createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
-    return { cookie, call, get: (path: string) => fetch(origin + path, { headers: { cookie } }) };
+    const headers = as(name);
+    return { headers, call: createClient({ origin, token: null, fetch: (request) => { for (const [key, value] of Object.entries(headers)) request.headers.set(key, value); return fetch(request); } }), get: (path: string) => fetch(origin + path, { headers }) };
   }
   async function laptop(childId = 'juniper', installId: string = randomUUID()) {
     const { code } = await (await parent()).call('makePairingCode', { childId });
-    const paired = await as(null)('pair', { code, installId, laptopName: 'Blue laptop', version: '0.1.0' });
-    return { ...paired, call: as(paired.token), get: (path: string) => fetch(origin + path, { headers: { authorization: 'Bearer ' + paired.token } }) };
+    const paired = await asLaptop(null)('pair', { code, installId, laptopName: 'Blue laptop', version: '0.1.0' });
+    return { ...paired, call: asLaptop(paired.token), get: (path: string) => fetch(origin + path, { headers: { authorization: 'Bearer ' + paired.token } }) };
   }
   /** The folder that both children in the household above follow. */
   const trial = join(releaseDir, 'trial');
-  return { dataDir, releaseDir, trial, key, clock, problems, onInternalError, family, origin, publicOrigin, as, post, parent, laptop, close };
+  return { dataDir, releaseDir, trial, key, clock, problems, onInternalError, family, origin, publicOrigin, as: asLaptop, post, parent, laptop, close };
 }
 
 const area = { left: 0, top: 0, width: 1366, height: 768 };
@@ -102,11 +100,3 @@ export const pictureFiles = (dataDir: string): string[] => readdirSync(join(data
 /** Every byte under the data directory. */
 export const everything = (dataDir: string): Buffer => Buffer.concat(readdirSync(dataDir, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile()).map((entry) => readFileSync(join(entry.parentPath, entry.name))));
-export function parentPage(): string {
-  const directory = temporary();
-  writeFileSync(join(directory, 'parent.html'), '<!doctype html><title>Leftajar</title>');
-  writeFileSync(join(directory, 'pages.json'), JSON.stringify([
-    { path: '/', file: 'parent.html', headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'" } },
-  ]));
-  return directory;
-}

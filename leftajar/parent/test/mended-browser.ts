@@ -1,52 +1,33 @@
 // What two parents, a lost reply and a slow laptop did to the page: node parent/test/mended-browser.ts [start of a name] [--half 1 or 2]
-// The built page against the real server, two phones at once, with the server's clock in our hands. Each of these failed before it was mended.
+// The page against the real server, two phones at once, with the server's clock in our hands. Each of these failed before it was mended.
 import assert from 'node:assert/strict';
-import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { createClient, readable, type MinuteUpload, type Order, type RulesDraft } from '@leftajar/contract';
+import { randomUUID } from 'node:crypto';
+import { readable, type MinuteUpload, type Order, type RulesDraft } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { roomForFun } from '@leftajar/rules';
-import { createHttpServer, hashPassphrase, openFamily } from '@leftajar/server';
 import { chromium, type BrowserContext, type Page } from 'playwright';
-import { buildPages } from '../scripts/build.ts';
+import { realServer, signedInAs } from './real-server.ts';
+import { button as btn, parentsPage, phone, prepare, to, wake, words, type Tab } from './rig.ts';
 const only = process.argv.slice(2).find((word, i, all) => word !== '--half' && all[i - 1] !== '--half') ?? '';
 /** Every other check, so that two halves can run side by side. */
 const half = Number(/--half ([12])/.exec(process.argv.join(' '))?.[1] ?? 0);
 let counted = 0;
-const pages = await buildPages();
-const passphrase = 'correct horse battery';
-const passphraseHash = await hashPassphrase(passphrase);
+const built = await parentsPage();
 const browser = await chromium.launch();
 const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = exampleRules.juniper;
 const min = 60_000;
 const minutesIn = ({ what }: { what: Order['what'] | null }): number => (what?.kind === 'give' ? what.minutes : 0);
 let failures = 0;
-async function home(at: string, change: (d: RulesDraft) => void = () => {}, laptopToo = true) {
-  const work = mkdtempSync(join(tmpdir(), 'attack-'));
-  const built = join(work, 'pages'); mkdirSync(built);
-  for (const { file, body } of pages) writeFileSync(join(built, file), body);
-  writeFileSync(join(built, 'pages.json'), JSON.stringify(pages.map(({ body: _, ...rest }) => rest)));
+async function home(at: string, change: (d: RulesDraft) => void = () => {}) {
   const clock = { now: Date.parse(at) };
-  const family = await openFamily({ dataDir: join(work, 'data'), releaseDir: join(work, 'release'), parentDir: built, pictureKey: randomBytes(32),
-    household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }], children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }, { childId: 'rowan', name: 'Rowan', updates: 'trial' }] },
-    now: () => clock.now, onInternalError: (e) => { console.log('SERVER ERROR', e); }, onProblem: () => undefined });
-  const http = createHttpServer({ fetch: family.fetch, origin: 'http://127.0.0.1', onInternalError: (e) => { console.log('HTTP ERROR', e); } });
-  await new Promise<void>((d) => { http.listen(0, '127.0.0.1', d); });
-  const origin = 'http://127.0.0.1:' + (http.address() as AddressInfo).port;
-  const parent = async (name: string) => {
-    const r = await fetch(origin + '/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, passphrase }) });
-    const cookie = r.headers.get('set-cookie')!.split(';')[0]!;
-    return createClient({ origin, token: null, fetch: (q) => { q.headers.set('cookie', cookie); return fetch(q); } });
-  };
-  const alex = await parent('Alex'), sam = await parent('Sam');
+  const server = await realServer(built, { children: [{ childId: 'juniper', name: 'Juniper' }, { childId: 'rowan', name: 'Rowan' }], now: () => clock.now });
+  const { origin } = server;
+  const alex = server.parent('Alex'), sam = server.parent('Sam');
   const d = structuredClone(draft); change(d);
   for (const childId of ['juniper', 'rowan']) await alex('saveRules', { childId, basedOn: 0, from: 'today', draft: d });
   const { code } = await alex('makePairingCode', { childId: 'juniper' });
-  const { token } = await createClient({ origin, token: null, fetch: (q) => fetch(q) })('pair', { code, installId: randomUUID(), laptopName: 'Blue laptop', version: '0.2.0' });
-  const laptop = createClient({ origin, token, fetch: (q) => fetch(q) });
+  const { token } = await server.laptop(null)('pair', { code, installId: randomUUID(), laptopName: 'Blue laptop', version: '0.2.0' });
+  const laptop = server.laptop(token);
   let held = 1;
   /** As the laptop does it: takes the rules, and says done to every order. */
   const hear = async () => { const c = async (done: string[]) => laptop('checkIn', { waitSeconds: 0, rulesVersion: held, rulesRefused: null, done: done.map((id) => ({ id, at: new Date(clock.now).toISOString(), result: 'done' as const })) });
@@ -55,26 +36,24 @@ async function home(at: string, change: (d: RulesDraft) => void = () => {}, lapt
   await hear();
   const plays = (from: string, n: number, as: 'fun' | 'trust' | 'school' = 'fun', claimId: string | null = null) => laptop('sendCounted', { minutes: Array.from({ length: n }, (_, i) => ({ at: new Date(Date.parse(from) + i * min).toISOString(), as, seconds: 60, claimId })) });
   const contexts: BrowserContext[] = [];
-  const open = async (name: string): Promise<Page> => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce', locale: 'en-GB' }); contexts.push(context);
+  const open = async (name: string, tab: Tab = 'Now'): Promise<Page> => {
+    const context = await browser.newContext({ viewport: phone, hasTouch: true, reducedMotion: 'reduce', locale: 'en-GB', ...signedInAs(name) }); contexts.push(context);
+    await prepare(context);
     const page = await context.newPage(); page.setDefaultTimeout(6000);
-    await page.goto(origin + '/');
-    await page.getByLabel('Your name').fill(name); await page.getByLabel('Passphrase').fill(passphrase);
-    await page.getByRole('button', { name: 'Sign in' }).click();
-    await page.getByRole('region', { name: 'Limits and sites' }).waitFor();
+    await page.goto(origin + '/leftajar/' + tab.toLowerCase());
+    await page.getByRole('region', { name: { Now: 'Juniper now', Pictures: 'Juniper', Limits: 'Limits and sites', Laptops: 'Laptops' }[tab], exact: true }).waitFor();
     await page.waitForTimeout(300);
     return page;
   };
   const control = async (childId = 'juniper') => (await alex('control', {})).children.find((c) => c.childId === childId)!;
-  const close = async () => { for (const c of contexts) await c.close(); http.closeAllConnections(); http.close(); await family.close(); rmSync(work, { recursive: true, force: true }); };
+  const close = async () => { for (const c of contexts) await c.close(); await server.close(); if (server.faults.length > 0) { failures += 1; console.log('SERVER ERROR', server.faults); } };
   return { clock, alex, sam, laptop, hear, plays, open, control, close, origin };
 }
 type Home = Awaited<ReturnType<typeof home>>;
 export const card = (p: Page, c = 'Juniper') => p.getByRole('region', { name: c + ' now' });
 const time = async (p: Page, c = 'Juniper') => (await card(p, c).locator('.time').innerText()).replace(/\n+/g, ' | ');
-const btn = (p: Page, name: string | RegExp) => p.getByRole('button', { name, exact: typeof name === 'string' });
 const sheet = (p: Page) => p.locator('dialog.sheet');
-const refresh = async (p: Page) => { await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(500); };
+const refresh = async (p: Page) => { await wake(p); await p.waitForTimeout(500); };
 const say = (...x: unknown[]): void => { if (process.env['TALK']) console.log('      ', ...x); };
 /** The call reaches home and its reply is lost, once. */
 const lose = async (p: Page, name: string) => { let once = true; await p.route('**/api/' + name, async (r) => { if (once) { once = false; await r.fetch(); await r.abort(); } else await r.continue(); }); };
@@ -110,7 +89,7 @@ await check('D one tap yes after the other parent said no', () => home(eve), asy
   await h.sam('answerAsk', { askId, says: 'no', note: 'After tea', minutes: null, open: null });
   await p.getByRole('region', { name: 'Asked for' }).getByRole('button', { name: 'Give 15 min' }).click();
   await p.waitForTimeout(1500);
-  const body = await p.locator('body').innerText();
+  const body = await words(p);
   say('after the tap: asks', await p.getByRole('region', { name: 'Asked for' }).count(), '| alarms', await p.locator('.alarm').count(), '|', await time(p));
   assert.match(body, /Sam had already said no to Juniper/, 'nothing on the page says that the tap did nothing');
 });
@@ -143,9 +122,10 @@ await check('G give after more was used than allowed', () => home(eve, (d) => { 
   assert.match(promise, new RegExp('will have ' + t.split(' | ')[0] + ' left'), 'the sheet promised something else');
 });
 await check('H limits changed today, laptop has not heard', () => home(eve), async (h) => {
-  const p = await h.open('Alex');
+  const p = await h.open('Alex', 'Limits');
   await btn(p, "Change Juniper's limits").click(); await btn(p, 'Less: On holidays, fun for').click(); await sheet(p).getByRole('button', { name: 'Today', exact: true }).click();
   await sheet(p).getByRole('button', { name: 'Save, from today' }).click(); await sheet(p).waitFor({ state: 'hidden' });
+  await to(p, 'Now');
   const c = await h.control(); const t = await time(p);
   say('card:', t); say('newest rules', c.rules.at(-1)!.version, '| laptop holds', c.laptops[0]!.rulesVersion, '| Changed today shown:', await p.getByRole('region', { name: 'Changed today' }).count());
   assert.match(await p.locator('main').innerText(), /Not on the laptop yet|waiting for the laptop/, 'nothing says the laptop does not have it');
@@ -158,7 +138,7 @@ await check('I taken back, laptop has not heard', () => home(eve, (d) => { d.day
   assert.match(await p.locator('main').innerText(), /Not on the laptop yet|waiting for the laptop/, 'nothing says the laptop still has the hour');
 });
 await check('J a lost save tried again, then the other parent changes it', () => home(eve), async (h) => {
-  const p = await h.open('Alex'); await lose(p, 'saveRules');
+  const p = await h.open('Alex', 'Limits'); await lose(p, 'saveRules');
   await btn(p, "Change Juniper's limits").click(); await btn(p, 'Less: On holidays, fun for').click();
   await sheet(p).getByRole('button', { name: 'Save, from tomorrow' }).click();
   await sheet(p).getByText('This may not have got through.').waitFor(); await sheet(p).getByRole('button', { name: 'Try again' }).click(); await sheet(p).waitFor({ state: 'hidden' });
@@ -173,14 +153,14 @@ await check('J a lost save tried again, then the other parent changes it', () =>
 const twoKinds = async (h: Home) => { for (const [childId, kind] of [['juniper', 'school'], ['rowan', 'just-play']] as const) { const d = structuredClone(draft); d.sites.push({ domain: 'scratch.example', path: null, kind }); await h.alex('saveRules', { childId, basedOn: 1, from: 'today', draft: d }); } };
 const kindOf = async (h: Home, c: string) => (await h.control(c)).rules.at(-1)!.sites.find((s) => s.domain === 'scratch.example')?.kind ?? 'not on the list';
 await check("L1 remove one child's line", () => home(eve), async (h) => {
-  await twoKinds(h); const p = await h.open('Alex'); await btn(p, 'See and change the list').click();
+  await twoKinds(h); const p = await h.open('Alex', 'Limits'); await btn(p, 'See and change the list').click();
   const line = sheet(p).locator('section[data-key="just-play"] li', { hasText: 'scratch.example' }); say('the line in Fun:', (await line.innerText()).replace(/\n+/g, ' | '));
   await line.getByRole('button', { name: 'Remove scratch.example' }).click(); await line.getByRole('button', { name: 'Yes, remove' }).click(); await p.waitForTimeout(1000);
   say('Juniper:', await kindOf(h, 'juniper'), '| Rowan:', await kindOf(h, 'rowan'));
   assert.equal(await kindOf(h, 'juniper'), 'school', "Juniper's homework site went too");
 });
 await check("L2 change one child's line", () => home(eve), async (h) => {
-  await twoKinds(h); const p = await h.open('Alex'); await btn(p, 'See and change the list').click();
+  await twoKinds(h); const p = await h.open('Alex', 'Limits'); await btn(p, 'See and change the list').click();
   await sheet(p).locator('section[data-key="just-play"] li', { hasText: 'scratch.example' }).getByRole('button', { name: 'Change scratch.example' }).click();
   say('pressed after Change on Rowan Fun:', await sheet(p).locator('[aria-pressed=true]').allInnerTexts());
   await sheet(p).getByRole('button', { name: 'Ask first' }).click(); await sheet(p).getByRole('button', { name: 'Save, from today' }).click(); await p.waitForTimeout(1000);
@@ -193,7 +173,7 @@ await check('M the other parent changed their mind', () => home(eve, (d) => { d.
   await h.laptop('sendClaims', { claims: [{ id: 'claim-1', button: 'for-school', from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', pressedAt: '2026-12-22T16:00:00Z', finishedAt: '2026-12-22T16:10:00Z', words: null, page: null }] });
   await h.plays('2026-12-22T16:00:00Z', 10, 'trust', 'claim-1');
   for (const says of ['school', 'own-interest'] as const) { await h.sam('answer', { id: randomUUID(), childId: 'juniper', deviceId, from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', says }); h.clock.now += min; }
-  const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click();
+  const p = await h.open('Alex', 'Pictures'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click();
   const t = (await sheet(p).innerText()).replace(/\n+/g, ' | '); say(t);
   assert.ok(!/Sam said school, and the kinder answer stands/.test(t), 'Sam has already changed it to own interest');
 });
@@ -225,7 +205,7 @@ await check('O Give 15 after fun has shut', () => home('2026-12-22T20:10:00Z'), 
 });
 await check("P tomorrow's free minutes said as today's", () => home(eve), async (h) => {
   await h.sam('saveRules', { childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: { ...structuredClone(draft), trustMinutes: 5, unlisted: 'ask' } });
-  const p = await h.open('Alex'); const t = (await p.getByRole('region', { name: 'Limits and sites' }).locator('[data-key=juniper]').innerText()).replace(/\n+/g, ' | '); say(t);
+  const p = await h.open('Alex', 'Limits'); const t = (await p.getByRole('region', { name: 'Limits and sites' }).locator('[data-key=juniper]').innerText()).replace(/\n+/g, ' | '); say(t);
   say('in force today: 30 free minutes, unlisted', (await h.control()).rules[0]!.unlisted);
   assert.ok(!/5 min a day are free/.test(t) || /tomorrow[^|]*5 min a day/i.test(t));
 });
@@ -255,13 +235,14 @@ await check('V minutes taken from tomorrow', () => home(eve, (d) => { d.mayTakeM
   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z'));
   await h.laptop('sendClaims', { claims: [{ id: 'claim-1', button: 'for-school', from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', pressedAt: '2026-12-22T16:00:00Z', finishedAt: '2026-12-22T16:10:00Z', words: null, page: null }] });
   await h.plays('2026-12-22T16:00:00Z', 10, 'trust', 'claim-1');
-  const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click(); await sheet(p).getByRole('button', { name: '10 min', exact: true }).click(); await sheet(p).locator('button[type=submit]').click(); await sheet(p).waitFor({ state: 'hidden' });
+  const p = await h.open('Alex', 'Pictures'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click(); await sheet(p).getByRole('button', { name: '10 min', exact: true }).click(); await sheet(p).locator('button[type=submit]').click(); await sheet(p).waitFor({ state: 'hidden' });
+  await to(p, 'Now');
   const t = (await p.getByRole('region', { name: 'Changed today' }).innerText()).replace(/\n+/g, ' | '); say(await time(p), '||', t);
   assert.match(t, /tomorrow/i);
 });
 await check('W a site for today, cut off, while the other parent\'s limits wait for tomorrow', () => home(eve), async (h) => {
   await h.sam('saveRules', { childId: 'juniper', basedOn: 1, from: 'tomorrow', draft: { ...structuredClone(draft), trustMinutes: 5 } });
-  const p = await h.open('Alex'); let calls = 0;
+  const p = await h.open('Alex', 'Limits'); let calls = 0;
   await p.route('**/api/saveRules', (r) => { calls += 1; return calls === 1 ? r.continue() : r.abort(); }); // the signal goes after the first
   await btn(p, 'See and change the list').click(); await sheet(p).getByLabel('Address').fill('https://new.example/');
   await sheet(p).getByRole('button', { name: 'Homework', exact: true }).click(); await sheet(p).getByRole('button', { name: 'Rowan', exact: true }).click();
@@ -270,7 +251,7 @@ await check('W a site for today, cut off, while the other parent\'s limits wait 
   const now = (await h.control()).rules.map((r) => [r.startsOn, r.trustMinutes, r.sites.some((s) => s.domain === 'new.example')]); say('calls:', calls, '| held:', now);
   assert.deepEqual(now, [['2026-12-22', 30, true], ['2026-12-23', 5, true]], "Sam's limits for tomorrow are gone");
 });
-await check('W a page that kept no name, and one\'s own answer changed', () => home(eve), async (h) => {
+await check('W2 one\'s own answer changed', () => home(eve), async (h) => {
   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z'));
   const { deviceId } = (await h.control()).laptops[0]!;
   await h.laptop('sendClaims', { claims: [{ id: 'claim-1', button: 'for-school', from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', pressedAt: '2026-12-22T16:00:00Z', finishedAt: '2026-12-22T16:10:00Z', words: null, page: null }] });
@@ -278,7 +259,7 @@ await check('W a page that kept no name, and one\'s own answer changed', () => h
   await h.alex('answer', { id: randomUUID(), childId: 'juniper', deviceId, from: '2026-12-22T16:00:00Z', to: '2026-12-22T16:10:00Z', says: 'school' }); h.clock.now += min;
   const trust = async () => (await h.control()).used!.trustSeconds;
   assert.equal(await trust(), 0);
-  const p = await h.open('Alex'); await p.evaluate(() => { localStorage.clear(); }); await p.reload(); // as when signed in since 0.1
+  const p = await h.open('Alex', 'Pictures');
   await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'Own interest' }).click();
   const t = (await sheet(p).locator('footer').innerText()).replace(/\n+/g, ' | '); say(t);
   await sheet(p).getByRole('button', { name: 'It was own interest' }).click(); await sheet(p).waitFor({ state: 'hidden' });
@@ -287,16 +268,16 @@ await check('W a page that kept no name, and one\'s own answer changed', () => h
 });
 await check('X given back with five minutes to go', () => home('2026-12-22T19:55:00Z', (d) => { d.days.holiday.funMinutes = 10; }), async (h) => {
   for (let i = 0; i < 10; i += 1) await h.laptop('sendMinute', pic('2026-12-22T16:0' + i + ':00Z')); await h.plays('2026-12-22T16:00:00Z', 10);
-  const p = await h.open('Alex'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'School', exact: true }).click();
+  const p = await h.open('Alex', 'Pictures'); await p.getByRole('button', { name: /Say what this was/ }).first().click(); await sheet(p).getByRole('button', { name: 'School', exact: true }).click();
   const t = (await sheet(p).locator('footer').innerText()).replace(/\n+/g, ' | '); say(t); assert.match(t, /give 10 back: (5 today, 5|4 today, 6) tomorrow/, 'only whole minutes before fun shuts are for today, and the clock runs on');
 });
 await check('Y the Join button stays where it is while the time left is still on its way', () => home(eve), async (h) => {
-  const p = await h.open('Alex');
+  const p = await h.open('Alex', 'Laptops');
   await p.route('**/api/control', async (r) => { await new Promise((d) => { setTimeout(d, 1500); }); await r.continue(); });
   await p.reload();
   const join = btn(p, 'Join another laptop');
   await join.waitFor();
-  const place = () => join.evaluate((b) => b.getBoundingClientRect().top + scrollY);
+  const place = () => join.evaluate((b) => b.getBoundingClientRect().top);
   const before = await place();
   await p.waitForTimeout(2500);
   assert.equal(await place(), before, 'it moved under the finger');

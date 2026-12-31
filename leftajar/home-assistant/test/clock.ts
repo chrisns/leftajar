@@ -17,7 +17,10 @@ const forServer = `import { readFileSync } from 'node:fs';
 const [realNow, realTimeout, realInterval] = [Date.now, setTimeout, setInterval];
 let [clock, readAt] = [null, 0];
 const setting = () => {
-  if (realNow() - readAt > 10) { readAt = realNow(); clock = JSON.parse(readFileSync(new URL('./server/clock.json', import.meta.url), 'utf8')); }
+  if (realNow() - readAt > 10) {
+    // Through Docker's shared folder the file is gone for a moment while a new one takes its place. The last one is good until then.
+    try { clock = JSON.parse(readFileSync(new URL('./server/clock.json', import.meta.url), 'utf8')); readAt = realNow(); } catch (error) { if (!clock) throw error; }
+  }
   return clock;
 };
 Date.now = () => { const { real, made, rate } = setting(); return Math.round(made + (realNow() - real) * rate); };

@@ -41,8 +41,7 @@ try {
     }
     if (!first) continue;
     run('npm', 'run', 'build', '--workspace', '@leftajar/server', '--workspace', '@leftajar/extension');
-    // The parent page has no build of its own: the server's image makes it.
-    run(process.execPath, 'parent/scripts/build.ts');
+    run('npm', 'run', 'build', '--workspace', '@leftajar/home-assistant'); // The parents' page is in it.
   }
   console.log('A fresh copy installs, checks and builds');
 } finally {

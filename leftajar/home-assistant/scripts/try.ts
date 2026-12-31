@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { createClient, RulesDraft } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { chromium } from 'playwright';
-import { password, startHomeAssistant, takeAway } from './start.ts';
+import { startHomeAssistant, takeAway } from './start.ts';
 
 const name = 'leftajar-try';
 const out = import.meta.dirname + '/../dist/try/';
@@ -17,20 +17,17 @@ if (address === '--remove') {
   process.exit();
 }
 if (address === '') throw new Error("Say this computer's address, such as 192.0.2.10");
-const { origin, until, post, flow, addLogin, makeDashboard, ownerId, ownerPassword } =
+const { origin, token, until, flow, addLogin, makeDashboard, parentCall, ownerId, ownerPassword } =
   await startHomeAssistant({ name, out, address, port: 8123, owner: { name: 'Alex', username: 'alex' } });
-const childPassword = await addLogin('Juniper', 'juniper');
-const passphrase = password();
+// Another parent, who does not look after Home Assistant. A child. And a screen on the wall.
+const others = { sam: await addLogin('Sam', 'sam'), juniper: await addLogin('Juniper', 'juniper'), mirror: await addLogin('Mirror', 'mirror') };
 
 const { flow_id: id } = await flow({ handler: 'leftajar' });
-await flow({ next_step_id: 'new' }, id);
-await flow({ address: origin, folder: '/leftajar', children: ['Juniper', 'Rowan'], updates: 'trial' }, id);
-if ((await flow({ name: 'Alex', passphrase, login: ownerId, another: false }, id)).type !== 'create_entry') throw new Error('It was not added');
-await until('the family server', async () => (await fetch(origin + '/leftajar')).ok);
+if ((await flow({ address: origin, folder: '/leftajar', parents: [ownerId, others.sam.id], children: ['Juniper', 'Rowan'] }, id)).type !== 'create_entry') throw new Error('It was not added');
+const parent = parentCall(token);
+await until('the server', () => parent('overview', {}));
 
 // A made-up afternoon on each child's laptop.
-const cookie = (await post('/api/signIn', { name: 'Alex', passphrase })).headers.getSetCookie()[0]!.split(';')[0]!;
-const parent = createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
 const area = { left: 0, top: 0, width: 1366, height: 768 };
 const pages = [['Castles', '#8a5a2b'], ['The water cycle', '#2b6a8a'], ['Long division', '#5a2b8a'], ['A drawing of a fox', '#c2571a']] as const;
 const browser = await chromium.launch();
@@ -61,6 +58,7 @@ try {
 } finally { await browser.close(); }
 await makeDashboard();
 writeFileSync(out + 'logins.txt', [
-  origin, '', `Home Assistant, as a parent:  alex / ${ownerPassword}`, `Home Assistant, as a child:   juniper / ${childPassword}`, `Leftajar's own page, as Alex:  ${passphrase}`, '',
+  origin + '/leftajar', '', `A parent who looks after it:  alex / ${ownerPassword}`, `A parent who does not:        sam / ${others.sam.password}`,
+  `A child:                      juniper / ${others.juniper.password}`, `A screen on the wall:         mirror / ${others.mirror.password}`, '',
 ].join('\n'), { mode: 0o600 });
 console.log(`It is at ${origin}, and the made-up logins are in home-assistant/dist/try/logins.txt`);

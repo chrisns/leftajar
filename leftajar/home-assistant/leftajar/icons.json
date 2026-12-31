@@ -1,0 +1,56 @@
+{
+  "entity": {
+    "sensor": {
+      "fun": { "default": "mdi:gamepad-variant", "state": { "not_yet": "mdi:clock-outline", "used_up": "mdi:timer-sand-complete", "shut": "mdi:weather-night", "stopped": "mdi:hand-back-right" } },
+      "fun_left": { "default": "mdi:timer-sand" },
+      "fun_used": { "default": "mdi:timer-check-outline" },
+      "free_left": { "default": "mdi:web-clock" },
+      "fun_opens": { "default": "mdi:clock-start" },
+      "fun_shuts": { "default": "mdi:clock-end" },
+      "questions": { "default": "mdi:help-circle-outline" },
+      "last_heard": { "default": "mdi:clock-check-outline" },
+      "pictures_waiting": { "default": "mdi:tray-arrow-up" }
+    },
+    "binary_sensor": {
+      "to_look_at": { "default": "mdi:eye-check-outline", "state": { "on": "mdi:eye-plus-outline" } }
+    },
+    "button": {
+      "give_15": { "default": "mdi:timer-plus-outline" },
+      "give_30": { "default": "mdi:timer-plus-outline" }
+    },
+    "switch": {
+      "fun_stopped": { "default": "mdi:hand-back-right-outline", "state": { "on": "mdi:hand-back-right" } },
+      "calls_meet": { "default": "mdi:video-outline" },
+      "calls_teams": { "default": "mdi:video-outline" },
+      "calls_zoom": { "default": "mdi:video-outline" },
+      "calls_other": { "default": "mdi:video-outline" }
+    },
+    "number": {
+      "fun_minutes_school": { "default": "mdi:school-outline" },
+      "fun_minutes_weekend": { "default": "mdi:sofa-outline" },
+      "fun_minutes_holiday": { "default": "mdi:beach" },
+      "free_minutes": { "default": "mdi:web-clock" }
+    },
+    "time": {
+      "fun_opens_school": { "default": "mdi:clock-start" },
+      "fun_opens_weekend": { "default": "mdi:clock-start" },
+      "fun_opens_holiday": { "default": "mdi:clock-start" },
+      "fun_shuts_before_school": { "default": "mdi:clock-end" },
+      "fun_shuts_other": { "default": "mdi:clock-end" },
+      "homework_shuts_before_school": { "default": "mdi:weather-night" },
+      "homework_shuts_other": { "default": "mdi:weather-night" }
+    },
+    "event": {
+      "call": { "default": "mdi:video-outline" },
+      "upset": { "default": "mdi:message-alert-outline" }
+    },
+    "image": {
+      "newest_picture": { "default": "mdi:image-outline" }
+    }
+  },
+  "services": {
+    "give_time": { "service": "mdi:timer-plus-outline" },
+    "stop_fun": { "service": "mdi:hand-back-right" },
+    "fun_until": { "service": "mdi:clock-end" }
+  }
+}

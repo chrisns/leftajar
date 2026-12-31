@@ -9,7 +9,7 @@ const room = { full: 16, small: 2000 } as const;
 export const picture = (id: string, size: PictureSize, alt = ''): Html =>
   html`<span class="shot"><img data-picture="${id}/${size}" alt="${alt}"><em>This picture could not be opened</em></span>`;
 
-export function createPictures(load: LoadPicture) {
+export function createPictures(load: LoadPicture, /** Where they are shown. */ page: ParentNode = document) {
   const kept = new Map<string, Promise<string>>();
   const watcher = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) if (isIntersecting) { watcher.unobserve(target); void fill(target as HTMLImageElement); }
@@ -29,7 +29,7 @@ export function createPictures(load: LoadPicture) {
   function tidy(size: PictureSize): void {
     const ours = [...kept.keys()].filter((key) => key.endsWith('/' + size));
     for (const key of ours.slice(0, Math.max(0, ours.length - room[size]))) {
-      if (document.querySelector(`img[data-picture="${key}"]`)) continue;
+      if (page.querySelector(`img[data-picture="${key}"]`)) continue;
       void kept.get(key)?.then((url) => { URL.revokeObjectURL(url); }, () => undefined);
       kept.delete(key);
     }

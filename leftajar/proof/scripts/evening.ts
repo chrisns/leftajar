@@ -15,7 +15,7 @@ import { buildExtension } from '@leftajar/extension/build';
 import { cloudgamePage, openSites, pressOurs, reads } from '@leftajar/extension/made-up';
 import { closeOthers, join, noonZone, pause, until, worker } from '@leftajar/extension/rig';
 import { chromium, type BrowserContext, type Page } from 'playwright';
-import { buildServers, freePort, pretendFamily, Program } from './servers.ts';
+import { buildServers, freePort, parentsWay, pretendFamily, Program, to } from './servers.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
 if (keep) mkdirSync(keep, { recursive: true });
@@ -38,24 +38,24 @@ const typing = '<h2>My work</h2><textarea id=t rows=5 cols=60></textarea>';
 const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : host === 'docs.google.com' ? '<h1>Rivers project</h1><p>The river starts in the hills and runs to the sea.</p>' + typing
   : host === 'volcanoes.example' ? '<h1>Inside a volcano</h1><p>Magma gathers under the ground until the pressure is too great.</p>' : typing));
 
-console.log('Building the servers, the pages and the extension');
+console.log('Building the servers and the extension');
 buildServers();
 await buildExtension({ out: built, updateUrl: null });
 // Nobody is at this computer, and Chrome would say so.
 writeFileSync(path(built, 'worker.js'), 'chrome.idle.queryState = async () => "active";\n' + readFileSync(path(built, 'worker.js'), 'utf8'));
-const { settings, passphrase } = pretendFamily(work, timeZone);
+const settings = pretendFamily(work, timeZone);
 const port = await freePort();
 const origin = 'http://127.0.0.1:' + port;
 const family = new Program('family', {
   ...settings, LEFTAJAR_ORIGIN: origin, LEFTAJAR_PORT: String(port), LEFTAJAR_DATA_DIR: path(work, 'data'), LEFTAJAR_RELEASE_DIR: releases,
-  LEFTAJAR_PARENT_DIR: new URL('../../parent/dist', import.meta.url).pathname,
 });
 const phones = await chromium.launch();
+let closeWay = (): void => undefined;
 let laptop: BrowserContext | null = null;
 try {
   await family.start();
-  const phone = await (await phones.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce' })).newPage();
-  phone.setDefaultTimeout(15_000);
+  const { phone, close } = await parentsWay(origin, settings, phones, timeZone);
+  closeWay = close;
   const faults: string[] = [];
   phone.on('pageerror', (e) => { faults.push(e.message); });
   /** Only to look, and once to set limits that do not depend on the time of day. Everything else is tapped. */
@@ -102,11 +102,9 @@ try {
 
 
   // ---- Before tea ----
-  await step('a parent signs in, sets two minutes of fun, and the laptop joins', async () => {
-    await phone.goto(origin);
-    await phone.getByLabel('Your name').fill('Alex');
-    await phone.getByLabel('Passphrase').fill(passphrase);
-    await phone.getByRole('button', { name: 'Sign in' }).click();
+  await step('a parent sets two minutes of fun, and the laptop joins', async () => {
+    await phone.goto('');
+    await to(phone, 'Laptops');
     await phone.getByRole('button', { name: 'Join a laptop' }).waitFor();
     const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = exampleRules.juniper;
     const day = { funOpens: '04:00', laptopOpens: null, funMinutes: 2 };
@@ -116,6 +114,7 @@ try {
     await phone.getByRole('button', { name: 'Join a laptop' }).click();
     await join(context, { origin }, await phone.locator('.code').innerText());
     await phone.getByRole('button', { name: 'Done' }).click();
+    await to(phone, 'Now');
   });
 
   const joined = Date.now();
@@ -315,6 +314,7 @@ try {
   // ---- After bedtime ----
   await step('the parent looks at what the child marked, and says it was their own interest. No minutes move', async () => {
     const before = (await control()).used;
+    await to(phone, 'Pictures');
     await lookAgain(phone);
     await phone.getByText(/Juniper said: just finding out/).first().waitFor();
     await phone.getByRole('button', { name: /Say what this was/ }).last().click();
@@ -337,7 +337,7 @@ try {
     await mine.close();
   });
   await step('nothing anywhere names the help site, and nothing went wrong', async () => {
-    const places = { 'the parent page': await phone.locator('main').innerText(), 'the server, unsealed': JSON.stringify([await today(), await notes(), await control()]), 'the server output': family.output,
+    const places = { 'the parents\' page': await phone.locator('main').innerText(), 'the server, unsealed': JSON.stringify([await today(), await notes(), await control()]), 'the server output': family.output,
       'the laptop': JSON.stringify(await (await worker(context)).evaluate(async () => [await chrome.storage.local.get(null), await chrome.storage.session.get(null)])) };
     for (const [where, text] of Object.entries(places)) assert.doesNotMatch(text, /childline/i, where);
     assert.deepEqual(faults, []);
@@ -355,6 +355,7 @@ try {
 } finally {
   await laptop?.close().catch(() => undefined);
   await phones.close();
+  closeWay();
   await family.stop('SIGKILL');
   sites.close();
   rmSync(work, { recursive: true, force: true });

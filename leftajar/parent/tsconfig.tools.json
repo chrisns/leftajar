@@ -8,6 +8,6 @@
   "include": [
     "test/**/*.ts",
     "scripts/**/*.ts",
-    "src/**/*.test.ts"
+    "src/css.d.ts"
   ]
 }
