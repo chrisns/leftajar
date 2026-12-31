@@ -188,15 +188,6 @@ test("times are the household's, summer and winter", () => {
   expect([sayDay(today, today), sayDay('2026-12-21', today), sayDay('2026-12-19', today)]).toEqual(['Today', 'Yesterday', 'Saturday 19 December']);
   expect([1, 60, 90, 485].map((m) => duration(m * 60_000))).toEqual(['1 min', '1 h', '1 h 30 min', '8 h 5 min']);
 });
-test('failing pictures lead to the guide of the same name as INSTALL.md says, and that one leads on to a bad version', () => {
-  const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
-  const title = /^[^>]*>([^<]+)<\/a>/.exec(tabOf('laptops', { ...pretendHousehold().overview, children: pretendHousehold().overview.children.map((c) => ({ ...c, laptops: c.laptops.map((l) => ({ ...l, picturesFailing: true })) })) }).split(`<a href="${goneQuiet}"`)[1]!)?.[1];
-  const install = read('../../INSTALL.md');
-  expect(title).toBe(/"Pictures are having trouble", see "([^"]+)"/.exec(install)?.[1]);
-  const page = install.split(/^## /m).find((part) => part.startsWith(title + '\n'));
-  expect(page).toContain('"A bad version"');
-  expect(install).toContain('\n## A bad version\n');
-});
 test('how long since a laptop was heard from', () => {
   const now = Date.parse('2026-12-22T16:42:00Z');
   const said = ['2026-12-22T16:41:00Z', '2026-12-22T16:43:00Z', '2026-12-22T16:30:00Z', '2026-12-22T09:05:00Z', '2026-12-21T20:15:00Z', '2026-12-18T20:15:00Z'].map((t) => sayWhen(t, now, timeZone));

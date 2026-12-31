@@ -1,7 +1,5 @@
 # Rules
 
-> **Part of 0.2, which is not released.** Nobody has run it on a real Chromebook.
-
 Is this page open, what does a second cost, when must it stop. Pure: no clock, storage, network or browser. The house rules are `at()` in `src/case.ts`. Read that first.
 
 `decide` is the seam. The rest are helpers the contract does not name:

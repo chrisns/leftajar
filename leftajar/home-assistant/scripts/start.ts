@@ -24,6 +24,7 @@ type Wanted = {
   address: string;
   port: number;
   owner: { name: string; username: string };
+  timeZone?: string;
 };
 
 /** A certificate for this computer's address, and the authority that a laptop must trust. */
@@ -40,7 +41,7 @@ function certify(out: string, address: string): void {
 }
 
 /** A Home Assistant in Docker that stays, with the integration in place but not yet added, and somebody who can sign in. */
-export async function startHomeAssistant({ name, out, address, port, owner }: Wanted) {
+export async function startHomeAssistant({ name, out, address, port, owner, timeZone = 'Europe/London' }: Wanted) {
   if (docker('ps', '-aq', '--filter', `name=^${name}$`) !== '') throw new Error('There is one already. Take it away first, with --remove');
   await import('./build.ts');
   const config = out + 'config/';
@@ -50,7 +51,7 @@ export async function startHomeAssistant({ name, out, address, port, owner }: Wa
   certify(out, address);
   setDefaultCACertificates([readFileSync(out + 'authority.pem', 'utf8')]);
   writeFileSync(config + 'configuration.yaml', [
-    'default_config:', 'homeassistant:', '  time_zone: Europe/London', 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem', '',
+    'default_config:', 'homeassistant:', '  time_zone: ' + timeZone, 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem', '',
   ].join('\n'));
   const origin = `https://${address}:${port}`;
   const talk = talkTo(() => origin);
@@ -79,9 +80,9 @@ export async function startHomeAssistant({ name, out, address, port, owner }: Wa
     json(post('/api/config/config_entries/flow' + (id && '/' + id), body, bearer));
   const ownerId = (await command<{ id: string; name: string }[]>(token, { type: 'config/auth/list' })).find((user) => user.name === owner.name)!.id;
 
-  /** A page with each child's times and controls. */
+  /** A page with each laptop's newest picture, for parents only, and each child's times and controls. */
   async function makeDashboard(): Promise<void> {
-    type Device = { id: string; name: string; model: string | null; manufacturer: string | null };
+    type Device = { id: string; name: string; model: string | null; manufacturer: string | null; identifiers: [string, string][] };
     type Entity = { entity_id: string; device_id: string | null; disabled_by: string | null };
     const devices = await until('the laptops', async () => {
       const found = (await command<Device[]>(token, { type: 'config/device_registry/list' })).filter((d) => d.manufacturer === 'Leftajar');
@@ -92,6 +93,8 @@ export async function startHomeAssistant({ name, out, address, port, owner }: Wa
     const views = devices.filter((d) => d.model === 'Child').map((child) => ({
       title: child.name, path: child.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'), cards: [
         ...devices.filter((d) => d.model === 'Chromebook' && d.name.startsWith(child.name + ' ')).flatMap((laptop) => [
+          // Not the entity, which is off and would be everybody's: only a parent sees this one.
+          { type: 'picture', image: 'media-source://leftajar/newest/' + laptop.identifiers[0]![1] },
           { type: 'entities', title: laptop.name, entities: of(laptop, /^(sensor|binary_sensor)\./) },
         ]),
         { type: 'entities', title: 'Now', entities: [...of(child, /^(sensor|binary_sensor|event)\./), ...of(child, /^button\./), ...of(child, /^switch\..*stopped/)] },

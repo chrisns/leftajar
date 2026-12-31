@@ -16,7 +16,7 @@ It is a custom integration, not an add-on, so it works in every kind of Home Ass
 | Call switches | Which calls are allowed |
 | Actions | `leftajar.give_time`, `leftajar.stop_fun`, `leftajar.fun_until`, for automations |
 | **Leftajar**, in the list down the side | The parents' page: every picture by day, limits and sites, questions, laptops. In the app too. Only for the parents you chose |
-| **Newest picture** | An image of each laptop's screen, a minute or so old. **Every login can see it** |
+| **Newest picture** | An image of each laptop's screen, a minute or so old. Off until it is turned on, and then **every login can see it** |
 | Media | Every picture, by child, day and hour. For parents only |
 
 Only the parents' page has: the first limits, sites, answers to questions, **Keep this**, **Lock this away**, call hours and joining a laptop. It has no login of its own: it is Home Assistant's, so the record says which parent did what.
@@ -33,7 +33,7 @@ Only the parents' page has: the first limits, sites, answers to questions, **Kee
 2. Copy `home-assistant/dist/leftajar` into `custom_components` in Home Assistant's configuration folder. Restart Home Assistant.
 3. **Settings, Devices & services, Add integration, Leftajar.** It asks for its address, the folder for the pictures, **which logins are parents'**, and the children's names. If Leftajar was here before, **Carry on** keeps the children, their pictures and their laptops.
 4. Copy what is inside `release/staged` to `releases` in the pictures folder.
-5. Laptops find it at the address in `baseAddress`, in `release/settings.json`. Google's policy must name the same one: `INSTALL.md`.
+5. Laptops find it at the address in `baseAddress`, in `release/settings.json`. Google's policy must name the same one: [the policies](https://chrisns.github.io/leftajar/setup-policies.html).
 
 At its first start Home Assistant downloads Node, as `nodejs-wheel-binaries` from PyPI. Node's own makers do not publish that package.
 

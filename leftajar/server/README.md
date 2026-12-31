@@ -32,7 +32,7 @@ The household file says which folder of releases each child's laptops follow (`u
 
 `helpLine`, once for the home, is `"childline"`, `"none"` or words of your own, and Childline if it is left out. It is what the child's pages say about somebody else to talk to, and changes nothing about help sites. Laptops are sent Childline as `usual`, so that the name is never found on one.
 
-`copyMessages` beside a child is `true` or `false`, and off if it is left out. On, the laptop copies the comments shown in Google documents, and parents can list and search them. Off, copied words are refused, and those already held are deleted at the next clean-up. `INSTALL.md`, "Messages in Google documents", has the steps, and telling the child is the first.
+`copyMessages` beside a child is `true` or `false`, and off if it is left out. On, the laptop copies the comments shown in Google documents, and parents can list and search them. Off, copied words are refused, and those already held are deleted at the next clean-up. [The guide](https://chrisns.github.io/leftajar/use-messages.html) has the steps, and telling the child is the first.
 
 Plain http works on `localhost` only. The extension takes it from the laptop's own `localhost` or `127.0.0.1` as well, so a test machine that reaches the servers through a tunnel needs no certificate. From anywhere else it insists on https.
 
@@ -48,7 +48,7 @@ That has no page. For one, see `npm run try` in `home-assistant/README.md`. In a
 
 ## What `admin.mjs` does
 
-Inside Home Assistant's container, `sh /config/custom_components/leftajar/admin.sh /leftajar <job>` does what is written here as `node admin.mjs <job>`. It lists laptops, prints who looked at what, and removes a lost laptop when the parents' page is down (**Cut off this laptop** does it there). `INSTALL.md` has them as short commands: "Jobs with no page yet". It works while the server runs.
+Inside Home Assistant's container, `sh /config/custom_components/leftajar/admin.sh /leftajar <job>` does what is written here as `node admin.mjs <job>`. It lists laptops, prints who looked at what, and removes a lost laptop when the parents' page is down (**Cut off this laptop** does it there). [The guide](https://chrisns.github.io/leftajar/setup-home-assistant.html#jobs-with-no-button) has them as short commands. It works while the server runs.
 
 `node admin.mjs forget <childId> <from> <to>` deletes pictures early, with their titles and addresses, for when something was pictured that should not have been. It leaves an ordinary "Not pictured" and one line in the record, saved first, that says only which child and when the command was run. It cannot be undone, and it cannot reach pictures still waiting on the laptop, so run it again when they have arrived.
 

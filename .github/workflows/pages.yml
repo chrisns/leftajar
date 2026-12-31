@@ -5,20 +5,12 @@ name: Documentation site
 on:
   push:
     branches: [main]
-    # The site, and every file its build reads (`sources` and `read` in docs-site/build.mjs).
+    # The site, and every file its build reads (`read` in docs-site/build.mjs).
     paths:
       - docs-site/**
-      - leftajar/INSTALL.md
-      - leftajar/README.md
-      - leftajar/server/README.md
-      - leftajar/home-assistant/README.md
-      - leftajar/find/README.md
       - leftajar/extension/package.json
-      - leftajar/extension/README.md
       - leftajar/parent/src/words.ts
-      - leftajar/contract/src/private.ts
-      - docs/FIRST-CHROMEBOOK.md
-      - docs/TESTED-ON-CHROMEOS.md
+      - leftajar/contract/src/help-sites.ts
       - .github/workflows/pages.yml
   workflow_dispatch:
 

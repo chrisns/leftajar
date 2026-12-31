@@ -1,6 +1,6 @@
 # Notes
 
-These are my working notes for Leftajar: research, plans, reviews, designs I turned down and tests. They are a record, not a guide. To put Leftajar on a laptop, start with [`leftajar/INSTALL.md`](../leftajar/INSTALL.md) and [the first 20 minutes](FIRST-CHROMEBOOK.md).
+These are my working notes for Leftajar: research, plans, reviews, designs I turned down and tests. They are a record, not a guide. To put Leftajar on a laptop, follow [the guide](https://chrisns.github.io/leftajar/setup-plan.html).
 
 | Folder | What it is |
 |---|---|

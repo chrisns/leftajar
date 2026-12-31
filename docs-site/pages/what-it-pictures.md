@@ -3,29 +3,19 @@ nav: What it pictures
 title: What it pictures, and what it *leaves out*
 lede: The Chrome windows on show, once a minute, while the laptop is in use. Some pages are never pictured, and a gap never says which.
 ---
-## What the child is told
+## What is left out
 
-These are the words on the laptop, before it joins and under the child’s pictures. A grown-up reads them out loud.
+Help sites, banks, sign-in and password pages and video calls are never pictured. Nor are new tabs, pages still loading, and most searches that name a help service. You see the same two words for all of them: **Not pictured**. The laptop does not record which page it was, in a message, a note or a log.
 
-@@notice
+It goes by lists and by what it can find in a page, so one that it does not recognise may be pictured. The child is told so.
 
-@@shots setup
+**Calls are the one exception.** You and the child both see which call service was opened, and when. Never who was on it or what was said.
 
-## Pages that are left out
+@@shots struck, pdaygaps
 
-Help sites, banks, sign-in and password pages and video calls are never pictured. Nor are new tabs, blank tabs, pages still loading, and most searches that name a help service. In every case the parent sees the same two words, “Not pictured”. The laptop does not record which page it was, in a message, a note or a log.
-
-Video calls are the one exception. A parent and the child both see which call service was opened, and when. They never see who was on it or what was said. Some calls can be missed, such as one in an Android app.
-
-@@shots struck
-
-@@shots pnot
-
-These help sites are on the list, with every page on them:
+Every page of these help sites is left out:
 
 @@helpsites
-
-Other help pages may be pictured, because no list has them all. The child is told so.
 
 ## When there is no picture
 
@@ -33,11 +23,13 @@ Other help pages may be pictured, because no list has them all. The child is tol
 
 ## What a picture cannot tell you
 
-- **Who was sitting there.** A picture shows what was on the screen in one child’s account.
-- **Everything.** One picture a minute misses a lot: sound, a video floating in a small box, the half of a split window that was not clicked last, and Android apps. With several desks in use, a page can be missed. At most eight windows are pictured in a minute, and with more they take turns.
-- **A page that does not want to be seen.** A page can keep itself out of the pictures, and a fake sign-in page always will. “Not pictured” does not mean that a child did something wrong.
+- **Who was sitting there.** It shows what was on the screen in one child’s account.
+- **Everything.** One picture a minute misses a lot: sound, a video floating in a small box, the half of a split window that was not clicked last, and Android apps. At most eight windows are pictured in a minute, and with more they take turns.
+- **A page that does not want to be seen.** A page can keep itself out of the pictures, and a fake sign-in page always will.
 - **What a page really is.** The bold words over a picture are what the page calls itself. Open the picture to see its address.
 
 ## How long pictures last
 
-Seven days from when they were taken, then they are deleted. **There is no backup.** A parent can keep some for longer with **Keep this**, and the child can see who did. What each button does is under [If you find something](use-worry.html).
+Seven days from when they were taken, unless you choose another number. Then they are deleted. **There is no backup.** A parent can hold some for longer with [Keep this](use-worry.html), and the child can see who did.
+
+What the child is told about all this is under [What to tell them](child-tell.html#the-words-on-the-laptop).

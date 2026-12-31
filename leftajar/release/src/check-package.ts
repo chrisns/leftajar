@@ -35,7 +35,7 @@ export type Private = {
 
 /**
  * All the manifest may ask for. Add to it by hand, with a reason: Chrome gives an extension installed by policy whatever
- * it asks for, and shows nobody. Look at "blocked_permissions" in INSTALL.md at the same time.
+ * it asks for, and shows nobody. Look at "blocked_permissions" in docs-site/pages/setup-policies.md at the same time.
  */
 const agreed = {
   parts: ['manifest_version', 'name', 'description', 'version', 'minimum_chrome_version', 'update_url', 'background', 'action', 'options_ui', 'icons', 'permissions', 'host_permissions', 'storage'],

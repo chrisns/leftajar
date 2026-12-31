@@ -1,6 +1,6 @@
 # On the Chrome Web Store, privately
 
-A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.0 was submitted on 30 December 2026 and is in review.** Until Google approves it and a laptop has been moved, releases go out as `INSTALL.md` says.
+A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.0 was submitted on 30 December 2026 and is in review.** Until Google approves it and a laptop has been moved, releases go out as `OWN-KEY.md` says.
 
 ## The first upload, by hand
 
@@ -74,7 +74,7 @@ An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the m
 
 - **Trial, then each child:** in the Admin console, pin the version on each child's unit, and leave the trial unit unpinned. Move the pin when the trial is happy.
 - **Undo:** the store puts an earlier version back under a new number, with no review. It goes to everybody, whatever is pinned: try this before it is needed.
-- **A new extension ID** means that each laptop is set up again, as in `KMS.md`, "The switch". The policy then takes the extension from the Chrome Web Store, with no address of ours.
+- **A new extension ID** means that each laptop is set up again, as in `OWN-KEY.md`, "Moving to another ID". The policy then takes the extension from the Chrome Web Store, with no address of ours.
 
 ## Uploads from GitHub
 

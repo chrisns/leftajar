@@ -577,18 +577,6 @@ test('the address can be moved, in both files, and the next release has a higher
   expect(inChannel('child-1').version).toBe('0.1.0');
 });
 
-test('INSTALL.md says what to do after a new Chrome, in words the parent page uses', () => {
-  const read = (path: string): string => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-  const guide = /\n## After Chrome updates\n(.*?)\n## /s.exec(read('INSTALL.md'))?.[1] ?? '';
-  expect(guide).toMatch(/\*\*one\*\* laptop first/);
-  expect(guide).toContain('Google document');
-  expect(guide).toMatch(/Do not run \`npm run undo\`/);
-  expect(guide).toContain('No pictures of this page');
-  expect(read('extension/src/sign.ts')).toContain('No pictures of this page');
-  expect(guide).toContain('**Chrome**');
-  expect(read('parent/src/views.ts')).toContain('<dt>Chrome</dt>');
-});
-
 test('the check before a release includes the ones in a real browser', () => {
   for (const place of ['extension/', 'parent/']) expect(known.some(({ script }) => script.startsWith(place))).toBe(true);
   expect(workspace.test.toString()).toMatch(/run\(.whole.\)/);
@@ -603,7 +591,7 @@ test('npm run prove leaves out nothing that opens a browser', () => {
   const names = known.map(({ script }) => script);
   expect(new Set(names).size).toBe(names.length);
   // Any script that opens a browser is there, but for tools a person uses, and one too long to run each time.
-  const byHand = ['proof/scripts/evening.ts', 'extension/scripts/measure.ts', 'extension/scripts/sites.ts', 'extension/scripts/rig.ts'];
+  const byHand = ['proof/scripts/evening.ts', 'extension/scripts/measure.ts', 'extension/scripts/pictures.ts', 'extension/scripts/sites.ts', 'extension/scripts/rig.ts'];
   const opens = ['proof/scripts', 'extension/scripts', 'parent/test'].flatMap((directory) => readdirSync(join(root, directory)).map((file) => directory + '/' + file))
     .filter((file) => file.endsWith('.ts') && /^import \{[^}]*\b(chromium|openBrowser)\b/m.test(readFileSync(join(root, file), 'utf8')) && !byHand.includes(file));
   expect(opens.length).toBeGreaterThan(8);

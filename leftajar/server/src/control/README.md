@@ -1,7 +1,5 @@
 # Control
 
-> **Part of 0.2, which is not released.** Nobody has run it on a real Chromebook.
-
 The server's side of rules, orders, asks, minutes, claims and notes. `openFamily` in `../family.ts` puts it beside the pictures. Given no `findInDay` or `reader`, a day says that nobody has looked.
 
 | File | What |
@@ -17,11 +15,11 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 | `flags.ts`, `notes.ts` | Flags, words from pages, one day for find/ |
 | `clean-up.ts` | What goes when |
 
-## The first start of 0.2, and of 0.3
+## When the database changes
 
-**There is no way back.** 0.1 refuses a database that 0.2 has opened. Stop the server, copy the data directory, then start 0.2. Delete the copy within `keptDays`.
+**There is no way back.** An older server refuses a database that a newer one has changed. Before an update that changes it, stop the server and copy the data directory. Delete the copy within `keptDays`.
 
-`test/control/migration.test.ts` fills a database with a real 0.1 server, and with a real 0.2, both kept in `test/stored/`, and changes over. 0.2 refuses a database that 0.3 has opened, in the same way.
+`test/control/migration.test.ts` fills a database with each older server, kept in `test/stored/`, and changes over.
 
 ## What it does that the contract does not say
 

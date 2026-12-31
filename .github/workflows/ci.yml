@@ -1,4 +1,4 @@
-# Checks leftajar/, version 0.1, and only that. leftajar-next/ is unfinished and some of its tests are known to fail, so it is left
+# Checks leftajar/ and the guide in docs-site/. leftajar-next/ is unfinished and some of its tests are known to fail, so it is left
 # out here on purpose: see its README. prototypes/ is a record and is left out too.
 # No secrets, no deploy and no release: those are done by a person, from their own computer.
 name: CI
@@ -75,10 +75,29 @@ jobs:
       - if: matrix.kind != 'home-assistant' && matrix.kind != 'evenings'
         run: node proof/scripts/all.ts --together --only ${{ matrix.kind }} --share ${{ matrix.share }} --at-once ${{ matrix.kind == 'real' && 10 || 6 }}
 
+  # The guide says what the code does, so a change to either can make it wrong.
+  guide:
+    name: The guide
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: docs-site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run check
+
   # The one check to require. A job that was skipped or cancelled counts as failed.
   passed:
     name: CI passed
-    needs: [whole]
+    needs: [whole, guide]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5
@@ -86,6 +105,6 @@ jobs:
       - name: Every job passed
         working-directory: .
         env:
-          ALL: ${{ needs.whole.result == 'success' }}
-          RESULTS: ${{ needs.whole.result }}
+          ALL: ${{ needs.whole.result == 'success' && needs.guide.result == 'success' }}
+          RESULTS: ${{ needs.whole.result }}, ${{ needs.guide.result }}
         run: echo "$RESULTS"; test "$ALL" = true

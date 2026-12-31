@@ -34,7 +34,7 @@ Takes one picture a minute of every Chrome window on show, while the laptop is i
 ```sh
 node extension/scripts/build.ts      # into extension/dist, to load by hand. It will not update itself
 npx vitest run extension             # with a stand-in for Chrome
-node extension/scripts/browser.ts    # in the real Chromium, one part after another, about fifteen minutes. --part windows does one
+node extension/scripts/browser.ts    # in the real Chromium, one part after another. --part windows does one
 node extension/scripts/measure.ts    # picture sizes and times on this computer
 node extension/scripts/sites.ts https://...   # are these real, signed-out pages pictured?
 ```
@@ -48,7 +48,7 @@ node extension/scripts/sites.ts https://...   # are these real, signed-out pages
 
 ## Settings the laptops need
 
-- Force-install it with `override_update_url`, and pin it (`toolbar_pin`), or the child has no sign.
+- Force-install it, and pin it (`toolbar_pin`), or the child has no sign.
 - Managed settings: `serverUrl` (https) and, if wanted, `laptopName`. Without `serverUrl` a parent types the address.
 - Turn off guest and incognito windows. It sees neither.
 - Leave the policy that disables screenshots off. It stops ours too.

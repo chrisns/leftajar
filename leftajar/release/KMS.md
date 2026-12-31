@@ -18,10 +18,10 @@ Chrome takes an update only if the extension's own key signed it, so signing wit
 
 **A new key is a new extension ID, so to Chrome it is a new extension.** Each laptop must be set up again, and what it had stored in the old one goes. Do it before a real child starts.
 
-1. In `settings.json`, put the new ID in `extensionId` and add `"signOn": "github"`. Put the new ID in `INSTALL.md`, in both places. Merge that.
+1. In `settings.json`, put the new ID in `extensionId` and add `"signOn": "github"`. Merge that.
 2. Move `history.json`, `kept/` and `staged/` out of `release/`, and keep them: they belong to the old extension.
 3. Release with a number above the last one, by hand: `npm run release -- 0.3.0`.
-4. In the Admin console, give Leftajar's unit the new ID with the same settings as the old one, and see it arrive. Only then take the old one out.
+4. Move the laptops: `OWN-KEY.md`, "Moving to another ID".
 5. Delete the old key, its passphrase and the file in `passphraseCache`.
 
 ## Proof

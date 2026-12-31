@@ -1,19 +1,51 @@
 ---
 nav: Tested, and not
 title: Tested, and *not*
-lede: What has been seen working, where, and what nobody has tried. It has been on one real Chromebook, with a pretend child.
+lede: It has run on one real Chromebook, with a pretend child. No real child has used it yet.
 ---
-@@from install | Proven, and not | no heading
+## Seen working on a real Chromebook
 
-## The test machine, check by check
+A child’s laptop looked after by Family Link, with a free managed account and a pretend child, on 29 and 30 December 2026.
 
-ChromiumOS with Chrome 160 in a virtual machine on 28 December 2026, version 0.1, a throwaway signing key, a pretend child and stand-in pages. Times are UK.
+- **The account:** added with a parent’s code and **For work**. No wipe, and no offer to enrol.
+- **The policies:** they arrived from the Admin console. Leftajar installed by itself, pinned, and could not be switched off or removed.
+- **Ways round:** another extension, a private window, developer tools, crosh, the clock page, a `data:` page and a saved web page were all refused. A saved PDF opened.
+- **Pictures:** readable, two windows side by side, eleven windows, two desks, after two restarts, a shut lid and time without Wi-Fi. A help site left only “Not pictured”.
+- **Keep this** and **Lock this away**, on a harmless picture.
+- **Limits:** counting, warnings, a full-screen film closed when fun ran out, asking for more time, “I still need this page”, and bedtime with half-typed work kept.
+- **From Home Assistant:** stopping fun closed a game within 9 seconds. 15 more minutes arrived within about 12.
+- **Codes** with the Wi-Fi off, from a throwaway key.
+- **Films** kept in Leftajar, with no internet: `.mp4`, `.mkv`, `.webm` and `.avi`, and Dolby and DTS sound. Bedtime shut them.
+- **Updates** went in by themselves, from my own server, still joined.
+- **The server** moved into Home Assistant, and then to another one, with nothing done on the laptop.
 
-@@after vm | Times are UK.
+[The full record](https://github.com/chrisns/leftajar/blob/main/docs/TESTED-ON-CHROMEOS.md) has the times, and the tests in a ChromeOS virtual machine.
+
+## Tested on every change
+
+On GitHub, with real Chromium, a real Home Assistant and made-up children: every rule, two whole evenings from homework to bedtime, and the server killed for three minutes with nothing lost.
+
+## Unproven
+
+Nobody has seen these on a real Chromebook:
+
+- **The Chrome Web Store:** installing from it, updating, pinning a version for one child, and going back.
+- **Days of ordinary use:** a night asleep, low memory, a full disk, and what it costs in battery. My sums say 1% to 3% more.
+- **Losing power** soon after an update.
+- **A real call,** with somebody in it.
+- **Messages** in a real Google document.
+- **Codes from the real 1Password,** and an actual plane.
+- **The PIN after a restart,** and whether weak ones are refused.
+- **Paper out of a printer.**
+- **Joining as a must,** and settings inherited by a child’s own unit.
+- **Google accounts:** a second account beside the managed one, documents on a free account after 15 days, and what happens if Google shuts one.
+- **Taking it off** with **Block, uninstall from Chrome**.
+- **The steps after a theft.**
 
 ## Known limits
 
-- **Words typed inside an AI chat are pictured**, even when they name a help service. Only a search sent in the address can be recognised.
-- **A clock put forward 8 days, twice, away from home,** deletes the pictures still waiting on the laptop. That keeps the promise to delete after 7 days.
-- **Homework beside a film counts as film.** The times add up only the window in front. The pictures show both.
-- **What the limits cannot do** is a list of its own: [Set time limits](child-limits.html).
+- **Words typed inside an AI chat are pictured,** even when they name a help service. Only a search in the address can be recognised.
+- **A clock put forward 8 days, twice, away from home,** deletes the pictures still waiting on the laptop.
+- **Homework beside a film counts as whichever is in front.** The pictures show both.
+- **A powerwash.** Nothing here stops a child pressing it. Afterwards the laptop has no Leftajar until the managed account signs in again.
+- [What limits cannot do](child-limits.html#what-limits-cannot-do) has a list of its own.

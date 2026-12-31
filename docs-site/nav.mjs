@@ -1,10 +1,10 @@
-// The order of the pages. Each is pages/<id>.md.
+// The order of the pages. Each is pages/<id>.md. Two addresses are used from outside, so keep them: privacy (the Chrome Web Store) and
+// fix-quiet (the parents' page).
 const of = (...ids) => ids.map((id) => ({ id }));
 export const groups = [
-  { name: 'Leftajar', pages: of('index', 'what-it-pictures', 'privacy', 'status') },
-  { name: 'Set it up', pages: of('setup-plan', 'setup-first-try', 'setup-desk', 'setup-home-assistant', 'setup-google', 'setup-policies', 'setup-add-person', 'setup-check', 'setup-join', 'setup-see-it-work', 'setup-updates') },
-  { name: 'A real child', pages: of('child-before', 'child-limits', 'child-tell', 'child-card') },
-  { name: 'Use it', pages: of('use-parent-page', 'use-child-page', 'use-looking', 'use-messages', 'use-worry', 'use-home-assistant', 'use-releases', 'use-jobs') },
-  { name: 'Put it right', pages: of('fix-quiet', 'fix-bad-version', 'fix-account', 'fix-lost', 'fix-key', 'fix-back-out') },
-  { name: 'Reference', pages: of('ref-how', 'ref-server', 'ref-extension', 'ref-develop', 'shots') },
+  { name: 'Leftajar', pages: of('index', 'what-it-pictures', 'how-it-works', 'status', 'privacy') },
+  { name: 'Set it up', pages: of('setup-plan', 'setup-home-assistant', 'setup-extension', 'setup-google', 'setup-policies', 'setup-laptop', 'setup-join') },
+  { name: 'A real child', pages: of('child-before', 'child-tell', 'child-limits', 'child-card') },
+  { name: 'Use it', pages: of('use-parent-page', 'use-home-assistant', 'use-child-page', 'use-looking', 'use-worry', 'use-trip', 'use-messages', 'use-updates') },
+  { name: 'Put it right', pages: of('fix-quiet', 'fix-bad-version', 'fix-account', 'fix-lost', 'fix-back-out') },
 ];

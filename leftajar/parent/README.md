@@ -52,5 +52,5 @@ When home does not answer it shows `whenAway()` instead, which is what the lapto
 
 - Both pages take their words for a gap from `src/words.ts`. Every page left out gets the same ones, in a strip, in a break and inside a minute.
 - Pictures are joined by page address and title, never because they look alike. Every one can be reached.
-- **Keep this** and **Lock this away** are only on the parent's page. What is kept is shown to the child in the same words (`src/kept.ts`). For what is locked away the child gets one quiet line, and the parents the address, a line for as long as it is not pictured, and the steps in `src/care.ts`.
+- **Keep this** and **Lock this away** are only on the parents' page. What is kept is shown to the child in the same words (`src/kept.ts`). For what is locked away the child gets one quiet line, and the parents the address, a line for as long as it is not pictured, and the steps in `src/care.ts`.
 - Times are the household's, and "now" is the server's. The phone's clock is used only to count how long ago that was.
