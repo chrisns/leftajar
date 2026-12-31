@@ -1,13 +1,15 @@
 import { timingSafeEqual } from 'node:crypto';
-import { ApiError, CallKind, callKinds, canObey, costOf, Id, PressInput, RulesDraft, ShortText, statuses, type ChildControl, type Parent, type Rules } from '@leftajar/contract';
+import { ApiError, CallKind, callKinds, canObey, costOf, Id, PressInput, RulesDraft, rulesFor, ShortText, statuses, type ChildControl, type Parent, type Rules } from '@leftajar/contract';
 import { funNow, heldBy, ofKind, type Fun } from '@leftajar/parent/fun';
 import * as z from 'zod';
 import { callRulesOf, callsUnseen, saveCallRules, tellsUnseen } from './calls.ts';
 import type { Changes } from './changes.ts';
+import { isSame } from './control/shared.ts';
 import { iso, type Core } from './core.ts';
 import { dayView } from './day-view.ts';
 import { all } from './db.ts';
 import { nearlyFull } from './handlers.ts';
+import { CalendarDays, daysOffFrom } from './holidays.ts';
 import { heldNow, isHeld } from './keeps.ts';
 import { childNamed, laptopViews } from './laptops.ts';
 
@@ -48,7 +50,7 @@ const waitMs = 45_000;
 
 type Call = (name: 'control' | 'press' | 'takeBack' | 'saveRules', input: unknown, who: Parent) => Promise<unknown>;
 
-/** GET /inside/now, GET /inside/wait/<number>, GET /inside/days/<childId>, POST /inside/set/<childId>, POST /inside/fun/<childId>. */
+/** GET /inside/now, GET /inside/wait/<number>, GET /inside/days/<childId>, POST /inside/set/<childId>, POST /inside/fun/<childId>, POST /inside/holidays/<childId>. */
 export function createInside(core: Core, changes: Changes, call: Call): (request: Request) => Promise<Response> {
   const control = async (): Promise<ChildControl[]> => (await call('control', {}, { kind: 'parent', name: 'inside' }) as { children: ChildControl[] }).children;
 
@@ -69,6 +71,7 @@ export function createInside(core: Core, changes: Changes, call: Call): (request
     const body: unknown = await request.json().catch(() => null);
     if (what === 'set') return set(who, childId, read(Setting, body));
     if (what === 'fun') return fun(who, childId, read(z.object({ stopped: z.boolean() }), body).stopped);
+    if (what === 'holidays') return holidays(who, childId, read(z.object({ days: CalendarDays }), body).days);
     if (what === 'press') return call('press', read(z.object({ id: Id, press: PressInput }).transform((v) => ({ childId, ...v })), body), who);
     throw new ApiError('not-found', 'No such call');
   }
@@ -92,6 +95,24 @@ export function createInside(core: Core, changes: Changes, call: Call): (request
     }
     // From tomorrow, as on the page unless they say otherwise there: no child finds today's hours changed under them.
     await call('saveRules', { childId, basedOn: newest.version, from: 'tomorrow', draft: read(RulesDraft, draft) }, who);
+    return {};
+  }
+
+  /** Every day off in the rules comes from here. From today, and in what waits for tomorrow too, because a snow day is for today. */
+  async function holidays(who: Parent, childId: string, found: z.infer<typeof CalendarDays>): Promise<unknown> {
+    const { day, rules } = (await control()).find((c) => c.childId === childId)!;
+    const newest = rules.at(-1);
+    if (!newest) return {}; // Home Assistant sends them again once there are limits.
+    const daysOff = daysOffFrom(found, day);
+    // A day that is over is no news, and each save would come between a parent and the limits they are changing.
+    const toCome = (r: Rules) => r.calendar.daysOff.filter((d) => d.dates.to >= day);
+    if (rules.every((r) => isSame(toCome(r), daysOff))) return {};
+    const withThem = (r: Rules): RulesDraft => { const draft = RulesDraft.parse(r); return { ...draft, calendar: { ...draft.calendar, daysOff } }; };
+    const today = rulesFor(rules, day);
+    await call('saveRules', {
+      childId, basedOn: newest.version, from: today ? 'today' : 'tomorrow', draft: withThem(today ?? newest),
+      ...(today && today.version !== newest.version && { tomorrow: withThem(newest) }),
+    }, who);
     return {};
   }
 

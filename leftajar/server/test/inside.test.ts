@@ -173,3 +173,28 @@ test('a day or a picture that a parent opens from Home Assistant is written down
   await (await home.parent('Sam')).call('day', { childId: 'juniper', localDate: '2026-12-08' });
   expect(all(db, "SELECT who FROM record WHERE who = 'Sam'")).toHaveLength(1);
 });
+
+test('days off come from the calendar: in the rules for today and in those that wait, and only when they are other days', async () => {
+  const { ask, parent } = await withInside();
+  const send = async (days: unknown[], child = 'juniper') => (await ask('/inside/holidays/' + child, { days }, as('Home Assistant'))).status;
+  const rules = async () => (await parent.call('control', {})).children[0]!.rules;
+  const off = async () => (await rules()).map((r) => r.calendar.daysOff);
+  const half = { name: 'Half term', from: '2027-02-15', to: '2027-02-19' };
+  const halfOff = { name: 'Half term', dates: { from: half.from, to: half.to } };
+  expect(await send([half])).toBe(200);
+  expect(await off(), 'what was there before is gone').toEqual([[halfOff]]);
+  expect((await rules())[0]).toMatchObject({ version: 2, startsOn: '2026-12-08', savedBy: 'Home Assistant', trustMinutes: exampleRules.juniper.trustMinutes });
+  expect((await ask('/inside/set/juniper', { kind: 'freeMinutes', value: 5 })).status).toBe(200);
+  const snow = { name: ' ', from: '2026-12-08', to: '2026-12-08' };
+  expect(await send([half, snow])).toBe(200);
+  const noSchool = { name: 'No school', dates: { from: '2026-12-08', to: '2026-12-08' } };
+  expect(await off()).toEqual([[noSchool, halfOff], [noSchool, halfOff]]);
+  expect((await rules()).map((r) => [r.startsOn, r.trustMinutes])).toEqual([['2026-12-08', exampleRules.juniper.trustMinutes], ['2026-12-09', 5]]);
+  const { version } = (await rules()).at(-1)!;
+  expect(await send([{ name: 'Over', from: '2026-12-01', to: '2026-12-02' }, snow, half])).toBe(200);
+  expect((await rules()).at(-1)!.version, 'nothing new, so nothing saved').toBe(version);
+  expect(await send([half], 'rowan'), 'no limits yet').toBe(200);
+  expect(await send([{ name: 'Half term', from: 'soon', to: 'later' }])).toBe(400);
+  expect(await send([])).toBe(200);
+  expect(await off()).toEqual([[], []]);
+});

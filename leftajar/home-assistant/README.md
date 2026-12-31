@@ -37,6 +37,8 @@ Only the parents' page has: the first limits, sites, answers to questions, **Kee
 
 At its first start Home Assistant downloads Node, as `nodejs-wheel-binaries` from PyPI. Node's own makers do not publish that package.
 
+**School holidays** come from calendars in Home Assistant, chosen for each child under **Add child** or **Change child**. Leftajar has no list of its own. Every all-day event is a day with no school, and anything with a time is left out, so choose calendars that hold nothing else. It looks every 15 minutes, and at once when a calendar's next event changes. A day added for today counts today. If a calendar cannot be read, the days it last gave still count, and Home Assistant's repairs say so. The names of those events are sent to the child's laptop with the limits.
+
 **To change something later:** **Configure** has the parents, the days that pictures are kept and who a child can talk to. **Add child** and **Change child** are beside it. **Reconfigure** moves the address or the folder. None of it needs a restart of Home Assistant.
 
 A child who is taken out loses the devices in Home Assistant, and their laptop is no longer heard. Added again under the same name they are the same child, with their laptop still joined and what days are left of their pictures.

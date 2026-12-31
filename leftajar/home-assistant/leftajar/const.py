@@ -18,6 +18,8 @@ CONF_CHILD_ID = "child_id"
 CONF_NAME = "name"
 CONF_UPDATES = "updates"
 CONF_COPY_MESSAGES = "copy_messages"
+# Entity ids of calendars. Not there for a child who was added before this could be chosen.
+CONF_HOLIDAYS = "holidays"
 
 # Sent when anything on the page may have changed.
 NEWS = f"{DOMAIN}_news"

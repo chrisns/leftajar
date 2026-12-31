@@ -12,15 +12,16 @@ from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigFl
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers.network import NoURLAvailableError, get_url
-from homeassistant.helpers.selector import BooleanSelector, NumberSelector, NumberSelectorConfig, NumberSelectorMode, SelectSelector, SelectSelectorConfig, SelectSelectorMode, TextSelector, TextSelectorConfig
+from homeassistant.helpers.selector import BooleanSelector, EntityFilterSelectorConfig, EntitySelector, EntitySelectorConfig, NumberSelector, NumberSelectorConfig, NumberSelectorMode, SelectSelector, SelectSelectorConfig, SelectSelectorMode, TextSelector, TextSelectorConfig
 
-from .const import CHILD, CONF_ADDRESS, CONF_CHILD_ID, CONF_COPY_MESSAGES, CONF_FOLDER, CONF_HELP_LINE, CONF_KEPT_DAYS, CONF_NAME, CONF_PARENTS, CONF_TELL_UPSET, CONF_UPDATES, DOMAIN
+from .const import CHILD, CONF_ADDRESS, CONF_CHILD_ID, CONF_COPY_MESSAGES, CONF_FOLDER, CONF_HELP_LINE, CONF_HOLIDAYS, CONF_KEPT_DAYS, CONF_NAME, CONF_PARENTS, CONF_TELL_UPSET, CONF_UPDATES, DOMAIN
 from .folder import has_data, problem_with
 from .keeping import keep_new_key, kept
 from .logins import NAME_LENGTH, asking, login_selector, named
 
 TEXT = TextSelector()
 NAMES = TextSelector(TextSelectorConfig(multiple=True))
+CALENDARS = EntitySelector(EntitySelectorConfig(filter=EntityFilterSelectorConfig(domain="calendar"), multiple=True))
 DAYS = NumberSelector(NumberSelectorConfig(min=1, max=30, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement="days"))
 # A list that takes your own words shows the chosen value itself, and never its translation. So these are the words, and what each means.
 HELP_LINES = {"Childline": "childline", "Nobody": "none"}
@@ -43,8 +44,8 @@ def tidy_address(text: str) -> str | None:
     return f"https://{parts.hostname}" + (f":{port}" if port not in (None, 443) else "")
 
 
-def new_child(name: str, updates: str = "trial", copy_messages: bool = False) -> dict[str, Any]:
-    return {CONF_CHILD_ID: "child-" + random.token_hex(4), CONF_NAME: name, CONF_UPDATES: updates, CONF_COPY_MESSAGES: copy_messages}
+def new_child(name: str, updates: str = "trial", copy_messages: bool = False, holidays: list[str] | None = None) -> dict[str, Any]:
+    return {CONF_CHILD_ID: "child-" + random.token_hex(4), CONF_NAME: name, CONF_UPDATES: updates, CONF_COPY_MESSAGES: copy_messages, CONF_HOLIDAYS: holidays or []}
 
 
 def as_subentry(child: Mapping[str, Any]) -> ConfigSubentryData:
@@ -198,11 +199,11 @@ class ChildFlow(ConfigSubentryFlow):
             errors[CONF_NAME] = "name"
         if not re.fullmatch(r"[a-z0-9-]{1,20}", updates):  # isChannel in server/src/release.ts
             errors["base"] = "updates"
-        return {CONF_NAME: name, CONF_COPY_MESSAGES: given[CONF_COPY_MESSAGES], CONF_UPDATES: updates}
+        return {CONF_NAME: name, CONF_COPY_MESSAGES: given[CONF_COPY_MESSAGES], CONF_HOLIDAYS: given[CONF_HOLIDAYS], CONF_UPDATES: updates}
 
     def _form(self, step: str, given: Mapping[str, Any], updates: str, errors: dict[str, str]) -> SubentryFlowResult:
         schema = probatio.Schema({
-            probatio.Required(CONF_NAME): TEXT, probatio.Required(CONF_COPY_MESSAGES, default=False): BooleanSelector(),
+            probatio.Required(CONF_NAME): TEXT, probatio.Optional(CONF_HOLIDAYS, default=[]): CALENDARS, probatio.Required(CONF_COPY_MESSAGES, default=False): BooleanSelector(),
             probatio.Required(MORE): section(probatio.Schema({probatio.Required(CONF_UPDATES, default=updates): TEXT}), {"collapsed": True}),
         })
         return self.async_show_form(step_id=step, data_schema=self.add_suggested_values_to_schema(schema, given), errors=errors)

@@ -76,9 +76,11 @@
           "title": "Add a child",
           "data": {
             "name": "First name",
+            "holidays": "Calendars with their school holidays",
             "copy_messages": "Copy the comments in Google documents"
           },
           "data_description": {
+            "holidays": "Every all-day event in these is a day with no school: holidays, training days, snow days. So choose calendars that hold nothing else. Anything with a time is left out. With none chosen, Monday to Friday are school days.",
             "copy_messages": "The laptop copies the comments that show beside a Google document, so that you can read and search them. Tell the child before you turn this on: their own page says so too."
           },
           "sections": {
@@ -97,9 +99,11 @@
           "title": "Change a child",
           "data": {
             "name": "First name",
+            "holidays": "Calendars with their school holidays",
             "copy_messages": "Copy the comments in Google documents"
           },
           "data_description": {
+            "holidays": "Every all-day event in these is a day with no school: holidays, training days, snow days. So choose calendars that hold nothing else. Anything with a time is left out. With none chosen, Monday to Friday are school days.",
             "copy_messages": "The laptop copies the comments that show beside a Google document, so that you can read and search them. Tell the child before you turn this on: their own page says so too."
           },
           "sections": {
@@ -148,6 +152,10 @@
     }
   },
   "issues": {
+    "no_calendar": {
+      "title": "Leftajar cannot read a calendar of school holidays",
+      "description": "It cannot read {calendars}. Until it can, the days it last read still count. If that calendar has another name now, or is gone, choose again: Settings, Devices & services, Leftajar, Change child."
+    },
     "nearly_full": {
       "title": "The disk for Leftajar's pictures is nearly full",
       "description": "When it is full, no new pictures are kept. Make room on that disk, or keep pictures for fewer days: Settings, Devices & services, Leftajar, Configure."
