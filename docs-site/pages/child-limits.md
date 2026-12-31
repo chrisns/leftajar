@@ -27,6 +27,8 @@ With more than one child, **Limits** starts with **Everyone**. Set limits there 
 - **School holidays** are chosen for each child, below. Choose the same calendar for both if they share a school.
 - **Sites** have one list, and each line says whose it is.
 
+@@shots everyone
+
 ## Say when school is out
 
 School holidays come from a calendar in Home Assistant. Until you choose one, Monday to Friday are school days.
