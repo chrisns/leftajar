@@ -1,5 +1,4 @@
-# Checks leftajar/ and the guide in docs-site/. leftajar-next/ is unfinished and some of its tests are known to fail, so it is left
-# out here on purpose: see its README. prototypes/ is a record and is left out too.
+# Checks leftajar/ and the guide in docs-site/.
 # No secrets, no deploy and no release: those are done by a person, from their own computer.
 name: CI
 

@@ -20,5 +20,6 @@ These are my working notes for Leftajar: research, plans, reviews, designs I tur
 - **PROVEN, DOCUMENTED and GUESS** say how sure a statement is. PROVEN often means in a test copy or a virtual machine, not on a real Chromebook.
 - **Every child, parent, school and message is made up.** Real details were taken out before publishing, so some sentences are vaguer than they once were.
 - **Some files they mention are not here.** Notes that explain a gap that is still open are held back, and so are a few private ones.
+- **`leftajar-next/` and `prototypes/` are gone.** They were an unfinished 0.2 and early experiments. Many notes name them. The last commit that has them is [`be6fb62`](https://github.com/chrisns/leftajar/tree/be6fb6224a086af48dda0d9a77ca5aacb613f1c9).
 - **The patches are a record.** They were made against older code and will not all apply. Their line numbers may be off by a little.
 - **Nothing here is legal or medical advice.**
