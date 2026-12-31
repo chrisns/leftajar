@@ -44,14 +44,14 @@ Home Assistant cannot hide a device from a login. So this is what each can see:
 | | A parent’s login | Any other login, a child’s too |
 |---|---|---|
 | The parents’ page, and every older picture | Yes | No, not even another administrator |
-| The newest picture from each laptop | On the page | No, unless you turn it on |
+| The newest picture from each laptop | On the page | No, unless it is turned on |
 | Time left, limits, calls, and when a laptop was heard from | Yes | **Yes**, with ten days of history |
 | The buttons and switches | Yes | They can see them, and are refused |
 | Addresses, titles, searches and messages | On the page | No |
 
 **To have the newest picture on a dashboard, for parents only,** use a picture card with `media-source://leftajar/newest/<laptop>`, which the media browser shows under the child. Anybody else sees an empty card. Do not put it on a tablet on the wall that is signed in as a parent.
 
-Each laptop also has an entity called **Newest picture**, which is off. If you turn it on, in the laptop’s own settings, every login can see it, brothers and sisters included. One that joined before this version may have it on already: look, and turn it off.
+Each laptop also has an entity called **Newest picture**, which is off. Any administrator can turn it on, in the laptop’s own settings, and then every login can see it, brothers and sisters included. One that joined before this version may have it on already: look, and turn it off.
 
 **An administrator can make any login a parent’s,** and can install something that reads everything. Never make a child one.
 
