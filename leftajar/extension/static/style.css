@@ -13,7 +13,8 @@ a { color: var(--leaf); }
 .card ul { margin: .3rem 0; padding-left: 1.2rem; }
 label { display: block; margin: .8rem 0; font-weight: 600; }
 input { display: block; width: 100%; max-width: 26rem; margin-top: .2rem; padding: .55rem .7rem; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--soft); border-radius: 8px; }
-button { font: inherit; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; cursor: pointer; }
+button, a.button { font: inherit; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; cursor: pointer; }
+a.button { display: inline-block; text-decoration: none; }
 button.main { background: var(--leaf); border-color: var(--leaf); color: var(--on-leaf); }
 ::placeholder { color: var(--soft); opacity: 1; }
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }

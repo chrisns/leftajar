@@ -56,7 +56,7 @@ function open(files: readonly File[]): void {
     video.play().catch(() => undefined); // it waits for a press, or is covered
   }
   if (!words || !film) return;
-  if (vlc) { vlc.frame.contentWindow?.postMessage({ what: 'words', words }, '*'); return; }
+  if (vlc) { vlc.frame.contentWindow?.postMessage({ what: 'words', words: contentsOf(words) }, '*'); return; }
   void words.text().then((text) => {
     const track = Object.assign(el('track'), { kind: 'subtitles', label: 'Subtitles', default: true, src: address(new Blob([subtitles(text)], { type: 'text/vtt' })) });
     video.replaceChildren(track);
@@ -76,6 +76,8 @@ let covered: File | null = null;
 const shut = (): boolean => document.body.inert;
 function leaveVlc(): void { vlc?.frame.remove(); vlc = covered = null; }
 function giveUp(): void { leaveVlc(); said.textContent = cannot; keep.hidden = true; }
+/** A film on a network share is a file that VLC's page may not open by itself, and it stayed black. What is in it, it may read. Nothing is copied. */
+const contentsOf = (file: File): File => new File([file], file.name);
 const part = async (name: string): Promise<Response> => fetch(chrome.runtime.getURL('vlc/' + name));
 async function useVlc(play: boolean): Promise<void> {
   const one = film;
@@ -97,7 +99,7 @@ async function useVlc(play: boolean): Promise<void> {
   const bytes = Promise.all(['libvlc.wasm', 'NotoSans-Regular.ttf'].map(async (name) => (await part(name)).arrayBuffer()));
   try {
     const [[page, worker, engine, worklet], [wasm, font]] = await Promise.all([texts, bytes, loaded]);
-    if (vlc === mine) frame.contentWindow!.postMessage({ what: 'begin', page, worker, engine, worklet, wasm, font, film: one, words, at, play }, '*', [wasm!, font!]);
+    if (vlc === mine) frame.contentWindow!.postMessage({ what: 'begin', page, worker, engine, worklet, wasm, font, film: contentsOf(one), words: words && contentsOf(words), at, play }, '*', [wasm!, font!]);
   } catch { if (vlc === mine) giveUp(); }
 }
 addEventListener('message', ({ data, source }: MessageEvent<{ what?: unknown; at?: unknown; length?: unknown; playing?: unknown }>) => {

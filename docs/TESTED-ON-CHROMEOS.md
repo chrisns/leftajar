@@ -317,3 +317,38 @@ Two ways for VLC's page to reach the internet were found and shut before these t
 ## Not run
 
 - A real film, the lid, a restart, a right click with a real mouse, and heat over a whole film.
+
+# Leftajar as the player for every film, 31 December 2026
+
+**A double-click on a film in Files opens it in Leftajar, also from a network share, and a limit silences whatever is playing.** The policies are under [Films](../docs-site/pages/setup-policies.md#films).
+
+## On the ChromeOS test machine, Chrome 160, with the change to come after 0.2.10
+
+The share was a Samba server beside the machine. The large films are real ones. The others are test pictures with a tone.
+
+| Check | Result | Seen |
+|---|---|---|
+| A 7.8 GB film, 1080p, Dolby Digital Plus, from the share | Pass | It played with sound. In 0.2.10 a film from a share stayed black in VLC's engine |
+| The same film closed at 0:28, and opened again | Pass | It went on from 0:28. Chrome's own player does the same |
+| An `.mpg` from the share | Pass | |
+| A 12 GB film, 4K, HEVC | **Fail** | It opened, and the picture broke up. The machine has no video chip, and a real Chromebook was not tried |
+| Bedtime at 15:18, a `.webm` in a tab behind and an `.mpg` in front, both with sound | Pass | Both covered and silent at 15:18:12 |
+| Fun given back | Pass | The film was where it had stopped, and its tab was not muted |
+| An icon for films, by policy | Pass, but plain | It opens a window of its own, with the strip, and the share is in its picker. Chrome gives it a letter F, and took no picture in four tries |
+| "Stop fun" with a Dolby film playing in that window | Pass | A warning, then covered. Given back, it was where it had stopped |
+
+## On a real Chromebook, version 0.2.10
+
+| Check | Result | Seen |
+|---|---|---|
+| Double-click on an `.mp4` on the share | Pass | It played in Leftajar. Files says the choice was set by the organisation |
+| The space bar on it | Pass | A blocked sign, and nothing played |
+| Gallery, and `file:///media/fuse/` | Pass | Both blocked |
+| A web app in a window of its own | Pass | It was in the pictures |
+| A 12 GB film in 4K from the share | **Fail** | Black. This is the fault mended above |
+
+In Chromium on a Mac, `enforce-browser.ts --part sound` checks that "Stop fun" silences a tab behind, a player inside another page, a floating video and a game, that the page cannot start them again, that homework plays on, and that nothing stays muted afterwards.
+
+## Not run
+
+- A large film with Dolby sound, or one in 4K, on a real Chromebook with the mended version.

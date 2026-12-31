@@ -36,7 +36,7 @@ export async function parentsWay(family: string, settings: Record<string, string
     const { pathname, search } = new URL(request.url);
     return fetch(new Request(family + pathname + search, request)).catch(() => Response.json({ error: { code: 'not_running', message: 'Leftajar is not running' } }, { status: 503 }));
   }));
-  const context = await browser.newContext({ baseURL: `${origin}/leftajar?zone=${timeZone}`, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce', ...signedInAs('Alex') });
+  const context = await browser.newContext({ baseURL: `${origin}/leftajar?zone=${encodeURIComponent(timeZone)}`, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'en-GB', reducedMotion: 'reduce', ...signedInAs('Alex') });
   await prepare(context);
   const phone = await context.newPage();
   phone.setDefaultTimeout(15_000);

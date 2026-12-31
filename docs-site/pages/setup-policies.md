@@ -54,7 +54,7 @@ Open **Settings > User & browser settings**. Find each row with the search box a
 | Extensions page developer mode | Do not allow | `ExtensionDeveloperModeSettings` | `1` |
 | Developer tools | Never allow use of built-in developer tools | `DeveloperToolsAvailability` | `2` |
 | User management of installed CA certificates | Disallow users from managing certificates | `CACertificateManagementAllowed` | `2` |
-| URL blocking, **Blocked URLs** | Each on its own line, with no quotes or commas | `URLBlocklist` | `["file://*", "data://*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals", "chrome://net-export", "chrome-untrusted://terminal", "chrome-untrusted://crosh"]` |
+| URL blocking, **Blocked URLs** | Each on its own line, with no quotes or commas | `URLBlocklist` | `["file://*", "data://*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals", "chrome://net-export", "chrome-untrusted://terminal", "chrome-untrusted://crosh", "chrome-untrusted://file-manager/untrusted_resources/files_video_content.html"]` |
 
 ### So that there is only Chrome, and web apps
 
@@ -76,7 +76,7 @@ Leftajar can picture and limit what runs in Chrome. It cannot see any other app,
 - **Settings.** The child needs it for Wi-Fi.
 - **Print jobs.** It shows what is waiting to print.
 
-**Web apps** are websites that open in a window of their own. Leave **Web app installation by users** on **Allow**. Leftajar pictures and limits them as it does tabs. I tried that in Chromium on a Mac. **Unproven:** on a Chromebook.
+**Web apps** are websites that open in a window of their own. Leave **Web app installation by users** on **Allow**. Leftajar pictures and limits them as it does tabs. On a Chromebook I have seen one pictured. **Unproven** there: a limit on one.
 
 ### So that no call is pictured
 
@@ -102,6 +102,23 @@ Turning Gmail and Google Chat off in the table above removes only their apps. Th
 | Safe Browsing warnings | Do not allow user to bypass | `DisableSafeBrowsingProceedAnyway` | `true` |
 | Download restrictions | Block malicious downloads | `DownloadRestrictions` | `4` |
 | Notifications | Do not allow any site to show desktop notifications | `DefaultNotificationsSetting` | `2` |
+
+### Films
+
+These make Leftajar the player for every film, so that a film counts as fun and shuts at bedtime. Do them after Leftajar is on the laptop. `YOUR-ID` is your item’s ID, in small letters.
+
+| Setting | Choose | Policy | Value |
+|---|---|---|---|
+| Default handlers for file extensions | Leftajar, for each kind of film | `DefaultHandlersForFileExtensions` | `[{"policy_id": "YOUR-ID", "file_extensions": ["mp4", "m4v", "mkv", "webm", "mov", "avi", "mpg", "mpeg", "ts", "wmv", "flv"]}]` |
+| Network file shares, if your films are on one | The share’s address, as `\\server\folder`, and to add it by itself | `NetworkFileSharesPreconfiguredShares` | `[{"share_url": "\\\\server\\folder", "mode": "pre_mount"}]` |
+| An icon for films. This one is in **Apps & extensions**: add it by URL, force it, and pin it | `chrome-extension://YOUR-ID/film.html`, in a window of its own | `WebAppInstallForceList` | `[{"url": "chrome-extension://YOUR-ID/film.html", "default_launch_container": "window"}]` |
+
+- **The first time,** Chrome asks whether to open Leftajar. Tick the box to remember it, and it stops asking.
+- **The space bar in Files** plays a film too, uncounted. The last of the [blocked addresses](#so-that-leftajar-cannot-be-got-round) shuts that, and Gallery is off already. Pictures and PDFs still preview.
+- **A share is added when the child next signs in.** Give it to children read-only. They can open everything in it.
+- **A film plays from the share** and is not copied, so it needs the home Wi-Fi. [Before a trip](use-trip.html#films) has the way to keep one.
+- **The icon is a plain letter F.** Chrome does not take a better one from an extension. **Unproven:** adding it in the Admin console. I tried the policy on a test machine only.
+- **Films in 4K** may be too much for a small laptop when they need VLC’s engine.
 
 ### So that the laptop is locked, and a PIN opens it
 

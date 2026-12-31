@@ -30,9 +30,9 @@ On the plane, the child opens a page that is shut, or presses the Leftajar sign.
 
 A film kept in Leftajar uses fun time and shuts at bedtime, like a game, with no internet.
 
-1. On the child’s page, open **Films on this laptop**, at the foot of **My time**.
+1. On the child’s page, press **Watch a film**, on **My time**.
 2. Open the film, together with its `.srt` file if it has subtitles, and press **Keep this film in Leftajar**.
-3. **Delete the one in Files,** and empty the bin there. A film left in Files needs no code, is not counted, and cannot be closed.
+3. **Delete the one in Files,** and empty the bin there. Unless you have set up [Films](setup-policies.html#films), a film left in Files needs no code, is not counted, and cannot be closed.
 4. Try each film once at home, with the Wi-Fi off.
 
 @@shots films

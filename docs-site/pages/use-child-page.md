@@ -7,7 +7,7 @@ Pressing the Leftajar sign, at the top right of Chrome, opens the child’s own 
 
 ## My time
 
-How much fun is left, when it opens and shuts, and what used it. The child can ask here for more time or for a site, type a code, and open **Films on this laptop**.
+How much fun is left, when it opens and shuts, and what used it. The child can ask here for more time or for a site, type a code, and press **Watch a film**. A film carries on from where it was closed.
 
 @@shots mytime, ask
 
