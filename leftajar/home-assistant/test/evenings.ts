@@ -27,7 +27,7 @@ if (keep) mkdirSync(keep, { recursive: true });
 /** Made-up seconds in a real one while a child plays. Faster, and a minute's picture is not finished before the next is due. */
 const fast = 30;
 const [tuesday, wednesday] = ['2026-12-08', '2026-12-09'];
-const clock = new Clock(`${tuesday}T15:40:00Z`);
+const clock = new Clock(`${tuesday}T15:30:00Z`);
 const clockNow = (): string => new Date(clock.now()).toISOString().slice(11, 19);
 const name = 'leftajar-evenings-' + process.pid;
 const work = mkdtempSync(path(tmpdir(), 'leftajar-evenings-'));
@@ -166,7 +166,8 @@ try {
     await homework.locator('#t').click();
     await homework.keyboard.type('The Severn is the longest river in Bri');
     assert.match(await until('the strip', 15, () => strip(homework)), /^Homework \| Not using fun time \(20 min left\)/);
-    await playUntil('15:50');
+    // Well before four: on a slow computer the minutes take a while to get home, and the clock runs fast until they have.
+    await playUntil('15:35');
     await allHome();
     assert.equal(await used(), 0);
     assert.ok((await day(tuesday)).laptops[0]!.minutes.length >= 3, 'it is pictured');
