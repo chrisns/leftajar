@@ -96,9 +96,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: LeftajarEntry) -> bool:
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+        await inside.close()
         await asyncio.gather(*(program.stop() for program in programs.values()))
         await hass.async_add_executor_job(_tidy, household)
 
+    inside = Inside(family, token)
     tasks: list[asyncio.Task[None]] = []
     try:
         for program in programs.values():
@@ -112,7 +114,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: LeftajarEntry) -> bool:
     tasks += [entry.async_create_background_task(hass, program.keep_going(), f"leftajar {name}") for name, program in programs.items()]
     hass.data[DOMAIN] = programs
     entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, stop))
-    inside = Inside(hass, family, token)
     coordinator = LeftajarCoordinator(hass, entry, inside)
     entry.runtime_data = Running(inside, coordinator, stop)
     try:

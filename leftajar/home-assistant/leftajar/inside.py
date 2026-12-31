@@ -6,10 +6,7 @@ from typing import Any
 
 import aiohttp
 
-from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
-
 from .const import DOMAIN
 from .program import Program
 
@@ -27,8 +24,10 @@ class Refused(HomeAssistantError):
 
 
 class Inside:
-    def __init__(self, hass: HomeAssistant, program: Program, token: str) -> None:
-        self._session = async_get_clientsession(hass)
+    def __init__(self, program: Program, token: str) -> None:
+        # Not Home Assistant's shared one, nor the laptops': whoever keeps those busy must not keep a parent waiting.
+        self._session = aiohttp.ClientSession(connector=aiohttp.TCPConnector())
+        self.close = self._session.close
         self._program = program
         self._token = token
 

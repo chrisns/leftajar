@@ -1,6 +1,6 @@
 import { chmodSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { addedBodyLimits, ApiError, createFetchHandler, ErrorBody, isNewer, limits, statuses } from '@leftajar/contract';
+import { ApiError, bodyLimit, createFetchHandler, ErrorBody, isNewer, statuses } from '@leftajar/contract';
 import { createChanges, noticing } from './changes.ts';
 import { cleanUp } from './clean-up.ts';
 import { createControl } from './control/control.ts';
@@ -112,7 +112,7 @@ export async function openFamily(options: {
       return reply;
     }
     if (!pathname.startsWith('/api/')) return notFound();
-    const limit = bodyLimits[pathname] ?? 20_000;
+    const limit = bodyLimit(pathname.slice('/api/'.length));
     if (Number(request.headers.get('content-length') ?? 0) > limit) return tooBig();
     return api(cutOff(request, limit));
   }
@@ -137,8 +137,6 @@ export async function openFamily(options: {
 }
 
 /** Five hundred gaps are about 80 kB. Everything not listed is a few words. */
-const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000, ...addedBodyLimits };
-
 /** 'bad-request': it would be just as big next time. */
 const tooBig = (): Response => Response.json(ErrorBody.parse({ error: { code: 'bad-request', message: 'Too big' } }),
   { status: statuses['bad-request'], headers: { 'cache-control': 'private, no-store' } });

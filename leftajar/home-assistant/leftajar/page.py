@@ -31,7 +31,8 @@ class Made:
     """Written by scripts/build.ts from the contract, so the two cannot differ."""
 
     page: str
-    laptops: list[str]
+    # Each call, and the most bytes it may send.
+    laptops: dict[str, int]
     parents: list[str]
 
 

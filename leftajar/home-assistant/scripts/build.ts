@@ -2,7 +2,7 @@
 // What it writes, dist/leftajar, goes in Home Assistant's custom_components folder.
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { routes, type RouteName } from '@leftajar/contract';
+import { bodyLimit, routes, type RouteName } from '@leftajar/contract';
 import { build } from 'esbuild';
 import { icon } from '../../extension/scripts/icons.ts';
 import { buildScript } from '../../parent/scripts/build.ts';
@@ -30,5 +30,5 @@ const page = `leftajar-${createHash('sha256').update(script).digest('hex').slice
 writeFileSync(`${out}page/${page}`, script);
 // See Made in page.py. A laptop's calls get a web address of their own. A parent's are only for whoever is signed in to Home Assistant.
 const callsOf = (wanted: (caller: string) => boolean): string[] => (Object.keys(routes) as RouteName[]).filter((name) => wanted(routes[name].caller));
-writeFileSync(out + 'made.json', JSON.stringify({ page, laptops: callsOf((caller) => caller !== 'parent'), parents: callsOf((caller) => caller === 'parent') }, null, 2) + '\n');
+writeFileSync(out + 'made.json', JSON.stringify({ page, laptops: Object.fromEntries(callsOf((caller) => caller !== 'parent').map((name) => [name, bodyLimit(name)])), parents: callsOf((caller) => caller === 'parent') }, null, 2) + '\n');
 console.log('home-assistant/dist/leftajar is ready');

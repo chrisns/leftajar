@@ -6,7 +6,8 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { setDefaultCACertificates } from 'node:tls';
+import { setTimeout as pause } from 'node:timers/promises';
+import { connect, setDefaultCACertificates, type TLSSocket } from 'node:tls';
 import { createClient, limits, routes, RulesDraft, type Call, type MinuteUpload, type RouteName } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { chromium, type Locator, type Page } from 'playwright';
@@ -339,6 +340,27 @@ try {
   const plain = await post('/api/myRules', {}, { authorization: 'Bearer ' + token, 'x-forwarded-for': '192.0.2.7', 'x-forwarded-proto': 'http' });
   assert.equal(plain.status, 403);
   passed('it answers no laptop that came by plain http');
+
+  // Strangers who promise a body and never send it, more of them than there are connections to share. Some show a pass that is not one.
+  const { port } = new URL(origin);
+  const typed = (path: string, method = 'GET', headers: Record<string, string> = {}): Promise<string> => new Promise((resolve, reject) => {
+    const socket = connect({ host: 'localhost', port: Number(port), rejectUnauthorized: false }, () => {
+      socket.write([`${method} ${path} HTTP/1.1`, 'host: localhost', ...Object.entries(headers).map((h) => h.join(': ')), '', ''].join('\r\n'));
+    });
+    socket.once('data', (data) => { resolve(data.toString()); socket.destroy(); }).once('error', reject);
+  });
+  const slow = [...Array(300).keys()].map((n) => connect({ host: 'localhost', port: Number(port), rejectUnauthorized: false }, function (this: TLSSocket) {
+    this.write(`POST /api/${n % 3 ? 'pair' : 'sendMinute'} HTTP/1.1\r\nhost: localhost\r\ncontent-type: application/json\r\nauthorization: Bearer ${n}\r\ncontent-length: 1000\r\n\r\n{`);
+  }).on('error', () => undefined));
+  await pause(3000);
+  const from = Date.now();
+  await Promise.all([laptop('myRules', {}), parent('overview', {})]);
+  assert.ok(Date.now() - from < 3000, `an honest call took ${Date.now() - from} ms`);
+  for (const socket of slow) socket.destroy();
+  assert.match(await typed('/api/myRules', 'POST', { 'content-type': 'application/json', 'content-length': '20001' }), / 400 /);
+  for (const path of ['/api/picture/../control', '/api/picture/%2e%2e/control', '/api/picture/..%2fcontrol/small', '/api/picture/..\\..\\health/small', '/update/../health', '/update/trial/..%2f..%2fhealth', '/update/trial/other.txt'])
+    assert.match(await typed(path), /^HTTP\/1.1 40[045] (?![^]*"error")/, path); // Not one of the server's own refusals.
+  passed('strangers who hang on keep nobody waiting, and no address leads anywhere else on the server');
 
   // Another child, by the button on Leftajar's page in the settings. The same name, taken out and put back, is the same child.
   const childFlow = (body: object, of = ''): Promise<Step> => json<Step>(post('/api/config/config_entries/subentries/flow' + (of && '/' + of), body, bearer));
