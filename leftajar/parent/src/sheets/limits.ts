@@ -1,4 +1,4 @@
-import { ClockTime, dayType, LocalDate, mostFunMinutes, RulesDraft, type DayType } from '@leftajar/contract';
+import { ClockTime, dayType, mostFunMinutes, RulesDraft, type DayType } from '@leftajar/contract';
 import { html, type Html } from '../html.ts';
 import { newestRules, senderFor, waitingRules, type Host } from '../host.ts';
 import { problemWith } from '../judge.ts';
@@ -23,7 +23,6 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
   const draft = (): RulesDraft => edited(start(), kept.values());
   let showing: DayType = dayType(start().calendar, control().day);
   let from: 'today' | 'tomorrow' = 'tomorrow';
-  let holiday = { name: '', first: '', last: '' };
   /** Times half typed are not times yet. */
   const wrongTimes = new Map<string, string>();
 
@@ -42,14 +41,9 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
   function holidays(rules: RulesDraft): Html {
     const { calendar } = rules;
     const coming = calendar.daysOff.filter((d) => d.dates.to >= control().day).sort((a, b) => a.dates.from.localeCompare(b.dates.from));
-    const ready = LocalDate.safeParse(holiday.first).success;
     return html`<div class="ask-row"><h3>Days with no school</h3>
-      <p class="soft">${calendar.terms.length > 0 ? `Term dates are known until ${longDate(calendar.knownUntil)} ${calendar.knownUntil.slice(0, 4)}. After that, Monday to Friday count as school days.` : 'Monday to Friday are school days, except these.'}</p></div>
-      ${coming.length > 0 && html`<ul class="list">${coming.map((d) => html`<li data-key="${d.name + d.dates.from}"><span><b>${d.name}</b><small>${d.dates.from === d.dates.to ? longDate(d.dates.from) : `${longDate(d.dates.from)} to ${longDate(d.dates.to)}`}</small></span>
-        <button type="button" class="quiet" data-tap="drop" data-value="${d.name + '|' + d.dates.from}" aria-label="Remove ${d.name}">Remove</button></li>`)}</ul>`}
-      ${field('name', 'What is it?', holiday.name, { hint: 'Snow day, half term' })}
-      <div class="pair">${field('first', 'First day', holiday.first, { type: 'date' })}${field('last', 'Last day', holiday.last, { type: 'date' })}</div>
-      <button type="button" class="quiet wide" data-tap="add" ${!ready && 'disabled'}>Add these days</button>`;
+      <p class="soft">${coming.length === 0 && 'None is coming up, so Monday to Friday are school days. '}They come from the calendar chosen for ${host.child(childId).name} in Home Assistant, in Leftajar's settings, under Change child.${calendar.terms.length > 0 && ` Term dates are known until ${longDate(calendar.knownUntil)} ${calendar.knownUntil.slice(0, 4)}. After that, Monday to Friday count as school days.`}</p></div>
+      ${coming.length > 0 && html`<ul class="list">${coming.map((d) => html`<li data-key="${d.name + d.dates.from}"><span><b>${d.name}</b><small>${d.dates.from === d.dates.to ? longDate(d.dates.from) : `${longDate(d.dates.from)} to ${longDate(d.dates.to)}`}</small></span></li>`)}</ul>`}`;
   }
 
   return {
@@ -95,7 +89,6 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
       if (what === 'opens') { const type = which as DayType; setTime(name, value, (d, t) => { d.days[type].funOpens = t; }); }
       else if (what === 'closes') { const night = which as Night; setTime(name, value, (d, t) => { d.nights[night].funCloses = t; }); }
       else if (what === 'homework') { const night = which as Night; setTime(name, value, (d, t) => { d.nights[night].laptopCloses = t; }); }
-      else holiday = { ...holiday, [name]: value };
     },
     tap: (what, value) => {
       const rules = draft();
@@ -116,14 +109,6 @@ export function limitsSheet(host: Host, childId: string, kept: Map<string, Edit>
             d.nights[night].laptopCloses = value === 'open' ? null : laptopCloses ?? first;
           });
         } break;
-        case 'add': {
-          const { name, first } = holiday;
-          const last = holiday.last < first ? first : holiday.last;
-          kept.set('add-' + first, (d) => { d.calendar.daysOff.push({ name: name.trim() || 'No school', dates: { from: first, to: last } }); });
-          holiday = { name: '', first: '', last: '' };
-          break;
-        }
-        case 'drop': { const [name, first] = value.split('|'); kept.delete('add-' + first); kept.set('drop-' + value, (d) => { d.calendar.daysOff = d.calendar.daysOff.filter((o) => o.name !== name || o.dates.from !== first); }); break; }
         case 'undo': kept.clear(); wrongTimes.clear(); break;
       }
     },

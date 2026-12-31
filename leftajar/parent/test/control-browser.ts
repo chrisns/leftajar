@@ -393,15 +393,18 @@ await check('a save that lands late leaves the sheet opened since, and what was 
   await open(); // and nothing that went is still waiting to be saved
   assert.ok(await sheet(page).getByRole('button', { name: 'Nothing changed yet' }).isDisabled());
 });
-await check('a snow day', { tab: 'Limits' }, async (page, home) => {
+await check('days with no school are shown, and come from a calendar in Home Assistant', { tab: 'Limits', before: (h) => {
+  h.kids['juniper']!.rules[0]!.calendar.daysOff = [{ name: 'Over already', dates: { from: '2026-12-01', to: '2026-12-02' } }, { name: 'Snow day', dates: { from: '2027-01-11', to: '2027-01-11' } }];
+} }, async (page, home) => {
   await button(page, "Change Juniper's limits").click();
-  await sheet(page).getByLabel('What is it?').fill('Snow day');
-  await sheet(page).getByLabel('First day').fill('2027-01-11');
-  await button(page, 'Add these days').click();
   await sheet(page).getByText('Monday 11 January').waitFor();
+  await sheet(page).getByText(/calendar chosen for Juniper in Home Assistant/).waitFor();
+  assert.equal(await sheet(page).getByText('Over already').count(), 0);
+  assert.equal(await sheet(page).locator('input[type=date]').count(), 0);
   await sheet(page).getByText('Snow day', { exact: true }).scrollIntoViewIfNeeded();
   await shot(page, 'limits-holidays');
   await audit(page);
+  await button(page, 'More: Free minutes a day').click();
   await sheet(page).getByRole('button', { name: 'Save, from tomorrow' }).click();
   await gone(page);
   assert.deepEqual(home.kids['juniper']!.rules.at(-1)!.calendar.daysOff.at(-1), { name: 'Snow day', dates: { from: '2027-01-11', to: '2027-01-11' } });

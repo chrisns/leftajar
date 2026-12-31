@@ -140,7 +140,7 @@ try {
     await phone.keyboard.press('Enter');
     await phonePage.getByRole('button', { name: 'Join a laptop' }).waitFor();
     const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = exampleRules.juniper;
-    await alex('saveRules', { childId, basedOn: 0, from: 'today', draft: { ...draft,
+    await alex('saveRules', { childId, basedOn: 0, from: 'today', draft: { ...draft, calendar: { ...draft.calendar, daysOff: [] }, // Those come from a calendar, and none is chosen here.
       sites: [...draft.sites, { domain: 'cloudgame.now.gg', path: null, kind: 'just-play' }], trustMinutes: 5, unlistedAfter: 'uses-fun',
       days: { ...draft.days, school: { funMinutes: 20, funOpens: '16:00', laptopOpens: null } }, nights: { ...draft.nights, beforeSchool: { funCloses: '19:00', laptopCloses: '20:30' } } } });
     await phonePage.getByRole('button', { name: 'Join a laptop' }).click();

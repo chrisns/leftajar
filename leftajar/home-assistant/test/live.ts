@@ -138,6 +138,7 @@ try {
   passed('pictures arrive and come back the same, up to the biggest minute there can be');
 
   const draft = RulesDraft.parse(exampleRules.juniper);
+  draft.calendar = { terms: [], daysOff: [], knownUntil: '2026-01-01', chosen: [] }; // As a family starts: the days off come from a calendar.
   await parent('saveRules', { childId: child!.childId, basedOn: 0, from: 'today', draft });
   // The first is answered at once, whatever it asks for.
   await laptop('checkIn', { waitSeconds: 0, rulesVersion: 1, rulesRefused: null, done: [] });
@@ -375,6 +376,50 @@ try {
   await addChild('Hazel');
   assert.equal(await until('Hazel again', async () => (await children()).get('Hazel'), 30), hazel);
   passed('a child is added and taken out by a button, and put back is the same child');
+
+  // School holidays, from a calendar of Home Assistant's own that is chosen for one child.
+  const calendar = 'calendar.school_holidays';
+  const addCalendar = await flow({ handler: 'local_calendar' });
+  assert.equal((await flow({ calendar_name: 'School holidays', import: 'create_empty' }, addCalendar.flow_id)).type, 'create_entry');
+  await until('the calendar', async () => state(calendar), 30);
+  const dayOn = (days: number): string => new Date(Date.parse(localDate) + days * 86_400_000).toISOString().slice(0, 10);
+  const addEvent = async (summary: string, from: string, to: string, kind = 'date'): Promise<void> => {
+    const reply = await act(administrator, 'calendar.create_event', { entity_id: calendar, summary, [`start_${kind}`]: from, [`end_${kind}`]: to });
+    assert.ok(reply.ok, await reply.text());
+  };
+  await addEvent('Half term', dayOn(40), dayOn(45)); // The end is the day after, as calendars have it.
+  await addEvent('Dentist', dayOn(41) + ' 09:00:00', dayOn(41) + ' 10:00:00', 'date_time');
+  const daysOffOf = async (id: string): Promise<{ name: string; dates: { from: string; to: string } }[][]> =>
+    (await parent('control', {})).children.find((c) => c.childId === id)!.rules.map((r) => r.calendar.daysOff);
+  const juniperIs = subentries.find((s) => s.title === 'Juniper')!.subentry_id;
+  const choose = async (holidays: string[]): Promise<void> => {
+    const { flow_id } = await childFlow({ handler: [made.result!.entry_id, 'child'], subentry_id: juniperIs });
+    assert.equal((await childFlow({ name: 'Juniper', holidays, copy_messages: false, more: { updates: 'trial' } }, flow_id)).reason, 'reconfigure_successful');
+  };
+  await choose([calendar]);
+  const halfTerm = { name: 'Half term', dates: { from: dayOn(40), to: dayOn(44) } };
+  /** In the rules for today, and in those that wait for tomorrow. */
+  const areOff = (wanted: object[]) => async (): Promise<boolean> => (await daysOffOf(child!.childId).catch(() => [])).map((d) => JSON.stringify(d)).join() === [wanted, wanted].map((d) => JSON.stringify(d)).join();
+  await until('the holidays', areOff([halfTerm]), 60);
+  passed('school holidays come from the calendar chosen for a child, and an appointment is not one');
+  const snow = { name: 'Snow day', dates: { from: dayOn(1), to: dayOn(1) } };
+  await addEvent('Snow day', dayOn(1), dayOn(2));
+  await until('the snow day', areOff([snow, halfTerm]), 60);
+  assert.ok((await laptop('myRules', {})).rules.every((r) => r.calendar.daysOff.length === 2));
+  passed('a snow day put in the calendar reaches the laptop without waiting');
+  // A calendar that goes away takes no holiday with it.
+  const { config_entry_id } = (await command<{ entity_id: string; config_entry_id: string }[]>(administrator, { type: 'config/entity_registry/list' })).find((e) => e.entity_id === calendar)!;
+  await command(administrator, { type: 'config_entries/disable', entry_id: config_entry_id, disabled_by: 'user' });
+  const repairs = async (): Promise<string[]> => (await command<{ issues: { domain: string; issue_id: string }[] }>(administrator, { type: 'repairs/list_issues' })).issues.filter((i) => i.domain === 'leftajar').map((i) => i.issue_id);
+  await pause(3000);
+  assert.ok(await areOff([snow, halfTerm])());
+  await command(administrator, { type: 'config_entries/disable', entry_id: config_entry_id, disabled_by: null });
+  await until('the calendar again', async () => !['unavailable', undefined].includes((await state(calendar))?.state), 30);
+  await until('nothing to repair', async () => !(await repairs()).includes('no_calendar'), 30);
+  assert.ok(await areOff([snow, halfTerm])());
+  await choose([]);
+  await until('no holidays', areOff([]), 60);
+  passed('they stay when the calendar cannot be read, and go when none is chosen');
 
   assert.match(JSON.stringify(await options({ handler: made.result!.entry_id })), /"suggested_value":"Childline"/);
   const told2 = JSON.stringify(await json(fetch(`${origin}/api/diagnostics/config_entry/${made.result!.entry_id}`, { headers: bearer })));

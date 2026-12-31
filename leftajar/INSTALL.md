@@ -459,7 +459,7 @@ Google can shut an account by itself, and Leftajar cannot stop it. These make th
 2. For school days, weekends and holidays, choose how much fun, and when it opens. Then choose when fun shuts, before a school day and on any other night.
 3. Leave **Homework at night** on **Never shuts**, unless you want the laptop to stop for bed. Help sites open whatever you choose.
 4. Choose what a site on no list is: **Free minutes first**, **Is fun**, or **Ask first**. It starts as free minutes first: 45 a day, all such sites together, and after that they use fun time. You can change the minutes, or let them stay free, under **Sites on no list**. If a laptop of the child's is too old to know this choice, nothing is saved and the page names the laptop. Let it update first, or cut it off if it is gone.
-5. Add days with no school. Until you do, Monday to Friday are school days.
+5. Choose where school holidays come from. In Home Assistant: **Settings, Devices & services, Leftajar**, then **Change child**, then **Calendars with their school holidays**. Every all-day event in those calendars is a day with no school, so choose ones that hold nothing else. Anything with a time is left out. For a snow day, add an all-day event to the calendar. With no calendar chosen, Monday to Friday are school days.
 6. Press **Save**. Limits start tomorrow unless you choose **Today**.
 7. Press **See and change the list**, and add the games your child plays. **A game on the list closes when time is up. One that is not is only covered,** and may still be playable underneath.
 8. **For an online lesson, add two sites as Homework: the lesson's own, and the one its call runs on.** They are often different. With only one on the list, a lesson with both side by side uses up fun time.

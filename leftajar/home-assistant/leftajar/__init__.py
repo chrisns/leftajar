@@ -30,6 +30,7 @@ from .const import CHILD, CONF_ADDRESS, CONF_CHILD_ID, CONF_COPY_MESSAGES, CONF_
 from .coordinator import LeftajarCoordinator, LeftajarEntry, Running
 from .doors import open_doors
 from .folder import problem_with
+from .holidays import Holidays
 from .inside import Inside
 from .keeping import keep, kept
 from .logins import show_page_to, still_here
@@ -123,6 +124,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LeftajarEntry) -> bool:
         await stop()
         raise
     tasks.append(entry.async_create_background_task(hass, coordinator.listen(), "leftajar news"))
+    Holidays(hass, entry).follow()
     entry.async_on_unload(entry.add_update_listener(_changed))
 
     @callback
