@@ -366,6 +366,73 @@ await check('change limits, keep them through a closed sheet and another parent\
   const saved = home.kids['juniper']!.rules.at(-1)!;
   assert.deepEqual([saved.version, saved.startsOn, saved.days.school.funMinutes, saved.days.school.funOpens, saved.nights.beforeSchool.funCloses, saved.trustMinutes], [3, '2026-12-23', 75, '16:00', '18:45', 45]);
 });
+await check('one set of limits for everyone: said once, changed once, saved for each', { tab: 'Limits', before: (h) => {
+  const { sites, calendar, childId, ...same } = structuredClone(h.kids['juniper']!.rules[0]!);
+  Object.assign(h.kids['rowan']!.rules[0]!, same);
+  h.kids['rowan']!.rules[0]!.sites.pop(); // their own, and no reason to call the limits different
+} }, async (page, home) => {
+  const limits = page.getByRole('region', { name: 'Limits and sites' });
+  assert.equal(await limits.getByText('The same limits as everyone.').count(), 2);
+  await shot(page, 'limits-everyone-tab', true);
+  await audit(page);
+  await button(page, "Change everyone's limits").click();
+  await sheet(page).getByRole('heading', { name: "Everyone's limits" }).waitFor();
+  assert.equal(await sheet(page).getByText(/something different/).count(), 0);
+  await sheet(page).getByRole('button', { name: 'School days' }).click();
+  await button(page, 'More: On school days, fun for').click();
+  await shot(page, 'limits-everyone');
+  await audit(page);
+  await sheet(page).getByRole('button', { name: 'Save for everyone, from tomorrow' }).click();
+  await gone(page);
+  const [juniper, rowan] = [home.kids['juniper']!.rules.at(-1)!, home.kids['rowan']!.rules.at(-1)!];
+  assert.deepEqual([juniper.days.school.funMinutes, rowan.days.school.funMinutes, juniper.sites.length - rowan.sites.length, said(home, 'saveRules').length], [75, 75, 1, 2]);
+  assert.equal(await limits.getByText('The same limits as everyone.').count(), 2);
+});
+await check('one child has something different: it is said, it stays, and it can be made the same', { tab: 'Limits' }, async (page, home) => {
+  const newest = (childId: string) => home.kids[childId]!.rules.at(-1)!;
+  await page.getByText('Their limits are not all the same.').waitFor();
+  await button(page, "Change everyone's limits").click();
+  await sheet(page).getByText(/These are Juniper's\. Rowan has something different for: fun on school days, fun at weekends, fun in the holidays, free minutes, sites on no list\./).waitFor();
+  await shot(page, 'limits-apart');
+  await audit(page);
+  await sheet(page).getByLabel('Before a school day').fill('18:45');
+  await sheet(page).getByRole('button', { name: 'Save for everyone, from tomorrow' }).click();
+  await gone(page);
+  assert.deepEqual(['juniper', 'rowan'].map((c) => [newest(c).nights.beforeSchool.funCloses, newest(c).days.school.funMinutes]), [['18:45', 60], ['18:45', 30]]);
+  await button(page, "Change everyone's limits").click();
+  await button(page, "Give everyone Juniper's").click();
+  await button(page, 'More: Free minutes a day').click();
+  await sheet(page).getByRole('button', { name: 'Save for everyone, from tomorrow' }).click();
+  await gone(page);
+  assert.deepEqual([newest('rowan').days.school.funMinutes, newest('rowan').unlisted, newest('rowan').trustMinutes, newest('juniper').trustMinutes, newest('rowan').childId], [60, 'either', 35, 35, 'rowan']);
+  await page.getByText('Their limits are not all the same today. What was saved last is the same for everyone.').waitFor();
+});
+await check('nobody has limits: the first ones are for everyone, from either child, and one child can be chosen', { before: (h) => { for (const kid of Object.values(h.kids)) kid.rules = []; } }, async (page, home) => {
+  await button(page, 'Set limits').last().click();
+  await sheet(page).getByText(/Nobody has limits yet/).waitFor();
+  await button(page, 'More: Free minutes a day').click();
+  await sheet(page).getByRole('button', { name: 'Rowan', exact: true }).click();
+  await sheet(page).getByRole('heading', { name: "Rowan's limits" }).waitFor();
+  await sheet(page).getByText('50 min', { exact: true }).waitFor(); // what was changed came along
+  await sheet(page).getByRole('button', { name: 'Everyone', exact: true }).click();
+  await sheet(page).getByText('50 min', { exact: true }).waitFor();
+  await shot(page, 'first-limits-everyone');
+  await audit(page);
+  await sheet(page).getByRole('button', { name: 'Save for everyone, from tomorrow' }).click();
+  await gone(page);
+  assert.deepEqual(['juniper', 'rowan'].map((c) => home.kids[c]!.rules.map((r) => [r.version, r.childId, r.trustMinutes])), [[[1, 'juniper', 50]], [[1, 'rowan', 50]]]);
+});
+await check("a child with no limits gets the other's, and a save that stops half way goes on where it was", { tab: 'Limits', expect: /409/, before: (h) => { h.kids['rowan']!.rules = []; } }, async (page, home) => {
+  await button(page, "Change everyone's limits").click();
+  await sheet(page).getByText(/Rowan has no limits yet\. Saving gives that child Juniper's, with the same list of sites\./).waitFor();
+  await button(page, 'More: Free minutes a day').click();
+  home.kids['rowan']!.rules = [{ ...structuredClone(home.kids['juniper']!.rules[0]!), childId: 'rowan', savedBy: 'Sam', trustMinutes: 0 }];
+  await sheet(page).getByRole('button', { name: 'Save for everyone, from tomorrow' }).click();
+  await sheet(page).getByText(/on top of theirs\. Juniper: saved already\. Look, then save again\./).waitFor();
+  await sheet(page).getByRole('button', { name: 'Save for everyone, from tomorrow' }).click();
+  await gone(page);
+  assert.deepEqual(['juniper', 'rowan'].map((c) => [home.kids[c]!.rules.at(-1)!.version, home.kids[c]!.rules.at(-1)!.trustMinutes]), [[2, 35], [2, 35]]);
+});
 await check('a save that lands late leaves the sheet opened since, and what was changed in it', { tab: 'Limits' }, async (page, home) => {
   let release = (): void => undefined;
   const held = new Promise<void>((done) => { release = done; });
@@ -972,6 +1039,20 @@ await check('calls limited, and times that will not do are said', { tab: 'Limits
   assert.deepEqual(home.overview.children[0]!.callRules, { allowed: ['meet', 'teams', 'other'], weekdays: { from: '16:00', to: '18:30' }, weekend: 'any' });
   await form.getByRole('button', { name: 'Done' }).click();
   await page.getByText('Monday to Friday: 16:00 to 18:30.').waitFor();
+});
+await check('calls for everyone: said when they differ, and saved for each', { tab: 'Limits', before: (h) => {
+  Object.assign(h.overview.children[0]!, { callRules: null });
+  Object.assign(h.overview.children[1]!, { callRules: { allowed: ['meet'], weekdays: 'any', weekend: 'none' } });
+} }, async (page, home) => {
+  await button(page, 'Set calls for everyone').click();
+  const form = page.locator('dialog.care');
+  await form.getByText("These are Juniper's. Saving gives them to everyone.").waitFor();
+  await form.getByLabel('Zoom').uncheck();
+  await shot(page, 'calls-everyone');
+  await audit(page);
+  await form.getByRole('button', { name: 'Save for everyone' }).click();
+  await form.getByRole('heading', { name: 'Saved' }).waitFor();
+  for (const child of home.overview.children) assert.deepEqual(child.callRules, { allowed: ['meet', 'teams', 'other'], weekdays: 'any', weekend: 'any' });
 });
 await browser.close();
 console.log(failures === 0 ? 'Every job done.' : failures + ' failed.');

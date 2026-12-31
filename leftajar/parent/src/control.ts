@@ -3,13 +3,13 @@ import { askOf, drawAnswered, drawAsks, drawNotKept, drawOrders, drawRules, draw
 import type { Strip } from './day.ts';
 import { endOfDay, funNow, heldBy, ofKind, withMore } from './fun.ts';
 import { html, type Html } from './html.ts';
-import type { Host, ShownChild } from './host.ts';
-import type { Edit } from './saving.ts';
+import { newestRules, waitingRules, type Host, type ShownChild } from './host.ts';
+import { sameLimits } from './saving.ts';
 import { createSender, newId, type Sender, type Step } from './sender.ts';
 import { createSheets } from './sheet.ts';
 import { codesSheet, codesWords } from './sheets/codes.ts';
 import { giveSheet } from './sheets/give.ts';
-import { limitsSheet } from './sheets/limits.ts';
+import { everyone, limitsSheet, type KeptEdits } from './sheets/limits.ts';
 import { searchSheet } from './sheets/search.ts';
 import { openSiteSheet, sayNoSheet } from './sheets/open-site.ts';
 import { sessionSheet } from './sheets/session.ts';
@@ -44,7 +44,7 @@ export function createControl(options: ControlOptions) {
   /** Whose last rows are open. */
   const restOf = new Set<string>();
   const senders = new Map<string, Sender>();
-  const edits = new Map<string, Map<string, Edit>>();
+  const edits: KeptEdits = new Map();
   const at = (): string => iso(options.now());
   const senderOf = (id: string): Sender => {
     let sender = senders.get(id);
@@ -174,6 +174,23 @@ export function createControl(options: ControlOptions) {
       await settle(id, look && !waits, askId);
     });
   }
+  /** Has every child the same limits, in force and waiting? Then they are said once. Also the same words, as one school may be shut today and another not. */
+  const alike = (): boolean => {
+    const [first, ...others] = children.map(({ control }) => ({ says: drawRules(control).text }));
+    return others.every((o) => o.says === first!.says) && newestAlike();
+  };
+  /** Of what was saved last, which may only start tomorrow. */
+  const newestAlike = (): boolean => {
+    const [first, ...others] = children.map((c) => newestRules(c.control));
+    return others.every((o) => (o && first ? sameLimits(o, first) : o === first));
+  };
+  function drawEveryone(): Html {
+    const some = children.some((c) => newestRules(c.control) !== null);
+    return html`<div data-key="everyone"><h3>Everyone</h3>${alike() ? drawRules(children[0]!.control) : html`<p>${newestAlike() && children.some((c) => waitingRules(c.control) !== null) ? 'Their limits are not all the same today. What was saved last is the same for everyone.' : newestAlike() ? 'They have the same limits, but not the same days off school.' : 'Their limits are not all the same.'}</p>`}
+      <p>Set limits once here, and each child gets them. Each has their own minutes to use.</p>
+      <button class="quiet" data-do="limits" data-owner="${everyone}">${some ? "Change everyone's limits" : "Set everyone's limits"}</button>
+      ${options.overview().children.every((c) => c.callRules !== undefined) && html`<button class="quiet" data-do="call-rules" data-owner="${everyone}">Set calls for everyone</button>`}</div>`;
+  }
   /** A question about time this page is showing. Minutes given now are its answer, or the other parent's yes would add a second lot. */
   const timeAsked = (childId: string): string | undefined => host.child(childId).control.asks.findLast((a) => a.answer === null && a.ask.kind === 'time')?.ask.id;
 
@@ -238,7 +255,8 @@ export function createControl(options: ControlOptions) {
     },
     rules: (): Html | false => state !== 'asking' && html`${state === 'lost' && html`<p class="alarm" role="alert" data-key="unread">The limits could not be read just now.${children.length > 0 && ' These may be old.'} <button data-do="again">Try again</button></p>`}
       ${children.length > 0 && html`<section class="rules" aria-label="Limits and sites">
-      ${children.map(({ childId, name, control, laptops }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawNotKept({ childId, name, control, laptops })}${drawRules(control)}
+      ${children.length > 1 && drawEveryone()}
+      ${children.map(({ childId, name, control, laptops }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawNotKept({ childId, name, control, laptops })}${children.length > 1 && alike() ? html`<p>The same limits as everyone.</p>` : drawRules(control)}
         <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button>
         ${control.laptops.flatMap((l) => (l.codes && l.canObey && control.rules.length > 0 ? [html`<div data-key="codes-${l.deviceId}"><p>Codes for a plane on ${nameOf({ childId, name, control, laptops }, l.deviceId)}: ${codesWords(l.codes)}</p>
           ${(l.codes.setting || l.codes.canUse !== false) && html`<button class="quiet" data-do="codes" data-owner="${childId}" data-laptop="${l.deviceId}">${l.codes.setting ? 'See or change the codes' : 'Set up codes'}</button>`}</div>`] : []))}
@@ -287,7 +305,8 @@ export function createControl(options: ControlOptions) {
         case 'yes-but': if (asked) sheets.open(asked.ask.kind === 'time' ? giveSheet(host, asked.child.childId, { minutes: asked.ask.minutes, askId }) : openSiteSheet(host, asked.child.childId, asked.ask)); return true;
         case 'no': if (asked) sheets.open(sayNoSheet(host, asked.child.childId, asked.ask)); return true;
         case 'ask-again': void senderOf(askId).again().then(() => settle(askId)); return true;
-        case 'limits': { const mine = edits.get(owner) ?? new Map<string, Edit>(); edits.set(owner, mine); sheets.open(limitsSheet(host, owner, mine)); return true; }
+        // The first limits of all are for everyone, whichever child's button it was. The sheet says so, and lets a parent choose one child.
+        case 'limits': sheets.open(limitsSheet(host, children.length > 1 && children.every((c) => newestRules(c.control) === null) ? everyone : owner, edits)); return true;
         case 'codes': sheets.open(codesSheet(host, owner, laptop)); return true;
         case 'sites': sheets.open(sitesSheet(host)); return true;
         case 'search': sheets.open(searchSheet(host, owner)); return true;

@@ -215,7 +215,7 @@ test('words: no dashes, no locks, and too old is never waiting', () => {
 test('homework that shuts before fun is refused on the limits sheet, and the first time it offers never is', () => {
   const control = pretendHousehold().control('juniper');
   control.rules[0]!.nights.other = { funCloses: '21:15', laptopCloses: null };
-  const sheet = limitsSheet({ child: () => ({ name: 'Juniper', control }), timeZone: () => 'Europe/London' } as unknown as Host, 'juniper', new Map());
+  const sheet = limitsSheet({ child: () => ({ name: 'Juniper', control }), children: () => [], timeZone: () => 'Europe/London' } as unknown as Host, 'juniper', new Map());
   sheet.tap!('homework', 'shut');
   expect([JSON.stringify(sheet.foot!()), sheet.main!()?.off]).toEqual([expect.stringContaining('Homework until 21:15.'), false]);
   sheet.typed!('homework-other', '08:00');
