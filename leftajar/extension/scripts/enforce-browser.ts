@@ -51,7 +51,7 @@ const small = '<style>html{font-size:62.5%}</style>';
 const tone = (to: string): string => `{const a=new AudioContext(),o=a.createOscillator();o.start();${to}}`;
 const player = '<video id=m loop></video><script>' + tone('const d=a.createMediaStreamDestination();o.connect(d);const c=document.createElement("canvas"),g=c.getContext("2d");let n=0;setInterval(()=>{g.fillStyle="hsl("+(n++%360)+" 70% 45%)";g.fillRect(0,0,300,150)},200);m.srcObject=new MediaStream([...d.stream.getTracks(),...c.captureStream(5).getTracks()]);m.play();') + '</script>';
 const sounds: Record<string, string> = { 'radio.example': player, 'beeps.example': '<script>' + tone('o.connect(a.destination);') + '</script>', 'embeds.example': '<iframe allow="autoplay *" src="https://radio.example/"></iframe>' };
-const sites = await openSites(work, (host, where) => (host.startsWith('cloudgame.') ? cloudgamePage + (where === '/left' ? player : '') : small + (host.endsWith('youtube.com') ? plain : essay + (sounds[host] ?? (where.includes('/music/') ? player : '')))));
+const sites = await openSites(work, (host, where) => (host.startsWith('cloudgame.') ? cloudgamePage + (where === '/left' ? player : '') : small + (/^(.+\.)?youtube\.com$/.test(host) ? plain : essay + (sounds[host] ?? (where.includes('/music/') ? player : '')))));
 
 // ---- Home ----
 const timeZone = noonZone(Date.now());
@@ -486,7 +486,8 @@ const parts: Record<typeof names[number], () => Promise<void>> = {
     const page = await fresh(60);
     type Heard = { audible: string[]; muted: string[] };
     const heard = async (): Promise<Heard> => (await worker()).evaluate(async () => {
-      const tabs = await chrome.tabs.query({});
+      // Not the page of ours that the game is sent to. It has no player, but Chrome leaves the sound sign, or our mute, on its tab for a moment.
+      const tabs = (await chrome.tabs.query({})).filter((t) => !t.url!.startsWith(chrome.runtime.getURL('')));
       const at = (which: chrome.tabs.Tab[]): string[] => which.map((t) => new URL(t.url!).host + (t.url!.includes('/left') ? '/left' : '')).toSorted();
       // Chrome says audible of a muted tab as well.
       return { audible: at(tabs.filter((t) => t.audible && !t.mutedInfo?.muted)), muted: at(tabs.filter((t) => t.mutedInfo?.muted)) };
