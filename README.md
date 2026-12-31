@@ -19,8 +19,6 @@ It is written for one household. Each family must publish its own private copy o
 | [`leftajar/`](leftajar/README.md) | All of the code: the extension, the server, Home Assistant's part, the release tool and the tests |
 | [`docs-site/`](docs-site/README.md) | The guide, which is the documentation site |
 | [`docs/`](docs/README.md) | My working notes. A record, not a guide |
-| [`leftajar-next/`](leftajar-next/README.md) | **Unfinished, and unsafe to run.** It lacks protections that `leftajar/` has. Do not use it with a real child or put it on the internet |
-| [`prototypes/`](prototypes/README.md) | Early experiments |
 | `tools/` | A ChromeOS virtual machine for testing |
 
 ## Run the tests
