@@ -16,7 +16,7 @@ It is a custom integration, not an add-on, so it works in every kind of Home Ass
 | Call switches | Which calls are allowed |
 | Actions | `leftajar.give_time`, `leftajar.stop_fun`, `leftajar.fun_until`, for automations |
 | **Leftajar**, in the list down the side | The parents' page: every picture by day, limits and sites, questions, laptops. In the app too. Only for the parents you chose |
-| **Newest picture** | An image of each laptop's screen, a minute or so old. **Every login can see it** |
+| **Newest picture** | An image of each laptop's screen, a minute or so old. Off until you turn it on, and then **every login can see it** |
 | Media | Every picture, by child, day and hour. For parents only |
 
 Only the parents' page has: the first limits, sites, answers to questions, **Keep this**, **Lock this away**, call hours and joining a laptop. It has no login of its own: it is Home Assistant's, so the record says which parent did what.

@@ -30,7 +30,7 @@ To use the same laptop again, do not wipe it. Wait for the **!** on the sign, th
 
 ## If a parent’s password may be known, or their phone is lost
 
-1. **Change that parent’s Home Assistant password,** and sign out its other devices.
+1. **On another device, open that parent’s Home Assistant profile, then Security.** Change the password. Under **Refresh tokens** choose **Delete all tokens**, which signs out everything but the device in your hand. Then delete each **long-lived access token**. If they cannot get in, an administrator can give them a new password, or turn the login off, in **Settings > People**. Turned off, it opens nothing.
 2. Wait ten minutes, so that any joining code already made has run out.
 3. Under **Laptops**, cut off any that you cannot point to. If in doubt, cut them all off and join your own again. Pictures waiting on your own laptops are kept.
 4. Read the record of who did what: [Jobs with no button](setup-home-assistant.html#jobs-with-no-button).
