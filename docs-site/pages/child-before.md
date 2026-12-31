@@ -45,4 +45,4 @@ Calls on Meet, Teams, Zoom and the other services Leftajar knows are never pictu
 
 - Ask the school before you stop Meet or Teams. Lessons may use them, and so may a counsellor.
 - Show the child the button **Something on a call upset me**, at the top of their pictures. It asks nothing, and tells every parent the time and no more. Agree now what you will do when it is pressed: go to them, listen, and do not ask to be shown anything.
-- **It can miss a call:** in an Android app, on a service it does not know, or inside another page.
+- **It can miss a call:** on a service it does not know, or inside another page, such as Gmail. That is why the guide [shuts Meet, Gmail and Google Chat](setup-policies.html#so-that-no-call-is-pictured) for now.

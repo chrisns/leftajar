@@ -6,7 +6,7 @@ Leftajar takes a picture of a child's Chromebook screen once a minute and shows 
 
 ## Where it stands
 
-It works on one real Chromebook, with a real Google account and a pretend child. No real child has used it yet. [What has been tested, and what has not](https://chrisns.github.io/leftajar/status.html).
+It works on one real Chromebook, with a real Google account and a pretend child. [What has been tested, and what has not](https://chrisns.github.io/leftajar/status.html).
 
 You need a Chromebook that no school or company manages, Google Workspace or Cloud Identity with a domain of your own, and Home Assistant at home on an https address. [How to set it up](https://chrisns.github.io/leftajar/setup-plan.html).
 

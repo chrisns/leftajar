@@ -53,10 +53,42 @@ Open **Settings > User & browser settings**. Find each row with the search box a
 | Managed account as secondary account | Block addition of a managed account as secondary account (in-session) | Not shown on the laptop | |
 | Extensions page developer mode | Do not allow | `ExtensionDeveloperModeSettings` | `1` |
 | Developer tools | Never allow use of built-in developer tools | `DeveloperToolsAvailability` | `2` |
-| Linux virtual machines | Block | `CrostiniAllowed` | `false` |
-| Disabled system features | Crosh | `SystemFeaturesDisableList` | `["crosh"]` |
 | User management of installed CA certificates | Disallow users from managing certificates | `CACertificateManagementAllowed` | `2` |
-| URL blocking, **Blocked URLs** | Each on its own line, with no quotes or commas | `URLBlocklist` | `["file://*", "data://*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals", "chrome://net-export"]` |
+| URL blocking, **Blocked URLs** | Each on its own line, with no quotes or commas | `URLBlocklist` | `["file://*", "data://*", "javascript://*", "view-source:*", "chrome://set-time", "chrome://flags", "chrome://kill", "chrome://inspect", "chrome://chrome-urls", "chrome://serviceworker-internals", "chrome://net-export", "chrome-untrusted://terminal", "chrome-untrusted://crosh"]` |
+
+### So that there is only Chrome, and web apps
+
+Leftajar can picture and limit what runs in Chrome. It cannot see any other app, so turn the others off.
+
+**Set every row here, even if it looks right already.** Google’s defaults can differ on a laptop that is not enrolled, and yours is not. There, Google allows Linux until you block it.
+
+| Setting | Choose | Policy | Value |
+|---|---|---|---|
+| Disabled system features | Camera, Scanning, Canvas, Crosh, Explore, Gallery, Terminal, Recorder, Key shortcuts, Gmail, Google Chat, Calculator and Text editor | `SystemFeaturesDisableList` | `["camera", "scanning", "canvas", "crosh", "explore", "gallery", "terminal", "recorder", "key_shortcuts", "gmail", "google_chat", "calculator", "text_editor"]`, in any order |
+| Linux virtual machines | Block usage for virtual machines needed to support Linux apps for users | `CrostiniAllowed` | `false` |
+| Command line access | Disable VM command line access | `VmManagementCliAllowed` | `false` |
+| SSH in terminal system app | Disable SSH in terminal system app | `SystemTerminalSshAllowed` | `false` |
+| Android apps on unaffiliated devices. This one is in **Apps & extensions > User app settings** | Do not allow users on unaffiliated devices to use Android apps | `UnaffiliatedDeviceArcAllowed` | `false` |
+
+**These stay on, and are never pictured or limited:**
+
+- **Files.** Google has no switch for it.
+- **Settings.** The child needs it for Wi-Fi.
+- **Print jobs.** It shows what is waiting to print.
+
+**Web apps** are websites that open in a window of their own. Leave **Web app installation by users** on **Allow**. Leftajar pictures and limits them as it does tabs. I tried that in Chromium on a Mac. **Unproven:** on a Chromebook.
+
+### So that no call is pictured
+
+A call can start inside Gmail or Google Chat, where Leftajar may not notice it, and then it could be pictured. For now, add these to **Blocked URLs** too, each on its own line:
+
+```
+meet.google.com
+mail.google.com
+chat.google.com
+```
+
+Turning Gmail and Google Chat off in the table above removes only their apps. This shuts the websites. Ask the school first if lessons use Meet. While Google blocks it, allowing Meet in Leftajar does not open it.
 
 ### So that the web is safer
 
@@ -89,7 +121,6 @@ Leave these alone:
 - **Google online login frequency** and **Google online unlock frequency**. A number of days there locks a child out on a trip with no internet.
 - **Browser history** and **Clear browser history**, so that a child can delete a visit.
 - **Block sensitive internal Chrome URLs**. It would hide `chrome://policy`, which you need.
-- **Android apps**. They are off for a managed account until you turn them on, and Leftajar cannot picture, limit or close them.
 
 ## Help sites must always open
 
