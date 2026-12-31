@@ -1,7 +1,7 @@
 ---
 nav: Tested, and not
 title: Tested, and *not*
-lede: It has run on one real Chromebook, with a pretend child. No real child has used it yet.
+lede: What I have seen working on a real Chromebook with a pretend child, and what nobody has tried yet.
 ---
 ## Seen working on a real Chromebook
 
@@ -33,6 +33,8 @@ Nobody has seen these on a real Chromebook:
 - **Days of ordinary use:** a night asleep, low memory, a full disk, and what it costs in battery. My sums say 1% to 3% more.
 - **Losing power** soon after an update.
 - **A real call,** with somebody in it.
+- **Web apps.** They were pictured and limited like tabs in Chromium on a Mac.
+- **The longer list of apps to turn off:** whether each one is gone, and stays gone.
 - **Messages** in a real Google document.
 - **Codes from the real 1Password,** and an actual plane.
 - **The PIN after a restart,** and whether weak ones are refused.

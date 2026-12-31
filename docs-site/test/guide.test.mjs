@@ -20,18 +20,21 @@ const list = (policy) => JSON.parse(policies.get(policy) ?? '[]');
 test('the ways round Leftajar that need no skill are shut, and so is what Google leaves open outside schools', () => {
   const wanted = {
     IncognitoModeAvailability: '1', TaskManagerEndProcessEnabled: 'false', ExtensionInstallBlocklist: '["*"]', DeveloperToolsAvailability: '2',
-    SystemFeaturesDisableList: '["crosh"]', QuickUnlockModeAllowlist: '["PIN"]', SafeSitesFilterBehavior: '1', ForceGoogleSafeSearch: 'true',
+    CrostiniAllowed: 'false', VmManagementCliAllowed: 'false', SystemTerminalSshAllowed: 'false', UnaffiliatedDeviceArcAllowed: 'false', QuickUnlockModeAllowlist: '["PIN"]', SafeSitesFilterBehavior: '1', ForceGoogleSafeSearch: 'true',
     ForceYouTubeRestrict: '2', GenAiDefaultSettings: '2', DefaultNotificationsSetting: '2', SafeBrowsingProtectionLevel: '1',
     DisableSafeBrowsingProceedAnyway: 'true', DownloadRestrictions: '4',
   };
   for (const [policy, value] of Object.entries(wanted)) assert.equal(policies.get(policy), value, policy);
+  for (const app of ['crosh', 'terminal', 'camera', 'gallery', 'canvas', 'gmail', 'google_chat']) assert.ok(list('SystemFeaturesDisableList').includes(app), app);
+  // Settings is how a child joins Wi-Fi.
+  assert.ok(!list('SystemFeaturesDisableList').includes('os_settings'));
   for (const address of ['javascript://*', 'file://*', 'data://*', 'chrome://set-time']) assert.ok(list('URLBlocklist').includes(address), address);
 });
 
 test('no page the parent is told to open is blocked, and nothing on the web is', () => {
   const blocked = list('URLBlocklist');
   assert.ok(blocked.length > 0);
-  for (const entry of blocked) assert.match(entry, /^(javascript:\/\/\*|file:\/\/\*|data:\/\/\*|view-source:\*|chrome:\/\/[a-z-]+)$/);
+  for (const entry of blocked) assert.match(entry, /^(javascript:\/\/\*|file:\/\/\*|data:\/\/\*|view-source:\*|chrome(-untrusted)?:\/\/[a-z-]+)$/);
   for (const open of ['chrome://policy', 'chrome://extensions']) assert.ok(!blocked.includes(open), open);
 });
 

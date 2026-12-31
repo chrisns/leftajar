@@ -24,7 +24,7 @@ Every page of these help sites is left out:
 ## What a picture cannot tell you
 
 - **Who was sitting there.** It shows what was on the screen in one child’s account.
-- **Everything.** One picture a minute misses a lot: sound, a video floating in a small box, the half of a split window that was not clicked last, and Android apps. At most eight windows are pictured in a minute, and with more they take turns.
+- **Everything.** One picture a minute misses a lot: sound, a video floating in a small box, the half of a split window that was not clicked last, and anything outside Chrome, such as Files and Settings. At most eight windows are pictured in a minute, and with more they take turns.
 - **A page that does not want to be seen.** A page can keep itself out of the pictures, and a fake sign-in page always will.
 - **What a page really is.** The bold words over a picture are what the page calls itself. Open the picture to see its address.
 
