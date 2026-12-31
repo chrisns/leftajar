@@ -12,7 +12,7 @@ Do this in **Devices > Chrome**. If it is not in your menu, look for **Chrome br
 1. Open **Apps & extensions > Users & browsers**.
 2. Choose **+**, then **Add from Chrome Web Store**, and find your item by its ID. [The extension](setup-extension.html) says where the ID comes from.
 3. Choose the new row, and set these in the panel on the right:
-   - **Installation policy**: **Force install + pin to browser toolbar**. The pin is the sign the child sees. Do not choose the one without a pin, or the one that lets users turn it off.
+   - **Installation policy**: **Force install + pin**. The pin is the sign the child sees. Do not choose the one without a pin, or the one that lets users turn it off.
    - **Policy for extensions**: paste this, with your own address. Keep the `"Value"` part, because Chrome refuses the setting without it.
      ```json
      { "serverUrl": { "Value": "https://leftajar.example.com" } }

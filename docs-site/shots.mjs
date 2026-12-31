@@ -3,7 +3,7 @@
 // No real child's name, no password, no code that works and no home address.
 export const version = '0.3.0';
 const made = 'Leftajar ' + version + ', with a made-up child';
-const consoleAt = 'Google Admin console, 29 December 2026';
+const consoleAt = 'Google Admin console, 31 December 2026';
 const page = 'The parents’ page in Home Assistant 2026.12.4, with made-up children';
 const inside = 'Home Assistant 2026.12.4, with made-up people';
 const real = 'A real Chromebook';
@@ -53,8 +53,8 @@ export const shots = {
   blocked: { file: 'blocked.webp', at: laptop, alt: 'A file address in Chrome that says: This page is blocked. Your organisation doesn’t allow you to view this site.', caption: 'A refused page.' },
   // Google's Admin console
   adminExtension: { file: 'console-panel.webp', at: consoleAt, alt: 'Leftajar’s panel in the console, at Policy for extensions, with the serverUrl text.', caption: '**Policy for extensions**. The grey bar hides a real address.' },
-  adminBlockAll: { file: 'console-block-all.webp', at: consoleAt, alt: 'A box called Edit Allow/block mode setting. Play Store and Chrome Web Store both say Block all apps, admin manages allowlist.', caption: 'Both stores set to **Block all apps, admin manages allowlist**.' },
-  adminSetting: { file: 'console-setting.webp', at: consoleAt, alt: 'The setting Incognito mode, with the unit Leftajar chosen on the left. It says Locally applied, Disallow Incognito mode, and Update saved.', caption: 'One setting, saved on `Leftajar`. **Locally applied** means that it was set here. Look at the unit on the left before every save.' },
-  adminUrls: { file: 'console-urls.webp', at: consoleAt, alt: 'URL blocking, just saved. Two boxes, Blocked URLs and Blocked URL exceptions, each showing the last line typed.', caption: '**URL blocking**, just saved. Each box shows one line at a time and scrolls.' },
+  adminBlockAll: { file: 'console-block-all.webp', at: consoleAt, alt: 'The setting Allow/block mode, locally applied. Play Store and Chrome Web Store both say Block all apps, admin manages allowlist.', caption: 'Both stores set to **Block all apps, admin manages allowlist**.' },
+  adminSetting: { file: 'console-setting.webp', at: consoleAt, alt: 'The setting Incognito mode, with the unit Leftajar chosen on the left. It says Locally applied, and Disallow Incognito mode.', caption: 'One setting, on `Leftajar`. **Locally applied** means that it was set here. Look at the unit on the left before every save.' },
+  adminUrls: { file: 'console-urls.webp', at: consoleAt, alt: 'URL blocking. Two boxes, Blocked URLs and Blocked URL exceptions, each showing five of its lines.', caption: '**URL blocking**. Each box scrolls, so check the whole list.' },
   adminRemove: { file: 'console-remove.webp', at: consoleAt, alt: 'The list of installation policies for the Leftajar row. The last one is Block, uninstall from Chrome.', caption: 'The list under **Installation policy**. **Block, uninstall from Chrome** is the last one.' },
 };
