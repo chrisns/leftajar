@@ -20,7 +20,7 @@ export const iso = (milliseconds: number): string => new Date(milliseconds).toIS
 /** Anything at or before this moment is past its days. Every read checks it too, so nothing shows while it waits for clean-up. */
 export const keptSince = (core: Core): number => core.now() - core.household.keptDays * dayMs;
 
-export type Did = 'signed-in' | 'made-code' | 'joined-laptop' | 'removed-laptop' | 'forgot-pictures' | 'opened-day'
+export type Did = 'made-code' | 'joined-laptop' | 'removed-laptop' | 'forgot-pictures' | 'opened-day'
   | 'kept' | 'kept-longer' | 'let-go' | 'locked' | 'pictured-again' | 'deleted-locked' | 'set-calls' | 'set-codes' | 'used-code'
   | 'saved-rules' | 'pressed' | 'took-back' | 'answered-ask' | 'answered-time' | 'corrected' | 'saved-words' | 'flagged' | 'saw-flag' | 'opened-notes' | 'searched';
 /** 'server' is somebody at the server itself, whose name we cannot know. */

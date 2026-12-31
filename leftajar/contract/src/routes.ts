@@ -108,9 +108,10 @@ export const added = {
 export type Added = typeof added;
 export type AddedName = keyof Added;
 
-/** For bodyLimits in 0.1's server/src/family.ts. The rest fit in its 20 kB. */
-export const addedBodyLimits: Record<string, number> = {
-  '/api/checkIn': 60_000, '/api/sendCounted': 200_000, '/api/sendClaims': 400_000, '/api/sendPageWords': mostWordsBytes,
-  '/api/saveRules': 4_000_000, '/api/saveWords': 2_000_000,
+/** The most bytes that each call may send. */
+export const bodyLimit = (name: string): number => bodyLimits[name] ?? 20_000;
+const bodyLimits: Record<string, number> = {
+  sendMinute: limits.bodyBytes, sendGaps: 200_000, checkIn: 60_000, sendCounted: 200_000, sendClaims: 400_000, sendPageWords: mostWordsBytes,
+  saveRules: 4_000_000, saveWords: 2_000_000,
 };
-if (Object.values(addedBodyLimits).some((most) => most > limits.bodyBytes)) throw new Error('Bigger than the proxy in front lets through');
+if (Object.values(bodyLimits).some((most) => most > limits.bodyBytes)) throw new Error('Bigger than the proxy in front lets through');

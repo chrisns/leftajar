@@ -28,8 +28,8 @@ test('words the card says will be on a screen are words the product says', () =>
     ['Set up Leftajar', 'extension/src/setup.ts'],
     ['Server address', 'extension/src/setup.ts'],
     ['This laptop has joined. It belongs to', 'extension/src/setup.ts'],
-    ['Join a laptop', 'parent/src/parent-page.ts'],
-    ['Join another laptop', 'parent/src/parent-page.ts'],
+    ['Join a laptop', 'parent/src/views.ts'],
+    ['Join another laptop', 'parent/src/views.ts'],
   ];
   for (const [words, source] of said) {
     expect(card.includes(words), `the card says "${words}"`).toBe(true);
@@ -38,7 +38,7 @@ test('words the card says will be on a screen are words the product says', () =>
 });
 
 test('the day before runs in the order that works, and never makes a new picture key', () => {
-  const jobs = ['npm run promote -- child-1', 'copy what is inside `staged` to Home Assistant', "first child's address", 'choose **Reconfigure**', 'restarts the server by itself', 'On `Child 1`, add the extension', 'Make the account in `Child 1`'];
+  const jobs = ['npm run promote -- child-1', 'copy what is inside `staged` to Home Assistant', "first child's address", 'choose **Add child**', 'Under **Updates**', 'On `Child 1`, add the extension', 'Make the account in `Child 1`'];
   const places = jobs.map((job) => card.indexOf(job));
   expect(places.every((at) => at >= 0), String(places)).toBe(true);
   expect(places).toEqual(places.toSorted((a, b) => a - b));

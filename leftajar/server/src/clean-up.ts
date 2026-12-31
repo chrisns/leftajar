@@ -46,7 +46,6 @@ export async function cleanUp(core: Core, strayAgeMs: number, onProblem: (messag
       run(db, 'DELETE FROM gaps WHERE to_at <= ?', oldest);
       dropOldCalls(core, oldest);
       run(db, 'DELETE FROM codes WHERE expires_at <= ?', core.now());
-      run(db, 'DELETE FROM sessions WHERE expires_at <= ?', core.now());
       run(db, `DELETE FROM record WHERE at <= ? AND (at <= ? OR did NOT IN ${longRecords})`, core.now() - recordDays * dayMs, core.now() - longRecordDays * dayMs);
     });
   } finally { for (const { id } of old) core.going.delete(id); }

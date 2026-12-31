@@ -4,15 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createClient, type Output } from '@leftajar/contract';
 import { expect, it, onTestFinished } from 'vitest';
-import { hashPassphrase, openFamily } from '../../server/src/index.ts';
+import { askingFor, openFamily } from '../../server/src/index.ts';
 import { homework, Laptop } from './laptop.ts';
 
 // a wrong clock. The pretend Chrome against the real server, so what a parent would see is what is checked.
 const minute = 60_000;
 const hour = 60 * minute;
 const jpeg = '/9j/4AAQ';
-const passphrase = randomUUID();
-const passphraseHash = await hashPassphrase(passphrase);
+const token = randomUUID();
 
 /** A laptop not yet joined, its server at home and a parent signed in. slowBy: how far behind the server's clock is. */
 async function home() {
@@ -23,21 +22,17 @@ async function home() {
   const clock = { slowBy: 0 };
   const errors: unknown[] = [];
   const family = await openFamily({
-    dataDir, releaseDir: dataDir, parentDir: null, pictureKey: randomBytes(32), now: () => l.time - clock.slowBy,
-    household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash }], children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }] },
+    dataDir, releaseDir: dataDir, inside: { token }, pictureKey: randomBytes(32), now: () => l.time - clock.slowBy,
+    household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex' }], children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }] },
     onInternalError: (error) => { errors.push(error); }, onProblem: () => undefined,
   });
   onTestFinished(async () => { await l.worker.settled(); await family.close(); rmSync(dataDir, { recursive: true, force: true }); expect(errors).toEqual([]); });
   Object.assign(l.server, { fetch: family.fetch });
 
-  let cookie = '';
   const parent = createClient({ origin: 'https://home.example', token: null, fetch: async (request) => {
-    request.headers.set('cookie', cookie);
-    const reply = await family.fetch(request);
-    cookie ||= reply.headers.get('set-cookie')?.split(';')[0] ?? '';
-    return reply;
+    for (const [name, value] of Object.entries(askingFor(token, 'Alex'))) request.headers.set(name, value);
+    return family.fetch(request);
   } });
-  await parent('signIn', { name: 'Alex', passphrase });
   const { code } = await parent('makePairingCode', { childId: 'juniper' });
   const day = async (): Promise<Output<'day'>['laptops'][number]> => (await parent('day', { childId: 'juniper', localDate: null })).laptops[0]!;
   return { l, clock, code, day };

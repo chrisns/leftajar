@@ -9,13 +9,10 @@ import { childNamed, heardFrom, laptopViews, makeCode, pair, removeLaptop } from
 import { lockOthers, lockPictures, locksForParents, pictureAgain } from './locks.ts';
 import { saveGaps, saveMinute } from './minutes.ts';
 import { readPicture } from './picture-files.ts';
-import { createSignIn } from './sign-in.ts';
 
 export function createHandlers(core: Core, newestVersion: (childId: string | null) => Promise<string | null>): Omit<Handlers, keyof AddedHandlers> {
-  const signIn = createSignIn(core);
   return {
     pair: async (input) => pair(core, input),
-    signIn: async ({ name, passphrase }, { request, replyHeaders }) => signIn.start(name, passphrase, request, replyHeaders),
 
     async heartbeat(beat, { caller }) {
       heardFrom(core, caller, beat);
@@ -52,12 +49,11 @@ export function createHandlers(core: Core, newestVersion: (childId: string | nul
     async pictureAgain(input, { caller }) { pictureAgain(core, caller, input); return {}; },
     async saveCallRules(input, { caller }) { childNamed(core, input.childId); saveCallRules(core, caller, input); return {}; },
     async sawCalls(input, { caller }) { childNamed(core, input.childId); sawCalls(core, caller, input); return {}; },
-    async signOut(_, { request, replyHeaders }) { signIn.end(request, replyHeaders); return {}; },
   };
 }
 
 /** Under a tenth free. Home Assistant is on the same machine and needs some too. A disk that will not say must not shut the page. */
-const nearlyFull = (core: Core): Promise<boolean> => statfs(core.pictureDir).then(({ bavail, blocks }) => bavail / blocks < 0.1, () => false);
+export const nearlyFull = (core: Core): Promise<boolean> => statfs(core.pictureDir).then(({ bavail, blocks }) => bavail / blocks < 0.1, () => false);
 
 const whoIs = (caller: Caller): { kind: Caller['kind']; name: string } =>
   ({ kind: caller.kind, name: caller.kind === 'parent' ? caller.name : caller.deviceId });

@@ -13,6 +13,9 @@ const render = (value: Value): string => {
 export const html = (parts: TemplateStringsArray, ...values: Value[]): Html =>
   new Html(parts.reduce((all, part, i) => all + render(values[i - 1] ?? null) + part));
 
+/** What has the focus where this is. Asked of the document, a page inside Home Assistant would only ever hear of its own outside. */
+export const focused = (near: Element): Element | null => (near.getRootNode() as Document | ShadowRoot).activeElement;
+
 /**
  * Changes only what differs, so a refresh cannot steal focus or swallow a tap that is half way through.
  * What follows something that comes and goes, such as the alarm, needs a data-key, or it and all after it are made anew.

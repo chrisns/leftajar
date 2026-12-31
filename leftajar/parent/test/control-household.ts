@@ -20,7 +20,7 @@ type Child = {
 export type Pretend = Older & {
   kids: Record<string, Child>;
   /** Do the laptops answer? */ hears: boolean; /** What they have done stays done. */ done: Set<string>;
-  /** This is 0.1's server. */ old: boolean; maySearch: boolean; codes: Record<string, CodeView>;
+  maySearch: boolean; codes: Record<string, CodeView>;
   /** Does it, and then the reply is lost, once for each name here. */ loses: string[];
   /** Each of 0.2's calls and what it said. */ said: { name: string; input: never }[];
   counted: (childId: string) => DayNotes['counted']; control: (childId: string) => ChildControl; childNow: () => ChildNow;
@@ -151,15 +151,15 @@ export function pretendHousehold(): Pretend {
   const joined = createFetchHandler({
     handlers: handlers as Handlers, picture: notMade, onInternalError: (error) => { console.error('PRETEND SERVER', error); },
     identify: async ({ headers }): Promise<Caller | null> => (headers.get('authorization') === 'Bearer ' + laptopToken ? { kind: 'laptop', deviceId: 'juniper-laptop', childId: 'juniper' }
-      : base.signedIn && headers.get('cookie')?.includes('session=practice') ? { kind: 'parent', name: 'Alex' } : null),
+      : base.aParent ? { kind: 'parent', name: 'Alex' } : null),
   });
   const olderFetch = base.fetch;
   const home: Pretend = Object.assign(base, {
-    kids, hears: true, done: new Set<string>(), old: false, maySearch: false, codes: {} as Record<string, CodeView>, loses: [] as string[], said: [] as Pretend['said'], counted, control,
+    kids, hears: true, done: new Set<string>(), maySearch: false, codes: {} as Record<string, CodeView>, loses: [] as string[], said: [] as Pretend['said'], counted, control,
     childNow: (): ChildNow => ({ codes: Boolean(home.codes['juniper-laptop']?.setting), at: now, day, rules: kids['juniper']!.rules, orders: kids['juniper']!.orders, used: usedBy('juniper'), asks: kids['juniper']!.asks.map(({ ask, answer }) => ({ ask, answer, sent: true })) }),
     fetch: async (request: Request): Promise<Response> => {
       const name = new URL(request.url).pathname.replace('/api/', '');
-      if (!Object.hasOwn(added, name) || home.down || home.old) return olderFetch(request);
+      if (!Object.hasOwn(added, name) || home.down) return olderFetch(request);
       home.said.push({ name, input: await request.clone().json() as never });
       const reply = await joined(request);
       const lost = home.loses.indexOf(name);

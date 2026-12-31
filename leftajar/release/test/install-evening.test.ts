@@ -11,7 +11,7 @@ test('words the parent is told to expect are words the product says', () => {
     [part('6.', '7.'), 'Set up Leftajar', 'extension/src/setup.ts'],
     [part('8.', '9.'), 'Not in use', 'parent/src/words.ts'],
     [part('8.', '9.'), 'No word', 'parent/src/words.ts'],
-    [part('8.', '9.'), 'No pictures yet today', 'parent/src/parent-page.ts'],
+    [part('8.', '9.'), 'No pictures yet today', 'parent/src/views.ts'],
   ];
   for (const [where, words, source] of said) {
     expect(where.includes(`"${words}"`), `INSTALL.md says "${words}"`).toBe(true);

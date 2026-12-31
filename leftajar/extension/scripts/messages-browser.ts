@@ -135,7 +135,8 @@ try {
     const before = count('sendPageWords');
     await picture();
     if (count('sendPageWords') !== before) throw new Error('more were sent');
-    if ((await note()).includes(told)) throw new Error('the line is still there');
+    // The copying stops first, and then the line goes.
+    await until('the line to go', 10, async () => !(await note()).includes(told));
   });
   await check('turned on again, the same page, never closed, says it again before anything is copied', async () => {
     await home.messages(true);

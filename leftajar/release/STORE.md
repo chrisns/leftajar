@@ -56,7 +56,7 @@ Google lets nothing but a person make a new item.
 
 ## Test instructions
 
-> This is a private extension for one family. The publisher, cns.me Limited, cannot see its pictures. The person who wrote it is a parent in that family, and sees them only as a parent. It sends only to the family's own server, which runs on a machine in their home. Its sign-in page can also be opened from the internet, so that a parent can use it when away. It holds a child's pictures, so no login can be given to it. If you need to see the whole thing work, please ask, and a test server with a made-up family can be set up.
+> This is a private extension for one family. The publisher, cns.me Limited, cannot see its pictures. The person who wrote it is a parent in that family, and sees them only as a parent. It sends only to the family's own server, which runs on a machine in their home. It runs inside their Home Assistant, whose sign-in page can also be opened from the internet, so that a parent can use it when away. It holds a child's pictures, so no login can be given to it. If you need to see the whole thing work, please ask, and a test server with a made-up family can be set up.
 >
 > Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.
 >

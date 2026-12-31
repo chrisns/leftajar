@@ -9,19 +9,21 @@ Pictures a child's Chromebook once a minute, so a parent can see what it is used
 | `contract/` | What the others say to each other, checked when it runs, and which pages are never pictured. |
 | `rules/` | Is this page open, what does a second cost, when must it stop. Pure |
 | `extension/` | The Chrome extension, installed by policy. Takes pictures, queues them, shows the child their day |
-| `server/` | Two Node programs. The private one joins laptops, keeps pictures and serves the parent page. The public one serves updates and nothing else |
-| `parent/` | The parent's page, for a phone, and the child's day, which the extension shows |
+| `server/` | Two Node programs. The private one joins laptops, and keeps pictures. The public one serves updates and nothing else |
+| `parent/` | The parents' page, inside Home Assistant, and the child's day, which the extension shows |
 | `find/` | Copies the comments shown in a Google document, lists and searches them. Off for each child until a parent turns it on |
 | `release/` | Builds and signs a new version of the extension |
 | `proof/` | Runs all of it together |
-| `home-assistant/` | Runs the server inside Home Assistant, with its times, controls and pictures as Home Assistant's own |
+| `home-assistant/` | Runs the server inside Home Assistant, signs the parents in, and has its page, times, controls and pictures as Home Assistant's own |
+
+A parent's calls, below, go down Home Assistant's own connection. It knows who is signed in, and tells the server which parent asks. A laptop calls the server's own addresses, with a token that opens nothing of a parent's.
 
 To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../docs/FIRST-CHROMEBOOK.md`.
 
 ## How it flows
 
 ```
- parent page --makePairingCode--> server     a code that works once, for minutes
+ a parent ----makePairingCode--> server     a code that works once, for minutes
  laptop ------pair--------------> server     gets its own token, for one child
 
  each minute, on the laptop:
@@ -32,9 +34,9 @@ To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../
  laptop --heartbeat-------------> server     version, queue length, which Chrome
         <-- newest version, server's time, days kept
 
- parent page --overview, day----> server     children, laptops, one day
- parent page --keepPicture------> server     held past its days, and the child sees it
- parent page --lockPictures-----> server     nobody can open it again
+ a parent ----overview, day----> server     children, laptops, one day
+ a parent ----keepPicture------> server     held past its days, and the child sees it
+ a parent ----lockPictures-----> server     nobody can open it again
  laptop ------myDay-------------> server     the same day, own child only
  both --------GET picture-------> server     full or small
 ```
@@ -42,7 +44,7 @@ To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../
 **Limits** travel in calls of their own (`contract/src/routes.ts`), so no fault in them stops a picture or an update:
 
 ```
- parent page --saveRules, press, answerAsk, answer--> server
+ a parent ----saveRules, press, answerAsk, answer--> server
  laptop ------checkIn (held open), myRules----------> server     orders, rules, time used, answers
  laptop ------sendCounted, sendClaims, ask----------> server
  both --------notes, myNotes------------------------> server     what was said and counted that day
@@ -59,7 +61,7 @@ The laptop decides by itself from what it holds. If the server or our own code f
 ## How an update reaches a laptop
 
 1. `release/` writes the signed `leftajar-<version>.crx`, then `release.json` beside it (`Release` in the contract), in a folder for each group of laptops: `trial`, `child-1`, `child-2`.
-2. The public server builds `update.xml` from `release.json`. The private one gives the same version in each heartbeat reply, from the folder named for that child in the household file. That must be the folder in the laptop's policy.
+2. The public server builds `update.xml` from `release.json`. The private one gives the same version in each heartbeat reply, from the folder that Home Assistant has for that child. That must be the folder in the laptop's policy.
 3. The extension sees a newer version and asks Chrome to check. Chrome fetches it and puts it in as soon as our worker stops. While the laptop is in use we keep the worker awake, so the extension restarts itself when nobody has touched the laptop for a minute. **A busy child can hold an update back for up to an hour.** Then it goes in anyway.
 
 The version is written once, in `extension/package.json`. The build copies it into the manifest.
@@ -79,7 +81,7 @@ The version is written once, in `extension/package.json`. The build copies it in
 - The extension looks for password boxes as well as calling `mayPicture()`, before and after each picture.
 - The extension sends no reason for a page left out, in any message or log.
 - The server calls `describePage()` again. A page that fails is stored as not pictured, and the laptop is told all is well.
-- The server keeps only a hash of each token, and slows down wrong passphrases.
+- The server keeps only a hash of each token. It knows no passwords: Home Assistant signs parents in, and says which of them is asking.
 - The laptop keeps a minute the server refuses, whatever the reason, and tries it again behind the others until it is 7 days old: a bad server must not cost a picture. After `bad-request` it drops a gap, but not a minute. A minute from the future is a `conflict`: one of the clocks is wrong, and it is taken when its time comes.
 - Neither side pictures our own server's pages, which may show another child.
 - **An undo puts an older version in front of newer data.** A later version may add stored keys, stores and indexes. It must not rename or reshape one.
@@ -99,7 +101,7 @@ npm run prove                     # all of it, on a computer left alone and unlo
 node proof/scripts/prove.ts       # only the parts together, about ten minutes
 ```
 
-`npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. The parts run side by side (`--together`), so it takes as long as the slowest. `npm run release`, in `release/`, runs all of it first. `prove.ts` runs the built servers, a signed package in a real browser, and a parent's phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. `node proof/scripts/stage-vm.ts --out <new directory> --key <throwaway key>` makes what a ChromeOS test machine needs for that; add `--versions 0.1.7,0.1.8` where earlier numbers have been used. Neither touches `release/` or the real key.
+`npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. The parts run side by side (`--together`), so it takes as long as the slowest. `npm run release`, in `release/`, runs all of it first. `prove.ts` runs the built servers, a signed package in a real browser, and the parents' page on a phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. It does not touch `release/` or the real key.
 
 GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `proof/scripts/known.ts` names the parts, and says which need real minutes to pass. Each GitHub job runs a share of one kind (`--only quick --share 2/3`), and every job fails if a kind or a share has none. All but the real minutes take about a minute. **Those decide how long it takes, about six minutes:** a computer that goes to sleep, a home that is away for three minutes and Chrome's own timer cannot be hurried. They pass at any hour: the pretend family lives where it is noon (`extension/test/noon.ts`).
 
@@ -113,7 +115,6 @@ In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port 
 
 ## Not settled
 
-- Parents and children live in the household, which is changed as JSON in Home Assistant.
 - The record of who looked at what, and when, can only be read with `admin.mjs`. The child's own page says which parents have looked at a day, by name, and no more.
 - "Not looked at yet" on a strip goes once any parent opens a picture in it. Home keeps only which pictures have been opened, never by whom or when, and deletes that with the picture. The child's own notes carry it too, as they carry all that the parents' do.
 - The lists in `contract/src/private.ts` need a parent to open and check each site.

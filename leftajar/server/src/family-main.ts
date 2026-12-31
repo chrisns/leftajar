@@ -10,11 +10,11 @@ const listen = readListen(env, 'LEFTAJAR_ORIGIN', '8080');
 if (listen.origin.startsWith('http:')) logProblem('This is not HTTPS. Use made-up pictures only');
 
 const family = await openFamily({
-  dataDir: need(env, 'LEFTAJAR_DATA_DIR'), releaseDir: need(env, 'LEFTAJAR_RELEASE_DIR'), parentDir: need(env, 'LEFTAJAR_PARENT_DIR'),
+  dataDir: need(env, 'LEFTAJAR_DATA_DIR'), releaseDir: need(env, 'LEFTAJAR_RELEASE_DIR'),
   household: readHousehold(need(env, 'LEFTAJAR_HOUSEHOLD')),
   pictureKey: readPictureKey(need(env, 'LEFTAJAR_PICTURE_KEY')),
-  // Set by the Home Assistant integration alone, to a token it makes at each start.
-  inside: env['LEFTAJAR_INSIDE_TOKEN'] ? { token: env['LEFTAJAR_INSIDE_TOKEN'] } : null,
+  // The Home Assistant integration makes a new one at each start.
+  inside: { token: need(env, 'LEFTAJAR_INSIDE_TOKEN') },
   onInternalError: logError, onProblem: logProblem, findInDay,
 });
 const hourly = setInterval(() => {

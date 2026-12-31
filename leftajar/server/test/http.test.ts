@@ -25,7 +25,7 @@ test('a body refused unread does not hold up the next call on the same connectio
   for (const size of [30_000, 300_000, 1_000_000, 4_000_000]) {
     const body = Buffer.alloc(size, 'x');
     for (const [server, path, refusal, next] of [
-      [origin, '/api/signIn', '400 Bad Request', '/health'], // Too big.
+      [origin, '/api/pair', '400 Bad Request', '/health'], // Too big.
       [origin, '/api/sendMinute', '401 Unauthorized', '/health'], // Nobody we know.
       [publicOrigin, '/update/trial/update.xml', '405 Method Not Allowed', '/update/trial/update.xml'],
     ] as const) {
@@ -39,7 +39,7 @@ test('a body refused unread does not hold up the next call on the same connectio
 
 test('uploads cut off half way do no harm', async () => {
   const { origin } = await setUp(); // It also checks that nothing was reported as our own fault.
-  await Promise.all(['/api/signIn', '/api/sendMinute', '/health'].flatMap((path) => [10_000, 1_000_000].map(async (size) => {
+  await Promise.all(['/api/pair', '/api/sendMinute', '/health'].flatMap((path) => [10_000, 1_000_000].map(async (size) => {
     const socket = connect(Number(new URL(origin).port), '127.0.0.1');
     socket.on('error', () => undefined);
     await once(socket, 'connect');

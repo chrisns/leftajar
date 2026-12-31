@@ -1,5 +1,5 @@
 import { readAddress, type Area, type DayView, type Minute } from '@leftajar/contract';
-import { html, show, type Html } from './html.ts';
+import { focused, html, show, type Html } from './html.ts';
 import { keeping } from './kept.ts';
 import { picture, type Pictures } from './pictures.ts';
 import { countWindows, seenIn, siteOf, stopsOf, type LaptopDay, type Stop } from './strips.ts';
@@ -49,7 +49,8 @@ export function createViewer(root: HTMLElement, pictures: Pictures, care?: Care,
     draw(passing);
     dialog.querySelector('.stage')?.scrollTo(0, 0);
     // The picture or button that was pressed may be gone, and with it the arrow keys. The slider is always there.
-    if (!dialog.contains(document.activeElement) || document.activeElement!.matches(':disabled')) dialog.querySelector('input')!.focus();
+    const on = focused(dialog);
+    if (!on || !dialog.contains(on) || on.matches(':disabled')) dialog.querySelector('input')!.focus();
   }
   function shut(): void {
     if (!dialog.open) return;
@@ -119,7 +120,7 @@ export function createViewer(root: HTMLElement, pictures: Pictures, care?: Care,
       const stops = laptop ? stopsOf(laptop) : [];
       const at = stops.findIndex((s) => s.key === key);
       if (at < 0) return; // it went in a refresh, a moment before the tap
-      opener = document.activeElement as HTMLElement | null;
+      opener = focused(dialog) as HTMLElement | null;
       now = { day, laptopId, stops, at, pictureId: null, close: false };
       draw();
       dialog.showModal();

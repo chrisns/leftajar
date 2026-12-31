@@ -1,16 +1,15 @@
 import { randomUUID } from 'node:crypto';
+import { setTimeout as pause } from 'node:timers/promises';
 import { join } from 'node:path';
 import { exampleRules } from '@leftajar/contract/example';
 import { RulesDraft } from '@leftajar/contract';
-import { expect, onTestFinished, test, vi } from 'vitest';
+import { expect, onTestFinished, test } from 'vitest';
 import { all, openDatabase } from '../src/db.ts';
-import { openFamily } from '../src/index.ts';
-import { beat, household, listen, minuteAt, setUp, shown, start } from './helpers.ts';
+import { as, beat, minuteAt, setUp, shown, start, token } from './helpers.ts';
 
-const token = 'made-afresh-at-each-start';
 const named = (name: string): string => Buffer.from(name).toString('base64url');
 
-/** A server with the inside door, and one laptop that has sent everything that must never come out of it. */
+/** A server, and one laptop that has sent everything that must never come out for an entity. */
 async function withInside(rules: Partial<RulesDraft> = {}) {
   const home = await setUp();
   const child = await home.laptop();
@@ -21,32 +20,71 @@ async function withInside(rules: Partial<RulesDraft> = {}) {
   await child.call('sendMinute', minuteAt(start, [shown('https://secret-address.example/', 'secret title')]));
   await child.call('sendCalls', { calls: [{ id: 'c1', service: 'meet', from: new Date(start).toISOString(), to: new Date(start).toISOString() }] });
   await child.call('tell', { id: 't1', at: new Date(start).toISOString() });
-  await home.close();
-  const onInternalError = vi.fn();
-  const family = await openFamily({
-    dataDir: home.dataDir, releaseDir: home.releaseDir, parentDir: null, household, pictureKey: home.key, now: () => home.clock.now,
-    onInternalError, onProblem: () => {}, inside: { token },
-  });
-  onTestFinished(async () => { await family.close(); expect(onInternalError.mock.calls).toEqual([]); });
-  const origin = await listen(family.fetch, onInternalError);
-  const ask = (path: string, body?: unknown, headers: Record<string, string> = { 'x-leftajar-inside': token, 'x-leftajar-who': named('Zoë') }) =>
-    fetch(origin + path, { headers, ...(body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) }) });
+  const ask = (path: string, body?: unknown, headers: Record<string, string> = as('Zoë')) =>
+    fetch(home.origin + path, { headers, ...(body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) }) });
   const now = async () => (await (await ask('/inside/now')).json() as { children: any[] }).children[0];
   return { home, child, parent, ask, now };
 }
 
-test('it is no door at all without the token, and for a parent or a laptop that has none', async () => {
-  const { ask, parent, child } = await withInside();
-  for (const headers of [{}, { 'x-leftajar-inside': '' }, { 'x-leftajar-inside': token + 'x' }, { 'x-leftajar-who': named('Alex') }, { cookie: parent.cookie }, { authorization: 'Bearer ' + child.token }] as Record<string, string>[]) {
+test('it is no door at all without the token, for a laptop no more than for a stranger', async () => {
+  const { ask, child } = await withInside();
+  for (const headers of [{}, { 'x-leftajar-inside': '' }, { 'x-leftajar-inside': 'undefined' }, { 'x-leftajar-inside': token + 'x' }, { 'x-leftajar-who': named('Alex') }, { authorization: 'Bearer ' + child.token }] as Record<string, string>[]) {
     expect((await ask('/inside/now', undefined, headers)).status).toBe(404);
     expect((await ask('/inside/fun/juniper', { stopped: true }, headers)).status).toBe(404);
-    if (!headers['cookie']) expect((await ask('/api/overview', {}, { 'content-type': 'application/json', ...headers })).status).not.toBe(200);
+    expect((await ask('/api/overview', {}, { 'content-type': 'application/json', ...headers })).status).not.toBe(200);
   }
 });
 
-test('a server that was given no token has no such door', async () => {
-  const home = await setUp();
-  for (const given of ['', 'undefined', 'null']) expect((await fetch(home.origin + '/inside/now', { headers: { 'x-leftajar-inside': given } })).status).toBe(404);
+test('there is no page, and no way to sign in', async () => {
+  const { origin, post } = await setUp();
+  for (const path of ['/', '/index.html', '/parent.html', '/pages.json', '/leftajar.sqlite', '/update/update.xml']) expect((await fetch(origin + path)).status, path).toBe(404);
+  expect((await post('signIn', { name: 'Alex', passphrase: 'made up' })).status).toBe(404);
+});
+
+test('whoever waits hears of a change at once, and of nothing that only read', async () => {
+  const { ask, child, parent } = await withInside();
+  const number = async () => (await (await ask('/inside/now')).json() as { number: number }).number;
+  const after = (seen: number) => ask('/inside/wait/' + seen).then(async (r) => (await r.json() as { number: number }).number);
+  const changes: [string, () => Promise<unknown>][] = [
+    ['a minute', () => child.call('sendMinute', minuteAt(start + 60_000))],
+    ['a heartbeat', () => child.call('heartbeat', beat({ version: '0.2.1' }))],
+    ['a parent', () => parent.call('press', { childId: 'juniper', id: 'p1', press: { kind: 'give', minutes: 5 } })],
+    ['a switch', () => ask('/inside/fun/juniper', { stopped: true })],
+  ];
+  for (const [what, make] of changes) {
+    const before = await number();
+    let heard = false;
+    const waiting = after(before).then((n) => { heard = true; return n; });
+    await parent.call('overview', {});
+    await child.call('myDay', { localDate: null });
+    await expect(parent.call('takeBack', { childId: 'juniper', orderId: 'never-was' })).rejects.toThrow();
+    await pause(30);
+    expect(heard, 'before ' + what).toBe(false);
+    await make();
+    expect(await waiting, what).not.toBe(before);
+  }
+  // A number from the server that ran before this one.
+  expect(await after(1)).toBe(await number());
+});
+
+test('a check-in that waits counts when it arrives, and one that says nothing new does not count', async () => {
+  const { ask, child } = await withInside();
+  const number = async () => (await (await ask('/inside/now')).json() as { number: number }).number;
+  const said = { waitSeconds: 0, rulesVersion: 1, rulesRefused: null, done: [] };
+  const before = await number();
+  await child.call('checkIn', said);
+  const first = await number();
+  await child.call('checkIn', said);
+  expect([first === before, await number() === first]).toEqual([false, true]);
+});
+
+test('Home Assistant is not kept waiting for it when the server stops', async () => {
+  const { ask, home } = await withInside();
+  const { number } = await (await ask('/inside/now')).json() as { number: number };
+  const waiting = ask('/inside/wait/' + number);
+  await pause(30);
+  await home.close();
+  expect((await waiting).status).toBe(200);
 });
 
 test('what it says for entities holds no address, title, word or message', async () => {
@@ -60,20 +98,17 @@ test('what it says for entities holds no address, title, word or message', async
 });
 
 test('a locked picture is not the newest', async () => {
-  const { parent, now, ask } = await withInside();
+  const { parent, now } = await withInside();
   const { id } = (await now()).laptops[0].newestPicture;
-  // The parents' page asks the first server, which is shut, so this goes in by the inside door's own name.
-  const reply = await ask('/api/lockPictures', { pictureIds: [id] }, { 'content-type': 'application/json', 'x-leftajar-inside': token, 'x-leftajar-who': named('Alex'), cookie: parent.cookie });
-  expect(reply.status).toBe(200);
+  await parent.call('lockPictures', { pictureIds: [id] });
   expect((await now()).laptops[0].newestPicture).toBeNull();
 });
 
 test('a limit starts tomorrow, in the name of who set it. Hours that make no sense are refused', async () => {
-  const { ask } = await withInside();
+  const { ask, parent } = await withInside();
   expect((await ask('/inside/set/juniper', { kind: 'funMinutes', day: 'school', value: 25 })).status).toBe(200);
-  const reply = await ask('/api/control', {}, { 'content-type': 'application/json', 'x-leftajar-inside': token, 'x-leftajar-who': named('Alex') });
-  const { rules } = (await reply.json() as { children: any[] }).children[0];
-  expect([rules[0].days.school.funMinutes, rules.at(-1).days.school.funMinutes, rules.at(-1).savedBy, rules.at(-1).startsOn]).toEqual([60, 25, 'Zoë', '2026-12-09']);
+  const { rules } = (await parent.call('control', {})).children[0]!;
+  expect([rules[0]!.days.school.funMinutes, rules.at(-1)!.days.school.funMinutes, rules.at(-1)!.savedBy, rules.at(-1)!.startsOn]).toEqual([60, 25, 'Zoë', '2026-12-09']);
   for (const body of [{ kind: 'funMinutes', day: 'school', value: -1 }, { kind: 'funCloses', night: 'other', value: 'late' }, { kind: 'everything', value: 1 }, null]) {
     expect((await ask('/inside/set/juniper', body)).status, JSON.stringify(body)).toBe(400);
   }
@@ -135,7 +170,6 @@ test('a day or a picture that a parent opens from Home Assistant is written down
   expect(looks(), 'the list of days shows nothing that was on screen').toBe(0);
   expect((await ask(`/api/picture/${id}/full`)).status).toBe(200);
   expect(looks()).toBe(1);
-  const later = { 'content-type': 'application/json', 'x-leftajar-inside': token, 'x-leftajar-who': named('Sam') };
-  expect((await ask('/api/day', { childId: 'juniper', localDate: '2026-12-08' }, later)).status).toBe(200);
+  await (await home.parent('Sam')).call('day', { childId: 'juniper', localDate: '2026-12-08' });
   expect(all(db, "SELECT who FROM record WHERE who = 'Sam'")).toHaveLength(1);
 });

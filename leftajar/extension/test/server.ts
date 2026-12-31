@@ -92,7 +92,7 @@ export class TestServer {
           }],
         };
       },
-      signIn: nobody, overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, signOut: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody, ...unknown,
+      overview: nobody, makePairingCode: nobody, removeLaptop: nobody, day: nobody, keepPicture: nobody, keepLonger: nobody, letGo: nobody, lockPictures: nobody, lockOthers: nobody, pictureAgain: nobody, ...unknown,
       sendPageWords: async ({ pages }) => {
         if (!this.takesWords) throw new ApiError('not-found', 'No such call');
         this.batches.push(pages.length);

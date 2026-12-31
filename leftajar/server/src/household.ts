@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { Id, noHelpLine, ShortText, usualHelpLine } from '@leftajar/contract';
 import { isChannel } from './release.ts';
-import { isPassphraseHash } from './secrets.ts';
 
-/** Who lives here. A file, because it changes about once a year. See household.example.json. */
+/** Who lives here. A file that Home Assistant writes from what the parents chose there. See household.example.json. */
 export type Household = {
   timeZone: string;
   /** Pictures and everything about them go after this many days. The children are told this number. */
   keptDays: number;
   /** Whom the children's pages say they can talk to: 'childline', 'none', or words of your own. Childline if it is left out. Help sites stay open whatever it is. */
   helpLine?: string;
-  parents: { name: string; passphraseHash: string }[];
+  /** As the child sees them beside what each did. Who they are is for Home Assistant to know. */
+  parents: { name: string }[];
   /** Never change a childId: the pictures are filed under it. */
   children: {
     childId: string; name: string;
@@ -27,7 +27,7 @@ export function readHousehold(path: string): Household {
   return parseHousehold(file);
 }
 
-/** Complains without repeating the file, which holds names and passphrase hashes. */
+/** Complains without repeating the file, which holds names. */
 export function parseHousehold(value: unknown): Household {
   const file = object(value, 'The household file', ['timeZone', 'keptDays', 'parents', 'children'], ['helpLine']);
   const timeZone = String(file['timeZone']);
@@ -37,13 +37,8 @@ export function parseHousehold(value: unknown): Household {
   if (typeof keptDays !== 'number' || !Number.isInteger(keptDays) || keptDays < 1 || keptDays > 30) throw new Error('Household: keptDays must be a whole number from 1 to 30');
   const helpLine = file['helpLine'] === undefined ? undefined : checked(ShortText, file['helpLine'], 'helpLine');
   const plain = { childline: usualHelpLine, none: noHelpLine }[helpLine?.toLowerCase() ?? ''];
-  const parents = list(file['parents'], 'parents').map((item) => {
-    const { name, passphraseHash } = object(item, 'Household: a parent', ['name', 'passphraseHash']);
-    if (typeof passphraseHash !== 'string' || !isPassphraseHash(passphraseHash)) {
-      throw new Error('Household: a passphraseHash is not one. Make it with: node admin.mjs passphrase');
-    }
-    return { name: checked(ShortText, name, "a parent's name"), passphraseHash };
-  });
+  const parents = list(file['parents'], 'parents').map((item) => ({ name: checked(ShortText, object(item, 'Household: a parent', ['name'])['name'], "a parent's name") }));
+  if (parents.length === 0) throw new Error('Household: list at least one parent');
   const children = list(file['children'], 'children').map((item) => {
     const { childId, name, updates, copyMessages } = object(item, 'Household: a child', ['childId', 'name', 'updates'], ['copyMessages']);
     if (typeof updates !== 'string' || !isChannel(updates)) throw new Error('Household: updates must be a folder such as child-1');
@@ -63,7 +58,7 @@ function object(value: unknown, what: string, keys: string[], mayHave: string[] 
   return value as Record<string, unknown>;
 }
 function list(value: unknown, what: string): unknown[] {
-  if (!Array.isArray(value) || value.length === 0) throw new Error(`Household: list at least one of ${what}`);
+  if (!Array.isArray(value)) throw new Error(`Household: ${what} is not a list`);
   return value;
 }
 function checked(schema: typeof Id | typeof ShortText, value: unknown, what: string): string {

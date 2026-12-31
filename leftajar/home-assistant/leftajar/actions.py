@@ -4,7 +4,7 @@ import uuid
 from datetime import timedelta
 from typing import Any
 
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, ServiceCall, callback
@@ -16,14 +16,14 @@ from .const import DOMAIN
 from .coordinator import LeftajarEntry
 from .parents import parent_acting
 
-CHILD = {vol.Required("device_id"): cv.string}
+CHILD = {probatio.Required("device_id"): cv.string}
 FIELDS: dict[str, dict[Any, Any]] = {
-    "give_time": {vol.Required("minutes"): vol.All(vol.Coerce(int), vol.Range(min=1, max=240))},
+    "give_time": {probatio.Required("minutes"): probatio.All(probatio.Coerce(int), probatio.Range(min=1, max=240))},
     "stop_fun": {
-        vol.Optional("in_minutes", default=0): vol.All(vol.Coerce(int), vol.Range(min=0, max=60)),
-        vol.Optional("for_minutes"): vol.All(vol.Coerce(int), vol.Range(min=1, max=1440)),
+        probatio.Optional("in_minutes", default=0): probatio.All(probatio.Coerce(int), probatio.Range(min=0, max=60)),
+        probatio.Optional("for_minutes"): probatio.All(probatio.Coerce(int), probatio.Range(min=1, max=1440)),
     },
-    "fun_until": {vol.Required("time"): cv.time},
+    "fun_until": {probatio.Required("time"): cv.time},
 }
 
 
@@ -56,4 +56,4 @@ def add_actions(hass: HomeAssistant) -> None:
         await running.coordinator.async_request_refresh()
 
     for name, fields in FIELDS.items():
-        hass.services.async_register(DOMAIN, name, act, schema=vol.Schema({**CHILD, **fields}))
+        hass.services.async_register(DOMAIN, name, act, schema=probatio.Schema({**CHILD, **fields}))

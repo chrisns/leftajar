@@ -1,6 +1,7 @@
 import { chmodSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { addedBodyLimits, ApiError, createFetchHandler, ErrorBody, isNewer, limits, statuses } from '@leftajar/contract';
+import { ApiError, bodyLimit, createFetchHandler, ErrorBody, isNewer, statuses } from '@leftajar/contract';
+import { createChanges, noticing } from './changes.ts';
 import { cleanUp } from './clean-up.ts';
 import { createControl } from './control/control.ts';
 import { keepReading, wordsRead, type Reader } from './control/reading.ts';
@@ -10,10 +11,8 @@ import { createHandlers, openPicture } from './handlers.ts';
 import type { Household } from './household.ts';
 import { createInside, isInside, parentInside, type Inside } from './inside.ts';
 import { identifyLaptop } from './laptops.ts';
-import { loadParentPage } from './parent-page.ts';
 import { watchChannel } from './release.ts';
 import { checkKey, createSeal } from './seal.ts';
-import { dropEndedSignIns, identifyParent } from './sign-in.ts';
 
 const strayAgeMs = 3_600_000;
 /** At start another server may still be finishing: it is given 30 seconds. Its newest file may have no row yet. */
@@ -33,8 +32,6 @@ export async function openFamily(options: {
   dataDir: string;
   /** A copy of what release/ staged. Only the version numbers are used here. */
   releaseDir: string;
-  /** The built parent page. null serves none, for a test. */
-  parentDir: string | null;
   household: Household;
   pictureKey: Uint8Array;
   onInternalError: (error: unknown) => void;
@@ -45,8 +42,8 @@ export async function openFamily(options: {
   readPictures?: ControlCore['readPictures'];
   /** Or the program itself. Then every picture is read in its own time, and the words are kept with it. */
   reader?: Reader | null;
-  /** Only for a program that this one runs inside, on the same computer. null for nobody. */
-  inside?: Inside | null;
+  /** For the program that this one runs inside, on the same computer. */
+  inside: Inside;
 }): Promise<Family> {
   const { dataDir, household, onInternalError, onProblem } = options;
   const pictureDir = join(dataDir, 'pictures');
@@ -65,7 +62,6 @@ export async function openFamily(options: {
   try {
     chmodSync(join(dataDir, databaseFile), 0o600);
     checkKey(db, core.seal);
-    dropEndedSignIns(core);
     // The children were told the old number. If it went up while we were off, what is past the old one must not come back.
     const last = get<{ days: number }>(db, 'SELECT days FROM kept_days')?.days;
     const asTold: ControlCore = { ...core, household: { ...household, keptDays: Math.min(last ?? household.keptDays, household.keptDays) } };
@@ -91,27 +87,32 @@ export async function openFamily(options: {
     const ready = await Promise.all(wanted.map((watch) => watch?.().catch((error: unknown) => { onInternalError(error); return null; })));
     return ready.reduce<string | null>((top, r) => (r && (top === null || isNewer(r.release.version, top)) ? r.release.version : top), null);
   }
-  const inside = options.inside ?? null;
+  const { inside } = options;
+  const changes = createChanges(stopping.signal);
   const api = createFetchHandler({
-    handlers: { ...createHandlers(core, newestVersion), ...control.handlers },
-    identify: async (request) => (inside && isInside(inside, request) ? parentInside(request) : request.headers.has('authorization') ? identifyLaptop(core, request) : identifyParent(core, request)),
+    handlers: noticing(changes, { ...createHandlers(core, newestVersion), ...control.handlers }),
+    identify: async (request) => (isInside(inside, request) ? parentInside(request) : identifyLaptop(core, request)),
     picture: (id, size, caller) => openPicture(core, id, size, caller),
     onInternalError,
   });
-  const fromInside = inside && createInside(core, async (name, input, caller) => {
+  const fromInside = createInside(core, changes, async (name, input, caller) => {
     const { handlers } = control;
-    const context = { caller, request: new Request('http://inside.invalid/'), replyHeaders: new Headers() };
+    const context = { caller, request: new Request('http://inside.invalid/') };
     return (handlers[name] as (input: unknown, given: typeof context) => Promise<unknown>)(input, context);
   });
-  const page = options.parentDir === null ? () => new Response('Not found', { status: 404 }) : loadParentPage(options.parentDir);
+  const notFound = (): Response => new Response('Not found', { status: 404 });
 
   async function answer(request: Request): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/health') return new Response('ok');
     // Anybody else gets the same answer as for a page that never was.
-    if (inside && fromInside && pathname.startsWith('/inside/') && isInside(inside, request)) return fromInside(request);
-    if (!pathname.startsWith('/api/')) return page(request);
-    const limit = bodyLimits[pathname] ?? 20_000;
+    if (pathname.startsWith('/inside/') && isInside(inside, request)) {
+      const reply = await fromInside(request);
+      if (request.method === 'POST' && reply.ok) changes.made();
+      return reply;
+    }
+    if (!pathname.startsWith('/api/')) return notFound();
+    const limit = bodyLimit(pathname.slice('/api/'.length));
     if (Number(request.headers.get('content-length') ?? 0) > limit) return tooBig();
     return api(cutOff(request, limit));
   }
@@ -126,7 +127,7 @@ export async function openFamily(options: {
   if (reader) void track(keepReading(core, reader, onInternalError));
   return {
     fetch: (request) => track(answer(request)),
-    cleanUp: () => track(cleanAll(core, strayAgeMs).then((fault) => { if (fault !== null) throw fault; })),
+    cleanUp: () => track(cleanAll(core, strayAgeMs).then((fault) => { changes.made(); if (fault !== null) throw fault; })),
     async close() {
       stopping.abort(); // Or we would wait for every held check-in.
       await Promise.allSettled(running);
@@ -136,8 +137,6 @@ export async function openFamily(options: {
 }
 
 /** Five hundred gaps are about 80 kB. Everything not listed is a few words. */
-const bodyLimits: Record<string, number> = { '/api/sendMinute': limits.bodyBytes, '/api/sendGaps': 200_000, ...addedBodyLimits };
-
 /** 'bad-request': it would be just as big next time. */
 const tooBig = (): Response => Response.json(ErrorBody.parse({ error: { code: 'bad-request', message: 'Too big' } }),
   { status: statuses['bad-request'], headers: { 'cache-control': 'private, no-store' } });

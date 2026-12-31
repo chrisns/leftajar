@@ -293,20 +293,20 @@ test('a laptop cannot act as a parent, nor a parent as a laptop, nor a stranger 
   await expect(as(null)('myDay', { localDate: null })).rejects.toEqual(code('unauthorised'));
   expect((await post('myDay', '{"localDate":null}', { cookie: 'session=parent', 'content-type': 'application/json' })).status).toBe(403);
 });
-test('a parent signs in and the cookie reaches the reply', async () => {
-  const { post } = setUp({ signIn: async ({ name }, { replyHeaders }) => { replyHeaders.append('set-cookie', 'session=parent; HttpOnly'); return { name }; } });
-  const reply = await post('signIn', '{"name":"Alex","passphrase":"x"}', { 'content-type': 'application/json' });
-  expect(reply.headers.get('set-cookie')).toBe('session=parent; HttpOnly');
-  expect(reply.headers.get('cache-control')).toBe('private, no-store');
+test('no answer sits in a cache, an error no more than the rest', async () => {
+  const { post } = setUp({ myDay: async () => { throw new ApiError('conflict', 'Not now'); } });
+  const headers = { authorization: 'Bearer laptop', 'content-type': 'application/json' };
+  expect((await post('myDay', '{"localDate":null}', headers)).headers.get('cache-control')).toBe('private, no-store');
+  expect((await post('nothing', '{}', headers)).headers.get('cache-control')).toBe('private, no-store');
 });
-test('bad input is refused without repeating it, and a form from another site is refused', async () => {
+test('bad input is refused without repeating it, and so is what is not JSON', async () => {
   const { post, fetch } = setUp();
   const parent = { cookie: 'session=parent', 'content-type': 'application/json' };
   const reply = await post('day', '{"childId":"private words","localDate":null}', parent);
   expect(reply.status).toBe(400);
   expect(await reply.text()).not.toContain('private words');
   expect((await post('overview', 'not json', parent)).status).toBe(400);
-  expect((await post('signOut', '{}', { ...parent, 'content-type': 'text/plain' })).status).toBe(400);
+  expect((await post('overview', '{}', { ...parent, 'content-type': 'text/plain' })).status).toBe(400);
   expect((await post('toString', '{}', parent)).status).toBe(404);
   expect((await fetch(new Request(origin + '/api/overview', { headers: parent }))).status).toBe(400);
 });
@@ -321,8 +321,8 @@ test('pictures come back as pictures, and only to someone known', async () => {
 });
 test('a proxy that is down is worth another try; one that says too big is not', async () => {
   const behind = (status: number) => createClient({ origin, token: null, fetch: async () => new Response('<html>', { status }) });
-  await expect(behind(502)('signOut', {})).rejects.toEqual(code('internal'));
-  await expect(behind(413)('signOut', {})).rejects.toEqual(code('bad-request'));
+  await expect(behind(502)('overview', {})).rejects.toEqual(code('internal'));
+  await expect(behind(413)('overview', {})).rejects.toEqual(code('bad-request'));
 });
 test('a missing handler or an invalid answer fails loudly', async () => {
   const { as, onInternalError } = setUp({ heartbeat: async () => ({ serverTime: 'yesterday', newestVersion: null, keptDays: 7 }) });

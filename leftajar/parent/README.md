@@ -1,27 +1,31 @@
 # The pages
 
-Two pages, the same day on both. The parent's is for a phone, and the server sends it. The child's opens from the sign on the laptop, and is part of the extension.
+Two pages, the same day on both. The parents' is a panel inside Home Assistant, in its colours, for a phone and for a desk. The child's opens from the sign on the laptop, and is part of the extension.
 
 ```sh
-node parent/scripts/build.ts        # writes parent/dist
 node parent/scripts/practice.ts     # both pages with a pretend household, on this machine only
 node parent/test/browser.ts         # looking at pictures, in a real browser. Shots in parent/shots
 node parent/test/control-browser.ts # time, asking and saying. Add part of a name to run only those
 node parent/test/mended-browser.ts  # what people who tried to break it found. Add a letter to run only that one
-node parent/test/with-server.ts     # the built pages against the real server
+node parent/test/with-server.ts     # the parents' page against the real server
 ```
 
-## For the server
+## The parents' page
 
-`parent/dist/pages.json` lists what to serve: `[{ path, file, headers }]`. Each file is whole, with its script and style inside. Send every header as written: the script is refused without its own. The pages call `/api` on the address they came from.
+`src/element.ts` is `<leftajar-page>`, a custom element that Home Assistant opens at `/leftajar`. It gives it `hass`, `narrow` and `route`. It is not in a frame, so there is one address bar, one Back button and one login.
 
-| Path | Page | Who may open it |
-|---|---|---|
-| `/` | Parent | Anyone. It holds nothing until `signIn` sets the cookie |
+- **It has no login and no name of its own.** Every call goes down Home Assistant's own connection, as `leftajar/call`, and `home-assistant/leftajar/page.py` says which parent asks. The page never says who it is.
+- **It hears of news,** from `leftajar/subscribe`, and then asks again. It also asks once a minute, for what only time changes.
+- Everything goes when the login stops being a parent's, open sheets too.
+- Colours, corners and the top bar come from Home Assistant's own names for them, in `src/panel.css`, so it follows any theme. `src/style.css` is shared with the child's page, and has only what is the same on both.
+- Four tabs: **Now**, **Pictures**, **Limits**, **Laptops**. What cannot wait is at the top of all of them. `src/views.ts` draws them.
+- All words from outside go through `html` in `src/html.ts`, which makes them safe.
+
+The tests put it in a pretend Home Assistant, `test/pretend-home-assistant.ts`. The real one is in `home-assistant/test/`.
 
 ## The child's day
 
-The extension shows it: `extension/src/day.ts` calls `startChildPage()` with the laptop's token, and the extension's build puts `src/style.css` in the package. So a change here reaches a child with the next release of the extension, and a parent with the next release of the server.
+The extension shows it: `extension/src/day.ts` calls `startChildPage()` with the laptop's token, and the extension's build puts `src/style.css` in the package. So a change here reaches a child with the next release of the extension, and a parent when Home Assistant is given the new integration.
 
 When home does not answer it shows `whenAway()` instead, which is what the laptop has not sent yet. `notice()` in `src/words.ts` is what the child is told, on this page and when the laptop joins.
 

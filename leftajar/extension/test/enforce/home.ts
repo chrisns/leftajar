@@ -3,13 +3,13 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createClient, type Call, type Rules, type RulesDraft } from '@leftajar/contract';
-import { hashPassphrase, openFamily } from '@leftajar/server';
+import { askingFor, openFamily } from '@leftajar/server';
+import { oldParents, oldSignIn } from '../../../server/test/stored/0.1.0-parents.ts';
 import { openFamily as openOldFamily } from '../../../server/test/stored/0.1.0-server.mjs';
 
 export { noonZone } from '../noon.ts';
 
-const passphrase = 'correct horse battery';
-const passphraseHash = await hashPassphrase(passphrase);
+const token = 'made-afresh-at-each-start';
 
 /** The real family server with an empty disk and made-up people. No port: requests go straight in. */
 export async function openHome(now: () => number, { old = false, timeZone = 'Europe/London', helpLine, ...more }: { old?: boolean; timeZone?: string; helpLine?: string } & Pick<Partial<Parameters<typeof openFamily>[0]>, 'findInDay'> = {}) {
@@ -18,13 +18,15 @@ export async function openHome(now: () => number, { old = false, timeZone = 'Eur
   const pictureKey = randomBytes(32);
   /** Juniper's messages, on or off. */
   let help = helpLine;
-  const start = (copyMessages: boolean): ReturnType<typeof openFamily> => (old ? openOldFamily : openFamily)({
-    dataDir, releaseDir, parentDir: null, pictureKey, now, ...more, onInternalError: (e) => { problems.push(e); }, onProblem: () => undefined,
-    household: {
-      timeZone, keptDays: 7, ...(help !== undefined && { helpLine: help }), parents: [{ name: 'Alex', passphraseHash }, { name: 'Sam', passphraseHash }],
+  const start = (copyMessages: boolean): ReturnType<typeof openFamily> => {
+    const both = { dataDir, releaseDir, pictureKey, now, onInternalError: (e: unknown) => { problems.push(e); }, onProblem: () => undefined };
+    const household = {
+      timeZone, keptDays: 7, ...(help !== undefined && { helpLine: help }),
       children: [{ childId: 'child-1', name: 'Juniper', updates: 'trial', ...(copyMessages && { copyMessages }) }, { childId: 'child-2', name: 'Rowan', updates: 'trial' }],
-    },
-  });
+    };
+    return old ? openOldFamily({ ...both, parentDir: null, household: { ...household, parents: oldParents } })
+      : openFamily({ ...both, ...more, inside: { token }, household: { ...household, parents: [{ name: 'Alex' }, { name: 'Sam' }] } });
+  };
   let family = await start(false);
   /** Set to drop a reply after the server has acted on it, or to be out of reach. */
   const net = { online: true, loseNextReply: null as string | null };
@@ -39,9 +41,8 @@ export async function openHome(now: () => number, { old = false, timeZone = 'Eur
   };
   const as = (token: string | null): Call => createClient({ origin: 'http://home.example', token, fetch });
   async function parent(name = 'Alex'): Promise<Call> {
-    const reply = await family.fetch(new Request('http://home.example/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, passphrase }) }));
-    const cookie = reply.headers.get('set-cookie')!.split(';')[0]!;
-    return createClient({ origin: 'http://home.example', token: null, fetch: (request) => { request.headers.set('cookie', cookie); return family.fetch(request); } });
+    const headers = Object.entries(old ? await oldSignIn(family.fetch, 'http://home.example', name) : askingFor(token, name));
+    return createClient({ origin: 'http://home.example', token: null, fetch: (request) => { for (const [key, value] of headers) request.headers.set(key, value); return family.fetch(request); } });
   }
   async function join_(childId = 'child-1', installId: string = randomUUID()) {
     const { code } = await (await parent())('makePairingCode', { childId });

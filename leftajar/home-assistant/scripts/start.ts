@@ -23,29 +23,24 @@ type Wanted = {
   /** This computer's own address. Its certificate is for this. */
   address: string;
   port: number;
-  /** The proxies in front of it, if there are any. */
-  proxies?: string[];
   owner: { name: string; username: string };
 };
 
-/**
- * A certificate for this computer's address, and the authority that whatever sits in front must trust. Ten years, because when one runs
- * out laptops lose home and nobody is told. A new pair needs the new authority.pem given to whatever sits in front.
- */
-export function certify(out: string, address: string): void {
+/** A certificate for this computer's address, and the authority that a laptop must trust. */
+function certify(out: string, address: string): void {
   const openssl = (...args: string[]): void => { execFileSync('openssl', args, { cwd: out, stdio: 'ignore' }); };
   const subject = `${isIP(address) ? 'IP' : 'DNS'}:${address}`;
   writeFileSync(out + 'leaf.cnf', `subjectAltName=${subject}\nbasicConstraints=CA:FALSE\nextendedKeyUsage=serverAuth\n`);
-  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'authority.key', '-out', 'authority.pem', '-days', '3650', '-subj', '/CN=Leftajar try-out authority',
+  openssl('req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'authority.key', '-out', 'authority.pem', '-days', '365', '-subj', '/CN=Leftajar try-out authority',
     '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign');
   openssl('req', '-newkey', 'rsa:2048', '-nodes', '-keyout', 'config/privkey.pem', '-out', 'leaf.csr', '-subj', '/CN=Leftajar try-out');
-  openssl('x509', '-req', '-in', 'leaf.csr', '-CA', 'authority.pem', '-CAkey', 'authority.key', '-set_serial', '1', '-days', '3649', '-extfile', 'leaf.cnf', '-out', 'config/fullchain.pem');
+  openssl('x509', '-req', '-in', 'leaf.csr', '-CA', 'authority.pem', '-CAkey', 'authority.key', '-set_serial', '1', '-days', '364', '-extfile', 'leaf.cnf', '-out', 'config/fullchain.pem');
   // So nobody can make another certificate that a laptop trusting this one would take.
   for (const file of ['authority.key', 'leaf.csr', 'leaf.cnf']) rmSync(out + file);
 }
 
 /** A Home Assistant in Docker that stays, with the integration in place but not yet added, and somebody who can sign in. */
-export async function startHomeAssistant({ name, out, address, port, proxies = [], owner }: Wanted) {
+export async function startHomeAssistant({ name, out, address, port, owner }: Wanted) {
   if (docker('ps', '-aq', '--filter', `name=^${name}$`) !== '') throw new Error('There is one already. Take it away first, with --remove');
   await import('./build.ts');
   const config = out + 'config/';
@@ -55,8 +50,7 @@ export async function startHomeAssistant({ name, out, address, port, proxies = [
   certify(out, address);
   setDefaultCACertificates([readFileSync(out + 'authority.pem', 'utf8')]);
   writeFileSync(config + 'configuration.yaml', [
-    'default_config:', 'homeassistant:', '  time_zone: Europe/London', 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem',
-    ...(proxies.length > 0 ? ['  use_x_forwarded_for: true', `  trusted_proxies: [${proxies.join(', ')}]`] : []), '',
+    'default_config:', 'homeassistant:', '  time_zone: Europe/London', 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem', '',
   ].join('\n'));
   const origin = `https://${address}:${port}`;
   const talk = talkTo(() => origin);
@@ -74,17 +68,18 @@ export async function startHomeAssistant({ name, out, address, port, proxies = [
   for (const step of ['core_config', 'analytics']) await json(post('/api/onboarding/' + step, {}, bearer));
   await json(post('/api/onboarding/integration', { client_id: origin + '/', redirect_uri: origin + '/' }, bearer));
 
-  const addLogin = async (name: string, username: string): Promise<string> => {
+  /** Not an administrator. */
+  const addLogin = async (name: string, username: string): Promise<{ id: string; password: string }> => {
     const { user } = await command<{ user: { id: string } }>(token, { type: 'config/auth/create', name, group_ids: ['system-users'] });
     const secret = password();
     await command(token, { type: 'config/auth_provider/homeassistant/create', user_id: user.id, username, password: secret });
-    return secret;
+    return { id: user.id, password: secret };
   };
   const flow = (body: object, id = ''): Promise<{ flow_id: string; type: string; step_id?: string; errors?: object; result?: { entry_id: string } }> =>
     json(post('/api/config/config_entries/flow' + (id && '/' + id), body, bearer));
   const ownerId = (await command<{ id: string; name: string }[]>(token, { type: 'config/auth/list' })).find((user) => user.name === owner.name)!.id;
 
-  /** A page with each laptop's newest picture and each child's times and controls. */
+  /** A page with each child's times and controls. */
   async function makeDashboard(): Promise<void> {
     type Device = { id: string; name: string; model: string | null; manufacturer: string | null };
     type Entity = { entity_id: string; device_id: string | null; disabled_by: string | null };
@@ -97,7 +92,6 @@ export async function startHomeAssistant({ name, out, address, port, proxies = [
     const views = devices.filter((d) => d.model === 'Child').map((child) => ({
       title: child.name, path: child.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'), cards: [
         ...devices.filter((d) => d.model === 'Chromebook' && d.name.startsWith(child.name + ' ')).flatMap((laptop) => [
-          ...of(laptop, /^image\./).map((entity) => ({ type: 'picture-entity', entity, show_name: true, show_state: false })),
           { type: 'entities', title: laptop.name, entities: of(laptop, /^(sensor|binary_sensor)\./) },
         ]),
         { type: 'entities', title: 'Now', entities: [...of(child, /^(sensor|binary_sensor|event)\./), ...of(child, /^button\./), ...of(child, /^switch\..*stopped/)] },

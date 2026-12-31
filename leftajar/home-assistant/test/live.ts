@@ -6,10 +6,11 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { setDefaultCACertificates } from 'node:tls';
-import { createClient, limits, RulesDraft, type MinuteUpload } from '@leftajar/contract';
+import { setTimeout as pause } from 'node:timers/promises';
+import { connect, setDefaultCACertificates, type TLSSocket } from 'node:tls';
+import { createClient, limits, routes, RulesDraft, type Call, type MinuteUpload, type RouteName } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
-import { chromium } from 'playwright';
+import { chromium, type Locator, type Page } from 'playwright';
 import { makeCertificates } from '../../server/test/certificates.ts';
 import { talkTo } from './talk.ts';
 import '../scripts/build.ts';
@@ -23,17 +24,17 @@ setDefaultCACertificates([certificates.ca]);
 const docker = (...args: string[]): string => execFileSync('docker', args, { encoding: 'utf8' }).trim();
 const inside = (script: string): string => docker('exec', name, 'sh', '-c', script);
 const passed = (what: string): void => { console.log('ok    ' + what); };
-const passphrase = 'made up ' + randomUUID();
 /** In every title and address sent, so that we can look for them where they must not be. */
 const mark = 'zq' + randomBytes(6).toString('hex');
-const { until, post, json, tokenFor, command } = talkTo(() => origin);
+const { until, post, json, tokenFor, signIn, command, parentCall } = talkTo(() => origin);
 let origin = '';
 
 type Step = { flow_id: string; type: string; step_id?: string; menu_options?: string[]; errors?: Record<string, string>; result?: { entry_id: string; state: string }; reason?: string };
 
 const started = (): Promise<unknown> => until('Home Assistant', async () => (await fetch(origin + '/manifest.json')).ok);
 function findOrigin(): void { origin = 'https://localhost:' + docker('port', name, '8123/tcp').split('\n')[0]!.split(':').pop()!; }
-const running = (): Promise<unknown> => until('the family server', async () => (await fetch(origin + '/leftajar')).ok, 60);
+const running = (): Promise<unknown> => until('the server', () => parent('overview', {}), 60);
+let parent: Call;
 
 try {
   mkdirSync(join(config, 'custom_components'), { recursive: true });
@@ -62,17 +63,28 @@ try {
   const administrator = await tokenFor(auth_code);
   // Else it takes its new certificate settings back after five minutes.
   await command(administrator, { type: 'http/config/promote' });
+  const bearer = { authorization: 'Bearer ' + administrator };
+  // Until these are answered it shows everybody its first questions, whatever they came for.
+  for (const step of ['core_config', 'analytics']) await json(post('/api/onboarding/' + step, {}, bearer));
+  await json(post('/api/onboarding/integration', { client_id: origin + '/', redirect_uri: origin + '/' }, bearer));
   passed('Home Assistant is up, with an administrator');
 
-  const bearer = { authorization: 'Bearer ' + administrator };
   const { version } = JSON.parse(readFileSync(import.meta.dirname + '/../../extension/package.json', 'utf8')) as { version: string };
   assert.equal((await command<{ version: string }>(administrator, { type: 'manifest/get', integration: 'leftajar' })).version, version);
   passed("it shows the extension's own version number, " + version);
   const flow = (body: object, id = ''): Promise<Step> => json<Step>(post('/api/config/config_entries/flow' + (id && '/' + id), body, bearer));
-  const menu = await flow({ handler: 'leftajar' });
-  assert.deepEqual(menu.menu_options, ['new', 'bring']);
-  const { flow_id: id } = await flow({ next_step_id: 'new' }, menu.flow_id);
-  const good = { address: origin, folder: '/leftajar', children: ['Juniper', 'Rowan'], updates: 'trial' };
+  // Sam is a parent who does not look after Home Assistant. Juniper is a child. The mirror is a screen on the wall, and may only look.
+  const addLogin = async (called: string, group = 'system-users'): Promise<{ id: string; password: string; token: string }> => {
+    const { user: { id } } = await command<{ user: { id: string } }>(administrator, { type: 'config/auth/create', name: called, group_ids: [group] });
+    const password = randomUUID();
+    await command(administrator, { type: 'config/auth_provider/homeassistant/create', user_id: id, username: called.toLowerCase(), password });
+    return { id, password, token: await signIn(called.toLowerCase(), password) };
+  };
+  const [sam, young, mirror] = [await addLogin('Sam'), await addLogin('Juniper'), await addLogin('Mirror', 'system-read-only')];
+  const me = (await command<{ id: string; name: string }[]>(administrator, { type: 'config/auth/list' })).find((u) => u.name === 'Alex')!;
+  const { flow_id: id, step_id } = await flow({ handler: 'leftajar' });
+  assert.equal(step_id, 'new');
+  const good = { address: origin, folder: '/leftajar', parents: [me.id, sam.id], children: ['Juniper', 'Rowan'] };
   for (const [change, errors] of [
     [{ address: 'http://192.0.2.10:8123' }, { address: 'address' }],
     [{ address: 'https://home.example.org/leftajar' }, { address: 'address' }],
@@ -80,28 +92,25 @@ try {
     [{ folder: '/config' }, { folder: 'folder_backed_up' }],
     [{ folder: '/' }, { folder: 'folder_backed_up' }],
     [{ folder: '/var' }, { folder: 'folder_in_container' }],
-    [{ children: [' '] }, { children: 'children' }],
+    [{ parents: [] }, { parents: 'parents' }],
   ] as const) assert.deepEqual((await flow({ ...good, ...change }, id)).errors, errors);
   passed('it refuses plain http, and every folder that is backed up or would be lost');
-  assert.equal((await flow(good, id)).step_id, 'parent');
-  assert.deepEqual((await flow({ name: 'Alex', passphrase: 'short', another: false }, id)).errors, { passphrase: 'passphrase' });
-  const [me] = await command<{ id: string }[]>(administrator, { type: 'config/auth/list' }).then((all) => all.filter((u) => (u as { name?: string }).name === 'Alex'));
-  const made = await flow({ name: 'Alex', passphrase, login: me!.id, another: false }, id);
+  const made = await flow(good, id);
   assert.equal(made.type, 'create_entry');
+  parent = parentCall(administrator);
+  const sams = parentCall(sam.token);
   await running();
   passed('it is added, and its server starts');
 
-  const signedIn = await post('/api/signIn', { name: 'Alex', passphrase });
-  assert.equal(signedIn.status, 200);
-  assert.equal(signedIn.headers.getSetCookie().length, 2);
-  const cookie = signedIn.headers.getSetCookie()[0]!.split(';')[0]!;
-  const parent = createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie + '; other=1'); return fetch(request); } });
+  assert.deepEqual([(await parent('overview', {})).you, (await sams('overview', {})).you], ['Alex', 'Sam']);
   const [child, other] = (await parent('overview', {})).children;
   const { code } = await parent('makePairingCode', { childId: child!.childId });
   const { token } = await createClient({ origin, token: null, fetch })('pair', { code, installId: randomUUID(), laptopName: 'Blue laptop', version: '0.2.0' });
   const laptop = createClient({ origin, token, fetch });
-  passed('a parent signs in, and a laptop joins with no Home Assistant login');
+  passed("each parent is known by their Home Assistant login, and a laptop joins with none");
 
+  /** The smallest there is that a browser can draw. */
+  const jpeg = '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
   const area = { left: 0, top: 0, width: 1366, height: 768 };
   const picture = (size: number): string => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), randomBytes(size)]).toString('base64');
   const minute = (sizes: number[]): MinuteUpload => {
@@ -114,7 +123,8 @@ try {
   const small = minute([20_000]);
   await laptop('sendMinute', small);
   const id1 = small.windows[0]!.pictured ? small.windows[0]!.picture.id : '';
-  const shown = await fetch(`${origin}/api/picture/${id1}/full`, { headers: { cookie } });
+  const pictureUrl = (id: string): string => `${origin}/api/leftajar/picture/${id}/full`;
+  const shown = await fetch(pictureUrl(id1), { headers: { authorization: 'Bearer ' + sam.token } });
   assert.equal(shown.status, 200);
   assert.equal(Buffer.from(await shown.arrayBuffer()).toString('base64'), small.windows[0]!.pictured ? small.windows[0]!.picture.full : '');
   assert.match(shown.headers.get('cache-control') ?? '', /no-store/);
@@ -144,27 +154,30 @@ try {
   await laptop('raiseFlag', { id: randomUUID(), at: new Date().toISOString(), pictureId: id1, what: 'something-else' });
   passed('limits reach a waiting laptop at once, and the upset button is heard');
 
-  // Everybody else with a Home Assistant login.
-  const { user: person } = await command<{ user: { id: string } }>(administrator, { type: 'config/auth/create', name: 'Juniper', group_ids: ['system-users'] });
-  const login = { username: 'juniper', password: randomUUID() };
-  await command(administrator, { type: 'config/auth_provider/homeassistant/create', user_id: person.id, ...login });
-  const start = await json<{ flow_id: string }>(post('/auth/login_flow', { client_id: origin + '/', handler: ['homeassistant', null], redirect_uri: origin + '/' }));
-  const { result } = await json<{ result: string }>(post('/auth/login_flow/' + start.flow_id, { client_id: origin + '/', ...login }));
-  const young = await tokenFor(result);
-  for (const [who, headers] of Object.entries({ administrator: bearer, child: { authorization: 'Bearer ' + young }, nobody: {} })) {
-    assert.equal((await fetch(`${origin}/api/picture/${id1}/full`, { headers })).status, 401, who);
-    for (const [call, input] of [['overview', {}], ['day', { childId: child!.childId, localDate: '2026-12-29' }], ['search', { childId: child!.childId, words: 'x' }]] as const) {
-      assert.equal((await post('/api/' + call, input, headers)).status, 401, `${who}: ${call}`);
-    }
+  // Everybody else with a Home Assistant login. Each thing a parent can do is asked for by name, whatever the page would have shown them.
+  const parentsCalls = (Object.keys(routes) as RouteName[]).filter((call) => routes[call].caller === 'parent');
+  for (const [who, theirs] of Object.entries({ child: young.token, mirror: mirror.token })) {
+    for (const call of parentsCalls) await assert.rejects(command(theirs, { type: 'leftajar/call', name: call, input: { childId: child!.childId } }), /not_a_parent/, `${who}: ${call}`);
+    await assert.rejects(command(theirs, { type: 'leftajar/subscribe' }), /not_a_parent/, who);
+    assert.equal((await fetch(pictureUrl(id1), { headers: { authorization: 'Bearer ' + theirs } })).status, 404, who);
   }
-  assert.equal((await fetch(`${origin}/api/picture/${id1}/full`, { headers: { cookie, 'sec-fetch-site': 'same-site' } })).status, 401);
-  assert.equal((await post('/api/config/config_entries/flow', { handler: 'leftajar' }, { authorization: 'Bearer ' + young })).status, 401);
-  passed('a Home Assistant login, an administrator\'s or a child\'s, opens nothing');
-  assert.ok((await fetch(origin + '/api/config', { headers: { authorization: 'Bearer ' + young } })).ok);
+  assert.equal((await post('/api/config/config_entries/flow', { handler: 'leftajar' }, { authorization: 'Bearer ' + young.token })).status, 401);
+  // And from outside, with a login or without, there is no such address at all. A laptop's own calls want the laptop's own token.
+  for (const headers of [bearer, { authorization: 'Bearer ' + token }, {}] as Record<string, string>[]) {
+    for (const call of parentsCalls) assert.equal((await post('/api/' + call, {}, headers)).status, 404, call);
+    for (const gone of ['signIn', 'signOut']) assert.equal((await post('/api/' + gone, {}, headers)).status, 404, gone);
+  }
+  assert.equal((await fetch(pictureUrl(id1))).status, 401);
+  assert.equal((await fetch(`${origin}/api/picture/${id1}/full`, { headers: bearer })).status, 401);
+  assert.equal((await post('/api/myDay', { localDate: null }, bearer)).status, 401);
+  // A laptop's calls are not for a parent's login, and nobody can say that they are somebody else.
+  await assert.rejects(command(administrator, { type: 'leftajar/call', name: 'myDay', input: {} }), /invalid_format/);
+  await assert.rejects(command(administrator, { type: 'leftajar/call', name: 'overview', input: {}, who: 'Sam' }), /invalid_format/);
+  passed("a child's login, the mirror's, and nobody's: no call answers them, and no parent's call has an address outside");
+  assert.ok((await fetch(origin + '/api/config', { headers: { authorization: 'Bearer ' + young.token } })).ok);
   for (let i = 0; i < 12; i += 1) await fetch(`${origin}/api/picture/${id1}/full`);
   assert.equal(inside('cat /config/ip_bans.yaml 2>/dev/null || true'), '');
   passed('a refused laptop is not taken for somebody guessing Home Assistant passwords');
-
 
   // ---------- Home Assistant's own devices, controls and media ----------
   type State = { entity_id: string; state: string; attributes: Record<string, unknown> };
@@ -214,11 +227,11 @@ try {
     ['button.press', { entity_id: 'button.juniper_give_15_more_minutes' }], ['switch.turn_on', { entity_id: 'switch.juniper_fun_stopped_for_today' }],
     ['switch.turn_on', { entity_id: 'switch.juniper_zoom_calls_allowed' }], ['number.set_value', { entity_id: 'number.juniper_fun_on_a_school_day', value: 200 }],
     ['leftajar.give_time', { device_id: juniper!.id, minutes: 60 }],
-  ] as const) assert.equal((await act(young, action, data)).ok, false, action);
+  ] as const) assert.equal((await act(young.token, action, data)).ok, false, action);
   assert.equal((await orderBy()).length, count);
   passed('a child\'s login can press none of them');
   // Home Assistant lets any login run an automation by hand, and the run no longer says whose it was.
-  for (const automation of ['automation.treat', 'automation.chain', 'automation.sends', 'automation.turns', 'automation.far']) await act(young, 'automation.trigger', { entity_id: automation });
+  for (const automation of ['automation.treat', 'automation.chain', 'automation.sends', 'automation.turns', 'automation.far']) await act(young.token, 'automation.trigger', { entity_id: automation });
   await new Promise((resolve) => { setTimeout(resolve, 2000); });
   assert.equal((await orderBy()).length, count);
   for (const [i, automation] of ['automation.treat', 'automation.chain', 'automation.sends', 'automation.turns', 'automation.far'].entries()) {
@@ -247,22 +260,24 @@ try {
 
   const deviceId = (await parent('overview', {})).children[0]!.laptops[0]!.deviceId;
   const newest = 'media-source://leftajar/newest/' + deviceId;
-  for (const id of ['media-source://leftajar', folder.media_content_id]) await assert.rejects(browse(young, id), /for parents/);
-  for (const id of [seen.media_content_id, newest]) await assert.rejects(resolve(young, id), /for parents/);
-  assert.equal((await fetch(`${origin}/api/leftajar/picture/${id1}/full`, { headers: { authorization: 'Bearer ' + young } })).status, 404);
-  assert.equal((await fetch(`${origin}/api/leftajar/picture/${id1}/full`)).status, 401);
-  // But for one: the newest, which is an entity, and so is everybody's.
-  const image = await until('the newest picture', async () => { const s = await state('image.juniper_blue_laptop_newest_picture'); return s && s.state !== 'unknown' ? s : null; }, 30);
+  for (const id of ['media-source://leftajar', folder.media_content_id]) await assert.rejects(browse(young.token, id), /for parents/);
+  for (const id of [seen.media_content_id, newest]) await assert.rejects(resolve(young.token, id), /for parents/);
+  // But for one: the newest, once a parent turns that on. It is an entity, and so is everybody's.
+  const off = (await command<{ entity_id: string; disabled_by: string | null }[]>(administrator, { type: 'config/entity_registry/list' })).find((e) => e.entity_id === 'image.juniper_blue_laptop_newest_picture');
+  assert.equal(off?.disabled_by, 'integration');
+  await command(administrator, { type: 'config/entity_registry/update', entity_id: off.entity_id, disabled_by: null });
+  const image = await until('the newest picture', async () => { const s = await state('image.juniper_blue_laptop_newest_picture'); return s?.attributes['entity_picture'] && !['unknown', 'unavailable'].includes(s.state) ? s : null; }, 90); // Home Assistant waits half a minute before it reads Leftajar again.
+  await running();
   const everybodys = origin + String(image.attributes['entity_picture']);
-  const newestShown = await fetch(everybodys, { headers: { authorization: 'Bearer ' + young } });
+  const newestShown = await fetch(everybodys, { headers: { authorization: 'Bearer ' + young.token } });
   assert.equal(newestShown.status, 200);
   for (const file of ['/config/www/saved.jpg', '/media/saved.jpg']) {
-    for (const who of [young, administrator]) await act(who, 'image.snapshot', { entity_id: image.entity_id, filename: file });
+    for (const who of [young.token, administrator]) await act(who, 'image.snapshot', { entity_id: image.entity_id, filename: file });
     assert.equal(inside(`ls ${file} 2>/dev/null || true`), '', file);
   }
   const bigPictures = big.windows.flatMap((w) => (w.pictured ? [w.picture.full] : []));
   assert.ok(bigPictures.includes(Buffer.from(await newestShown.arrayBuffer()).toString('base64')));
-  const childSees = JSON.stringify(await json(fetch(origin + '/api/states', { headers: { authorization: 'Bearer ' + young } })));
+  const childSees = JSON.stringify(await json(fetch(origin + '/api/states', { headers: { authorization: 'Bearer ' + young.token } })));
   for (const secret of [mark, id1, 'upset', 'spoke_up']) assert.equal(childSees.includes(secret), false, secret);
   passed('a child\'s login finds no picture but the newest, and nothing of what anybody said');
 
@@ -308,19 +323,64 @@ try {
 
   // Told in so many words, only once a parent chooses it. The same form takes a login away.
   const options = (body: object, of = ''): Promise<Step> => json<Step>(post('/api/config/config_entries/options/flow' + (of && '/' + of), body, bearer));
-  const form = await options({ handler: made.result!.entry_id });
-  assert.equal((await options({}, form.flow_id)).step_id, 'tell');
-  await options({ tell_upset: true }, form.flow_id);
+  const choices = { kept_days: 7, help_line: 'Childline', tell_upset: true };
+  assert.deepEqual((await options({ ...choices, parents: [] }, (await options({ handler: made.result!.entry_id })).flow_id)).errors, { parents: 'parents' });
+  assert.equal((await options({ ...choices, parents: [sam.id] }, (await options({ handler: made.result!.entry_id })).flow_id)).type, 'create_entry');
   await until('the choice', async () => (await state('event.juniper_spoke_up'))?.state === 'unknown', 30);
+  await assert.rejects(parent('overview', {}), /not_a_parent/);
+  assert.equal((await fetch(pictureUrl(id2), { headers: bearer })).status, 404);
+  parent = sams;
+  await running();
   await assert.rejects(browse(administrator, 'media-source://leftajar'), /for parents/);
   assert.equal((await act(administrator, 'button.press', { entity_id: 'button.juniper_give_15_more_minutes' })).ok, false);
   await laptop('tell', { id: randomUUID(), at: new Date().toISOString() });
   await until('the event', async () => (await state('event.juniper_spoke_up'))?.state !== 'unknown', 30);
   passed('an administrator who is no parent is refused too, and "spoke up" is there only when chosen');
 
-  const plain = await fetch(origin + '/leftajar', { headers: { 'x-forwarded-for': '192.0.2.7', 'x-forwarded-proto': 'http' } });
+  const plain = await post('/api/myRules', {}, { authorization: 'Bearer ' + token, 'x-forwarded-for': '192.0.2.7', 'x-forwarded-proto': 'http' });
   assert.equal(plain.status, 403);
-  passed('it answers nobody who came by plain http');
+  passed('it answers no laptop that came by plain http');
+
+  // Strangers who promise a body and never send it, more of them than there are connections to share. Some show a pass that is not one.
+  const { port } = new URL(origin);
+  const typed = (path: string, method = 'GET', headers: Record<string, string> = {}): Promise<string> => new Promise((resolve, reject) => {
+    const socket = connect({ host: 'localhost', port: Number(port) }, () => {
+      socket.write([`${method} ${path} HTTP/1.1`, 'host: localhost', ...Object.entries(headers).map((h) => h.join(': ')), '', ''].join('\r\n'));
+    });
+    socket.once('data', (data) => { resolve(data.toString()); socket.destroy(); }).once('error', reject);
+  });
+  const slow = [...Array(300).keys()].map((n) => connect({ host: 'localhost', port: Number(port) }, function (this: TLSSocket) {
+    this.write(`POST /api/${n % 3 ? 'pair' : 'sendMinute'} HTTP/1.1\r\nhost: localhost\r\ncontent-type: application/json\r\nauthorization: Bearer ${n}\r\ncontent-length: 1000\r\n\r\n{`);
+  }).on('error', () => undefined));
+  await pause(3000);
+  const from = Date.now();
+  await Promise.all([laptop('myRules', {}), parent('overview', {})]);
+  assert.ok(Date.now() - from < 3000, `an honest call took ${Date.now() - from} ms`);
+  for (const socket of slow) socket.destroy();
+  assert.match(await typed('/api/myRules', 'POST', { 'content-type': 'application/json', 'content-length': '20001' }), / 400 /);
+  for (const path of ['/api/picture/../control', '/api/picture/%2e%2e/control', '/api/picture/..%2fcontrol/small', '/api/picture/..\\..\\health/small', '/update/../health', '/update/trial/..%2f..%2fhealth', '/update/trial/other.txt'])
+    assert.match(await typed(path), /^HTTP\/1.1 40[045] (?![^]*"error")/, path); // Not one of the server's own refusals.
+  passed('strangers who hang on keep nobody waiting, and no address leads anywhere else on the server');
+
+  // Another child, by the button on Leftajar's page in the settings. The same name, taken out and put back, is the same child.
+  const childFlow = (body: object, of = ''): Promise<Step> => json<Step>(post('/api/config/config_entries/subentries/flow' + (of && '/' + of), body, bearer));
+  const addChild = async (called: string): Promise<Step> => childFlow({ name: called, copy_messages: false, more: { updates: 'trial' } }, (await childFlow({ handler: [made.result!.entry_id, 'child'] })).flow_id);
+  const children = async (): Promise<Map<string, string>> => new Map((await parent('overview', {})).children.map((c) => [c.name, c.childId]));
+  assert.deepEqual((await addChild('juniper')).errors, { name: 'name' });
+  assert.equal((await addChild('Hazel')).type, 'create_entry');
+  const hazel = await until('another child', async () => (await children()).get('Hazel'), 30);
+  const subentries = await command<{ subentry_id: string; title: string }[]>(administrator, { type: 'config_entries/subentries/list', entry_id: made.result!.entry_id });
+  await command(administrator, { type: 'config_entries/subentries/delete', entry_id: made.result!.entry_id, subentry_id: subentries.find((s) => s.title === 'Hazel')!.subentry_id });
+  await until('one child fewer', async () => !(await children()).has('Hazel'), 30);
+  await addChild('Hazel');
+  assert.equal(await until('Hazel again', async () => (await children()).get('Hazel'), 30), hazel);
+  passed('a child is added and taken out by a button, and put back is the same child');
+
+  assert.match(JSON.stringify(await options({ handler: made.result!.entry_id })), /"suggested_value":"Childline"/);
+  const told2 = JSON.stringify(await json(fetch(`${origin}/api/diagnostics/config_entry/${made.result!.entry_id}`, { headers: bearer })));
+  assert.match(told2, /"help_line":"childline"/); // Not only the word: the number to ring goes with it.
+  for (const secret of ['Juniper', 'Sam', mark, sam.id, new URL(origin).hostname + ':']) assert.equal(told2.includes(secret), false, secret);
+  passed('what Home Assistant offers to download when something is wrong names nobody');
 
   const crx = Buffer.concat([Buffer.from('Cr24'), Buffer.from([3, 0, 0, 0]), randomBytes(300_000)]);
   const release = join(work, 'trial');
@@ -338,31 +398,89 @@ try {
   for (const path of ['/update/../data/leftajar.sqlite', '/update/trial/..%2f..%2fdata%2fleftajar.sqlite', '/update/data/leftajar.sqlite']) assert.notEqual((await fetch(origin + path)).status, 200, path);
   passed('laptops get their signed update without a login');
 
-  const browser = await chromium.launch();
+  // Home Assistant's service worker, which could keep a copy of what goes by, runs only where the certificate is trusted.
+  const browser = await chromium.launch({ args: ['--ignore-certificate-errors'] });
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
-    const page = await context.newPage();
     const faults: string[] = [];
-    page.on('pageerror', (e) => { faults.push(e.message); });
-    page.on('console', (m) => { if (m.type() === 'error' && !/401/.test(m.text())) faults.push(m.text()); });
-    // Home Assistant first, so that its service worker is there. It must not keep a picture or an old page.
-    await page.goto(origin + '/');
-    await page.waitForLoadState('load');
-    await page.goto(origin + '/leftajar');
-    await page.getByLabel('Your name').fill('Alex');
-    await page.getByLabel('Passphrase').fill(passphrase);
-    await page.getByRole('button', { name: 'Sign in' }).click();
-    await page.getByText('Blue laptop').first().waitFor({ timeout: 15_000 });
+    /** Straight to an address inside Leftajar, as from a link, and through Home Assistant's own first page. */
+    const open = async (username: string, password: string, to: string, more: object = {}): Promise<{ page: Page; ours: Locator }> => {
+      const page = await (await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: 'en-GB', ignoreHTTPSErrors: true, ...more })).newPage();
+      page.setDefaultTimeout(20_000);
+      page.on('pageerror', (e) => { faults.push(e.message); });
+      page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
+      await page.goto(origin + to);
+      await page.locator('input[name=username]').fill(username);
+      await page.locator('input[name=password]').fill(password);
+      await page.keyboard.press('Enter');
+      return { page, ours: page.locator('leftajar-page') };
+    };
+    // What a page is called is written by whoever made that page, and it is read here by somebody signed in to everything in the house.
+    const nasty = minute([20_000]);
+    const title = `<img src=x onerror="window.took=1">"><script>window.took=1</script>\${1}'`;
+    if (nasty.windows[0]!.pictured) Object.assign(nasty.windows[0]!, { page: { url: 'https://nasty.example/"><img src=x onerror=window.took=1>', title }, picture: { ...nasty.windows[0]!.picture, full: jpeg, small: jpeg } });
+    await laptop('sendMinute', nasty);
+
+    const { page, ours } = await open('sam', sam.password, '/leftajar/pictures/' + child!.childId);
+    await ours.getByRole('heading', { name: 'Juniper', exact: true }).waitFor();
+    if (localDate !== new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date())) await ours.getByRole('button', { name: 'Day before' }).click();
+    const frame = ours.locator('button.frame', { hasText: title }).or(ours.getByRole('button', { name: title })).first();
+    await frame.click();
+    await ours.locator('dialog[open]').getByText(title).first().waitFor();
+    await ours.locator('dialog[open] img[data-state=shown]').first().waitFor();
+    assert.equal(await page.evaluate(() => (window as { took?: number }).took), undefined);
+    await page.keyboard.press('Escape');
+    passed('the page opens at an address inside it, shows a picture, and runs nothing that a title says');
+
+    // The tabs are addresses of Home Assistant's own, and the list beside it has it for a parent.
+    await ours.getByRole('link', { name: 'Laptops', exact: true }).click();
+    await ours.getByText('Blue laptop').first().waitFor();
+    assert.equal(new URL(page.url()).pathname, '/leftajar/laptops');
+    await page.locator('ha-sidebar').getByText('Leftajar', { exact: true }).waitFor();
+    // Home Assistant has keys of its own, such as e and c, that open its search over whatever is there.
+    await ours.getByRole('link', { name: 'Now', exact: true }).click();
+    await ours.getByRole('button', { name: /^Open a site/ }).first().click();
+    const box = ours.locator('dialog[open] input').first();
+    await box.pressSequentially('ecam.example');
+    assert.equal(await box.inputValue(), 'ecam.example');
+    assert.equal(await page.evaluate(() => document.querySelector('home-assistant')!.shadowRoot!.querySelector('ha-quick-bar, ha-voice-command-dialog')), null);
+    await page.keyboard.press('Escape');
+    // What the other parent does is seen without a wait for the next minute.
+    const [stop] = [ours.getByText('Stopped', { exact: false }).first(), await act(sam.token, 'switch.turn_on', { entity_id: 'switch.juniper_fun_stopped_for_today' })];
+    await stop.waitFor({ timeout: 10_000 });
+    passed('its tabs, the keys, and news from elsewhere all work inside Home Assistant');
+
+    const phone = await open('sam', sam.password, '/leftajar', { viewport: { width: 390, height: 844 }, colorScheme: 'dark', isMobile: true, hasTouch: true });
+    await phone.ours.getByRole('link', { name: 'Limits', exact: true }).click();
+    await phone.ours.getByText('Homework and other sites').waitFor();
+    assert.equal(await phone.page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await phone.ours.getByRole('button', { name: 'Show or hide the list of pages' }).click();
+    await phone.page.locator('ha-sidebar').getByText('Leftajar', { exact: true }).waitFor();
+    passed('and on a phone, in the dark');
+
+    for (const [username, password] of [['juniper', young.password], ['mirror', mirror.password], ['alex', user.password]] as const) {
+      const theirs = await open(username, password, '/leftajar/pictures');
+      await theirs.ours.getByText("This login is not one of the parents'").waitFor();
+      assert.doesNotMatch(await theirs.ours.innerText(), /Rowan|Blue laptop/, username);
+      assert.equal(await theirs.ours.getByRole('link', { name: "Leftajar's settings" }).count(), username === 'alex' ? 1 : 0, username);
+      // Alex was a parent, and keeps the line in the list until they hide it.
+      if (username !== 'alex') assert.equal(await theirs.page.locator('ha-sidebar').getByText('Leftajar', { exact: true }).count(), 0, username);
+    }
+    passed("anybody else is told that it is for parents, and does not have it in their list");
+    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.ready).active !== null), true);
     const kept = await page.evaluate(async () => {
       const urls: string[] = [];
       for (const cache of await caches.keys()) for (const request of await (await caches.open(cache)).keys()) urls.push(new URL(request.url).pathname);
       return urls;
     });
     assert.deepEqual(kept.filter((path) => path.startsWith('/api/')), []);
-    assert.deepEqual(faults.filter((fault) => !/service ?worker/i.test(fault)), []);
-    if (process.env['SHOT']) await page.screenshot({ path: process.env['SHOT'] });
+    assert.deepEqual(faults, []);
+  } catch (error) {
+    // SHOT=/a/directory leaves pictures of what was on each screen when it failed.
+    const shots = process.env['SHOT'];
+    if (shots) for (const [i, page] of browser.contexts().flatMap((c) => c.pages()).entries()) { console.error(page.url()); await page.screenshot({ path: join(shots, `failed-${i}.png`) }); }
+    throw error;
   } finally { await browser.close(); }
-  passed('the parents\' page works in a real browser at /leftajar');
+  passed('no browser keeps a picture, and nothing went wrong in any');
 
   await json(post('/api/services/backup/create', {}, bearer));
   inside('mkdir -p /tmp/b && cd /tmp/b && for f in /config/backups/*.tar; do tar -xf "$f"; done && for f in *.tar.gz; do tar -tzf "$f" >> list; tar -xzf "$f"; done');
@@ -378,7 +496,7 @@ try {
   const pid = inside('pgrep -f "[s]erver/family.mjs"').split('\n')[0]!;
   assert.throws(() => inside(`$(readlink /proc/$(pgrep -f [s]erver/updates.mjs | head -1)/exe) --permission --allow-fs-read=/leftajar/releases -e 'fs.readFileSync("/leftajar/data/leftajar.sqlite")' 2>/dev/null`));
   inside('kill -9 ' + pid);
-  await until('a new family server', async () => { const now = inside('pgrep -f "[s]erver/family.mjs" || true'); return now !== '' && !now.includes(pid) && (await fetch(origin + '/leftajar')).ok; }, 30);
+  await until('a new family server', async () => { const now = inside('pgrep -f "[s]erver/family.mjs" || true'); return now !== '' && !now.includes(pid) && parent('overview', {}); }, 30);
   assert.ok((await parent('overview', {})).children.some((c) => c.childId === other!.childId));
   passed('a server that dies is started again, with everything still there');
 
@@ -386,21 +504,25 @@ try {
   findOrigin();
   await started();
   await running();
-  assert.equal((await fetch(`${origin}/api/picture/${id2}/full`, { headers: { cookie } })).status, 200);
+  const stillThere = async (): Promise<number> => (await fetch(pictureUrl(id2), { headers: { authorization: 'Bearer ' + sam.token } })).status;
+  assert.equal(await stillThere(), 200);
   assert.equal(inside('pgrep -f "[s]erver/family.mjs" | wc -l'), '1');
   passed('and after Home Assistant restarts');
 
   // Taken away, then added again.
   assert.ok((await fetch(origin + '/api/config/config_entries/entry/' + made.result!.entry_id, { method: 'DELETE', headers: bearer })).ok);
-  assert.equal((await fetch(origin + '/leftajar')).status, 503);
+  await assert.rejects(parent('overview', {}), /not_a_parent/);
+  assert.equal((await post('/api/myRules', {}, { authorization: 'Bearer ' + token })).status, 503);
+  assert.equal(Object.hasOwn(await command<object>(administrator, { type: 'get_panels' }), 'leftajar'), false);
   assert.equal(inside('pgrep -f "[s]erver/.*mjs" | wc -l'), '0');
   const again = await flow({ handler: 'leftajar' });
-  assert.deepEqual(again.menu_options, ['carry_on', 'new', 'bring']);
+  assert.deepEqual(again.menu_options, ['carry_on', 'new']);
   await flow({ next_step_id: 'carry_on' }, again.flow_id);
-  assert.equal((await flow({ address: origin, folder: '/leftajar' }, again.flow_id)).type, 'create_entry');
+  assert.equal((await flow({ address: origin, folder: '/leftajar', parents: [sam.id] }, again.flow_id)).type, 'create_entry');
   await running();
-  assert.equal((await fetch(`${origin}/api/picture/${id2}/full`, { headers: { cookie } })).status, 200);
-  passed('taken out and put back, it still has its key');
+  assert.equal(await stillThere(), 200);
+  assert.ok(await createClient({ origin, token, fetch })('myRules', {})); // Docker gives it another port each time it starts.
+  passed('taken out and put back, it still has its key, its children and its laptop');
   console.log('All passed on ' + homeAssistant);
 } catch (error) {
   console.error(spawnSync('docker', ['logs', '--tail', '40', name], { encoding: 'utf8' }).stderr);

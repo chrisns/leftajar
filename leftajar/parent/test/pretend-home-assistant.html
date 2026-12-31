@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Home Assistant, pretend</title>
+<style>
+html, body { margin: 0; height: 100%; }
+/* A dark theme with enough contrast. By day it leaves everything out, so what panel.css falls back on is looked at too. */
+@media (prefers-color-scheme: dark) { html {
+  --primary-background-color: #111; --card-background-color: #1c1c1c; --primary-text-color: #e1e1e1; --secondary-text-color: #b0b0b0; --divider-color: #ffffff1f; --outline-hover-color: #ffffff52;
+  --primary-color: #7cc4e8; --text-primary-color: #10222c; --secondary-background-color: #2b2f32; --error-color: #ef8a80; --warning-color: #ffb74d;
+} }
+</style>
+<script type="module">{{script}}</script>

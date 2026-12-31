@@ -8,7 +8,7 @@ import { createClient } from '@leftajar/contract';
 import { expect, onTestFinished, test, vi } from 'vitest';
 import { openDatabase, transaction } from '../src/db.ts';
 import { logError } from '../src/serve.ts';
-import { beat, day, household, minute, minuteAt, parentPage, passphrase, pictureFiles, putRelease, setUp, shown, temporary } from './helpers.ts';
+import { as, beat, day, household, minute, minuteAt, pictureFiles, putRelease, setUp, shown, temporary, token } from './helpers.ts';
 
 const script = (name: string): string => new URL(`../src/${name}.ts`, import.meta.url).pathname;
 const { PATH } = process.env;
@@ -34,25 +34,25 @@ const refusal = (name: string, env: Env): string => {
   expect(status).toBe(1);
   return stderr;
 };
-const admin = (dataDir: string, args: string[], input = ''): string =>
-  execFileSync(process.execPath, [script('admin'), ...args], { env: { PATH, LEFTAJAR_DATA_DIR: dataDir }, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+const admin = (dataDir: string, args: string[]): string =>
+  execFileSync(process.execPath, [script('admin'), ...args], { env: { PATH, LEFTAJAR_DATA_DIR: dataDir }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
 function familyEnv(): Env & { LEFTAJAR_DATA_DIR: string; LEFTAJAR_RELEASE_DIR: string } {
   const home = join(temporary(), 'household.json');
   writeFileSync(home, JSON.stringify(household));
   return {
-    LEFTAJAR_ORIGIN: 'http://localhost:8080', LEFTAJAR_DATA_DIR: temporary(), LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_PARENT_DIR: parentPage(),
+    LEFTAJAR_ORIGIN: 'http://localhost:8080', LEFTAJAR_DATA_DIR: temporary(), LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_INSIDE_TOKEN: token,
     LEFTAJAR_HOUSEHOLD: home, LEFTAJAR_PICTURE_KEY: randomBytes(32).toString('base64'),
   };
 }
 
+/** As Home Assistant asks for one of them. */
+const alexAt = (origin: string) => createClient({ origin, token: null, fetch: (request) => { for (const [name, value] of Object.entries(as('Alex'))) request.headers.set(name, value); return fetch(request); } });
+
 test('the family program: pair, send, stop, start again, and remove a lost laptop', async () => {
   const env = familyEnv();
   const first = await run('family-main', env);
-  const signedIn = await fetch(first.origin + '/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Alex', passphrase }) });
-  const cookie = signedIn.headers.get('set-cookie')!.split(';')[0]!;
-  const parent = createClient({ origin: first.origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
-  const { code } = await parent('makePairingCode', { childId: 'juniper' });
+  const { code } = await alexAt(first.origin)('makePairingCode', { childId: 'juniper' });
   const joined = await createClient({ origin: first.origin, token: null, fetch })('pair', { code, installId: 'i', laptopName: 'Blue laptop', version: '0.1.0' });
   await createClient({ origin: first.origin, token: joined.token, fetch })('sendMinute', minuteAt(Date.now() - 60_000));
   expect(await first.stop()).toBe(0);
@@ -62,7 +62,7 @@ test('the family program: pair, send, stop, start again, and remove a lost lapto
   const laptop = createClient({ origin: second.origin, token: joined.token, fetch });
   expect((await laptop('myDay', { localDate: null })).childName).toBe('Juniper');
   expect(admin(env.LEFTAJAR_DATA_DIR, ['laptops'])).toContain(joined.deviceId);
-  expect(admin(env.LEFTAJAR_DATA_DIR, ['record'])).toMatch(/parent {2}Alex {2}signed-in/);
+  expect(admin(env.LEFTAJAR_DATA_DIR, ['record'])).toMatch(/parent {2}Alex {2}made-code/);
   admin(env.LEFTAJAR_DATA_DIR, ['remove-laptop', joined.deviceId]); // While the server runs.
   expect(() => admin(env.LEFTAJAR_DATA_DIR, ['remove-laptop', joined.deviceId])).toThrow();
   expect(admin(env.LEFTAJAR_DATA_DIR, ['record']).split('\n').filter((line) => line.includes('removed-laptop'))).toEqual([expect.stringContaining(`server  admin.mjs  removed-laptop  juniper  ${joined.deviceId}`)]);
@@ -81,9 +81,7 @@ test('what is kept and locked away outlives the server being killed, and only th
   const idOf = (i: number): string => { const [w] = sent[i]!.windows; return w?.pictured ? w.picture.id : ''; };
 
   const first = await run('family-main', env);
-  const signedIn = await fetch(first.origin + '/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Alex', passphrase }) });
-  const cookie = signedIn.headers.get('set-cookie')!.split(';')[0]!;
-  const parent = (origin: string) => createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
+  const parent = alexAt;
   const { keepId } = await parent(first.origin)('keepPicture', { keepId: 'press-1', pictureId: idOf(0), note: 'Kept', reviewOn: null });
   await parent(first.origin)('lockPictures', { pictureIds: [idOf(1)] });
   first.signal('SIGKILL');
@@ -153,10 +151,8 @@ test('unsafe or missing settings stop it at the door, without repeating them', (
   }
 });
 
-test('the admin command makes a key and a passphrase hash', () => {
+test('the admin command makes a key', () => {
   expect(Buffer.from(admin('', ['new-key']), 'base64')).toHaveLength(32);
-  expect(admin('', ['passphrase'], passphrase + '\n')).toMatch(/^scrypt-1:/);
-  expect(() => admin('', ['passphrase'], 'short\n')).toThrow();
 });
 
 test('the log tells a full, locked or damaged database apart, and never repeats a message', () => {

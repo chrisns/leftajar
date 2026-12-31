@@ -8,7 +8,6 @@ export const timeZone = 'Europe/London';
 export const now = '2026-12-22T16:42:20Z';
 export const today = '2026-12-22';
 export const laptopToken = 'practice-token-practice-token-practice';
-const cookie = 'session=practice';
 const names = ['doc', 'doc-more', 'doc-note', 'volcano', 'volcano-half', 'doc-half', 'game', 'race', 'film', 'sums'] as const;
 type Name = (typeof names)[number];
 
@@ -67,15 +66,15 @@ const rowan = (): Laptops => [
     gaps: [gap('no-word', '00:00', 600), gap('not-in-use', '10:22', 48), gap('not-in-use', '11:19', 101), gap('not-pictured', '13:31', 6), gap('not-in-use', '13:37', 43), gap('not-in-use', '14:32', 30), gap('no-room', '15:09', 21), gap('not-in-use', '15:46', 20), gap('no-word', '16:06', 36)] }];
 
 export type Pretend = {
-  signedIn: boolean; down: boolean; picturesGone: boolean; timeZone: string; overview: Overview;
+  /** Is this login one of the parents'? Home Assistant knows who is asking, so the pages never say. */ aParent: boolean; down: boolean; picturesGone: boolean; timeZone: string; overview: Overview;
   days: Record<string, Record<string, Laptops>>; kept: Record<string, Kept[]>; fetch: FetchHandler; /** Which calls were made. */ calls: string[];
 };
 
 export function pretendHousehold(): Pretend {
   const laptop = (deviceId: string, name: string, more: object) => ({ deviceId, name, joinedAt: '2026-12-18T20:15:00Z', version: '0.1.0', lastHeardAt: '2026-12-22T16:42:01Z', lastPictureAt: '2026-12-22T16:41:03Z', waiting: 0, picturesFailing: false, chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' }, ...more });
   const home: Pretend = {
-    signedIn: false, down: false, picturesGone: false, timeZone, calls: [], kept: {},
-    overview: { serverTime: now, newestVersion: '0.1.0', children: [
+    aParent: true, down: false, picturesGone: false, timeZone, calls: [], kept: {},
+    overview: { serverTime: now, you: 'Alex', newestVersion: '0.1.0', children: [
       { childId: 'juniper', name: 'Juniper', laptops: [laptop('juniper-laptop', "Juniper's laptop", {})] },
       { childId: 'rowan', name: 'Rowan', laptops: [laptop('rowan-laptop', "Rowan's laptop", { version: '0.0.9', lastHeardAt: '2026-12-22T16:06:10Z', lastPictureAt: '2026-12-22T15:45:02Z', waiting: 3 })] },
     ] },
@@ -114,17 +113,10 @@ export function pretendHousehold(): Pretend {
   const elsewhere = (url: string) => Object.entries(home.days).flatMap(([childId, dates]) => Object.entries(dates).flatMap(([date, laptops]) => laptops.filter((l) => showing(l, url).length > 0).map((laptop) => ({ childId, date, laptop }))));
   let pressed = '';
   const notHere = async (): Promise<never> => { throw new Error('The pages never make this call'); };
-  // A server from before 0.2. control-household.ts answers these.
+  // Nothing about time, asking and saying: control-household.ts answers these. To the child's page it is a home from before 0.2.
   const unknown = Object.fromEntries(Object.keys(added).map((name) => [name, async () => { throw new ApiError('not-found', 'No such call'); }])) as unknown as AddedHandlers;
   const api = createFetchHandler({
     handlers: {
-      signIn: async ({ name, passphrase }, { replyHeaders }) => {
-        if (passphrase === 'wrong') throw new ApiError('unauthorised', 'No');
-        home.signedIn = true;
-        replyHeaders.append('set-cookie', cookie + '; Path=/; HttpOnly; SameSite=Strict');
-        return { name };
-      },
-      signOut: async () => { home.signedIn = false; return {}; },
       keepPicture: async ({ keepId, pictureId, note, reviewOn }) => {
         const found = find(pictureId);
         if (!found) throw new ApiError('not-found', 'Deleted');
@@ -174,10 +166,10 @@ export function pretendHousehold(): Pretend {
         child.laptops = child.laptops.filter((l) => l.deviceId !== deviceId);
         return {};
       },
-      pair: notHere, heartbeat: notHere, sendMinute: notHere, sendGaps: notHere, sendCalls: notHere, tell: notHere, ...unknown,
+      pair: notHere, heartbeat: notHere, sendMinute: notHere, sendGaps: notHere, sendCalls: notHere, tell: notHere, ...unknown, control: async () => ({ serverTime: home.overview.serverTime, children: [] }), openedPicture: async () => ({}),
     },
     identify: async ({ headers }): Promise<Caller | null> => (headers.get('authorization') === 'Bearer ' + laptopToken ? { kind: 'laptop', deviceId: 'juniper-laptop', childId: 'juniper' }
-      : home.signedIn && headers.get('cookie')?.includes(cookie) ? { kind: 'parent', name: 'Alex' } : null),
+      : home.aParent ? { kind: 'parent', name: 'Alex' } : null),
     picture: async (id, size) => {
       const name = drawings.get(id);
       if (!name || home.picturesGone) throw new ApiError('not-found', 'No such picture');

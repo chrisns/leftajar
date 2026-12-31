@@ -1,4 +1,4 @@
-import { html, show, type Html } from './html.ts';
+import { focused, html, show, type Html } from './html.ts';
 import type { Sender } from './sender.ts';
 
 /** A question that comes up from the foot of the phone. What was typed lives in the sheet, never only in the box: the page redraws each minute. */
@@ -78,7 +78,7 @@ export function createSheets(root: HTMLElement, redrawn: (dialog: HTMLElement) =
 
   return {
     open(sheet: Sheet): void {
-      if (!dialog.open) opener = document.activeElement as HTMLElement | null;
+      if (!dialog.open) opener = focused(dialog) as HTMLElement | null;
       open = sheet;
       show(dialog, html``); // drawn afresh, or it opens where the last one was scrolled to
       draw();

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createClient, picturePath, type DayView } from '@leftajar/contract';
 import { expect, it, onTestFinished, vi } from 'vitest';
 import { signs } from '../src/sign.ts';
-import { hashPassphrase, openFamily, type Family } from '../../server/src/index.ts';
+import { askingFor, openFamily, type Family } from '../../server/src/index.ts';
 import { homework, Laptop } from './laptop.ts';
 
 // The real worker and the real server, sixty days on a made-up clock, and no parent.
@@ -19,12 +19,11 @@ vi.mock('node:fs/promises', async (original) => {
 /** Minutes of use a day, a picture in each. LEFTAJAR_MINUTES=300 is nearer to a real child, and takes minutes to run. */
 const aDay = Number(process.env['LEFTAJAR_MINUTES'] ?? 10);
 const allowedMs = 600_000;
-const passphrase = 'correct horse battery';
+const token = 'made-afresh-at-each-start';
 const jpeg = (words: string): string => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(words)]).toString('base64');
 
 async function home() {
   const dataDir = mkdtempSync(join(tmpdir(), 'leftajar-two-months-'));
-  const passphraseHash = await hashPassphrase(passphrase);
   const pictureKey = randomBytes(32);
   const l = new Laptop();
   l.time = Date.parse('2026-12-08T08:00:00Z');
@@ -34,8 +33,8 @@ async function home() {
   let family: Family | null = null;
   const start = async (): Promise<void> => {
     family = await openFamily({
-      dataDir, releaseDir: dataDir, parentDir: null, pictureKey, now: () => l.time, onInternalError: (e) => { wrong.push(e); }, onProblem: () => undefined,
-      household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex', passphraseHash }], children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }] },
+      dataDir, releaseDir: dataDir, inside: { token }, pictureKey, now: () => l.time, onInternalError: (e) => { wrong.push(e); }, onProblem: () => undefined,
+      household: { timeZone: 'Europe/London', keptDays: 7, parents: [{ name: 'Alex' }], children: [{ childId: 'juniper', name: 'Juniper', updates: 'trial' }] },
     });
   };
   const stop = async (): Promise<void> => { await family?.close(); family = null; };
@@ -58,11 +57,9 @@ async function home() {
 
   async function parent() {
     const origin = 'https://home.example';
-    const reply = await fetch(new Request(origin + '/api/signIn', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Alex', passphrase }) }));
-    expect(reply.status).toBe(200);
-    const cookie = reply.headers.get('set-cookie')!.split(';')[0]!;
-    const call = createClient({ origin, token: null, fetch: (request) => { request.headers.set('cookie', cookie); return fetch(request); } });
-    return { call, picture: async (id: string) => (await fetch(new Request(origin + picturePath(id, 'full'), { headers: { cookie } }))).status };
+    const headers = askingFor(token, 'Alex');
+    const call = createClient({ origin, token: null, fetch: (request) => { for (const [name, value] of Object.entries(headers)) request.headers.set(name, value); return fetch(request); } });
+    return { call, picture: async (id: string) => (await fetch(new Request(origin + picturePath(id, 'full'), { headers }))).status };
   }
   /** Days of use, each ending with the lid shut. The server clears up every hour, as it does for real. */
   async function days(count: number, evening: () => void = () => undefined): Promise<void> {

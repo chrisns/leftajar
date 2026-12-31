@@ -3,11 +3,10 @@
     "step": {
       "user": {
         "title": "Leftajar",
-        "description": "The home server for Leftajar: the parents' page, the pictures and the updates for each laptop.",
+        "description": "The home server for Leftajar: a page for the parents, the pictures, and the updates for each laptop.",
         "menu_options": {
           "carry_on": "Carry on with what was here before",
-          "new": "Start afresh",
-          "bring": "Bring over a server that ran somewhere else"
+          "new": "Start afresh"
         }
       },
       "new": {
@@ -15,81 +14,150 @@
         "data": {
           "address": "Address the laptops will use",
           "folder": "Folder for the pictures",
-          "children": "Children",
-          "updates": "Folder of releases their laptops follow"
+          "parents": "Parents",
+          "children": "Children"
         },
         "data_description": {
           "address": "This Home Assistant's own https address, such as https://home.example.org or https://192.0.2.10:8123. Every laptop must trust its certificate.",
-          "folder": "A disk of its own, not inside Home Assistant's configuration, media or share folders: those are backed up, and pictures would outlive their seven days.",
-          "updates": "The same as in the laptops' policy, such as trial."
-        }
-      },
-      "parent": {
-        "title": "A parent",
-        "description": "A name and passphrase for Leftajar's own page, and the Home Assistant login that is this parent's.",
-        "data": {
-          "name": "Name",
-          "passphrase": "Passphrase",
-          "another": "Add another parent after this one",
-          "login": "Their Home Assistant login"
-        },
-        "data_description": {
-          "passphrase": "At least 12 characters. It cannot be read back.",
-          "login": "This login may see pictures in Home Assistant's media browser and use the controls. Leave it empty if they have none. Never choose a login that a child uses."
-        }
-      },
-      "bring": {
-        "title": "Bring over a server",
-        "description": "Stop the old server first. Then copy its data folder to `data`, and its releases to `releases`, inside the folder below.",
-        "data": {
-          "address": "Address the laptops will use",
-          "folder": "Folder for the pictures",
-          "household": "The household file (JSON)",
-          "key": "Picture key"
+          "folder": "A disk of its own, not inside Home Assistant's configuration, media or share folders: those are backed up, and pictures would outlive their days.",
+          "parents": "These logins get the Leftajar page, the pictures and the controls, and the child sees which of them did what. No other login does, an administrator's included. Never choose one that a child uses.",
+          "children": "Their first names. You can add another later."
         }
       },
       "carry_on": {
         "title": "Carry on",
-        "description": "The key, the parents and the children are still here.",
-        "data": {
-          "address": "Address the laptops will use",
-          "folder": "Folder for the pictures"
-        }
-      },
-      "reconfigure": {
-        "title": "Change Leftajar",
-        "description": "Never change a childId: the pictures are filed under it. Tell the children before you raise keptDays. A new passphrase signs that parent out everywhere.",
+        "description": "The key and the children are still here, and so are their laptops.",
         "data": {
           "address": "Address the laptops will use",
           "folder": "Folder for the pictures",
-          "household": "The household (JSON)",
-          "name": "Parent to add, or to give a new passphrase",
-          "passphrase": "Their passphrase"
+          "parents": "Parents"
+        },
+        "data_description": {
+          "address": "This Home Assistant's own https address, such as https://home.example.org or https://192.0.2.10:8123. Every laptop must trust its certificate.",
+          "folder": "A disk of its own, not inside Home Assistant's configuration, media or share folders: those are backed up, and pictures would outlive their days.",
+          "parents": "These logins get the Leftajar page, the pictures and the controls, and the child sees which of them did what. No other login does, an administrator's included. Never choose one that a child uses."
+        }
+      },
+      "reconfigure": {
+        "title": "Move Leftajar",
+        "description": "To move the pictures, move everything in the old folder to the new one first. Laptops keep the address they were given in their policy.",
+        "data": {
+          "address": "Address the laptops will use",
+          "folder": "Folder for the pictures"
+        },
+        "data_description": {
+          "address": "This Home Assistant's own https address, such as https://home.example.org or https://192.0.2.10:8123. Every laptop must trust its certificate.",
+          "folder": "A disk of its own, not inside Home Assistant's configuration, media or share folders: those are backed up, and pictures would outlive their days."
         }
       }
     },
     "error": {
       "address": "It must be like https://home.example.org, with nothing after the name or port.",
-      "children": "Name at least one child.",
-      "name": "Give a name that no other parent has.",
-      "passphrase": "At least 12 characters.",
-      "household": "That is not a household file.",
-      "key": "That is not a picture key. It is 32 bytes in base64.",
+      "parents": "Choose at least one login.",
       "folder_missing": "There is no such folder, or Home Assistant cannot write to it.",
-      "folder_backed_up": "Home Assistant backs up or shows what is in there, and pictures would outlive their seven days. Give it a disk of its own.",
       "folder_in_container": "That is inside Home Assistant's own container, and would be lost at its next update. Give it a disk of its own.",
       "folder_on_network": "The database cannot be on a network disk.",
-      "folder_in_use": "There are pictures in there already. Go back and choose to carry on, or to bring over a server."
+      "folder_backed_up": "Home Assistant backs up or shows what is in there, and pictures would outlive their days. Give it a disk of its own.",
+      "folder_in_use": "There are pictures in there already. Choose an empty folder, or go back and carry on with what was here before."
     },
     "abort": {
-      "single_instance_allowed": "Leftajar is already here.",
-      "reconfigure_successful": "Saved."
+      "single_instance_allowed": "Leftajar is already here."
+    }
+  },
+  "config_subentries": {
+    "child": {
+      "entry_type": "Child",
+      "initiate_flow": {
+        "user": "Add child",
+        "reconfigure": "Change child"
+      },
+      "step": {
+        "user": {
+          "title": "Add a child",
+          "data": {
+            "name": "First name",
+            "copy_messages": "Copy the comments in Google documents"
+          },
+          "data_description": {
+            "copy_messages": "The laptop copies the comments that show beside a Google document, so that you can read and search them. Tell the child before you turn this on: their own page says so too."
+          },
+          "sections": {
+            "more": {
+              "name": "Updates",
+              "data": {
+                "updates": "Folder of releases their laptops follow"
+              },
+              "data_description": {
+                "updates": "The same as in the laptops' policy, such as trial."
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Change a child",
+          "data": {
+            "name": "First name",
+            "copy_messages": "Copy the comments in Google documents"
+          },
+          "data_description": {
+            "copy_messages": "The laptop copies the comments that show beside a Google document, so that you can read and search them. Tell the child before you turn this on: their own page says so too."
+          },
+          "sections": {
+            "more": {
+              "name": "Updates",
+              "data": {
+                "updates": "Folder of releases their laptops follow"
+              },
+              "data_description": {
+                "updates": "The same as in the laptops' policy, such as trial."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "name": "Give a name that no other child has.",
+        "updates": "The folder of releases is small letters, numbers and dashes, such as trial."
+      },
+      "abort": {
+        "already_configured": "That child is already here."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Leftajar",
+        "data": {
+          "parents": "Parents",
+          "kept_days": "Keep pictures for",
+          "help_line": "Who a child can talk to",
+          "tell_upset": "Make an event when a child says something upset them"
+        },
+        "data_description": {
+          "parents": "These logins get the Leftajar page, the pictures and the controls, and the child sees which of them did what. No other login does, an administrator's included. Never choose one that a child uses.",
+          "kept_days": "Then they are deleted, but for any that a parent chose to keep. Tell the children before you raise it.",
+          "help_line": "Their pages show this. Choose one, or write your own.",
+          "tell_upset": "Home Assistant shows an event to every login, brothers and sisters included, and keeps a history. Without it, only \"Something to look at\" turns on, which does not say what."
+        }
+      }
+    },
+    "error": {
+      "parents": "Choose at least one login.",
+      "help_line": "Choose one, or write up to 300 letters."
+    }
+  },
+  "issues": {
+    "nearly_full": {
+      "title": "The disk for Leftajar's pictures is nearly full",
+      "description": "When it is full, no new pictures are kept. Make room on that disk, or keep pictures for fewer days: Settings, Devices & services, Leftajar, Configure."
+    },
+    "no_parents": {
+      "title": "Nobody can open Leftajar",
+      "description": "None of the logins that were chosen as parents is still in use. Choose at least one: Settings, Devices & services, Leftajar, Configure."
     }
   },
   "exceptions": {
-    "no_secrets": {
-      "message": "The picture key is not in Home Assistant's storage. Remove Leftajar and bring it over again with the key."
-    },
     "folder_missing": {
       "message": "The folder for the pictures is not there, or cannot be written to."
     },
@@ -103,37 +171,16 @@
       "message": "The folder for the pictures is on a network disk, which the database cannot use."
     },
     "not_a_parent": {
-      "message": "This login is not a parent's. An administrator can choose which is, under Settings, Devices & services, Leftajar, Configure."
+      "message": "This login is not a parent's. An administrator can choose whose logins are: Settings, Devices & services, Leftajar, Configure."
     },
     "not_running": {
       "message": "Leftajar is not running."
     },
     "not_a_child": {
       "message": "Choose a child, not a laptop."
-    }
-  },
-  "options": {
-    "step": {
-      "login": {
-        "title": "{parent}",
-        "description": "Which Home Assistant login is {parent}'s? It may see pictures in the media browser and use the controls. No other login can, an administrator's included.",
-        "data": {
-          "login": "Home Assistant login"
-        },
-        "data_description": {
-          "login": "Leave it empty for none. Never choose a login that a child uses."
-        }
-      },
-      "tell": {
-        "title": "When a child speaks up",
-        "description": "Home Assistant shows every entity to every login, brothers and sisters included, and keeps a history. Without this, only \"Something to look at\" turns on, which does not say what.",
-        "data": {
-          "tell_upset": "Make an event when a child says something upset them"
-        }
-      }
     },
-    "error": {
-      "login_taken": "That login is already another parent."
+    "no_key": {
+      "message": "The picture key is not in Home Assistant's storage. Without it the pictures cannot be opened."
     }
   },
   "entity": {

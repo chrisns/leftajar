@@ -2,7 +2,7 @@ import { ApiError, ErrorBody, picturePath, routes, type Input, type Output, type
 
 export type ClientOptions = {
   origin: string;
-  /** The laptop's token. null before pairing, and for a parent's page, where the browser sends the cookie. */
+  /** The laptop's token. null before pairing, and where `fetch` says who asks in another way. */
   token: string | null;
   /** The FetchHandler in a test, or (request) => fetch(request). Network failures are thrown as they come. */
   fetch: (request: Request) => Promise<Response>;
@@ -24,7 +24,6 @@ export function createClient(options: ClientOptions): Call {
   };
 }
 
-/** For the child's page, which needs the laptop's token. A parent's page can put picturePath() straight in an <img>. */
 export async function fetchPicture(options: ClientOptions, id: string, size: PictureSize, signal?: AbortSignal): Promise<Blob> {
   const response = await options.fetch(new Request(options.origin + picturePath(id, size), { headers: signed(options), ...(signal ? { signal } : {}) }));
   if (!response.ok) throw await errorFrom(response);

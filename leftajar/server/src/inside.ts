@@ -3,15 +3,17 @@ import { ApiError, CallKind, callKinds, canObey, costOf, Id, PressInput, RulesDr
 import { funNow, heldBy, ofKind, type Fun } from '@leftajar/parent/fun';
 import * as z from 'zod';
 import { callRulesOf, callsUnseen, saveCallRules, tellsUnseen } from './calls.ts';
+import type { Changes } from './changes.ts';
 import { iso, type Core } from './core.ts';
 import { dayView } from './day-view.ts';
 import { all } from './db.ts';
+import { nearlyFull } from './handlers.ts';
 import { heldNow, isHeld } from './keeps.ts';
 import { childNamed, laptopViews } from './laptops.ts';
 
 /**
- * A way in for the program this one runs inside: Home Assistant. It holds a token made afresh at each start, and says which
- * parent it asks for, having checked that itself. Never lead a request from outside here, and never pass these headers on.
+ * The only way in for a parent, and it is Home Assistant that comes through it: it holds a token made afresh at each start, and
+ * says which parent it asks for, having signed them in itself. Never lead a request from outside here, and never pass these headers on.
  */
 export type Inside = { token: string };
 const tokenHeader = 'x-leftajar-inside';
@@ -22,6 +24,8 @@ export const isInside = ({ token }: Inside, request: Request): boolean => {
   const [given, wanted] = [Buffer.from(request.headers.get(tokenHeader) ?? ''), Buffer.from(token)];
   return given.length === wanted.length && timingSafeEqual(given, wanted);
 };
+/** What Home Assistant sends with everything it asks. For the tests, which stand where it does. */
+export const askingFor = (token: string, name: string): Record<string, string> => ({ [tokenHeader]: token, [whoHeader]: Buffer.from(name).toString('base64url') });
 /** One of the household's parents, or a name such as "Home Assistant" for a rule that no person pressed. It is shown to the child as it is. */
 export function parentInside(request: Request): Parent | null {
   const name = ShortText.safeParse(Buffer.from(request.headers.get(whoHeader) ?? '', 'base64url').toString());
@@ -39,18 +43,24 @@ export const Setting = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('calls'), service: CallKind, value: z.boolean() }),
 ]);
 
+/** Shorter than the minute that Home Assistant gives any answer. */
+const waitMs = 45_000;
+
 type Call = (name: 'control' | 'press' | 'takeBack' | 'saveRules', input: unknown, who: Parent) => Promise<unknown>;
 
-/** GET /inside/now, GET /inside/days/<childId>, POST /inside/set/<childId>, POST /inside/fun/<childId>. */
-export function createInside(core: Core, call: Call): (request: Request) => Promise<Response> {
+/** GET /inside/now, GET /inside/wait/<number>, GET /inside/days/<childId>, POST /inside/set/<childId>, POST /inside/fun/<childId>. */
+export function createInside(core: Core, changes: Changes, call: Call): (request: Request) => Promise<Response> {
   const control = async (): Promise<ChildControl[]> => (await call('control', {}, { kind: 'parent', name: 'inside' }) as { children: ChildControl[] }).children;
 
   async function answer(request: Request): Promise<unknown> {
     const [, , what, childId = ''] = new URL(request.url).pathname.split('/');
     if (request.method === 'GET' && what === 'now') {
+      // The number first, so that whatever changes while the rest is read still counts as news.
+      const { number } = changes;
       const controls = await control();
-      return { children: core.household.children.map((child) => summary(core, child, controls.find((c) => c.childId === child.childId)!)) };
+      return { number, homeNearlyFull: await nearlyFull(core), children: core.household.children.map((child) => summary(core, child, controls.find((c) => c.childId === child.childId)!)) };
     }
+    if (request.method === 'GET' && what === 'wait') return { number: await changes.after(Number(childId), waitMs, request.signal) };
     childNamed(core, childId);
     // The list alone shows nothing that was on screen, so it is not written down as a look. Opening a day is.
     if (request.method === 'GET' && what === 'days') return { days: dayView(core, childId, null).days };
@@ -71,7 +81,7 @@ export function createInside(core: Core, call: Call): (request: Request) => Prom
       return {};
     }
     const newest = (await control()).find((c) => c.childId === childId)!.rules.at(-1);
-    if (!newest) throw new ApiError('conflict', "Set the first limits on Leftajar's own page");
+    if (!newest) throw new ApiError('conflict', 'Set the first limits on the Leftajar page');
     const draft = RulesDraft.parse(newest);
     switch (setting.kind) {
       case 'funMinutes': draft.days[setting.day].funMinutes = setting.value; break;
@@ -80,7 +90,7 @@ export function createInside(core: Core, call: Call): (request: Request) => Prom
       case 'laptopCloses': draft.nights[setting.night].laptopCloses = setting.value; break;
       case 'freeMinutes': draft.trustMinutes = setting.value; break;
     }
-    // From tomorrow, as on the parents' page unless they say otherwise there: no child finds today's hours changed under them.
+    // From tomorrow, as on the page unless they say otherwise there: no child finds today's hours changed under them.
     await call('saveRules', { childId, basedOn: newest.version, from: 'tomorrow', draft: read(RulesDraft, draft) }, who);
     return {};
   }

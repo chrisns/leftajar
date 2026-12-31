@@ -3,12 +3,10 @@
   "keptDays": 7,
   "parents": [
     {
-      "name": "Alex",
-      "passphraseHash": "made with admin.mjs passphrase: README.md has the whole command"
+      "name": "Alex"
     },
     {
-      "name": "Sam",
-      "passphraseHash": "made with admin.mjs passphrase: README.md has the whole command"
+      "name": "Sam"
     }
   ],
   "children": [

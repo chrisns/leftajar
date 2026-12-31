@@ -6,8 +6,7 @@
   "type": "module",
   "scripts": {
     "prove": "node scripts/prove.ts",
-    "evening": "node scripts/evening.ts",
-    "stage-vm": "node scripts/stage-vm.ts"
+    "evening": "node scripts/evening.ts"
   },
   "dependencies": {
     "@leftajar/contract": "0.0.0",

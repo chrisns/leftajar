@@ -1,5 +1,5 @@
 import type { ApiError, Call, DayNotes, DayView, Overview } from '@leftajar/contract';
-import { askOf, drawAnswered, drawAsks, drawOrders, drawRules, drawTime, justGiven, nameOf } from './cards.ts';
+import { askOf, drawAnswered, drawAsks, drawNotKept, drawOrders, drawRules, drawTime, justGiven, nameOf } from './cards.ts';
 import type { Strip } from './day.ts';
 import { endOfDay, funNow, heldBy, ofKind, withMore } from './fun.ts';
 import { html, type Html } from './html.ts';
@@ -34,12 +34,11 @@ export type ControlOptions = {
   changed: () => void; signedOut: () => void;
 };
 
-/** What 0.2 adds to a parent's page. The page asks this for pieces to draw, and hands it the taps it does not know. */
+/** Time, limits, questions and what was said. The page asks this for pieces to draw, and hands it the taps it does not know. */
 export function createControl(options: ControlOptions) {
   const { call, signal } = options;
   let children: ShownChild[] = [];
-  /** 'old' is a server with none of this. Then the page is 0.1's. */
-  let state: 'asking' | 'on' | 'old' | 'lost' = 'asking';
+  let state: 'asking' | 'on' | 'lost' = 'asking';
   let maySearch = false;
   let notes = new Map<string, DayNotes>();
   /** Whose last rows are open. */
@@ -105,7 +104,7 @@ export function createControl(options: ControlOptions) {
     const code = (error as Partial<ApiError>).code;
     if (code === 'unauthorised') { options.signedOut(); return; }
     console.warn(error);
-    state = code === 'not-found' ? 'old' : 'lost';
+    state = 'lost';
   }
   async function refreshNotes(): Promise<void> {
     if (state !== 'on') return;
@@ -179,7 +178,7 @@ export function createControl(options: ControlOptions) {
   const timeAsked = (childId: string): string | undefined => host.child(childId).control.asks.findLast((a) => a.answer === null && a.ask.kind === 'time')?.ask.id;
 
   return {
-    /** With each of 0.1's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
+    /** With each of the page's own refreshes. Never throws: the pictures must not wait for this, or fail with it. */
     async refresh(): Promise<boolean> {
       unread = null;
       // Said in readNotes(), once the rest has come: with home away altogether, the page says that and no more.
@@ -195,9 +194,9 @@ export function createControl(options: ControlOptions) {
       try { if (unread) throw unread.error; await refreshNotes(); } catch (error) { failed(error); }
       sheets.draw();
     },
-    asks: (): Html | false => state !== 'old' && html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
+    asks: (): Html => html`${notice !== null && html`<p class="alarm" role="alert">${notice} <button data-do="seen">OK</button></p>`}${drawAsks(children, at(), options.timeZone(), senders)}`,
     time(childId: string): Html | false {
-      if (state === 'old' || state === 'asking') return false;
+      if (state === 'asking') return false;
       const child = children.find((c) => c.childId === childId);
       return html`${state === 'lost' && html`<p class="alarm">Time left could not be read just now.</p>`}${child && drawTime(child, at(), options.timeZone(), senders.get(childId))}`;
     },
@@ -216,7 +215,7 @@ export function createControl(options: ControlOptions) {
     gives(childId: string): Html | false {
       const [day, known] = [options.day(childId), notes.get(childId)];
       const child = children.find((c) => c.childId === childId);
-      if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate || !clockOn(known, child.control)) return false;
+      if (!day || !child || !known || known.localDate !== day.localDate || !clockOn(known, child.control)) return false;
       const gives = givesOf({ day, notes: known, held: heldBy(child.control), by: options.me(), at: at() });
       for (const g of gives) drawn.set(childId + ' ' + g.key, { ...g, localDate: day.localDate });
       return drawGives(gives, { day, owner: childId, today: child.control.day, sender: giver(childId), moved: moved.has(childId) });
@@ -224,12 +223,11 @@ export function createControl(options: ControlOptions) {
     look(childId: string): Html | false {
       const [day, known] = [options.day(childId), notes.get(childId)];
       const child = children.find((c) => c.childId === childId);
-      if (state === 'old' || !day || !child || !known || known.localDate !== day.localDate) return false;
+      if (!day || !child || !known || known.localDate !== day.localDate) return false;
       return html`${drawLook(day, known, { owner: childId, showRest: restOf.has(childId) })}${maySearch && !known.messagesOff && html`<button class="quiet" data-key="search" data-do="search" data-owner="${childId}">Search ${child.name}'s days</button>`}`;
     },
     /** A parent's own tap has these on show. It is only a mark, so a fault says nothing and the next look tries again. */
     opened(pictureIds: string[]): void {
-      if (state === 'old') return;
       const [first] = pictureIds.filter((id) => !openedHere.has(id));
       if (first === undefined || pictureIds.some((id) => openedHere.has(id) || [...notes.values()].some((n) => n.opened?.includes(id)))) return;
       openedHere.add(first);
@@ -238,14 +236,14 @@ export function createControl(options: ControlOptions) {
       marking = setTimeout(options.changed, 300);
       call('openedPicture', { pictureId: first }, signal).catch(() => { openedHere.delete(first); });
     },
-    rules: (): Html | false => children.length > 0 && html`<section class="rules" aria-label="Limits and sites"><h2>Limits and sites</h2>
-      ${children.map(({ childId, name, control, laptops }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawRules(control)}
+    rules: (): Html | false => state !== 'asking' && html`${state === 'lost' && html`<p class="alarm" role="alert" data-key="unread">The limits could not be read just now.${children.length > 0 && ' These may be old.'} <button data-do="again">Try again</button></p>`}
+      ${children.length > 0 && html`<section class="rules" aria-label="Limits and sites">
+      ${children.map(({ childId, name, control, laptops }) => html`<div data-key="${childId}"><h3>${name}</h3>${drawNotKept({ childId, name, control, laptops })}${drawRules(control)}
         <button class="quiet" data-do="limits" data-owner="${childId}">${control.rules.length > 0 ? `Change ${name}'s limits` : `Set ${name}'s limits`}</button>
         ${control.laptops.flatMap((l) => (l.codes && l.canObey && control.rules.length > 0 ? [html`<div data-key="codes-${l.deviceId}"><p>Codes for a plane on ${nameOf({ childId, name, control, laptops }, l.deviceId)}: ${codesWords(l.codes)}</p>
           ${(l.codes.setting || l.codes.canUse !== false) && html`<button class="quiet" data-do="codes" data-owner="${childId}" data-laptop="${l.deviceId}">${l.codes.setting ? 'See or change the codes' : 'Set up codes'}</button>`}</div>`] : []))}
         ${options.overview().children.flatMap((c) => (c.childId === childId ? [drawCallRules(c) || html``] : []))}</div>`)}
-      <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div>
-</section>`,
+      <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div></section>`}`,
     /** true if the tap was one of ours. */
     press(pressed: HTMLElement): boolean {
       const { owner = '', ask: askId = '', order = '', laptop = '', from = '', to = '' } = pressed.dataset;

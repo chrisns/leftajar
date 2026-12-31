@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { createClient, limits, type MinuteUpload } from '@leftajar/contract';
 import { expect, onTestFinished, test } from 'vitest';
 import { databaseFile, openDatabase, run, transaction } from '../src/db.ts';
-import { day, household, minute, minuteAt, parentPage, pictureFiles, setUp, shown, temporary } from './helpers.ts';
+import { day, household, minute, minuteAt, pictureFiles, setUp, shown, temporary, token as inside } from './helpers.ts';
 
 // the real program, with as much as it may ever be given.
 
@@ -26,7 +26,7 @@ async function start(dataDir: string, key: Buffer, withinMs: number, flags: stri
   writeFileSync(home, JSON.stringify(household));
   const child = spawn(process.execPath, [...flags, new URL('../src/family-main.ts', import.meta.url).pathname], { env: {
     PATH: process.env.PATH, LEFTAJAR_PORT: '0', LEFTAJAR_ORIGIN: 'http://localhost:8080', LEFTAJAR_DATA_DIR: dataDir,
-    LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_PARENT_DIR: parentPage(), LEFTAJAR_HOUSEHOLD: home, LEFTAJAR_PICTURE_KEY: key.toString('base64'),
+    LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_INSIDE_TOKEN: inside, LEFTAJAR_HOUSEHOLD: home, LEFTAJAR_PICTURE_KEY: key.toString('base64'),
   } });
   onTestFinished(() => { child.kill('SIGKILL'); });
   const ended = once(child, 'close'); // Not 'exit', which can come before its last words.

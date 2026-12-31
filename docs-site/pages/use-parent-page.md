@@ -1,21 +1,21 @@
 ---
-nav: The parent’s page
-title: The parent’s *page*
-lede: A web page for your phone. It opens wherever your Home Assistant does, at the same address with `/leftajar` on the end.
+nav: The parents’ page
+title: The parents’ *page*
+lede: It is part of Home Assistant, on your phone or at a desk. It opens wherever your Home Assistant does.
 ---
-## Sign in
+## Open it
 
-Open your Home Assistant’s address with `/leftajar` on the end, and save it as a bookmark. Always open it from there. You stay signed in for 30 days, so never sign in on a child’s laptop: it shows every child’s pictures.
+Choose **Leftajar** in the list down the side of Home Assistant, in its app or in a browser. There is no other password: you are signed in as yourself, and the child sees which of you did what. Only the logins chosen as parents’ have it there. Anybody else who finds its address is told that it is for parents.
 
-@@shots psignin, paway
+Never sign in to Home Assistant on a child’s laptop: it would show every child’s pictures. If somebody may know your password, see "If a parent's password may be known, or their phone is lost".
 
-After ten wrong tries in ten minutes you have to wait. If you see that and have made none, somebody else may be guessing: see "If a passphrase may be known, or a parent's phone is lost".
+There are four parts: **Now**, **Pictures**, **Limits** and **Laptops**. Something that cannot wait is at the top of all of them.
 
-Some of what is here can be done from Home Assistant too, and parents can see the pictures there: [In Home Assistant](use-home-assistant.html).
+Some of what is here can be done from dashboards and automations too: [In Home Assistant](use-home-assistant.html).
 
 ## Look at a day
 
-The newest picture for each child is at the top, with when the laptop was last heard from. Below are the day’s pictures, joined up by page. **Day before** goes back.
+**Now** has the newest picture for each child, with when the laptop was last heard from. **Pictures** has the day’s, joined up by page, for everyone or for one child. **Day before** goes back.
 
 @@shots phome, ppicture
 
@@ -41,7 +41,7 @@ This came with version 0.2.2. "Set time limits" has the rest.
 
 ## Laptops
 
-Near the bottom of the page. Each laptop shows its version, its Chrome, and how many pictures are still to arrive.
+Each laptop shows its version, its Chrome, and how many pictures are still to arrive.
 
 @@shots plaptops, pjoin
 

@@ -11,7 +11,7 @@ alias: The first try
 @@from first | The day before (not part of the 20 minutes)
 @@under - **D2.** => aUser
 @@under - **D5.** => aUserLicence
-@@under - **D8. (B)** => psignin
+@@under - **D8. (B)** => plaptops
 @@under - **D10.** => cUpdate
 @@under - **D11.** => cStorage
 @@under - **D14.** => cPeople

@@ -18,7 +18,7 @@ from .coordinator import LeftajarEntry
 from .parents import parent_looking
 
 MIME = "image/jpeg"
-REFUSAL = "Pictures are for parents. An administrator can say which login is which parent: Settings, Devices & services, Leftajar, Configure"
+REFUSAL = "Pictures are for parents. An administrator can choose whose logins those are: Settings, Devices & services, Leftajar, Configure"
 
 
 async def async_get_media_source(hass: HomeAssistant) -> MediaSource:

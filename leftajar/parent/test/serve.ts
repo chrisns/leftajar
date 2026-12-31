@@ -8,7 +8,7 @@ import type { BuiltPage } from '../scripts/build.ts';
 export async function serve(pages: BuiltPage[], api: FetchHandler, port = 0): Promise<{ origin: string; close: () => void }> {
   const server = createServer((incoming, reply) => {
     void (async () => {
-      const page = pages.find((p) => p.path === incoming.url);
+      const page = pages.find(({ path }) => incoming.url === path || incoming.url!.startsWith(path + '/') || incoming.url!.startsWith(path + '?'));
       if (page) { reply.writeHead(200, page.headers).end(page.body); return; }
       const post = incoming.method === 'POST';
       const request = new Request('http://' + incoming.headers.host + incoming.url, {

@@ -81,20 +81,16 @@ test('limits reach the right child\'s laptop with its next word, and an old vers
   expect((await juniper.call('heartbeat', beat())).callRules).toBeNull();
 });
 
-test('each of these is only for the one it is for, and only from our own page', async () => {
+test('each of these is only for the one it is for', async () => {
   const home = await setUp();
   const child = await home.laptop();
   const parent = await home.parent();
   const parents = [['saveCallRules', { childId: 'juniper', rules: null }], ['sawCalls', { childId: 'juniper', ids: ['x'] }]] as const;
   const laptops = [['sendCalls', { calls: [seenCall()] }], ['tell', { id: 't', at: iso(start) }]] as const;
   const auth = { authorization: 'Bearer ' + child.token };
-  for (const [name, body] of [...parents, ...laptops]) expect((await home.post(name, body)).status, name + ' signed out').toBe(401);
-  for (const [name, body] of parents) {
-    expect([401, 403], name + ' from a laptop').toContain((await home.post(name, body, auth)).status);
-    const elsewhere = new Request('http://server.test/api/' + name, { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json', cookie: parent.cookie, 'sec-fetch-site': 'cross-site' } });
-    expect((await home.family.fetch(elsewhere)).status, name + ' from another site').toBe(401);
-  }
-  for (const [name, body] of laptops) expect([401, 403], name + ' from a parent').toContain((await home.post(name, body, { cookie: parent.cookie })).status);
+  for (const [name, body] of [...parents, ...laptops]) expect((await home.post(name, body)).status, name + ' from nobody').toBe(401);
+  for (const [name, body] of parents) expect([401, 403], name + ' from a laptop').toContain((await home.post(name, body, auth)).status);
+  for (const [name, body] of laptops) expect([401, 403], name + ' from a parent').toContain((await home.post(name, body, parent.headers)).status);
   await expect(parent.call('saveCallRules', { childId: 'nobody', rules: null })).rejects.toEqual(failsAs('not-found'));
   expect((await parent.call('overview', {})).children.map((c) => [c.calls, c.tells])).toEqual([[[], []], [[], []]]);
 });

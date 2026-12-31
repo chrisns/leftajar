@@ -6,7 +6,7 @@ import { Agent, request } from 'node:http';
 import { connect, type Socket } from 'node:net';
 import { join } from 'node:path';
 import { expect, onTestFinished, test } from 'vitest';
-import { household, listen, parentPage, passphrase, putRelease, temporary } from './helpers.ts';
+import { as, household, listen, putRelease, temporary, token } from './helpers.ts';
 
 // a stranger floods the real programs. Made-up data, and nothing leaves this computer.
 
@@ -24,7 +24,7 @@ function family() {
   const home = join(temporary(), 'household.json');
   writeFileSync(home, JSON.stringify(household));
   return run('family-main', {
-    LEFTAJAR_ORIGIN: 'http://localhost:8080', LEFTAJAR_DATA_DIR: temporary(), LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_PARENT_DIR: parentPage(),
+    LEFTAJAR_ORIGIN: 'http://localhost:8080', LEFTAJAR_DATA_DIR: temporary(), LEFTAJAR_RELEASE_DIR: temporary(), LEFTAJAR_INSIDE_TOKEN: token,
     LEFTAJAR_HOUSEHOLD: home, LEFTAJAR_PICTURE_KEY: randomBytes(32).toString('base64'),
   });
 }
@@ -55,17 +55,15 @@ function proxy(port: number): Promise<string> {
 test('US1: 200 big posts from a stranger, and a parent behind the same proxy is still answered', { timeout: 60_000 }, async () => {
   const server = await family();
   const origin = await proxy(server.port);
-  const reply = await fetch(`http://127.0.0.1:${server.port}/api/signIn`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Alex', passphrase }) });
-  const cookie = reply.headers.get('set-cookie')!.split(';')[0]!;
   const overview = async (): Promise<{ status: number; ms: number }> => {
     const from = Date.now();
-    const answer = await fetch(origin + '/api/overview', { method: 'POST', headers: { cookie, 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(10_000) })
+    const answer = await fetch(origin + '/api/overview', { method: 'POST', headers: { ...as('Alex'), 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(10_000) })
       .catch(() => ({ status: 0 }));
     return { status: answer.status, ms: Date.now() - from };
   };
   expect((await overview()).status).toBe(200);
 
-  const posts = [30_000, 100_000, 300_000, 1_000_000, 4_000_000].flatMap((size) => ['/api/signIn', '/api/sendMinute']
+  const posts = [30_000, 100_000, 300_000, 1_000_000, 4_000_000].flatMap((size) => ['/api/pair', '/api/sendMinute']
     .flatMap((path) => Array.from({ length: 20 }, () => ({ path, body: Buffer.alloc(size, 'x') }))));
   expect(posts).toHaveLength(200);
   let flooding = true;
@@ -91,7 +89,7 @@ test('US1: 200 big posts from a stranger, and a parent behind the same proxy is 
   await Promise.all([flood, parent()]);
 
   expect(seen.filter((look) => look.status !== 200 || look.ms > 2000)).toEqual([]);
-  // Too big for signing in, and nobody we know for a minute of pictures.
+  // Too big for joining, and nobody we know for a minute of pictures.
   expect([...statuses].sort()).toEqual([400, 401]);
 });
 
@@ -102,7 +100,7 @@ test('US2: 200 posts cut off half way, and it is still the same process', { time
     const socket = connect(server.port, '127.0.0.1');
     socket.on('error', () => undefined);
     await once(socket, 'connect');
-    const path = ['/api/signIn', '/api/sendMinute', '/health'][i % 3]!;
+    const path = ['/api/pair', '/api/sendMinute', '/health'][i % 3]!;
     socket.write(`POST ${path} HTTP/1.1\r\nhost: server.test\r\ncontent-type: application/json\r\ncontent-length: 10000\r\n\r\n${'x'.repeat(5000)}`);
     await new Promise((resolve) => setTimeout(resolve, 100));
     socket.destroy();

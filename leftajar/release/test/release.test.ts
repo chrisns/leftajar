@@ -586,7 +586,7 @@ test('INSTALL.md says what to do after a new Chrome, in words the parent page us
   expect(guide).toContain('No pictures of this page');
   expect(read('extension/src/sign.ts')).toContain('No pictures of this page');
   expect(guide).toContain('**Chrome**');
-  expect(read('parent/src/parent-page.ts')).toContain('<dt>Chrome</dt>');
+  expect(read('parent/src/views.ts')).toContain('<dt>Chrome</dt>');
 });
 
 test('the check before a release includes the ones in a real browser', () => {
