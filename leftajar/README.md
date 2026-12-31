@@ -1,6 +1,6 @@
 # Leftajar
 
-Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, inside its own Home Assistant. From 0.2 it also counts fun time and shuts fun when it is used up. Homework is never limited unless a parent sets a time, and help sites never are. Until a parent saves limits, nothing is counted or shut.
+Pictures a child's Chromebook once a minute, so a parent can see what it is used for. The child is told, always sees a sign and the same pictures. For one household, inside its own Home Assistant. It also counts fun time, and shuts fun when it is used up. Homework is never limited unless a parent sets a time, and help sites never are. Until a parent saves limits, nothing is counted or shut.
 
 ## The parts
 
@@ -12,13 +12,13 @@ Pictures a child's Chromebook once a minute, so a parent can see what it is used
 | `server/` | Two Node programs. The private one joins laptops, and keeps pictures. The public one serves updates and nothing else |
 | `parent/` | The parents' page, inside Home Assistant, and the child's day, which the extension shows |
 | `find/` | Copies the comments shown in a Google document, lists and searches them. Off for each child until a parent turns it on |
-| `release/` | Builds and signs a new version of the extension |
+| `release/` | Builds a new version of the extension, and sends it out |
 | `proof/` | Runs all of it together |
 | `home-assistant/` | Runs the server inside Home Assistant, signs the parents in, and has its page, times, controls and pictures as Home Assistant's own |
 
 A parent's calls, below, go down Home Assistant's own connection. It knows who is signed in, and tells the server which parent asks. A laptop calls the server's own addresses, with a token that opens nothing of a parent's.
 
-To put it on a laptop, follow `INSTALL.md`. The very first time, begin with `../docs/FIRST-CHROMEBOOK.md`.
+To put it on a laptop, follow [the guide](https://chrisns.github.io/leftajar/setup-plan.html). Its pages are in `../docs-site/pages/`.
 
 ## How it flows
 
@@ -60,6 +60,8 @@ The laptop decides by itself from what it holds. If the server or our own code f
 
 ## How an update reaches a laptop
 
+This is the way from your own server, with your own key: `release/OWN-KEY.md`. From the Chrome Web Store, the store does steps 1 and 2: `release/STORE.md`.
+
 1. `release/` writes the signed `leftajar-<version>.crx`, then `release.json` beside it (`Release` in the contract), in a folder for each group of laptops: `trial`, `child-1`, `child-2`.
 2. The public server builds `update.xml` from `release.json`. The private one gives the same version in each heartbeat reply, from the folder that Home Assistant has for that child. That must be the folder in the laptop's policy.
 3. The extension sees a newer version and asks Chrome to check. Chrome fetches it and puts it in as soon as our worker stops. While the laptop is in use we keep the worker awake, so the extension restarts itself when nobody has touched the laptop for a minute. **A busy child can hold an update back for up to an hour.** Then it goes in anyway.
@@ -95,23 +97,25 @@ npm ci                            # install what the lock file says
 npm run check                     # types, then tests
 npm run typecheck -- extension    # one package
 npx vitest run server             # one package
-npm run browser                   # the parts that only exist in a real browser, about seven minutes
-npm run browser -- --only quick   # those that need no real minutes, about three minutes
-npm run prove                     # all of it, on a computer left alone and unlocked, about eight minutes
-node proof/scripts/prove.ts       # only the parts together, about ten minutes
+npm run browser                   # the parts that only exist in a real browser
+npm run browser -- --only quick   # those that need no real minutes
+npm run prove                     # all of it, on a computer left alone and unlocked
+node proof/scripts/prove.ts       # only the parts together
 ```
 
 `npm run prove` runs the checks, everything in `npm run browser`, `proof/scripts/prove.ts` and `proof/scripts/fresh-install.ts` (a copy of what git holds, installed with `npm ci` and again with `npm install`, then checked and built). It carries on after a failure and ends with `Everything passed` or `NOT READY`. The parts run side by side (`--together`), so it takes as long as the slowest. `npm run release`, in `release/`, runs all of it first. `prove.ts` runs the built servers, a signed package in a real browser, and the parents' page on a phone: joining, pictures arriving, the server killed for three minutes with nothing lost, a help site leaving only "Not pictured", and 0.1.1 taking over from 0.1.0. It cannot show Chrome installing or updating it by policy. It does not touch `release/` or the real key.
 
 GitHub runs the same on Linux for each pull request and each push to main, side by side: `../.github/workflows/ci.yml`. `proof/scripts/known.ts` names the parts, and says which need real minutes to pass. Each GitHub job runs a share of one kind (`--only quick --share 2/3`), and every job fails if a kind or a share has none. All but the real minutes take about a minute. **Those decide how long it takes, about six minutes:** a computer that goes to sleep, a home that is away for three minutes and Chrome's own timer cannot be hurried. They pass at any hour: the pretend family lives where it is noon (`extension/test/noon.ts`).
 
+`node extension/scripts/pictures.ts --keep <directory>` takes the guide's pictures of the laptop again, with a made-up child.
+
 In a test, pass `createFetchHandler(...)` to `createClient` as `fetch`. No port is needed.
 
 - Each package owns its directory, starts at `src/index.ts` and imports others by name. `tsconfig.json` covers what it ships, `tsconfig.tools.json` its tests and scripts.
 - **Install with `npm ci`.** Only a person runs `npm install` or `npm update`, never on the day of a release, and then looks at the dates of what changed in `package-lock.json`. `.npmrc` keeps packages from running code as they install, and refuses a version under 7 days old, but only when the lock file is being changed: `npm ci` takes whatever the lock file has. To let one urgent mend past, name it: `--min-release-age-exclude=<package>`.
-- A new permission in the manifest is refused by `release/src/check-package.ts` until a person adds it to the list there. Take it out of `blocked_permissions` in `INSTALL.md` and in Google's console first, or the laptops will refuse the update.
+- A new permission in the manifest is refused by `release/src/check-package.ts` until a person adds it to the list there. Take it out of `blocked_permissions` in `../docs-site/pages/setup-policies.md` and in Google's console first, or the laptops will refuse the update.
 - Write `import * as z from 'zod'`. The other form swells the extension.
-- Anything unfinished must throw, and be listed. No real names, keys, family address or pictures of children in this directory. `https://leftajar.example.com`, in `release/settings.json` and `INSTALL.md`, stands for the real address. That goes in `release/settings.local.json`, which git ignores: copy `settings.local.example.json`. Nothing can be released without it.
+- Anything unfinished must throw, and be listed. No real names, keys, family address or pictures of children in this directory. `https://leftajar.example.com`, in `release/settings.json` and the guide, stands for the real address. That goes in `release/settings.local.json`, which git ignores: copy `settings.local.example.json`. Nothing can be released without it.
 
 ## Not settled
 

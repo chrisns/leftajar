@@ -179,16 +179,9 @@ describe('what the manifest asks for', () => {
     const found = problemsIn(new Map([['manifest.json', manifest], ['vlc.html', Buffer.from('')], ['vlc/engine.js', Buffer.from('changed')], ['vlc/more.js', Buffer.from('')]]), '0.1.0', { baseAddress: 'https://jar.home.example', names: [] });
     expect(found).toEqual(expect.arrayContaining(['vlc/engine.js is not the VLC file that was agreed', 'vlc/more.js is not the VLC file that was agreed', 'vlc/libvlc.wasm is missing']));
   });
-
-  test('INSTALL.md blocks the worst permissions on the laptop, and none that we need', () => {
-    const install = readFileSync(new URL('../../INSTALL.md', import.meta.url), 'utf8');
-    const blocked = JSON.parse(/^\| `blocked_permissions` \| `(\[.*?\])` \|$/m.exec(install)?.[1] ?? '[]') as string[];
-    expect(blocked).toEqual(expect.arrayContaining(['cookies', 'debugger', 'proxy', 'webRequest', 'userScripts', 'nativeMessaging']));
-    expect(blocked.filter((name) => real.permissions.includes(name))).toEqual([]);
-  });
 });
 
-test('a stolen key can be retired as INSTALL.md says: a new history, a new ID, and the old packages kept', async () => {
+test('a stolen key can be retired as OWN-KEY.md says: a new history, a new ID, and the old packages kept', async () => {
   await release(home, work, parent(), 'patch');
   await release(home, work, parent(), 'patch');
   promote(home, 'child-1');

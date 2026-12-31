@@ -2,7 +2,7 @@
 
 Copies the messages shown in a Google document, lists them for a parent, and searches the days kept. Plain rules, no AI and no hosted service. It sends no alert, gives no score, marks no words, and nothing it says can move a minute.
 
-**It is off for every child** until `copyMessages` is `true` beside that child in the household file. Tell the child first: `INSTALL.md`, "Messages in Google documents".
+**It is off for every child** until `copyMessages` is `true` beside that child in the household file. Tell the child first: [Messages in Google documents](https://chrisns.github.io/leftajar/use-messages.html).
 
 **Tried only on invented pages, on a desktop computer.** Not on a Chromebook or in a real signed-in Google document.
 

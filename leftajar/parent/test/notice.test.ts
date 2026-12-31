@@ -42,9 +42,3 @@ test('a home that does not want Childline named: the rule is still told, and nob
 test('a number of days that is not one is not said', () => {
   for (const days of [null, 0, 31, 2.5]) expect(notice(days, false, true).join(' ')).toContain('The pictures are kept for some days. Ask how many.');
 });
-test('the guide has a grown-up say what an open laptop shows, and keep out of the child account', () => {
-  const guide = read('../../INSTALL.md').replaceAll('**', '');
-  expect(guide).toContain('We will not show your pictures to any other child. Lock your laptop, or they can look.');
-  expect(guide).toContain('Never use a child\'s account for your own things. Your mail would be in their pictures, and they can see them.');
-  expect(guide).not.toContain('This version still leaves Zoom out');
-});

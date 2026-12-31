@@ -163,7 +163,7 @@ async function main([command, ...given]: string[]): Promise<void> {
       if (settings.extensionId !== '') throw new Error('settings.json already has an extension ID. Restore the backup of its key: a new key would be a new extension.');
       needsAPerson();
       const id = await createLockedKey(pathOf(settings.signingKey), askQuietly);
-      console.log(`Extension ID ${id}\nPut it in release/settings.json, and in INSTALL.md wherever the old one is.`);
+      console.log(`Extension ID ${id}\nPut it in release/settings.json, and in Google's console: OWN-KEY.md.`);
       return;
     }
     case 'id-of': if (!given[0]) throw new Error(usage); console.log(idOfPublicKey(createPublicKey(readFileSync(given[0])).export({ type: 'spki', format: 'der' }))); return;

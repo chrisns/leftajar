@@ -71,7 +71,7 @@ test('a lesson beside its call is homework only when both sites are listed, whic
   };
   for (const callInFront of [true, false]) {
     expect(await lesson(['lesson', 'call'], callInFront)).toEqual({ school: 2700 });
-    expect(await lesson(['lesson'], callInFront)).toEqual({ fun: 2700 }); // why INSTALL.md says to list both
+    expect(await lesson(['lesson'], callInFront)).toEqual({ fun: 2700 }); // why the guide says to list both
     expect((await lesson(['lesson', 'call'], callInFront, cloudgame))['fun']).toBe(2700);
   }
 });

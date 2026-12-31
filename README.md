@@ -6,23 +6,20 @@ Leftajar takes a picture of a child's Chromebook screen once a minute and shows 
 
 ## Where it stands
 
-Written for one household.
+It works on one real Chromebook, with a real Google account and a pretend child. No real child has used it yet. [What has been tested, and what has not](https://chrisns.github.io/leftajar/status.html).
 
-- **It passed every check in a ChromeOS virtual machine**, with a pretend child and stand-in pages: [what was tested](docs/TESTED-ON-CHROMEOS.md).
-- **It has run on one real Chromebook with a real Google account**, pictures and time limits both, with a pretend child. That night its server moved into Home Assistant, and the laptop carried on. No real child has used it. Start with a pretend one, as the guide does: [what has been seen, and what has not](leftajar/INSTALL.md#proven-and-not).
+You need a Chromebook that no school or company manages, Google Workspace or Cloud Identity with a domain of your own, and Home Assistant at home on an https address. [How to set it up](https://chrisns.github.io/leftajar/setup-plan.html).
 
-It needs a Chromebook that no school or company manages, a Google Workspace or Cloud Identity account with its own domain, and Home Assistant at home, on an https address.
+It is written for one household. Each family must publish its own private copy of the extension: the one in the Chrome Web Store is only for mine.
 
 ## What is here
 
 | Folder | What it is |
 |---|---|
-| [`leftajar/`](leftajar/README.md) | The extension, the server, the parent's page, the release tool and their tests |
-| [`leftajar/INSTALL.md`](leftajar/INSTALL.md) | How to put it on a laptop, and what to do when something goes wrong |
-| [`docs/`](docs/FIRST-CHROMEBOOK.md) | The first 20 minutes on a real Chromebook, and the ChromeOS test |
-| [`docs-site/`](docs-site/README.md) | The documentation site, built from the guides |
-| [`docs/README.md`](docs/README.md) | My working notes: research, plans, reviews and patches. A record, not a guide |
-| [`leftajar-next/`](leftajar-next/README.md) | **Unfinished, and unsafe to run for real.** Parts of the next versions. Some tests fail, and it lacks protections that `leftajar/` has against requests from other websites and against guessing passphrases. Do not use it with a real child or put it on the internet |
+| [`leftajar/`](leftajar/README.md) | All of the code: the extension, the server, Home Assistant's part, the release tool and the tests |
+| [`docs-site/`](docs-site/README.md) | The guide, which is the documentation site |
+| [`docs/`](docs/README.md) | My working notes. A record, not a guide |
+| [`leftajar-next/`](leftajar-next/README.md) | **Unfinished, and unsafe to run.** It lacks protections that `leftajar/` has. Do not use it with a real child or put it on the internet |
 | [`prototypes/`](prototypes/README.md) | Early experiments |
 | `tools/` | A ChromeOS virtual machine for testing |
 
@@ -35,10 +32,8 @@ cd leftajar
 npm ci
 npm run check                      # types, then tests
 npx playwright install chromium    # once, for the next line
-npm run browser                    # the parts that need a real browser, about seven minutes
+npm run browser                    # the parts that need a real browser, a few minutes
 ```
-
-`npm run prove` runs everything together and takes about eight minutes. [`leftajar/README.md`](leftajar/README.md) says more.
 
 ## Before you use it
 

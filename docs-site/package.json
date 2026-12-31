@@ -6,7 +6,7 @@
   "engines": { "node": ">=22.18" },
   "scripts": {
     "build": "node build.mjs",
-    "check": "node build.mjs && node check.mjs"
+    "check": "node --test 'test/*.test.mjs' && node build.mjs && node check.mjs"
   },
   "devDependencies": {
     "@chrisns/design": "github:chrisns/design#7ed1946",

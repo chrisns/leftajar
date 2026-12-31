@@ -34,7 +34,7 @@ export function readKey(path: string, passphrase?: string): KeyObject {
  * of an hour. A password manager gives the same answer each time, so it gets one. Mode 600 keeps out other people, not other programs, so an unlocked key is as good as given away.
  */
 export function unlockFrom(path: string, ask: Ask, tries = 3): () => Promise<KeyObject> {
-  if (!isLocked(readPem(path))) throw new Error(`${path} is not locked with a passphrase, so any program on this computer can copy it. Make a locked one: INSTALL.md, "Before you start", 2.`);
+  if (!isLocked(readPem(path))) throw new Error(`${path} is not locked with a passphrase, so any program on this computer can copy it. Make a locked one: OWN-KEY.md, "Make the key, once".`);
   return async () => {
     for (let left = tries - 1; ; left -= 1) {
       const passphrase = await ask('Passphrase of the signing key: ');

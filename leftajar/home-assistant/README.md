@@ -33,7 +33,7 @@ Only the parents' page has: the first limits, sites, answers to questions, **Kee
 2. Copy `home-assistant/dist/leftajar` into `custom_components` in Home Assistant's configuration folder. Restart Home Assistant.
 3. **Settings, Devices & services, Add integration, Leftajar.** It asks for its address, the folder for the pictures, **which logins are parents'**, and the children's names. If Leftajar was here before, **Carry on** keeps the children, their pictures and their laptops.
 4. Copy what is inside `release/staged` to `releases` in the pictures folder.
-5. Laptops find it at the address in `baseAddress`, in `release/settings.json`. Google's policy must name the same one: `INSTALL.md`.
+5. Laptops find it at the address in `baseAddress`, in `release/settings.json`. Google's policy must name the same one: [the policies](https://chrisns.github.io/leftajar/setup-policies.html).
 
 At its first start Home Assistant downloads Node, as `nodejs-wheel-binaries` from PyPI. Node's own makers do not publish that package.
 

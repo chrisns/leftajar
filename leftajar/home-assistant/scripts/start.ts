@@ -24,6 +24,7 @@ type Wanted = {
   address: string;
   port: number;
   owner: { name: string; username: string };
+  timeZone?: string;
 };
 
 /** A certificate for this computer's address, and the authority that a laptop must trust. */
@@ -40,7 +41,7 @@ function certify(out: string, address: string): void {
 }
 
 /** A Home Assistant in Docker that stays, with the integration in place but not yet added, and somebody who can sign in. */
-export async function startHomeAssistant({ name, out, address, port, owner }: Wanted) {
+export async function startHomeAssistant({ name, out, address, port, owner, timeZone = 'Europe/London' }: Wanted) {
   if (docker('ps', '-aq', '--filter', `name=^${name}$`) !== '') throw new Error('There is one already. Take it away first, with --remove');
   await import('./build.ts');
   const config = out + 'config/';
@@ -50,7 +51,7 @@ export async function startHomeAssistant({ name, out, address, port, owner }: Wa
   certify(out, address);
   setDefaultCACertificates([readFileSync(out + 'authority.pem', 'utf8')]);
   writeFileSync(config + 'configuration.yaml', [
-    'default_config:', 'homeassistant:', '  time_zone: Europe/London', 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem', '',
+    'default_config:', 'homeassistant:', '  time_zone: ' + timeZone, 'http:', '  ssl_certificate: /config/fullchain.pem', '  ssl_key: /config/privkey.pem', '',
   ].join('\n'));
   const origin = `https://${address}:${port}`;
   const talk = talkTo(() => origin);
