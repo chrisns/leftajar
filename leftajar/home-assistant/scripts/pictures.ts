@@ -191,6 +191,7 @@ try {
     await into(phone, 'limits'); await shot(phone, 'p-limits-tab');
     await press(phone, "Change Juniper's limits"); await shot(phone, 'p-limits');
     await phone.getByText('Days with no school').evaluate((e) => { (e as unknown as { scrollIntoView: () => void }).scrollIntoView(); }); await shot(phone, 'p-holidays');
+    await into(phone, 'limits'); await press(phone, "Change everyone's limits"); await shot(phone, 'p-everyone');
     await into(phone, 'limits'); await press(phone, 'See and change the list'); await shot(phone, 'p-sites');
     await into(phone, 'limits'); await press(phone, 'Change calls'); await shot(phone, 'p-calls');
     await into(phone, 'limits'); await press(phone, 'Set up codes'); await shot(phone, 'p-codes');

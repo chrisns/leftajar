@@ -19,7 +19,7 @@ Four tabs run along the foot of a phone, or the top of a bigger screen:
 |---|---|
 | **Now** | Each child’s newest picture, the fun time left, and anything they have asked for |
 | **Pictures** | The day’s pictures, for everyone or for one child |
-| **Limits** | How much fun, when, and which sites |
+| **Limits** | How much fun, when, and which sites, for everyone at once or for one child |
 | **Laptops** | Each laptop, when it was last heard from, and **Join a laptop** |
 
 Anything that cannot wait is at the top of all four.

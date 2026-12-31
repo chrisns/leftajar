@@ -16,6 +16,17 @@ On [the parents’ page](use-parent-page.html), under **Limits**:
 
 @@shots limits
 
+## The same for every child
+
+With more than one child, **Limits** starts with **Everyone**. Set limits there once, and each child gets them. The first limits you ever set are for everyone, unless you choose one child under **Who for?**.
+
+- **Each child has their own minutes.** One child playing uses up nobody else’s.
+- **To give one child something different,** such as a later bedtime, press **Change** under that child’s name. It stays when you next change something else for everyone.
+- **To make them the same again,** press **Change everyone’s limits**. It says who is different and in what, and one button gives everyone the same.
+- **Calls** work the same way: **Set calls for everyone**. That one replaces what each child had.
+- **School holidays** are chosen for each child, below. Choose the same calendar for both if they share a school.
+- **Sites** have one list, and each line says whose it is.
+
 ## Say when school is out
 
 School holidays come from a calendar in Home Assistant. Until you choose one, Monday to Friday are school days.

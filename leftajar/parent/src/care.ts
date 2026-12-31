@@ -178,15 +178,22 @@ export function createCare(root: HTMLElement, { call, signal, timeZone, hide, re
       onSend(mine, async () => { await call('removeLaptop', { deviceId: laptop.deviceId }, signal); return html`<h2>${laptop.name} is cut off</h2>${done}`; },
         (code) => (code === 'not-found' ? 'It was cut off already.' : 'This may not have got through. If the laptop is still in the list, try again.'));
     },
-    callRules({ childId, name, callRules }: Child): void {
-      const mine = ask(html`<h2>Calls ${name} can make</h2><p>${name} can see what you choose. A call that is not allowed closes by itself. One already going when the time ends gets 10 minutes to say goodbye.</p>
+    /** For one child, or the same for each of several. */
+    callRules(children: readonly Child[]): void {
+      const [first, ...others] = children;
+      if (!first) return;
+      const who = others.length > 0 ? 'everyone' : first.name;
+      const same = others.every((c) => JSON.stringify(c.callRules ?? null) === JSON.stringify(first.callRules ?? null));
+      const mine = ask(html`<h2>Calls ${who} can make</h2>${!same && html`<p><b>They are not all the same now.</b> These are ${first.name}'s. Saving gives them to everyone.</p>`}
+        <p>${others.length > 0 ? 'Each child' : first.name} can see what you choose. A call that is not allowed closes by itself. One already going when the time ends gets 10 minutes to say goodbye.</p>
         <p>This works in Chrome only, for the services we know. It cannot stop Android apps. Check with school before you stop Meet or Teams.</p>
-        <form>${rulesForm(callRules ?? null)}<p class="alarm" role="alert" hidden></p><button class="main wide">Save</button></form><button class="wide" type="button" data-done>Cancel</button>`);
+        <form>${rulesForm(first.callRules ?? null)}<p class="alarm" role="alert" hidden></p><button class="main wide">Save${others.length > 0 && ' for everyone'}</button></form><button class="wide" type="button" data-done>Cancel</button>`);
       onSend(mine, async (typed) => {
         const rules = readRules(typed);
         if (!CallRules.nullable().safeParse(rules).success) throw new ApiError('bad-request', 'Those times will not do');
-        await call('saveCallRules', { childId, rules }, signal);
-        return html`<h2>Saved</h2><p>${name}'s laptop hears of it within about a minute, if it is on and can reach home. Tell ${name} yourself.</p>${done}`;
+        // One after another. If one fails, trying again saves the same thing twice for those before it, which changes nothing.
+        for (const { childId } of children) await call('saveCallRules', { childId, rules }, signal);
+        return html`<h2>Saved</h2><p>${others.length > 0 ? 'Each laptop' : `${first.name}'s laptop`} hears of it within about a minute, if it is on and can reach home. Tell ${others.length > 0 ? 'the children' : first.name} yourself.</p>${done}`;
       }, (code) => (code === 'bad-request' ? 'Those times will not do. Each must end after it starts, on the same day.' : noAnswer));
     },
     /** For whoever comes back to it later. */

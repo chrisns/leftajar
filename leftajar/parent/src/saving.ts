@@ -10,6 +10,34 @@ export const edited = (rules: RulesDraft, edits: Iterable<Edit>): RulesDraft => 
   return draft;
 };
 
+// ---------- One set of limits for everyone ----------
+
+/** A child's own: the school calendar, which Home Assistant sends for each, and the sites, which have a list that says whose each line is. */
+const own = ['timeZone', 'sites', 'calendar'] as const satisfies (keyof RulesDraft)[];
+const isOwn = (key: string): boolean => (own as readonly string[]).includes(key);
+/** What the limits sheet changes, and so what can be the same for every child. */
+export type Limits = Omit<RulesDraft, (typeof own)[number]>;
+export const limitsOf = (rules: RulesDraft): Limits => Object.fromEntries(Object.entries(RulesDraft.parse(rules)).filter(([key]) => !isOwn(key))) as Limits;
+/** Everything of `limits`, and nothing this child had that it does not say. */
+export const withLimits = (limits: Limits): Edit => (draft) => {
+  for (const key of Object.keys(draft)) if (!isOwn(key)) Reflect.deleteProperty(draft, key);
+  Object.assign(draft, structuredClone(limits));
+};
+export const sameLimits = (a: RulesDraft, b: RulesDraft): boolean => JSON.stringify(limitsOf(a)) === JSON.stringify(limitsOf(b));
+
+/** In a parent's words, what one child has that is not what another has. Empty if they are the same. */
+export function differences(a: RulesDraft, b: RulesDraft): string[] {
+  const parts: [string, (r: RulesDraft) => unknown][] = [
+    ['fun on school days', (r) => r.days.school], ['fun at weekends', (r) => r.days.weekend], ['fun in the holidays', (r) => r.days.holiday],
+    ['when fun shuts', (r) => [r.nights.beforeSchool.funCloses, r.nights.other.funCloses]],
+    ['homework at night', (r) => [r.nights.beforeSchool.laptopCloses, r.nights.other.laptopCloses]],
+    ['free minutes', (r) => r.trustMinutes], ['sites on no list', (r) => [r.unlisted, r.unlistedAfter, r.schoolPastTrust, r.mayTakeMinutes]],
+  ];
+  const found = parts.filter(([, of]) => JSON.stringify(of(a)) !== JSON.stringify(of(b))).map(([words]) => words);
+  // A limit that has no words here yet is still a difference.
+  return found.length > 0 || sameLimits(a, b) ? found : ['something else'];
+}
+
 /**
  * The save one change to the sites needs. The newest rules always win, so a change for today, made while others wait for
  * tomorrow, sends both: today's rules with it, and tomorrow's with it. In one call, so that tomorrow's cannot be lost half way.

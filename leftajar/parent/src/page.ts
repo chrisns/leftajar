@@ -240,7 +240,7 @@ export function startPage(root: ShadowRoot, given: () => Given): Page {
       case 'steps': care.steps(); break;
       case 'saw': void saw(owner, (pressed.dataset.ids ?? '').split(' ')); break;
       case 'noted': state.problem = null; draw(); break;
-      case 'call-rules': if (child) care.callRules(child); break;
+      case 'call-rules': care.callRules(child ? [child] : state.overview.children); break;
       case 'picture-again': care.pictureAgain(owner, childName(state.overview, owner), pressed.dataset.address!); break;
       case 'join': if (child) void care.join(child); break;
       case 'lost': {
