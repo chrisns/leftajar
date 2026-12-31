@@ -61,7 +61,9 @@ A child who is taken out is no longer heard from. Added again under the same nam
 
 At home only is the safer choice. Pictures taken elsewhere then wait on the laptop until it is home, for up to seven days.
 
-If Home Assistant opens from anywhere, so does its sign-in page, and a parent’s login is all that stands in front of the pictures. Anybody running a tunnel that unlocks the traffic on its way, as Cloudflare’s does, could read them too. **Unproven:** nobody has tried Home Assistant’s own cloud address.
+If Home Assistant opens from anywhere, so does its sign-in page, and a parent’s login is all that stands in front of the pictures. Anybody running a tunnel that unlocks the traffic on its way, as Cloudflare’s does, could read them too.
+
+**With Home Assistant’s own cloud, Nabu Casa,** you can open the parents’ page from anywhere and the laptops still cannot send from anywhere, because their addresses do not answer there. If you give Leftajar itself your `ui.nabu.casa` address, they do. **Unproven:** no laptop has used it.
 
 **To check that it is closed,** find your home’s internet address on the router’s own page. Then, on a computer using a phone’s hotspot:
 
