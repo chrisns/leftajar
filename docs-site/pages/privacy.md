@@ -45,7 +45,7 @@ While the server cannot be reached, pictures wait on the laptop for up to seven 
 
 The parents that the family has chosen in its own Home Assistant, whoever looks after that server, and the child, on the laptop. An administrator of that Home Assistant can choose who counts as a parent. cns.me Limited is not one of them.
 
-Anybody with a login to that Home Assistant can also see things such as the time left, the limits and that there was a call, and each laptop’s newest picture if a parent turns that on. Older pictures are for the parents only.
+Anybody with a login to that Home Assistant can also see things such as the time left, the limits and that there was a call, and each laptop’s newest picture if it is turned on. Older pictures are for the parents only.
 
 ## Consent
 

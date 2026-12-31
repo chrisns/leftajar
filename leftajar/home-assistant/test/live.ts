@@ -344,12 +344,12 @@ try {
   // Strangers who promise a body and never send it, more of them than there are connections to share. Some show a pass that is not one.
   const { port } = new URL(origin);
   const typed = (path: string, method = 'GET', headers: Record<string, string> = {}): Promise<string> => new Promise((resolve, reject) => {
-    const socket = connect({ host: 'localhost', port: Number(port), rejectUnauthorized: false }, () => {
+    const socket = connect({ host: 'localhost', port: Number(port) }, () => {
       socket.write([`${method} ${path} HTTP/1.1`, 'host: localhost', ...Object.entries(headers).map((h) => h.join(': ')), '', ''].join('\r\n'));
     });
     socket.once('data', (data) => { resolve(data.toString()); socket.destroy(); }).once('error', reject);
   });
-  const slow = [...Array(300).keys()].map((n) => connect({ host: 'localhost', port: Number(port), rejectUnauthorized: false }, function (this: TLSSocket) {
+  const slow = [...Array(300).keys()].map((n) => connect({ host: 'localhost', port: Number(port) }, function (this: TLSSocket) {
     this.write(`POST /api/${n % 3 ? 'pair' : 'sendMinute'} HTTP/1.1\r\nhost: localhost\r\ncontent-type: application/json\r\nauthorization: Bearer ${n}\r\ncontent-length: 1000\r\n\r\n{`);
   }).on('error', () => undefined));
   await pause(3000);
