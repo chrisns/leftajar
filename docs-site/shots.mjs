@@ -32,9 +32,9 @@ export const shots = {
   plaptops: { file: 'parent-laptops.webp', from: 'p-laptops', phone: true, at: page, alt: 'The tab Laptops: for each child, the laptop, when it was last heard from and its version. Buttons: Cut off this laptop, Join another laptop.', caption: '**Laptops**.' },
   pjoin: { file: 'parent-join.webp', from: 'p-join', phone: true, at: page, alt: 'Join a laptop for Juniper. A code of eight letters and numbers, and when it runs out.', caption: 'A code for one laptop. This one has long run out.' },
   // Home Assistant's own pages
-  haAdd: { file: 'ha-add.webp', from: 'ha-add', at: inside, alt: 'The form in Home Assistant: Address the laptops will use, Folder for the pictures, Parents, Children.', caption: 'The form, in Home Assistant.' },
-  haConfigure: { file: 'ha-configure.webp', from: 'ha-configure', at: inside, alt: 'Configure: a tick beside each parent, how many days to keep pictures, who a child can talk to, and a switch about something upsetting.', caption: '**Configure**.' },
-  haChild: { file: 'ha-child.webp', from: 'ha-child', at: inside, alt: 'Add a child: a first name, and a switch to copy the comments in Google documents.', caption: '**Add child**.' },
+  haAdd: { file: 'ha-add.webp', from: 'ha-add', crop: [380, 70, 620, 710], at: inside, alt: 'The form in Home Assistant: Address the laptops will use, Folder for the pictures, Parents, Children.', caption: 'The form, in Home Assistant.' },
+  haConfigure: { file: 'ha-configure.webp', from: 'ha-configure', crop: [380, 80, 610, 660], at: inside, alt: 'Configure: a tick beside each parent, how many days to keep pictures, who a child can talk to, and a switch about something upsetting.', caption: '**Configure**.' },
+  haChild: { file: 'ha-child.webp', from: 'ha-child', crop: [380, 180, 610, 460], at: inside, alt: 'Add a child: a first name, and a switch to copy the comments in Google documents.', caption: '**Add child**.' },
   haDash: { file: 'ha-dash.webp', from: 'ha-dash', at: inside, alt: 'A Home Assistant dashboard with the newest picture, the fun left, buttons to give more, switches for calls and the limits.', caption: 'A dashboard made from Leftajar’s devices. Any login can look at this one.' },
   // What the child sees
   strip: { file: 'strip-fun.webp', from: 'strip-fun', crop: [480, 250, 886, 431], at: made, alt: 'A made-up racing game. At the bottom right, a small sign: Fun time, 1 hr of fun left.', caption: 'The sign at the bottom right of a fun page.' },
