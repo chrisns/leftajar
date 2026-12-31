@@ -80,9 +80,9 @@ export async function startHomeAssistant({ name, out, address, port, owner, time
     json(post('/api/config/config_entries/flow' + (id && '/' + id), body, bearer));
   const ownerId = (await command<{ id: string; name: string }[]>(token, { type: 'config/auth/list' })).find((user) => user.name === owner.name)!.id;
 
-  /** A page with each child's times and controls. */
+  /** A page with each laptop's newest picture, for parents only, and each child's times and controls. */
   async function makeDashboard(): Promise<void> {
-    type Device = { id: string; name: string; model: string | null; manufacturer: string | null };
+    type Device = { id: string; name: string; model: string | null; manufacturer: string | null; identifiers: [string, string][] };
     type Entity = { entity_id: string; device_id: string | null; disabled_by: string | null };
     const devices = await until('the laptops', async () => {
       const found = (await command<Device[]>(token, { type: 'config/device_registry/list' })).filter((d) => d.manufacturer === 'Leftajar');
@@ -93,6 +93,8 @@ export async function startHomeAssistant({ name, out, address, port, owner, time
     const views = devices.filter((d) => d.model === 'Child').map((child) => ({
       title: child.name, path: child.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'), cards: [
         ...devices.filter((d) => d.model === 'Chromebook' && d.name.startsWith(child.name + ' ')).flatMap((laptop) => [
+          // Not the entity, which is off and would be everybody's: only a parent sees this one.
+          { type: 'picture', image: 'media-source://leftajar/newest/' + laptop.identifiers[0]![1] },
           { type: 'entities', title: laptop.name, entities: of(laptop, /^(sensor|binary_sensor)\./) },
         ]),
         { type: 'entities', title: 'Now', entities: [...of(child, /^(sensor|binary_sensor|event)\./), ...of(child, /^button\./), ...of(child, /^switch\..*stopped/)] },
