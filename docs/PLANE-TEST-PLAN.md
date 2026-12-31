@@ -27,13 +27,14 @@ Have an `.mp4`, an `.mkv` and a `.webm`, each longer than ten minutes, and one w
 |---|---|---|
 | B1 | In Files, pick a film, then **Open**, **Leftajar** | It asks once, then the film plays with sound, and the strip says "Fun time" |
 | B2 | Do the same with the other kinds, then with an `.avi`, and one with Dolby sound | They play, after "One moment." for those two. Write down whether they are smooth, full screen, for ten minutes, and how hot the laptop gets |
-| B3 | Press **Keep this film in Leftajar** for each. Delete them from Files, and empty the Trash | They are listed on **Films on this laptop** |
-| B4 | Wi-Fi off. Restart. Open **My time**, then **Films on this laptop** | They are still there, and play from where they were left |
+| B3 | Press **Keep this film in Leftajar** for each. Delete them from Files, and empty the Trash | They are listed on the **Films** page |
+| B4 | Wi-Fi off. Restart. Open **My time**, then **Watch a film** | They are still there, and play from where they were left |
 | B5 | Play one full screen up to bedtime | The warnings show over it. At bedtime it stops, leaves full screen, and makes no sound |
 | B6 | Shut the lid while a film plays before bedtime, and open it after | It is covered, and silent |
 | B7 | Press keys, media keys, and reload the page | The film does not start |
 | B8 | Use a code | It is open for the hour, and goes on from where it was |
 | B9 | Open a film together with its `.srt` file, keep it, and open it from the list | The subtitles are there each time |
-| B10 | Look at free space with the family's films kept | At least 3 GB is left. Leftajar refuses a film that would leave less |
+| B10 | Close a film part-way, in each player, and open it again from the same folder | It carries on from there |
+| B11 | Look at free space with the family's films kept | At least 3 GB is left. Leftajar refuses a film that would leave less |
 
-**Still open.** A film left in Files plays in Gallery, or in the preview that the space bar opens, at any hour, and so does one a child downloads. Gallery and that preview can both be turned off, but pictures and worksheets then stop opening from Files too.
+**Films left in Files.** They would play in Gallery, or in the preview that the space bar opens, at any hour. The settings under [Films](../docs-site/pages/setup-policies.md#films) shut both, and a double-click then opens the film in Leftajar. Pictures and worksheets still preview.

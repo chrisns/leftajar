@@ -81,12 +81,13 @@ async function show(): Promise<void> {
   why.setAttribute('aria-label', 'Say why, if you like');
   why.maxLength = 300;
   const films = p('');
-  films.append(Object.assign(document.createElement('a'), { href: filmPage, textContent: 'Films on this laptop' }));
+  films.append(Object.assign(document.createElement('a'), { href: filmPage, textContent: 'Watch a film', className: 'button' }));
   const parts: (HTMLElement | null | false)[] = [
     wanted ? p(new URL(wanted).hostname.replace(/^www\./, ''), 'p', 'site') : null,
     p(title, 'h1'),
     v.cover ? p(v.cover.body) : null, v.opens ? p('It opens again at ' + v.opens + '.') : null,
     v.fun === null ? !v.cover && p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for ${v.still ? 'sites on no list' : 'finding out'}: ${v.trust}.`),
+    !wanted && !v.cover && films,
     ...(v.cover?.buttons ?? []).map((b) => button(wordsOn(b, v.cover?.still), async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
     wants && why, wants && button(wants === 'site' ? 'Ask for this site' : 'Ask for 15 more minutes', () => send({ what: 'ask', for: wants, words: why.value || null }).then((said) => { why.value = ''; return String(said); }), status),
     (v.cover ? v.cover.code === true : !wanted && v.code) && codeBox((typed) => send({ what: 'code', typed }).then(String), status),
@@ -95,7 +96,7 @@ async function show(): Promise<void> {
     v.asks.length > 0 ? p('What you asked for', 'h2') : null, ...v.asks.map((a) => p(`${a.text}: ${a.answer ?? 'no answer yet'}`)),
     v.news.length > 0 ? p('What has changed', 'h2') : null, ...v.news.map((n) => p(n)),
     alone ? p('Leftajar is not answering, so nothing new can open. Homework sites still work. It is not your fault. Please tell a grown-up. If the laptop is nearly full, make room before turning it off.', 'p', 'soft') : null,
-    films, talkTo,
+    talkTo,
     v.trouble ? p('For a grown-up: ' + v.trouble, 'p', 'soft') : null,
   ];
   main.replaceChildren(...parts.filter((x) => x instanceof HTMLElement));

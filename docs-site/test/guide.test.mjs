@@ -34,7 +34,7 @@ test('the ways round Leftajar that need no skill are shut, and so is what Google
 test('no page the parent is told to open is blocked, and nothing on the web is', () => {
   const blocked = list('URLBlocklist');
   assert.ok(blocked.length > 0);
-  for (const entry of blocked) assert.match(entry, /^(javascript:\/\/\*|file:\/\/\*|data:\/\/\*|view-source:\*|chrome(-untrusted)?:\/\/[a-z-]+)$/);
+  for (const entry of blocked) assert.match(entry, /^(javascript:\/\/\*|file:\/\/\*|data:\/\/\*|view-source:\*|chrome(-untrusted)?:\/\/[a-z-]+|chrome-untrusted:\/\/file-manager\/[a-z_/]+\.html)$/);
   for (const open of ['chrome://policy', 'chrome://extensions']) assert.ok(!blocked.includes(open), open);
 });
 

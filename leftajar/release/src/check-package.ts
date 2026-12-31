@@ -47,7 +47,7 @@ const agreed = {
     // Counts fun time, says how long is left, and shows why a page has closed. Never in a help site.
     content_scripts: [{ matches: ['http://*/*', 'https://*/*'], js: ['page.js'], run_at: 'document_start', exclude_matches: helpSites.map((domain) => `*://*.${domain}/*`) }],
     // Plays a film saved on the laptop, so that it is counted and shuts at bedtime. ChromeOS offers it in Files.
-    file_handlers: [{ action: '/film.html', name: 'Leftajar films', accept: { 'video/mp4': ['.mp4', '.m4v'], 'video/x-matroska': ['.mkv'], 'video/webm': ['.webm'], 'video/quicktime': ['.mov'], 'video/x-msvideo': ['.avi'] } }],
+    file_handlers: [{ action: '/film.html', name: 'Leftajar films', accept: { 'video/mp4': ['.mp4', '.m4v'], 'video/x-matroska': ['.mkv'], 'video/webm': ['.webm'], 'video/quicktime': ['.mov'], 'video/x-msvideo': ['.avi'], 'video/mpeg': ['.mpg', '.mpeg'], 'video/mp2t': ['.ts'], 'video/x-ms-wmv': ['.wmv'], 'video/x-flv': ['.flv'] } }],
     // VLC's engine, for a film that Chrome cannot play, and the wall round it: no chrome.* and no storage. See vlc.html.
     // frame-src: without it that page could send itself to a site, with what it knows in the address.
     sandbox: { pages: ['vlc.html'] },

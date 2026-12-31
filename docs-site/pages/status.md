@@ -16,6 +16,8 @@ A child’s laptop looked after by Family Link, with a free managed account and 
 - **From Home Assistant:** stopping fun closed a game within 9 seconds. 15 more minutes arrived within about 12.
 - **Codes** with the Wi-Fi off, from a throwaway key.
 - **Films** kept in Leftajar, with no internet: `.mp4`, `.mkv`, `.webm` and `.avi`, and Dolby and DTS sound. Bedtime shut them.
+- **A film in Files** opened in Leftajar with a double-click, from a network share, and the space bar did not play it.
+- **A web app** in a window of its own was pictured.
 - **Updates** went in by themselves, from my own server, still joined.
 - **The server** moved into Home Assistant, and then to another one, with nothing done on the laptop.
 
@@ -33,7 +35,8 @@ Nobody has seen these on a real Chromebook:
 - **Days of ordinary use:** a night asleep, low memory, a full disk, and what it costs in battery. My sums say 1% to 3% more.
 - **Losing power** soon after an update.
 - **A real call,** with somebody in it.
-- **Web apps.** They were pictured and limited like tabs in Chromium on a Mac.
+- **A limit on a web app.** They were limited like tabs in Chromium on a Mac.
+- **A large film from a share, with Dolby sound,** and an icon for films. Both worked on a ChromeOS test machine.
 - **The longer list of apps to turn off:** whether each one is gone, and stays gone.
 - **Messages** in a real Google document.
 - **Codes from the real 1Password,** and an actual plane.

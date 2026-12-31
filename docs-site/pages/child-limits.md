@@ -96,6 +96,6 @@ A laptop that has not joined then shuts fun and says “This laptop is not set u
 - **Google’s search page is always free,** and so are the small games in it.
 - **Google Docs, Slides and Drive are always homework,** even with a film inside.
 - **Sign-in pages are not counted.**
-- **A film left in Files is not counted or closed.** [Before a trip](use-trip.html) has the way to keep one in Leftajar.
+- **A film left in Files is not counted or closed,** unless you have set up [Films](setup-policies.html#films).
 
 The pictures are there for the rest, and so is asking.

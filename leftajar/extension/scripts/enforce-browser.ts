@@ -18,7 +18,7 @@ import { highOurs, cloudgamePage, openSites, pressOurs, reads } from './made-up.
 import { minuteNow } from './rig.ts';
 
 const { keep, part } = parseArgs({ options: { keep: { type: 'string' }, part: { type: 'string' } } }).values;
-const names = ['strip', 'buttons', 'clock', 'counting', 'floating', 'inside', 'blank', 'blank-homework', 'stopping', 'pictures', 'tricks', 'dead', 'morning'] as const;
+const names = ['strip', 'buttons', 'clock', 'counting', 'floating', 'inside', 'blank', 'blank-homework', 'stopping', 'sound', 'pictures', 'tricks', 'dead', 'morning'] as const;
 if (part === undefined) {
   const passed = names.map((name) => spawnSync(process.execPath, [import.meta.filename, '--part', name, ...(keep ? ['--keep', keep] : [])], { stdio: 'inherit' }).status === 0);
   process.exit(passed.every(Boolean) ? 0 : 1);
@@ -47,7 +47,11 @@ const plain = `<video id=v muted autoplay playsinline width=320></video><script>
 const essay = '<h1>My work</h1><textarea id=t rows=6 cols=60></textarea>';
 // 10 pixels to the rem, as on YouTube: our boxes must not take their size from it.
 const small = '<style>html{font-size:62.5%}</style>';
-const sites = await openSites(work, (host) => (host.startsWith('cloudgame.') ? cloudgamePage : small + (host.endsWith('youtube.com') ? plain : essay)));
+// Tones. The first is from a player, the second made by the page itself, as a game's is, with nothing in it that can be paused.
+const tone = (to: string): string => `{const a=new AudioContext(),o=a.createOscillator();o.start();${to}}`;
+const player = '<video id=m loop></video><script>' + tone('const d=a.createMediaStreamDestination();o.connect(d);const c=document.createElement("canvas"),g=c.getContext("2d");let n=0;setInterval(()=>{g.fillStyle="hsl("+(n++%360)+" 70% 45%)";g.fillRect(0,0,300,150)},200);m.srcObject=new MediaStream([...d.stream.getTracks(),...c.captureStream(5).getTracks()]);m.play();') + '</script>';
+const sounds: Record<string, string> = { 'radio.example': player, 'beeps.example': '<script>' + tone('o.connect(a.destination);') + '</script>', 'embeds.example': '<iframe allow="autoplay *" src="https://radio.example/"></iframe>' };
+const sites = await openSites(work, (host, where) => (host.startsWith('cloudgame.') ? cloudgamePage + (where === '/left' ? player : '') : small + (host.endsWith('youtube.com') ? plain : essay + (sounds[host] ?? (where.includes('/music/') ? player : '')))));
 
 // ---- Home ----
 const timeZone = noonZone(Date.now());
@@ -88,7 +92,9 @@ const open = async (): Promise<BrowserContext> => {
   const context = await chromium.launchPersistentContext(profile, {
     // macOS may keep a browser that is new to it off the local network, and then no stream arrives. CHECK_CHROMIUM names one that is let through.
     ...(process.env['CHECK_CHROMIUM'] ? { executablePath: process.env['CHECK_CHROMIUM'] } : { channel: 'chromium' }), headless: true, viewport: null, ignoreHTTPSErrors: true,
-    args: ['--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768',
+    // Muted, no tab ever counts as sounding. So this one sounds, into no loudspeaker.
+    ...(part === 'sound' && { ignoreDefaultArgs: ['--mute-audio'] }),
+    args: [...(part === 'sound' ? ['--disable-audio-output', '--autoplay-policy=no-user-gesture-required'] : []), '--disable-extensions-except=' + out, '--load-extension=' + out, '--ignore-certificate-errors', '--screen-info={0,0 1366x768}', '--window-size=1366,768',
       `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}`],
   });
   context.on('page', saysNo); // not told of the tab that is there from the start
@@ -474,6 +480,62 @@ const parts: Record<typeof names[number], () => Promise<void>> = {
       await shot(mine, 'my-time');
       await mine.close();
       equal(ask.words, 'one more race');
+    });
+  },
+  sound: async () => {
+    const page = await fresh(60);
+    type Heard = { audible: string[]; muted: string[] };
+    const heard = async (): Promise<Heard> => (await worker()).evaluate(async () => {
+      const tabs = await chrome.tabs.query({});
+      const at = (which: chrome.tabs.Tab[]): string[] => which.map((t) => new URL(t.url!).host + (t.url!.includes('/left') ? '/left' : '')).toSorted();
+      // Chrome says audible of a muted tab as well.
+      return { audible: at(tabs.filter((t) => t.audible && !t.mutedInfo?.muted)), muted: at(tabs.filter((t) => t.mutedInfo?.muted)) };
+    });
+    const kept: Record<string, Page> = {};
+    // Words are typed in each, so that each is covered where it is and not left.
+    for (const host of Object.keys(sounds)) {
+      const tab = kept[host] = await context.newPage();
+      await go(tab, `https://${host}/`);
+      await tab.locator('#t').click();
+      await tab.keyboard.type('My words');
+    }
+    const music = await context.newPage();
+    await go(music, 'https://docs.google.com/document/d/music/edit');
+    await go(page, 'https://cloudgame.now.gg/left'); // a game: this one is left
+    await kept['radio.example']!.bringToFront();
+    await kept['radio.example']!.waitForFunction('m.readyState > 2');
+    await kept['radio.example']!.evaluate('m.requestPictureInPicture()');
+    await music.bringToFront();
+    const [covered, homework] = [Object.keys(sounds).toSorted(), 'docs.google.com'];
+    await check('five tabs sound at once, one of them in a floating box and one from a player inside another page', async () => {
+      await until('all of them', 15, async () => (await heard()).audible.length === 5);
+      equal(await heard(), { audible: [...covered, homework, 'cloudgame.now.gg/left'].toSorted(), muted: [] });
+    });
+    let stop = '';
+    await check('Stop fun: every one but homework is silent, also those in tabs behind, and the floating box is gone', async () => {
+      const at = Date.now();
+      stop = await stopNow();
+      await until('silence', 20, async () => (await heard()).audible.join() === homework);
+      const took = ((Date.now() - at) / 1000).toFixed(1);
+      await until('the covers', 10, async () => (await Promise.all(Object.values(kept).map(cover))).every((c) => c !== ''));
+      equal((await heard()).muted, covered);
+      equal(await kept['radio.example']!.evaluate('[m.paused, document.pictureInPictureElement === null]'), [true, true]);
+      equal(await kept['embeds.example']!.frames()[1]!.evaluate('m.paused'), true);
+      if (!isNotOpen(page.url())) throw new Error('the game is still at ' + page.url());
+      return took + ' s';
+    });
+    await check('the page cannot start its player again under the cover', async () => {
+      await kept['radio.example']!.evaluate('void m.play()');
+      await pause(1500);
+      equal(await kept['radio.example']!.evaluate('m.paused'), true);
+      equal((await heard()).audible, [homework]);
+    });
+    await takeBack(stop);
+    await check('taken back: no tab stays muted, the words are there, and homework never stopped', async () => {
+      await until('the sound', 30, async () => (await heard()).muted.length === 0);
+      equal(await Promise.all(Object.values(kept).map((tab) => tab.locator('#t').inputValue())), covered.map(() => 'My words'));
+      equal(await music.evaluate('m.paused'), false);
+      await until('the tone the page makes by itself', 15, async () => (await heard()).audible.includes('beeps.example'));
     });
   },
   pictures: async () => {
