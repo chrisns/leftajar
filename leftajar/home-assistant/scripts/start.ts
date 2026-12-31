@@ -79,7 +79,7 @@ export async function startHomeAssistant({ name, out, address, port, owner }: Wa
     json(post('/api/config/config_entries/flow' + (id && '/' + id), body, bearer));
   const ownerId = (await command<{ id: string; name: string }[]>(token, { type: 'config/auth/list' })).find((user) => user.name === owner.name)!.id;
 
-  /** A page with each laptop's newest picture and each child's times and controls. */
+  /** A page with each child's times and controls. */
   async function makeDashboard(): Promise<void> {
     type Device = { id: string; name: string; model: string | null; manufacturer: string | null };
     type Entity = { entity_id: string; device_id: string | null; disabled_by: string | null };
@@ -92,7 +92,6 @@ export async function startHomeAssistant({ name, out, address, port, owner }: Wa
     const views = devices.filter((d) => d.model === 'Child').map((child) => ({
       title: child.name, path: child.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-'), cards: [
         ...devices.filter((d) => d.model === 'Chromebook' && d.name.startsWith(child.name + ' ')).flatMap((laptop) => [
-          ...of(laptop, /^image\./).map((entity) => ({ type: 'picture-entity', entity, show_name: true, show_state: false })),
           { type: 'entities', title: laptop.name, entities: of(laptop, /^(sensor|binary_sensor)\./) },
         ]),
         { type: 'entities', title: 'Now', entities: [...of(child, /^(sensor|binary_sensor|event)\./), ...of(child, /^button\./), ...of(child, /^switch\..*stopped/)] },

@@ -190,7 +190,7 @@ test("times are the household's, summer and winter", () => {
 });
 test('failing pictures lead to the guide of the same name as INSTALL.md says, and that one leads on to a bad version', () => {
   const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
-  const title = new RegExp(`<a href="${goneQuiet}"[^>]*>([^<]+)</a>`).exec(tabOf('laptops', { ...pretendHousehold().overview, children: pretendHousehold().overview.children.map((c) => ({ ...c, laptops: c.laptops.map((l) => ({ ...l, picturesFailing: true })) })) }))?.[1];
+  const title = /^[^>]*>([^<]+)<\/a>/.exec(tabOf('laptops', { ...pretendHousehold().overview, children: pretendHousehold().overview.children.map((c) => ({ ...c, laptops: c.laptops.map((l) => ({ ...l, picturesFailing: true })) })) }).split(`<a href="${goneQuiet}"`)[1]!)?.[1];
   const install = read('../../INSTALL.md');
   expect(title).toBe(/"Pictures are having trouble", see "([^"]+)"/.exec(install)?.[1]);
   const page = install.split(/^## /m).find((part) => part.startsWith(title + '\n'));

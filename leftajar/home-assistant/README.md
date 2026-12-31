@@ -56,7 +56,7 @@ To put the newest picture on a dashboard for parents only, add a picture card wi
 
 ## Who can see what
 
-Home Assistant cannot hide an entity from a login. **Every login, a child's too, can see** the newest picture from each laptop, the times left, the limits, when a laptop was last heard from, calls, and **Something to look at**. Its history keeps them, for 10 days unless you changed that.
+Home Assistant cannot hide an entity from a login. **Every login, a child's too, can see** the times left, the limits, when a laptop was last heard from, calls, and **Something to look at**. Its history keeps them, for 10 days unless you changed that.
 
 Leftajar checks these for itself:
 
@@ -65,6 +65,8 @@ Leftajar checks these for itself:
 - **Addresses, titles, searches and messages are in no entity.** No picture is in history, the logbook or a backup.
 - **What a child said upset them** is not told in so many words unless you choose it, under **Configure**. Every login would see it.
 - **Voice assistants** are given none of it, unless you turn one on yourself.
+- **The newest picture of each laptop** is an entity that is off. If you turn it on, on the laptop's page in the settings, every login can see it. Turned on in an older version, it stays on.
+- **Through Nabu Casa** only Home Assistant's own sign-in answers, and then the parents' page. The addresses that laptops use, which ask for no login, do not answer there. If you give Leftajar itself your `ui.nabu.casa` address, they do, and laptops can then send from anywhere.
 - **The newest picture cannot be saved** by `image.snapshot`, not even by an automation. The copy would never be deleted.
 - **Locked away** or past its days means gone from media at once, even from a link made before.
 

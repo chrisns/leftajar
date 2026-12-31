@@ -19,7 +19,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.network import is_cloud_connection
 
-from .const import DOMAIN
+from .const import CONF_ADDRESS, DOMAIN
 from .media_source import picture_url
 from .parents import parent_of
 from .program import Program
@@ -33,6 +33,18 @@ PICTURE_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")  # Id in the contract
 KEPT_BACK = {"connection", "date", "keep-alive", "server", "strict-transport-security", "transfer-encoding"}
 # A laptop's check-in is held for up to 25 seconds.
 TIMEOUT = aiohttp.ClientTimeout(total=None, connect=10, sock_read=90)
+
+
+def _from_far_away(hass: HomeAssistant) -> bool:
+    """It came by way of Nabu Casa, where the laptops of this home do not.
+
+    These addresses ask for no Home Assistant login, so they are not open to the internet unless Leftajar's own address is there.
+    The address they asked for is no help: whoever calls can write anything in it.
+    """
+    if not is_cloud_connection(hass):
+        return False
+    entry = next(iter(hass.config_entries.async_entries(DOMAIN)), None)
+    return entry is None or not (URL(entry.data[CONF_ADDRESS]).host or "").endswith(".ui.nabu.casa")
 
 
 class Door(HomeAssistantView):
@@ -51,6 +63,8 @@ class Door(HomeAssistantView):
             setattr(self, method, self._pass_on)
 
     async def _pass_on(self, request: web.Request, **_: Any) -> web.StreamResponse:
+        if _from_far_away(self.hass):
+            return web.Response(status=HTTPStatus.NOT_FOUND)
         if request.scheme != "https" and not is_cloud_connection(self.hass):
             return web.Response(status=HTTPStatus.FORBIDDEN, text="Leftajar needs an https address: a picture would otherwise travel in the clear")
         program: Program | None = self.hass.data.get(DOMAIN, {}).get(self._program)

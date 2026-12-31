@@ -261,8 +261,12 @@ try {
   const newest = 'media-source://leftajar/newest/' + deviceId;
   for (const id of ['media-source://leftajar', folder.media_content_id]) await assert.rejects(browse(young.token, id), /for parents/);
   for (const id of [seen.media_content_id, newest]) await assert.rejects(resolve(young.token, id), /for parents/);
-  // But for one: the newest, which is an entity, and so is everybody's.
-  const image = await until('the newest picture', async () => { const s = await state('image.juniper_blue_laptop_newest_picture'); return s && s.state !== 'unknown' ? s : null; }, 30);
+  // But for one: the newest, once a parent turns that on. It is an entity, and so is everybody's.
+  const off = (await command<{ entity_id: string; disabled_by: string | null }[]>(administrator, { type: 'config/entity_registry/list' })).find((e) => e.entity_id === 'image.juniper_blue_laptop_newest_picture');
+  assert.equal(off?.disabled_by, 'integration');
+  await command(administrator, { type: 'config/entity_registry/update', entity_id: off.entity_id, disabled_by: null });
+  const image = await until('the newest picture', async () => { const s = await state('image.juniper_blue_laptop_newest_picture'); return s?.attributes['entity_picture'] && !['unknown', 'unavailable'].includes(s.state) ? s : null; }, 90); // Home Assistant waits half a minute before it reads Leftajar again.
+  await running();
   const everybodys = origin + String(image.attributes['entity_picture']);
   const newestShown = await fetch(everybodys, { headers: { authorization: 'Bearer ' + young.token } });
   assert.equal(newestShown.status, 200);
