@@ -1,4 +1,4 @@
-import { addDays, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, withCodesCut, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
+import { addDays, appIn, appNamed, type AppRule, builtInSites, clockAt, closest, covers, givenBy, localDate, playDay, rulesFor, withCodesCut, type Ask, type AskAnswer, type CodeOrder, type Order, type WhyShut } from '@leftajar/contract';
 import type { WarnedOf } from '@leftajar/rules';
 import { allOrders, type Data } from './state.ts';
 
@@ -56,7 +56,7 @@ export const messagesOnWords = 'Your grown-ups can now read and search the comme
 /** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
 const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
   asks.some(({ ask }) => ask.kind === 'site' && order.what.kind === 'open-site' && covers(order.what.site, ask.url));
-type Held = Pick<Data, 'rules'> & { asks: readonly Pick<Data['asks'][number], 'ask'>[] };
+type Held = Pick<Data, 'rules'> & Partial<Pick<Data, 'guardApps'>> & { asks: readonly Pick<Data['asks'][number], 'ask'>[] };
 /** Made fun by a parent, unasked, when it was open and free: a loss to the child. A site that was shut has been opened, and that is good news. */
 function madeFun(order: Order, { rules, asks }: Held, now: string, timeZone: string): boolean {
   const { what } = order;
@@ -67,6 +67,12 @@ function madeFun(order: Order, { rules, asks }: Held, now: string, timeZone: str
 }
 /** Said when a code is taken, and to the child's other laptops when they hear. */
 export const codeGave = (what: CodeOrder, now: string, timeZone: string): string => `The code gave you ${hoursAnd(givenBy(what))} of fun. It is open until ${whenAt(what.to, now, timeZone)} at home.`;
+/** An app by its own name. Its address means nothing to anybody. */
+const siteName = ({ domain, path }: { domain: string; path: string | null }, { rules, asks, guardApps = [] }: Held): string => {
+  const app = appIn(domain);
+  const named: Pick<AppRule, 'app' | 'name'>[] = [...rules.flatMap((r) => r.apps ?? []), ...guardApps, ...asks.flatMap(({ ask }) => (ask.kind === 'site' && app && covers({ domain, path }, ask.url) && ask.title ? [{ app, name: ask.title }] : []))];
+  return app ? appNamed(named, app) : domain + (path ?? '');
+};
 /** A parent's order, told to the child. */
 export function news(order: Order, now: string, timeZone: string, held: Held = { rules: [], asks: [] }): string {
   const { by, what } = order;
@@ -77,8 +83,8 @@ export function news(order: Order, now: string, timeZone: string, held: Held = {
     case 'stop-fun': return Date.parse(what.from) - Date.parse(now) > 30_000 ? `${by} will stop fun at ${until(what.from)}. Save before then.` : `${by} has stopped fun until ${until(what.to)}.`;
     case 'fun-until': return `${by} says fun can stay open until ${until(what.to)}. That adds no minutes.`;
     case 'open-site':
-      if (madeFun(order, held, now, timeZone)) return `${what.site.domain}${what.site.path ?? ''} uses fun time from now${clockAt(what.to, timeZone) === '04:00' ? '' : ' until ' + until(what.to)}. ${by} decided.`;
-      return `${by} opened ${what.site.domain}${what.site.path ?? ''} until ${until(what.to)}.${what.as === 'just-play' && !askedOf(order, held.asks) ? ' It uses fun time.' : ''}`;
+      if (madeFun(order, held, now, timeZone)) return `${siteName(what.site, held)} uses fun time from now${clockAt(what.to, timeZone) === '04:00' ? '' : ' until ' + until(what.to)}. ${by} decided.`;
+      return `${by} opened ${siteName(what.site, held)} until ${until(what.to)}.${what.as === 'just-play' && !askedOf(order, held.asks) ? ' It uses fun time.' : ''}`;
     case 'correct': return what.minutes > 0 ? `${gaveBackWords(by, what.minutes, dayWords(what.day, now, timeZone))} Sorry it was late.` : `${by} moved ${-what.minutes} minutes. Not right? Go and say so.`;
   }
 }
@@ -96,7 +102,7 @@ export function newsNow({ id, text }: { id: string; text: string }, data: Pick<D
 const overHomework: Record<Order['what']['kind'], boolean> = { give: true, code: true, 'open-site': true, 'stop-fun': false, 'fun-until': false, correct: false };
 export type Fresh = { id: string; text: string; overHomework: boolean; stop: boolean };
 /** What has not been said yet, in words that are true now, because it may have waited. */
-export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' | 'given' | 'asks' | 'rules'>, now: number, timeZone: string): Fresh[] {
+export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' | 'given' | 'asks' | 'rules'> & Partial<Pick<Data, 'guardApps'>>, now: number, timeZone: string): Fresh[] {
   const orders = allOrders(held);
   return all.filter((n) => !n.said).flatMap(({ id, text, at }): Fresh[] => {
     // It waited overnight, and "for today" is no longer so.
@@ -109,7 +115,7 @@ export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' |
     return [{ id, text: news(order, said, timeZone, held), overHomework: overHomework[order.what.kind] && !madeFun(order, held, said, timeZone), stop: order.what.kind === 'stop-fun' }];
   });
 }
-export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : new URL(ask.url).hostname.replace(/^www\./, ''));
+export const asked = (ask: Ask): string => (ask.kind === 'time' ? `${ask.minutes} more minutes` : appIn(new URL(ask.url).hostname) !== null ? ask.title || 'an app' : new URL(ask.url).hostname.replace(/^www\./, ''));
 /** Follows what was asked for, so that a yes to one thing is not read as a yes to another. */
 export const answered = ({ by, says, note }: AskAnswer): string => `${by} said ${says === 'yes' ? 'yes' : 'not this time'}.${note ? ' ' + note : ''}`;
 /** Silence is never a no, and an ask that never left this laptop was not ignored. Follows "15 more minutes: ". */

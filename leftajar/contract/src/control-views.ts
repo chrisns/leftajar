@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { LaptopAppsSeen } from './apps.ts';
 import { Ask, AskAnswer } from './asks.ts';
 import { Answer, Claim, Correction } from './claims.ts';
 import { Arrival, Order } from './orders.ts';
@@ -62,6 +63,8 @@ export const ChildControl = z.object({
     rulesVersion: Count, rulesRefused: ShortText.nullable(), lastCheckIn: Instant.nullable(),
     /** One-time codes for when it is away. Not there from a server that has none. */
     codes: CodeView.optional(),
+    /** Only where the guard app has been heard of. */
+    apps: LaptopAppsSeen.optional(),
   })),
 });
 export type ChildControl = z.infer<typeof ChildControl>;

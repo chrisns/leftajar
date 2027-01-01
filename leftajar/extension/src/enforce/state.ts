@@ -1,4 +1,4 @@
-import { Ask, AskAnswer, Claim, CodeSetting, Counted, Id, Instant, Order, OrderAnswer, readable, Rules, SiteRule, Used } from '@leftajar/contract';
+import { AppId, AppRule, Ask, AskAnswer, Claim, CodeSetting, Counted, Id, Instant, Order, OrderAnswer, readable, Rules, SiteRule, Used } from '@leftajar/contract';
 import type { Clock, Note, Told } from '@leftajar/rules';
 import * as z from 'zod';
 type ReadOrder = import('@leftajar/contract').Order;
@@ -59,6 +59,16 @@ const Shape = z.object({
   grace: z.object({ tab: z.number(), url: z.string(), until: Millis }).nullable().catch(null),
   /** Sites a parent opened as something other than play. An order goes when it is over, and the child's work may still be there. */
   work: list(z.object({ id: Id, domain: z.string(), path: z.string().nullable(), until: Millis })),
+  /** The code this laptop's guard app showed. It belongs to the laptop and not to the child. null: none has been joined, and then nothing here is asked about apps. */
+  guardKey: z.string().nullable().catch(null),
+  guardVersion: z.string().nullable().catch(null),
+  /** It runs, but has lost a permission. */
+  guardBlind: z.boolean().catch(false),
+  /** How long the laptop has been in use with no guard that works. */
+  guardAway: Millis.catch(0),
+  guardApps: list(AppRule.pick({ app: true, name: true })),
+  /** The apps in use at the last look, and seconds of each by day of play. */
+  inApps: list(AppId), appUse: list(z.object({ day: z.string(), app: AppId, seconds: Millis })),
   /** For a grown-up mending this. Never says which page. */
   trouble: z.string().nullable().catch(null),
 });
@@ -124,7 +134,7 @@ export class State {
   /** Another child's laptop now. Nothing of the last one's may be shown, obeyed or sent. The time is nobody's, so it stays. */
   forget(deviceId: string | null): void {
     // So does the list of tabs we made silent, or they would stay silent for the next child.
-    this.data = { ...parse({}), deviceId, clock: this.data.clock, muted: this.data.muted };
+    this.data = { ...parse({}), deviceId, clock: this.data.clock, muted: this.data.muted, guardKey: this.data.guardKey, guardVersion: this.data.guardVersion, guardBlind: this.data.guardBlind, guardAway: this.data.guardAway, guardApps: this.data.guardApps };
     this.broken = false;
     this.salvaged = [];
   }

@@ -1,0 +1,298 @@
+package com.leftajar.guard;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
+import android.app.usage.UsageEvents;
+import android.app.usage.UsageStatsManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.graphics.PixelFormat;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.LinearLayout;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** Looks at what is open a few times a second, tells the extension, and covers what it may not be. */
+public class Guard extends Service {
+    static final int port = 8767;
+    private static final String tag = "LeftajarGuard";
+    private static final long every = 300, tellEvery = 20_000, listEvery = 60_000;
+    /** With no word from Chrome for this long the code is shown again, or a laptop whose extension was put back could never be joined. */
+    private static final long codeAfter = 600_000;
+    /** Without a cover, after a press, for a child to shut a window that will not go by itself. */
+    private static final long breath = 6000, betweenBreaths = 30_000;
+    /** No icon of their own on some Android versions, and from each of them the guard could be stopped. */
+    private static final long overlap = 3000;
+    private static final Set<String> doors = new HashSet<>(Arrays.asList("com.android.settings", "com.android.vending", "com.google.android.packageinstaller", "com.android.packageinstaller"));
+    private static volatile Guard running;
+
+    static void begin(Context c) { try { c.startForegroundService(new Intent(c, Guard.class)); } catch (RuntimeException e) { Log.w(tag, "Could not start", e); } }
+    static boolean up() { Guard g = running; return g != null && g.line.up(); }
+    static boolean showCode(Context c) { Guard g = running; return !Keep.joined(c) || (g != null && !g.line.up() && SystemClock.elapsedRealtime() - g.heardAt > codeAfter); }
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Watcher watcher = new Watcher();
+    private final Allowed allowed = new Allowed();
+    private HandlerThread thread;
+    private Handler worker;
+    private Line line;
+    private UsageStatsManager use;
+    private AudioManager audio;
+    // Only on the worker's thread.
+    private Set<String> taken = new HashSet<>();
+    private long readTo, toldAt, listedAt;
+    private String told = "", listed = "";
+    private Map<String, String> names = new TreeMap<>();
+    private volatile long heardAt;
+    // Only on the main thread.
+    private View cover, banner;
+    private String covering = "";
+    private AudioFocusRequest focus;
+    private long breathFrom = -betweenBreaths, frontAt;
+    private final ArrayDeque<String> toSay = new ArrayDeque<>();
+    private final Set<String> said = new LinkedHashSet<>();
+    private String help;
+
+    @Override public IBinder onBind(Intent i) { return null; }
+    @Override public int onStartCommand(Intent i, int f, int id) { return START_STICKY; }
+    @Override public void onCreate() {
+        super.onCreate();
+        NotificationManager n = getSystemService(NotificationManager.class);
+        n.createNotificationChannel(new NotificationChannel("guard", "Leftajar Guard", NotificationManager.IMPORTANCE_LOW));
+        Notification note = new Notification.Builder(this, "guard").setContentTitle("Leftajar Guard is on").setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setOngoing(true).build();
+        if (Build.VERSION.SDK_INT >= 34) startForeground(1, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE); else startForeground(1, note);
+        use = getSystemService(UsageStatsManager.class);
+        audio = getSystemService(AudioManager.class);
+        allowed.begin(Keep.joined(this), Keep.homework(this));
+        readTo = System.currentTimeMillis() - 12 * 60 * 60_000L;
+        heardAt = SystemClock.elapsedRealtime();
+        thread = new HandlerThread("looking");
+        thread.start();
+        worker = new Handler(thread.getLooper());
+        line = new Line(port, Keep.code(this), new Line.Hears() {
+            @Override public void joined() { Keep.join(Guard.this); worker.post(() -> { told = listed = ""; look(false); }); }
+            @Override public void heard(String text) { heardAt = SystemClock.elapsedRealtime(); hear(text); worker.post(() -> look(false)); }
+            @Override public void lost() { Log.i(tag, "line lost"); }
+        });
+        line.start();
+        running = this;
+        worker.post(() -> look(true));
+    }
+    @Override public void onDestroy() {
+        running = null;
+        line.end();
+        thread.quit();
+        main.post(() -> { uncover(); hideBanner(); });
+        super.onDestroy();
+    }
+
+    // ---------- What is open ----------
+    private void look(boolean again) {
+        try { lookOnce(); } catch (RuntimeException e) { Log.w(tag, "A look failed", e); }
+        if (again) worker.postDelayed(() -> look(true), every);
+    }
+    private void lookOnce() {
+        long now = SystemClock.elapsedRealtime();
+        boolean see = May.see(this);
+        if (names.isEmpty() || now - listedAt > listEvery) { names = apps(); listedAt = now; }
+        if (see) {
+            UsageEvents events = use.queryEvents(readTo, System.currentTimeMillis() + 1000);
+            UsageEvents.Event e = new UsageEvents.Event();
+            long newest = readTo;
+            // Android can log one a little after a later one, so the last seconds are read again and each event is taken once.
+            Set<String> read = new HashSet<>();
+            while (events != null && events.getNextEvent(e)) {
+                newest = Math.max(newest, e.getTimeStamp() - overlap);
+                String key = e.getTimeStamp() + " " + e.getEventType() + " " + e.getPackageName() + "/" + e.getClassName();
+                read.add(key);
+                if (taken.contains(key)) continue;
+                watcher.event(e.getEventType(), e.getPackageName(), String.valueOf(e.getClassName()), e.getTimeStamp());
+            }
+            taken = read;
+            readTo = newest;
+        }
+        Set<String> live = new LinkedHashSet<>(watcher.live()), open = new LinkedHashSet<>(watcher.open());
+        live.retainAll(names.keySet());
+        open.retainAll(names.keySet());
+        String front = watcher.front();
+        String sounding = !audio.isMusicActive() ? null : live.contains(front) || open.isEmpty() ? front : open.iterator().next();
+        if (sounding != null && !names.containsKey(sounding)) sounding = null;
+        boolean setUp = Keep.joined(this);
+        String shut = null;
+        for (String app : live) if (mayNot(app, setUp, now) != null && (shut == null || app.equals(front))) shut = app;
+        boolean quieten = shut != null || (sounding != null && mayNot(sounding, setUp, now) != null);
+        String over = shut;
+        Allowed.Words words = shut == null ? null : mayNot(shut, setUp, now);
+        main.post(() -> { if (over == null) uncover(); else if (hides(over)) { uncover(); front(words); } else cover(over, words); hush(quieten); });
+        tell(now, see, open, sounding);
+    }
+    /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
+    private Allowed.Words mayNot(String app, boolean setUp, long now) { return !setUp && doors.contains(app) ? null : allowed.shut(app, now); }
+
+    private Map<String, String> apps() {
+        PackageManager p = getPackageManager();
+        Map<String, String> out = new TreeMap<>();
+        for (ResolveInfo r : p.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
+            String name = String.valueOf(r.loadLabel(p)).trim();
+            out.putIfAbsent(r.activityInfo.packageName, name.isEmpty() ? r.activityInfo.packageName : name.substring(0, Math.min(100, name.length())));
+        }
+        for (String d : doors) out.putIfAbsent(d, d.endsWith("installer") ? "Adding and removing apps" : d.endsWith("vending") ? "Play Store" : "Settings");
+        out.remove(getPackageName());
+        return out;
+    }
+    private void tell(long now, boolean see, Set<String> open, String sounding) {
+        if (!line.up()) return;
+        try {
+            JSONObject s = new JSONObject().put("kind", "state").put("version", getPackageManager().getPackageInfo(getPackageName(), 0).versionName)
+                .put("sees", see).put("covers", May.cover(this)).put("open", new JSONArray(open)).put("sounding", sounding == null ? JSONObject.NULL : sounding);
+            String text = s.toString(), list = names.toString();
+            if (text.equals(told) && list.equals(listed) && now - toldAt < tellEvery) return;
+            if (!list.equals(listed)) {
+                JSONArray all = new JSONArray();
+                for (Map.Entry<String, String> a : names.entrySet()) all.put(new JSONObject().put("app", a.getKey()).put("name", a.getValue()));
+                s.put("apps", all);
+            }
+            line.tell(s.toString());
+            told = text; listed = list; toldAt = now;
+        } catch (JSONException | PackageManager.NameNotFoundException e) { throw new IllegalStateException(e); }
+    }
+
+    // ---------- What it is told ----------
+    private void hear(String text) {
+        try {
+            JSONObject all = new JSONObject(text);
+            if (!"allow".equals(all.optString("kind"))) return;
+            long now = SystemClock.elapsedRealtime();
+            JSONArray covers = all.getJSONArray("covers");
+            Map<String, Allowed.One> out = new HashMap<>();
+            JSONObject apps = all.getJSONObject("apps");
+            for (Iterator<String> i = apps.keys(); i.hasNext();) {
+                String app = i.next();
+                JSONObject a = apps.getJSONObject(app);
+                JSONObject c = a.has("cover") ? covers.getJSONObject(a.getInt("cover")) : null;
+                out.put(app, new Allowed.One(now + a.getLong("ms"), a.has("stay") ? now + a.getLong("stay") : 0,
+                    c == null ? null : new Allowed.Words(c.getString("title"), c.getString("body"), word(c, "opens"), word(c, "ask"))));
+            }
+            Set<String> before = allowed.homework();
+            allowed.hear(out);
+            Set<String> homework = allowed.homework();
+            if (!homework.equals(before)) Keep.homework(this, homework);
+            String line = word(all, "help");
+            JSONArray say = all.getJSONArray("say");
+            main.post(() -> { help = line; for (int i = 0; i < say.length(); i++) say(say.optJSONObject(i)); });
+        } catch (JSONException e) { Log.w(tag, "A message made no sense", e); }
+    }
+    private static String word(JSONObject o, String name) { return o.isNull(name) ? null : o.optString(name); }
+
+    // ---------- What a child sees ----------
+    private WindowManager windows() { return getSystemService(WindowManager.class); }
+    private void cover(String app, Allowed.Words w) {
+        if (!May.cover(this)) return;
+        String key = app + "\n" + w.title + "\n" + w.body + "\n" + w.opens + "\n" + help;
+        if (SystemClock.elapsedRealtime() - breathFrom < breath) { take(); return; }
+        if (cover != null && key.equals(covering)) return;
+        View old = cover;
+        LinearLayout p = Look.page(this);
+        p.addView(Look.text(this, w.title, 30, true));
+        p.addView(Look.text(this, w.body, 19, false));
+        if (w.opens != null) p.addView(Look.text(this, "It opens again at " + w.opens + ".", 19, false));
+        p.addView(Look.button(this, "Put it away", () -> putAway()));
+        if (w.ask != null) p.addView(Look.button(this, w.ask.equals("time") ? "Ask for 15 more minutes" : "Ask a grown-up to open it", () -> ask(w.ask, app)));
+        if (help != null) p.addView(Look.text(this, help, 16, false));
+        View next = Look.whole(this, p);
+        try {
+            windows().addView(next, new WindowManager.LayoutParams(-1, -1, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.OPAQUE));
+        } catch (RuntimeException e) { Log.w(tag, "Could not cover", e); return; }
+        cover = next;
+        covering = key;
+        if (old != null) windows().removeViewImmediate(old);
+        Log.i(tag, "covered");
+    }
+    /**
+     * Android's own settings, and any app that asks to, hide every cover while they are in front. Our page comes in front of those instead,
+     * as often as they come back.
+     */
+    private boolean hides(String app) { return doors.contains(app) || getPackageManager().checkPermission("android.permission.HIDE_OVERLAY_WINDOWS", app) == PackageManager.PERMISSION_GRANTED; }
+    private void front(Allowed.Words w) {
+        long now = SystemClock.elapsedRealtime();
+        if (now - frontAt < 1000 || !May.cover(this)) return; // without that permission Android lets nobody come in front from behind
+        frontAt = now;
+        startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        Log.i(tag, "in front");
+    }
+    private void take() { if (cover != null) { windows().removeViewImmediate(cover); cover = null; covering = ""; } }
+    private void uncover() { if (cover != null) Log.i(tag, "uncovered"); take(); }
+    /** A film plays on under a cover until somebody else wants the sound. Then it stops. Asked again if it starts once more. */
+    private void hush(boolean wanted) {
+        if (!wanted) { if (focus != null) { audio.abandonAudioFocusRequest(focus); focus = null; } return; }
+        if (focus != null && !audio.isMusicActive()) return;
+        if (focus != null) audio.abandonAudioFocusRequest(focus);
+        focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()).build();
+        audio.requestAudioFocus(focus);
+    }
+    private void putAway() {
+        // Our own page in front stops most apps. Where windows lie side by side it may not, and then there is a moment to shut the window.
+        startActivity(new Intent(this, PutAway.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        long now = SystemClock.elapsedRealtime();
+        if (now - breathFrom > betweenBreaths) main.postDelayed(() -> { if (cover != null) { breathFrom = SystemClock.elapsedRealtime(); take(); show("Shut its window now. The cover comes back in a few seconds."); } }, 1200);
+    }
+    private void ask(String what, String app) {
+        if (!line.up()) { show("Chrome does not answer. Go and ask."); return; }
+        try {
+            String text = new JSONObject().put("kind", "ask").put("for", what).put("app", app).toString();
+            worker.post(() -> line.tell(text)); // Android stops an app that uses a line from its main thread
+        } catch (JSONException e) { throw new IllegalStateException(e); }
+    }
+    private void say(JSONObject s) {
+        if (s == null || !said.add(s.optString("id"))) return;
+        if (said.size() > 300) { Iterator<String> i = said.iterator(); i.next(); i.remove(); }
+        show(s.optString("text"));
+    }
+    private void show(String text) { toSay.add(text); if (banner == null) nextBanner(); }
+    private void nextBanner() {
+        hideBanner();
+        String text = toSay.poll();
+        if (text == null || !May.cover(this)) return;
+        LinearLayout p = Look.page(this);
+        p.setPadding(Look.px(this, 20), Look.px(this, 12), Look.px(this, 20), Look.px(this, 12));
+        p.setBackgroundColor(Look.paper);
+        p.setElevation(Look.px(this, 8));
+        p.addView(Look.text(this, text, 18, true));
+        WindowManager.LayoutParams w = new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, PixelFormat.TRANSLUCENT);
+        w.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        w.y = Look.px(this, 24);
+        try { windows().addView(p, w); banner = p; } catch (RuntimeException e) { Log.w(tag, "Could not say it", e); return; }
+        main.postDelayed(this::nextBanner, 9000);
+    }
+    private void hideBanner() { if (banner != null) { windows().removeViewImmediate(banner); banner = null; } }
+}

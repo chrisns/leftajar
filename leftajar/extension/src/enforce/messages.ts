@@ -33,7 +33,8 @@ export type Act =
 /** leave: the page will not keep its cover, or would not go when told. */
 export type FromPage = { kind: 'leftajar-page'; do: { what: 'hello' } | { what: 'here' } | { what: 'leave' } | Act };
 /** From our own page, which may speak of a page that is not open. */
-export type FromOurs = { kind: 'leftajar-ours'; url: string | null; do: { what: 'view' } | Mine | Act };
+/** guard: join this laptop to its guard app, with the code that app shows. */
+export type FromOurs = { kind: 'leftajar-ours'; url: string | null; do: { what: 'view' } | { what: 'guard'; code: string } | Mine | Act };
 /** From the child's own page of pictures. Its asks and claims come with their ids, so either may be sent again. */
 export type Mine = { what: 'my-time' } | { what: 'keep-ask'; ask: Ask } | { what: 'keep-claim'; claim: Claim };
 /** What this laptop holds. `used` has the minutes not sent yet. */

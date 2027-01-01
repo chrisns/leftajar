@@ -1,0 +1,171 @@
+// Usage: node guard-app/check/device.ts [--keep directory]     About a minute and a half. Build first: ./build.sh and check/target/build.sh.
+// The real guard app on a pretend Android device that is already running (ANDROID_SERIAL says which), and the extension's own end of the line
+// (src/enforce/guard.ts) on this computer. What is covered is read from Android's list of windows, never from what the guard says of itself.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { guardLine, type Allow, type GuardLine, type GuardSaid, type GuardSees } from '../../extension/src/enforce/guard.ts';
+
+const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+const out = join(import.meta.dirname, '../out');
+if (!/^emulator-/.test(process.env['ANDROID_SERIAL'] ?? '')) throw new Error('ANDROID_SERIAL must name a pretend device: this installs and removes apps');
+const adb = (...words: string[]): string => execFileSync('adb', words, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const sh = (words: string): string => adb('shell', words);
+const pause = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
+async function until<T>(what: string, seconds: number, look: () => T): Promise<NonNullable<T>> {
+  for (const end = Date.now() + seconds * 1000; ;) {
+    const found = look();
+    if (found) return found;
+    if (Date.now() > end) throw new Error('Never happened: ' + what);
+    await pause(150);
+  }
+}
+let failed = 0;
+async function check(what: string, job: () => unknown): Promise<void> {
+  try { const found = await job(); console.log('PASS  ' + what + (typeof found === 'string' ? ': ' + found : '')); }
+  catch (error) { failed += 1; console.log('FAIL  ' + what + ': ' + String(error).split('\n')[0]); }
+}
+const [guard, chess, sums, settings] = ['com.leftajar.guard', 'com.example.chess', 'com.example.sums', 'com.android.settings'];
+/** Android's own word for what is on top of everything: a window of the guard's over the whole screen that is not an activity. */
+const covered = (): boolean => sh('dumpsys window windows').split(/Window #\d+ /).some((w) => w.includes('package=' + guard) && w.includes('ty=APPLICATION_OVERLAY') && w.includes('(0,0)(fillxfill)') && /isOnScreen=true/.test(w));
+const words = (): string => { sh('uiautomator dump /sdcard/w.xml'); return [...sh('cat /sdcard/w.xml').matchAll(/text=(?:"([^"]+)"|'([^']+)')/g)].map((m) => m[1] ?? m[2]).join(' | '); };
+const press = (label: string): void => {
+  sh('uiautomator dump /sdcard/w.xml');
+  const at = new RegExp(`text="${label}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`).exec(sh('cat /sdcard/w.xml'));
+  if (!at) throw new Error('No button ' + label);
+  sh(`input tap ${(Number(at[1]) + Number(at[3])) / 2} ${(Number(at[2]) + Number(at[4])) / 2}`);
+};
+const shot = (name: string): void => { if (keep) { mkdirSync(keep, { recursive: true }); writeFileSync(join(keep, name + '.png'), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 50e6 })); } };
+const start = (app: string, more = ''): string => sh(`am start -n ${app}/${app === settings ? '.Settings' : 'com.example.target.Target'} ${more}`);
+const home = (): string => sh('input keyevent HOME');
+
+const heard: GuardSaid[] = [];
+const sees = (): GuardSees | undefined => heard.findLast((s): s is GuardSees => s.kind === 'state');
+let line: GuardLine | null = null;
+let socket: WebSocket | null = null;
+const joined = async (code: string, origin = 'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'): Promise<boolean> => {
+  // Node's own WebSocket sends no Origin, and the guard asks for one.
+  const open = (address: string): WebSocket => (socket = new (WebSocket as unknown as new (a: string, o: object) => WebSocket)(address, { headers: { Origin: origin } }));
+  line = guardLine(open, () => undefined, (s) => { heard.push(s); }, () => undefined);
+  return line.connect('ws://127.0.0.1:18767', code);
+};
+const coverWords = [{ title: 'Chess is closed', body: 'That is all for today.', ask: 'time' as const }, { title: 'A yes first', body: 'Nobody has said no.', ask: 'site' as const }];
+const allow = (apps: Allow['apps'], say: Allow['say'] = []): void => { void line!.tell({ kind: 'allow', apps, covers: coverWords, say, help: null }); };
+const open = { ms: 90_000 };
+const shut = { ms: 0, cover: 0 };
+const normal = { [sums]: { ms: 90_000, stay: 3_600_000 }, [settings]: { ms: 0, cover: 1 } };
+
+for (const app of [guard, chess, sums]) try { adb('uninstall', app); } catch { /* not there */ }
+adb('install', join(out, 'guard.apk'));
+for (const app of ['chess', 'sums']) adb('install', join(out, 'target', app + '.apk'));
+sh('pm grant ' + guard + ' android.permission.POST_NOTIFICATIONS || true');
+adb('forward', 'tcp:18767', 'tcp:8767');
+home();
+
+let code = '';
+await check('it asks for each permission in turn, and shows no code before both', async () => {
+  sh(`am start -n ${guard}/.Main`);
+  await until('the first ask', 8, () => words().includes('see which app is open'));
+  shot('1-first');
+  sh(`appops set ${guard} GET_USAGE_STATS allow`);
+  await until('the second ask', 8, () => words().includes('Let it cover an app'));
+  sh(`appops set ${guard} SYSTEM_ALERT_WINDOW allow`);
+  code = (await until('the code', 8, () => /(?:[A-Z2-9]{4}-){3}[A-Z2-9]{4}/.exec(words())))[0].replaceAll('-', '');
+  shot('2-code');
+});
+await check('before it is joined an app is covered, and the settings are not', async () => {
+  start(chess); await until('a cover', 5, covered);
+  start(settings); await until('no cover', 5, () => !covered());
+});
+await check('a page on the web, and an extension with another code, are told nothing', async () => {
+  if (await joined(code, 'https://bad.example') || await joined('ZZZZZZZZZZZZZZZZ')) throw new Error('believed');
+});
+await check('it joins with its code, and names the apps', async () => {
+  if (!await joined(code)) throw new Error('Did not join');
+  allow({ ...normal, [chess]: open });
+  const apps = (await until('the list', 5, () => heard.findLast((s): s is GuardSees => s.kind === 'state' && !!s.apps)))!.apps!;
+  if (!apps.some((a) => a.app === chess && a.name === 'Chess') || !apps.some((a) => a.app === settings)) throw new Error(JSON.stringify(apps));
+  return apps.length + ' apps';
+});
+await check('an allowed app is open, and said to be', async () => {
+  start(chess); await until('chess seen', 5, () => sees()?.open.includes(chess));
+  await pause(700);
+  if (covered()) throw new Error('covered');
+});
+await check('settings, which Android lets nobody cover, get our page in front, and again when they come back', async () => {
+  const front = (): boolean => /mCurrentFocus=.*com\.leftajar\.guard\/.*PutAway/.test(sh('dumpsys window'));
+  for (let i = 0; i < 2; i += 1) { start(settings); await pause(300); await until('our page', 5, front); await pause(1200); }
+  if (!words().includes('A yes first')) throw new Error(words());
+  home(); await until('no cover at home', 5, () => !covered());
+});
+await check('time that ends with nobody speaking is covered to the second', async () => {
+  start(chess); await until('open', 5, () => !covered());
+  allow({ ...normal, [chess]: { ms: 4000, cover: 0 } });
+  const from = Date.now();
+  await pause(2500);
+  if (covered()) throw new Error('too early');
+  await until('a cover', 6, covered);
+  shot('3-cover');
+  return ((Date.now() - from) / 1000).toFixed(1) + ' s';
+});
+await check('the cover says why, and its question reaches the extension', async () => {
+  if (!words().includes('Chess is closed')) throw new Error(words());
+  press('Ask for 15 more minutes');
+  await until('the question', 5, () => heard.some((s) => s.kind === 'ask' && s.for === 'time' && s.app === chess));
+});
+await check('a yes takes the cover away', async () => { allow({ ...normal, [chess]: open }); await until('no cover', 4, () => !covered()); });
+await check('what it is told to say is on the screen, once', async () => {
+  const say = [{ id: 'five', text: 'About 5 min of fun left' }];
+  allow({ ...normal, [chess]: open }, say); allow({ ...normal, [chess]: open }, say);
+  const banner = (): boolean => sh('dumpsys window windows').split(/Window #\d+ /).some((w) => w.includes('package=' + guard) && w.includes('ty=APPLICATION_OVERLAY') && !w.includes('fillxfill'));
+  await until('a notice', 4, banner); shot('4-notice');
+  await until('it goes', 12, () => !banner()); await pause(1000);
+  if (banner()) throw new Error('twice');
+});
+await check('the sound stops under a cover', async () => {
+  const playing = (): boolean => /state:started/.test(sh('dumpsys audio').split('\n').filter((l) => l.includes('AudioPlaybackConfiguration') && l.includes('USAGE_MEDIA')).join('\n'));
+  sh('am force-stop ' + chess); start(chess, '--ez sound true');
+  await until('a sound', 6, playing);
+  await until('heard by the guard', 6, () => sees()?.sounding === chess);
+  allow({ ...normal, [chess]: shut });
+  await until('silence', 5, () => !playing());
+});
+await check('put away: our own page in front, the app behind, and no cover', async () => {
+  await until('a cover', 4, covered);
+  press('Put it away');
+  await until('no cover', 8, () => !covered() && words().includes('Put away'));
+  shot('5-away');
+  start(chess); await until('covered again', 10, covered);
+});
+await check('a quick way back in from the list of open apps is covered too', async () => {
+  home(); await until('none', 5, () => !covered()); sh('input keyevent APP_SWITCH'); await pause(800); sh('input keyevent APP_SWITCH');
+  start(chess); const from = Date.now(); await until('a cover', 4, covered); return (Date.now() - from) + ' ms';
+});
+await check('homework goes on with the extension gone, and an app it never heard of is covered', async () => {
+  start(sums); await until('open', 5, () => !covered());
+  socket!.close(); await pause(1500);
+  if (covered()) throw new Error('homework was covered');
+});
+await check('the guard killed: it comes back by itself, homework open and fun covered', async () => {
+  home(); const was = sh('pidof ' + guard).trim();
+  adb('root'); await pause(1500); adb('wait-for-device'); sh('kill -9 ' + was);
+  const from = Date.now();
+  await until('a new one', 40, () => { try { const now = sh('pidof ' + guard).trim(); return now && now !== was; } catch { return false; } });
+  const took = ((Date.now() - from) / 1000).toFixed(1);
+  start(sums); await pause(1500); if (covered()) throw new Error('homework was covered');
+  start(chess); await until('a cover', 5, covered);
+  adb('forward', 'tcp:18767', 'tcp:8767');
+  if (!await joined(code)) throw new Error('Did not join again');
+  allow({ ...normal, [chess]: open }); await until('no cover', 5, () => !covered());
+  return took + ' s';
+});
+await check('a permission taken away is told', async () => {
+  sh(`appops set ${guard} SYSTEM_ALERT_WINDOW ignore`); await until('told', 6, () => sees()?.covers === false);
+  sh(`appops set ${guard} SYSTEM_ALERT_WINDOW allow`); await until('told', 6, () => sees()?.covers === true);
+  sh(`appops set ${guard} GET_USAGE_STATS ignore`); await until('told', 6, () => sees()?.sees === false);
+  sh(`appops set ${guard} GET_USAGE_STATS allow`); await until('told', 6, () => sees()?.sees === true);
+});
+socket?.close();
+console.log(failed ? failed + ' failed' : 'All passed');
+process.exit(failed ? 1 : 0);

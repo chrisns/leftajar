@@ -8,7 +8,7 @@ const secret = {
   rulesSite: 'zq-rules-site.example', rulesDayOff: 'zq-rules-day-off', order: 'zq-order.example',
   claimWords: 'zq-claim-words', claimPage: 'zq-claim-page.example', claimTitle: 'zq-claim-title',
   askWords: 'zq-ask-words', askPage: 'zq-ask-page.example', askTitle: 'zq-ask-title', askAnswer: 'zq-ask-answer',
-  childFlag: 'saw-something-upsetting', parentFlag: 'zq-parent-flag', familyMarked: 'zq-family-marked', familyTopic: 'zq-family-topic', keepNote: 'zq-keep-note',
+  childFlag: 'saw-something-upsetting', parentFlag: 'zq-parent-flag', familyMarked: 'zq-family-marked', familyTopic: 'zq-family-topic', keepNote: 'zq-keep-note', appName: 'zq-app-name',
   rulesRefused: 'zq-rules-refused', minutePage: 'zq-minute-page.example', minuteTitle: 'zq-minute-title',
 };
 const lockedPage = 'zq-locked-page.example';
@@ -34,6 +34,7 @@ test('everything we say is sealed can be read back through the server, and none 
   await alex.call('flagPicture', { id: 'flag-2', childId: 'juniper', pictureId: 'p1', words: secret.parentFlag });
   await alex.call('keepPicture', { keepId: '11111111-1111-4111-8111-111111111111', pictureId: 'p1', note: secret.keepNote, reviewOn: null });
   await blue.call('sendCalls', { calls: [{ id: 'call-1', service: 'zoom', from: at('16:20'), to: at('16:40') }] });
+  await blue.call('sendApps', { guard: 'on', version: '1', apps: [{ app: 'com.example.chess', name: secret.appName }], used: [] });
   // Its secret is random, so plane-codes.test.ts is what looks for that on the disk.
   await alex.call('setCodes', { deviceId: blue.deviceId, change: { what: 'make', minutes: 60 } });
   // Another page, long after: locking takes its picture, name and address away from everybody.

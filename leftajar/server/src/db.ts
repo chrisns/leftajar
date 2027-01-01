@@ -1,5 +1,5 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
-import { fifthStep, fourthStep, secondStep, sixthStep, thirdStep } from './control/tables.ts';
+import { appsStep, fifthStep, fourthStep, secondStep, sixthStep, thirdStep } from './control/tables.ts';
 
 export type Db = DatabaseSync;
 export const databaseFile = 'leftajar.sqlite';
@@ -72,7 +72,7 @@ const migrations = [`
   CREATE TABLE call_rules (child_id TEXT PRIMARY KEY, rules TEXT NOT NULL, saved_by TEXT NOT NULL, saved_at INTEGER NOT NULL) STRICT;
 `, secondStep, thirdStep, fourthStep, fifthStep, sixthStep, `
   DROP TABLE sessions;
-`];
+`, appsStep];
 
 export function openDatabase(path: string): Db {
   const db = new DatabaseSync(path, { timeout: 5000 });

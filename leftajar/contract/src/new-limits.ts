@@ -16,7 +16,9 @@ export type NewLimit = {
   words: string;
   uses: (rules: RulesDraft) => boolean;
 };
-export const newLimits: NewLimit[] = [];
+export const newLimits: NewLimit[] = [
+  { id: 'apps', words: 'Android apps', uses: (rules) => rules.apps !== undefined },
+];
 
 /** What this version says it knows. */
 export const limitsKnown = (): string[] => newLimits.map((l) => l.id);

@@ -82,3 +82,10 @@ export const sixthStep = `
   ALTER TABLE check_ins ADD COLUMN knows_codes INTEGER NOT NULL DEFAULT 0;
   UPDATE check_ins SET knows_codes = 1 WHERE laptop_id IN (SELECT laptop_id FROM code_secrets WHERE held > 0);
 `;
+
+/** What each laptop last said of its Android apps. One row each, sealed: an app's name says what a child does. */
+export const appsStep = `
+  CREATE TABLE laptop_apps (
+    laptop_id TEXT PRIMARY KEY REFERENCES laptops(id) ON DELETE CASCADE, child_id TEXT NOT NULL, at INTEGER NOT NULL, sealed BLOB NOT NULL
+  ) STRICT;
+`;

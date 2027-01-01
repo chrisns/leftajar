@@ -1,4 +1,5 @@
 import * as z from 'zod';
+import { LaptopApps } from './apps.ts';
 import { Ask, AskAnswer, AskAnswerInput } from './asks.ts';
 import { Answer, AnswerInput, Claim, Correction, CorrectionInput } from './claims.ts';
 import { Order, OrderAnswer } from './orders.ts';
@@ -74,6 +75,8 @@ export const added = {
   sendClaims: route('laptop', z.object({ claims: z.array(Claim).min(1).max(100) }), Nothing),
   /** One-time codes used while away. Each becomes an order under its own id, so the next check-in has it. */
   sendCodes: route('laptop', z.object({ codes: z.array(UsedCode).min(1).max(100) }), Nothing),
+  /** Only from a laptop with the guard app. A server that does not know it answers 'not-found', and nothing else stops. */
+  sendApps: route('laptop', LaptopApps, Nothing),
   ask: route('laptop', Ask, Nothing),
   sendPageWords: route('laptop', z.object({ pages: z.array(PageWords).min(1).max(8) }), Nothing),
   /** "We have told them" may be shown only once this has answered. */
@@ -111,7 +114,7 @@ export type AddedName = keyof Added;
 /** The most bytes that each call may send. */
 export const bodyLimit = (name: string): number => bodyLimits[name] ?? 20_000;
 const bodyLimits: Record<string, number> = {
-  sendMinute: limits.bodyBytes, sendGaps: 200_000, checkIn: 60_000, sendCounted: 200_000, sendClaims: 400_000, sendPageWords: mostWordsBytes,
+  sendMinute: limits.bodyBytes, sendGaps: 200_000, checkIn: 60_000, sendCounted: 200_000, sendClaims: 400_000, sendApps: 400_000, sendPageWords: mostWordsBytes,
   saveRules: 4_000_000, saveWords: 2_000_000,
 };
 if (Object.values(bodyLimits).some((most) => most > limits.bodyBytes)) throw new Error('Bigger than the proxy in front lets through');

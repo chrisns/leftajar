@@ -3,6 +3,7 @@
   "properties": {
     "serverUrl": { "type": "string", "description": "Address of the home server, https only. Wins over one typed at the laptop." },
     "laptopName": { "type": "string", "description": "What parents call this laptop. Can be changed when it is joined." },
-    "mustJoin": { "type": "boolean", "description": "Fun stays shut until a parent joins this laptop. Turn it on once this child has limits." }
+    "mustJoin": { "type": "boolean", "description": "Fun stays shut until a parent joins this laptop. Turn it on once this child has limits." },
+    "guardAddress": { "type": "string", "description": "Where the guard app is, such as ws://100.115.92.2:8767. Leave it out on a Chromebook." }
   }
 }

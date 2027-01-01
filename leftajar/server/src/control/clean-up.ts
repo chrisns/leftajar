@@ -25,6 +25,7 @@ export function cleanUpControl(core: ControlCore): void {
     run(db, 'DELETE FROM orders WHERE ends_at <= ?', oldest);
     cleanAsks(core, oldest);
     run(db, 'DELETE FROM ask_answers WHERE at <= ?', now - answerDays * dayMs);
+    run(db, 'DELETE FROM laptop_apps WHERE at <= ?', oldest);
     run(db, 'DELETE FROM codes_used WHERE at <= ?', oldest);
     run(db, 'DELETE FROM searches WHERE at <= ?', oldest);
     // Never one that no parent has opened.

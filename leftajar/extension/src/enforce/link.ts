@@ -1,5 +1,6 @@
 import { ApiError, limitsKnown, playDay, whatIsWrongWith, withCodesCut, type Call, type Order, type Output } from '@leftajar/contract';
 import { heard, notAfter, timeOf, type Reading } from '@leftajar/rules';
+import { appsForHome } from './guard.ts';
 import { plain } from './small.ts';
 import type { Data, State } from './state.ts';
 import { answered as answerWords, asked as askedFor, gaveBackWords, news } from './words.ts';
@@ -17,6 +18,8 @@ type Tools = {
   look: () => void;
   /** Another child's laptop now. */
   becomes: (deviceId: string) => Promise<void>;
+  /** What home has of the apps. In memory: after a restart it is sent once more, which does no harm. */
+  appsSent: { to: string; what: string; seconds: number };
 };
 const ourVersion = (): string => chrome.runtime.getManifest().version;
 const iso = (at: number): string => new Date(at).toISOString();
@@ -37,6 +40,7 @@ export async function talk(tools: Tools, waitSeconds: number): Promise<'told' | 
     await sendCodes(tools, line);
     const refused = await sendClaims(tools, line);
     const unsent = await sendAsks(tools, line);
+    await sendApps(tools, line);
     await checkIn(tools, line, waitSeconds, unsent ?? refused);
     return 'told';
   } catch (error) {
@@ -131,6 +135,19 @@ export async function sendAsks(tools: Tools, given?: Line): Promise<string | nul
     await tools.change((s) => { const mine = still(s, line) && s.data.asks.find((a) => a.ask.id === ask.id); if (mine) mine.unsent = false; });
   }
   return trouble;
+}
+
+/** At once when the guard or the list of apps changes, and otherwise when five more minutes have been used. Never stops the rest. */
+async function sendApps(tools: Tools, line: Line): Promise<void> {
+  const apps = await tools.change((s) => (still(s, line) ? appsForHome(s.data) : null));
+  if (!apps) return;
+  const sent = tools.appsSent;
+  const next = { to: line.deviceId, what: JSON.stringify([apps.guard, apps.version, apps.apps, apps.used.map((u) => u.day)]), seconds: apps.used.reduce((sum, u) => sum + u.seconds, 0) };
+  if (next.to === sent.to && next.what === sent.what && Math.abs(next.seconds - sent.seconds) < 300) return;
+  try { await line.call('sendApps', apps, AbortSignal.timeout(20_000)); } catch (error) {
+    if (!malformed(error) && !(error instanceof ApiError && (error.code === 'bad-request' || error.code === 'not-found'))) throw error; // an older server
+  }
+  Object.assign(sent, next);
 }
 
 async function checkIn(tools: Tools, line: Line, waitSeconds: number, trouble: string | null = null): Promise<void> {

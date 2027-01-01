@@ -45,8 +45,9 @@ The server's side of rules, orders, asks, minutes, claims and notes. `openFamily
 | Orders | `keptDays` after they end |
 | Answers to asks | 7 days, as the contract promises |
 | Codes used | `keptDays` |
+| What a laptop says of its Android apps, minutes of each for a week | `keptDays` after it last said so |
 | The secret for codes | Until it is replaced or stopped |
 | Rules | 90 days, and those in force always |
 | Who changed what | 90 days, in the record. Read it with `admin.mjs record` |
 
-Sealed: rules, orders, claims, asks, answers to asks, flags, page and picture words, searches, the family's words, the secret for codes. Plain: times, ids, parents' names, minutes, day of play.
+Sealed: a laptop's apps, rules, orders, claims, asks, answers to asks, flags, page and picture words, searches, the family's words, the secret for codes. Plain: times, ids, parents' names, minutes, day of play.

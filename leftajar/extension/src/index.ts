@@ -1,7 +1,7 @@
 // The service worker. Everything here runs again each time Chrome wakes it, so it only wires the real browser in.
 import { createClient, helpWords } from '@leftajar/contract';
 import { decide } from '@leftajar/rules';
-import { connection, mustStillJoin } from './address.ts';
+import { connection, managedSettings, mustStillJoin } from './address.ts';
 import { startEnforcing, type Enforcer } from './enforce/worker.ts';
 import { shrink } from './shrink.ts';
 import { DatabaseShelf } from './shelf-database.ts';
@@ -26,6 +26,7 @@ try {
     },
     mustJoin: async () => mustStillJoin(await readSaved()),
     messagesOn: async () => (await readSaved()).copyMessages === true,
+    guardAddress: async () => (await managedSettings()).guardAddress,
     helpLine: async () => helpWords((await readSaved()).helpLine),
     serverOffsetMs: async () => (await readSaved()).clockOffsetMs,
   });

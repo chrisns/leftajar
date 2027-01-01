@@ -1,9 +1,10 @@
-import { Ask, Claim, clockAt, copied, describePage, destination, isHelpSite, readAddress, reportableUrl, type Decide } from '@leftajar/contract';
-import { finished, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
+import { appUrl, Ask, Claim, clockAt, copied, describePage, destination, isHelpSite, playDay, readAddress, tidyCode, reportableUrl, type Decide } from '@leftajar/contract';
+import { finished, longestGapMs, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, isAtHome, isFilmPage, isNoAddress } from './address.ts';
 import { coolDown, useCode } from './codes.ts';
 import { deliver, forPage, notOpenPage, withHelp, unlistedToday, type Told } from './deliver.ts';
+import { allowFor, appsInUse, GuardCode, guardLine, usualGuard, type GuardSaid, type GuardSees, type Socket } from './guard.ts';
 import { judgeAt, stillAt, type Judge, type Judged } from './judge.ts';
 import { addNews, askTheTime, sendAsks, sendClaims, sendCodes, talk, type Line } from './link.ts';
 import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, type Seen } from './look.ts';
@@ -13,7 +14,7 @@ import { apply, compile } from './network.ts';
 import { notOpen } from './network-name.ts';
 import { plain, within } from './small.ts';
 import { State } from './state.ts';
-import { freshNews, messagesNews, messagesOnWords, warning } from './words.ts';
+import { freshNews, messagesNews, messagesOnWords, minutes, warning } from './words.ts';
 import { viewOf } from './view.ts';
 
 export type Deps = {
@@ -28,6 +29,9 @@ export type Deps = {
   messagesOn: () => Promise<boolean>;
   /** The home's help line in words, or null for none. From ../state.ts. */
   helpLine: () => Promise<string | null>;
+  /** Where the guard app is, if the parents' settings say so. From ../address.ts. */
+  guardAddress?: () => Promise<string | undefined>;
+  guardSocket?: (address: string) => Socket;
   now?: () => number;
   steady?: () => number;
   /** How long home may hold a check-in open. */
@@ -47,6 +51,8 @@ export type Enforcer = {
 const tick = 'enforce';
 const next = 'enforce-next';
 const minute = 60_000;
+/** Stands for the guard app where the tabs' ids are. Chrome's begin at 1. */
+const guardTab = -1;
 /** Notice when something far away ends fun with no warning: another laptop's minutes, or changed rules. Never after "stop now". */
 const graceMs = 2 * minute;
 /** How long home has to say what the time is, before a clock that has just jumped is believed. */
@@ -68,6 +74,12 @@ export function startEnforcing(deps: Deps): Enforcer {
   let last: Seen | null = null;
   /** The page that time is being taken for, at the last look. */
   let charged: Judged | null = null;
+  /** What the guard app said last. null: there is no line to it. */
+  let sees: GuardSees | null = null;
+  let guardTriedAt = -Infinity;
+  /** What it has been told of one app's own minutes, and answers to what was pressed on its cover. */
+  const appSaid = new Set<string>();
+  let forGuard: Say[] = [];
 
   // ---------- One thing at a time ----------
   let state: Promise<State> | null = null;
@@ -110,6 +122,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const now = timeOf(data.clock);
     const since = before ? timeOf(before) : now;
     if (data.inUse) data.notes = note(data.notes, since, now, data.inUse);
+    if (before) useApps(data, now, Math.min(longestGapMs, Math.max(0, now - since)));
     const { send, keep } = finished(data.notes, now);
     data.notes = keep;
     for (const m of send) {
@@ -119,6 +132,66 @@ export function startEnforcing(deps: Deps): Enforcer {
     return { now, passed: Math.max(0, now - since) };
   }
 
+  /** What one app has used of the minutes it has of its own. Beside the one count, and never in it. */
+  function useApps(data: State['data'], now: number, passed: number): void {
+    const zone = data.rules[0]?.timeZone;
+    if (!zone || passed === 0) return;
+    const today = playDay(new Date(now).toISOString(), zone);
+    for (const app of data.inApps) {
+      const had = data.appUse.find((u) => u.app === app && u.day === today);
+      if (had) had.seconds += passed / 1000; else data.appUse.push({ day: today, app, seconds: passed / 1000 });
+    }
+    const days = [...new Set(data.appUse.map((u) => u.day))].sort().slice(-7);
+    data.appUse = data.appUse.filter((u) => days.includes(u.day));
+  }
+
+  // ---------- The guard app ----------
+  const guard = guardLine(deps.guardSocket ?? ((address) => new WebSocket(address)), lookSoon, (said) => { fromGuard(said); }, () => { sees = null; lookSoon(); });
+  function fromGuard(said: GuardSaid): void {
+    if (said.kind === 'state') {
+      sees = said;
+      if (said.apps) { const { apps } = said; background(queue((s) => { s.data.guardApps = apps; })); }
+      lookSoon();
+      return;
+    }
+    background(queue(async (s) => {
+      const { now } = await settle(s);
+      const id = 'asked-' + crypto.randomUUID();
+      try {
+        ask(s, appUrl(said.app), s.data.guardApps.find((a) => a.app === said.app)?.name ?? said.app, { what: 'ask', for: said.for, words: null }, now);
+        forGuard.push({ id, text: 'Saved for your grown-ups. You can go and ask, too.' });
+        background(sendAsks(tools).catch(() => undefined));
+      } catch (error) { forGuard.push({ id, text: plain(error) }); }
+      await review(s);
+    }));
+  }
+  async function joinGuard(code: string): Promise<boolean> {
+    guardTriedAt = read().steady;
+    return guard.connect(await deps.guardAddress?.().catch(() => undefined) ?? usualGuard, code);
+  }
+  /** At each look. The guard may start after us, and Android may restart it. */
+  function keepGuard(key: string | null): void {
+    if (key !== null && !guard.on && !guard.trying && read().steady - guardTriedAt > 10_000) background(joinGuard(key));
+  }
+  /** Typed by a parent from the guard's own screen. Kept only once a guard has shown that it has the same one. */
+  async function newGuard(typed: string): Promise<string> {
+    const code = GuardCode.safeParse(tidyCode(typed));
+    if (!code.success) throw new Error('That is not the code. It has 16 letters and numbers.');
+    if (!await joinGuard(code.data)) throw new Error('The guard app did not answer to that code. Is it open, and is the code right?');
+    await queue((s) => { s.data.guardKey = code.data; s.data.guardAway = 0; return review(s); });
+    talkSoon();
+    return 'Joined. This laptop now looks after Android apps too.';
+  }
+  /** How long the laptop has been in use with nobody looking at Android. Away from it, nothing is lost. */
+  function watchGuard(data: State['data'], seen: Seen, passed: number): void {
+    if (data.guardKey === null) return;
+    if (sees) data.guardVersion = sees.version;
+    data.guardBlind = sees !== null && !(sees.sees && sees.covers);
+    if (sees && !data.guardBlind) data.guardAway = 0;
+    else if (seen.state === 'active') data.guardAway += Math.min(passed, minute);
+    if (data.guardAway >= minute) data.trouble = data.guardBlind ? 'The guard app has lost a permission that it needs.' : 'The guard app does not answer.';
+  }
+
   /** Counts, then makes the browser match the rules as they are now. Safe at any moment, and all it needs is saved. */
   async function review(s: State): Promise<void> {
     const { data } = s;
@@ -126,10 +199,13 @@ export function startEnforcing(deps: Deps): Enforcer {
     remember(data, now);
     // What Chrome has said stands until it says otherwise. What it has never said locks nobody out: we ask again at each look.
     data.unjoined = data.rules.length === 0 && !s.broken && (await deps.mustJoin() ?? data.unjoined);
+    keepGuard(data.guardKey);
     const judge = judgeAt(s, now, deps.decide);
     const seen = last = await look(judge);
+    watchGuard(data, seen, passed);
+    const apps = new Map([...new Set([...data.guardApps.map((a) => a.app), ...(sees?.open ?? []), ...(sees?.sounding ? [sees.sounding] : [])])].map((app) => [app, judge.app(app)]));
     const judged = new Map(seen.tabs.map((tab) => [tab.id, judgeTab(judge, tab)]));
-    count(s, judge, seen, judged, now, passed);
+    count(s, judge, seen, judged, apps, now, passed);
     await s.save(); // before anything that waits for a page
     const toldBefore = data.told;
 
@@ -137,7 +213,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     if (wrong !== null) data.trouble = wrong;
     newsOfMessages(data, await deps.messagesOn().catch(() => null), now);
     const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
-    const say = judge.rules ? warnings(s, judge, seen, judged, now, nobody) : new Map<number, Say[]>();
+    const say = judge.rules ? warnings(s, judge, seen, judged, apps, now, nobody) : new Map<number, Say[]>();
     const help = await deps.helpLine().catch(() => null);
     const orders = new Map(seen.tabs.map((tab) => {
       const j = judged.get(tab.id)!;
@@ -145,17 +221,21 @@ export function startEnforcing(deps: Deps): Enforcer {
       if (until !== null && until - now > doubtMs) say.set(tab.id, [...(say.get(tab.id) ?? []), { id: 'notice-' + until, text: warning((until - now) / 1000, 'fun-closed') }]);
       return [tab.id, withHelp(forPage(judge, tab, j, now, data.clock!.offsetMs, say.get(tab.id) ?? [], until, charged), help)] as const;
     }));
-    const heard = await deliver(s, seen, wanted(judge, seen, orders), pagesTold);
+    const heard = new Set(await deliver(s, seen, wanted(judge, seen, orders), pagesTold));
+    if (guard.on && guard.tell(allowFor(judge, data.guardApps, apps, now, [...say.get(guardTab) ?? [], ...forGuard], help))) {
+      forGuard = [];
+      if (sees?.sees && sees.covers) heard.add(guardTab);
+    }
     // No page in front could show it, such as one still loading: say it at the next look. A hidden page that heard says each only once.
     const warned = seen.tabs.filter((t) => t.showing && say.get(t.id)?.some((x) => x.id.startsWith('warn-')));
-    if (warned.length > 0 && !warned.some((t) => heard.has(t.id))) data.told = toldBefore;
+    if (warned.length > 0 && !warned.some((t) => heard.has(t.id)) && !(heard.has(guardTab) && say.has(guardTab))) data.told = toldBefore;
     for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) {
       n.said = true;
       if (n.id.startsWith(messagesNews)) data.messagesTold = true;
     }
     stopAt.clear();
     for (const { id, url } of seen.tabs) { const order = orders.get(id); if (order?.stop && !order.cover) stopAt.set(id, { url, at: now + order.stop.inMs }); }
-    await comeBack(judge, [...judged.values()], now, data.clock!.offsetMs, data.grace?.until ?? null);
+    await comeBack(judge, [...judged.values(), ...data.inApps.flatMap((app) => apps.get(app) ?? [])], now, data.clock!.offsetMs, data.grace?.until ?? null);
   }
   /** null: could not be read just now, so nothing changes. Turned off, it is forgotten, so that the child hears of it again the next time. */
   function newsOfMessages(data: State['data'], on: boolean | null, now: number): void {
@@ -177,8 +257,10 @@ export function startEnforcing(deps: Deps): Enforcer {
     new Map([...orders].filter(([id]) => { const tab = seen.tabs.find((t) => t.id === id)!; return !isHelpSite(tab.url) && readAddress(tab.url).kind !== 'system' && (judge.rules !== null || judge.broken || pagesTold.has(id)); }));
 
   /** One second is counted once: fun before a button's free time, and that before homework, however many are in use. */
-  function count({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number, passed: number): void {
-    const used = seen.tabs.filter((tab) => isUsed(seen, tab)).map((tab) => ({ tab, j: judged.get(tab.id)! })).filter(({ j }) => j.shut === null);
+  function count({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, apps: ReadonlyMap<string, Judged>, now: number, passed: number): void {
+    data.inApps = appsInUse(sees, seen.state).filter((app) => apps.get(app)?.shut === null);
+    const used: { j: Judged }[] = seen.tabs.filter((tab) => isUsed(seen, tab)).map((tab) => ({ j: judged.get(tab.id)! })).filter(({ j }) => j.shut === null)
+      .concat(data.inApps.map((app) => ({ j: apps.get(app)! })));
     const first = (['fun', 'trust', 'school'] as const).map((as) => used.find(({ j }) => j.uses === as)).find((u) => u !== undefined);
     // A press speaks only for a page that has the button, and never for the homework list.
     const said = first && (first.j.site === 'either' || (first.j.site === 'play' && first.j.claim?.page)) ? first.j.claim : null;
@@ -199,7 +281,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     return hands === 'active' || (hands === 'idle' && seen.tabs.some((t) => t.showing && t.busy));
   }
   /** nobody: what the child is waiting for stays on the page until somebody moves. */
-  function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, now: number, nobody: boolean): Map<number, Say[]> {
+  function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, apps: ReadonlyMap<string, Judged>, now: number, nobody: boolean): Map<number, Say[]> {
     const showing = seen.tabs.filter((t) => (t.showing || t.busy || t.boxed) && !judged.get(t.id)!.shut);
     const say = new Map<number, Say[]>();
     // Homework, searching and the like have no deadline. What does not touch them waits for another page.
@@ -208,7 +290,8 @@ export function startEnforcing(deps: Deps): Enforcer {
       .filter((n) => !n.id.startsWith(messagesNews) || !nobody); // Copying begins once it is said, so it must be said to somebody.
     const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
     // The one that stops soonest speaks for all: what is left is shared.
-    const soonest = showing.map((t) => judged.get(t.id)!).filter((j) => j.question !== null)
+    const open = data.inApps.map((app) => [app, apps.get(app)!] as const);
+    const soonest = [...showing.map((t) => judged.get(t.id)!), ...open.map(([, j]) => j)].filter((j) => j.question !== null)
       .toSorted((a, b) => Date.parse(a.deadline ?? '9999-01-01') - Date.parse(b.deadline ?? '9999-01-01'))[0];
     if (soonest?.question) {
       const { say: due, told } = warn(soonest.question, data.told);
@@ -217,7 +300,18 @@ export function startEnforcing(deps: Deps): Enforcer {
       const point = due && (told?.points[due.why] ?? []).toSorted((a, b) => a - b)[0];
       const opened = isWork(soonest) && !isAtHome(judge.sites, soonest.question.url);
       // "Alex will stop fun at 17:05" is this warning, with a name to it.
+      if (due && open.some(([, j]) => j.deadline !== null)) say.set(guardTab, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why) }]);
       if (due) for (const t of showing) if (due.why !== 'stopped' || !news.get(t.id)?.some((n) => n.stop)) say.set(t.id, [{ id: `warn-${point}-${due.why}`, text: warning(due.secondsLeft, due.why, opened, unlistedToday(soonest.question), soonest.funLeft <= 0) }]);
+    }
+    if (sees?.open.length) news.set(guardTab, fresh.filter((n) => n.overHomework || open.some(([, j]) => j.deadline !== null)));
+    for (const [app, j] of open) {
+      if (!j.ownLimit) continue;
+      const left = (Date.parse(j.deadline!) - now) / 1000;
+      const due = (judge.rules?.warnAt ?? []).filter((m) => left <= m * 60).toSorted((a, b) => a - b)[0];
+      const id = `app-${app}-${playDay(j.question!.now, judge.rules!.timeZone)}-${due}`;
+      if (due === undefined || appSaid.has(id)) continue;
+      appSaid.add(id);
+      say.set(guardTab, [...(say.get(guardTab) ?? []), { id, text: `About ${minutes(left)} left of this one today.${left <= 360 ? ' Save now.' : ' Find a place to stop.'}` }]);
     }
     // On a covered page as well: "15 more minutes" is good news there.
     for (const [tab, some] of news) if (some.length > 0) say.set(tab, [...(say.get(tab) ?? []), ...some.map(({ id, text, overHomework }) => ({ id, text, ...(nobody && overHomework && { wait: true }) }))]);
@@ -268,7 +362,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     await review(s); // takes the last child's rules out of Chrome too
   });
   const tools = {
-    line: deps.line, read, becomes, sure, look: lookSoon,
+    line: deps.line, read, becomes, sure, look: lookSoon, appsSent: { to: '', what: '', seconds: 0 },
     change: <T>(edit: (s: State) => T): Promise<T> => queue(edit),
   };
   function talkSoon(): void {
@@ -278,7 +372,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     background((async () => {
       try {
         // Held open while the laptop is in use, so that a parent's "stop" arrives in a second. Otherwise once at each tick.
-        const inUse = await chrome.idle.queryState(120) === 'active' || (last?.tabs.some((t) => t.busy) ?? false);
+        const inUse = await chrome.idle.queryState(120) === 'active' || (last?.tabs.some((t) => t.busy) ?? false) || !!sees?.sounding;
         const hold = inUse ? deps.holdSeconds ?? 25 : 0;
         const ended = await talk(tools, hold);
         // Asking an old server twice a minute what it cannot know helps nobody.
@@ -373,6 +467,7 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
   async function fromOurs({ url, do: what }: FromOurs): Promise<unknown> {
     if (what.what === 'view') return queue(async (s): Promise<View> => { await review(s); return viewOf(s, timeOf(s.data.clock!), deps.decide, url); });
+    if (what.what === 'guard') return newGuard(what.code);
     if (what.what === 'my-time') return queue(async (s) => { const { now } = await settle(s); return myTime(s.data, now); });
     if (what.what === 'keep-ask' || what.what === 'keep-claim') {
       await queue((s) => { if (what.what === 'keep-ask') keepAsk(s.data, Ask.parse(what.ask), timeOf(s.data.clock ?? { ...read(), offsetMs: 0 })); else keepClaim(s.data, Claim.parse(what.claim)); });

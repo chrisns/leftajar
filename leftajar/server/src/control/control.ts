@@ -1,4 +1,5 @@
 import { canObey, type AddedHandlers, type ChildControl, type CreateControl } from '@leftajar/contract';
+import { appsOn, saveApps } from './apps.ts';
 import { saveAnswer, saveCorrection } from './answers.ts';
 import { answerAsk, asksToShow, saveAsk } from './asks.ts';
 import { checkIn, lastCheckIn } from './check-in.ts';
@@ -27,6 +28,7 @@ export const createControl: CreateControl<ControlCore> = (core) => {
     async sendCounted({ minutes }, { caller }) { saveCounted(core, caller, minutes); return { used: usedOnDaysOf(core, caller.childId, minutes) }; },
     async sendClaims({ claims }, { caller }) { saveClaims(core, caller, claims); return {}; },
     async sendCodes({ codes }, { caller }) { saveUsedCodes(core, caller, codes); news.tell(caller.childId); return {}; },
+    async sendApps(apps, { caller }) { saveApps(core, caller, apps); return {}; },
     async ask(ask, { caller }) { saveAsk(core, caller, ask); return {}; },
     async sendPageWords({ pages }, { caller }) { savePageWords(core, caller, pages); return {}; },
     async raiseFlag(flag, { caller }) { raiseFlag(core, caller, flag); return {}; },
@@ -57,6 +59,6 @@ function childControl(core: ControlCore, childId: string): ChildControl {
   return {
     childId, day, rules: rulesToHold(core, childId), used: usedOn(core, childId, day),
     orders: ordersWithArrivals(core, childId, laptops), ...(takenBack.length > 0 ? { takenBack } : {}), asks: asksToShow(core, childId), unseenFlags: unseenFlags(core, childId),
-    laptops: laptops.map((l) => ({ deviceId: l.id, canObey: canObey(l.version), codes: codesView(core, l.id), ...lastCheckIn(core, l.id) })),
+    laptops: laptops.map((l) => ({ deviceId: l.id, canObey: canObey(l.version), codes: codesView(core, l.id), ...appsOn(core, l.id, childId), ...lastCheckIn(core, l.id) })),
   };
 }

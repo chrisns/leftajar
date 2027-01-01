@@ -2,7 +2,7 @@ import * as z from 'zod';
 import { within } from './small.ts';
 import type { Saved } from './state.ts';
 
-const Managed = z.object({ serverUrl: z.string().optional().catch(undefined), laptopName: z.string().optional().catch(undefined), mustJoin: z.boolean().optional().catch(undefined) });
+const Managed = z.object({ serverUrl: z.string().optional().catch(undefined), laptopName: z.string().optional().catch(undefined), mustJoin: z.boolean().optional().catch(undefined), guardAddress: z.string().regex(/^ws:\/\/[\d.]+:\d+$/).optional().catch(undefined) });
 /**
  * From the family's Google Admin settings. Empty on a laptop that has none. Throws if Chrome does not say: on a computer
  * with its processor full, Chromium left this unanswered for as long as we watched.

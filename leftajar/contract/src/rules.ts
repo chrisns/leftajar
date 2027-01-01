@@ -1,5 +1,6 @@
 import * as z from 'zod';
 import { builtInSites, closest, coversHelp, neverShut, plain, SiteKind, SiteRule } from './sites.ts';
+import { AppRule } from './apps.ts';
 import { addDays, ClockTime } from './times.ts';
 import { Id, Instant, LocalDate, ShortText } from './primitives.ts';
 
@@ -49,6 +50,8 @@ export const RulesDraft = z.object({
   timeZone: z.string().refine((timeZone) => { try { return Boolean(new Intl.DateTimeFormat('en-GB', { timeZone })); } catch { return false; } }, 'Not a time zone'),
   /** The homework list is the ones that say 'school'. builtInSites are in force as well. */
   sites: z.array(SiteRule).max(2000),
+  /** Android apps, where the guard app is. One that is not here is as a site on no list. Not there: no parent has chosen anything. */
+  apps: z.array(AppRule).max(500).optional(),
   /** What a site on no list is. */
   unlisted: SiteKind.extract(['either', 'just-play', 'ask']),
   calendar: Calendar,
@@ -72,6 +75,7 @@ export const RulesDraft = z.object({
   const wrong = (path: (string | number)[], message: string): void => { ctx.addIssue({ code: 'custom', path, message }); };
   const keys = draft.sites.map((s) => s.domain + (s.path ?? ''));
   keys.forEach((key, i) => { if (keys.indexOf(key) !== i) wrong(['sites', i], 'Already in the list'); });
+  draft.apps?.forEach(({ app }, i) => { if (draft.apps!.findIndex((a) => a.app === app) !== i) wrong(['apps', i], 'Already in the list'); });
   for (const day of DayType.options) for (const night of ['beforeSchool', 'other'] as const) {
     if (draft.days[day].funOpens >= draft.nights[night].funCloses) wrong(['nights', night], 'Fun closes before it opens');
   }

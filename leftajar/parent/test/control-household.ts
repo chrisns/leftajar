@@ -82,7 +82,7 @@ export function pretendHousehold(): Pretend {
   const after = (from: number, length: number): string => new Date(from + length * 60_000).toISOString();
   const notMade = async (): Promise<never> => { throw new Error('The pages never make this call'); };
   const handlers: AddedHandlers = {
-    sendCodes: notMade,
+    sendCodes: notMade, sendApps: notMade,
     setCodes: async ({ deviceId, change }, { caller }) => {
       home.codes = { ...home.codes, [deviceId]: { setting: change.what === 'stop' ? null : { minutes: change.minutes, by: caller.name, at: now }, onLaptop: false, used: [] } };
       return { secret: change.what === 'make' ? 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ' : null };
