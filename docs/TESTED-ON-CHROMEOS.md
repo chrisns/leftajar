@@ -349,6 +349,17 @@ The share was a Samba server beside the machine. The large films are real ones. 
 
 In Chromium on a Mac, `enforce-browser.ts --part sound` checks that "Stop fun" silences a tab behind, a player inside another page, a floating video and a game, that the page cannot start them again, that homework plays on, and that nothing stays muted afterwards.
 
+## On a real Chromebook, version 0.2.11, 1 January 2027
+
+The share was added by policy, and the laptop was muted.
+
+| Check | Result | Seen |
+|---|---|---|
+| The share in Files | Pass | There once, and it opened with no password |
+| A 7.3 GB film, Dolby Digital Plus, from the share | Pass | A good picture, in time. The tab showed sound, which nobody heard. Chrome asked once more to open it with Leftajar |
+| The same film closed at about 20:50, and opened again | Pass | It went on from there, after a few seconds of black |
+| A 12 GB film, 4K, HEVC | **Fail** | Over 30 seconds to start, then the picture broke up into grey. One film was tried |
+
 ## Not run
 
-- A large film with Dolby sound, or one in 4K, on a real Chromebook with the mended version.
+- Any other film in 4K on a real Chromebook.
