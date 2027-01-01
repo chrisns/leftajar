@@ -195,9 +195,9 @@ try {
     if (vlc) await check('one in 4K that this laptop is too slow for says so at once, and a faster laptop tries it', async () => {
       const laptop = (cores: number): Promise<void> => page.evaluate((n) => {
         Object.defineProperty(navigator, 'hardwareConcurrency', { value: n, configurable: true });
-        (globalThis as unknown as { VideoDecoder: { isConfigSupported: () => Promise<{ supported: boolean }> } }).VideoDecoder.isConfigSupported = () => Promise.resolve({ supported: false });
         // Whatever this computer's own Chrome can play, the film goes to VLC, as on a Chromebook.
-        const video = (globalThis as unknown as { document: { querySelector: (what: string) => { canPlayType: unknown } } }).document.querySelector('video');
+        const video = (globalThis as unknown as { document: { querySelector: (what: string) => { canPlayType: () => string } } }).document.querySelector('video');
+        video.canPlayType = () => '';
         Object.defineProperty(video, 'videoWidth', { value: 0, configurable: true });
       }, cores);
       const big = path(import.meta.dirname, '../test/film-4k.mkv');

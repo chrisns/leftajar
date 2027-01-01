@@ -104,10 +104,9 @@ async function useVlc(play: boolean): Promise<void> {
 }
 addEventListener('message', ({ data, source }: MessageEvent<{ what?: unknown; at?: unknown; length?: unknown; playing?: unknown }>) => {
   if (!vlc || source !== vlc.frame.contentWindow) return;
-  const mine = vlc;
-  mine.heard = Date.now();
+  vlc.heard = Date.now();
   if (data.what === 'failed') giveUp();
-  if (data.what === 'big') void tooBig().then((no) => { if (no && vlc === mine) giveUp(inFourK); });
+  if (data.what === 'big' && tooBig()) { giveUp(inFourK); return; }
   // It says so all the while, so that is not silence, and no fun time goes on a film that has not begun.
   if (data.what === 'waits' && said.textContent === moment) said.textContent = press;
   if (data.what !== 'at' || typeof data.at !== 'number' || typeof data.length !== 'number') return;
@@ -160,10 +159,7 @@ const inFourK = 'This film is in 4K, and this laptop cannot keep up with it. Pic
  * A 4K film in HEVC, on a laptop whose video chip does not know HEVC. A Chromebook with two cores got through 14 to 17 of its 24 pictures
  * a second, in VLC's own app too, and the picture broke up. So it is said at once, and no fun time goes on it. More cores may manage.
  */
-async function tooBig(): Promise<boolean> {
-  if (navigator.hardwareConcurrency > 4) return false;
-  return !(await VideoDecoder.isConfigSupported({ codec: 'hvc1.2.4.L153.B0', codedWidth: 3840, codedHeight: 2160 }).then(({ supported }) => supported, () => false));
-}
+const tooBig = (): boolean => navigator.hardwareConcurrency <= 4 && video.canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"') === '';
 const cannot = 'This laptop cannot play this film. Ask a grown-up to save it again as an .mp4 (H.264 with AAC sound).';
 video.addEventListener('error', () => { if (video.error && !vlc) void useVlc(true); });
 /** Chrome plays what it can of a film and says nothing of a picture or a sound that it cannot. A film with no sound at all goes to VLC too, and is none the worse. */
