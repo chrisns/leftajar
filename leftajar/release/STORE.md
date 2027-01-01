@@ -1,6 +1,6 @@
 # On the Chrome Web Store, privately
 
-A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.0 was submitted on 30 December 2026 and is in review.** Until Google approves it and a laptop has been moved, releases go out as `OWN-KEY.md` says.
+A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.0 was approved by 1 January 2027, and is out.** No laptop has moved to it yet, so until then releases go out as `OWN-KEY.md` says.
 
 ## The first upload, by hand
 
@@ -64,8 +64,6 @@ Google lets nothing but a person make a new item.
 >
 > vlc/libvlc.wasm is VLC compiled to WebAssembly, to play films saved on the laptop that Chrome cannot. It is a changed VLC, with 33 patches from the public libvlc-wasm project. They make VLC and its libraries build for a browser, and mend how it opens, times, seeks and decodes some films and sound. One patch lets libdvdcss build, which unlocks DVDs: this engine was built without libdvdcss, and has no other library for unlocking discs. The patches, the list of sources and the build steps are in leftajar/extension/vlc-engine. It runs in a sandboxed page with no Chrome powers, and its content security policy lets it connect to nothing outside the package.
 
-**Changed since 0.3.0 was submitted:** the notes sent with it said that the server "is kept inside the home network". That stopped being true later the same evening, when the server moved into Home Assistant. Use the words above from now on.
-
 ## Pictures
 
 An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the made-up family.
@@ -78,7 +76,7 @@ An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the m
 
 ## Uploads from GitHub
 
-The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review", so nothing is uploaded until the first version is out. **Uploading and letting out are not tried yet.**
+The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review". Since the approval it says `PUBLISHED_TO_TESTERS`, which seems to be its word for a private item. **Uploading and letting out are not tried yet.**
 
 Once, by the owner of the Google Cloud project:
 

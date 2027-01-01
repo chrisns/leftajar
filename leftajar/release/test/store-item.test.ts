@@ -8,7 +8,7 @@ const at = `v2/publishers/made-up/items/${item.item}`;
 const revision = (state: string, crxVersion: string) => ({ state, distributionChannels: [{ deployPercentage: 100, crxVersion }] });
 const zip = Buffer.from('a package');
 
-const first = { publishedItemRevisionStatus: revision('PUBLISHED', '0.3.0') };
+const first = { publishedItemRevisionStatus: revision('PUBLISHED_TO_TESTERS', '0.3.0') };
 
 function store({ statuses = [first], upload = { uploadState: 'SUCCEEDED', crxVersion: '0.3.1' }, publish = { state: 'PENDING_REVIEW' }, refuse }: { statuses?: object[]; upload?: object; publish?: object; refuse?: string }) {
   const calls: { path: string; init: RequestInit }[] = [];
@@ -67,9 +67,12 @@ test('says how it stands, and only looks', async () => {
 describe('letting out what was approved', () => {
   const out = (it: ReturnType<typeof store>, version = '0.3.1') => letOut(item, version, 't', it.tools);
   test('publishes the version that is waiting', async () => {
-    const it = store({ statuses: [{ submittedItemRevisionStatus: revision('STAGED', '0.3.1') }], publish: { state: 'PUBLISHED' } });
+    const it = store({ statuses: [{ submittedItemRevisionStatus: revision('STAGED', '0.3.1') }], publish: { state: 'PUBLISHED_TO_TESTERS' } });
     await out(it);
     expect(JSON.parse(String(it.calls[1]!.init.body))).toEqual({ publishType: 'DEFAULT_PUBLISH', blockOnWarnings: true });
+  });
+  test('says so at once if it went out to everybody', async () => {
+    await expect(out(store({ statuses: [{ submittedItemRevisionStatus: revision('STAGED', '0.3.1') }], publish: { state: 'PUBLISHED' } }))).rejects.toThrow('must be private');
   });
   test('refuses another version, one still in review, or an answer that is not "published"', async () => {
     for (const status of [{}, { submittedItemRevisionStatus: revision('STAGED', '0.3.2') }, { submittedItemRevisionStatus: revision('PENDING_REVIEW', '0.3.1') }]) {
