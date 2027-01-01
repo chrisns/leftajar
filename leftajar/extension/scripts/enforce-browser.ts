@@ -519,7 +519,8 @@ const parts: Record<typeof names[number], () => Promise<void>> = {
       await until('silence', 20, async () => (await heard()).audible.join() === homework);
       const took = ((Date.now() - at) / 1000).toFixed(1);
       await until('the covers', 10, async () => (await Promise.all(Object.values(kept).map(cover))).every((c) => c !== ''));
-      equal((await heard()).muted, covered);
+      // The game is muted first, and its tab may still be on its way to our page.
+      await until('only the covered ones muted', 10, async () => (await heard()).muted.join() === covered.join());
       equal(await kept['radio.example']!.evaluate('[m.paused, document.pictureInPictureElement === null]'), [true, true]);
       equal(await kept['embeds.example']!.frames()[1]!.evaluate('m.paused'), true);
       if (!isNotOpen(page.url())) throw new Error('the game is still at ' + page.url());
