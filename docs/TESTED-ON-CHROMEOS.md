@@ -360,6 +360,8 @@ The share was added by policy, and the laptop was muted.
 | The same film closed at about 20:50, and opened again | Pass | It went on from there, after a few seconds of black |
 | A 12 GB film, 4K, HEVC | **Fail** | Over 30 seconds to start, then the picture broke up into grey. One film was tried |
 
+Looked into the same evening, on the same laptop (two cores). Its video chip does H.264, VP8 and VP9 up to 4K, and no HEVC. VLC's engine in an Android app of our own got through about 14 to 17 of the 24 pictures a second of a 4K HEVC film, and the picture broke up. An HD film in HEVC, in the same app, ran at an even 24. So 4K in HEVC cannot be had on this laptop.
+
 ## Not run
 
-- Any other film in 4K on a real Chromebook.
+- The message that a 4K film is too much for the laptop, on a real Chromebook.
