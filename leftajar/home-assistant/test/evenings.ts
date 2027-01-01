@@ -106,6 +106,7 @@ try {
   const words = (page: Page): Promise<string> => page.locator('body').innerText();
   const says = (page: Page, what: RegExp, seconds = 15): Promise<string> => until(String(what), seconds, async () => { const all = await words(page).catch(() => ''); return what.test(all) ? all : null; });
   const saved = async <T>(key: string): Promise<T> => (await worker(context)).evaluate(async (k) => (await chrome.storage.local.get(k))[k], key) as Promise<T>;
+  const counted = async (): Promise<number> => ((await saved<{ day: string; funSeconds: number }[] | undefined>('enforce.used')) ?? []).find((d) => d.day === tuesday)!.funSeconds / 60;
   /** Until home has all that the laptop has counted. A minute is sent when it is over. */
   const allHome = async (): Promise<void> => {
     await clock.pace(fast);
@@ -187,8 +188,10 @@ try {
     const said = await warned;
     await clock.pace(1);
     assert.match(said, /About (10|9) min of fun left today/);
+    // By the laptop's own count. The clock runs fast while that gets home, so on a slow computer the rest of the fun can go meanwhile.
+    near(await counted(), 10, 2.5);
     await allHome();
-    near(await used(), 10, 2.5);
+    near(await used(), await counted());
     return said;
   });
   await step('and out: the game shuts, and homework is open and as it was', async () => {
