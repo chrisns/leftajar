@@ -65,7 +65,7 @@ function sayYes(core: ControlCore, by: string, childId: string, ask: Ask, { minu
   const { site, as, until } = opened;
   if (until === null) {
     // Only a time ask gets here without a page: then the site itself is what must open.
-    addSite(core, by, childId, { ...site, kind: as }, ask.kind === 'site' ? ask.url : `https://${site.domain}${site.path ?? '/'}`);
+    addSite(core, by, childId, { ...site, kind: as }, ask.kind === 'site' ? ask.url : `https://${site.domain}${site.path ?? '/'}`, ask.kind === 'site' ? ask.title : null);
     return;
   }
   if (Date.parse(until) <= core.now()) throw new ApiError('bad-request', 'That time has passed');

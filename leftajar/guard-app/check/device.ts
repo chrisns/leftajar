@@ -43,7 +43,7 @@ const home = (): string => sh('input keyevent HOME');
 const heard: GuardSaid[] = [];
 const sees = (): GuardSees | undefined => heard.findLast((s): s is GuardSees => s.kind === 'state');
 let line: GuardLine | null = null;
-let socket: WebSocket | null = null;
+let socket = null as WebSocket | null;
 const joined = async (code: string, origin = 'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'): Promise<boolean> => {
   // Node's own WebSocket sends no Origin, and the guard asks for one.
   const open = (address: string): WebSocket => (socket = new (WebSocket as unknown as new (a: string, o: object) => WebSocket)(address, { headers: { Origin: origin } }));
@@ -144,7 +144,7 @@ await check('a quick way back in from the list of open apps is covered too', asy
 });
 await check('homework goes on with the extension gone, and an app it never heard of is covered', async () => {
   start(sums); await until('open', 5, () => !covered());
-  socket!.close(); await pause(1500);
+  socket?.close(); await pause(1500);
   if (covered()) throw new Error('homework was covered');
 });
 await check('the guard killed: it comes back by itself, homework open and fun covered', async () => {
@@ -166,6 +166,6 @@ await check('a permission taken away is told', async () => {
   sh(`appops set ${guard} GET_USAGE_STATS ignore`); await until('told', 6, () => sees()?.sees === false);
   sh(`appops set ${guard} GET_USAGE_STATS allow`); await until('told', 6, () => sees()?.sees === true);
 });
-socket?.close();
+(socket as WebSocket | null)?.close();
 console.log(failed ? failed + ' failed' : 'All passed');
 process.exit(failed ? 1 : 0);

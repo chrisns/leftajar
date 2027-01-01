@@ -1,6 +1,7 @@
 import { usualHelpLine } from '@leftajar/contract';
 import { managedSettings } from './address.ts';
 import { button, el, helpLine, notice, root } from './dom.ts';
+import type { FromOurs, Reply } from './enforce/messages.ts';
 import type { JoinMessage, JoinReply } from './messages.ts';
 import { readSaved } from './state.ts';
 
@@ -15,7 +16,7 @@ async function show(): Promise<void> {
   const saved = await readSaved();
   if (saved.joined && !saved.refused) {
     main.replaceChildren(el('h1', 'Set up Leftajar'), el('p', `This laptop has joined. It belongs to ${saved.joined.childName}.`),
-      el('p', 'Now look together. Open a page you both like and stay for two minutes. Then press the Leftajar sign.'), button('See the pictures', () => { location.href = 'day.html'; }, 'main'));
+      el('p', 'Now look together. Open a page you both like and stay for two minutes. Then press the Leftajar sign.'), button('See the pictures', () => { location.href = 'day.html'; }, 'main'), guardForm());
   } else {
     const forgotten = saved.joined ? [
       el('p', 'Home has forgotten this laptop. It is not your fault. It still takes pictures. Please get a grown-up.', 'card'),
@@ -33,6 +34,31 @@ async function show(): Promise<void> {
     notes.append(el('summary', 'Notes for a grown-up'), ...saved.problems.toReversed().map((p) => el('p', new Date(p.at).toLocaleString('en-GB') + ': ' + p.what, 'soft')));
     main.append(notes);
   }
+}
+
+/** For a laptop with Android apps. Shut, so that nobody without them has to read it. */
+function guardForm(): HTMLElement {
+  const made = el('form');
+  const box = el('label', 'Code from Leftajar Guard');
+  const code = el('input');
+  Object.assign(code, { required: true, autocomplete: 'off', spellcheck: false });
+  box.append(code);
+  const go = el('button', 'Join the guard');
+  const said = el('p');
+  said.setAttribute('role', 'status');
+  made.append(el('p', 'With Leftajar Guard, an Android app, the limits hold for Android apps too. Open it from the launcher, give it the two permissions it asks for, and type its code here.'), box, go, said);
+  made.addEventListener('submit', (event) => {
+    event.preventDefault();
+    go.disabled = true;
+    said.textContent = 'Joining...';
+    chrome.runtime.sendMessage<FromOurs, Reply>({ kind: 'leftajar-ours', url: null, do: { what: 'guard', code: code.value } }).then((reply) => {
+      said.textContent = reply.ok ? 'Joined. Limits now hold for Android apps too. Choose what each app is on the parent page.' : reply.message;
+      if (reply.ok) code.value = '';
+    }).catch((error: unknown) => { said.textContent = String(error); }).finally(() => { go.disabled = false; });
+  });
+  const all = el('details');
+  all.append(el('summary', 'Android apps'), made);
+  return all;
 }
 
 function form(managed: { serverUrl?: string | undefined; laptopName?: string | undefined }): HTMLElement {

@@ -3,7 +3,7 @@
 // The set-up, the shots and the audit are browser.ts's.
 import assert from 'node:assert/strict';
 import { chromium, type Page } from 'playwright';
-import { clockAt, codesFor, stepAt, type DayNotes } from '@leftajar/contract';
+import { appSite, appUrl, clockAt, codesFor, stepAt, type DayNotes } from '@leftajar/contract';
 import { funLeft, now, pretendHousehold, today, type Pretend } from './control-household.ts';
 import { minutes } from './household.ts';
 import { withLaptop } from './control-laptop.ts';
@@ -795,6 +795,52 @@ for (const [name, setUp] of [['in the dark', { dark: true }], ['on a small phone
     await audit(page);
     for (const open of opens) { await open.click(); await audit(page); await sheet(page).getByRole('button', { name: 'Close' }).click(); }
   }
+});
+const chess = 'com.example.chess';
+const withApps = (h: Pretend): void => {
+  const apps = [{ app: chess, name: 'Chess' }, { app: 'com.example.sums', name: 'Sums' }, { app: 'com.android.settings', name: 'Settings' }];
+  h.apps['juniper-laptop'] = { guard: 'on', version: '1', apps, used: [{ day: today, app: chess, seconds: 1500 }], at: now };
+  h.apps['rowan-laptop'] = { guard: 'away', version: '1', apps, used: [], at: now };
+};
+await check('Android apps: one is made fun with minutes of its own, for one child, and the limits stay the same for everyone', { tab: 'Limits', before: withApps }, async (page, home) => {
+  await page.getByText(/the app guard was not running/).first().waitFor();
+  await button(page, 'See and change the apps').click();
+  await sheet(page).getByText('Juniper 25 min today').waitFor();
+  await shot(page, 'apps');
+  await audit(page);
+  await button(page, 'Change Chess').click();
+  await sheet(page).getByRole('button', { name: 'Fun', exact: true }).click();
+  await sheet(page).getByRole('button', { name: 'Yes', exact: true }).click();
+  await button(page, 'More: At most, each day').click();
+  await sheet(page).getByRole('button', { name: 'Rowan', exact: true }).click();
+  await shot(page, 'apps-one');
+  await audit(page);
+  await sheet(page).getByRole('button', { name: 'Save, from today' }).click();
+  await sheet(page).getByText('Juniper: Fun, 35 min a day at most. Rowan: On no list').waitFor();
+  assert.deepEqual(home.kids['juniper']!.rules[0]!.apps, [{ app: chess, name: 'Chess', kind: 'just-play', minutes: 35 }]);
+  assert.equal(home.kids['rowan']!.rules[0]!.apps, undefined);
+  await button(page, 'Change Chess').click();
+  await sheet(page).getByRole('button', { name: 'On no list' }).click();
+  await sheet(page).getByRole('button', { name: 'Save, from today' }).click();
+  await sheet(page).getByText('Android apps', { exact: true }).waitFor();
+  assert.ok(home.kids['juniper']!.rules.every((r) => !('apps' in r)), 'nothing left for an old laptop to refuse');
+  await button(page, 'Change Settings').click();
+  await sheet(page).getByRole('button', { name: 'Fun', exact: true }).click();
+  await sheet(page).getByText(/From here a child could stop the guard/).waitFor();
+});
+await check('no word of Android apps where no laptop has any', { tab: 'Limits' }, async (page) => { assert.equal(await page.getByText('Android').count(), 0); });
+await check('a child asks for an app, and it is opened by its name', { before: (h) => { withApps(h); h.kids['rowan']!.asks.push({ ask: { id: 'ask-app', at: now, kind: 'site', title: 'Chess', url: appUrl(chess), words: null }, deviceId: 'rowan-laptop', answer: null }); } }, async (page, home) => {
+  const asked = page.getByRole('region', { name: 'Asked for' });
+  await asked.getByText('Chess', { exact: true }).waitFor();
+  await asked.getByRole('button', { name: 'Look and answer' }).last().click();
+  assert.equal(await sheet(page).getByText(/invalid|Look at the page|either/).count(), 0);
+  await sheet(page).getByRole('button', { name: 'Fun', exact: true }).click();
+  await sheet(page).getByText(/Chess opens for Rowan until the end of today/).waitFor();
+  await shot(page, 'ask-app');
+  await audit(page);
+  await button(page, 'Yes, open it').click();
+  await changed(page).getByText(/Chess uses fun time until/).waitFor();
+  assert.deepEqual(said(home, 'answerAsk')[0]!['open'], { site: appSite(chess), as: 'just-play', until: (said(home, 'answerAsk')[0]!['open'] as { until: string }).until });
 });
 await check('the child asks, half typed words are kept, and the answer is by name', { child: true, size: desktop }, async (page, home) => {
   await button(page, 'Ask for more time').click();

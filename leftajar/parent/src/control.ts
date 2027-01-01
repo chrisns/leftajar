@@ -13,6 +13,8 @@ import { everyone, limitsSheet, type KeptEdits } from './sheets/limits.ts';
 import { searchSheet } from './sheets/search.ts';
 import { openSiteSheet, sayNoSheet } from './sheets/open-site.ts';
 import { sessionSheet } from './sheets/session.ts';
+import { appsSheet, guardTrouble } from './sheets/apps.ts';
+import { knowApps } from './say.ts';
 import { sitesSheet } from './sheets/sites.ts';
 import { stopSheet } from './sheets/stop.ts';
 import { drawCallRules } from './calls.ts';
@@ -62,6 +64,7 @@ export function createControl(options: ControlOptions) {
       const control = reply.children.find((c) => c.childId === childId);
       return control ? [{ childId, name, laptops, control }] : [];
     });
+    for (const { control } of children) { for (const r of control.rules) knowApps(r.apps); for (const l of control.laptops) knowApps(l.apps?.apps); }
     maySearch = reply.maySearch ?? false;
     state = 'on';
   }
@@ -261,7 +264,8 @@ export function createControl(options: ControlOptions) {
         ${control.laptops.flatMap((l) => (l.codes && l.canObey && control.rules.length > 0 ? [html`<div data-key="codes-${l.deviceId}"><p>Codes for a plane on ${nameOf({ childId, name, control, laptops }, l.deviceId)}: ${codesWords(l.codes)}</p>
           ${(l.codes.setting || l.codes.canUse !== false) && html`<button class="quiet" data-do="codes" data-owner="${childId}" data-laptop="${l.deviceId}">${l.codes.setting ? 'See or change the codes' : 'Set up codes'}</button>`}</div>`] : []))}
         ${options.overview().children.flatMap((c) => (c.childId === childId ? [drawCallRules(c) || html``] : []))}</div>`)}
-      <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div></section>`}`,
+      <div data-key="sites"><h3>Homework and other sites</h3><p>Homework sites never use fun time.</p><button class="quiet" data-do="sites">See and change the list</button></div>
+      ${children.some((c) => newestRules(c.control)?.apps || c.control.laptops.some((l) => l.apps)) && html`<div data-key="apps"><h3>Android apps</h3><p>They use the same fun time as Chrome, and shut at the same times.</p>${children.flatMap(guardTrouble)}<button class="quiet" data-do="apps">See and change the apps</button></div>`}</section>`}`,
     /** true if the tap was one of ours. */
     press(pressed: HTMLElement): boolean {
       const { owner = '', ask: askId = '', order = '', laptop = '', from = '', to = '' } = pressed.dataset;
@@ -309,6 +313,7 @@ export function createControl(options: ControlOptions) {
         case 'limits': sheets.open(limitsSheet(host, children.length > 1 && children.every((c) => newestRules(c.control) === null) ? everyone : owner, edits)); return true;
         case 'codes': sheets.open(codesSheet(host, owner, laptop)); return true;
         case 'sites': sheets.open(sitesSheet(host)); return true;
+        case 'apps': sheets.open(appsSheet(host)); return true;
         case 'search': sheets.open(searchSheet(host, owner)); return true;
         case 'look-rest': restOf.add(owner); options.changed(); return true;
         case 'what': sheets.open(sessionSheet(host, { childId: owner, deviceId: laptop, from: Date.parse(from), to: Date.parse(to),

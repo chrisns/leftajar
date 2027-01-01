@@ -3,7 +3,7 @@ import { drawRules, funWords } from './cards.ts';
 import type { Strip } from './day.ts';
 import { funNow, type Held } from './fun.ts';
 import { html, type Html } from './html.ts';
-import { askWhat, buttonWords, homeworkWords, orderWords, siteWords } from './say.ts';
+import { askWhat, buttonWords, homeworkWords, knowApps, orderWords, siteWords } from './say.ts';
 import { createSender, newId } from './sender.ts';
 import { chips, createSheets, field, type Sheet } from './sheet.ts';
 import { createPicker } from './sheets/pick-site.ts';
@@ -50,6 +50,7 @@ export function createChildNow({ root, controls, call, day, date, changed }: Opt
   async function refresh(): Promise<void> {
     const mine = ++turn;
     try { now = await controls.now(); got = performance.now(); broken = false; } catch (error) { console.warn(error); broken = true; }
+    for (const r of now?.rules ?? []) knowApps(r.apps);
     changed();
     sheets.draw();
     // Older servers have no notes, and out of the house there is no server. The pictures are shown all the same.

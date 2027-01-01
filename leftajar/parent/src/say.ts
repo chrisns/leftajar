@@ -1,5 +1,5 @@
 import {
-  addDays, clockAt, givenBy, neverShut, planFor, playDay, type Arrival, type AskAnswerInput, type Counted, type Order, type RulesDraft, type Site, type SiteKind,
+  addDays, appIn, appNamed, type AppKind, type AppRule, clockAt, givenBy, neverShut, planFor, playDay, type Arrival, type AskAnswerInput, type Counted, type Order, type RulesDraft, type Site, type SiteKind,
 } from '@leftajar/contract';
 import { longDate } from './times.ts';
 
@@ -28,7 +28,17 @@ export const kindWords: Record<SiteKind, KindWords> = {
 /** The order they are offered in. */
 export const kinds: readonly SiteKind[] = ['school', 'either', 'play', 'just-play', 'neutral', 'ask', 'closed'];
 export type OpenAs = NonNullable<AskAnswerInput['open']>['as'];
-export const siteWords = (site: Site): string => site.domain + (site.path ?? '');
+const appNames = new Map<string, Pick<AppRule, 'app' | 'name'>>();
+/** An app is kept as an address that means nothing to anybody. Whoever reads the rules, or hears from a laptop, says here what each is called. */
+export const knowApps = (apps: readonly Pick<AppRule, 'app' | 'name'>[] = []): void => { for (const a of apps) appNames.set(a.app, a); };
+export const appWords = (app: string): string => appNamed([...appNames.values()], app);
+export const siteWords = (site: Site): string => { const app = appIn(site.domain); return app ? appWords(app) : site.domain + (site.path ?? ''); };
+export const appKindWords: Record<AppKind, KindWords> = {
+  school: { short: 'Homework', long: 'Never uses fun time, and fun shutting does not shut it.' },
+  'just-play': { short: 'Fun', long: 'Uses the same fun time as games and videos in Chrome.' },
+  ask: { short: 'Ask first', long: 'Shut until one of you says yes.' },
+  closed: { short: 'Shut', long: 'Shut, however much time is left.' },
+};
 /** Built in, so nobody has to type them and nobody can shut them. */
 export const alwaysHomework: readonly string[] = neverShut.filter((s) => s.kind === 'school').map(siteWords);
 

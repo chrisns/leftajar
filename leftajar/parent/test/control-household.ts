@@ -3,7 +3,7 @@ import {
   added, addDays, ApiError, arrival, builtInSites, canObey, closest, createFetchHandler, dayTurnsAt, dayUsed, firstToObey, playDay, pot, RulesDraft, Rules,
   whatIsWrongWith, whatIsWrongWithCorrection,
   type AddedHandlers, type Answer, type Ask, type AskAnswer, type Caller, type ChildControl, type Claim, type CodeView, type Correction, type Counted, type DayNotes, type DayView,
-  type Handlers, type Order, type Used,
+  type Handlers, type LaptopAppsSeen, type Order, type Used,
 } from '@leftajar/contract';
 import { exampleRules } from '@leftajar/contract/example';
 import { gap, laptopToken, minutes, now, pretendHousehold as older, today, type Pretend as Older } from './household.ts';
@@ -20,6 +20,7 @@ type Child = {
 export type Pretend = Older & {
   kids: Record<string, Child>;
   /** Do the laptops answer? */ hears: boolean; /** What they have done stays done. */ done: Set<string>;
+  /** What each laptop says of its Android apps. */ apps: Record<string, LaptopAppsSeen>;
   maySearch: boolean; codes: Record<string, CodeView>;
   /** Does it, and then the reply is lost, once for each name here. */ loses: string[];
   /** Each of 0.2's calls and what it said. */ said: { name: string; input: never }[];
@@ -65,7 +66,7 @@ export function pretendHousehold(): Pretend {
     return {
       childId, day, rules: child.rules, used: usedBy(childId), asks: child.asks, unseenFlags: [],
       orders: child.orders.map((order) => ({ order, laptops: laptops.map((l) => ({ deviceId: l.deviceId, arrival: arrival(l.version, canObey(l.version) && (home.done.has(order.id) || (home.hears && home.done.add(order.id))) ? { id: order.id, at: now, result: 'done' as const } : null, order.what.kind !== 'give' && order.what.kind !== 'correct' && Date.parse(order.what.to) <= Date.parse(now)) })) })),
-      laptops: laptops.map((l) => ({ deviceId: l.deviceId, canObey: canObey(l.version), rulesVersion: canObey(l.version) ? child.rules.at(-1)?.version ?? 0 : 0, rulesRefused: null, lastCheckIn: canObey(l.version) ? l.lastHeardAt : null, codes: home.codes[l.deviceId] ?? { setting: null, onLaptop: true, used: [] } })),
+      laptops: laptops.map((l) => ({ deviceId: l.deviceId, canObey: canObey(l.version), rulesVersion: canObey(l.version) ? child.rules.at(-1)?.version ?? 0 : 0, rulesRefused: null, lastCheckIn: canObey(l.version) ? l.lastHeardAt : null, codes: home.codes[l.deviceId] ?? { setting: null, onLaptop: true, used: [] }, ...(home.apps[l.deviceId] && { apps: home.apps[l.deviceId]! }) })),
     };
   };
   const notes = (childId: string, wanted: string | null): DayNotes => {
@@ -155,7 +156,7 @@ export function pretendHousehold(): Pretend {
   });
   const olderFetch = base.fetch;
   const home: Pretend = Object.assign(base, {
-    kids, hears: true, done: new Set<string>(), maySearch: false, codes: {} as Record<string, CodeView>, loses: [] as string[], said: [] as Pretend['said'], counted, control,
+    kids, hears: true, done: new Set<string>(), maySearch: false, apps: {}, codes: {} as Record<string, CodeView>, loses: [] as string[], said: [] as Pretend['said'], counted, control,
     childNow: (): ChildNow => ({ codes: Boolean(home.codes['juniper-laptop']?.setting), at: now, day, rules: kids['juniper']!.rules, orders: kids['juniper']!.orders, used: usedBy('juniper'), asks: kids['juniper']!.asks.map(({ ask, answer }) => ({ ask, answer, sent: true })) }),
     fetch: async (request: Request): Promise<Response> => {
       const name = new URL(request.url).pathname.replace('/api/', '');

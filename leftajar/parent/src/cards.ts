@@ -1,4 +1,4 @@
-import { clockAt, costOf, playDay, readable, rulesFor, withCodesCut, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
+import { appIn, clockAt, costOf, playDay, readable, rulesFor, withCodesCut, type Ask, type AskAnswer, type ChildControl, type Rules } from '@leftajar/contract';
 import { funNow, heldBy, ofKind, type Fun, type Held } from './fun.ts';
 import { html, type Html } from './html.ts';
 import { waitingRules, type ShownChild } from './host.ts';
@@ -113,7 +113,7 @@ export function drawAsks(children: readonly ShownChild[], at: string, timeZone: 
       ${sender?.why && html`<p class="alarm" role="alert">${sender.why} ${sender.state === 'lost' && html`<button data-do="ask-again" data-ask="${ask.id}">Try again</button>`}</p>`}</div>`;
   })}</section>`;
 }
-const askedFor = (ask: Ask): string => (ask.kind === 'time' ? askWhat(ask.minutes) : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null }));
+const askedFor = (ask: Ask): string => (ask.kind === 'time' ? askWhat(ask.minutes) : appIn(new URL(ask.url).hostname) && ask.title ? ask.title : siteWords({ domain: new URL(ask.url).hostname.replace(/^www\./, ''), path: null }));
 /** Today's answers, whoever gave them. A no is shown nowhere else on a parent's page. */
 export function drawAnswered(children: readonly ShownChild[], timeZone: string): Html | false {
   const rows = children.flatMap((child) => child.control.asks.flatMap(({ ask, answer }) => (answer ? [{ child, ask, answer }] : [])))

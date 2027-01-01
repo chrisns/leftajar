@@ -1,4 +1,4 @@
-import { addDays, RulesDraft, rulesFor, type Call, type ChildControl, type SiteKind } from '@leftajar/contract';
+import { addDays, appIn, AppRule, RulesDraft, rulesFor, type Call, type ChildControl, type SiteKind } from '@leftajar/contract';
 import { newestRules, waitingRules } from './host.ts';
 import type { Step } from './sender.ts';
 
@@ -12,8 +12,8 @@ export const edited = (rules: RulesDraft, edits: Iterable<Edit>): RulesDraft => 
 
 // ---------- One set of limits for everyone ----------
 
-/** A child's own: the school calendar, which Home Assistant sends for each, and the sites, which have a list that says whose each line is. */
-const own = ['timeZone', 'sites', 'calendar'] as const satisfies (keyof RulesDraft)[];
+/** A child's own: the school calendar, which Home Assistant sends for each, and the sites and apps, which have lists that say whose each line is. */
+const own = ['timeZone', 'sites', 'apps', 'calendar'] as const satisfies (keyof RulesDraft)[];
 const isOwn = (key: string): boolean => (own as readonly string[]).includes(key);
 /** What the limits sheet changes, and so what can be the same for every child. */
 export type Limits = Omit<RulesDraft, (typeof own)[number]>;
@@ -57,6 +57,17 @@ export function siteSaves(call: Call, control: ChildControl, edits: readonly Edi
 export const setSite = (site: { domain: string; path: string | null }, kind: SiteKind | null): Edit => (draft) => {
   draft.sites = draft.sites.filter((s) => s.domain !== site.domain || s.path !== site.path);
   if (kind) draft.sites.push({ domain: site.domain, path: site.path, kind });
+};
+/** null: on no list. With no app left nothing is said of apps at all, so a laptop too old to know them takes the rules again. */
+export const setApp = (app: string, rule: Omit<AppRule, 'app'> | null): Edit => (draft) => {
+  const apps = [...(draft.apps ?? []).filter((a) => a.app !== app), ...(rule ? [{ app, ...rule }] : [])];
+  if (apps.length > 0) draft.apps = apps; else delete draft.apps;
+};
+/** A site or an app, whichever was asked for. An app's own minutes stay. */
+export const setAsked = (site: { domain: string; path: string | null }, kind: SiteKind, name: string): Edit => (draft) => {
+  const app = appIn(site.domain);
+  const had = draft.apps?.find((a) => a.app === app);
+  if (app === null) setSite(site, kind)(draft); else setApp(app, AppRule.omit({ app: true }).parse({ name: had?.name ?? (name || app), kind, minutes: had?.minutes ?? null }))(draft);
 };
 
 /**

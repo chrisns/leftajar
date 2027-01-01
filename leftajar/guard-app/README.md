@@ -1,0 +1,64 @@
+# Leftajar Guard
+
+An Android app for a Chromebook. It makes the limits hold for Android apps too. It works with the extension and never by itself: the extension has the rules, the hours and the one count of minutes, and this app sees which apps are open and covers the ones that have no time.
+
+It is not finished until it has passed on a real Chromebook. So far it has passed on a pretend Android tablet.
+
+## What a family gets
+
+- One pot of fun for Chrome and Android. A second in both at once is counted once.
+- Bedtime, "Stop fun", giving minutes, asking, and one-time codes work for apps as they do for sites.
+- For each app a parent can say Homework, Fun, Ask first or Shut, and may give it minutes of its own. An app on no list is like a site on no list.
+- Android's Settings, the Play Store and the app installers are "Ask first" until a parent says otherwise, because from there a child could stop the guard.
+- No pictures, and nothing of what is in an app. It says the app's name and how long it was open.
+
+## What happens when something stops
+
+| What | Then |
+|---|---|
+| Chrome or the extension | Fun is covered when its time ends, and after 90 seconds at the latest. Homework goes on until the laptop's own closing time |
+| The guard app | Nothing can cover an Android app. After three minutes of use fun in Chrome shuts, the child is told how to start the guard, and the parents' page says so. Android starts it again by itself after most crashes |
+| A permission of the guard's | The same as the guard app |
+| After a restart, before Chrome speaks | Homework opens, everything else is covered |
+
+Android hides every cover over its own Settings, and over any app that asks for that. Our page comes in front of those instead, each time they come back.
+
+## Build and test
+
+```sh
+./build.sh                              # checks the plain Java parts, then builds out/guard.apk. Needs the Android SDK and Java 17, no Gradle
+check/target/build.sh                   # two pretend apps for the next two
+ANDROID_SERIAL=emulator-5554 node check/device.ts   # the app on a pretend device, a minute and a half
+ANDROID_SERIAL=emulator-5554 node check/whole.ts    # with the real extension in Chromium and the real server, three minutes
+```
+
+Without `KEY` and `KEY_PASS_FILE` it is signed with a throwaway key. Android takes an update only from the key it was first installed with.
+
+| File | What it does |
+|---|---|
+| `Guard.java` | The service: looks three times a second, covers, quietens, says and asks |
+| `Watcher.java` | Which apps are open, from Android's log of app use |
+| `Allowed.java` | What the extension said of each app, and what it means now |
+| `Line.java`, `Secret.java` | The line to the extension |
+| `Main.java`, `PutAway.java`, `Look.java` | What people see |
+
+## The line
+
+The guard listens on port 8767. A Chromebook has Android at `100.115.92.2`. The managed setting `guardAddress` changes where the extension looks. It is a WebSocket, and only an extension may open it. Which one is not asked.
+
+The code on the guard's screen is the one secret: 16 letters and numbers. A grown-up types it on the extension's set-up page, once.
+
+1. The guard says `{"guard":"<32 hex>"}`. The extension says `{"extension":"<32 hex>"}`.
+2. The key for this line is the hex of HMAC-SHA256, with the code as its key, of `leftajar-guard-1 <guard's> <extension's>`.
+3. Every message after that is 64 hex characters and then JSON. They are HMAC-SHA256, with the text of the line's key as its key, of `guard <n> <json>` or `extension <n> <json>`. `n` counts from 0 each way, so no message works twice.
+4. The guard says `hello` first. It says nothing of the apps until the extension has shown that it knows the code too.
+
+| From | Message |
+|---|---|
+| guard | `{kind:"state", version, sees, covers, open:[app], sounding:app or null, apps?:[{app,name}]}` at each change, and every 20 seconds |
+| guard | `{kind:"ask", for:"time" or "site", app}` |
+| extension | `{kind:"allow", apps:{app:{ms, stay?, cover?}}, covers:[{title,body,opens?,ask}], say:[{id,text}], help}`, the whole of it each time |
+
+`ms` is how long the app may stay open with no more word. `stay` is the same for homework, with the extension gone. An app that is not in the list is shut.
+
+The messages are signed and not hidden. They hold the names of apps, and go no further than the laptop.

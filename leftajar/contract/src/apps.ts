@@ -52,3 +52,4 @@ export const LaptopApps = z.object({
 });
 export type LaptopApps = z.infer<typeof LaptopApps>;
 export const LaptopAppsSeen = LaptopApps.extend({ at: Instant });
+export type LaptopAppsSeen = z.infer<typeof LaptopAppsSeen>;

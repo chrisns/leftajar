@@ -1,5 +1,5 @@
 import {
-  addDays, ApiError, builtInSites, closest, firstToKnowUnlisted, isNewer, newLimits, notKnown, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
+  addDays, ApiError, appIn, AppRule, builtInSites, closest, firstToKnowUnlisted, isNewer, newLimits, notKnown, playDay, RulesDraft, whatIsWrongWith, type Input, type Rules, type SiteRule,
 } from '@leftajar/contract';
 import { close, dayNow, isSame, open, parent, type ControlCore } from './shared.ts';
 import { all, get, run, transaction } from '../db.ts';
@@ -94,18 +94,27 @@ export function saveRules(core: ControlCore, by: string, { childId, basedOn, fro
 }
 
 /** Call inside a transaction. "Always", said to a child who asked for a site: in the rules for today, and in tomorrow's if they wait. */
-export function addSite(core: ControlCore, by: string, childId: string, site: SiteRule, askedFor: string): void {
+export function addSite(core: ControlCore, by: string, childId: string, site: SiteRule, askedFor: string, name: string | null = null): void {
+  const app = appIn(site.domain);
   const newest = newestRow(core, childId);
   if (!newest) throw noRules();
   const today = rowOn(core, childId, dayNow(core));
   for (const row of today && today.version !== newest.version ? [today, newest] : [newest]) {
     const before = draftOf(core, row);
-    const draft = { ...before, sites: [...before.sites.filter((s) => s.domain !== site.domain || s.path !== site.path), site] };
+    const draft = app === null ? { ...before, sites: [...before.sites.filter((s) => s.domain !== site.domain || s.path !== site.path), site] } : withApp(before, app, site.kind, name);
     mustBeRight(core, draft);
-    if (closest([...builtInSites, ...draft.sites], askedFor) !== site) throw new ApiError('bad-request', 'Another rule would still shut the page they asked for');
+    if (app === null && closest([...builtInSites, ...draft.sites], askedFor) !== site) throw new ApiError('bad-request', 'Another rule would still shut the page they asked for');
     // From today and not from when they first began: days that are over keep the rules they had.
     add(core, by, childId, newest.version, row.starts_on > dayNow(core) ? row.starts_on : dayNow(core), draft, before);
   }
+}
+
+/** An app has a list of its own, where it may have minutes too. */
+function withApp(before: RulesDraft, app: string, kind: SiteRule['kind'], name: string | null): RulesDraft {
+  const had = before.apps?.find((a) => a.app === app);
+  const rule = AppRule.safeParse({ app, name: had?.name ?? (name || app), kind, minutes: had?.minutes ?? null });
+  if (!rule.success) throw new ApiError('bad-request', 'An app is for school, or fun, or shut');
+  return { ...before, apps: [...(before.apps ?? []).filter((a) => a.app !== app), rule.data] };
 }
 
 /** May this site be opened for a while? The same check as for rules, so that no order can charge for homework or name a help site. */
@@ -139,10 +148,10 @@ function add(core: ControlCore, by: string, childId: string, basedOn: number, st
   return { ...draft, childId, version, startsOn, savedBy: by, savedAt: iso(core.now()) };
 }
 
-/** For the record, so it names no site and no day off. The rules themselves are kept beside it, sealed. */
+/** For the record, so it names no site, no app and no day off. The rules themselves are kept beside it, sealed. */
 export function whatChanged(before: RulesDraft, after: RulesDraft): string {
-  const { sites: sitesBefore, calendar: calendarBefore, ...restBefore } = before;
-  const { sites, calendar, ...rest } = after;
+  const { sites: sitesBefore, calendar: calendarBefore, apps: appsBefore = [], ...restBefore } = before;
+  const { sites, calendar, apps = [], ...rest } = after;
   const [old, now] = [new Map(leaves(restBefore)), new Map(leaves(rest))];
   const changed = [...now].filter(([key, value]) => old.get(key) !== value).map(([key, value]) => `${key} ${old.get(key) ?? 'none'} > ${value}`);
   const kinds = (list: readonly SiteRule[]) => new Map(list.map((s) => [s.domain + (s.path ?? ''), s.kind]));
@@ -153,6 +162,7 @@ export function whatChanged(before: RulesDraft, after: RulesDraft): string {
     ...count('added', [...has.keys()].filter((k) => !had.has(k)).length),
     ...count('removed', [...had.keys()].filter((k) => !has.has(k)).length),
     ...count('changed', [...has].filter(([k, kind]) => had.has(k) && had.get(k) !== kind).length),
+    ...(isSame(appsBefore, apps) ? [] : ['the Android apps']),
     ...(isSame(calendarBefore, calendar) ? [] : ['the calendar']),
   ].join(', ') || 'nothing changed';
 }

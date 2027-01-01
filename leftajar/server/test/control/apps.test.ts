@@ -33,3 +33,21 @@ test('a child can ask for an app, and a yes opens that one', async () => {
   await alex.call('answerAsk', { askId: 'ask-app', says: 'yes', note: null, minutes: null, open: { site: appSite(chess), as: 'just-play', until: '2026-12-08T18:00:00Z' } });
   expect((await blue.call('checkIn', checking())).orders.map((o) => o.what)).toContainEqual(expect.objectContaining({ kind: 'open-site', site: appSite(chess), as: 'just-play' }));
 });
+test('a yes for always puts the app on the list of apps, keeps its minutes, and the record names no app', async () => {
+  const { alex, blue, control, dataDir } = await ready();
+  const ask = (id: string) => blue.call('ask', { kind: 'site', id, at: '2026-12-08T17:00:00Z', words: null, url: appUrl(chess), title: 'Zebra Chess' });
+  const always = (askId: string, as: 'just-play' | 'school' | 'either') => alex.call('answerAsk', { askId, says: 'yes', note: null, minutes: null, open: { site: appSite(chess), as, until: null } });
+  await ask('ask-1');
+  await expect(always('ask-1', 'either')).rejects.toEqual(failsAs('bad-request'));
+  await always('ask-1', 'just-play');
+  const first = (await control()).rules.at(-1)!;
+  expect(first.apps).toEqual([{ app: chess, name: 'Zebra Chess', kind: 'just-play', minutes: null }]);
+  const { childId: _c, version, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = first;
+  await alex.call('saveRules', { childId: 'juniper', basedOn: version, from: 'today', draft: { ...draft, apps: [{ ...first.apps![0]!, minutes: 30 }] } });
+  await ask('ask-2');
+  await always('ask-2', 'school');
+  const last = (await control()).rules.at(-1)!;
+  expect([last.apps, last.sites]).toEqual([[{ app: chess, name: 'Zebra Chess', kind: 'school', minutes: 30 }], first.sites]);
+  expect(everything(dataDir).includes('Zebra')).toBe(false);
+  expect(everything(dataDir).includes(chess)).toBe(false);
+});

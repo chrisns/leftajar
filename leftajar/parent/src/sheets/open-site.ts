@@ -1,9 +1,9 @@
-import { clockAt, covers, reportableUrl, rulesFor, type Ask, type Site, closest, builtInSites } from '@leftajar/contract';
+import { appIn, clockAt, covers, reportableUrl, rulesFor, type Ask, type Site, closest, builtInSites } from '@leftajar/contract';
 import { endOfDay } from '../fun.ts';
 import { html } from '../html.ts';
 import { newestRules, senderFor, type Host } from '../host.ts';
 import { problemWith } from '../judge.ts';
-import { edited, setSite, siteSaves } from '../saving.ts';
+import { edited, setAsked, setSite, siteSaves } from '../saving.ts';
 import { kindWords, siteWords, type OpenAs } from '../say.ts';
 import { newId, type Step } from '../sender.ts';
 import { chips, well, type Sheet } from '../sheet.ts';
@@ -17,6 +17,8 @@ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { k
   const sender = senderFor(host, (e) => (e.code !== 'conflict' ? null : ask ? `${e.message}. Nothing was changed.` : 'The rules were changed a moment ago. Look again, then press once more.'));
   // One page asked for is not a wish for the whole site, so start with the narrowest.
   const picker = createPicker(ask?.url ?? '', true);
+  const app = ask && appIn(new URL(ask.url).hostname);
+  const called = (site: Site): string => (app && ask.title ? ask.title : siteWords(site));
   let as: OpenAs | null = null;
   let chosen: 'hour' | 'today' | 'always' | null = null;
   /** Until a parent taps one. Homework starts on an hour, so a game a teacher set is not free all day. Where every new site needs a yes, an hour would shut homework, so there it starts on the day. */
@@ -29,22 +31,22 @@ export function openSiteSheet(host: Host, childId: string, ask: Extract<Ask, { k
   const problem = (site: Site): string | null => {
     const newest = newestRules(host.child(childId).control);
     if (!newest) return `${host.child(childId).name} has no limits yet, so every site is open already.`;
-    return as ? problemWith(edited(newest, [setSite(site, as)])) : null;
+    return as ? problemWith(edited(newest, [setAsked(site, as, ask?.title ?? '')])) : null;
   };
   return {
-    title: () => (ask ? `${host.child(childId).name} asks for a site` : `Open a site for ${host.child(childId).name}`),
+    title: () => (ask ? `${host.child(childId).name} asks for ${app ? 'an app' : 'a site'}` : `Open a site for ${host.child(childId).name}`),
     body: () => {
       const { name, control } = host.child(childId);
       const site = picker.chosen();
       const rules = rulesFor(control.rules, control.day);
-      const now = site && rules && closest([...builtInSites, ...rules.sites], 'https://' + siteWords(site));
+      const now = site && !app && rules && closest([...builtInSites, ...rules.sites], 'https://' + siteWords(site));
       const wrong = site && problem(site);
-      return html`${ask && html`<div class="asked"><p><b>${ask.title || siteWords(site ?? { domain: ask.url, path: null })}</b></p><p class="address">${ask.url}</p>${ask.words && html`<p>“${ask.words}”</p>`}
-          <a class="button" href="${reportableUrl(ask.url)}" target="_blank" rel="noopener noreferrer">Look at the page</a></div>`}
-        ${picker.draw(ask !== null)}
-        ${chips('as', 'What is it?', asChoices, as)}
+      return html`${ask && html`<div class="asked"><p><b>${ask.title || siteWords(site ?? { domain: ask.url, path: null })}</b></p>${!app && html`<p class="address">${ask.url}</p>`}${ask.words && html`<p>“${ask.words}”</p>`}
+          ${!app && html`<a class="button" href="${reportableUrl(ask.url)}" target="_blank" rel="noopener noreferrer">Look at the page</a>`}</div>`}
+        ${!app && picker.draw(ask !== null)}
+        ${chips('as', 'What is it?', app ? asChoices.filter((c) => c.value !== 'either') : asChoices, as)}
         ${chips('length', 'For how long?', [{ value: 'hour', words: '1 hour' }, { value: 'today', words: 'Today' }, { value: 'always', words: 'Always' }], lengthNow())}
-        ${wrong ? html`<p class="heads-up">${wrong}</p>` : site && as && well(`${siteWords(site)} opens for ${name} ${lengthNow() === 'always' ? 'from now on' : lengthNow() === 'hour' ? 'until ' + clockAt(until(), host.timeZone()) : 'until the end of today'}.`, kindWords[as].long,
+        ${wrong ? html`<p class="heads-up">${wrong}</p>` : site && as && well(`${called(site)} opens for ${name} ${lengthNow() === 'always' ? 'from now on' : lengthNow() === 'hour' ? 'until ' + clockAt(until(), host.timeZone()) : 'until the end of today'}.`, kindWords[as].long,
           now && covers(now, 'https://' + siteWords(site)) && `It is on the list now as: ${kindWords[now.kind].short.toLowerCase()}.`)}`;
     },
     main: () => {
