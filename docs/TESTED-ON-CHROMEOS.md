@@ -360,6 +360,18 @@ The share was added by policy, and the laptop was muted.
 | The same film closed at about 20:50, and opened again | Pass | It went on from there, after a few seconds of black |
 | A 12 GB film, 4K, HEVC | **Fail** | Over 30 seconds to start, then the picture broke up into grey. One film was tried |
 
+Looked into the same evening, on the same laptop (two cores). Its video chip does H.264, VP8 and VP9 up to 4K, and no HEVC. VLC's engine in an Android app of our own got through about 14 to 17 of the 24 pictures a second of a 4K HEVC film, and the picture broke up. An HD film in HEVC, in the same app, ran at an even 24. So 4K in HEVC cannot be had on this laptop.
+
+Leftajar now says so, with the change to come after 0.2.11. On the ChromeOS test machine (Chrome 160, three cores, no HEVC), with the extension loaded by hand and a made-up user:
+
+| Check | Result | Seen |
+|---|---|---|
+| A test picture in 4K, HEVC | Pass | After 2 seconds: "This film is in 4K, and this laptop cannot keep up with it. Pick an HD film." VLC's page was gone |
+| The first 60 MB of a real 4K film, HEVC | Pass | The same |
+| An `.avi` | Pass | It went to VLC as before, with no message |
+
+The real laptop was asked only what the message goes by: it has two cores, and Chrome there says it cannot play HEVC.
+
 ## Not run
 
-- Any other film in 4K on a real Chromebook.
+- The message that a 4K film is too much for the laptop, on a real Chromebook.

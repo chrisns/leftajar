@@ -192,6 +192,30 @@ try {
       await play();
       await shot(page, 'film-menus');
     });
+    if (vlc) await check('one in 4K that this laptop is too slow for says so at once, and a faster laptop tries it', async () => {
+      const laptop = (cores: number): Promise<void> => page.evaluate((n) => {
+        Object.defineProperty(navigator, 'hardwareConcurrency', { value: n, configurable: true });
+        // Whatever this computer's own Chrome can play, the film goes to VLC, as on a Chromebook.
+        const video = (globalThis as unknown as { document: { querySelector: (what: string) => { canPlayType: () => string } } }).document.querySelector('video');
+        video.canPlayType = () => '';
+        Object.defineProperty(video, 'videoWidth', { value: 0, configurable: true });
+      }, cores);
+      const big = path(import.meta.dirname, '../test/film-4k.mkv');
+      await laptop(8);
+      await pick(big);
+      await until('VLC to have it', 15, walled);
+      await start();
+      await pause(3000);
+      if ((await page.getByRole('status').innerText()).includes('4K')) throw new Error('It is refused on a laptop with eight cores');
+      await laptop(2);
+      await pick(big);
+      await until('VLC to have it', 15, walled);
+      await start().catch(() => undefined);
+      await page.getByText('This film is in 4K').waitFor({ timeout: 20_000 });
+      if (walled()) throw new Error("VLC's page is still there");
+      if (await page.getByRole('button', { name: 'Keep this film' }).isVisible()) throw new Error('It offers to keep it');
+      await shot(page, 'film-4k');
+    });
     await check('one that neither can play says so, and is not offered to keep', async () => {
       const broken = path(work, 'broken.avi');
       writeFileSync(broken, 'This is not a film. '.repeat(500));
