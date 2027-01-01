@@ -154,8 +154,8 @@ export function allowFor(judge: Judge, names: Data['guardApps'], judged: Readonl
   return { kind: 'allow', apps, covers, say, help };
 }
 
-/** For home. null on a laptop that has no guard. */
-export const appsForHome = (data: Data): LaptopApps | null => (data.guardKey === null ? null : {
+/** For home. null on a laptop that has had no guard. */
+export const appsForHome = (data: Data): LaptopApps | null => (data.guardKey === null ? data.guardOff ? { guard: 'off', version: null, apps: [], used: [] } : null : {
   guard: data.guardBlind ? 'cannot-see' : data.guardAway >= 60_000 ? 'away' : 'on', version: data.guardVersion,
   apps: data.guardApps, used: data.appUse.map(({ day: on, app, seconds }) => ({ day: on, app, seconds: Math.round(seconds) })),
 });

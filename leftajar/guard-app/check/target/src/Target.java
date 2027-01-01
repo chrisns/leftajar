@@ -18,6 +18,7 @@ public class Target extends Activity {
         t.setText("PRETEND " + getPackageName());
         t.setTextSize(40);
         setContentView(t);
+        if (getIntent().hasExtra("small")) t.post(() -> enterPictureInPictureMode(new android.app.PictureInPictureParams.Builder().build()));
         if (!getIntent().hasExtra("sound")) return;
         short[] wave = new short[44100];
         for (int i = 0; i < wave.length; i++) wave[i] = (short) (3000 * Math.sin(i * 440 * 2 * Math.PI / 44100));

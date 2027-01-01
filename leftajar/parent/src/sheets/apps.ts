@@ -36,7 +36,8 @@ export function appsSheet(host: Host): Sheet {
   };
   const edit = (id: string): void => {
     app = id;
-    who = new Set(ready().map((c) => c.childId));
+    // A laptop from before apps were known refuses limits that name them, and then keeps its old ones. So nobody is chosen who has no guard.
+    who = new Set(ready().filter((c) => c.control.laptops.some((l) => l.apps) || ruleOf(c, id)).map((c) => c.childId));
     const rule = ready().map((c) => ruleOf(c, id)).find((r) => r);
     [kind, own] = [rule?.kind ?? 'none', rule?.minutes ?? null];
   };
@@ -56,6 +57,7 @@ export function appsSheet(host: Host): Sheet {
         ${mayLimit() && html`${chips('limit', 'A limit of its own?', [{ value: 'no', words: 'No' }, { value: 'yes', words: 'Yes' }], own === null ? 'no' : 'yes')}
           ${own !== null && html`${stepper('own', 'At most, each day', minutesOf(own), own > 5, own < longest)}<p class="soft">Each child has this much of it on each laptop.${kind === 'just-play' && ' It comes out of their fun time, and is not on top.'}</p>`}`}
         <div class="ask-row" role="group" aria-label="Who for?"><h3>Who for?</h3><div class="chips">${ready().map((c) => html`<button type="button" data-tap="who" data-value="${c.childId}" aria-pressed="${String(who.has(c.childId))}">${c.name}</button>`)}</div></div>
+        ${ready().filter((c) => who.has(c.childId) && !c.control.laptops.some((l) => l.apps)).map((c) => html`<p class="heads-up">${c.name} has no app guard, so this stops nothing there.</p>`)}
         ${chips('from', 'Start', [{ value: 'today', words: 'Today' }, { value: 'tomorrow', words: 'Tomorrow' }], from)}
         <button type="button" class="quiet" data-tap="back">Back to all the apps</button>`;
     },

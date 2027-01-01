@@ -174,6 +174,24 @@ test('joined with the code on its screen, and only if the guard has the same', a
   expect(laptop.saved.guardKey).toBe(code);
   expect(laptop.guard.cover(chess)).toBeNull();
 });
+test('a parent turns the guard off for good: fun in Chrome opens again, and home is told once', async () => {
+  const sent: unknown[] = [];
+  const laptop = new Laptop({ rules: [rules()], guardKey: code, deviceId: 'laptop-1', guardAway: 10 * 60_000, guardApps: names });
+  laptop.guard.key = 'ZZZZZZZZZZZZZZZZ'; // Android is off, so nothing answers to our code
+  laptop.line = async () => ({ deviceId: 'laptop-1', call: createClient({ origin: 'https://home.example', token: 'x'.repeat(40), fetch: async (request: Request) => {
+    const name = new URL(request.url).pathname.split('/').at(-1)!;
+    if (name === 'sendApps') { sent.push(await request.json()); return Response.json({}); }
+    return Response.json(name === 'checkIn' ? { serverTime: new Date(laptop.time).toISOString(), rulesVersion: 1, orders: [], used: [], askAnswers: [] } : { used: [] });
+  } }) });
+  const game = laptop.chrome.open(cloudgame);
+  await laptop.boot();
+  await settle(laptop);
+  expect(told(game)!.cover).not.toBeNull();
+  laptop.guardAddress = 'off';
+  await pass(laptop, 2);
+  expect([laptop.saved.guardKey, laptop.saved.guardApps, told(game)!.cover]).toEqual([null, [], null]);
+  expect(sent.filter((s) => (s as { guard: string }).guard === 'off')).toEqual([{ guard: 'off', version: null, apps: [], used: [] }]);
+});
 test('with no rules nothing is covered, and with rules nobody can read only fun is not open', async () => {
   const open = await withGuard({ rules: [] });
   expect(covers(open)).toEqual({ Chess: null, Sums: null, Drawing: null, Shut: null, Settings: null });

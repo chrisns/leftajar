@@ -8,6 +8,8 @@ import { parseArgs } from 'node:util';
 import { guardLine, type Allow, type GuardLine, type GuardSaid, type GuardSees } from '../../extension/src/enforce/guard.ts';
 
 const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+/** One for each pretend device, so that two can be tried at once. */
+const port = 13000 + Number(/^emulator-(\d+)$/.exec(process.env['ANDROID_SERIAL'] ?? '')?.[1] ?? 0);
 const out = join(import.meta.dirname, '../out');
 if (!/^emulator-/.test(process.env['ANDROID_SERIAL'] ?? '')) throw new Error('ANDROID_SERIAL must name a pretend device: this installs and removes apps');
 const adb = (...words: string[]): string => execFileSync('adb', words, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -48,7 +50,7 @@ const joined = async (code: string, origin = 'chrome-extension://aaaaaaaaaaaaaaa
   // Node's own WebSocket sends no Origin, and the guard asks for one.
   const open = (address: string): WebSocket => (socket = new (WebSocket as unknown as new (a: string, o: object) => WebSocket)(address, { headers: { Origin: origin } }));
   line = guardLine(open, () => undefined, (s) => { heard.push(s); }, () => undefined);
-  return line.connect('ws://127.0.0.1:18767', code);
+  return line.connect(`ws://127.0.0.1:${port}`, code);
 };
 const coverWords = [{ title: 'Chess is closed', body: 'That is all for today.', ask: 'time' as const }, { title: 'A yes first', body: 'Nobody has said no.', ask: 'site' as const }];
 const allow = (apps: Allow['apps'], say: Allow['say'] = []): void => { void line!.tell({ kind: 'allow', apps, covers: coverWords, say, help: null }); };
@@ -60,7 +62,7 @@ for (const app of [guard, chess, sums]) try { adb('uninstall', app); } catch { /
 adb('install', join(out, 'guard.apk'));
 for (const app of ['chess', 'sums']) adb('install', join(out, 'target', app + '.apk'));
 sh('pm grant ' + guard + ' android.permission.POST_NOTIFICATIONS || true');
-adb('forward', 'tcp:18767', 'tcp:8767');
+adb('forward', 'tcp:' + port, 'tcp:8767');
 home();
 
 let code = '';
@@ -123,8 +125,30 @@ await check('what it is told to say is on the screen, once', async () => {
   await until('it goes', 12, () => !banner()); await pause(1000);
   if (banner()) throw new Error('twice');
 });
+/** The one small floating window that Android allows. */
+const small = (): boolean => sh('dumpsys activity activities').split('\n').some((l) => /Task\{.*com\.example\.chess/.test(l) && /mode=pinned/.test(l)) || /pinned[\s\S]{0,400}com\.example\.chess/.test(sh('dumpsys activity activities | grep -A8 -i "windowingMode=pinned\\|mode=pinned" || true'));
+await check('a film in a small window over homework is counted, and put away when its time ends, with the homework left alone', async () => {
+  sh('am force-stop ' + chess); allow({ ...normal, [chess]: open });
+  start(chess, '--ez small true'); await until('a small window', 8, small);
+  start(sums); await pause(1500);
+  if (!small() || !sees()?.open.includes(chess)) throw new Error('not counted');
+  shot('6-small');
+  allow({ ...normal, [chess]: shut });
+  await until('it goes', 12, () => !small()); await pause(1500);
+  if (small() || covered()) throw new Error(small() ? 'it came back' : 'homework was covered');
+  if (!/mCurrentFocus=.*com\.example\.sums/.test(sh('dumpsys window'))) throw new Error('homework is not in front');
+});
+const playing = (): boolean => /state:started/.test(sh('dumpsys audio').split('\n').filter((l) => l.includes('AudioPlaybackConfiguration') && l.includes('USAGE_MEDIA')).join('\n'));
+await check('a sound that plays on with its app closed is counted as that app, and stops with homework in front', async () => {
+  sh('am force-stop ' + chess); allow({ ...normal, [chess]: open });
+  start(chess, '--ez sound true'); await until('a sound', 6, playing); await until('heard', 6, () => sees()?.sounding === chess);
+  home(); start(sums); await pause(2500);
+  if (!playing() || sees()?.sounding !== chess) throw new Error('taken for ' + sees()?.sounding);
+  allow({ ...normal, [chess]: shut });
+  await until('silence', 5, () => !playing());
+  if (covered()) throw new Error('homework was covered');
+});
 await check('the sound stops under a cover', async () => {
-  const playing = (): boolean => /state:started/.test(sh('dumpsys audio').split('\n').filter((l) => l.includes('AudioPlaybackConfiguration') && l.includes('USAGE_MEDIA')).join('\n'));
   sh('am force-stop ' + chess); start(chess, '--ez sound true');
   await until('a sound', 6, playing);
   await until('heard by the guard', 6, () => sees()?.sounding === chess);
@@ -155,7 +179,7 @@ await check('the guard killed: it comes back by itself, homework open and fun co
   const took = ((Date.now() - from) / 1000).toFixed(1);
   start(sums); await pause(1500); if (covered()) throw new Error('homework was covered');
   start(chess); await until('a cover', 5, covered);
-  adb('forward', 'tcp:18767', 'tcp:8767');
+  adb('forward', 'tcp:' + port, 'tcp:8767');
   if (!await joined(code)) throw new Error('Did not join again');
   allow({ ...normal, [chess]: open }); await until('no cover', 5, () => !covered());
   return took + ' s';

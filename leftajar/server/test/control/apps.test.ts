@@ -15,6 +15,9 @@ test('a parent sees what each laptop said of its apps last, and it is sealed and
   await expect(alex.call('sendApps' as never, apps as never)).rejects.toEqual(failsAs('forbidden'));
   clock.now += 8 * day;
   expect((await control()).laptops[0]!.apps).toBeUndefined();
+  await blue.call('sendApps', apps);
+  await blue.call('sendApps', { guard: 'off', version: null, apps: [], used: [] });
+  expect((await control()).laptops[0]!.apps).toBeUndefined();
 });
 test('rules with apps are held back from a laptop that does not know them, and its parents are told', async () => {
   const { alex, blue, control } = await ready();

@@ -313,8 +313,8 @@ var AppRule = z7.object({
   minutes: z7.number().int().min(0).max(1440).nullable()
 });
 var LaptopApps = z7.object({
-  /** away: nothing is heard from it. cannot-see: a permission it needs has been taken away. */
-  guard: z7.enum(["on", "away", "cannot-see"]),
+  /** away: nothing is heard from it. cannot-see: a permission it needs has been taken away. off: a parent has turned it off for this laptop, and nothing more is known of its apps. */
+  guard: z7.enum(["on", "away", "cannot-see", "off"]),
   version: ShortText.nullable(),
   apps: z7.array(z7.object({ app: AppId, name: ShortText })).max(500),
   /** In use, by day of play. Kept for a week. */

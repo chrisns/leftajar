@@ -26,6 +26,7 @@ export class Laptop {
   hold = 0;
   readonly now = (): number => this.time + this.wrongBy;
   readonly guard = new FakeGuard(() => this.time);
+  guardAddress: string | undefined;
   readonly chrome = new FakeChrome(this.now);
   line: () => Promise<Line | null> = async () => { throw new TypeError('Failed to fetch'); };
   decide: Decide = decide;
@@ -43,7 +44,7 @@ export class Laptop {
   async boot(): Promise<this> {
     this.#steadyFrom = this.time;
     this.enforcer = startEnforcing({
-      decide: (question) => this.decide(question), line: () => this.line(), mustJoin: () => this.mustJoin(), messagesOn: () => this.messagesOn(), helpLine: () => this.helpLine(), serverOffsetMs: async () => 0, guardSocket: this.guard.open, now: this.now, steady: () => this.time - this.#steadyFrom, holdSeconds: this.hold,
+      decide: (question) => this.decide(question), line: () => this.line(), mustJoin: () => this.mustJoin(), messagesOn: () => this.messagesOn(), helpLine: () => this.helpLine(), serverOffsetMs: async () => 0, guardSocket: this.guard.open, guardAddress: async () => this.guardAddress, now: this.now, steady: () => this.time - this.#steadyFrom, holdSeconds: this.hold,
     });
     await this.enforcer.settled();
     return this;

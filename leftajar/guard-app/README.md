@@ -2,7 +2,7 @@
 
 An Android app for a Chromebook. It makes the limits hold for Android apps too. It works with the extension and never by itself: the extension has the rules, the hours and the one count of minutes, and this app sees which apps are open and covers the ones that have no time.
 
-It is not finished until it has passed on a real Chromebook. So far it has passed on a pretend Android tablet.
+It is not finished until it has passed on a real Chromebook. So far it has passed on pretend Android tablets, with Android 11, 13 and 16.
 
 ## What a family gets
 
@@ -10,7 +10,20 @@ It is not finished until it has passed on a real Chromebook. So far it has passe
 - Bedtime, "Stop fun", giving minutes, asking, and one-time codes work for apps as they do for sites.
 - For each app a parent can say Homework, Fun, Ask first or Shut, and may give it minutes of its own. An app on no list is like a site on no list.
 - Android's Settings, the Play Store and the app installers are "Ask first" until a parent says otherwise, because from there a child could stop the guard.
+- A film in Android's small floating window is counted, and put away when its time ends. A sound that plays on with its app closed is counted as that app and stopped.
 - No pictures, and nothing of what is in an app. It says the app's name and how long it was open.
+
+## To let a child have one more app
+
+1. In Google Admin, **Devices > Chrome > Apps & extensions**, add the Android app for the child's unit and allow it. Nothing else can be installed.
+2. Open the app once on the laptop. Until a parent says more, it is like a site on no list: the free minutes first, then fun time. Bedtime and "Stop fun" already hold.
+3. On the parents' page, under **Android apps**, say what it is. For VLC that is **Fun**.
+
+An app with its own way out to the internet goes round the lists of sites. VLC opens any film from a web address, and neither the lists nor the pictures see it. Only its time is limited.
+
+## To take the guard off again
+
+Set `guardAddress` to `off` in the extension's managed settings before Android is turned off, and sign out and in. Without that, the extension takes the silence for a guard that was stopped, and fun in Chrome stays shut.
 
 ## What happens when something stops
 
@@ -28,7 +41,7 @@ Android hides every cover over its own Settings, and over any app that asks for 
 ```sh
 ./build.sh                              # checks the plain Java parts, then builds out/guard.apk. Needs the Android SDK and Java 17, no Gradle
 check/target/build.sh                   # two pretend apps for the next two
-ANDROID_SERIAL=emulator-5554 node check/device.ts   # the app on a pretend device, a minute and a half
+ANDROID_SERIAL=emulator-5554 node check/device.ts   # the app on a pretend device, about a minute and a half
 ANDROID_SERIAL=emulator-5554 node check/whole.ts    # with the real extension in Chromium and the real server, three minutes
 ```
 
@@ -40,6 +53,7 @@ Without `KEY` and `KEY_PASS_FILE` it is signed with a throwaway key. Android tak
 | `Watcher.java` | Which apps are open, from Android's log of app use |
 | `Allowed.java` | What the extension said of each app, and what it means now |
 | `Line.java`, `Secret.java` | The line to the extension |
+| `Sink.java` | Takes the place of a film's small window, so that it closes |
 | `Main.java`, `PutAway.java`, `Look.java` | What people see |
 
 ## The line

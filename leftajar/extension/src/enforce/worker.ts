@@ -167,7 +167,16 @@ export function startEnforcing(deps: Deps): Enforcer {
   }
   async function joinGuard(code: string): Promise<boolean> {
     guardTriedAt = read().steady;
-    return guard.connect(await deps.guardAddress?.().catch(() => undefined) ?? usualGuard, code);
+    const address = await deps.guardAddress?.().catch(() => undefined) ?? usualGuard;
+    if (address !== 'off') return guard.connect(address, code);
+    // Only a parent can set this. Without it a laptop whose Android was turned off for good would keep fun shut for ever.
+    await queue((s) => {
+      if (s.data.guardKey === null) return undefined;
+      Object.assign(s.data, { guardKey: null, guardOff: true, guardVersion: null, guardBlind: false, guardAway: 0, guardApps: [], appUse: [] });
+      return review(s);
+    });
+    talkSoon();
+    return false;
   }
   /** At each look. The guard may start after us, and Android may restart it. */
   function keepGuard(key: string | null): void {
@@ -178,7 +187,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     const code = GuardCode.safeParse(tidyCode(typed));
     if (!code.success) throw new Error('That is not the code. It has 16 letters and numbers.');
     if (!await joinGuard(code.data)) throw new Error('The guard app did not answer to that code. Is it open, and is the code right?');
-    await queue((s) => { s.data.guardKey = code.data; s.data.guardAway = 0; return review(s); });
+    await queue((s) => { s.data.guardKey = code.data; s.data.guardOff = false; s.data.guardAway = 0; return review(s); });
     talkSoon();
     return 'Joined. This laptop now looks after Android apps too.';
   }

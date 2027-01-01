@@ -43,8 +43,8 @@ export const askFirstApps: readonly string[] = ['com.android.settings', 'com.and
 
 /** What a laptop says of its apps. The whole of it each time. Nothing of what is in an app, and no picture of one. */
 export const LaptopApps = z.object({
-  /** away: nothing is heard from it. cannot-see: a permission it needs has been taken away. */
-  guard: z.enum(['on', 'away', 'cannot-see']),
+  /** away: nothing is heard from it. cannot-see: a permission it needs has been taken away. off: a parent has turned it off for this laptop, and nothing more is known of its apps. */
+  guard: z.enum(['on', 'away', 'cannot-see', 'off']),
   version: ShortText.nullable(),
   apps: z.array(z.object({ app: AppId, name: ShortText })).max(500),
   /** In use, by day of play. Kept for a week. */

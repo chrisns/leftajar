@@ -5,7 +5,8 @@ export type Known = { script: string; kind: Kind; /** About how long it takes. O
 const parts = (script: string, kind: Kind, seconds: Record<string, number>, flag = '--part'): Known[] =>
   Object.entries(seconds).map(([part, s]) => ({ script: `${script} ${flag} ${part}`, kind, seconds: s }));
 
-/** Every check that needs a browser, and a fresh install. They share no files, so any can run beside any other. */
+/** Every check that needs a browser, and a fresh install. They share no files, so any can run beside any other.
+ * Not here: guard-app/check/device.ts and whole.ts. They need a pretend Android device, which GitHub's computers do not have. Run them by hand. */
 export const known: Known[] = [
   ...parts('proof/scripts/prove.ts', 'real', { outage: 340, update: 200 }),
   ...parts('extension/scripts/browser.ts', 'real', { clock: 260, newer: 140, restart: 105, undo: 75, first: 70 }),

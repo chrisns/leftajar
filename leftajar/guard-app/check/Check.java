@@ -35,6 +35,16 @@ final class Check {
         w.event(S, "game", "A", 90_000); w.event(7, "game", "A", 90_000);
         is(w.open(), set(), "what never opened");
 
+        w = new Watcher();
+        w.event(R, "film", "A", 0);
+        is(w.sound(true, 1000), "film", "whose sound");
+        w.event(P, "film", "A", 2000); w.event(R, "book", "B", 2001);
+        is(w.floating(4000), set(), "only just left"); is(w.floating(6000), set("film"), "a small window over a book");
+        w.event(S, "film", "A", 7000);
+        is(w.floating(20_000), set(), "gone"); is(w.sound(true, 20_000), "film", "a film that plays on is not the book");
+        is(w.sound(false, 21_000) == null, true, "quiet"); is(w.sound(true, 22_000), "film", "a short quiet");
+        w.sound(false, 26_000); is(w.sound(true, 27_000), "book", "a sound of the book's own");
+
         Allowed a = new Allowed();
         a.begin(false, set());
         is(a.shut("game", 0), Allowed.unjoined, "not joined: shut");

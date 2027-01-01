@@ -90,7 +90,7 @@ A laptop that has not joined then shuts fun and says “This laptop is not set u
 
 ## What limits cannot do
 
-- **They work in Chrome and its web apps only:** not in Files or Settings, Android apps, guest browsing or another account. Settle [the old account](child-card.html#the-old-account) on the same day.
+- **They work in Chrome and its web apps only:** not in Files or Settings, Android apps (a guard for those is being built and has not been tried on a real laptop), guest browsing or another account. Settle [the old account](child-card.html#the-old-account) on the same day.
 - **A page you have not listed adds its free minutes to fun.** 60 of fun and 45 free is up to 105 minutes of games you have not listed.
 - **“I still need this page” works after fun has ended,** and after **Stop fun**, so that homework is never lost to a gap in a list. If it is used to play, list that site as **Fun**.
 - **Google’s search page is always free,** and so are the small games in it.

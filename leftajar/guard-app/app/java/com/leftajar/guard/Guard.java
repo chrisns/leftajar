@@ -76,7 +76,9 @@ public class Guard extends Service {
     private View cover, banner;
     private String covering = "";
     private AudioFocusRequest focus;
-    private long breathFrom = -betweenBreaths, frontAt;
+    private long breathFrom = -betweenBreaths, frontAt, sankAt = -60_000;
+    private int sinks;
+    private String sinking = "";
     private final ArrayDeque<String> toSay = new ArrayDeque<>();
     private final Set<String> said = new LinkedHashSet<>();
     private String help;
@@ -143,12 +145,13 @@ public class Guard extends Service {
         live.retainAll(names.keySet());
         open.retainAll(names.keySet());
         String front = watcher.front();
-        String sounding = !audio.isMusicActive() ? null : live.contains(front) || open.isEmpty() ? front : open.iterator().next();
+        String sounding = watcher.sound(audio.isMusicActive(), now);
         if (sounding != null && !names.containsKey(sounding)) sounding = null;
         boolean setUp = Keep.joined(this);
         String shut = null;
         for (String app : live) if (mayNot(app, setUp, now) != null && (shut == null || app.equals(front))) shut = app;
         boolean quieten = shut != null || (sounding != null && mayNot(sounding, setUp, now) != null);
+        for (String app : watcher.floating(System.currentTimeMillis())) if (names.containsKey(app) && mayNot(app, setUp, now) != null) main.post(() -> sink(app));
         String over = shut;
         Allowed.Words words = shut == null ? null : mayNot(shut, setUp, now);
         main.post(() -> { if (over == null) uncover(); else if (hides(over)) { uncover(); front(words); } else cover(over, words); hush(quieten); });
@@ -248,6 +251,19 @@ public class Guard extends Service {
         frontAt = now;
         startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         Log.i(tag, "in front");
+    }
+    /**
+     * A film in a small window floats over everything, and our cover over the whole screen would hide homework too. Android keeps only
+     * one such window, so an empty one of ours takes its place and closes. Three times for each time it floats, and then only its sound is stopped.
+     */
+    private void sink(String app) {
+        long now = SystemClock.elapsedRealtime();
+        if (now - sankAt > 60_000 || !app.equals(sinking)) { sinks = 0; sinking = app; }
+        if (now - sankAt < 4000 || sinks >= 3 || !May.cover(this)) return;
+        sankAt = now;
+        sinks++;
+        startActivity(new Intent(this, Sink.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        Log.i(tag, "small window");
     }
     private void take() { if (cover != null) { windows().removeViewImmediate(cover); cover = null; covering = ""; } }
     private void uncover() { if (cover != null) Log.i(tag, "uncovered"); take(); }

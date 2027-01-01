@@ -6,6 +6,7 @@ import { iso, keptSince } from '../core.ts';
 const about = (laptopId: string): string => `apps:${laptopId}`;
 /** The whole of it each time, in the place of what was there. */
 export function saveApps(core: ControlCore, laptop: Laptop, apps: LaptopApps): void {
+  if (apps.guard === 'off') { run(core.db, 'DELETE FROM laptop_apps WHERE laptop_id = ?', laptop.deviceId); return; }
   run(core.db, `INSERT INTO laptop_apps (laptop_id, child_id, at, sealed) VALUES (?, ?, ?, ?)
     ON CONFLICT DO UPDATE SET child_id = excluded.child_id, at = excluded.at, sealed = excluded.sealed`, laptop.deviceId, laptop.childId, core.now(), close(core, apps, about(laptop.deviceId)));
 }
