@@ -135,8 +135,12 @@ await check('a film in a small window over homework is counted, and put away whe
   shot('6-small');
   allow({ ...normal, [chess]: shut });
   await until('it goes', 12, () => !small()); await pause(1500);
+  // Android 11 opens a small window out when another takes its place, and later ones close it. Then it is covered, and put away like any other.
+  const opened = Number(sh('getprop ro.build.version.sdk')) < 31;
+  if (opened) { await until('a cover', 5, covered); shot('7-opened'); press('Put it away'); await until('no cover', 8, () => !covered()); start(sums); await pause(1500); }
   if (small() || covered()) throw new Error(small() ? 'it came back' : 'homework was covered');
   if (!/mCurrentFocus=.*com\.example\.sums/.test(sh('dumpsys window'))) throw new Error('homework is not in front');
+  if (opened) return 'after it was covered and put away';
 });
 const playing = (): boolean => /state:started/.test(sh('dumpsys audio').split('\n').filter((l) => l.includes('AudioPlaybackConfiguration') && l.includes('USAGE_MEDIA')).join('\n'));
 await check('a sound that plays on with its app closed is counted as that app, and stops with homework in front', async () => {

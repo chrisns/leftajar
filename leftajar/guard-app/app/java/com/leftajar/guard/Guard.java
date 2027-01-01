@@ -254,7 +254,7 @@ public class Guard extends Service {
     }
     /**
      * A film in a small window floats over everything, and our cover over the whole screen would hide homework too. Android keeps only
-     * one such window, so an empty one of ours takes its place and closes. Three times for each time it floats, and then only its sound is stopped.
+     * one such window, so an empty one of ours takes its place and closes. Android 11 then opens the film out, and it is covered like any other. Three times for each time it floats, and then only its sound is stopped.
      */
     private void sink(String app) {
         long now = SystemClock.elapsedRealtime();
