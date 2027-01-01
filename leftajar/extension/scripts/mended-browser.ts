@@ -46,8 +46,8 @@ await alex('saveRules', { childId: 'child-1', basedOn: 0, from: 'today', draft: 
 
 await buildExtension({ out, updateUrl: null });
 const built = readFileSync(path(out, 'worker.js'), 'utf8');
-/** The same worker, with a way for this script to break the rules under it. */
-const breakable = built.replace(/if \((\w+)\.broken\) throw/, 'if ($1.broken || globalThis.testBroken) throw');
+/** The same worker, with a way for this script to break the rules under it: for a site and for an Android app. */
+const breakable = built.replace(/if \((\w+)\.broken\) throw/g, 'if ($1.broken || globalThis.testBroken) throw');
 if (breakable === built) throw new Error('The worker has changed: no place found to break the rules');
 writeFileSync(path(out, 'worker.js'), [
   'chrome.idle.queryState = async () => (await chrome.storage.session.get("testIdle")).testIdle ?? "active";',

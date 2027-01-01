@@ -73,7 +73,7 @@ try {
       const setup = await context.newPage();
       await setup.goto(home + 'setup.html');
       await setup.getByRole('button', { name: 'See the pictures' }).waitFor();
-      equal(await setup.locator('p').allInnerTexts(), ['This laptop has joined. It belongs to Juniper.', 'Now look together. Open a page you both like and stay for two minutes. Then press the Leftajar sign.']);
+      equal(await setup.locator('p:visible').allInnerTexts(), ['This laptop has joined. It belongs to Juniper.', 'Now look together. Open a page you both like and stay for two minutes. Then press the Leftajar sign.']);
       const liked = await context.newPage();
       await liked.goto('https://news.example/');
       const from = Date.now();
