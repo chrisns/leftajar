@@ -98,13 +98,16 @@ try {
         await until('minute ' + n, 75, () => server.minutes.length >= n);
         await pause(1500);
         if (n === 4) break;
-        await (await worker(context)).evaluate(() => { Object.assign(globalThis, { marked: true }); });
+        const same = await (await worker(context)).evaluate(() => { const was = 'marked' in globalThis; Object.assign(globalThis, { marked: true }); return was; });
+        if (same) throw new Error('The worker was never really stopped');
         const session = await context.newCDPSession(page);
-        let state = '';
-        session.on('ServiceWorker.workerVersionUpdated', ({ versions }) => { state = versions.at(-1)?.runningStatus ?? state; });
+        // Kept once seen: an open page can wake it again at once, before anybody looks.
+        let [told, stops] = [false, false];
+        session.on('ServiceWorker.workerVersionUpdated', ({ versions }) => { stops ||= told && versions.some((v) => v.runningStatus === 'stopped'); });
         await session.send('ServiceWorker.enable');
+        told = true;
         await session.send('ServiceWorker.stopAllWorkers');
-        await until('the worker stops', 5, () => state === 'stopped');
+        await until('the worker stops', 5, () => stops);
         await session.detach();
         stopped += 1;
       }
