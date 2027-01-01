@@ -70,5 +70,7 @@ export async function letOut(item: Item, version: string, token: string, { ask =
   const { submittedItemRevisionStatus: ready, publishedItemRevisionStatus: out } = await store.status();
   if (ready?.state !== 'STAGED' || !versionsIn(ready).includes(version)) throw new Error(`${version} is not approved and waiting. The store has: ${ready ? `${versionsIn(ready).join(', ')} ${ready.state}` : 'nothing waiting'}, and ${versionsIn(out).join(', ') || 'nothing'} out.`);
   const state = await store.publish('DEFAULT_PUBLISH');
-  if (state !== 'PUBLISHED') throw new Error(`The store says ${state}, not PUBLISHED. Read the developer dashboard.`);
+  // Google says PUBLISHED is "published publicly", and does not say what a private item gets. Ours was PUBLISHED_TO_TESTERS on 1 January 2027.
+  if (state === 'PUBLISHED') throw new Error('The store says PUBLISHED, which means to everybody. This must be private: look at Distribution in the developer dashboard now.');
+  if (state !== 'PUBLISHED_TO_TESTERS') throw new Error(`The store says ${state}, not PUBLISHED_TO_TESTERS. Read the developer dashboard.`);
 }
