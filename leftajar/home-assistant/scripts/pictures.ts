@@ -75,13 +75,13 @@ try {
     await parent('saveRules', { childId, basedOn: 0, from: 'today', draft: RulesDraft.parse({ ...draft, calendar: { terms: [], daysOff: [], knownUntil: '2026-01-01', chosen: [] }, timeZone, unlistedAfter: 'uses-fun' }) });
     const { code } = await parent('makePairingCode', { childId });
     const { laptop: laptopName, hour } = days[child]!;
-    const paired = await createClient({ origin, token: null, fetch })('pair', { code, installId: randomUUID(), laptopName, version: '0.3.0' });
+    const paired = await createClient({ origin, token: null, fetch })('pair', { code, installId: randomUUID(), laptopName, version: '0.3.2' });
     const laptop = createClient({ origin, token: paired.token, fetch });
     laptops.set(childId, laptop);
     await sendHour(laptop, hour);
     await laptop('checkIn', { waitSeconds: 0, rulesVersion: 1, rulesRefused: null, done: [], codes: 0 });
     if (first) await laptop('ask', { id: randomUUID(), at: at(1), words: 'one more race', kind: 'time', minutes: 15 });
-    await laptop('heartbeat', { sentAt: new Date().toISOString(), version: '0.3.0', waiting: 0, picturesFailing: false, chrome: '143', watchesCalls: true });
+    await laptop('heartbeat', { sentAt: new Date().toISOString(), version: '0.3.2', waiting: 0, picturesFailing: false, chrome: '143', watchesCalls: true });
     console.log(child + "'s laptop is in");
   }
 

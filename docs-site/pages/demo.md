@@ -5,7 +5,7 @@ lede: A made-up child’s laptop and a made-up parent’s page, side by side on 
 ---
 It is the real extension and a real Home Assistant. The children, the sites and the film are made up. Allow 20 minutes: a few to start it, and a quarter of an hour to give it.
 
-@@shots demo
+@@shots demolaptop, demoparent
 
 ## Start it
 
@@ -75,7 +75,7 @@ Leave the race in front on the laptop while you do step 5. Its time goes on runn
 |---|---|---|
 | 12 | Laptop: open a new tab and go to `childline.org.uk`. Stay for a minute. Parent: **Pictures**, **Juniper** | “Not pictured”. A bank and a password page say the same, so nobody can tell which it was |
 | 13 | Parent: **Limits**, **Change everyone’s limits** | One set of limits for every child. Each has their own minutes |
-| 14 | Parent: open Home Assistant’s own list, top left, and choose **Laptops**, then **Juniper**. Press **Give 15 more minutes** | The newest picture, the time left and the buttons, as Home Assistant’s own |
+| 14 | Parent: open Home Assistant’s own list, top left, and choose **Laptops**, then **Juniper**. Further down, press **Press** beside **Give 15 more minutes** | The newest picture, the time left and the buttons, as Home Assistant’s own |
 
 ## End it
 
@@ -86,4 +86,4 @@ Type **q**. Everything it made is thrown away. If the terminal was shut first, `
 - **A Chromebook.** Google’s policies, which put Leftajar on a laptop and keep a child from taking it off, are not in it. [Tested, and not](status.html) says what has been seen on a real one.
 - **Real sites.** Every address ends at a made-up page on this computer.
 
-`npm run demo-check -w @leftajar/home-assistant` gives the whole demo by itself, with no windows, and says which steps did not work. It takes about ten minutes, because the minutes in it are real.
+`npm run demo-check -w @leftajar/home-assistant` gives the whole demo by itself, with no windows, and says which steps did not work. It takes about nine minutes, because the minutes in it are real.

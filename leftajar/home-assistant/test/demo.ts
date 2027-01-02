@@ -1,6 +1,7 @@
 // Gives the demo by itself: npm run demo-check -w @leftajar/home-assistant     About nine minutes, because fun time really runs out in it.
-// Each step is the one with the same number in docs/DEMO.md, pressed where the page says to press. It carries on after a failure.
+// Each step is the one with the same number in docs-site/pages/demo.md, pressed where the page says to press. It carries on after a failure.
 // --keep directory   leaves pictures of what a parent and a child saw
+// --quick            with 2 minutes of fun and not 5, for GitHub: six minutes in all
 // --steps 1,14       only these, while mending one. Most need 1, and 8 to 11 need those before them
 // --windows          with the two windows that a person giving it has
 import assert from 'node:assert/strict';
@@ -9,16 +10,17 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Page } from 'playwright';
 import { reads } from '../../extension/scripts/made-up.ts';
-import { until } from '../../extension/scripts/rig.ts';
+import { pause, until } from '../../extension/scripts/rig.ts';
 import { places } from '../scripts/demo-sites.ts';
 import { limits, startDemo } from '../scripts/demo.ts';
 
-const { keep, steps, windows } = parseArgs({ options: { keep: { type: 'string' }, steps: { type: 'string' }, windows: { type: 'boolean', default: false } } }).values;
+const { keep, quick, steps, windows } = parseArgs({ options: { keep: { type: 'string' }, quick: { type: 'boolean', default: false }, steps: { type: 'string' }, windows: { type: 'boolean', default: false } } }).values;
 const wanted = steps?.split(',').map(Number);
 if (keep) mkdirSync(keep, { recursive: true });
 const began = Date.now();
 const clock = (): string => { const s = Math.round((Date.now() - began) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const demo = await startDemo({ windows, say: (words) => { console.log(words); } });
+const [fun, warnAt] = quick ? [2, 1] : [limits.fun, limits.warnAt];
+const demo = await startDemo({ windows, fun, warnAt, say: (words) => { console.log(words); } });
 const { laptop, setup, phone, tabs, ours } = demo;
 const page = phone.locator('leftajar-page');
 phone.setDefaultTimeout(20_000);
@@ -26,7 +28,7 @@ laptop.setDefaultTimeout(20_000);
 // Playwright shuts its browsers at these and carries on, and the rest would then fail one by one.
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => { void demo.end().finally(() => { process.exit(1); }); });
 let failed = 0;
-const shot = async (of: Page, as: string): Promise<void> => { if (keep) await of.screenshot({ path: join(keep, as + '.png') }).catch(() => undefined); };
+const shot = async (of: Page, as: string): Promise<void> => { if (!keep) return; await pause(700); await of.screenshot({ path: join(keep, as + '.png') }).catch(() => undefined); };
 async function step(number: number, what: string, job: () => Promise<unknown>): Promise<void> {
   if (wanted && !wanted.includes(number)) return;
   try { const found = await job(); console.log(`ok    ${clock()}  ${number}. ${what}${typeof found === 'string' ? ': ' + found : ''}`); } catch (error) {
@@ -97,7 +99,7 @@ try {
   });
   await step(7, 'fun runs out, the game shuts, and homework is as it was', async () => {
     await race.bringToFront();
-    await until('the game to shut', limits.fun * 60 + 30, () => isShut(race));
+    await until('the game to shut', fun * 60 + 30, () => isShut(race));
     await says(race, /Today's fun time is used up/);
     await shot(race, '7-used-up');
     await castles.bringToFront();
@@ -163,18 +165,19 @@ try {
     const from = new Date().toISOString();
     const help = await laptop.newPage();
     await help.goto(places.help);
-    await new Promise((done) => { setTimeout(done, 65_000); });
+    const today = async () => demo.parent('day', { childId: demo.childId('Juniper'), localDate: (await demo.control()).day });
+    const waited = Date.now();
+    await until('a gap for it', 150, async () => (await today()).laptops.some((l) => l.gaps.some((g) => g.reason === 'not-pictured' && g.to > from)));
+    const seconds = Math.round((Date.now() - waited) / 1000);
     assert.equal(help.url(), places.help);
     await shot(help, '12-help');
     await tab('Pictures');
     await page.getByRole('link', { name: 'Juniper', exact: true }).click();
-    await phoneSays(/Not pictured/, 75);
+    await phoneSays(/Not pictured/);
     await shot(phone, '12-gap');
-    assert.doesNotMatch(await page.locator('main').innerText(), /childline/i);
-    const day = await demo.parent('day', { childId: demo.childId('Juniper'), localDate: (await demo.control()).day });
-    assert.ok(day.laptops.some((l) => l.gaps.some((g) => g.reason === 'not-pictured' && g.to > from)), 'there is a gap for it');
-    assert.doesNotMatch(JSON.stringify(day), /childline/i);
+    assert.doesNotMatch(await page.locator('main').innerText() + JSON.stringify(await today()), /childline/i);
     await help.close();
+    return `after ${seconds} seconds`;
   });
   await step(13, 'limits for every child at once', async () => {
     await tab('Limits');
@@ -185,7 +188,10 @@ try {
     await press(/^(Close|Cancel)$/);
   });
   await step(14, 'the same from Home Assistant', async () => {
-    await phone.goto(demo.origin + '/leftajar-laptops/juniper');
+    await press('Show or hide the list of pages');
+    await phone.locator('ha-list-item-button', { hasText: 'Laptops' }).click();
+    await phone.getByText('Juniper', { exact: true }).first().click();
+    await phone.waitForURL(/leftajar-laptops\/juniper/);
     const row = phone.locator('hui-button-entity-row', { hasText: 'Give 15 more minutes' });
     await row.waitFor({ timeout: 40_000 });
     await shot(phone, '14-dashboard');

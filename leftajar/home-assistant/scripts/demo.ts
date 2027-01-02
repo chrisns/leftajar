@@ -1,6 +1,6 @@
 // The demo, all on this computer: npm run demo -w @leftajar/home-assistant     Needs Docker. A minute or two to start, and about a quarter of an hour to give.
 // Two windows open. One is a made-up child's laptop: Chromium with the real extension. The other is a made-up parent's page, in a real Home
-// Assistant that runs in Docker. What to do and say is in docs/DEMO.md. Every site is made up, and nothing goes to the internet once it is up.
+// Assistant that runs in Docker. What to do and say is in docs-site/pages/demo.md. Every site is made up, and nothing goes to the internet once it is up.
 // Every start is a fresh one: what the last demo left is thrown away first. test/demo.ts gives the whole of it by itself, with no windows.
 // --remove   takes away what a demo left behind, if it was not ended with "q"
 import { randomUUID } from 'node:crypto';
@@ -22,6 +22,7 @@ import { docker, startHomeAssistant, takeAway } from './start.ts';
 
 const name = 'leftajar-demo';
 const out = import.meta.dirname + '/../dist/demo/';
+/** In minutes. Small enough to run out while people watch. The ones in the guide's page on the demo are these. */
 export const limits = { fun: 5, free: 3, warnAt: 3, code: 30 };
 const pause = (ms: number): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
@@ -35,7 +36,7 @@ const freePort = (): Promise<number> => new Promise((done, failed) => {
 });
 
 export type Demo = Awaited<ReturnType<typeof startDemo>>;
-export async function startDemo({ windows, say }: { windows: boolean; say: (words: string) => void }) {
+export async function startDemo({ windows, say, fun = limits.fun, warnAt = limits.warnAt }: { windows: boolean; say: (words: string) => void; fun?: number; warnAt?: number }) {
   takeAway(name, out);
   const work = mkdtempSync(join(tmpdir(), 'leftajar-demo-'));
   const timeZone = zoneNow();
@@ -69,15 +70,15 @@ export async function startDemo({ windows, say }: { windows: boolean; say: (word
     const { children } = await until('the server', () => parent('overview', {}));
     const childId = (of: string): string => children.find((c) => c.name === of)!.childId;
 
-    // ---- Limits small enough to run out while people watch ----
+    // ---- The limits ----
     for (const child of [exampleRules.juniper, exampleRules.rowan]) {
       const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = child;
       const first = child === exampleRules.juniper;
-      const day = { funMinutes: first ? limits.fun : 60, funOpens: '04:00', laptopOpens: null };
+      const day = { funMinutes: first ? fun : 60, funOpens: '04:00', laptopOpens: null };
       const night = { funCloses: '23:59', laptopCloses: null };
       await parent('saveRules', { childId: childId(first ? 'Juniper' : 'Rowan'), basedOn: 0, from: 'today', draft: RulesDraft.parse({
         ...draft, calendar: { terms: [], daysOff: [], knownUntil: '2026-01-01', chosen: [] }, timeZone, unlisted: 'either', unlistedAfter: 'uses-fun', trustMinutes: first ? limits.free : 45,
-        warnAt: [limits.warnAt], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } }) });
+        warnAt: [warnAt], days: { school: day, weekend: day, holiday: day }, nights: { beforeSchool: night, other: night } }) });
     }
 
     // ---- Rowan has had a laptop for an hour. Juniper's is the one in the window, and has not joined ----
@@ -100,7 +101,7 @@ export async function startDemo({ windows, say }: { windows: boolean; say: (word
     const laptop: BrowserContext = await chromium.launchPersistentContext(join(work, 'laptop'), {
       ...shown, viewport: null, ignoreHTTPSErrors: true, locale: 'en-GB', timezoneId: timeZone,
       args: [...quiet, '--disable-extensions-except=' + built, '--load-extension=' + built, '--ignore-certificate-errors', '--no-proxy-server',
-        ...(windows ? ['--window-position=0,30'] : ['--screen-info={0,0 1366x768}']), windows ? '--window-size=940,820' : '--window-size=1366,768',
+        ...(windows ? ['--window-position=0,30'] : ['--screen-info={0,0 1366x768}', '--force-device-scale-factor=2']), windows ? '--window-size=940,820' : '--window-size=1366,768',
         // Home Assistant is not in this: its address is on localhost, which is left alone.
         `--host-resolver-rules=MAP *:443 127.0.0.1:${sites.port}, EXCLUDE localhost`],
     });
@@ -123,7 +124,7 @@ export async function startDemo({ windows, say }: { windows: boolean; say: (word
     // ---- The parent's page ----
     const phoneBrowser = await chromium.launch({ ...shown, args: [...quiet, '--window-position=950,30', '--window-size=500,820', '--no-proxy-server'] });
     open.push(phoneBrowser);
-    const phone = await (await phoneBrowser.newContext({ viewport: windows ? null : { width: 500, height: 740 }, ignoreHTTPSErrors: true, locale: 'en-GB', timezoneId: timeZone })).newPage();
+    const phone = await (await phoneBrowser.newContext({ ...(windows ? { viewport: null } : { viewport: { width: 500, height: 740 }, deviceScaleFactor: 2 }), ignoreHTTPSErrors: true, locale: 'en-GB', timezoneId: timeZone })).newPage();
     await phone.goto(origin + '/leftajar/now');
     await phone.locator('input[name=username]').fill('alex');
     await phone.locator('input[name=password]').fill(ownerPassword);
@@ -169,7 +170,7 @@ async function give(): Promise<void> {
   process.on('SIGTERM', () => { stop.abort(); });
   console.log(`
 Ready. Juniper's laptop is on the left and the parent's page is on the right.
-Now follow docs/DEMO.md, from step 1.
+Now follow https://chrisns.github.io/leftajar/demo.html, from step 1.
 
 The film for step 9:  ${demo.filmAt}
 To sign in again:     alex / ${demo.ownerPassword}

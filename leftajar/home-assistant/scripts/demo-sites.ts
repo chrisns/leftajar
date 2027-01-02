@@ -9,7 +9,7 @@ export const places = {
 const moving = `<video autoplay muted width=2 height=2 style="position:absolute"></video><script>{const v=document.querySelector('video'),k=document.createElement('canvas'),d=k.getContext('2d');let n=0;setInterval(()=>{d.fillStyle=n++%2?'#000':'#111';d.fillRect(0,0,300,150)},200);v.srcObject=k.captureStream(5);v.play()}</script>`;
 const typing = '<textarea id=t rows=4 aria-label="My notes" placeholder="Type here" style="width:100%;box-sizing:border-box;font:inherit;padding:10px"></textarea>';
 /** A race that can be played, with the arrow keys. It never ends. */
-const race = `<style>body{margin:0;background:#17324d;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:cover}</style><canvas width=1366 height=768></canvas><script>{
+const race = `<style>body{margin:0;background:#17324d;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:cover;object-position:top}</style><canvas width=1366 height=768></canvas><script>{
 const c=document.querySelector('canvas').getContext('2d'),box=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};let n=0,me=0,to=0,won=0,other={lane:1,far:0};
 const car=(x,y,s,f)=>{box('#25272b',x-95*s,y-28*s,36*s,40*s);box('#25272b',x+59*s,y-28*s,36*s,40*s);box(f,x-83*s,y-80*s,166*s,70*s);box('#bfe3f5',x-53*s,y-104*s,106*s,34*s)};
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')to=Math.max(-1,to-1);if(e.key==='ArrowRight')to=Math.min(1,to+1)});
@@ -19,7 +19,7 @@ c.fillStyle='#555c66';c.beginPath();c.moveTo(620,330);c.lineTo(746,330);c.lineTo
 for(const side of [-1,1])for(let i=0;i<6;i++){const t=((i*60+n)%360)/360,y=330+438*t*t;box('#fff',683+side*(21+160*t*t)-5*t,y,10*t+1,46*t+2)}
 const f=other.far*other.far;if(other.far<=1)car(683+other.lane*(42+320*f),340+428*f,.12+.95*f,'#e0a92b');
 car(683+me*300,740,1,'#d3392f');if(other.far>1&&Math.abs(me-other.lane)<.5){won=0}
-c.fillStyle='#fff';c.textAlign='center';c.font='700 34px system-ui';c.fillText('Made-up race   Passed '+won,683,60);c.font='20px system-ui';c.fillText('Arrow keys to steer',683,92)},40)}</script>`;
+c.fillStyle='#fff';c.textAlign='center';c.font='700 34px system-ui';c.fillText('Made-up race   Passed '+won,683,140);c.font='20px system-ui';c.fillText('Arrow keys to steer',683,172)},40)}</script>`;
 const made = (title: string, body: string): string => `<!doctype html><meta charset=utf-8><title>${title}</title>${body}${moving}`;
 
 export function answer(host: string): string {
