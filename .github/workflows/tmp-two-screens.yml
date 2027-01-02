@@ -6,6 +6,7 @@ jobs:
   tablet:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env: { ANDROID_AVD_HOME: /home/runner/avd }
     strategy: { fail-fast: false, matrix: { api: [33, 36], go: [1, 2] } }
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +21,8 @@ jobs:
         run: |
           S=$ANDROID_HOME; yes | $S/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
           $S/cmdline-tools/latest/bin/sdkmanager emulator platform-tools "platforms;android-36" "build-tools;36.0.0" "system-images;android-${{ matrix.api }};google_apis;x86_64" >/dev/null
-          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_tablet
-          A=~/.android/avd/t.avd/config.ini; [ -f $A ] || A=~/.config/.android/avd/t.avd/config.ini
+          mkdir -p $ANDROID_AVD_HOME; echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_tablet
+          A=$ANDROID_AVD_HOME/t.avd/config.ini
           sed -i 's/^hw.ramSize.*/hw.ramSize=4096/;s/^hw.cpu.ncore.*/hw.cpu.ncore=4/' $A
       - name: Build
         working-directory: leftajar/guard-app
@@ -33,6 +34,6 @@ jobs:
         run: |
           export PATH=$ANDROID_HOME/platform-tools:$PATH ANDROID_SERIAL=emulator-5554
           $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /tmp/emu.log 2>&1 &
-          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'; sleep 25
+          timeout 240 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { cat /tmp/emu.log; exit 1; }; sleep 25
           adb shell settings put global window_animation_scale 0; adb shell input keyevent 82
           node check/device.ts || { adb logcat -d -s LeftajarGuard AndroidRuntime | tail -150; exit 1; }
