@@ -108,16 +108,20 @@ test('the child asks, a parent answers, and the page opens', async () => {
   await laptop.look();
   expect(tab.url).toBe('chrome-extension://fake/not-open.html#' + hamsters);
   const view = async (): Promise<unknown> => { const r = await laptop.chrome.send({ kind: 'leftajar-ours', url: hamsters, do: { what: 'view' } }); return r !== 'ignored' && r.value; };
-  expect(await view()).toMatchObject({ cover: { title: 'This site needs a yes first', ask: 'site' } });
+  expect(await view()).toMatchObject({ cover: { title: 'This site needs a yes first', ask: 'site' }, waiting: false });
   const ask = (): Promise<unknown> => laptop.chrome.send({ kind: 'leftajar-ours', url: hamsters + '?secret=1', do: { what: 'ask', for: 'site', words: 'for my hamster' } });
   await ask();
   await laptop.enforcer.settled();
   expect(await ask()).toMatchObject({ ok: false, message: 'You have asked already. It is waiting for an answer.' });
+  // Said where the button was, and only for the site that was asked for.
+  expect(await view()).toMatchObject({ waiting: true });
+  const other = await laptop.chrome.send({ kind: 'leftajar-ours', url: 'https://gerbils.example/', do: { what: 'view' } });
+  expect(other).toMatchObject({ value: { cover: { ask: 'site' }, waiting: false } });
   const heard = (await control()).asks[0]!.ask;
   expect(heard).toMatchObject({ url: hamsters, words: 'for my hamster' });
   await alex('answerAsk', { askId: heard.id, says: 'yes', note: 'Have fun', minutes: null, open: { site: { domain: 'hamsters.example', path: null }, as: 'neutral', until: '2026-12-08T20:00:00Z' } });
   await laptop.pass(60);
-  expect(await view()).toMatchObject({ cover: null, asks: [{ answer: 'Alex said yes. Have fun' }] });
+  expect(await view()).toMatchObject({ cover: null, waiting: false, asks: [{ answer: 'Alex said yes. Have fun' }] });
   laptop.chrome.go(tab, hamsters);
   expect(tab.url).toBe(hamsters);
 });

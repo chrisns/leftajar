@@ -475,6 +475,8 @@ const parts: Record<typeof names[number], () => Promise<void>> = {
       await mine.getByLabel('Say why, if you like').fill('one more race');
       await mine.getByRole('button', { name: 'Ask for 15 more minutes' }).click();
       const ask = await until('it reaches home', 10, async () => (await control()).asks[0]?.ask);
+      await mine.getByText('You have asked.').waitFor({ timeout: 5000 });
+      equal(await mine.getByRole('button', { name: 'Ask for 15 more minutes' }).count(), 0);
       await alex('answerAsk', { askId: ask.id, says: 'no', note: 'Tea is ready', minutes: null, open: null });
       await mine.getByText('Alex said not this time. Tea is ready').first().waitFor({ timeout: 20_000 });
       await shot(mine, 'my-time');
