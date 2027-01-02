@@ -3,8 +3,8 @@
 // Assistant that runs in Docker. What to do and say is in docs-site/pages/demo.md. Every site is made up, and nothing goes to the internet once it is up.
 // Every start is a fresh one: what the last demo left is thrown away first. test/demo.ts gives the whole of it by itself, with no windows.
 // --remove   takes away what a demo left behind, if it was not ended with "q"
-import { randomUUID } from 'node:crypto';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash, randomUUID, X509Certificate } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -128,9 +128,11 @@ export async function startDemo({ windows, say, fun = limits.fun, warnAt = limit
     say('Last, the parent\'s page.');
 
     // ---- The parent's page ----
-    const phoneBrowser = await chromium.launch({ ...shown, args: [...quiet, '--window-position=950,30', '--window-size=500,820', '--no-proxy-server'] });
+    // The certificate counts as a good one, as at a real home. With a bad one Chromium keeps nothing of Home Assistant's pages, and its dashboard stays blank if home goes out of reach just as it opens.
+    const key = createHash('sha256').update(new X509Certificate(readFileSync(out + 'config/fullchain.pem')).publicKey.export({ type: 'spki', format: 'der' })).digest('base64');
+    const phoneBrowser = await chromium.launch({ ...shown, args: [...quiet, '--window-position=950,30', '--window-size=500,820', '--no-proxy-server', '--ignore-certificate-errors-spki-list=' + key] });
     open.push(phoneBrowser);
-    const phone = await (await phoneBrowser.newContext({ ...(windows ? { viewport: null } : { viewport: { width: 500, height: 740 }, deviceScaleFactor: 2 }), ignoreHTTPSErrors: true, locale: 'en-GB', timezoneId: timeZone })).newPage();
+    const phone = await (await phoneBrowser.newContext({ ...(windows ? { viewport: null } : { viewport: { width: 500, height: 740 }, deviceScaleFactor: 2 }), locale: 'en-GB', timezoneId: timeZone })).newPage();
     await phone.goto(origin + '/leftajar/now');
     await phone.locator('input[name=username]').fill('alex');
     await phone.locator('input[name=password]').fill(ownerPassword);
