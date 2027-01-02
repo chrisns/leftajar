@@ -110,6 +110,7 @@ On the same laptop later still. "OS settings" is under "Disabled system features
 | VLC's **Display over other apps** | Off, and VLC's own way to turn it on is shut too |
 | 8, uninstall | Play says the admin does not allow it |
 | ChromeOS itself crashed | It came back signed in, and the guard and the limits with it |
+| 7, a restart and a sign-in | The guard and Leftajar came back by themselves within seconds. A film in VLC was then pictured at home, and **Stop fun** shut it within six seconds |
 
 That crash is not the guard's. Opening an app's menu on the shelf with the keyboard and choosing **Close** brings it on, and it did so with ChromeOS's own Files app and nothing from Android open.
 
@@ -117,4 +118,4 @@ A guard update is offered by the Play Store only while the policy is **Allow ins
 
 With ChromeOS Settings turned off, a parent who needs Android's settings turns it on again in Google Admin for a moment.
 
-Not tried on a laptop: a permission box over VLC (VLC had its permission already; it passes on a pretend tablet), a small floating window, a second screen, sleep, and a restart or sign-in. A film with no sound, and a paused film behind homework, are counted rightly by the extension from this branch, which that laptop does not have yet.
+Not tried on a laptop: a permission box over VLC (VLC had its permission already; it passes on a pretend tablet), a small floating window, a second screen, and sleep. A film with no sound, and a paused film behind homework, are counted rightly by the extension from this branch, which that laptop does not have yet.
