@@ -27,7 +27,7 @@ export function duration(ms: number): string {
 }
 
 /**
- * "just now", "12 min ago", "at 14:05" or "Yesterday at 14:05". now is the server's: a phone's clock may be wrong.
+ * "just now", "12 min ago", "at 14:05" or "yesterday at 14:05": it follows other words. now is the server's: a phone's clock may be wrong.
  * mayBeJustNow is false when home has not just answered: "just now" would then be a guess.
  */
 export function sayWhen(instant: string, now: number, timeZone: string, mayBeJustNow = true): string {
@@ -35,5 +35,5 @@ export function sayWhen(instant: string, now: number, timeZone: string, mayBeJus
   if (age < 150_000 && mayBeJustNow) return 'just now';
   if (age >= 150_000 && age < 3_600_000) return Math.floor(age / 60_000) + ' min ago';
   const [then, today] = [localDate(instant, timeZone), localDate(new Date(now).toISOString(), timeZone)];
-  return (then === today ? '' : sayDay(then, today) + ' ') + 'at ' + clock(instant, timeZone);
+  return (then === today ? '' : sayDay(then, today).replace('Yesterday', 'yesterday') + ' ') + 'at ' + clock(instant, timeZone);
 }

@@ -19,6 +19,13 @@ button.main { background: var(--leaf); border-color: var(--leaf); color: var(--o
 ::placeholder { color: var(--soft); opacity: 1; }
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 [role="status"] { min-height: 1.5em; font-weight: 600; }
+.not-open .site { color: var(--soft); }
+.not-open > input { margin: 1rem 0 0; }
+.not-open button, .not-open a.button { margin: .7rem .5rem .2rem 0 !important; }
+.not-open form { display: flex; flex-wrap: wrap; align-items: center; }
+.not-open form input { margin: .7rem .5rem .2rem 0 !important; background: var(--card) !important; color: inherit !important; }
+.not-open form button { margin-right: 0 !important; }
+.not-open .help { margin-top: 1.6rem; }
 .film video { display: block; width: 100%; max-height: 78vh; background: #000; border-radius: 8px; }
 .film video[hidden], .film input[hidden] { display: none; }
 .films { list-style: none; padding: 0; }
