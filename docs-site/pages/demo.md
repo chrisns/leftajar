@@ -73,7 +73,7 @@ Leave the race in front on the laptop while you do step 5. Its time goes on runn
 
 | | Do | You should see |
 |---|---|---|
-| 12 | Laptop: open a new tab and go to `childline.org.uk`. Stay for a minute. Parent: **Pictures**, **Juniper** | “Not pictured”. A bank and a password page say the same, so nobody can tell which it was |
+| 12 | Laptop: open a new tab and go to `childline.org.uk`. Stay for a minute, with that window in front. Parent: **Pictures**, **Juniper** | “Not pictured”. A bank and a password page say the same, so nobody can tell which it was |
 | 13 | Parent: **Limits**, **Change everyone’s limits** | One set of limits for every child. Each has their own minutes |
 | 14 | Parent: open Home Assistant’s own list, top left, and choose **Laptops**, then **Juniper**. Further down, press **Press** beside **Give 15 more minutes** | The newest picture, the time left and the buttons, as Home Assistant’s own |
 
