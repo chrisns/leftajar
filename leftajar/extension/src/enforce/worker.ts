@@ -166,7 +166,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     asked.delete(id);
     if (!said?.jpeg || said.app !== app) return null;
     const [left, top, width, height] = said.at as [number, number, number, number];
-    return { page: { url: appUrl(app), title: data.guardApps.find((a) => a.app === app)?.name ?? app }, jpeg: said.jpeg, at: { left, top, width, height } };
+    return { page: { url: appUrl(app), title: data.guardApps.find((a) => a.app === app)?.name ?? app }, jpeg: said.jpeg, at: { left, top, width, height }, screen: said.screen ?? 0 };
   }
   function fromGuard(said: GuardSaid): void {
     if (said.kind === 'picture') { asked.get(said.id)?.(said); return; }

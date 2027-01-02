@@ -14,6 +14,7 @@ import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
 import android.graphics.Rect;
 import android.graphics.PixelFormat;
+import android.hardware.display.DisplayManager;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
@@ -27,11 +28,13 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Base64;
 import android.util.Log;
+import android.view.Display;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -84,7 +87,9 @@ public class Guard extends Service {
     private volatile Map<String, String> names = new TreeMap<>();
     private volatile long heardAt;
     // Only on the main thread.
-    private View cover, banner;
+    /** One for each screen, by Android's number for it: a monitor that is plugged in is a screen of its own, and a cover is only ever on one. */
+    private final Map<Integer, View> covers = new TreeMap<>();
+    private final List<View> banners = new ArrayList<>();
     private String covering = "";
     private AudioFocusRequest focus;
     private long breathFrom = -betweenBreaths, frontAt, leftAt = -betweenBreaths, leaveFrom = -betweenBreaths, lookedAt = -betweenBreaths, sankAt = -60_000;
@@ -267,45 +272,64 @@ public class Guard extends Service {
 
     private void picture(String id, String app) { main.post(() -> {
         Eyes eyes = Eyes.open();
-        if (eyes == null || cover != null) { pictured(id, app, null, new int[4]); return; }
+        if (eyes == null || !covers.isEmpty()) { pictured(id, app, null, new int[4], 0); return; }
         eyes.picture(app, new Eyes.Seen() {
-            @Override public void picture(byte[] jpeg, int[] at) { pictured(id, app, jpeg, at); }
-            @Override public void none(String why) { Log.i(tag, "no picture: " + why); pictured(id, app, null, new int[4]); }
+            @Override public void picture(byte[] jpeg, int[] at, int display) { pictured(id, app, jpeg, at, display); }
+            @Override public void none(String why) { Log.i(tag, "no picture: " + why); pictured(id, app, null, new int[4], 0); }
         });
     }); }
-    private void pictured(String id, String app, byte[] jpeg, int[] at) { worker.post(() -> {
+    private void pictured(String id, String app, byte[] jpeg, int[] at, int display) { worker.post(() -> {
+        int screen = 0;
+        List<Display> all = screens();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).getDisplayId() == display) screen = i;
         try {
             line.tell(new JSONObject().put("kind", "picture").put("id", id).put("app", app).put("jpeg", jpeg == null ? JSONObject.NULL : Base64.encodeToString(jpeg, Base64.NO_WRAP))
-                .put("at", new JSONArray(Arrays.asList(at[0], at[1], at[2], at[3]))).toString());
+                .put("at", new JSONArray(Arrays.asList(at[0], at[1], at[2], at[3]))).put("screen", screen).toString());
         } catch (JSONException e) { throw new IllegalStateException(e); }
     }); }
 
     // ---------- What a child sees ----------
     private WindowManager windows() { return getSystemService(WindowManager.class); }
+    /** Every screen, Android's own first. */
+    private List<Display> screens() {
+        List<Display> out = new ArrayList<>(Arrays.asList(getSystemService(DisplayManager.class).getDisplays()));
+        out.sort((a, b) -> a.getDisplayId() - b.getDisplayId());
+        return out;
+    }
+    private void drop(View v) { try { windows().removeViewImmediate(v); } catch (RuntimeException e) { Log.w(tag, "It went with its screen", e); } }
     private void cover(String app, Allowed.Words w) {
         if (!May.cover(this)) return;
         String key = app + "\n" + w.title + "\n" + w.body + "\n" + w.opens + "\n" + help;
         if (SystemClock.elapsedRealtime() - breathFrom < breath) { take(); return; }
-        if (cover != null && key.equals(covering)) return;
-        View old = cover;
-        LinearLayout p = Look.page(this);
-        p.addView(Look.text(this, w.title, 30, true));
-        p.addView(Look.text(this, w.body, 19, false));
-        if (w.opens != null) p.addView(Look.text(this, "It opens again at " + w.opens + ".", 19, false));
-        // On a Chromebook our page does not put a window away, and no button of ours can. The shelf can, and it is never covered.
-        if (chromebook()) p.addView(Look.text(this, "To do something else, press " + names.getOrDefault(app, "its picture") + " on the shelf below until its window is gone.", 19, false));
-        else p.addView(Look.button(this, "Put it away", () -> putAway()));
-        if (w.ask != null) p.addView(Look.button(this, w.ask.equals("time") ? "Ask for 15 more minutes" : "Ask a grown-up to open it", () -> ask(w.ask, app)));
-        if (help != null) p.addView(Look.text(this, help, 16, false));
-        View next = Look.whole(this, p);
-        try {
-            windows().addView(next, new WindowManager.LayoutParams(-1, -1, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.OPAQUE));
-        } catch (RuntimeException e) { Log.w(tag, "Could not cover", e); return; }
-        cover = next;
+        boolean same = key.equals(covering);
+        List<Display> screens = screens();
+        // One that was unplugged, and one that was plugged in while an app is shut: looked for each time.
+        covers.entrySet().removeIf((c) -> { boolean gone = screens.stream().noneMatch((s) -> s.getDisplayId() == c.getKey()); if (gone) drop(c.getValue()); return gone; });
+        for (Display s : screens) {
+            if (same && covers.containsKey(s.getDisplayId())) continue;
+            Context on = createDisplayContext(s);
+            View next = coverPage(on, app, w);
+            try {
+                on.getSystemService(WindowManager.class).addView(next, new WindowManager.LayoutParams(-1, -1, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.OPAQUE));
+            } catch (RuntimeException e) { Log.w(tag, "Could not cover screen " + s.getDisplayId(), e); continue; }
+            View old = covers.put(s.getDisplayId(), next);
+            if (old != null) drop(old);
+            Log.i(tag, "covered screen " + s.getDisplayId());
+        }
         covering = key;
-        if (old != null) windows().removeViewImmediate(old);
-        Log.i(tag, "covered");
+    }
+    private View coverPage(Context on, String app, Allowed.Words w) {
+        LinearLayout p = Look.page(on);
+        p.addView(Look.text(on, w.title, 30, true));
+        p.addView(Look.text(on, w.body, 19, false));
+        if (w.opens != null) p.addView(Look.text(on, "It opens again at " + w.opens + ".", 19, false));
+        // On a Chromebook our page does not put a window away, and no button of ours can. The shelf can, and it is never covered.
+        if (chromebook()) p.addView(Look.text(on, "To do something else, press " + names.getOrDefault(app, "its picture") + " on the shelf below until its window is gone.", 19, false));
+        else p.addView(Look.button(on, "Put it away", () -> putAway()));
+        if (w.ask != null) p.addView(Look.button(on, w.ask.equals("time") ? "Ask for 15 more minutes" : "Ask a grown-up to open it", () -> ask(w.ask, app)));
+        if (help != null) p.addView(Look.text(on, help, 16, false));
+        return Look.whole(on, p);
     }
     /**
      * Android's own settings, and any app that asks to, hide every cover while they are in front. Our page comes in front of those instead,
@@ -351,14 +375,25 @@ public class Guard extends Service {
         focused = now;
         return Math.max(since, Math.max(wentTo, watcher.came(app))) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
     }
-    private Rect nearlyAll() { Rect all = new Rect(windows().getMaximumWindowMetrics().getBounds()); all.inset(4, 4); return all; }
+    /** On every screen: Android's log does not say which one an app is on. */
+    private void pages(Intent page) {
+        List<Display> screens = screens();
+        page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | (screens.size() > 1 ? Intent.FLAG_ACTIVITY_MULTIPLE_TASK : Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        if (screens.size() > 1) PutAway.closeAll(); // or there would be one more of them each time
+        for (Display s : screens) try {
+            Rect all = new Rect(createDisplayContext(s).getSystemService(WindowManager.class).getMaximumWindowMetrics().getBounds());
+            all.inset(4, 4);
+            // Where there are windows: as good as the whole screen. Asked for all of it, a real Chromebook showed the page with nothing on it.
+            ActivityOptions where = ActivityOptions.makeBasic().setLaunchBounds(all);
+            if (screens.size() > 1) where.setLaunchDisplayId(s.getDisplayId());
+            startActivity(page, where.toBundle());
+        } catch (RuntimeException e) { Log.w(tag, "No page on screen " + s.getDisplayId(), e); }
+    }
     private boolean front(Allowed.Words w) {
         long now = SystemClock.elapsedRealtime();
         if (now - frontAt < 1000 || !May.cover(this)) return false; // without that permission Android lets nobody come in front from behind
         frontAt = now;
-        startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
-            // Where there are windows: as good as the whole screen. Asked for all of it, a real Chromebook showed the page with nothing on it.
-            ActivityOptions.makeBasic().setLaunchBounds(nearlyAll()).toBundle());
+        pages(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body));
         Log.i(tag, "in front");
         return true;
     }
@@ -375,8 +410,8 @@ public class Guard extends Service {
         startActivity(new Intent(this, Sink.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         Log.i(tag, "small window");
     }
-    private void take() { if (cover != null) { windows().removeViewImmediate(cover); cover = null; covering = ""; } }
-    private void uncover() { if (cover != null) Log.i(tag, "uncovered"); take(); }
+    private void take() { covers.values().forEach(this::drop); covers.clear(); covering = ""; }
+    private void uncover() { if (!covers.isEmpty()) Log.i(tag, "uncovered"); take(); }
     /** A film plays on under a cover until somebody else wants the sound. Then it stops. Asked again if it starts once more. */
     private void hush(boolean wanted) {
         if (!wanted) { if (focus != null) { audio.abandonAudioFocusRequest(focus); focus = null; } return; }
@@ -388,9 +423,9 @@ public class Guard extends Service {
     private boolean chromebook() { return getPackageManager().hasSystemFeature("org.chromium.arc") || getPackageManager().hasSystemFeature("org.chromium.arc.device_management"); }
     private void putAway() {
         // Our own page in front stops most apps. Where windows lie side by side it may not, and then there is a moment to shut the window.
-        startActivity(new Intent(this, PutAway.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        pages(new Intent(this, PutAway.class));
         long now = SystemClock.elapsedRealtime();
-        if (now - breathFrom > betweenBreaths) main.postDelayed(() -> { if (cover != null) { breathFrom = SystemClock.elapsedRealtime(); take(); show("Shut its window now. The cover comes back in a few seconds."); } }, 1200);
+        if (now - breathFrom > betweenBreaths) main.postDelayed(() -> { if (!covers.isEmpty()) { breathFrom = SystemClock.elapsedRealtime(); take(); show("Shut its window now. The cover comes back in a few seconds."); } }, 1200);
     }
     private void ask(String what, String app) {
         if (!line.up()) { show("Chrome does not answer. Go and ask."); return; }
@@ -404,22 +439,25 @@ public class Guard extends Service {
         if (said.size() > 300) { Iterator<String> i = said.iterator(); i.next(); i.remove(); }
         show(s.optString("text"));
     }
-    private void show(String text) { toSay.add(text); if (banner == null) nextBanner(); }
+    private void show(String text) { toSay.add(text); if (banners.isEmpty()) nextBanner(); }
     private void nextBanner() {
         hideBanner();
         String text = toSay.poll();
         if (text == null || !May.cover(this)) return;
-        LinearLayout p = Look.page(this);
-        p.setPadding(Look.px(this, 20), Look.px(this, 12), Look.px(this, 20), Look.px(this, 12));
+        for (Display s : screens()) banner(createDisplayContext(s), text);
+        if (!banners.isEmpty()) { Log.i(tag, "said something"); main.postDelayed(this::nextBanner, 9000); }
+    }
+    private void banner(Context on, String text) {
+        LinearLayout p = Look.page(on);
+        p.setPadding(Look.px(on, 20), Look.px(on, 12), Look.px(on, 20), Look.px(on, 12));
         p.setBackgroundColor(Look.paper);
-        p.setElevation(Look.px(this, 8));
-        p.addView(Look.text(this, text, 18, true));
+        p.setElevation(Look.px(on, 8));
+        p.addView(Look.text(on, text, 18, true));
         WindowManager.LayoutParams w = new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, PixelFormat.TRANSLUCENT);
         w.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-        w.y = Look.px(this, 24);
-        try { windows().addView(p, w); banner = p; Log.i(tag, "said something"); } catch (RuntimeException e) { Log.w(tag, "Could not say it", e); return; }
-        main.postDelayed(this::nextBanner, 9000);
+        w.y = Look.px(on, 24);
+        try { on.getSystemService(WindowManager.class).addView(p, w); banners.add(p); } catch (RuntimeException e) { Log.w(tag, "Could not say it", e); }
     }
-    private void hideBanner() { if (banner != null) { windows().removeViewImmediate(banner); banner = null; } }
+    private void hideBanner() { banners.forEach(this::drop); banners.clear(); }
 }

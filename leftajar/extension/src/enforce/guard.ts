@@ -33,8 +33,8 @@ const Said = z.discriminatedUnion('kind', [
     apps: z.array(AppRule.pick({ app: true, name: true })).max(500).optional(),
   }),
   z.object({ kind: z.literal('ask'), for: z.enum(['time', 'site']), app: AppId }),
-  /** The answer to PictureAsk. null: none could be taken, or something else was over the app. at: where its window is, in thousandths of the screen. */
-  z.object({ kind: z.literal('picture'), id: z.string().max(60), app: AppId, jpeg: z.base64().min(1).max(limits.picture).nullable(), at: z.array(z.number().int().min(-5000).max(5000)).length(4) }),
+  /** The answer to PictureAsk. null: none could be taken, or something else was over the app. at: where its window is, in thousandths of the screen it is on. screen: which one, counted from Android's first. An older guard knows only that one. */
+  z.object({ kind: z.literal('picture'), id: z.string().max(60), app: AppId, jpeg: z.base64().min(1).max(limits.picture).nullable(), at: z.array(z.number().int().min(-5000).max(5000)).length(4), screen: z.number().int().min(0).max(50).optional() }),
 ]);
 export type GuardSaid = z.infer<typeof Said>;
 export type GuardSees = Extract<GuardSaid, { kind: 'state' }>;

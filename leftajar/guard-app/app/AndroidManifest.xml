@@ -15,7 +15,7 @@
     <activity android:name=".Main" android:exported="true" android:launchMode="singleTask" android:resizeableActivity="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
-    <activity android:name=".PutAway" android:exported="false" android:launchMode="singleTask" android:taskAffinity="" android:excludeFromRecents="true"/>
+    <activity android:name=".PutAway" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true"/>
     <activity android:name=".Sink" android:exported="false" android:launchMode="singleTask" android:taskAffinity="" android:excludeFromRecents="true" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"/>
     <service android:name=".Guard" android:exported="false" android:foregroundServiceType="specialUse">
       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Covers an app when the time a parent has allowed for it is used up"/>

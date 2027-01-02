@@ -12,8 +12,8 @@ const spacingMs = 550;
 const mostMs = 40_000;
 const idleSeconds = 120;
 
-/** at: where the window is, in thousandths of the first screen. */
-export type AppPicture = { page: Page; jpeg: string; at: Area };
+/** at: where the window is, in thousandths of its screen. screen: which one, the main one being 0. */
+export type AppPicture = { page: Page; jpeg: string; at: Area; screen: number };
 export type Apps = { picture: () => Promise<AppPicture | null>; playing: () => boolean };
 /** Chrome's own windows count up from 1. */
 export const appWindow = -1;
@@ -76,7 +76,7 @@ export async function takeMinute(id: string, tools: Tools): Promise<Outcome> {
     // Chrome pictures one half of a split window. The other half is always listed as not pictured, whatever it is.
     return w.split ? [seen, { pictured: false, source: { ...source, area: w.split.other, front: false } }] : [seen];
   });
-  const app = await camera.app(screens[0], otherAppInFront);
+  const app = await camera.app(screens, otherAppInFront);
   if (app) windows.unshift(app);
   const ordinary = frontFailed || (camera.taken === 0 && camera.failed > 0) ? 'failed' : camera.taken > 0 ? 'worked'
     : showing.some((w) => looks.get(w.id)?.blind) ? 'blind' : 'none';
@@ -183,7 +183,7 @@ class Camera {
   }
 
   /** An Android app, after Chrome's own. The guard has looked that nothing else of Android's is over it, and Chrome's windows are never in its picture. */
-  async app(screen: Area | undefined, front: boolean): Promise<Extract<Window, { pictured: true }> | null> {
+  async app(screens: readonly Area[], front: boolean): Promise<Extract<Window, { pictured: true }> | null> {
     const tools = this.#tools;
     if (!tools.apps || this.taken >= limits.picturesInAMinute || tools.now() > this.#began + mostMs) return null;
     const seen = await tools.apps.picture().catch(() => null);
@@ -193,7 +193,8 @@ class Camera {
     this.#characters += seen.jpeg.length + (small?.length ?? 0);
     if (this.#characters > limits.minute) return null;
     this.taken += 1;
-    const on = screen ?? { left: 0, top: 0, width: 1000, height: 1000 };
+    // A monitor that one of us has seen and the other has not yet: drawn on the last one we know.
+    const on = screens[Math.min(seen.screen, screens.length - 1)] ?? { left: 0, top: 0, width: 1000, height: 1000 };
     const across = (n: number): number => Math.round(n * on.width / 1000);
     const down = (n: number): number => Math.round(n * on.height / 1000);
     const area = { left: on.left + across(seen.at.left), top: on.top + down(seen.at.top), width: Math.max(0, across(seen.at.width)), height: Math.max(0, down(seen.at.height)) };
@@ -247,8 +248,8 @@ function halves(area: Area, used: chrome.tabs.Tab, other: chrome.tabs.Tab | unde
   const second = stacked ? { ...area, top: area.top + cut, height: area.height - cut } : { ...area, left: area.left + cut, width: area.width - cut };
   return usedFirst ? { used: first, other: second } : { used: second, other: first };
 }
-/** Empty if Chrome will not say. Every window is then taken to be on a screen. */
+/** The main one first, as Android counts them. Empty if Chrome will not say. Every window is then taken to be on a screen. */
 async function displays(): Promise<Area[]> {
   const found = await within(chrome.system.display.getInfo(), 1500).catch(() => []);
-  return found.slice(0, 8).map(({ bounds: { left, top, width, height } }) => ({ left, top, width, height }));
+  return found.toSorted((a, b) => Number(b.isPrimary) - Number(a.isPrimary)).slice(0, 8).map(({ bounds: { left, top, width, height } }) => ({ left, top, width, height }));
 }

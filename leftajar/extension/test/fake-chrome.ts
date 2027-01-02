@@ -60,6 +60,8 @@ export class FakeChrome {
   /** null: the update address does not answer, and nor does Chrome. */
   updateAnswer: string | null = 'update_available';
   reloads = 0;
+  /** As Chrome lists them, which need not be the main one first. */
+  screens: object[] = [{ isPrimary: true, bounds: { left: 0, top: 0, width: 1366, height: 768 } }];
   /** Fetched, and going in as soon as the worker stops, whatever the child is doing. Seen on ChromeOS. */
   waitingUpdate: string | null = null;
   #next = 1;
@@ -102,7 +104,7 @@ export class FakeChrome {
       getTitle: async ({ tabId }: { tabId?: number }) => (tabId === undefined ? this.title : this.tabTitles.get(tabId) ?? this.title),
       setIcon: async ({ tabId, path }: { tabId: number; path: Record<string, string> }) => { this.tabSigns.set(tabId, path[16]!.includes('off') ? 'off' : 'on'); },
     },
-    system: { display: { getInfo: async () => [{ bounds: { left: 0, top: 0, width: 1366, height: 768 } }] } },
+    system: { display: { getInfo: async () => this.screens } },
     windows: {
       onFocusChanged: this.events.onFocusChanged,
       getAll: async () => copy(this.windows.map((w) => ({ ...w, tabs: this.tabs.filter((t) => t.windowId === w.id) }))),

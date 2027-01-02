@@ -14,6 +14,12 @@ It is not finished until it has passed on a real Chromebook, joined to the exten
 - Pictures of VLC only, once a minute, beside the pictures of pages. They start when a grown-up gives the guard Android's accessibility permission, and after the child has been told on the screen. The child sees them in My pictures. Of every other app it says the name and how long it was open.
 - Calls are kept out. VLC cannot make one, the picture is of VLC's own window, and if a window of any other Android app is over VLC there is no picture. Android's picture should have nothing of Chrome's in it: on the one Chromebook tried, a floating Chrome video over VLC was left out, and with Chrome in front there was no picture. Adding an app to the list means asking first whether anybody can talk or write to anybody in it.
 
+## With a monitor plugged in
+
+A monitor is a screen of its own to Android, and a window of ours is only ever on one. So the cover, our page and each notice go on every screen, also on one that is plugged in or taken away while an app is shut. Homework on the other screen is covered too until the shut app's window is closed, as it is beside one on the same screen. VLC is pictured on whichever screen it is, and nothing on another screen stops that.
+
+Passed on a pretend tablet with two screens. Not tried on a real Chromebook: whether ChromeOS gives Android the monitor as a second screen, and in the same order as Chrome's own list.
+
 ## To let a child have one more app
 
 1. In Google Admin, **Devices > Chrome > Apps & extensions**, add the Android app for the child's unit and allow it. Nothing else can be installed.
@@ -74,7 +80,7 @@ The code on the guard's screen is the one secret: 16 letters and numbers. A grow
 |---|---|
 | guard | `{kind:"state", version, sees, covers, pictures, open:[app], using:[app], sounding:app or null, apps?:[{app,name}]}` at each change, and every 20 seconds |
 | guard | `{kind:"ask", for:"time" or "site", app}` |
-| guard | `{kind:"picture", id, app, jpeg or null, at:[left,top,width,height]}`, in answer to one below. `at` is in thousandths of the screen |
+| guard | `{kind:"picture", id, app, jpeg or null, at:[left,top,width,height], screen}`, in answer to one below. `at` is in thousandths of the screen the app is on, and `screen` says which that is, counted from Android's first |
 | extension | `{kind:"picture", id, app}` |
 | extension | `{kind:"allow", apps:{app:{ms, stay?, cover?}}, covers:[{title,body,opens?,ask}], say:[{id,text}], help}`, the whole of it each time |
 

@@ -1,4 +1,4 @@
-// Usage: node guard-app/check/device.ts [--keep directory]     About a minute and a half. Build first: ./build.sh and check/target/build.sh.
+// Usage: node guard-app/check/device.ts [--keep directory]     About two and a half minutes. Build first: ./build.sh and check/target/build.sh.
 // The real guard app on a pretend Android device that is already running (ANDROID_SERIAL says which), and the extension's own end of the line
 // (src/enforce/guard.ts) on this computer. What is covered is read from Android's list of windows, never from what the guard says of itself.
 import { execFileSync } from 'node:child_process';
@@ -28,7 +28,7 @@ async function check(what: string, job: () => unknown): Promise<void> {
   try { const found = await job(); console.log('PASS  ' + what + (typeof found === 'string' ? ': ' + found : '')); }
   catch (error) { failed += 1; console.log('FAIL  ' + what + ': ' + String(error).split('\n')[0]); }
 }
-const [guard, chess, sums, shy, settings] = ['com.leftajar.guard', 'com.example.chess', 'com.example.sums', 'com.example.shy', 'com.android.settings'];
+const [guard, vlc, chess, sums, shy, settings] = ['com.leftajar.guard', 'org.videolan.vlc', 'com.example.chess', 'com.example.sums', 'com.example.shy', 'com.android.settings'];
 /** Android's own word for what is on top of everything: a window of the guard's over the whole screen that is not an activity. */
 const covered = (): boolean => sh('dumpsys window windows').split(/Window #\d+ /).some((w) => w.includes('package=' + guard) && w.includes('ty=APPLICATION_OVERLAY') && w.includes('(0,0)(fillxfill)') && /isOnScreen=true/.test(w));
 const words = (): string => { sh('uiautomator dump /sdcard/w.xml'); return [...sh('cat /sdcard/w.xml').matchAll(/text=(?:"([^"]+)"|'([^']+)')/g)].map((m) => m[1] ?? m[2]).join(' | '); };
@@ -60,9 +60,9 @@ const open = { ms: 90_000 };
 const shut = { ms: 0, cover: 0 };
 const normal = { [sums]: { ms: 90_000, stay: 3_600_000 }, [settings]: { ms: 0, cover: 1 } };
 
-for (const app of [guard, chess, sums, shy]) try { adb('uninstall', app); } catch { /* not there */ }
+for (const app of [guard, chess, sums, shy, vlc]) try { adb('uninstall', app); } catch { /* not there */ }
 adb('install', join(out, 'guard.apk'));
-for (const app of ['chess', 'sums', 'shy']) adb('install', join(out, 'target', app + '.apk'));
+for (const app of ['chess', 'sums', 'shy', 'vlc']) adb('install', join(out, 'target', app + '.apk'));
 sh('pm grant ' + guard + ' android.permission.POST_NOTIFICATIONS || true');
 adb('forward', 'tcp:' + port, 'tcp:8767');
 home();
@@ -237,6 +237,55 @@ await check('homework goes on with the extension gone, and an app it never heard
   start(sums); await until('open', 5, () => !covered());
   socket?.close(); await pause(1500);
   if (covered()) throw new Error('homework was covered');
+});
+/** Every window that is drawn, by the number of its screen. */
+const drawn = (): { on: number; text: string }[] => sh('dumpsys window windows').split(/Window #\d+ /).slice(1).filter((w) => /isOnScreen=true/.test(w)).map((text) => ({ on: Number(/mDisplayId=(\d+)/.exec(text)?.[1]), text }));
+const coveredOn = (screen: number): boolean => drawn().some((w) => w.on === screen && w.text.includes('package=' + guard) && w.text.includes('ty=APPLICATION_OVERLAY') && w.text.includes('(0,0)(fillxfill)') && /Surface: shown=true/.test(w.text));
+const pageOn = (screen: number): boolean => drawn().some((w) => w.on === screen && /^Window\{[^}]*leftajar\.guard\/\S*PutAway/.test(w.text));
+const noticeOn = (screen: number): boolean => drawn().some((w) => w.on === screen && w.text.includes('package=' + guard) && w.text.includes('ty=APPLICATION_OVERLAY') && !w.text.includes('fillxfill'));
+const screens = (): number[] => [...new Set([...sh('dumpsys window displays').matchAll(/Display: mDisplayId=(\d+)/g)].map((m) => Number(m[1])))];
+/** Android's own pretend monitor. */
+const plug = async (): Promise<number> => { sh('settings put global overlay_display_devices 1280x720/160'); return until('a second screen', 8, () => screens().find((s) => s !== 0)); };
+const unplug = async (): Promise<void> => { sh('settings delete global overlay_display_devices'); await until('one screen', 8, () => screens().length === 1); };
+const on = (screen: number, app: string, more = ''): string => start(app, `--display ${screen} ${more}`);
+await check('joined again for the second screen', async () => { if (!await joined(code)) throw new Error('Did not join'); allow(normal); });
+await check('an app on a second screen is covered there, and a yes opens both', async () => {
+  const two = await plug();
+  allow({ ...normal, [chess]: open }); on(two, chess); await until('chess seen', 6, () => sees()?.open.includes(chess)); await pause(800);
+  if (coveredOn(0) || coveredOn(two)) throw new Error('covered too early');
+  allow({ ...normal, [chess]: shut }); await until('a cover on both', 6, () => coveredOn(0) && coveredOn(two));
+  allow({ ...normal, [chess]: open }, [{ id: 'two', text: 'About 5 min of fun left' }]); await until('no cover', 5, () => !coveredOn(0) && !coveredOn(two));
+  await until('the notice on both', 5, () => noticeOn(0) && noticeOn(two)); await until('no notice', 12, () => !noticeOn(0) && !noticeOn(two));
+});
+await check('a screen that is taken away or plugged in while an app is shut', async () => {
+  sh('am force-stop ' + chess); start(chess); allow({ ...normal, [chess]: shut }); await until('a cover', 6, () => coveredOn(0));
+  const was = sh('pidof ' + guard).trim();
+  await unplug(); await pause(1500); if (!coveredOn(0)) throw new Error('the first screen lost its cover');
+  const two = await plug(); await until('a cover on the new one', 6, () => coveredOn(two)); if (!coveredOn(0)) throw new Error('the first screen lost its cover');
+  if (sh('pidof ' + guard).trim() !== was) throw new Error('the guard fell over');
+});
+await check('a permission box on one screen, which hides every cover, does not leave a shut app open on the other', async () => {
+  const two = screens().find((s) => s !== 0)!;
+  for (const eyes of [false, true]) {
+    if (eyes) { sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true); }
+    sh('am force-stop ' + chess); sh('am force-stop ' + sums); home(); allow({ ...normal, [chess]: open }); await pause(800);
+    start(sums, '--ez asks true'); await until('the box', 8, () => drawn().some((w) => w.on === 0 && /permissioncontroller/.test(w.text.split('\n')[0]!)));
+    on(two, chess); await until('chess seen', 6, () => sees()?.open.includes(chess)); await pause(1000);
+    allow({ ...normal, [chess]: shut }); await until('our page or a cover there', 8, () => pageOn(two) || coveredOn(two));
+    if (eyes) { await pause(3500); on(two, chess); await pause(300); await until('the same when the child goes back to it', 8, () => pageOn(two) || coveredOn(two)); }
+    await end(chess, sums, 'com.google.android.permissioncontroller', 'com.android.permissioncontroller'); home(); await pause(800);
+  }
+});
+await check('VLC on a second screen is pictured there, whatever is on the first', async () => {
+  const two = screens().find((s) => s !== 0)!;
+  allow({ ...normal, [vlc]: open, [chess]: open }); start(chess); on(two, vlc); await until('VLC seen', 6, () => sees()?.open.includes(vlc)); await pause(1500);
+  const ask = async (): Promise<Extract<GuardSaid, { kind: 'picture' }>> => { const id = String(Math.random()); line!.tell({ kind: 'picture', id, app: vlc }); return until('an answer', 8, () => heard.find((s): s is Extract<GuardSaid, { kind: 'picture' }> => s.kind === 'picture' && s.id === id)); };
+  const there = await ask();
+  if (!there.jpeg || there.screen !== 1) throw new Error(JSON.stringify({ ...there, jpeg: there.jpeg?.length }));
+  if (keep) writeFileSync(join(keep, '8-second-screen.jpg'), Buffer.from(there.jpeg, 'base64'));
+  on(two, chess); await pause(2000); if ((await ask()).jpeg) throw new Error('pictured with another app over it');
+  await end(vlc, chess); start(vlc); await pause(2000); const first = await ask(); if (!first.jpeg || first.screen !== 0) throw new Error('not on the first');
+  await end(vlc); sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false); await unplug(); home(); allow(normal);
 });
 await check('the guard killed: it comes back by itself, homework open and fun covered', async () => {
   home(); const was = sh('pidof ' + guard).trim();
