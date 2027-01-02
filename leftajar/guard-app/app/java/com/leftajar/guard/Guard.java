@@ -151,8 +151,12 @@ public class Guard extends Service {
         boolean setUp = Keep.joined(this);
         String shut = null;
         for (String app : live) if (mayNot(app, setUp, now) != null && (shut == null || app.equals(front))) shut = app;
+        for (String app : watcher.floating(System.currentTimeMillis())) if (names.containsKey(app) && mayNot(app, setUp, now) != null) {
+            main.post(() -> sink(app));
+            // On a Chromebook that is also a whole window, left behind Chrome or beside another app, and a film may play on in it. So it is covered like one in use.
+            if (shut == null && chromebook() && !hides(app)) shut = app;
+        }
         boolean quieten = shut != null || (sounding != null && mayNot(sounding, setUp, now) != null);
-        for (String app : watcher.floating(System.currentTimeMillis())) if (names.containsKey(app) && mayNot(app, setUp, now) != null) main.post(() -> sink(app));
         String over = shut;
         Allowed.Words words = shut == null ? null : mayNot(shut, setUp, now);
         main.post(() -> { if (over == null) uncover(); else if (hides(over)) { uncover(); front(words); } else cover(over, words); hush(quieten); });
@@ -244,9 +248,9 @@ public class Guard extends Service {
         p.addView(Look.text(this, w.title, 30, true));
         p.addView(Look.text(this, w.body, 19, false));
         if (w.opens != null) p.addView(Look.text(this, "It opens again at " + w.opens + ".", 19, false));
-        p.addView(Look.button(this, "Put it away", () -> putAway()));
-        // Where Chrome lies under the cover our page cannot come in front of it, so the button alone may not do. The shelf is never covered.
-        if (chromebook()) p.addView(Look.text(this, "Still here? Press " + names.getOrDefault(app, "its picture") + " on the shelf below until its window is gone.", 16, false));
+        // On a Chromebook our page does not put a window away, and no button of ours can. The shelf can, and it is never covered.
+        if (chromebook()) p.addView(Look.text(this, "To do something else, press " + names.getOrDefault(app, "its picture") + " on the shelf below until its window is gone.", 19, false));
+        else p.addView(Look.button(this, "Put it away", () -> putAway()));
         if (w.ask != null) p.addView(Look.button(this, w.ask.equals("time") ? "Ask for 15 more minutes" : "Ask a grown-up to open it", () -> ask(w.ask, app)));
         if (help != null) p.addView(Look.text(this, help, 16, false));
         View next = Look.whole(this, p);

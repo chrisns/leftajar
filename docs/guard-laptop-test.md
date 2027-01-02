@@ -22,7 +22,7 @@ What a pretend Android tablet cannot tell us, in the order to try it. Nothing go
 | 1 | Open the guard, and type its code on the extension's set-up page | It says it is joined. This is the line between Chrome and Android on a real laptop |
 | 2 | Put a game on the list as Fun, and play it in a window beside a page | The minutes come out of the same fun time, counted once |
 | 3 | Press **Stop fun** on a phone | The game is covered in a few seconds |
-| 4 | Press **Put it away** on the cover | The game stops, and homework in Chrome can be used. If the cover stays over Chrome, that is a fault to mend before anything else |
+| 4 | Do what the cover says: press the game on the shelf until its window is gone | The cover goes, and homework in Chrome can be used. If the cover stays over Chrome, that is a fault to mend before anything else |
 | 5 | Let a film's time run out in VLC | The cover comes, and the sound stops |
 | 6 | Turn the wifi off and wait for bedtime | Fun is covered, homework is not |
 | 6a | Play a film in VLC as a small floating window over homework, then **Stop fun** | The small window goes and homework stays. If it stays, its sound at least has stopped |
@@ -65,7 +65,11 @@ On a real Chromebook (ChromeOS 158, Android 13) on 2 January 2027, with a trial 
 
 VLC was at its welcome screen all through: no film was played. The picture was shown on the guard's own page and went no further.
 
-Not understood yet: once, VLC was 40 seconds past its minute and there was no cover. Another of Android's windows had been opened and shut, and Chrome was in front. The cover came as soon as VLC was brought forward. Whether a film could be watched like that was not tried. It is to be tried before this goes live, with VLC's window beside Chrome and beside another Android app.
+Found on that laptop: once, VLC was 40 seconds past its minute and there was no cover. Another of Android's windows had been opened and shut, and Chrome was in front. Android then calls VLC paused, though its window is still open, and the guard covered only apps in use. Since then a Chromebook is covered for those too. To be tried on the laptop with a film playing, and with VLC's window beside another Android app.
+
+The cover on a Chromebook has no **Put it away**, because our page puts no window away there. It says to press the app on the shelf.
+
+For 10: I found no Google policy that stops **Force stop** or **Clear storage**. Both are reached through ChromeOS Settings, which "Disabled system features" can turn off for one unit. To be tried.
 
 Also to watch at 10: Android's Settings once stopped answering for about 40 seconds on that laptop.
 

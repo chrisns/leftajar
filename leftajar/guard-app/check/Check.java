@@ -53,6 +53,13 @@ final class Check {
         is(w.sound(false, 21_000) == null, true, "quiet"); is(w.sound(true, 22_000), "film", "a short quiet");
         w.sound(false, 26_000); is(w.sound(true, 27_000), "book", "a sound of the book's own");
 
+        // On a Chromebook: the film's window is left open, our page is opened and shut, and then Chrome is used. Nothing of Android's is in use, and the film is still in sight.
+        w = new Watcher();
+        w.event(R, "film", "A", 0); w.event(P, "film", "A", 30_000); w.event(R, "guard", "Main", 30_050); w.event(P, "guard", "Main", 35_000); w.event(S, "guard", "Main", 35_400);
+        is(w.live(), set(), "nothing in use"); is(w.floating(36_000), set("film"), "left open behind Chrome");
+        w.event(R, "film", "A", 50_000); w.event(P, "film", "A", 51_000); w.event(S, "film", "A", 51_500);
+        is(w.open(), set(), "put away with the shelf");
+
         Allowed a = new Allowed();
         a.begin(false, set());
         is(a.shut("game", 0), Allowed.unjoined, "not joined: shut");
