@@ -9,6 +9,8 @@
     "live": "node test/live.ts",
     "evenings": "node test/evenings.ts",
     "try": "node scripts/try.ts",
+    "demo": "node scripts/demo.ts",
+    "demo-check": "node test/demo.ts",
     "pictures": "node scripts/pictures.ts"
   },
   "dependencies": {

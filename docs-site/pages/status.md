@@ -5,7 +5,7 @@ lede: What I have seen working on a real Chromebook with a pretend child, and wh
 ---
 ## Seen working on a real Chromebook
 
-A child’s laptop looked after by Family Link, with a free managed account and a pretend child, on 29 and 30 December 2026.
+A child’s laptop looked after by Family Link, with a free managed account and a pretend child, from 29 December 2026 to 1 January 2027.
 
 - **The account:** added with a parent’s code and **For work**. No wipe, and no offer to enrol.
 - **The policies:** they arrived from the Admin console. Leftajar installed by itself, pinned, and could not be switched off or removed.
@@ -17,6 +17,7 @@ A child’s laptop looked after by Family Link, with a free managed account and 
 - **Codes** with the Wi-Fi off, from a throwaway key.
 - **Films** kept in Leftajar, with no internet: `.mp4`, `.mkv`, `.webm` and `.avi`, and Dolby and DTS sound. Bedtime shut them.
 - **A film in Files** opened in Leftajar with a double-click, from a network share, and the space bar did not play it.
+- **A large film from a share, with Dolby sound.** It went on from the same place after it was closed. One in 4K broke up, and Leftajar now says at once when a film is too much for the laptop.
 - **A web app** in a window of its own was pictured.
 - **Updates** went in by themselves, from my own server, still joined.
 - **The server** moved into Home Assistant, and then to another one, with nothing done on the laptop.
@@ -36,7 +37,8 @@ Nobody has seen these on a real Chromebook:
 - **Losing power** soon after an update.
 - **A real call,** with somebody in it.
 - **A limit on a web app.** They were limited like tabs in Chromium on a Mac.
-- **A large film from a share, with Dolby sound,** and an icon for films. Both worked on a ChromeOS test machine.
+- **An icon for films.** It worked on a ChromeOS test machine.
+- **The message for a film in 4K.** That was tried on the test machine too.
 - **The longer list of apps to turn off:** whether each one is gone, and stays gone.
 - **Messages** in a real Google document.
 - **Codes from the real 1Password,** and an actual plane.

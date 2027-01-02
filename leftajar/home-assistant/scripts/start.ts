@@ -12,7 +12,11 @@ export const password = (): string => randomBytes(9).toString('base64url');
 export function takeAway(name: string, out: string): void {
   spawnSync('docker', ['rm', '-f', name]);
   spawnSync('docker', ['volume', 'rm', name]);
-  rmSync(out, { recursive: true, force: true });
+  try { rmSync(out, { recursive: true, force: true }); } catch {
+    // What Home Assistant wrote belongs to root where Docker keeps owners as they are, and then only root can remove it.
+    spawnSync('docker', ['run', '--rm', '--entrypoint', 'sh', '-v', out + 'config:/config', image, '-c', 'rm -rf /config/* /config/.[!.]*']);
+    rmSync(out, { recursive: true, force: true });
+  }
 }
 
 type Wanted = {

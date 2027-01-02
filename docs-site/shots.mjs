@@ -1,7 +1,7 @@
 // Every picture on the site. `at` says where it came from, and is printed under it. The build stops if one is missing or on no page.
 // The laptop's own pages are taken by leftajar/extension/scripts/pictures.ts. The parents' page is taken by leftajar/home-assistant/scripts/pictures.ts.
 // No real child's name, no password, no code that works and no home address.
-export const version = '0.3.0';
+export const version = '0.3.2';
 const made = 'Leftajar ' + version + ', with a made-up child';
 const consoleAt = 'Google Admin console, 31 December 2026';
 const page = 'The parents’ page in Home Assistant 2026.12.4, with made-up children';
@@ -47,6 +47,9 @@ export const shots = {
   childday: { file: 'child-day.webp', from: 'child-day-full', crop: [240, 10, 886, 945], at: made, alt: 'The child’s own page, with the day’s pictures in rows.', caption: 'The child’s own pictures: the same ones that you see.' },
   codes: { file: 'code-box.webp', from: 'code-box', crop: [200, 10, 760, 320], at: made, alt: 'My time with a box called Code and a button, Use a code.', caption: 'Where the child types a code. The box is there only when this laptop has codes.' },
   films: { file: 'films-playing.webp', from: 'films-playing', crop: [200, 10, 1166, 671], at: made, alt: 'A film playing inside Leftajar, with a button, Keep this film in Leftajar, and the fun-time sign.', caption: 'A film saved on the laptop, in Leftajar’s own player.' },
+  // The demo. Taken by leftajar/home-assistant/test/demo.ts.
+  demolaptop: { file: 'demo-laptop.webp', from: '4-warning', at: 'The demo', alt: 'A made-up race in the child’s browser. A box at the top says: About 3 min of fun left today. Save now. At the bottom right a small sign says Fun time, and the minutes left.', caption: 'Juniper’s laptop, when 3 minutes of fun are left.' },
+  demoparent: { file: 'demo-parent.webp', from: '8-asked', phone: true, at: 'The demo', alt: 'The parent’s page. At the top: Juniper asks for 15 min more, one more race, with the buttons Give 15 min, Other and No. Below are Juniper and Rowan, each with a newest picture and the fun left.', caption: 'The parent’s page, when Juniper has asked for more.' },
   // The laptop itself. Taken by hand on a real one.
   extension: { file: 'extension.webp', at: laptop, alt: 'Leftajar’s details in chrome://extensions. It is on, the switch is grey, and there is no Remove button.', caption: 'Under **Details**: the switch at the top is grey and does not move.' },
   windows: { file: 'windows.webp', at: laptop, alt: 'Two Chrome windows side by side: a BBC Bitesize lesson and the game 2048. Both have the Leftajar sign in the toolbar.', caption: 'Homework beside a game. Both are pictured. The labels say that the game is using fun time.' },

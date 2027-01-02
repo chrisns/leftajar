@@ -4,6 +4,10 @@ Leftajar takes a picture of a child's Chromebook screen once a minute and shows 
 
 **Read the documentation: https://chrisns.github.io/leftajar/**
 
+## See it work
+
+With Docker and Node, one command gives you a made-up child's laptop and a made-up parent's page side by side: [the demo](https://chrisns.github.io/leftajar/demo.html).
+
 ## Where it stands
 
 It works on one real Chromebook, with a real Google account and a pretend child. [What has been tested, and what has not](https://chrisns.github.io/leftajar/status.html).
