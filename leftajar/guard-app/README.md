@@ -72,12 +72,12 @@ The code on the guard's screen is the one secret: 16 letters and numbers. A grow
 
 | From | Message |
 |---|---|
-| guard | `{kind:"state", version, sees, covers, pictures, open:[app], sounding:app or null, apps?:[{app,name}]}` at each change, and every 20 seconds |
+| guard | `{kind:"state", version, sees, covers, pictures, open:[app], using:[app], sounding:app or null, apps?:[{app,name}]}` at each change, and every 20 seconds |
 | guard | `{kind:"ask", for:"time" or "site", app}` |
 | guard | `{kind:"picture", id, app, jpeg or null, at:[left,top,width,height]}`, in answer to one below. `at` is in thousandths of the screen |
 | extension | `{kind:"picture", id, app}` |
 | extension | `{kind:"allow", apps:{app:{ms, stay?, cover?}}, covers:[{title,body,opens?,ask}], say:[{id,text}], help}`, the whole of it each time |
 
-`ms` is how long the app may stay open with no more word. `stay` is the same for homework, with the extension gone. An app that is not in the list is shut.
+`using` is the open apps that are in use, and not only in sight behind another. The extension counts those while no window of Chrome's has the keyboard, and one that can be heard always. `ms` is how long the app may stay open with no more word. `stay` is the same for homework, with the extension gone. An app that is not in the list is shut.
 
 The messages are signed and not hidden. They hold the names of apps and the pictures of VLC, and go no further than the laptop.

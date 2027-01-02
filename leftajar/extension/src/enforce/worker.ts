@@ -292,7 +292,7 @@ export function startEnforcing(deps: Deps): Enforcer {
 
   /** One second is counted once: fun before a button's free time, and that before homework, however many are in use. */
   function count({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, apps: ReadonlyMap<string, Judged>, now: number, passed: number): void {
-    data.inApps = appsInUse(sees, seen.state).filter((app) => apps.get(app)?.shut === null);
+    data.inApps = appsInUse(sees, seen).filter((app) => apps.get(app)?.shut === null);
     const used: { j: Judged }[] = seen.tabs.filter((tab) => isUsed(seen, tab)).map((tab) => ({ j: judged.get(tab.id)! })).filter(({ j }) => j.shut === null)
       .concat(data.inApps.map((app) => ({ j: apps.get(app)! })));
     const first = (['fun', 'trust', 'school'] as const).map((as) => used.find(({ j }) => j.uses === as)).find((u) => u !== undefined);
@@ -540,7 +540,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     becomes,
     toldOfMessages: async () => (await loaded()).data.messagesTold,
     appPicture,
-    appPlaying: () => { const app = pictured(); return app !== undefined && sees?.sounding === app; },
+    appPlaying: () => { const app = pictured(); return app !== undefined && (sees?.sounding === app || (last !== null && appsInUse(sees, last).includes(app))); },
     async quiet() {
       const tabs = await queue(async (s) => {
         const judge = judgeAt(s, (await settle(s)).now, deps.decide);

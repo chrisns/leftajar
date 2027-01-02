@@ -23,6 +23,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Base64;
 import android.util.Log;
@@ -92,6 +93,7 @@ public class Guard extends Service {
     /** Who had the keyboard at the last look, and when that became a shut app. Main thread only. */
     private String focused = "";
     private long wentTo;
+    private int held;
     private int sinks;
     private String sinking = "";
     private final ArrayDeque<String> toSay = new ArrayDeque<>();
@@ -190,7 +192,8 @@ public class Guard extends Service {
         boolean veiled = veil;
         long since = shutSince.getOrDefault(over, 0L);
         main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 5000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true) && due(over, since)) front(words); } else if (veiled) { uncover(); if (due(over, since)) front(words); } else cover(over, words); hush(quieten); });
-        tell(now, see, open, sounding);
+        if (!getSystemService(PowerManager.class).isInteractive()) live.clear();
+        tell(now, see, open, live, sounding);
     }
     /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
     private Allowed.Words mayNot(String app, boolean setUp, long now) { return !setUp && doors.contains(app) ? null : allowed.shut(app, now); }
@@ -217,11 +220,11 @@ public class Guard extends Service {
         if (out.isEmpty()) out.add(0);
         return out;
     }
-    private void tell(long now, boolean see, Set<String> open, String sounding) {
+    private void tell(long now, boolean see, Set<String> open, Set<String> using, String sounding) {
         if (!line.up()) return;
         try {
             JSONObject s = new JSONObject().put("kind", "state").put("version", getPackageManager().getPackageInfo(getPackageName(), 0).versionName)
-                .put("sees", see).put("covers", May.cover(this)).put("pictures", Eyes.open() != null).put("open", new JSONArray(open)).put("sounding", sounding == null ? JSONObject.NULL : sounding);
+                .put("sees", see).put("covers", May.cover(this)).put("pictures", Eyes.open() != null).put("open", new JSONArray(open)).put("using", new JSONArray(using)).put("sounding", sounding == null ? JSONObject.NULL : sounding);
             String text = s.toString(), list = names.toString();
             if (text.equals(told) && list.equals(listed) && now - toldAt < tellEvery) return;
             if (!list.equals(listed)) {
@@ -342,7 +345,9 @@ public class Guard extends Service {
         Eyes eyes = Eyes.open();
         if (eyes == null && doors.contains(app) && !app.equals("com.android.vending")) return true;
         String now = eyes == null ? "" : eyes.focused();
-        if (now.equals(app) && !now.equals(focused)) wentTo = System.currentTimeMillis();
+        // Twice running: the keyboard can pass through it for an instant while another window opens.
+        held = now.equals(app) && now.equals(focused) ? held + 1 : 0;
+        if (held == 1) wentTo = System.currentTimeMillis();
         focused = now;
         return Math.max(since, Math.max(wentTo, watcher.came(app))) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
     }

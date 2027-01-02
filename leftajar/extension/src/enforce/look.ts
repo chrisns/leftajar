@@ -14,7 +14,8 @@ export type OpenTab = {
   /** Something of it is in a small box above the rest, moving or not. Paused, it is like a still page on show. */
   boxed: boolean;
 };
-export type Seen = { state: 'active' | 'idle' | 'locked'; tabs: OpenTab[] };
+/** inChrome: one of Chrome's own windows has the keyboard. */
+export type Seen = { state: 'active' | 'idle' | 'locked'; inChrome: boolean; tabs: OpenTab[] };
 
 /** The same two minutes as the pictures, so the clock and the pictures agree on "in use". */
 export const idleSeconds = 120;
@@ -41,7 +42,7 @@ export async function look(judge: Judge): Promise<Seen> {
     return [{ id, area: { left, top, width, height }, focused: w.focused, alwaysOnTop: w.alwaysOnTop }];
   });
   const showing = new Set(onShow(placed, order, []).map((w) => w.id));
-  return { state, tabs: seen.map(({ inFront, hidden, moving, ...tab }) => {
+  return { state, inChrome: windows.some((w) => w.focused && w.state !== 'minimized'), tabs: seen.map(({ inFront, hidden, moving, ...tab }) => {
     const isShown = inFront && !hidden && showing.has(tab.windowId);
     return { ...tab, showing: isShown, busy: tab.busy || (isShown && moving) };
   }) };

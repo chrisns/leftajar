@@ -2,6 +2,7 @@ import { AppId, appNamed, AppRule, limits, type Ask, type LaptopApps } from '@le
 import { stopsAt } from '@leftajar/rules';
 import * as z from 'zod';
 import type { Judge, Judged } from './judge.ts';
+import type { Seen } from './look.ts';
 import type { Say } from './messages.ts';
 import type { Data } from './state.ts';
 import { appCoverFor } from './cover-words.ts';
@@ -26,7 +27,8 @@ const Said = z.discriminatedUnion('kind', [
     /** Can it see which app is open, and may it cover one? Both are a parent's to give, in Android's settings. */
     sees: z.boolean(), covers: z.boolean(),
     /** May it picture the few apps in picturedApps? Also a parent's to give. An older guard says nothing of it. */ pictures: z.boolean().optional(),
-    open: z.array(AppId).max(50), /** Whose sound is heard. */ sounding: AppId.nullable(),
+    open: z.array(AppId).max(50),
+    /** Of those, the ones in use and not only in sight behind another. None with the screen off. An older guard says nothing of it. */ using: z.array(AppId).max(50).optional(), /** Whose sound is heard. */ sounding: AppId.nullable(),
     /** Every app with an icon. Left out when it is the same as before. */
     apps: z.array(AppRule.pick({ app: true, name: true })).max(500).optional(),
   }),
@@ -130,9 +132,15 @@ export function guardLine(open: (address: string) => Socket, opened: () => void,
 
 // ---------- What it is told ----------
 
-/** Open, and with somebody there or a sound coming from it. */
-export const appsInUse = (sees: GuardSees | null, state: 'active' | 'idle' | 'locked'): string[] =>
-  (!sees || state === 'locked' ? [] : [...new Set([...(state === 'active' ? sees.open : []), ...(sees.sounding ? [sees.sounding] : [])])]);
+/**
+ * In use, or with a sound coming from it. While Chrome has the keyboard a silent app is only left open, and homework there is not its fun.
+ * While it does not, the app counts with nobody touching anything, as long as the screen is on: it may be a film with no sound.
+ */
+export function appsInUse(sees: GuardSees | null, { state, inChrome }: Pick<Seen, 'state' | 'inChrome'>): string[] {
+  if (!sees || state === 'locked') return [];
+  const silent = sees.using ? (inChrome ? [] : sees.using) : state === 'active' ? sees.open : [];
+  return [...new Set([...silent, ...(sees.sounding ? [sees.sounding] : [])])];
+}
 
 const day = 24 * 60 * 60_000;
 /** names: as the laptop shows them, for an app that is on no list. */

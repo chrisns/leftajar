@@ -59,6 +59,35 @@ test('homework in an app, one behind that is silent, nobody there, and a sound w
   await pass(laptop, 2);
   expect(laptop.counted).toEqual({ school: 120, fun: 120 });
 });
+test('a film with no sound counts with nobody touching anything, and not once the screen is off', async () => {
+  const laptop = await withGuard({}, [chess]);
+  laptop.chrome.idle = 'idle';
+  laptop.guard.show({ using: [chess] });
+  await settle(laptop);
+  await pass(laptop, 30);
+  expect(laptop.counted).toEqual({ fun: 1800 });
+  laptop.guard.show({ using: [] });
+  await settle(laptop);
+  await pass(laptop, 5);
+  expect(laptop.counted).toEqual({ fun: 1800 });
+});
+test('a paused app left open behind homework in Chrome costs no fun, and one that is heard does', async () => {
+  const laptop = await withGuard({}, [chess]);
+  laptop.guard.show({ using: [chess] });
+  laptop.chrome.open(homework);
+  await settle(laptop);
+  await pass(laptop, 10);
+  expect(laptop.counted).toEqual({ school: 600 });
+  laptop.guard.show({ sounding: chess });
+  await settle(laptop);
+  await pass(laptop, 5);
+  expect(laptop.counted).toEqual({ school: 600, fun: 300 });
+  laptop.guard.show({ sounding: null });
+  for (const w of laptop.chrome.windows) w.focused = false;
+  await settle(laptop);
+  await pass(laptop, 5);
+  expect(laptop.counted).toEqual({ school: 600, fun: 600 });
+});
 test('when fun is used up it is covered to the second with us dead, and homework stays', async () => {
   const laptop = await withGuard({ used: leaving(1) }, [chess]);
   expect(laptop.guard.cover(chess)).toBeNull();
