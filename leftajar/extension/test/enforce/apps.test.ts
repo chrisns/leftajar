@@ -254,3 +254,13 @@ test('a child watching a film in an app touches nothing, and is told all the sam
   await pass(laptop, 1);
   expect(laptop.guard.said.filter((s) => s.text.includes('pictures of VLC'))).toHaveLength(1);
 });
+test('with no limits saved yet, the child is told that VLC is pictured, and then it is', async () => {
+  const vlc = 'org.videolan.vlc';
+  const laptop = await withGuard({ rules: [] }, [vlc]);
+  laptop.guard.show({ pictures: true });
+  await settle(laptop);
+  await pass(laptop, 1);
+  expect(laptop.guard.said.filter((s) => s.text.includes('pictures of VLC'))).toHaveLength(1);
+  expect(await laptop.enforcer.appPicture()).toMatchObject({ page: { url: appUrl(vlc) } });
+  expect(laptop.counted).toEqual({});
+});

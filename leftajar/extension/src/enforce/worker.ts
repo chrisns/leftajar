@@ -246,7 +246,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     if (sees?.pictures && !data.appPicturesTold && !data.news.some((n) => !n.said && n.id.startsWith(appPicturesNews))) addNews(data, appPicturesNews + crypto.randomUUID(), now, appPicturesWords);
     if (sees && !sees.pictures && data.appPicturesTold) data.trouble = 'The guard app may not take pictures any more. Its permission in Android is off.';
     const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
-    const say = judge.rules ? warnings(s, judge, seen, judged, apps, now, nobody) : new Map<number, Say[]>();
+    const say = warnings(s, judge, seen, judged, apps, now, nobody);
     const help = await deps.helpLine().catch(() => null);
     const orders = new Map(seen.tabs.map((tab) => {
       const j = judged.get(tab.id)!;
