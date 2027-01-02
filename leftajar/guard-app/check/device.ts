@@ -129,7 +129,7 @@ await check('an app whose time is up beside open settings, which hide every cove
   beside(`${settings}/.Settings`); await pause(2500); beside(`${chess}/com.example.target.Target`); await until('chess seen', 6, () => sees()?.open.includes(chess)); await pause(1500);
   if (front() || covered()) throw new Error('shut too early');
   allow({ ...normal, [settings]: open, [chess]: { ms: 0, cover: 0 } });
-  await until('our page', 6, front);
+  await until('our page, or the cover if the settings are out of sight', 6, () => front() || covered());
   // Pushed aside, our page comes back, or the cover does: our page fills the screen, and settings that are out of sight hide no cover.
   // Android's log may say nothing of a window that stayed live and comes back. With the accessibility permission the guard looks.
   sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true);
@@ -153,6 +153,33 @@ await check('with a shut app still open behind, our page lets a child go on with
   sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
   sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
 });
+await check('settings that have hung keep nobody waiting: our page comes, homework goes on, and nothing of it is closed when they answer again', async () => {
+  // On a real Chromebook they hung while they opened. Android waits five seconds for each answer from such an app, and no cover came over anything.
+  if (!adb('root').includes('root')) return 'not tried: this pretend device lets nobody freeze an app';
+  adb('wait-for-device'); await pause(1500); adb('forward', 'tcp:' + port, 'tcp:8767');
+  sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 15, () => sees()?.pictures === true);
+  sh('settings put global enable_freeform_support 1'); sh('am force-stop ' + settings); sh('am force-stop ' + chess); home();
+  allow({ ...normal, [settings]: open, [chess]: open, [sums]: open });
+  beside(`${chess}/com.example.target.Target`); await pause(1500); beside(`${settings}/.Settings`); await pause(3000);
+  const of = sh('pidof ' + settings).trim();
+  sh('kill -STOP ' + of);
+  try {
+    allow({ ...normal, [chess]: shut, [sums]: open });
+    await until('our page, with settings hung in front', 14, front);
+    beside(`${sums}/com.example.target.Target`); await pause(2500);
+    for (let i = 0; i < 12; i += 1) { if (front() || covered()) throw new Error('our page came over homework'); await pause(400); }
+    beside(`${chess}/com.example.target.Target`); await until('our page or the cover, at the shut app', 8, () => front() || covered());
+    beside(`${sums}/com.example.target.Target`); await pause(2000);
+  } finally { sh('kill -CONT ' + of); }
+  await pause(5000);
+  if (!/ResumedActivity.*com\.example\.sums/.test(sh('dumpsys activity activities'))) throw new Error('homework was closed when settings answered again');
+  beside(`${settings}/.Settings`); await pause(1000);
+  // It says nothing then, over homework. It only goes back.
+  await until('homework again, and no settings', 9, () => { const a = sh('dumpsys activity activities'); return /ResumedActivity.*com\.example\.sums/.test(a) && !/Hist .*com\.android\.settings\/\S* t\d+\}/.test(a); });
+  sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
+  await end(settings, chess, sums); sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
+  return undefined;
+});
 await check('a permission box, a share sheet or an app that hides covers, left open beside an app whose time is up, does not leave it open', async () => {
   sh('settings put global enable_freeform_support 1');
   const openAll = { ...normal, [chess]: open, [sums]: open, [shy]: open };
@@ -163,7 +190,7 @@ await check('a permission box, a share sheet or an app that hides covers, left o
     if (front() || covered()) throw new Error('shut too early');
     allow({ ...openAll, [chess]: shut });
     await until('our page, or a cover that can be seen, beside ' + String(sight), 6, () => front() || covered());
-    await end(app, chess, 'com.google.android.permissioncontroller', 'com.android.intentresolver'); home(); await pause(800);
+    await end(app, chess, 'com.google.android.permissioncontroller', 'com.android.permissioncontroller', 'com.android.intentresolver'); home(); await pause(800);
   }
   sh('settings delete global enable_freeform_support'); allow(normal); await until('home', 5, () => !front() && !covered());
 });
@@ -291,6 +318,14 @@ await check('VLC on a second screen is pictured there, whatever is on the first'
   on(two, chess); await pause(2000); if ((await ask()).jpeg) throw new Error('pictured with another app over it');
   await end(vlc, chess); start(vlc); await pause(2000); const first = await clear(); if (!first.jpeg || first.screen !== 0) throw new Error('not on the first');
   await end(vlc); sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
+});
+await check('settings on a second screen are left as on the first, and our page says why there too', async () => {
+  const two = screens().find((s) => s !== 0) ?? await plug();
+  sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true);
+  sh('am force-stop ' + settings); home(); allow(normal); await pause(800);
+  sh(`am start --display ${two} -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:${guard}`);
+  await until('our page there', 9, () => pageOn(two));
+  await until('the settings gone', 3, () => !/Hist .*com\.android\.settings\/\S* t\d+\}/.test(sh('dumpsys activity activities')));
 });
 await check('back to one screen', async () => { sh('settings delete secure enabled_accessibility_services'); for (const app of [vlc, chess, sums]) sh('am force-stop ' + app); if (screens().length > 1) await unplug(); home(); allow(normal); await until('home', 8, () => !covered()); });
 await check('the guard killed: it comes back by itself, homework open and fun covered', async () => {

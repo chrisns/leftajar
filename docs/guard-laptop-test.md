@@ -93,7 +93,7 @@ On the same laptop later that day, with version 1 of the guard, the extension fr
 
 Once a film's picture stood still while its clock ran on. The film came over a slow line, and it did not happen again in six more minutes with a picture taken each minute. I do not know why.
 
-### Versions 2 to 5, with ChromeOS Settings turned off
+### Versions 2 to 7, with ChromeOS Settings turned off
 
 On the same laptop later still. "OS settings" is under "Disabled system features" in Google Admin, for the child's unit only.
 
@@ -111,11 +111,16 @@ On the same laptop later still. "OS settings" is under "Disabled system features
 | 8, uninstall | Play's page of the guard says the admin does not allow it |
 | ChromeOS itself crashed | It came back signed in, and the guard and the limits with it |
 | 7, a restart and a sign-in | The guard and Leftajar came back by themselves within seconds. A film in VLC was then pictured at home, and **Stop fun** shut it within six seconds |
+| A film with no sound, in front | 180 seconds of fun used in three minutes |
+| The same film paused, behind homework in Chrome | No fun used in three minutes, and the strip in Chrome says free time |
+| 10 again, version 7 | The guard pressed Back once, about half a second after the page opened. VLC stayed open as it was. Photographed twice |
 
 The crash came three times out of three, on opening an app's menu on the shelf with the keyboard and choosing **Close**. Once it was ChromeOS's own Files app, with no Android window open. The guard was running in the background each time, so I do not know whether it has a part in it. A right click has not been tried.
+
+Once, with version 6, Android's settings hung as they opened ("Settings isn't responding"). The laptop's screen had gone black for a moment just before, and after that Android drew nothing at all, the Play Store included, until `chrome://restart`. I do not know why. It has not come back since. It did show that the guard waited on a hung app, and could then cover nothing. That was repeated on a pretend device, is fixed in version 7, and has a check of its own.
 
 A guard update is offered by the Play Store only while the policy is **Allow install**. Switch, update, and switch back to **Force install**. The Play Store then needs a parent's yes first.
 
 With ChromeOS Settings turned off, a parent who needs Android's settings turns it on again in Google Admin for a moment.
 
-Not tried on a laptop: a permission box over VLC (VLC had its permission already; it passes on a pretend tablet), a small floating window, a second screen, and sleep. A film with no sound, and a paused film behind homework, are counted rightly by the extension from this branch, which that laptop does not have yet.
+Not tried on a laptop: a permission box over VLC (VLC had its permission already; it passes on a pretend tablet), a small floating window, a second screen, and sleep.

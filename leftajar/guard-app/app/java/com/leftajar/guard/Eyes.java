@@ -4,6 +4,8 @@ import android.accessibilityservice.AccessibilityService;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.os.Build;
+import android.os.SystemClock;
+import android.util.Log;
 import android.util.SparseArray;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -14,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Where each app's window is, and a picture of one. Only with the accessibility permission, which a grown-up gives in Android's settings.
@@ -33,14 +36,39 @@ public class Eyes extends AccessibilityService {
     @Override public boolean onUnbind(android.content.Intent i) { running = null; return false; }
     @Override public void onDestroy() { running = null; super.onDestroy(); }
     @Override public void onAccessibilityEvent(AccessibilityEvent e) { Guard.glance(); }
+    /** Windows of an app that has hung, and whose they are. Android waits five seconds for each answer from one, and no cover could come meanwhile. So such a window is asked once, and from then on away from everything else, until it answers. */
+    private final Map<Integer, String> hung = new ConcurrentHashMap<>();
+    private final Map<Integer, String> known = new ConcurrentHashMap<>();
+    /** Whose window it is, or "" if it will not say. */
+    private String whose(AccessibilityWindowInfo w) {
+        int id = w.getId();
+        String app = hung.get(id);
+        if (app != null) return app;
+        long from = SystemClock.elapsedRealtime();
+        AccessibilityNodeInfo root = w.getRoot();
+        if (root != null && root.getPackageName() != null) { app = root.getPackageName().toString(); known.put(id, app); return app; }
+        app = known.getOrDefault(id, "");
+        if (root != null || SystemClock.elapsedRealtime() - from < 1000) return "";
+        Log.i("LeftajarGuard", "hung: " + app);
+        if (hung.put(id, app) == null) new Thread(() -> {
+            while (running == this && here(id)) { AccessibilityNodeInfo now = w.getRoot(); if (now != null) break; SystemClock.sleep(300); }
+            hung.remove(id);
+            Log.i("LeftajarGuard", "answers again, or gone");
+        }, "hung").start();
+        return app;
+    }
+    private boolean here(int id) { for (AccessibilityWindowInfo w : everywhere()) if (w.getId() == id) return true; return false; }
+    private AccessibilityWindowInfo inUse() { for (AccessibilityWindowInfo w : everywhere()) if (w.isActive()) return w; return null; }
     /** Whose window is in use, or "". */
-    String active() { AccessibilityNodeInfo root = getRootInActiveWindow(); return root == null || root.getPackageName() == null ? "" : root.getPackageName().toString(); }
+    String active() { AccessibilityWindowInfo w = inUse(); return w == null ? "" : whose(w); }
+    /** It would take a press of Back later, when something else may be in front. */
+    boolean hangs() { AccessibilityWindowInfo w = inUse(); return w != null && hung.containsKey(w.getId()); }
     /** Whose window has the keyboard, or "": then it is none of Android's, so Chrome is in use or the shelf. */
     String focused() {
-        for (List<AccessibilityWindowInfo> screen : all().values()) for (AccessibilityWindowInfo w : screen) if (w.isFocused() && w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) return owner(w);
+        for (AccessibilityWindowInfo w : everywhere()) if (w.isFocused() && w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) return whose(w);
         return "";
     }
-    private static String owner(AccessibilityWindowInfo w) { AccessibilityNodeInfo root = w.getRoot(); return root == null || root.getPackageName() == null ? "" : root.getPackageName().toString(); }
+    int window() { AccessibilityWindowInfo w = inUse(); return w == null ? -1 : w.getId(); }
     /** By screen, and on each the front one first. getWindows() knows only the first screen. */
     private Map<Integer, List<AccessibilityWindowInfo>> all() {
         SparseArray<List<AccessibilityWindowInfo>> found = getWindowsOnAllDisplays();
@@ -48,6 +76,7 @@ public class Eyes extends AccessibilityService {
         for (int i = 0; i < found.size(); i++) out.put(found.keyAt(i), found.valueAt(i));
         return out;
     }
+    private List<AccessibilityWindowInfo> everywhere() { List<AccessibilityWindowInfo> out = new ArrayList<>(); all().values().forEach(out::addAll); return out; }
     void back() { performGlobalAction(GLOBAL_ACTION_BACK); }
     @Override public void onInterrupt() { }
 
@@ -58,7 +87,7 @@ public class Eyes extends AccessibilityService {
             if (w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
             Rect at = new Rect();
             w.getBoundsInScreen(at);
-            if (!at.isEmpty()) out.add(new Window(owner(w), at, screen));
+            if (!at.isEmpty()) out.add(new Window(whose(w), at, screen));
         } });
         return out;
     }
