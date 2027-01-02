@@ -58,6 +58,16 @@ Google lets nothing but a person make a new item.
 
 ## Test instructions
 
+The box holds 500 characters in all, so this is the whole of it:
+
+```text
+Private extension for one family. With no server you can see the setup page, with the full disclosure and consent button. Nothing is pictured or sent before consent. Ask us for a test server.
+New in 0.3.2: works with our Android app Leftajar Guard at ws://100.115.92.2:8767, inside the laptop. It covers apps when time is up and reports which are open. It may picture VLC only. No code comes from it. No new permission.
+Source, with server, app and VLC build: https://github.com/chrisns/leftajar
+```
+
+The longer answers, for a reviewer who asks:
+
 > This is a private extension for one family. The publisher, cns.me Limited, cannot see its pictures. The person who wrote it is a parent in that family, and sees them only as a parent. It sends only to the family's own server, which runs on a machine in their home. It runs inside their Home Assistant, whose sign-in page can also be opened from the internet, so that a parent can use it when away. It holds a child's pictures, so no login can be given to it. If you need to see the whole thing work, please ask, and a test server with a made-up family can be set up.
 >
 > Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.

@@ -18,6 +18,7 @@ The person who wrote Leftajar is also a parent who uses it. They see their own c
 - **If a parent adds Leftajar Guard**, an app that makes the limits hold for Android apps too:
   - the names of all the Android apps in the laptop’s launcher, opened or not, and how long each was in use on each day.
   - a picture of VLC, once a minute while it is open, if a grown-up gives the guard Android’s accessibility permission. The child is told on the screen first, and sees these pictures with the others. No picture is taken while another Android app’s window is over VLC, and no other Android app is pictured.
+  - The guard uses that same permission to see which windows are open, and to press Back in Android settings that are shut. It reads no words in any app.
 - **The name and address of each page pictured.** The part of the address after a `?` or `#` is taken off first.
 - **Which video call service was opened, and when.** Never who was on the call or what was said.
 - **If a parent has set limits:** the minutes of fun, free and school time. Also what the child asks for or says the time was for, and the page it was about.
@@ -38,7 +39,7 @@ For one purpose: so that a parent and child can look at the child’s time onlin
 
 ## Where it goes
 
-The extension sends it to the family’s own server, at the address that a parent sets, over an encrypted (HTTPS) connection. It sends it nowhere else. Leftajar Guard sends nothing to any server: it talks only to Leftajar in Chrome, on the same laptop. It is not sold, and not used for advertising, credit or training AI. There are no analytics.
+The extension sends it to the family’s own server, at the address that a parent sets, over an encrypted (HTTPS) connection. It sends it nowhere else. Leftajar Guard sends nothing to any server: it talks only to Leftajar in Chrome, on the same laptop. What passes between the two is signed, so that neither can be imitated, but not encrypted, and does not leave the laptop. It is not sold, and not used for advertising, credit or training AI. There are no analytics.
 
 The server is a machine that the family runs. They may let it be opened from the internet, so that a parent can sign in when away from home.
 
