@@ -33,6 +33,14 @@ public class Eyes extends AccessibilityService {
     @Override public void onAccessibilityEvent(AccessibilityEvent e) { Guard.glance(); }
     /** Whose window is in use, or "". */
     String active() { AccessibilityNodeInfo root = getRootInActiveWindow(); return root == null || root.getPackageName() == null ? "" : root.getPackageName().toString(); }
+    /** Whose window has the keyboard, or "": then it is none of Android's, so Chrome is in use or the shelf. */
+    String focused() {
+        for (AccessibilityWindowInfo w : getWindows()) if (w.isFocused() && w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) {
+            AccessibilityNodeInfo root = w.getRoot();
+            return root == null || root.getPackageName() == null ? "" : root.getPackageName().toString();
+        }
+        return "";
+    }
     void back() { performGlobalAction(GLOBAL_ACTION_BACK); }
     @Override public void onInterrupt() { }
 

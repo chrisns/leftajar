@@ -116,9 +116,9 @@ await check('with the accessibility permission it goes back out of the settings,
   sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
   home(); await until('no cover at home', 5, () => !covered());
 });
+const beside = (what: string): string => sh(`am start --windowingMode 5 -n ${what}`);
 await check('an app whose time is up beside open settings, which hide every cover, gets our page in front', async () => {
   // As windows on a Chromebook. There one window of settings, far behind Chrome, left a film without its cover.
-  const beside = (what: string): string => sh(`am start --windowingMode 5 -n ${what}`);
   sh('settings put global enable_freeform_support 1'); sh('am force-stop ' + settings); sh('am force-stop ' + chess); home();
   allow({ ...normal, [settings]: open, [chess]: open });
   beside(`${settings}/.Settings`); await pause(2500); beside(`${chess}/com.example.target.Target`); await until('chess seen', 6, () => sees()?.open.includes(chess)); await pause(1500);
@@ -131,6 +131,20 @@ await check('an app whose time is up beside open settings, which hide every cove
   beside(`${chess}/com.example.target.Target`); await pause(300); await until('our page or the cover, when it is pushed aside', 8, () => front() || covered());
   sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
   sh('am force-stop ' + settings); sh('am force-stop ' + chess); sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
+});
+await check('with a shut app still open behind, our page lets a child go on with homework', async () => {
+  // It came back every second over everything, on a real Chromebook too, as long as the Play Store was open behind it.
+  sh('settings put global enable_freeform_support 1'); home(); allow({ ...normal, [settings]: open, [sums]: open });
+  for (const shut of [settings, chess]) {
+    allow({ ...normal, [settings]: open, [chess]: open, [sums]: open });
+    beside(`${settings}/.Settings`); await pause(2000); if (shut === chess) { beside(`${chess}/com.example.target.Target`); await pause(1500); }
+    allow({ ...normal, [settings]: shut === settings ? { ms: 0, cover: 0 } : open, [chess]: shut === chess ? { ms: 0, cover: 0 } : open, [sums]: open });
+    await until('our page', 6, front);
+    beside(`${sums}/com.example.target.Target`); await pause(2500);
+    for (let i = 0; i < 8; i += 1) { if (front() || covered()) throw new Error('our page came over homework, with ' + shut + ' behind'); await pause(400); }
+    sh('am force-stop ' + sums); sh('am force-stop ' + chess); sh('am force-stop ' + settings); home(); await pause(800);
+  }
+  sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
 });
 await check('time that ends with nobody speaking is covered to the second', async () => {
   start(chess); await until('open', 5, () => !covered());

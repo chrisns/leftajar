@@ -84,6 +84,9 @@ public class Guard extends Service {
     private long breathFrom = -betweenBreaths, frontAt, leftAt = -betweenBreaths, leaveFrom = -betweenBreaths, lookedAt = -betweenBreaths, sankAt = -60_000;
     /** What to say when the settings have been left. Main thread only. */
     private Allowed.Words leaving;
+    /** Who had the keyboard at the last look, and when that became a shut app. Main thread only. */
+    private String focused = "";
+    private long wentTo;
     private int sinks;
     private String sinking = "";
     private final ArrayDeque<String> toSay = new ArrayDeque<>();
@@ -171,7 +174,7 @@ public class Guard extends Service {
         boolean veil = false;
         for (String app : seen) veil |= hides(app);
         boolean veiled = veil;
-        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 2000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true)) front(words); } else if (veiled) { uncover(); if (over.equals(inUse(front))) front(words); } else cover(over, words); hush(quieten); });
+        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 5000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true) && due(over)) front(words); } else if (veiled) { uncover(); if (due(over)) front(words); } else cover(over, words); hush(quieten); });
         tell(now, see, open, sounding);
     }
     /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
@@ -301,8 +304,18 @@ public class Guard extends Service {
         }
         return now - leaveFrom < 3000;
     }
-    /** Android's log is silent when a window that stayed live comes back in front on a Chromebook. With the accessibility permission we can look. */
-    private static String inUse(String front) { Eyes eyes = Eyes.open(); String active = eyes == null ? "" : eyes.active(); return active.isEmpty() ? front : active; }
+    /**
+     * Our page answers each time the child goes to the shut app, and only then. Its window may stay open behind for hours, and a page that kept
+     * coming back for that would keep them from Chrome and their homework. Android's log is silent when a window that stayed live comes back in
+     * front on a Chromebook, so with the accessibility permission we also look who has the keyboard.
+     */
+    private boolean due(String app) {
+        Eyes eyes = Eyes.open();
+        String now = eyes == null ? "" : eyes.focused();
+        if (now.equals(app) && !now.equals(focused)) wentTo = System.currentTimeMillis();
+        focused = now;
+        return Math.max(wentTo, watcher.came(app)) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
+    }
     private Rect nearlyAll() { Rect all = new Rect(windows().getMaximumWindowMetrics().getBounds()); all.inset(4, 4); return all; }
     private boolean front(Allowed.Words w) {
         long now = SystemClock.elapsedRealtime();
