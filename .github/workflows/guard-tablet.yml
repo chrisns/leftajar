@@ -19,10 +19,11 @@ jobs:
       - name: The tablet
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME=$HOME/avd; mkdir -p $ANDROID_AVD_HOME
           ls -l /dev/kvm; S=$ANDROID_HOME; M=$(ls -d $S/cmdline-tools/*/bin | tail -1)
           (yes || true) | $M/sdkmanager "emulator" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "system-images;android-36;default;x86_64" >/dev/null
           echo no | $M/avdmanager create avd -n t -k "system-images;android-36;default;x86_64" -d pixel_tablet --force >/dev/null
-          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> ~/.android/avd/t.avd/config.ini
+          printf 'hw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> $ANDROID_AVD_HOME/t.avd/config.ini
           nohup $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -no-metrics > emu.log 2>&1 &
           timeout 400 $S/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; input keyevent 82; uptime'
       - name: Build and try
