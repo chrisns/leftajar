@@ -32,9 +32,17 @@ jobs:
           export PATH=$PATH:$ANDROID_HOME/platform-tools GUARD_SDK=$ANDROID_HOME JAVA_HOME=$JAVA_HOME_17_X64 ANDROID_SERIAL=emulator-5554
           npm ci --ignore-scripts >/dev/null 2>&1; cd guard-app; ./build.sh >/dev/null 2>&1; check/target/build.sh >/dev/null 2>&1; ls out/guard.apk out/target/*.apk | wc -l
           sleep 45
-          # Numbers and line numbers only. What they mean is in check/device.ts.
-          for i in 1 2 3; do
-            echo "== run $i"; node check/device.ts > full.txt 2>&1 || true
-            n=0; while IFS= read -r l; do case "$l" in PASS*) n=$((n+1)); echo "$n ok" ;; FAIL*) n=$((n+1)); echo "$n FAILED $(printf %s "$l" | base64 -w0)" ;; *) echo "- $(printf %s "$l" | base64 -w0)" ;; esac; done < full.txt
-            adb shell uptime
-          done
+          echo H4sIAKkvOWsC/61VbW/bNhD+7l9xM4ZKRBTFbrd9sKsMQ+aiQLd4MLAVg+u1lHSWOcukQFJWnKT/fUdKstcOSVe0/mCfqHt77h4/FLtKaQvmYCKNgyohI+a62C/HqynsVI6nk6d0YhJVoQwrFmvkecgGOa5BYxXyKI1kMmaTAdCnKFXKSzD+gRuDrkScqVrakLPLZBxx/8okhhJVJc/QZWAg1iCTZARYGoQP3kWSDVyhITcHmcG6lpkVSkK2wWwbNhtuJ2CsFrKI4G+VTiBkkFxCLbdSNZJN4DetdsLg870S+SXcDaNhpqSxoGR5gAQqrTI0Jka5j+fXv/wJP4LEBhZYzG6q8OO3DCYg67KcvpFtlh3XW8oSHrtgveG6MJvwXakKOLdwewvBt3f2ffCOUfBXAvNGghtd6LE8eQLfOCO2aKxPxhjtyNZaTp2jazUMrl7Orl5BAGfgPGJTCprzKILvRuw49ovlX/z8FlYXhYggCBibDtmA6nheJMFG7TBoF85pkULmeEP7abiwHZKgEXYDnPDXFnhVEShRluA4BCluKGLIppA+EMyhQk0wjRtNqm6ouKuVqvyQmCWfpKvTs/s69v2ZPUSgag0VLxBKtIZ8s40ocygUkQN8uIPaKL0NImhX1i7EsWitNIQUB27ARIHxtLWek/m0s8/IZvBBV31GvwLn9J/MY/YQPF+y5Z1HpdawNGgt8cVEroAxK3Zq7tOejhY9MRbz369/PnZFP4F/cOG0/0e6auHRX1yUYdBPlAb2QwRrraSP/h9OXRt+HQZRBo9XvfPE97E0uft7yNQeNZI2MbAbrRoq+pjPXVdv/sdsAS/nv85ezxevqGa3LZR5aOpdP6wI+umRh1thSL/vP93C2EvbC+5kzWubA/EQJB/j1WemtdKnOUHGdwgu+ZGQUcvPfkN+XS2rA+aRfzE60q6gP4YcieluL1mtCYnkaYn5W545cRSpKIU9vCW135OYmFOZitcGw2ej0YiOvhY6mvuRF90V8xFMEPI0Z7pqlhO+OnMHZ2aZTlYDt4hWvvzFsmwnEZyf4y2V4xoNWF07dl5cbZSiEj+RTO8J4/0CjSr3/zroHF5rUhjU90JalFZ3XherCGgZnX75Yo4x1/UuRR26ARdo6YqpQKs4rUl7YopyshebfEu6C5fw7PtexCmT55sj0/GMDdqLOQqagMWNFhZDwwb/AH42/yPfBwAA | base64 -d | gunzip > /tmp/patch.py
+          show() { gzip -9c "$1" | base64 -w3000 | sed "s/^/@@$2 /"; }
+          export ONLY=
+          if [ ${{ matrix.n }} != 3 ]; then
+            python3 /tmp/patch.py check/device.ts home; export ONLY='^(it asks for each|before it is joined|it joins with|an allowed app|homework )'
+            adb logcat -G 16M; adb logcat -c; node check/device.ts > full.txt 2>&1 || true; show full.txt out
+            adb logcat -d -v threadtime -s zz LeftajarGuard > l1.txt; adb logcat -b events -d -v threadtime | grep -E 'wm_(create|resume|pause|stop|restart|set_resumed|on_resume|on_paused|on_top_resumed|finish|focused|task_to_front|new_intent|destroy)|input_focus' | grep -E 'settings|example|leftajar|launcher' > l2.txt || true
+            sort -k2,2 l1.txt l2.txt | tail -n 6000 > l.txt; show l.txt log
+          else
+            python3 /tmp/patch.py check/device.ts rest
+            for i in 1 2; do adb logcat -G 16M; adb logcat -c; node check/device.ts > full.txt 2>&1 || true; show full.txt out$i; adb logcat -d -v threadtime -s zz LeftajarGuard > l.txt; show l.txt log$i; done
+            adb shell am start -n com.example.sums/com.example.target.Target --ez shares true > s.txt 2>&1; sleep 6
+            adb shell 'dumpsys window windows | grep -E "Window #|isOnScreen"; pm list packages | grep -iE "resolver|permissionc"; dumpsys window | grep mCurrentFocus' >> s.txt; adb logcat -d | grep -iE 'chooser|resolver|START u0' | tail -40 >> s.txt; show s.txt sheet
+          fi
