@@ -39,7 +39,7 @@ final class Check {
         w.event(R, "settings", "Home", 55_100); w.event(R, "settings", "Network", 55_400); w.event(R, "settings", "Home", 55_700);
         w.event(P, "settings", "Home", 56_000); w.event(P, "settings", "Network", 56_100); w.event(R, "settings", "Home", 56_500);
         w.event(S, "settings", "Network", 57_100); w.event(P, "settings", "Home", 57_500); w.event(S, "settings", "Home", 58_000);
-        is(w.open(), set(), "logged twice, closed once"); is(w.came("settings"), 56_500L, "when it last came");
+        is(w.open(), set(), "logged twice, closed once");
         w.event(R, "film", "A", 60_000); w.event(R, "film", "A", 70_000); w.event(P, "film", "A", 80_000); w.event(S, "film", "A", 80_500);
         is(w.live(), set("film"), "two windows of one app, and one is shut");
 

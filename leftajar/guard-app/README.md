@@ -12,7 +12,7 @@ It is not finished until it has passed on a real Chromebook, joined to the exten
 - Android's Settings, the Play Store and the app installers are "Ask first" until a parent says otherwise, because from there a child could stop the guard.
 - A film in Android's small floating window is counted, and put away when its time ends. A sound that plays on with its app closed is counted as that app and stopped.
 - Pictures of VLC only, once a minute, beside the pictures of pages. They start when a grown-up gives the guard Android's accessibility permission, and after the child has been told on the screen. The child sees them in My pictures. Of every other app it says the name and how long it was open.
-- No picture can hold a call. VLC cannot make one, the picture is of VLC's own window, and Android's picture has nothing of Chrome's in it. If a window of any other Android app is over VLC, or Chrome is in front, there is no picture. Adding an app to the list means asking first whether anybody can talk or write to anybody in it.
+- Calls are kept out. VLC cannot make one, the picture is of VLC's own window, and if a window of any other Android app is over VLC there is no picture. Android's picture should have nothing of Chrome's in it: on the one Chromebook tried, a floating Chrome video over VLC was left out, and with Chrome in front there was no picture. Adding an app to the list means asking first whether anybody can talk or write to anybody in it.
 
 ## To let a child have one more app
 

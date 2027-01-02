@@ -23,7 +23,6 @@ final class Watcher {
     private String sounds;
     private long soundedAt;
     private final Map<String, One> screens = new LinkedHashMap<>();
-    private final Map<String, Long> came = new LinkedHashMap<>();
     private String front = "";
 
     synchronized void event(int type, String app, String screen, long at) {
@@ -37,7 +36,6 @@ final class Watcher {
             one.app = app;
             screens.put(id, one);
         }
-        if (type == RESUMED) came.put(app, at);
         if (type == RESUMED && one.live > 0 && one.pausedAt < one.since && at - one.since < TWICE) { one.since = at; front = app; }
         else if (type == RESUMED) { one.live++; one.since = at; front = app; }
         else if (type == PAUSED) { one.live = Math.max(0, one.live - 1); one.paused++; one.pausedAt = at; }
@@ -73,8 +71,6 @@ final class Watcher {
         soundedAt = now;
         return sounds;
     }
-    /** When it last came to the front, or 0. */
-    synchronized long came(String app) { return came.getOrDefault(app, 0L); }
     /** The last to come to the front, also once it has gone. A sound with no app open is taken to be its. */
     synchronized String front() { return front; }
 }
