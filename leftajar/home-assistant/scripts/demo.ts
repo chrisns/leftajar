@@ -70,6 +70,8 @@ export async function startDemo({ windows, say, fun = limits.fun, warnAt = limit
     const { children } = await until('the server', () => parent('overview', {}));
     const childId = (of: string): string => children.find((c) => c.name === of)!.childId;
 
+    say('Home Assistant is up, with Leftajar in it. Next come two children, and an hour of Rowan\'s pictures.');
+
     // ---- The limits ----
     for (const child of [exampleRules.juniper, exampleRules.rowan]) {
       const { childId: _c, version: _v, startsOn: _s, savedBy: _b, savedAt: _a, ...draft } = child;
@@ -94,6 +96,8 @@ export async function startDemo({ windows, say, fun = limits.fun, warnAt = limit
     await rowan('heartbeat', { sentAt: new Date().toISOString(), version, waiting: 0, picturesFailing: false, chrome: '143', watchesCalls: true });
     const filmAt = out + 'The made-up race.webm';
     writeFileSync(filmAt, await filmed);
+
+    say('Next, Juniper\'s laptop.');
 
     // ---- The child's laptop ----
     const shown = { channel: 'chromium', headless: !windows, ...(windows && { ignoreDefaultArgs: ['--enable-automation'] }) } as const;
@@ -120,6 +124,8 @@ export async function startDemo({ windows, say, fun = limits.fun, warnAt = limit
     await setup.getByLabel('Server address').fill(origin);
     await setup.getByLabel('A name for this laptop').fill('Blue laptop');
     await setup.evaluate('scrollTo(0, 0)');
+
+    say('Last, the parent\'s page.');
 
     // ---- The parent's page ----
     const phoneBrowser = await chromium.launch({ ...shown, args: [...quiet, '--window-position=950,30', '--window-size=500,820', '--no-proxy-server'] });
