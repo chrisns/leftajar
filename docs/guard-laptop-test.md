@@ -93,6 +93,28 @@ On the same laptop later that day, with version 1 of the guard, the extension fr
 
 Once a film's picture stood still while its clock ran on. The film came over a slow line, and it did not happen again in six more minutes with a picture taken each minute. I do not know why.
 
-Version 2 of the guard has an answer to the two faults. It presses Back in settings that are shut, until they are gone, and only then says why. And where a window of theirs would hide the cover, our page comes in front instead. Both have a check in `check/device.ts`. Both are still to be tried on the laptop, with "OS settings" under "Disabled system features" turned off in Google Admin as well.
+### Versions 2 to 5, with ChromeOS Settings turned off
 
-Not tried: a small window, the task manager, sleep, and a restart or sign-in.
+On the same laptop later still. "OS settings" is under "Disabled system features" in Google Admin, for the child's unit only.
+
+| What | Found |
+|---|---|
+| 9, ChromeOS Settings: its icon, its address, "Date and time settings" in the launcher, **App info** on the shelf | "Settings is blocked" each time |
+| 10, a link from VLC to Android's settings | The guard pressed Back within a second, before the list had loaded, and our page said why |
+| 10, a window of Android's settings left open and brought back | Never in sight: our page came first |
+| 3, **Stop fun** with a window of Android's settings, or the share sheet, left open | VLC shut each time |
+| Homework with VLC, the Play Store and Android's settings shut but open behind it | It can be used, and our page does not come back over it. Version 4 failed this |
+| The play button in ChromeOS's media controls, with VLC shut | Paused again within half a second |
+| VLC's own **Resume audio playback**, on the shelf, with fun stopped | Our page, and no sound |
+| 12, the Play Store | Our page. It opens on a parent's yes |
+| VLC's **Display over other apps** | Off, and VLC's own way to turn it on is shut too |
+| 8, uninstall | Play says the admin does not allow it |
+| ChromeOS itself crashed | It came back signed in, and the guard and the limits with it |
+
+That crash is not the guard's. Opening an app's menu on the shelf with the keyboard and choosing **Close** brings it on, and it did so with ChromeOS's own Files app and nothing from Android open.
+
+A guard update is offered by the Play Store only while the policy is **Allow install**. Switch, update, and switch back to **Force install**. The Play Store then needs a parent's yes first.
+
+With ChromeOS Settings turned off, a parent who needs Android's settings turns it on again in Google Admin for a moment.
+
+Not tried on a laptop: a permission box over VLC (VLC had its permission already; it passes on a pretend tablet), a small floating window, a second screen, sleep, and a restart or sign-in. A film with no sound, and a paused film behind homework, are counted rightly by the extension from this branch, which that laptop does not have yet.
