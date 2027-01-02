@@ -184,14 +184,14 @@ test("times are the household's, summer and winter", () => {
   expect(clock('2027-06-07T23:02:00Z', timeZone)).toBe('00:02');
   // A computer on UK time gets those right with the zone ignored. No machine can be in both of these.
   const now = Date.parse('2026-12-22T16:42:00Z');
-  expect(['Pacific/Auckland', 'America/Los_Angeles'].map((zone) => sayWhen('2026-12-22T09:05:00Z', now, zone))).toEqual(['Yesterday at 22:05', 'at 01:05']);
+  expect(['Pacific/Auckland', 'America/Los_Angeles'].map((zone) => sayWhen('2026-12-22T09:05:00Z', now, zone))).toEqual(['yesterday at 22:05', 'at 01:05']);
   expect([sayDay(today, today), sayDay('2026-12-21', today), sayDay('2026-12-19', today)]).toEqual(['Today', 'Yesterday', 'Saturday 19 December']);
   expect([1, 60, 90, 485].map((m) => duration(m * 60_000))).toEqual(['1 min', '1 h', '1 h 30 min', '8 h 5 min']);
 });
 test('how long since a laptop was heard from', () => {
   const now = Date.parse('2026-12-22T16:42:00Z');
   const said = ['2026-12-22T16:41:00Z', '2026-12-22T16:43:00Z', '2026-12-22T16:30:00Z', '2026-12-22T09:05:00Z', '2026-12-21T20:15:00Z', '2026-12-18T20:15:00Z'].map((t) => sayWhen(t, now, timeZone));
-  expect(said).toEqual(['just now', 'just now', '12 min ago', 'at 09:05', 'Yesterday at 20:15', 'Friday 18 December at 20:15']);
+  expect(said).toEqual(['just now', 'just now', '12 min ago', 'at 09:05', 'yesterday at 20:15', 'Friday 18 December at 20:15']);
   // Home gone, or its answer old: "just now" would be said without knowing.
   expect(sayWhen('2026-12-22T16:41:00Z', now, timeZone, false)).toBe('at 16:41');
 });
@@ -310,7 +310,7 @@ test('a full laptop: make room before a restart. A nearly full server says so, a
 test('a laptop says when it first joined, unless the server is too old to say', () => {
   const { overview } = pretendHousehold();
   const drawn = (joinedAt: string | undefined): string => laptopLine({ ...overview.children[0]!.laptops[0]!, joinedAt }, null, Date.parse('2026-12-22T16:42:00Z'), timeZone).text;
-  expect(drawn('2026-12-21T07:41:00Z')).toContain('<dt>First joined</dt><dd>Yesterday at 07:41</dd>');
+  expect(drawn('2026-12-21T07:41:00Z')).toContain('<dt>First joined</dt><dd>yesterday at 07:41</dd>');
   expect(drawn(undefined)).not.toContain('First joined');
 });
 const kept = { keepId: 'k1', by: 'Alex', extendedBy: null, letGoBy: null, keptAt: '2026-12-20T18:00:00Z', note: 'Unkind <b>words</b>', from: '2026-12-08T16:50:00Z', to: '2026-12-08T17:05:00Z', pictures: 16, reviewOn: '2026-12-26', goesOn: '2027-01-02' };
@@ -352,7 +352,7 @@ test('a laptop says which Chrome it runs, once it has told us', () => {
   const { overview } = pretendHousehold();
   const now = Date.parse('2026-12-22T16:42:00Z');
   const drawn = (more: object): string => laptopLine({ ...overview.children[0]!.laptops[0]!, chrome: undefined, ...more }, overview.newestVersion, now, timeZone).text;
-  expect(drawn({ chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' } })).toContain('<dt>Chrome</dt><dd>160, first seen Yesterday at 07:41</dd>');
+  expect(drawn({ chrome: { version: '160', firstSeen: '2026-12-21T07:41:00Z' } })).toContain('<dt>Chrome</dt><dd>160, first seen yesterday at 07:41</dd>');
   expect(drawn({})).not.toContain('<dt>Chrome</dt>');
 });
 
