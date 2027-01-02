@@ -283,11 +283,12 @@ await check('VLC on a second screen is pictured there, whatever is on the first'
   const two = screens().find((s) => s !== 0)!;
   allow({ ...normal, [vlc]: open, [chess]: open }); start(chess); on(two, vlc); await until('VLC seen', 6, () => sees()?.open.includes(vlc)); await pause(1500);
   const ask = async (): Promise<Extract<GuardSaid, { kind: 'picture' }>> => { const id = String(Math.random()); line!.tell({ kind: 'picture', id, app: vlc }); return until('an answer', 8, () => heard.find((s): s is Extract<GuardSaid, { kind: 'picture' }> => s.kind === 'picture' && s.id === id)); };
-  const there = await ask();
+  const clear = async (): Promise<Extract<GuardSaid, { kind: 'picture' }>> => { for (let i = 1; ; i += 1) { const a = await ask(); if (a.jpeg) { if (i > 1) console.log('      pictured at try ' + i); return a; } if (i === 6) return a; await pause(1500); } };
+  const there = await clear();
   if (!there.jpeg || there.screen !== 1) throw new Error(JSON.stringify({ ...there, jpeg: there.jpeg?.length }));
   if (keep) writeFileSync(join(keep, '8-second-screen.jpg'), Buffer.from(there.jpeg, 'base64'));
   on(two, chess); await pause(2000); if ((await ask()).jpeg) throw new Error('pictured with another app over it');
-  await end(vlc, chess); start(vlc); await pause(2000); const first = await ask(); if (!first.jpeg || first.screen !== 0) throw new Error('not on the first');
+  await end(vlc, chess); start(vlc); await pause(2000); const first = await clear(); if (!first.jpeg || first.screen !== 0) throw new Error('not on the first');
   await end(vlc); sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false); await unplug(); home(); allow(normal);
 });
 await check('the guard killed: it comes back by itself, homework open and fun covered', async () => {

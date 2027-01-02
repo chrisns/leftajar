@@ -69,13 +69,17 @@ public class Eyes extends AccessibilityService {
     void picture(String app, Seen seen) {
         List<Window> before = windows();
         Window its = clear(before, app, may);
-        if (its == null) { seen.none("not clear: " + before); return; }
+        if (its == null) { seen.none("not clear: " + before + " of screens " + all().keySet()); return; }
         takeScreenshot(its.screen, getMainExecutor(), new TakeScreenshotCallback() {
             @Override public void onFailure(int code) { seen.none("Android said " + code); }
             @Override public void onSuccess(ScreenshotResult r) {
                 Bitmap all = null, copy = null;
                 try {
-                    if (!windows().equals(before)) { seen.none("it moved"); return; }
+                    List<Window> now = windows();
+                    // Only its own screen. What moves on another cannot come into this picture.
+                    now.removeIf((w) -> w.screen != its.screen);
+                    before.removeIf((w) -> w.screen != its.screen);
+                    if (!now.equals(before)) { seen.none("it moved: " + before + " then " + now); return; }
                     all = Bitmap.wrapHardwareBuffer(r.getHardwareBuffer(), r.getColorSpace());
                     copy = all == null ? null : all.copy(Bitmap.Config.ARGB_8888, false);
                     Rect in = new Rect(its.at);
