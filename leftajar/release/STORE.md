@@ -1,6 +1,6 @@
 # On the Chrome Web Store, privately
 
-A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.0 was approved by 1 January 2027, and is out.** No laptop has moved to it yet, so until then releases go out as `OWN-KEY.md` says.
+A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.1 was approved and let out on 2 January 2027.** No laptop has moved to it yet, so until then releases go out as `OWN-KEY.md` says.
 
 ## The first upload, by hand
 
@@ -22,6 +22,8 @@ Google lets nothing but a person make a new item.
 > Leftajar takes a picture of the Chrome windows on a child's Chromebook once a minute and sends it to a server that the family runs at home. It is open about it: the laptop shows in plain words what it does before it starts, it has a sign in the toolbar, and the child can see the pictures too.
 >
 > Parents can also set limits on fun time and sites. The child sees the same limits, is told why a page closed, and can ask for more time. Films saved on the laptop play inside Leftajar, so that they count as fun time too.
+>
+> With Leftajar Guard, a separate Android app that a parent can add, the limits hold for Android apps too. Parents then see which apps were open and for how long, and VLC, a film player, may be pictured while it is open. No other Android app is.
 >
 > It is made to leave out banks, sign-in and password pages, video calls and a list of help sites, and the parent is never told which page was left out. A page it does not recognise may be pictured. The camera and microphone are never used.
 >
@@ -56,11 +58,23 @@ Google lets nothing but a person make a new item.
 
 ## Test instructions
 
+The box holds 500 characters in all, so this is the whole of it:
+
+```text
+Private extension for one family. With no server you can see the setup page, with the full disclosure and consent button. Nothing is pictured or sent before consent. Ask us for a test server.
+New in 0.3.2: works with our Android app Leftajar Guard at ws://100.115.92.2:8767, inside the laptop. It covers apps when time is up and reports which are open. It may picture VLC only. No code comes from it. No new permission.
+Source, with server, app and VLC build: https://github.com/chrisns/leftajar
+```
+
+The longer answers, for a reviewer who asks:
+
 > This is a private extension for one family. The publisher, cns.me Limited, cannot see its pictures. The person who wrote it is a parent in that family, and sees them only as a parent. It sends only to the family's own server, which runs on a machine in their home. It runs inside their Home Assistant, whose sign-in page can also be opened from the internet, so that a parent can use it when away. It holds a child's pictures, so no login can be given to it. If you need to see the whole thing work, please ask, and a test server with a made-up family can be set up.
 >
 > Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.
 >
-> All of the source, with the server, is public: https://github.com/chrisns/leftajar
+> New in 0.3.2: it can work with Leftajar Guard, an Android app of ours on the same Chromebook, given to the family's own accounts only. Without that app nothing changes, and there is no new permission. The extension connects to it inside the laptop (ws://100.115.92.2:8767, the Chromebook's own Android), once a parent has typed the app's code on the setup page. Messages are signed with that code, not encrypted, and do not leave the laptop. The extension tells the app which Android apps to cover. The app says which apps there are, which are open and for how long, and may give a picture of one app, VLC. No code comes from it. It uses Android's accessibility permission, if a grown-up gives it, to take that picture and to press Back in Android settings that are shut. It reads no words in any app.
+>
+> All of the source, with the server and the app, is public: https://github.com/chrisns/leftajar
 >
 > vlc/libvlc.wasm is VLC compiled to WebAssembly, to play films saved on the laptop that Chrome cannot. It is a changed VLC, with 33 patches from the public libvlc-wasm project. They make VLC and its libraries build for a browser, and mend how it opens, times, seeks and decodes some films and sound. One patch lets libdvdcss build, which unlocks DVDs: this engine was built without libdvdcss, and has no other library for unlocking discs. The patches, the list of sources and the build steps are in leftajar/extension/vlc-engine. It runs in a sandboxed page with no Chrome powers, and its content security policy lets it connect to nothing outside the package.
 
@@ -76,7 +90,7 @@ An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the m
 
 ## Uploads from GitHub
 
-The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review". Since the approval it says `PUBLISHED_TO_TESTERS`, which seems to be its word for a private item. **Uploading and letting out are not tried yet.**
+The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review". Since the approval it says `PUBLISHED_TO_TESTERS`, which seems to be its word for a private item. Both 0.3.1's upload and its letting out were done this way, on 1 and 2 January 2027. Its review took about a day. Undo and pinning are not tried yet.
 
 Once, by the owner of the Google Cloud project:
 
@@ -85,7 +99,8 @@ Once, by the owner of the Google Cloud project:
 
 Then, for each version, on a commit of `main` that has passed every check:
 
-1. `npm run store-send -- 0.3.1` stops and shows what changed. Read it, then give the code: `npm run store-send -- 0.3.1 --agree <code>`. GitHub builds the same files again, and sends them for review only if they match. One version at a time can be in review.
-2. When Google has approved it, `npm run store-publish -- 0.3.1` lets it out. Until then nobody gets it.
+1. The words on the dashboard can be changed only by hand, and go to review with the next version. If they have changed here, paste them in and press **Save draft** first.
+2. `npm run store-send -- 0.3.1` stops and shows what changed. Read it, then give the code: `npm run store-send -- 0.3.1 --agree <code>`. GitHub builds the same files again, and sends them for review only if they match. One version at a time can be in review.
+3. When Google has approved it, `npm run store-publish -- 0.3.1` lets it out. Until then nobody gets it.
 
 To compare the next version with the last one sent, keep `store-last.zip` here. For the first, copy in the package that was uploaded by hand.
