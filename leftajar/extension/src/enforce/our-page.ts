@@ -53,8 +53,8 @@ function p(text: string, name: 'p' | 'h1' | 'h2' | 'li' = 'p', className = ''): 
 /** The home's help line, from the extension's own settings. If those cannot be read, nobody is named. */
 async function help(): Promise<HTMLElement | null> {
   const line = await readSaved().then((saved) => saved.helpLine, () => null);
-  if (line !== usualHelpLine) { const words = helpWords(line); return words === null ? null : p(words); }
-  const made = p('Childline is always open, and nothing here records it: 0800 1111 or ');
+  if (line !== usualHelpLine) { const words = helpWords(line); return words === null ? null : p(words, 'p', 'help'); }
+  const made = p('Childline is always open, and nothing here records it: 0800 1111 or ', 'p', 'help');
   made.append(Object.assign(document.createElement('a'), { href: childlineSite, textContent: 'childline.org.uk' }));
   return made;
 }
@@ -89,7 +89,9 @@ async function show(): Promise<void> {
     v.fun === null ? !v.cover && p('No limits have been set.') : p(`Fun left today: ${v.fun}. Free time for ${v.still ? 'sites on no list' : 'finding out'}: ${v.trust}.`),
     !wanted && !v.cover && films,
     ...(v.cover?.buttons ?? []).map((b) => button(wordsOn(b, v.cover?.still), async () => { const said = String(await send({ what: 'press', button: b })); void show(); return said; }, status)),
-    wants && why, wants && button(wants === 'site' ? 'Ask for this site' : 'Ask for 15 more minutes', () => send({ what: 'ask', for: wants, words: why.value || null }).then((said) => { why.value = ''; return String(said); }), status),
+    // Asking again would only be refused, so what stands there is that it is asked.
+    wants && v.waiting && p('You have asked. The answer will pop up here. You can go and ask, too.', 'p', 'card'),
+    wants && !v.waiting && why, wants && !v.waiting && button(wants === 'site' ? 'Ask for this site' : 'Ask for 15 more minutes', () => send({ what: 'ask', for: wants, words: why.value || null }).then((said) => { why.value = ''; return String(said); }), status),
     (v.cover ? v.cover.code === true : !wanted && v.code) && codeBox((typed) => send({ what: 'code', typed }).then(String), status),
     mayGo ? button('Open it', async () => { sessionStorage.clear(); location.replace(wanted!); return 'Opening.'; }, status) : null,
     status,
