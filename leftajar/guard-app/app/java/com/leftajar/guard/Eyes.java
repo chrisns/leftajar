@@ -15,7 +15,7 @@ import java.util.Set;
 
 /**
  * Where each app's window is, and a picture of one. Only with the accessibility permission, which a grown-up gives in Android's settings.
- * It looks at no words and presses nothing. Without it the guard covers the whole screen, as before, and there are no pictures.
+ * It looks at no words, and the one thing it presses is Back, to leave a screen that is shut and that Android lets nobody cover. Without it the guard covers the whole screen, as before, and there are no pictures.
  */
 public class Eyes extends AccessibilityService {
     static final class Window { final String app; final Rect at; Window(String app, Rect at) { this.app = app; this.at = at; } @Override public boolean equals(Object o) { return o instanceof Window && ((Window) o).app.equals(app) && ((Window) o).at.equals(at); } @Override public int hashCode() { return app.hashCode() * 31 + at.hashCode(); } @Override public String toString() { return app + " " + at.toShortString(); } }
@@ -30,7 +30,10 @@ public class Eyes extends AccessibilityService {
     @Override protected void onServiceConnected() { running = this; }
     @Override public boolean onUnbind(android.content.Intent i) { running = null; return false; }
     @Override public void onDestroy() { running = null; super.onDestroy(); }
-    @Override public void onAccessibilityEvent(AccessibilityEvent e) { }
+    @Override public void onAccessibilityEvent(AccessibilityEvent e) { Guard.glance(); }
+    /** Whose window is in use, or "". */
+    String active() { AccessibilityNodeInfo root = getRootInActiveWindow(); return root == null || root.getPackageName() == null ? "" : root.getPackageName().toString(); }
+    void back() { performGlobalAction(GLOBAL_ACTION_BACK); }
     @Override public void onInterrupt() { }
 
     /** Front first. A window that will not say whose it is has the app "". */

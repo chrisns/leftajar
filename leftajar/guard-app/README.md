@@ -35,7 +35,7 @@ Set `guardAddress` to `off` in the extension's managed settings before Android i
 | A permission of the guard's | The same as the guard app |
 | After a restart, before Chrome speaks | Homework opens, everything else is covered |
 
-Android hides every cover over its own Settings, and over any app that asks for that. Our page comes in front of those instead, each time they come back.
+Android hides every cover over its own Settings, and over any app that asks for that. Our page comes in front of those instead, each time they come back. With the accessibility permission the guard also goes back out of them, a step for each step in, because on a Chromebook our page is only one window of several. Shut the Settings app in Google Admin too (**Disabled system features > OS settings**), after the permissions are given.
 
 ## Build and test
 
@@ -56,7 +56,7 @@ Without `KEY` and `KEY_PASS_FILE` it is signed with a throwaway key. Android tak
 | `Allowed.java` | What the extension said of each app, and what it means now |
 | `Line.java`, `Secret.java` | The line to the extension |
 | `Sink.java` | Takes the place of a film's small window, so that it closes |
-| `Eyes.java` | The picture of VLC, and where each window is. It reads no words and presses nothing |
+| `Eyes.java` | The picture of VLC, and where each window is. It reads no words, and presses only Back |
 | `Main.java`, `PutAway.java`, `Look.java` | What people see |
 
 ## The line

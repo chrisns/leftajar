@@ -95,11 +95,37 @@ await check('an allowed app is open, and said to be', async () => {
   await pause(700);
   if (covered()) throw new Error('covered');
 });
+const front = (): boolean => /mCurrentFocus=.*com\.leftajar\.guard\/.*PutAway/.test(sh('dumpsys window'));
 await check('settings, which Android lets nobody cover, get our page in front, and again when they come back', async () => {
-  const front = (): boolean => /mCurrentFocus=.*com\.leftajar\.guard\/.*PutAway/.test(sh('dumpsys window'));
   for (let i = 0; i < 2; i += 1) { start(settings); await pause(300); await until('our page', 5, front); await pause(1200); }
   if (!words().includes('A yes first')) throw new Error(words());
   home(); await until('no cover at home', 5, () => !covered());
+});
+await check('with the accessibility permission it goes back out of the settings, as far as "Force stop" and its question', async () => {
+  // Not our page in front: on a Chromebook that is one window of several, and a quick child pressed on beside it. The screen itself has to go.
+  // One that is finished is listed for a while longer, with an f.
+  const inside = (): boolean => /Hist .*com\.android\.settings\/\S*(AppInfo|InstalledAppDetails|SubSettings|SpaActivity)\S* t\d+\}/.test(sh('dumpsys activity activities'));
+  const details = (): string => sh(`am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:${guard}`);
+  sh('am force-stop ' + settings); allow({ ...normal, [settings]: open }); details(); await until('the page, when a parent opened it', 6, inside); await pause(1500);
+  if (!inside()) throw new Error('It left settings that were open');
+  sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`);
+  await until('pictures on', 8, () => sees()?.pictures === true); await pause(1500);
+  if (!inside()) throw new Error('It left settings that were open');
+  home(); sh('am force-stop ' + settings); allow(normal); await pause(500);
+  for (let i = 0; i < 3; i += 1) { home(); await until('home', 5, () => !front()); details(); await until('our page says why', 9, front); if (inside()) throw new Error('The settings are still there behind it'); }
+  sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
+  home(); await until('no cover at home', 5, () => !covered());
+});
+await check('an app whose time is up beside open settings, which hide every cover, gets our page in front', async () => {
+  // As windows on a Chromebook. There one window of settings, far behind Chrome, left a film without its cover.
+  const beside = (what: string): string => sh(`am start --windowingMode 5 -n ${what}`);
+  sh('settings put global enable_freeform_support 1'); sh('am force-stop ' + settings); sh('am force-stop ' + chess); home();
+  allow({ ...normal, [settings]: open, [chess]: open });
+  beside(`${settings}/.Settings`); await pause(2500); beside(`${chess}/com.example.target.Target`); await until('chess seen', 6, () => sees()?.open.includes(chess)); await pause(1500);
+  if (front() || covered()) throw new Error('shut too early');
+  allow({ ...normal, [settings]: open, [chess]: { ms: 0, cover: 0 } });
+  await until('our page', 6, front);
+  sh('am force-stop ' + settings); sh('am force-stop ' + chess); sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
 });
 await check('time that ends with nobody speaking is covered to the second', async () => {
   start(chess); await until('open', 5, () => !covered());

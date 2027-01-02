@@ -56,6 +56,8 @@ public class Guard extends Service {
     private static volatile Guard running;
 
     static void begin(Context c) { try { c.startForegroundService(new Intent(c, Guard.class)); } catch (RuntimeException e) { Log.w(tag, "Could not start", e); } }
+    /** The windows changed. Called on the main thread. */
+    static void glance() { Guard g = running; if (g != null) g.leave(false); }
     static boolean up() { Guard g = running; return g != null && g.line.up(); }
     static boolean showCode(Context c) { Guard g = running; return !Keep.joined(c) || (g != null && !g.line.up() && SystemClock.elapsedRealtime() - g.heardAt > codeAfter); }
 
@@ -77,7 +79,9 @@ public class Guard extends Service {
     private View cover, banner;
     private String covering = "";
     private AudioFocusRequest focus;
-    private long breathFrom = -betweenBreaths, frontAt, sankAt = -60_000;
+    private long breathFrom = -betweenBreaths, frontAt, leftAt = -betweenBreaths, leaveFrom = -betweenBreaths, lookedAt = -betweenBreaths, sankAt = -60_000;
+    /** What to say when the settings have been left. Main thread only. */
+    private Allowed.Words leaving;
     private int sinks;
     private String sinking = "";
     private final ArrayDeque<String> toSay = new ArrayDeque<>();
@@ -159,7 +163,13 @@ public class Guard extends Service {
         boolean quieten = shut != null || (sounding != null && mayNot(sounding, setUp, now) != null);
         String over = shut;
         Allowed.Words words = shut == null ? null : mayNot(shut, setUp, now);
-        main.post(() -> { if (over == null) uncover(); else if (hides(over)) { uncover(); front(words); } else cover(over, words); hush(quieten); });
+        // One window of settings that is still in sight, also far behind the others on a Chromebook, and Android shows no cover on anything.
+        Set<String> seen = watcher.floating(System.currentTimeMillis());
+        seen.addAll(watcher.live());
+        boolean veil = false;
+        for (String app : seen) veil |= hides(app);
+        boolean veiled = veil;
+        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 2000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true)) front(words); } else if (veiled) { uncover(); if (over.equals(front)) front(words); } else cover(over, words); hush(quieten); });
         tell(now, see, open, sounding);
     }
     /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
@@ -268,12 +278,34 @@ public class Guard extends Service {
      * as often as they come back.
      */
     private boolean hides(String app) { return doors.contains(app) || getPackageManager().checkPermission("android.permission.HIDE_OVERLAY_WINDOWS", app) == PackageManager.PERMISSION_GRANTED; }
-    private void front(Allowed.Words w) {
+    /**
+     * On a Chromebook our page is one window beside another, and a quick child could press on in the settings as far as "Force stop". So each
+     * step there is taken back at once, and our page says why when the last one has gone. Were it first, the settings would stay as they were
+     * behind it. false: our page has to do it, without the accessibility permission or when going back has not helped for three seconds.
+     */
+    private boolean leave(boolean look) {
+        Eyes eyes = Eyes.open();
+        if (eyes == null) return false;
         long now = SystemClock.elapsedRealtime();
-        if (now - frontAt < 1000 || !May.cover(this)) return; // without that permission Android lets nobody come in front from behind
+        if (look) {
+            if (now - lookedAt > 1000) leaveFrom = now; // they have only now been opened, and may take a moment to draw
+            lookedAt = now;
+        }
+        String app = eyes.active();
+        Allowed.Words w = names.containsKey(app) && hides(app) ? mayNot(app, Keep.joined(this), now) : null;
+        if (w != null) {
+            leaving = w;
+            if (now - leftAt >= 200) { eyes.back(); leftAt = SystemClock.elapsedRealtime(); Log.i(tag, "went back"); }
+        }
+        return now - leaveFrom < 3000;
+    }
+    private boolean front(Allowed.Words w) {
+        long now = SystemClock.elapsedRealtime();
+        if (now - frontAt < 1000 || !May.cover(this)) return false; // without that permission Android lets nobody come in front from behind
         frontAt = now;
         startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         Log.i(tag, "in front");
+        return true;
     }
     /**
      * A film in a small window floats over everything, and our cover over the whole screen would hide homework too. Android keeps only
