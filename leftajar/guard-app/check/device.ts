@@ -63,6 +63,9 @@ const open = { ms: 90_000 };
 const shut = { ms: 0, cover: 0 };
 const normal = { [sums]: { ms: 90_000, stay: 3_600_000 }, [settings]: { ms: 0, cover: 1 } };
 
+// Some checks need root, and going over to it cuts every line. So it is done before there is one.
+try { adb('root'); } catch { /* not on this device */ }
+await pause(1500); adb('wait-for-device');
 for (const app of [guard, chess, sums, shy, vlc]) try { adb('uninstall', app); } catch { /* not there */ }
 adb('install', join(out, 'guard.apk'));
 for (const app of ['chess', 'sums', 'shy', 'vlc']) adb('install', join(out, 'target', app + '.apk'));
@@ -100,7 +103,7 @@ await check('an allowed app is open, and said to be', async () => {
   await pause(700);
   if (covered()) throw new Error('covered');
 });
-const front = (): boolean => /mCurrentFocus=.*com\.leftajar\.guard\/.*PutAway/.test(sh('dumpsys window'));
+const front = (): boolean => /mCurrentFocus=.*com\.leftajar\.guard\/.*(PutAway|OnEach)/.test(sh('dumpsys window'));
 await check('settings, which Android lets nobody cover, get our page in front, and again when they come back', async () => {
   for (let i = 0; i < 2; i += 1) { start(settings); await pause(300); await until('our page', 5, front); await pause(1200); }
   if (!words().includes('A yes first')) throw new Error(words());
@@ -271,7 +274,7 @@ await check('homework goes on with the extension gone, and an app it never heard
 /** Every window that is drawn, by the number of its screen. */
 const drawn = (): { on: number; text: string }[] => sh('dumpsys window windows').split(/Window #\d+ /).slice(1).filter((w) => /isOnScreen=true/.test(w)).map((text) => ({ on: Number(/mDisplayId=(\d+)/.exec(text)?.[1]), text }));
 const coveredOn = (screen: number): boolean => drawn().some((w) => w.on === screen && w.text.includes('package=' + guard) && w.text.includes('ty=APPLICATION_OVERLAY') && w.text.includes('(0,0)(fillxfill)') && /Surface: shown=true/.test(w.text));
-const pageOn = (screen: number): boolean => drawn().some((w) => w.on === screen && /^Window\{[^}]*leftajar\.guard\/\S*PutAway/.test(w.text));
+const pageOn = (screen: number): boolean => drawn().some((w) => w.on === screen && /^Window\{[^}]*leftajar\.guard\/\S*(PutAway|OnEach)/.test(w.text));
 const noticeOn = (screen: number): boolean => drawn().some((w) => w.on === screen && w.text.includes('package=' + guard) && w.text.includes('ty=APPLICATION_OVERLAY') && !w.text.includes('fillxfill'));
 const screens = (): number[] => [...new Set([...sh('dumpsys window displays').matchAll(/Display: mDisplayId=(\d+)/g)].map((m) => Number(m[1])))];
 /** A monitor, as the pretend device has it. Android's own "overlay" displays will not do: Android 13 keeps those from every accessibility service, so there would be no pictures. */

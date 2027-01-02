@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env: { ANDROID_AVD_HOME: /home/runner/avd }
-    strategy: { fail-fast: false, matrix: { api: [33, 36], go: [1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { api: [33, 36], guard: [before, now], go: [1, 2, 3] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +24,8 @@ jobs:
           mkdir -p $ANDROID_AVD_HOME; echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "system-images;android-${{ matrix.api }};google_apis;x86_64" -d pixel_tablet
           A=$ANDROID_AVD_HOME/t.avd/config.ini
           sed -i 's/^hw.ramSize.*/hw.ramSize=4096/;s/^hw.cpu.ncore.*/hw.cpu.ncore=4/' $A
+      - if: matrix.guard == 'before'
+        run: git fetch -q --depth 1 origin 16f18cbf67ca6bbf8fc40bcc2480bb731c489b3b && rm -rf leftajar/guard-app/app && git checkout -q FETCH_HEAD -- leftajar/guard-app/app
       - name: Build
         working-directory: leftajar/guard-app
         run: |

@@ -378,12 +378,12 @@ public class Guard extends Service {
         held = now.equals(focused) && names.containsKey(now) && mayNot(now, Keep.joined(this), SystemClock.elapsedRealtime()) != null ? held + 1 : 0;
         if (held == 1) wentTo = System.currentTimeMillis();
         focused = now;
-        return Math.max(since, Math.max(wentTo, watcher.came(app))) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
+        return Math.max(since, Math.max(wentTo, watcher.came(app))) > Math.max(watcher.came(getPackageName() + "/" + PutAway.class.getName()), watcher.came(getPackageName() + "/" + OnEach.class.getName()));
     }
     /** On every screen: Android's log does not say which one an app is on. */
     private void pages(Intent page) {
         List<Display> screens = screens();
-        page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | (screens.size() > 1 ? Intent.FLAG_ACTIVITY_MULTIPLE_TASK : Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        page.setClass(this, screens.size() > 1 ? OnEach.class : PutAway.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | (screens.size() > 1 ? Intent.FLAG_ACTIVITY_MULTIPLE_TASK : Intent.FLAG_ACTIVITY_CLEAR_TASK));
         if (screens.size() > 1) PutAway.closeAll(); // or there would be one more of them each time
         for (Display s : screens) try {
             Rect all = new Rect(createDisplayContext(s).getSystemService(WindowManager.class).getMaximumWindowMetrics().getBounds());
@@ -398,7 +398,7 @@ public class Guard extends Service {
         long now = SystemClock.elapsedRealtime();
         if (now - frontAt < 1000 || !May.cover(this)) return false; // without that permission Android lets nobody come in front from behind
         frontAt = now;
-        pages(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body));
+        pages(new Intent().putExtra("title", w.title).putExtra("body", w.body));
         Log.i(tag, "in front");
         return true;
     }
@@ -428,7 +428,7 @@ public class Guard extends Service {
     private boolean chromebook() { return getPackageManager().hasSystemFeature("org.chromium.arc") || getPackageManager().hasSystemFeature("org.chromium.arc.device_management"); }
     private void putAway() {
         // Our own page in front stops most apps. Where windows lie side by side it may not, and then there is a moment to shut the window.
-        pages(new Intent(this, PutAway.class));
+        pages(new Intent());
         long now = SystemClock.elapsedRealtime();
         if (now - breathFrom > betweenBreaths) main.postDelayed(() -> { if (!covers.isEmpty()) { breathFrom = SystemClock.elapsedRealtime(); take(); show("Shut its window now. The cover comes back in a few seconds."); } }, 1200);
     }

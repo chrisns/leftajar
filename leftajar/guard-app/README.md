@@ -63,7 +63,7 @@ Without `KEY` and `KEY_PASS_FILE` it is signed with a throwaway key. Android tak
 | `Line.java`, `Secret.java` | The line to the extension |
 | `Sink.java` | Takes the place of a film's small window, so that it closes |
 | `Eyes.java` | The picture of VLC, and where each window is. It reads no words, and presses only Back |
-| `Main.java`, `PutAway.java`, `Look.java` | What people see |
+| `Main.java`, `PutAway.java`, `OnEach.java`, `Look.java` | What people see |
 
 ## The line
 
