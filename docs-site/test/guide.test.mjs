@@ -66,6 +66,15 @@ test('the words quoted from a screen are on that screen', () => {
   }
 });
 
+test('the demo has the times, the keys and the steps that its page says', () => {
+  const demo = code('home-assistant/scripts/demo.ts');
+  const [, fun, free, warnAt, minutes] = /limits = \{ fun: (\d+), free: (\d+), warnAt: (\d+), code: (\d+) \}/.exec(demo);
+  says('demo', `${fun} minutes of fun and ${free} free minutes`, `counting down from ${fun}. After ${fun - warnAt} minutes, a warning that ${warnAt} are left`, `The race opens for ${minutes} minutes`);
+  for (const key of ['c', 'o', 'q']) { says('demo', new RegExp(`\\b${key} (shows|takes|ends)`)); assert.match(demo, new RegExp(`^  ${key}   `, 'm')); }
+  const steps = (s, row) => [...s.matchAll(row)].map((m) => Number(m[1]));
+  assert.deepEqual(steps(page['demo'], /^\| (\d+) \|/gm), steps(code('home-assistant/test/demo.ts'), /^ +await step\((\d+),/gm));
+});
+
 test('a busy child holds an update back for as long as the guide says', () => {
   says('use-updates', /up to an hour/);
   assert.match(code('extension/src/update.ts'), /longestWaitMs = 60 \* 60_000/);

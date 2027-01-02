@@ -46,6 +46,7 @@ jobs:
           - { name: "Inside Home Assistant", kind: home-assistant, share: 1/1 }
           # Six minutes, no longer than the real minutes above.
           - { name: "Two evenings inside Home Assistant", kind: evenings, share: 1/1 }
+          - { name: "The demo", kind: demo, share: 1/1 }
     steps:
       # It takes seconds. Once it hung for 17 minutes and left the tests no time, so it is stopped at 3 and tried once more.
       - id: checkout
@@ -71,7 +72,9 @@ jobs:
         if: matrix.kind == 'home-assistant'
       - run: node home-assistant/test/evenings.ts
         if: matrix.kind == 'evenings'
-      - if: matrix.kind != 'home-assistant' && matrix.kind != 'evenings'
+      - run: node home-assistant/test/demo.ts --quick
+        if: matrix.kind == 'demo'
+      - if: matrix.kind != 'home-assistant' && matrix.kind != 'evenings' && matrix.kind != 'demo'
         run: node proof/scripts/all.ts --together --only ${{ matrix.kind }} --share ${{ matrix.share }} --at-once ${{ matrix.kind == 'real' && 10 || 6 }}
 
   # The guide says what the code does, so a change to either can make it wrong.

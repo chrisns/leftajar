@@ -9,6 +9,7 @@ lede: Leftajar takes a picture of a child’s Chromebook once a minute and shows
 
 | You want to | Go to |
 |---|---|
+| See it work, with made-up children on your own computer | [Try the demo](demo.html) |
 | Know what it pictures, and what it never does | [What it pictures](what-it-pictures.html) |
 | Set it up | [The plan](setup-plan.html), then steps 1 to 6 in order |
 | Put it on a real child’s laptop | [Before a real child](child-before.html), then [the card](child-card.html) |
