@@ -1,6 +1,6 @@
 # On the Chrome Web Store, privately
 
-A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.0 was approved by 1 January 2027, and is out.** No laptop has moved to it yet, so until then releases go out as `OWN-KEY.md` says.
+A private item, shown only to accounts in the family's own Google Workspace. Google holds the key that signs it. **Version 0.3.1 was approved and let out on 2 January 2027.** No laptop has moved to it yet, so until then releases go out as `OWN-KEY.md` says.
 
 ## The first upload, by hand
 
@@ -62,7 +62,7 @@ Google lets nothing but a person make a new item.
 >
 > Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.
 >
-> New in 0.3.2: it can work with Leftajar Guard, an Android app of ours on the same Chromebook, given to the family's own accounts only. Without that app nothing here is different. The extension connects to it inside the laptop (a WebSocket to the Chromebook's own Android, 100.115.92.2), and only after a code from the app has been typed on the setup page. It asks the app to cover Android apps whose time is used up. It hears the names of the Android apps, which were open and for how long, and may be given a picture of one app, VLC. Each message on that connection is signed with a key made from the code. It is not encrypted, and does not leave the laptop. No code comes from the app. The app asks for Android's accessibility permission, which a grown-up may refuse: with it, the app takes the picture of VLC's window, and presses Back to leave Android settings that are shut. It does not read the words in any app. There is no new permission.
+> New in 0.3.2: it can work with Leftajar Guard, an Android app of ours on the same Chromebook, given to the family's own accounts only. Without that app nothing changes, and there is no new permission. The extension connects to it inside the laptop (ws://100.115.92.2:8767, the Chromebook's own Android), once a parent has typed the app's code on the setup page. Messages are signed with that code, not encrypted, and do not leave the laptop. The extension tells the app which Android apps to cover. The app says which apps there are, which are open and for how long, and may give a picture of one app, VLC. No code comes from it. It uses Android's accessibility permission, if a grown-up gives it, to take that picture and to press Back in Android settings that are shut. It reads no words in any app.
 >
 > All of the source, with the server and the app, is public: https://github.com/chrisns/leftajar
 >
@@ -80,7 +80,7 @@ An icon of 128 by 128 and one to five screenshots of 1280 by 800. Use only the m
 
 ## Uploads from GitHub
 
-The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review". Since the approval it says `PUBLISHED_TO_TESTERS`, which seems to be its word for a private item. **Uploading and letting out are not tried yet.**
+The sign-in from GitHub works: on 30 December 2026 `npm run store-status`, which changes nothing, had an answer from the real store. It said that nothing had been sent, though the dashboard said "Pending Review". Since the approval it says `PUBLISHED_TO_TESTERS`, which seems to be its word for a private item. Both 0.3.1's upload and its letting out were done this way, on 1 and 2 January 2027. Its review took about a day. Undo and pinning are not tried yet.
 
 Once, by the owner of the Google Cloud project:
 
@@ -89,7 +89,8 @@ Once, by the owner of the Google Cloud project:
 
 Then, for each version, on a commit of `main` that has passed every check:
 
-1. `npm run store-send -- 0.3.1` stops and shows what changed. Read it, then give the code: `npm run store-send -- 0.3.1 --agree <code>`. GitHub builds the same files again, and sends them for review only if they match. One version at a time can be in review.
-2. When Google has approved it, `npm run store-publish -- 0.3.1` lets it out. Until then nobody gets it.
+1. The words on the dashboard can be changed only by hand, and go to review with the next version. If they have changed here, paste them in and press **Save draft** first.
+2. `npm run store-send -- 0.3.1` stops and shows what changed. Read it, then give the code: `npm run store-send -- 0.3.1 --agree <code>`. GitHub builds the same files again, and sends them for review only if they match. One version at a time can be in review.
+3. When Google has approved it, `npm run store-publish -- 0.3.1` lets it out. Until then nobody gets it.
 
 To compare the next version with the last one sent, keep `store-last.zip` here. For the first, copy in the package that was uploaded by hand.
