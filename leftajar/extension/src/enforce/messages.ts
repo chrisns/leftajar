@@ -45,7 +45,7 @@ export type View = {
   url: string | null; cover: Cover | null; opens: string | null;
   /** Time left today, in words. null before a parent has saved any rules. */
   fun: string | null; trust: string | null; /** The parents have chosen a clock for sites on no list. */ still: boolean; /** As above. */ code: boolean;
-  asks: { text: string; answer: string | null }[]; news: string[];
+  asks: { text: string; answer: string | null }[]; /** What this page would ask for has been asked already, and nobody has answered. */ waiting: boolean; news: string[];
   /** Said to a grown-up. Never which page. */
   trouble: string | null;
 };

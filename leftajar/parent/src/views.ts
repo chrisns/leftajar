@@ -89,7 +89,7 @@ function nowCard(child: Child, known: Known): Html {
   const failing = heard !== undefined && child.laptops.some((l) => l.picturesFailing && silentMs(l, heard) < twoDaysMs);
   const behind = child.laptops.find((l) => l.waiting > 10 && silentMs(l, overview.serverTime) < freshMs);
   const longSilent = heard !== undefined && child.laptops.every((l) => silentMs(l, overview.serverTime) > twoDaysMs);
-  return html`<section class="card" data-key="${child.childId}" aria-label="${child.name} now"><h2>${child.name}</h2>
+  return html`<section class="card" data-key="${child.childId}" aria-label="${child.name} now"><div class="both"><div class="seen"><h2>${child.name}</h2>
     ${unreadLine(known, child.childId, day)}
     ${failing && html`<p class="alarm">Pictures are having trouble. <a href="${pathTo('laptops')}" data-go>See Laptops</a></p>`}
     <p class="heard">${child.laptops.length === 0 ? html`No laptop joined. <a href="${pathTo('laptops')}" data-go>Join one</a>` : heard ? html`Last heard from <b>${sayWhen(heard, now, zone, isCurrent(known))}</b>` : 'Not heard from yet'}</p>
@@ -99,7 +99,7 @@ function nowCard(child: Child, known: Known): Html {
       ? html`<button class="latest" data-key="latest" data-do="open" data-today data-where="${child.childId}/${laptopId}" data-stop="${last.key}" aria-label="${child.name}'s latest picture, ${taken}${other && '. ' + elseInFront}">
           ${picture(last.main.picture.id, 'full')}<span><time>Taken ${taken}</time><b>${last.main.page.title || siteOf(last.main.page.url)}</b><small>${siteOf(last.main.page.url)}</small>${other && html`<small>${elseInFront}</small>`}</span></button>
         <a class="button all" data-key="all" href="${pathTo('pictures', child.childId)}" data-go>All of today's pictures</a>`
-      : html`<p class="none">${day && day.localDate === day.today ? 'No pictures yet today' : notLoaded}</p>`}${control.time(child.childId)}</section>`;
+      : html`<p class="none">${day && day.localDate === day.today ? 'No pictures yet today' : notLoaded}</p>`}</div>${control.time(child.childId)}</div></section>`;
 }
 
 function drawPictures(known: Known, only: string | null): Html {
