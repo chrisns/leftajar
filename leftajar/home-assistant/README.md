@@ -47,6 +47,10 @@ A child who is taken out loses the devices in Home Assistant, and their laptop i
 
 ## Try it first
 
+To see all of it, the child's laptop too, start the demo: `npm run demo -w @leftajar/home-assistant`. What to press is in [the guide](https://chrisns.github.io/leftajar/demo.html). `npm run demo-check -w @leftajar/home-assistant` gives it by itself and says which steps did not work, in about ten minutes. Run that after a change to the pages, because nothing else presses them in that order.
+
+For only Home Assistant, with made-up pictures in it, to look round for as long as you like:
+
 ```sh
 npm run try -w @leftajar/home-assistant -- 192.0.2.10
 npm run try -w @leftajar/home-assistant -- --remove
