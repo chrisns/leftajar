@@ -303,13 +303,14 @@ public class Guard extends Service {
     }
     /** Android's log is silent when a window that stayed live comes back in front on a Chromebook. With the accessibility permission we can look. */
     private static String inUse(String front) { Eyes eyes = Eyes.open(); String active = eyes == null ? "" : eyes.active(); return active.isEmpty() ? front : active; }
+    private Rect nearlyAll() { Rect all = new Rect(windows().getMaximumWindowMetrics().getBounds()); all.inset(4, 4); return all; }
     private boolean front(Allowed.Words w) {
         long now = SystemClock.elapsedRealtime();
         if (now - frontAt < 1000 || !May.cover(this)) return false; // without that permission Android lets nobody come in front from behind
         frontAt = now;
         startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
-            // No bounds is the whole screen, where there are windows.
-            ActivityOptions.makeBasic().setLaunchBounds(new Rect()).toBundle());
+            // Where there are windows: as good as the whole screen. Asked for all of it, a real Chromebook showed the page with nothing on it.
+            ActivityOptions.makeBasic().setLaunchBounds(nearlyAll()).toBundle());
         Log.i(tag, "in front");
         return true;
     }
