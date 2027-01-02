@@ -247,9 +247,9 @@ const coveredOn = (screen: number): boolean => drawn().some((w) => w.on === scre
 const pageOn = (screen: number): boolean => drawn().some((w) => w.on === screen && /^Window\{[^}]*leftajar\.guard\/\S*PutAway/.test(w.text));
 const noticeOn = (screen: number): boolean => drawn().some((w) => w.on === screen && w.text.includes('package=' + guard) && w.text.includes('ty=APPLICATION_OVERLAY') && !w.text.includes('fillxfill'));
 const screens = (): number[] => [...new Set([...sh('dumpsys window displays').matchAll(/Display: mDisplayId=(\d+)/g)].map((m) => Number(m[1])))];
-/** Android's own pretend monitor. */
-const plug = async (): Promise<number> => { sh('settings put global overlay_display_devices 1280x720/160'); return until('a second screen', 8, () => screens().find((s) => s !== 0)); };
-const unplug = async (): Promise<void> => { sh('settings delete global overlay_display_devices'); await until('one screen', 8, () => screens().length === 1); };
+/** A monitor, as the pretend device has it. Android's own "overlay" displays will not do: Android 13 keeps those from every accessibility service, so there would be no pictures. */
+const plug = async (): Promise<number> => { adb('emu', 'multidisplay', 'add', '1', '1280', '720', '160', '0'); return until('a second screen', 8, () => screens().find((s) => s !== 0)); };
+const unplug = async (): Promise<void> => { adb('emu', 'multidisplay', 'del', '1'); await until('one screen', 8, () => screens().length === 1); };
 const on = (screen: number, app: string, more = ''): string => start(app, `--display ${screen} ${more}`);
 await check('joined again for the second screen', async () => { if (!await joined(code)) throw new Error('Did not join'); allow(normal); });
 await check('an app on a second screen is covered there, and a yes opens both', async () => {
@@ -268,7 +268,7 @@ await check('a screen that is taken away or plugged in while an app is shut', as
   if (sh('pidof ' + guard).trim() !== was) throw new Error('the guard fell over');
 });
 await check('a permission box on one screen, which hides every cover, does not leave a shut app open on the other', async () => {
-  const two = screens().find((s) => s !== 0)!;
+  const two = screens().find((s) => s !== 0) ?? await plug();
   for (const eyes of [false, true]) {
     if (eyes) { sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true); }
     sh('am force-stop ' + chess); sh('am force-stop ' + sums); home(); allow({ ...normal, [chess]: open }); await pause(800);
@@ -280,7 +280,8 @@ await check('a permission box on one screen, which hides every cover, does not l
   }
 });
 await check('VLC on a second screen is pictured there, whatever is on the first', async () => {
-  const two = screens().find((s) => s !== 0)!;
+  const two = screens().find((s) => s !== 0) ?? await plug();
+  sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true);
   allow({ ...normal, [vlc]: open, [chess]: open }); start(chess); on(two, vlc); await until('VLC seen', 6, () => sees()?.open.includes(vlc)); await pause(1500);
   const ask = async (): Promise<Extract<GuardSaid, { kind: 'picture' }>> => { const id = String(Math.random()); line!.tell({ kind: 'picture', id, app: vlc }); return until('an answer', 8, () => heard.find((s): s is Extract<GuardSaid, { kind: 'picture' }> => s.kind === 'picture' && s.id === id)); };
   const clear = async (): Promise<Extract<GuardSaid, { kind: 'picture' }>> => { for (let i = 1; ; i += 1) { const a = await ask(); if (a.jpeg) { if (i > 1) console.log('      pictured at try ' + i); return a; } if (i === 6) return a; await pause(1500); } };
@@ -289,8 +290,9 @@ await check('VLC on a second screen is pictured there, whatever is on the first'
   if (keep) writeFileSync(join(keep, '8-second-screen.jpg'), Buffer.from(there.jpeg, 'base64'));
   on(two, chess); await pause(2000); if ((await ask()).jpeg) throw new Error('pictured with another app over it');
   await end(vlc, chess); start(vlc); await pause(2000); const first = await clear(); if (!first.jpeg || first.screen !== 0) throw new Error('not on the first');
-  await end(vlc); sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false); await unplug(); home(); allow(normal);
+  await end(vlc); sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
 });
+await check('back to one screen', async () => { sh('settings delete secure enabled_accessibility_services'); for (const app of [vlc, chess, sums]) sh('am force-stop ' + app); if (screens().length > 1) await unplug(); home(); allow(normal); await until('home', 8, () => !covered()); });
 await check('the guard killed: it comes back by itself, homework open and fun covered', async () => {
   home(); const was = sh('pidof ' + guard).trim();
   adb('root'); await pause(1500); adb('wait-for-device'); sh('kill -9 ' + was);
