@@ -69,7 +69,7 @@ public class Eyes extends AccessibilityService {
     void picture(String app, Seen seen) {
         List<Window> before = windows();
         Window its = clear(before, app, may);
-        if (its == null) { seen.none("not clear"); return; }
+        if (its == null) { seen.none("not clear: " + before); return; }
         takeScreenshot(its.screen, getMainExecutor(), new TakeScreenshotCallback() {
             @Override public void onFailure(int code) { seen.none("Android said " + code); }
             @Override public void onSuccess(ScreenshotResult r) {

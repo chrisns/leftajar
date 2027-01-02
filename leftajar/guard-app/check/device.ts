@@ -1,4 +1,4 @@
-// Usage: node guard-app/check/device.ts [--keep directory]     About two and a half minutes. Build first: ./build.sh and check/target/build.sh.
+// Usage: node guard-app/check/device.ts [--keep directory] [--only words]     About two and a half minutes. Build first: ./build.sh and check/target/build.sh.
 // The real guard app on a pretend Android device that is already running (ANDROID_SERIAL says which), and the extension's own end of the line
 // (src/enforce/guard.ts) on this computer. What is covered is read from Android's list of windows, never from what the guard says of itself.
 import { execFileSync } from 'node:child_process';
@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { guardLine, type Allow, type GuardLine, type GuardSaid, type GuardSees } from '../../extension/src/enforce/guard.ts';
 
-const { keep } = parseArgs({ options: { keep: { type: 'string' } } }).values;
+/** only: the checks with these words in their name, and the first four, which set it up. For trying one thing while it is being made. */
+const { keep, only } = parseArgs({ options: { keep: { type: 'string' }, only: { type: 'string' } } }).values;
 /** One for each pretend device, so that two can be tried at once. */
 const port = 13000 + Number(/^emulator-(\d+)$/.exec(process.env['ANDROID_SERIAL'] ?? '')?.[1] ?? 0);
 const out = join(import.meta.dirname, '../out');
@@ -24,7 +25,9 @@ async function until<T>(what: string, seconds: number, look: () => T): Promise<N
   }
 }
 let failed = 0;
+let checks = 0;
 async function check(what: string, job: () => unknown): Promise<void> {
+  if (checks++ >= 4 && only && !new RegExp(only).test(what)) return;
   try { const found = await job(); console.log('PASS  ' + what + (typeof found === 'string' ? ': ' + found : '')); }
   catch (error) { failed += 1; console.log('FAIL  ' + what + ': ' + String(error).split('\n')[0]); }
 }
@@ -320,5 +323,5 @@ await check('a permission taken away is told', async () => {
   sh(`appops set ${guard} GET_USAGE_STATS allow`); await until('told', 6, () => sees()?.sees === true);
 });
 (socket as WebSocket | null)?.close();
-console.log(failed ? failed + ' failed' : 'All passed');
+console.log(failed ? failed + ' failed' : only ? 'Those passed' : 'All passed');
 process.exit(failed ? 1 : 0);
