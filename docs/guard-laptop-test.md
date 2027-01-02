@@ -108,11 +108,11 @@ On the same laptop later still. "OS settings" is under "Disabled system features
 | VLC's own **Resume audio playback**, on the shelf, with fun stopped | Our page, and no sound |
 | 12, the Play Store | Our page. It opens on a parent's yes |
 | VLC's **Display over other apps** | Off, and VLC's own way to turn it on is shut too |
-| 8, uninstall | Play says the admin does not allow it |
+| 8, uninstall | Play's page of the guard says the admin does not allow it |
 | ChromeOS itself crashed | It came back signed in, and the guard and the limits with it |
 | 7, a restart and a sign-in | The guard and Leftajar came back by themselves within seconds. A film in VLC was then pictured at home, and **Stop fun** shut it within six seconds |
 
-That crash is not the guard's. Opening an app's menu on the shelf with the keyboard and choosing **Close** brings it on, and it did so with ChromeOS's own Files app and nothing from Android open.
+The crash came three times out of three, on opening an app's menu on the shelf with the keyboard and choosing **Close**. Once it was ChromeOS's own Files app, with no Android window open. The guard was running in the background each time, so I do not know whether it has a part in it. A right click has not been tried.
 
 A guard update is offered by the Play Store only while the policy is **Allow install**. Switch, update, and switch back to **Force install**. The Play Store then needs a parent's yes first.
 
