@@ -73,4 +73,26 @@ For 10: I found no Google policy that stops **Force stop** or **Clear storage**.
 
 Also to watch at 10: Android's Settings once stopped answering for about 40 seconds on that laptop.
 
-Not tried: everything joined to the extension on a real laptop (1 to 7, 13), a film with sound, a small window, the task manager, sleep, and a restart or sign-in.
+### Joined to the extension
+
+On the same laptop later that day, with version 1 of the guard, the extension from this branch and a film playing in VLC:
+
+| What | Found |
+|---|---|
+| 1, joining | Passed |
+| Pictures of VLC | One a minute at home, and on the parents' page |
+| 2, minutes | VLC's came out of the same fun time |
+| 5, its time ran out | Warned at three minutes, then paused and covered, a few seconds after the minute |
+| The play button in ChromeOS's own media controls, under the cover | The film stays paused |
+| Chrome in front of the covered VLC, the overview, and a second desk | Covered at once. This is the 40 seconds from before |
+| 4, pressing VLC on the shelf | The cover goes, and Chrome can be used |
+| 3, **Stop fun** | The film paused within about five seconds. **No cover**, until a window of Android's settings far behind Chrome was shut. Then it came at once |
+| 10, **Force stop** | **It works** for a quick child: our page sat beside the settings. Android takes the pictures permission away with it |
+| 13, the guard stopped | Home said so within 75 seconds. Fun in Chrome shut after three minutes of use and said how to put it right. Opening the guard opened fun again |
+| An update of the extension | `chrome://restart` twice: the first fetches it, the second uses it |
+
+Once a film's picture stood still while its clock ran on. The film came over a slow line, and it did not happen again in six more minutes with a picture taken each minute. I do not know why.
+
+Version 2 of the guard has an answer to the two faults. It presses Back in settings that are shut, until they are gone, and only then says why. And where a window of theirs would hide the cover, our page comes in front instead. Both have a check in `check/device.ts`. Both are still to be tried on the laptop, with "OS settings" under "Disabled system features" turned off in Google Admin as well.
+
+Not tried: a small window, the task manager, sleep, and a restart or sign-in.
