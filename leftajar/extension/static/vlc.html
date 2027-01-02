@@ -27,6 +27,7 @@ async function begin({ page, worker, engine, worklet, wasm, font, film, words, a
   player.addEventListener('error', () => { say('failed'); });
   document.body.append(player);
   const inner = await player.ready;
+  inner.on('tracks', (tracks) => { if (tracks.some((t) => t.type === 'video' && /^(hevc|hvc1|hev1)$/i.test(t.codec) && t.width > 2600)) say('big'); });
   if (await pressed(inner.audioContext)) play = true;
   // Not with its own startTime: it then calls that moment 0.
   if (at > 0) {

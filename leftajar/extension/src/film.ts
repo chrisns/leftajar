@@ -75,7 +75,7 @@ const [moment, press] = ['One moment.', 'Press the picture to start the film.'];
 let covered: File | null = null;
 const shut = (): boolean => document.body.inert;
 function leaveVlc(): void { vlc?.frame.remove(); vlc = covered = null; }
-function giveUp(): void { leaveVlc(); said.textContent = cannot; keep.hidden = true; }
+function giveUp(why = cannot): void { leaveVlc(); said.textContent = why; keep.hidden = true; }
 /** A film on a network share is a file that VLC's page may not open by itself, and it stayed black. What is in it, it may read. Nothing is copied. */
 const contentsOf = (file: File): File => new File([file], file.name);
 const part = async (name: string): Promise<Response> => fetch(chrome.runtime.getURL('vlc/' + name));
@@ -106,6 +106,7 @@ addEventListener('message', ({ data, source }: MessageEvent<{ what?: unknown; at
   if (!vlc || source !== vlc.frame.contentWindow) return;
   vlc.heard = Date.now();
   if (data.what === 'failed') giveUp();
+  if (data.what === 'big' && tooBig()) { giveUp(inFourK); return; }
   // It says so all the while, so that is not silence, and no fun time goes on a film that has not begun.
   if (data.what === 'waits' && said.textContent === moment) said.textContent = press;
   if (data.what !== 'at' || typeof data.at !== 'number' || typeof data.length !== 'number') return;
@@ -153,6 +154,12 @@ video.addEventListener('pause', remember);
 setInterval(() => { if (vlc ? vlc.playing : !video.paused) remember(); }, 10_000);
 addEventListener('pagehide', remember);
 
+const inFourK = 'This film is in 4K, and this laptop cannot keep up with it. Pick an HD film.';
+/**
+ * A 4K film in HEVC, on a laptop whose video chip does not know HEVC. A Chromebook with two cores got through 14 to 17 of its 24 pictures
+ * a second, in VLC's own app too, and the picture broke up. So it is said at once, and no fun time goes on it. More cores may manage.
+ */
+const tooBig = (): boolean => navigator.hardwareConcurrency <= 4 && video.canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"') === '';
 const cannot = 'This laptop cannot play this film. Ask a grown-up to save it again as an .mp4 (H.264 with AAC sound).';
 video.addEventListener('error', () => { if (video.error && !vlc) void useVlc(true); });
 /** Chrome plays what it can of a film and says nothing of a picture or a sound that it cannot. A film with no sound at all goes to VLC too, and is none the worse. */
