@@ -28,7 +28,7 @@ async function check(what: string, job: () => unknown): Promise<void> {
   try { const found = await job(); console.log('PASS  ' + what + (typeof found === 'string' ? ': ' + found : '')); }
   catch (error) { failed += 1; console.log('FAIL  ' + what + ': ' + String(error).split('\n')[0]); }
 }
-const [guard, chess, sums, settings] = ['com.leftajar.guard', 'com.example.chess', 'com.example.sums', 'com.android.settings'];
+const [guard, chess, sums, shy, settings] = ['com.leftajar.guard', 'com.example.chess', 'com.example.sums', 'com.example.shy', 'com.android.settings'];
 /** Android's own word for what is on top of everything: a window of the guard's over the whole screen that is not an activity. */
 const covered = (): boolean => sh('dumpsys window windows').split(/Window #\d+ /).some((w) => w.includes('package=' + guard) && w.includes('ty=APPLICATION_OVERLAY') && w.includes('(0,0)(fillxfill)') && /isOnScreen=true/.test(w));
 const words = (): string => { sh('uiautomator dump /sdcard/w.xml'); return [...sh('cat /sdcard/w.xml').matchAll(/text=(?:"([^"]+)"|'([^']+)')/g)].map((m) => m[1] ?? m[2]).join(' | '); };
@@ -40,6 +40,8 @@ const press = (label: string): void => {
 };
 const shot = (name: string): void => { if (keep) { mkdirSync(keep, { recursive: true }); writeFileSync(join(keep, name + '.png'), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 50e6 })); } };
 const start = (app: string, more = ''): string => sh(`am start -n ${app}/${app === settings ? '.Settings' : 'com.example.target.Target'} ${more}`);
+/** One killed within five seconds of coming back looks in Android's log like one screen that gave way to another, and would seem open. */
+const end = async (...apps: string[]): Promise<void> => { await pause(5200); for (const app of apps) sh('am force-stop ' + app); };
 const home = (): string => sh('input keyevent HOME');
 
 const heard: GuardSaid[] = [];
@@ -58,9 +60,9 @@ const open = { ms: 90_000 };
 const shut = { ms: 0, cover: 0 };
 const normal = { [sums]: { ms: 90_000, stay: 3_600_000 }, [settings]: { ms: 0, cover: 1 } };
 
-for (const app of [guard, chess, sums]) try { adb('uninstall', app); } catch { /* not there */ }
+for (const app of [guard, chess, sums, shy]) try { adb('uninstall', app); } catch { /* not there */ }
 adb('install', join(out, 'guard.apk'));
-for (const app of ['chess', 'sums']) adb('install', join(out, 'target', app + '.apk'));
+for (const app of ['chess', 'sums', 'shy']) adb('install', join(out, 'target', app + '.apk'));
 sh('pm grant ' + guard + ' android.permission.POST_NOTIFICATIONS || true');
 adb('forward', 'tcp:' + port, 'tcp:8767');
 home();
@@ -130,10 +132,11 @@ await check('an app whose time is up beside open settings, which hide every cove
   sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true);
   beside(`${chess}/com.example.target.Target`); await pause(300); await until('our page or the cover, when it is pushed aside', 8, () => front() || covered());
   sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
-  sh('am force-stop ' + settings); sh('am force-stop ' + chess); sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
+  await end(settings, chess); sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
 });
 await check('with a shut app still open behind, our page lets a child go on with homework', async () => {
   // It came back every second over everything, on a real Chromebook too, as long as the Play Store was open behind it.
+  sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true);
   sh('settings put global enable_freeform_support 1'); home(); allow({ ...normal, [settings]: open, [sums]: open });
   for (const shut of [settings, chess]) {
     allow({ ...normal, [settings]: open, [chess]: open, [sums]: open });
@@ -142,9 +145,24 @@ await check('with a shut app still open behind, our page lets a child go on with
     await until('our page', 6, front);
     beside(`${sums}/com.example.target.Target`); await pause(2500);
     for (let i = 0; i < 8; i += 1) { if (front() || covered()) throw new Error('our page came over homework, with ' + shut + ' behind'); await pause(400); }
-    sh('am force-stop ' + sums); sh('am force-stop ' + chess); sh('am force-stop ' + settings); home(); await pause(800);
+    await end(sums, chess, settings); home(); await pause(800);
   }
+  sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
   sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
+});
+await check('a permission box, a share sheet or an app that hides covers, left open beside an app whose time is up, does not leave it open', async () => {
+  sh('settings put global enable_freeform_support 1');
+  const openAll = { ...normal, [chess]: open, [sums]: open, [shy]: open };
+  for (const [app, more, sight] of [[sums, '--ez asks true', /permissioncontroller/], [sums, '--ez shares true', /ChooserActivity|ResolverActivity|ChooserWrapper|intentresolver/], [shy, '', /com\.example\.shy/]] as const) {
+    sh('am force-stop ' + chess); sh('am force-stop ' + app); home(); allow(openAll); await pause(800);
+    beside(`${chess}/com.example.target.Target`); await until('chess seen', 6, () => sees()?.open.includes(chess)); await pause(800);
+    beside(`${app}/com.example.target.Target ${more}`); await until('what hides covers: ' + String(sight), 8, () => sh('dumpsys window windows').split(/Window #\d+ /).some((w) => sight.test(w.split('\n')[0]!) && /isOnScreen=true/.test(w))); await pause(1500);
+    if (front() || covered()) throw new Error('shut too early');
+    allow({ ...openAll, [chess]: shut });
+    await until('our page, or a cover that can be seen, beside ' + String(sight), 6, () => front() || covered());
+    await end(app, chess, 'com.google.android.permissioncontroller', 'com.android.intentresolver'); home(); await pause(800);
+  }
+  sh('settings delete global enable_freeform_support'); allow(normal); await until('home', 5, () => !front() && !covered());
 });
 await check('time that ends with nobody speaking is covered to the second', async () => {
   start(chess); await until('open', 5, () => !covered());
@@ -232,6 +250,17 @@ await check('the guard killed: it comes back by itself, homework open and fun co
   if (!await joined(code)) throw new Error('Did not join again');
   allow({ ...normal, [chess]: open }); await until('no cover', 5, () => !covered());
   return took + ' s';
+});
+await check('with the clock put back an hour, a shut app is still covered', async () => {
+  // Root, from the check before this one.
+  const clock = (ms: number): string => sh('date @' + Math.round(ms / 1000));
+  sh('settings put global auto_time 0'); home(); allow(normal); await until('home', 5, () => !covered());
+  try {
+    clock(Date.now() - 3_600_000); await pause(1500);
+    allow({ ...normal, [chess]: shut }); start(chess); await until('a cover', 6, covered);
+    allow({ ...normal, [chess]: open }); await until('no cover', 5, () => !covered()); await until('chess seen', 5, () => sees()?.open.includes(chess));
+  } finally { clock(Date.now()); sh('settings put global auto_time 1'); }
+  await pause(1500); home(); allow({ ...normal, [chess]: shut }); await until('home', 6, () => !covered()); start(chess); await until('a cover with the clock right again', 6, covered); home();
 });
 await check('a permission taken away is told', async () => {
   sh(`appops set ${guard} SYSTEM_ALERT_WINDOW ignore`); await until('told', 6, () => sees()?.covers === false);

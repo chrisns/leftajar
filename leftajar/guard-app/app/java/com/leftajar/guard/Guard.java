@@ -17,6 +17,7 @@ import android.graphics.PixelFormat;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
+import android.media.AudioPlaybackConfiguration;
 import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -74,6 +75,10 @@ public class Guard extends Service {
     // Only on the worker's thread.
     private Set<String> taken = new HashSet<>();
     private long readTo, toldAt, listedAt;
+    /** Seen open, and in no list of apps with an icon. */
+    private final Set<String> plain = new HashSet<>();
+    /** Open though they may not be, and since when. */
+    private final Map<String, Long> shutSince = new HashMap<>();
     private String told = "", listed = "";
     private volatile Map<String, String> names = new TreeMap<>();
     private volatile long heardAt;
@@ -134,8 +139,10 @@ public class Guard extends Service {
     private void lookOnce() {
         long now = SystemClock.elapsedRealtime();
         boolean see = May.see(this);
-        if (names.isEmpty() || now - listedAt > listEvery) { names = apps(); listedAt = now; }
+        if (names.isEmpty() || now - listedAt > listEvery) { names = apps(); listedAt = now; plain.clear(); }
         if (see) {
+            long clock = System.currentTimeMillis();
+            if (readTo > clock) { readTo = clock - overlap; watcher.back(clock); }
             UsageEvents events = use.queryEvents(readTo, System.currentTimeMillis() + 1000);
             UsageEvents.Event e = new UsageEvents.Event();
             long newest = readTo;
@@ -152,12 +159,19 @@ public class Guard extends Service {
             readTo = newest;
         }
         Set<String> live = new LinkedHashSet<>(watcher.live()), open = new LinkedHashSet<>(watcher.open());
+        // An app that was put on a moment ago is not in the list yet.
+        for (String app : live) if (!names.containsKey(app) && plain.add(app)) listedAt = 0;
+        if (listedAt == 0) { names = apps(); listedAt = now; }
         live.retainAll(names.keySet());
         open.retainAll(names.keySet());
         String front = watcher.front();
-        String sounding = watcher.sound(audio.isMusicActive(), now);
-        if (sounding != null && !names.containsKey(sounding)) sounding = null;
         boolean setUp = Keep.joined(this);
+        Set<String> homework = allowed.homework();
+        String sounding = null;
+        // One is told: what is shut before fun, and fun before homework.
+        for (String app : watcher.sounds(players(), homework, now)) if (names.containsKey(app) && (sounding == null || mayNot(app, setUp, now) != null || (homework.contains(sounding) && mayNot(sounding, setUp, now) == null))) sounding = app;
+        shutSince.keySet().removeIf((app) -> !open.contains(app) || mayNot(app, setUp, now) == null);
+        for (String app : open) if (mayNot(app, setUp, now) != null) shutSince.putIfAbsent(app, System.currentTimeMillis());
         String shut = null;
         for (String app : live) if (mayNot(app, setUp, now) != null && (shut == null || app.equals(front))) shut = app;
         for (String app : watcher.floating(System.currentTimeMillis())) if (names.containsKey(app) && mayNot(app, setUp, now) != null) {
@@ -172,9 +186,10 @@ public class Guard extends Service {
         Set<String> seen = watcher.floating(System.currentTimeMillis());
         seen.addAll(watcher.live());
         boolean veil = false;
-        for (String app : seen) veil |= hides(app);
+        for (String app : seen) veil |= hides(app) || holds(app, "android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS");
         boolean veiled = veil;
-        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 5000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true) && due(over)) front(words); } else if (veiled) { uncover(); if (due(over)) front(words); } else cover(over, words); hush(quieten); });
+        long since = shutSince.getOrDefault(over, 0L);
+        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 5000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true) && due(over, since)) front(words); } else if (veiled) { uncover(); if (due(over, since)) front(words); } else cover(over, words); hush(quieten); });
         tell(now, see, open, sounding);
     }
     /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
@@ -184,11 +199,22 @@ public class Guard extends Service {
         PackageManager p = getPackageManager();
         Map<String, String> out = new TreeMap<>();
         for (ResolveInfo r : p.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
-            String name = String.valueOf(r.loadLabel(p)).trim();
+            String name = String.valueOf(r.loadLabel(p)).strip();
             out.putIfAbsent(r.activityInfo.packageName, name.isEmpty() ? r.activityInfo.packageName : name.substring(0, Math.min(100, name.length())));
         }
         for (String d : doors) out.putIfAbsent(d, d.endsWith("installer") ? "Adding and removing apps" : d.endsWith("vending") ? "Play Store" : "Settings");
         out.remove(getPackageName());
+        return out;
+    }
+    /** Android's number for each player that is heard. Not every sound has one. */
+    private Set<Integer> players() {
+        Set<Integer> out = new HashSet<>();
+        if (!audio.isMusicActive()) return out;
+        for (AudioPlaybackConfiguration c : audio.getActivePlaybackConfigurations()) {
+            int usage = c.getAudioAttributes().getUsage();
+            if (usage == AudioAttributes.USAGE_MEDIA || usage == AudioAttributes.USAGE_GAME || usage == AudioAttributes.USAGE_UNKNOWN) out.add(c.hashCode());
+        }
+        if (out.isEmpty()) out.add(0);
         return out;
     }
     private void tell(long now, boolean see, Set<String> open, String sounding) {
@@ -280,9 +306,11 @@ public class Guard extends Service {
     }
     /**
      * Android's own settings, and any app that asks to, hide every cover while they are in front. Our page comes in front of those instead,
-     * as often as they come back.
+     * as often as they come back. Parts of Android do the same with a permission of their own: the box that asks for a permission, and the sheet
+     * to share something. Left open beside a shut app, they too leave it with no cover.
      */
-    private boolean hides(String app) { return doors.contains(app) || getPackageManager().checkPermission("android.permission.HIDE_OVERLAY_WINDOWS", app) == PackageManager.PERMISSION_GRANTED; }
+    private boolean hides(String app) { return doors.contains(app) || holds(app, "android.permission.HIDE_OVERLAY_WINDOWS"); }
+    private boolean holds(String app, String permission) { return getPackageManager().checkPermission(permission, app) == PackageManager.PERMISSION_GRANTED; }
     /**
      * On a Chromebook our page is one window beside another, and a quick child could press on in the settings as far as "Force stop". So each
      * step there is taken back at once, and our page says why when the last one has gone. Were it first, the settings would stay as they were
@@ -307,14 +335,16 @@ public class Guard extends Service {
     /**
      * Our page answers each time the child goes to the shut app, and only then. Its window may stay open behind for hours, and a page that kept
      * coming back for that would keep them from Chrome and their homework. Android's log is silent when a window that stayed live comes back in
-     * front on a Chromebook, so with the accessibility permission we also look who has the keyboard.
+     * front on a Chromebook, so with the accessibility permission we also look who has the keyboard. Without it we cannot tell, and then the
+     * settings, where the guard could be stopped, get our page for as long as they are open.
      */
-    private boolean due(String app) {
+    private boolean due(String app, long since) {
         Eyes eyes = Eyes.open();
+        if (eyes == null && doors.contains(app) && !app.equals("com.android.vending")) return true;
         String now = eyes == null ? "" : eyes.focused();
         if (now.equals(app) && !now.equals(focused)) wentTo = System.currentTimeMillis();
         focused = now;
-        return Math.max(wentTo, watcher.came(app)) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
+        return Math.max(since, Math.max(wentTo, watcher.came(app))) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
     }
     private Rect nearlyAll() { Rect all = new Rect(windows().getMaximumWindowMetrics().getBounds()); all.inset(4, 4); return all; }
     private boolean front(Allowed.Words w) {

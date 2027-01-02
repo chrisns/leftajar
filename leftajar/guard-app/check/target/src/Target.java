@@ -19,6 +19,9 @@ public class Target extends Activity {
         t.setTextSize(40);
         setContentView(t);
         if (getIntent().hasExtra("small")) t.post(() -> enterPictureInPictureMode(new android.app.PictureInPictureParams.Builder().build()));
+        if (getIntent().hasExtra("asks")) requestPermissions(new String[] { "android.permission.CAMERA" }, 1);
+        if (getIntent().hasExtra("shares")) startActivity(android.content.Intent.createChooser(new android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra("android.intent.extra.TEXT", "Hello"), "Share"));
+        if (getPackageName().endsWith("shy") && android.os.Build.VERSION.SDK_INT >= 31) getWindow().setHideOverlayWindows(true);
         if (!getIntent().hasExtra("sound")) return;
         short[] wave = new short[44100];
         for (int i = 0; i < wave.length; i++) wave[i] = (short) (3000 * Math.sin(i * 440 * 2 * Math.PI / 44100));

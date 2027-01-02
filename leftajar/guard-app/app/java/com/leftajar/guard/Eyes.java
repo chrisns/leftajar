@@ -57,7 +57,7 @@ public class Eyes extends AccessibilityService {
         return out;
     }
     /**
-     * One app's window, and only when nothing else of Android's that is not in `may` is over it, before and after. An app that can make a call is
+     * One app's window, and only when nothing else of Android's that is not in `may` is over it, before and after. Our own page may be: with that in the way a child could have no pictures taken. An app that can make a call is
      * never in `may`, and a window that will not say whose it is counts as one that is not.
      */
     void picture(String app, Seen seen) {
@@ -90,7 +90,7 @@ public class Eyes extends AccessibilityService {
     }
     static Rect clear(List<Window> front, String app, Set<String> may) {
         if (!may.contains(app)) return null;
-        for (Window w : front) if (w.app.equals(app)) { for (Window o : front) { if (o == w) return w.at; if (!may.contains(o.app) && Rect.intersects(o.at, w.at)) return null; } }
+        for (Window w : front) if (w.app.equals(app)) { for (Window o : front) { if (o == w) return w.at; if (!may.contains(o.app) && !o.app.equals("com.leftajar.guard") && Rect.intersects(o.at, w.at)) return null; } }
         return null;
     }
 }

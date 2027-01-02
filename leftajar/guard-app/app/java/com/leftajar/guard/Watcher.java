@@ -20,8 +20,9 @@ final class Watcher {
     private static final long FLOATS = 3000;
     /** Between two songs, or while a film waits for more. */
     private static final long SILENCE = 3000;
-    private String sounds;
-    private long soundedAt;
+    private static final class Sound { String app; long at; }
+    /** By Android's number for each player. */
+    private final Map<Integer, Sound> sounds = new LinkedHashMap<>();
     private final Map<String, One> screens = new LinkedHashMap<>();
     private String front = "";
     /** When an app, or one screen of it, last came to the front. */
@@ -65,14 +66,31 @@ final class Watcher {
         return out;
     }
     /**
-     * Whose sound it is. Android does not tell us. It is the one that was in front when the sound began, and stays so until it is quiet:
+     * Whose sound it is. Android does not tell us. It is the one that was in front when that player began, and stays so until it is quiet:
      * a film that plays on with its window closed is not the homework that was opened after it.
      */
-    synchronized String sound(boolean playing, long now) {
-        if (!playing) { if (now - soundedAt > SILENCE) sounds = null; return null; }
-        if (sounds == null) { Set<String> live = live(), open = open(); sounds = live.contains(front) || open.isEmpty() ? front : open.iterator().next(); }
-        soundedAt = now;
-        return sounds;
+    synchronized Set<String> sounds(Set<Integer> players, Set<String> homework, long now) {
+        sounds.entrySet().removeIf((s) -> !players.contains(s.getKey()) && now - s.getValue().at > SILENCE);
+        Set<String> out = new LinkedHashSet<>();
+        for (int player : players) {
+            Sound sound = sounds.get(player);
+            if (sound == null) {
+                sound = new Sound();
+                Set<String> live = live(), open = open();
+                sound.app = live.contains(front) || open.isEmpty() ? front : open.iterator().next();
+                // The next song of a closed player, and not a sound of the homework in front.
+                if (homework.contains(sound.app)) for (Map.Entry<Integer, Sound> s : sounds.entrySet()) if (!players.contains(s.getKey()) && !homework.contains(s.getValue().app)) sound.app = s.getValue().app;
+                sounds.put(player, sound);
+            }
+            sound.at = now;
+            out.add(sound.app);
+        }
+        return out;
+    }
+    /** The clock was put back: what came "later" than now would hide everything that comes next. */
+    synchronized void back(long now) {
+        came.replaceAll((what, at) -> Math.min(at, now));
+        for (One o : screens.values()) { o.since = Math.min(o.since, now); o.pausedAt = Math.min(o.pausedAt, now); }
     }
     /** 0: never seen. */
     synchronized long came(String appOrScreen) { return came.getOrDefault(appOrScreen, 0L); }

@@ -12,7 +12,10 @@ final class Check {
     private static void is(Object found, Object wanted, String what) { done++; if (!wanted.equals(found)) throw new AssertionError(what + ": " + found + " and not " + wanted); }
     private static Set<String> set(String... s) { return new HashSet<>(Arrays.asList(s)); }
 
+    private static Set<Integer> ids(Integer... i) { return new HashSet<>(Arrays.asList(i)); }
+
     public static void main(String[] args) {
+        Set<String> none = set();
         int R = Watcher.RESUMED, P = Watcher.PAUSED, S = Watcher.STOPPED;
         Watcher w = new Watcher();
         w.event(R, "game", "A", 0);
@@ -45,13 +48,18 @@ final class Check {
 
         w = new Watcher();
         w.event(R, "film", "A", 0);
-        is(w.sound(true, 1000), "film", "whose sound");
+        is(w.sounds(ids(1), none, 1000), set("film"), "whose sound");
         w.event(P, "film", "A", 2000); w.event(R, "book", "B", 2001);
         is(w.floating(4000), set(), "only just left"); is(w.floating(6000), set("film"), "a small window over a book");
         w.event(S, "film", "A", 7000);
-        is(w.floating(20_000), set(), "gone"); is(w.sound(true, 20_000), "film", "a film that plays on is not the book");
-        is(w.sound(false, 21_000) == null, true, "quiet"); is(w.sound(true, 22_000), "film", "a short quiet");
-        w.sound(false, 26_000); is(w.sound(true, 27_000), "book", "a sound of the book's own");
+        is(w.floating(20_000), set(), "gone"); is(w.sounds(ids(1), set("book"), 20_000), set("film"), "a film that plays on is not the book");
+        is(w.sounds(ids(1, 2), set("book"), 20_500), set("film", "book"), "and the book has a sound of its own beside it");
+        is(w.sounds(ids(), set("book"), 21_000), set(), "quiet"); is(w.sounds(ids(3), set("book"), 22_000), set("film"), "the next film, with its window shut");
+        w.sounds(ids(), set("book"), 26_000); is(w.sounds(ids(4), set("book"), 27_000), set("book"), "a sound of the book's own");
+        w.event(P, "book", "B", 27_500); w.event(R, "film", "A", 27_501);
+        is(w.sounds(ids(5), set("book"), 28_000), set("film"), "a film that takes over from the book at once");
+        w.back(10_000); w.event(R, "book", "C", 10_500);
+        is(w.came("book") > w.came("film"), true, "the clock was put back");
 
         // On a Chromebook: the film's window is left open, our page is opened and shut, and then Chrome is used. Nothing of Android's is in use, and the film is still in sight.
         w = new Watcher();
