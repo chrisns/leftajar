@@ -18,7 +18,7 @@ npx playwright install chromium
 npm run demo -w @leftajar/home-assistant
 ```
 
-The first start downloads Home Assistant, so do that before anybody is watching. Later ones take about a minute. Two windows open:
+The first start downloads Home Assistant, so do that before anybody is watching. Later ones take about a minute, or a few on a busy computer, and Terminal says how far it has got. Two windows open:
 
 - **On the left, Juniper’s laptop.** It is Chromium with Leftajar in it, and has not joined yet.
 - **On the right, the parent’s page,** inside Home Assistant. Alex is signed in.

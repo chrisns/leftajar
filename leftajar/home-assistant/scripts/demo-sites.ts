@@ -6,7 +6,7 @@ export const places = {
   castles: 'https://docs.google.com/document/d/castles/edit', hamsters: 'https://hamsters.example/', race: 'https://games.example/race', help: 'https://www.childline.org.uk/',
 };
 /** Something on every page moves, so that the laptop is in use while the person giving the demo talks. */
-const moving = `<video autoplay muted width=2 height=2 style="position:absolute"></video><script>{const v=document.querySelector('video'),k=document.createElement('canvas'),d=k.getContext('2d');let n=0;setInterval(()=>{d.fillStyle=n++%2?'#000':'#111';d.fillRect(0,0,300,150)},200);v.srcObject=k.captureStream(5);v.play()}</script>`;
+const moving = `<video autoplay muted width=2 height=2 style="position:absolute"></video><script>{const v=document.querySelector('video'),k=document.createElement('canvas'),d=k.getContext('2d');let n=0;setInterval(()=>{d.fillStyle=n++%2?'#fff':'#fefefe';d.fillRect(0,0,300,150)},200);v.srcObject=k.captureStream(5);v.play()}</script>`;
 const typing = '<textarea id=t rows=4 aria-label="My notes" placeholder="Type here" style="width:100%;box-sizing:border-box;font:inherit;padding:10px"></textarea>';
 /** A race that can be played, with the arrow keys. It never ends. */
 const race = `<style>body{margin:0;background:#17324d;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:cover;object-position:top}</style><canvas width=1366 height=768></canvas><script>{
