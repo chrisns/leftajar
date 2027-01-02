@@ -188,7 +188,7 @@ dialog { color: var(--ink); border: 0; }
 .sheet h2 { font-size: 1.25rem; outline: none; }
 .sheet header button { background: none; }
 .sheet h3 { font-size: 1rem; margin-bottom: 6px; }
-.inside { border: 0; padding: 6px 18px 18px; min-width: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; }
+.inside { container-type: inline-size; border: 0; padding: 6px 18px 18px; min-width: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; gap: 14px; align-content: start; }
 .sheet footer { border-top: 1px solid var(--line); padding: 12px 18px max(14px, env(safe-area-inset-bottom)); }
 .sheet footer:not(:has(*)) { display: none; }
 .sheet footer button { min-height: 52px; }
@@ -213,7 +213,7 @@ dialog { color: var(--ink); border: 0; }
 .asked { display: grid; gap: 4px; justify-items: start; }
 .asked .button { margin-top: 6px; }
 .asked .address { max-width: 100%; font-size: .875rem; color: var(--soft); }
-.reel { margin: 0 -18px; min-width: 0; padding-inline: 18px; gap: 4px; }
+.reel { padding: 0; min-width: 0; gap: 4px; }
 .facts { list-style: none; padding: 0; display: grid; gap: 4px; font-size: .9375rem; }
 .nudges { display: grid; gap: 8px; }
 .nudge { display: grid; grid-template-columns: 3rem 48px 4.5rem 48px; align-items: center; gap: 8px; }
@@ -221,7 +221,8 @@ dialog { color: var(--ink); border: 0; }
 .nudge button { padding: 0; font-size: 1.25rem; }
 
 /* The child's own time */
-.my-time { gap: 12px; margin-bottom: 4px; }
+.my-time { display: grid; gap: 12px; margin-bottom: 4px; }
+[data-key=no-blame] { margin-top: 12px; }
 .my-time .big { font-size: 2.5rem; }
 .my-time .buttons { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin: 0; }
 .my-time .orders { margin: 0; font-size: .9375rem; }

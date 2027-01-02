@@ -102,15 +102,16 @@ export function sessionSheet(host: Host, session: Session): Sheet {
       const claims = claimsIn(notes, span());
       const nudge = (edge: string, label: string, at: number) => html`<div class="nudge" role="group" aria-label="${label}"><span>${label}</span><button type="button" data-tap="${edge}" data-value="-1" aria-label="${label} one minute earlier">&minus;</button><b>${clockAt(iso(at), zone)}</b><button type="button" data-tap="${edge}" data-value="1" aria-label="${label} one minute later">+</button></div>`;
       const main = inside.map((s) => siteOf(s.main.page.url)).find((site) => { const rule = closest([...builtInSites, ...(newestRules(host.child(childId).control)?.sites ?? [])], 'https://' + site + '/'); return site && rule?.kind !== 'school' && !site.endsWith('google.com'); });
-      return html`<div class="film reel" tabindex="-1">${inside.map((s) => html`<button type="button" class="frame" data-key="${s.key}" data-tap="look" data-value="${s.key}" aria-label="${clockAt(iso(s.from), zone)}, ${s.main.page.title}">${picture(s.main.picture.id, s.main.picture.hasSmall ? 'small' : 'full')}<time>${clockAt(iso(s.from), zone)}</time></button>`)}</div>
-        <ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone, clock())}</li>`)}${claims.length === 0 && !clock() && html`<li>${host.child(childId).name} did not mark this.</li>`}
+      // The pictures are last: an hour of them would push the question out of sight, and they are on the page behind too.
+      return html`<ul class="facts">${claims.map((c) => html`<li>${claimLine(c, host.child(childId).name, zone, clock())}</li>`)}${claims.length === 0 && !clock() && html`<li>${host.child(childId).name} did not mark this.</li>`}
           <li>${countedLine(countedAs(notes, span()), clock())}</li>${answerLines(notes, span(), zone, clock()).map((l) => html`<li>${l}</li>`)}</ul>
         ${parts().length > 1 && chips('part', 'Which part?', parts(), `${from}/${to}`)}
         <div class="nudges">${nudge('from', 'From', from)}${nudge('to', 'To', to)}</div>
         ${!clock() && html`${chips('says', 'You say it was', [{ value: 'school', words: 'School' }, { value: 'own-interest', words: 'Own interest' }, { value: 'not-sure', words: 'Not sure' }], says)}
         ${effect(notes).choices}
         ${says === 'school' && main && html`<button type="button" class="quiet wide" data-tap="list" data-value="${main}">Put ${main} on the homework list</button>`}
-        ${says === 'own-interest' && main && html`<button type="button" class="quiet wide" data-tap="list-fun" data-value="${main}">Choose what ${main} is from now on</button>`}`}`;
+        ${says === 'own-interest' && main && html`<button type="button" class="quiet wide" data-tap="list-fun" data-value="${main}">Choose what ${main} is from now on</button>`}`}
+        <div class="film reel" tabindex="-1">${inside.map((s) => html`<button type="button" class="frame" data-key="${s.key}" data-tap="look" data-value="${s.key}" aria-label="${clockAt(iso(s.from), zone)}, ${s.main.page.title}">${picture(s.main.picture.id, s.main.picture.hasSmall ? 'small' : 'full')}<time>${clockAt(iso(s.from), zone)}</time></button>`)}</div>`;
     },
     foot: () => { const notes = session.notes(); return notes ? effect(notes).result : html``; },
     main: () => {

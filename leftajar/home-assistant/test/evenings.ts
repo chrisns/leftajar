@@ -430,8 +430,6 @@ try {
   await laptop?.close().catch(() => undefined);
   await phones.close();
   sites.close();
-  // What Home Assistant wrote belongs to root where Docker keeps owners as they are, and then only root can remove it.
-  spawnSync('docker', ['exec', name, 'sh', '-c', 'rm -rf /config/* /config/.[!.]*']);
   takeAway(name, out);
   rmSync(work, { recursive: true, force: true });
 }
