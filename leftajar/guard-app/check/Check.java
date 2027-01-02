@@ -34,6 +34,14 @@ final class Check {
         is(w.open(), set(), "after a restart");
         w.event(S, "game", "A", 90_000); w.event(7, "game", "A", 90_000);
         is(w.open(), set(), "what never opened");
+        // As Android 13 logged it, in milliseconds made up within the seconds it gave.
+        w = new Watcher();
+        w.event(R, "settings", "Home", 55_100); w.event(R, "settings", "Network", 55_400); w.event(R, "settings", "Home", 55_700);
+        w.event(P, "settings", "Home", 56_000); w.event(P, "settings", "Network", 56_100); w.event(R, "settings", "Home", 56_500);
+        w.event(S, "settings", "Network", 57_100); w.event(P, "settings", "Home", 57_500); w.event(S, "settings", "Home", 58_000);
+        is(w.open(), set(), "logged twice, closed once"); is(w.came("settings"), 56_500L, "when it last came");
+        w.event(R, "film", "A", 60_000); w.event(R, "film", "A", 70_000); w.event(P, "film", "A", 80_000); w.event(S, "film", "A", 80_500);
+        is(w.live(), set("film"), "two windows of one app, and one is shut");
 
         w = new Watcher();
         w.event(R, "film", "A", 0);

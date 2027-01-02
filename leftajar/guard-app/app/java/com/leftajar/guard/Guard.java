@@ -71,15 +71,15 @@ public class Guard extends Service {
     private Set<String> taken = new HashSet<>();
     private long readTo, toldAt, listedAt;
     private String told = "", listed = "";
-    private Map<String, String> names = new TreeMap<>();
+    private volatile Map<String, String> names = new TreeMap<>();
     private volatile long heardAt;
     // Only on the main thread.
     private View cover, banner;
     private String covering = "";
     private AudioFocusRequest focus;
     private long breathFrom = -betweenBreaths, frontAt, sankAt = -60_000;
-    private int sinks;
-    private String sinking = "";
+    private int sinks, fronts;
+    private String sinking = "", fronted = "";
     private final ArrayDeque<String> toSay = new ArrayDeque<>();
     private final Set<String> said = new LinkedHashSet<>();
     private String help;
@@ -155,7 +155,7 @@ public class Guard extends Service {
         for (String app : watcher.floating(System.currentTimeMillis())) if (names.containsKey(app) && mayNot(app, setUp, now) != null) main.post(() -> sink(app));
         String over = shut;
         Allowed.Words words = shut == null ? null : mayNot(shut, setUp, now);
-        main.post(() -> { if (over == null) uncover(); else if (hides(over)) { uncover(); front(words); } else cover(over, words); hush(quieten); });
+        main.post(() -> { if (over == null) uncover(); else if (hides(over)) { uncover(); front(words, over + watcher.came(over)); } else cover(over, words); hush(quieten); });
         tell(now, see, open, sounding);
     }
     /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
@@ -245,6 +245,8 @@ public class Guard extends Service {
         p.addView(Look.text(this, w.body, 19, false));
         if (w.opens != null) p.addView(Look.text(this, "It opens again at " + w.opens + ".", 19, false));
         p.addView(Look.button(this, "Put it away", () -> putAway()));
+        // Where Chrome lies under the cover our page cannot come in front of it, so the button alone may not do. The shelf is never covered.
+        if (chromebook()) p.addView(Look.text(this, "Still here? Press " + names.getOrDefault(app, "its picture") + " on the shelf below until its window is gone.", 16, false));
         if (w.ask != null) p.addView(Look.button(this, w.ask.equals("time") ? "Ask for 15 more minutes" : "Ask a grown-up to open it", () -> ask(w.ask, app)));
         if (help != null) p.addView(Look.text(this, help, 16, false));
         View next = Look.whole(this, p);
@@ -262,10 +264,14 @@ public class Guard extends Service {
      * as often as they come back.
      */
     private boolean hides(String app) { return doors.contains(app) || getPackageManager().checkPermission("android.permission.HIDE_OVERLAY_WINDOWS", app) == PackageManager.PERMISSION_GRANTED; }
-    private void front(Allowed.Words w) {
+    private void front(Allowed.Words w, String coming) {
         long now = SystemClock.elapsedRealtime();
+        // Three times for each time it comes to the front. If we were ever wrong about what is open, our page would shut a child out of everything.
+        if (!coming.equals(fronted)) { fronted = coming; fronts = 0; }
+        if (fronts >= 3) return;
         if (now - frontAt < 1000 || !May.cover(this)) return; // without that permission Android lets nobody come in front from behind
         frontAt = now;
+        fronts++;
         startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         Log.i(tag, "in front");
     }
@@ -292,6 +298,7 @@ public class Guard extends Service {
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()).build();
         audio.requestAudioFocus(focus);
     }
+    private boolean chromebook() { return getPackageManager().hasSystemFeature("org.chromium.arc") || getPackageManager().hasSystemFeature("org.chromium.arc.device_management"); }
     private void putAway() {
         // Our own page in front stops most apps. Where windows lie side by side it may not, and then there is a moment to shut the window.
         startActivity(new Intent(this, PutAway.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));

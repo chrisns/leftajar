@@ -47,4 +47,22 @@ Each of these as the child, on the laptop. Write down what happens, not only yes
 
 ## What has passed so far
 
-On pretend tablets with Android 11, 13 and 16, by `check/device.ts` and `check/whole.ts`: joining, covering, the sound, asking, **Put it away**, settings, a crash, a permission taken away, one pot of minutes, **Stop fun**, and Chrome closed. Not by these: several windows side by side, sleep, a restart, and anything that only ChromeOS has.
+On pretend tablets, by `check/device.ts` and `check/whole.ts`: joining, covering, the sound, asking, **Put it away**, settings, a crash, a permission taken away, one pot of minutes, **Stop fun**, Chrome closed, an app's own minutes, and pictures of VLC reaching home.
+
+On a real Chromebook (ChromeOS 158, Android 13) on 2 January 2027, with a trial copy of the guard that was **not joined** to the extension and had a limit of its own, one minute of VLC:
+
+| What | Found |
+|---|---|
+| The minute runs out in the real VLC | Covered, whole screen, also over Chrome. Going to Chrome does not lift it. Opening VLC again brings it back |
+| A picture of the real VLC | Taken, VLC's window only |
+| Chrome in front of VLC | No picture at all, in more than 30 seconds of trying. ChromeOS puts a tiny window of its own in front then, and the guard refuses |
+| A floating Chrome video over VLC, with VLC in use | A picture, with the part of VLC that was behind the video, and no video |
+| `chrome://restart` | The guard runs again by itself. Android starts without a new sign-in |
+| An update of the guard | Usage access and Display over other apps are kept. Play offered it only while the policy was **Allow install**, not **Force install** |
+| 8, uninstall | Blocked: no button in Play, greyed out in ChromeOS, and "Blocked by your IT admin" in Android |
+| 10, **Force stop** | **It works**, and the guard stays off until it is opened. Our page in front of Settings comes only once joined, and is not tried here |
+| 4, **Put it away** | Works with VLC in front. With Chrome in front under the cover, our page does not come up and the cover is back after six seconds. Pressing VLC on the shelf until its window is gone always freed the laptop, so the cover now says that. Those words are not yet tried on a laptop |
+
+Known gaps: VLC out of time and left behind **another Android app's** window is not covered until it is used again. Its sound is stopped, but a silent film might play on. While it lies there its minutes still count.
+
+Not tried: everything joined to the extension on a real laptop (1 to 7, 13), a film with sound, a small window, the task manager, sleep, and a restart or sign-in.

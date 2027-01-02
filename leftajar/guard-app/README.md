@@ -2,7 +2,7 @@
 
 An Android app for a Chromebook. It makes the limits hold for Android apps too. It works with the extension and never by itself: the extension has the rules, the hours and the one count of minutes, and this app sees which apps are open and covers the ones that have no time.
 
-It is not finished until it has passed on a real Chromebook. So far it has passed on pretend Android tablets, with Android 11, 13 and 16.
+It is not finished until it has passed on a real Chromebook, joined to the extension. Parts of it have: see `docs/guard-laptop-test.md`. The whole has passed on pretend Android tablets.
 
 ## What a family gets
 
@@ -11,7 +11,8 @@ It is not finished until it has passed on a real Chromebook. So far it has passe
 - For each app a parent can say Homework, Fun, Ask first or Shut, and may give it minutes of its own. An app on no list is like a site on no list.
 - Android's Settings, the Play Store and the app installers are "Ask first" until a parent says otherwise, because from there a child could stop the guard.
 - A film in Android's small floating window is counted, and put away when its time ends. A sound that plays on with its app closed is counted as that app and stopped.
-- No pictures, and nothing of what is in an app. It says the app's name and how long it was open.
+- Pictures of VLC only, once a minute, beside the pictures of pages. They start when a grown-up gives the guard Android's accessibility permission, and after the child has been told on the screen. The child sees them in My pictures. Of every other app it says the name and how long it was open.
+- No picture can hold a call. VLC cannot make one, the picture is of VLC's own window, and Android's picture has nothing of Chrome's in it. If a window of any other Android app is over VLC, or Chrome is in front, there is no picture. Adding an app to the list means asking first whether anybody can talk or write to anybody in it.
 
 ## To let a child have one more app
 
@@ -19,7 +20,7 @@ It is not finished until it has passed on a real Chromebook. So far it has passe
 2. Open the app once on the laptop. Until a parent says more, it is like a site on no list: the free minutes first, then fun time. Bedtime and "Stop fun" already hold.
 3. On the parents' page, under **Android apps**, say what it is. For VLC that is **Fun**.
 
-An app with its own way out to the internet goes round the lists of sites. VLC opens any film from a web address, and neither the lists nor the pictures see it. Only its time is limited.
+An app with its own way out to the internet goes round the lists of sites. VLC opens any film from a web address, and the lists do not see it. Its time is limited, and it is in the pictures if they are on.
 
 ## To take the guard off again
 
@@ -40,9 +41,10 @@ Android hides every cover over its own Settings, and over any app that asks for 
 
 ```sh
 ./build.sh                              # checks the plain Java parts, then builds out/guard.apk. Needs the Android SDK and Java 17, no Gradle
-check/target/build.sh                   # two pretend apps for the next two
+check/target/build.sh                   # three pretend apps for the next ones
 ANDROID_SERIAL=emulator-5554 node check/device.ts   # the app on a pretend device, about a minute and a half
 ANDROID_SERIAL=emulator-5554 node check/whole.ts    # with the real extension in Chromium and the real server, three minutes
+ANDROID_SERIAL=emulator-5554 node check/whole.ts --vlc   # the same for pictures and an app's own minutes, six minutes
 ```
 
 Without `KEY` and `KEY_PASS_FILE` it is signed with a throwaway key. Android takes an update only from the key it was first installed with.
@@ -54,6 +56,7 @@ Without `KEY` and `KEY_PASS_FILE` it is signed with a throwaway key. Android tak
 | `Allowed.java` | What the extension said of each app, and what it means now |
 | `Line.java`, `Secret.java` | The line to the extension |
 | `Sink.java` | Takes the place of a film's small window, so that it closes |
+| `Eyes.java` | The picture of VLC, and where each window is. It reads no words and presses nothing |
 | `Main.java`, `PutAway.java`, `Look.java` | What people see |
 
 ## The line
@@ -69,10 +72,12 @@ The code on the guard's screen is the one secret: 16 letters and numbers. A grow
 
 | From | Message |
 |---|---|
-| guard | `{kind:"state", version, sees, covers, open:[app], sounding:app or null, apps?:[{app,name}]}` at each change, and every 20 seconds |
+| guard | `{kind:"state", version, sees, covers, pictures, open:[app], sounding:app or null, apps?:[{app,name}]}` at each change, and every 20 seconds |
 | guard | `{kind:"ask", for:"time" or "site", app}` |
+| guard | `{kind:"picture", id, app, jpeg or null, at:[left,top,width,height]}`, in answer to one below. `at` is in thousandths of the screen |
+| extension | `{kind:"picture", id, app}` |
 | extension | `{kind:"allow", apps:{app:{ms, stay?, cover?}}, covers:[{title,body,opens?,ask}], say:[{id,text}], help}`, the whole of it each time |
 
 `ms` is how long the app may stay open with no more word. `stay` is the same for homework, with the extension gone. An app that is not in the list is shut.
 
-The messages are signed and not hidden. They hold the names of apps, and go no further than the laptop.
+The messages are signed and not hidden. They hold the names of apps and the pictures of VLC, and go no further than the laptop.

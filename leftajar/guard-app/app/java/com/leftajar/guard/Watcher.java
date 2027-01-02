@@ -13,6 +13,8 @@ final class Watcher {
     static final int RESUMED = 1, PAUSED = 2, STOPPED = 23, SHUTDOWN = 26, STARTUP = 27;
     /** A screen that gives way to another of the same name stops this soon after that one came. */
     private static final long SWAP = 5000;
+    /** Now and then Android logs one screen coming to the front twice, with no pause between. Counted twice, it would seem open for ever. */
+    private static final long TWICE = 1500;
     private static final class One { String app; int live, paused; long since, pausedAt; }
     /** An app that was left stops within a second or two. One still there after this is in sight: a film in its small floating window. */
     private static final long FLOATS = 3000;
@@ -21,6 +23,7 @@ final class Watcher {
     private String sounds;
     private long soundedAt;
     private final Map<String, One> screens = new LinkedHashMap<>();
+    private final Map<String, Long> came = new LinkedHashMap<>();
     private String front = "";
 
     synchronized void event(int type, String app, String screen, long at) {
@@ -34,10 +37,12 @@ final class Watcher {
             one.app = app;
             screens.put(id, one);
         }
-        if (type == RESUMED) { one.live++; one.since = at; front = app; }
+        if (type == RESUMED) came.put(app, at);
+        if (type == RESUMED && one.live > 0 && one.pausedAt < one.since && at - one.since < TWICE) { one.since = at; front = app; }
+        else if (type == RESUMED) { one.live++; one.since = at; front = app; }
         else if (type == PAUSED) { one.live = Math.max(0, one.live - 1); one.paused++; one.pausedAt = at; }
         else if (one.live == 0) one.paused = 0;
-        else if (one.paused > 0 && at - one.since < SWAP) one.paused--;
+        else if (one.paused > 0 && (at - one.since < SWAP || one.pausedAt > one.since)) one.paused--;
         // An app that is killed stops with no pause.
         else { one.live--; one.paused = 0; }
         if (one.live == 0 && one.paused == 0) screens.remove(id);
@@ -68,6 +73,8 @@ final class Watcher {
         soundedAt = now;
         return sounds;
     }
+    /** When it last came to the front, or 0. */
+    synchronized long came(String app) { return came.getOrDefault(app, 0L); }
     /** The last to come to the front, also once it has gone. A sound with no app open is taken to be its. */
     synchronized String front() { return front; }
 }
