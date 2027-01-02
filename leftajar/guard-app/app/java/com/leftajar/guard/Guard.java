@@ -87,7 +87,7 @@ public class Guard extends Service {
     private View cover, banner;
     private String covering = "";
     private AudioFocusRequest focus;
-    private long breathFrom = -betweenBreaths, frontAt, leftAt = -betweenBreaths, leaveFrom = -betweenBreaths, lookedAt = -betweenBreaths, sankAt = -60_000;
+    private long breathFrom = -betweenBreaths, frontAt, leftAt = -betweenBreaths, leaveFrom, sankAt = -60_000;
     /** What to say when the settings have been left. Main thread only. */
     private Allowed.Words leaving;
     /** Who had the keyboard at the last look, and when that became a shut app. Main thread only. */
@@ -191,7 +191,7 @@ public class Guard extends Service {
         for (String app : seen) veil |= hides(app) || holds(app, "android.permission.HIDE_NON_SYSTEM_OVERLAY_WINDOWS");
         boolean veiled = veil;
         long since = shutSince.getOrDefault(over, 0L);
-        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 5000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true) && due(over, since)) front(words); } else if (veiled) { uncover(); if (due(over, since)) front(words); } else cover(over, words); hush(quieten); });
+        main.post(() -> { if (over == null || !hides(over)) leaveFrom = 0; if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 5000 || elsewhere() || (!inside() && front(leaving)))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true) && due(over, since)) front(words); } else if (veiled) { uncover(); if (due(over, since)) front(words); } else cover(over, words); hush(quieten); });
         if (!getSystemService(PowerManager.class).isInteractive()) live.clear();
         tell(now, see, open, live, sounding);
     }
@@ -319,21 +319,26 @@ public class Guard extends Service {
      * step there is taken back at once, and our page says why when the last one has gone. Were it first, the settings would stay as they were
      * behind it. false: our page has to do it, without the accessibility permission or when going back has not helped for three seconds.
      */
+    private boolean inside() { Eyes e = Eyes.open(); String app = e == null ? "" : e.active(); return names.containsKey(app) && hides(app) && mayNot(app, Keep.joined(this), SystemClock.elapsedRealtime()) != null; }
+    /** In an app that may be open. */
+    private boolean elsewhere() { Eyes e = Eyes.open(); String app = e == null ? "" : e.active(); return names.containsKey(app) && !hides(app) && mayNot(app, Keep.joined(this), SystemClock.elapsedRealtime()) == null; }
+    private int leftWindow = -1;
     private boolean leave(boolean look) {
         Eyes eyes = Eyes.open();
         if (eyes == null) return false;
         long now = SystemClock.elapsedRealtime();
         if (look) {
-            if (now - lookedAt > 1000) leaveFrom = now; // they have only now been opened, and may take a moment to draw
-            lookedAt = now;
+            if (leaveFrom == 0) leaveFrom = now; // they have only now been opened, and may take a moment to draw
         }
         String app = eyes.active();
         Allowed.Words w = names.containsKey(app) && hides(app) ? mayNot(app, Keep.joined(this), now) : null;
         if (w != null) {
             leaving = w;
-            if (now - leftAt >= 200) { eyes.back(); leftAt = SystemClock.elapsedRealtime(); Log.i(tag, "went back"); }
+            // Android takes a press of Back in its own time. A second one for the same window lands on whatever came after it.
+            int window = eyes.window();
+            if (!eyes.hangs() && (window != leftWindow || now - leftAt >= 2000)) { leftWindow = window; eyes.back(); leftAt = SystemClock.elapsedRealtime(); Log.i(tag, "went back"); }
         }
-        return now - leaveFrom < 3000;
+        return SystemClock.elapsedRealtime() - leaveFrom < 3000;
     }
     /**
      * Our page answers each time the child goes to the shut app, and only then. Its window may stay open behind for hours, and a page that kept
@@ -346,7 +351,7 @@ public class Guard extends Service {
         if (eyes == null && doors.contains(app) && !app.equals("com.android.vending")) return true;
         String now = eyes == null ? "" : eyes.focused();
         // Twice running: the keyboard can pass through it for an instant while another window opens.
-        held = now.equals(app) && now.equals(focused) ? held + 1 : 0;
+        held = now.equals(focused) && names.containsKey(now) && mayNot(now, Keep.joined(this), SystemClock.elapsedRealtime()) != null ? held + 1 : 0;
         if (held == 1) wentTo = System.currentTimeMillis();
         focused = now;
         return Math.max(since, Math.max(wentTo, watcher.came(app))) > watcher.came(getPackageName() + "/" + PutAway.class.getName());
