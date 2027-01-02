@@ -1,4 +1,4 @@
-import { readAddress, type DayView, type Minute, type PictureRef, type ShownGap } from '@leftajar/contract';
+import { appIn, readAddress, type DayView, type Minute, type PictureRef, type ShownGap } from '@leftajar/contract';
 
 export type LaptopDay = DayView['laptops'][number];
 export type Seen = Extract<Minute['windows'][number], { pictured: true }>;
@@ -18,7 +18,7 @@ const longGap = 5 * minute;
 
 export const siteOf = (url: string): string => {
   const address = readAddress(url);
-  return address.kind === 'web' ? address.host.replace(/^www\./, '') : '';
+  return address.kind === 'web' && appIn(address.host) ? 'Android app' : address.kind === 'web' ? address.host.replace(/^www\./, '') : '';
 };
 export const seenIn = (m: Minute): Seen[] => m.windows.filter((w) => w.pictured);
 export const picturesIn = (m: Minute): PictureRef[] => seenIn(m).map((w) => w.picture);

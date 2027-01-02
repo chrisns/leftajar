@@ -53,6 +53,10 @@ export const gaveBackWords = (by: string, given: number, day = 'today'): string 
 /** How its id begins, and what is said when messages are found to be on. Each time has an id of its own: a page left open shows one id only once, and still says that it heard. */
 export const messagesNews = 'messages-on-';
 export const messagesOnWords = 'Your grown-ups can now read and search the comments in your Google documents.';
+export const appPicturesNews = 'app-pictures-';
+export const appPicturesWords = 'Leftajar now takes pictures of VLC too, once a minute while it is open. You can see them in My pictures.';
+/** What it tells of begins once it is said, so it must be said to somebody, and soon. */
+export const tellsOfLooking = (id: string): boolean => id.startsWith(messagesNews) || id.startsWith(appPicturesNews);
 /** Did the child ask for this site? Then making it fun is a yes, and not a surprise. */
 const askedOf = (order: Order, asks: readonly Pick<Data['asks'][number], 'ask'>[]): boolean =>
   asks.some(({ ask }) => ask.kind === 'site' && order.what.kind === 'open-site' && covers(order.what.site, ask.url));
@@ -108,7 +112,7 @@ export function freshNews({ news: all, ...held }: Pick<Data, 'news' | 'orders' |
     // It waited overnight, and "for today" is no longer so.
     if (id.startsWith('gave-')) return playDay(new Date(at).toISOString(), timeZone) === playDay(new Date(now).toISOString(), timeZone) ? [{ id, text, overHomework: true, stop: false }] : [];
     const order = orders.find((o) => 'order-' + o.id === id);
-    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || id.startsWith(messagesNews), stop: false }];
+    if (!order) return [{ id, text, overHomework: id.startsWith('ask-') || tellsOfLooking(id), stop: false }];
     if ('to' in order.what && Date.parse(order.what.to) <= now) return []; // over before it could be said
     if (givenUp(order, orders)) return [];
     const said = new Date(now).toISOString();

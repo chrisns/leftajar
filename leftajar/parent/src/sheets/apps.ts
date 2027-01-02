@@ -48,7 +48,7 @@ export function appsSheet(host: Host): Sheet {
       if (ready().length === 0) return well('Nobody has limits yet, so every app is open. Set limits for a child first.');
       const trouble = html`${host.children().flatMap(guardTrouble)}`;
       if (app === null) {
-        return html`${trouble}<p class="soft">An app on no list is like a site on no list: the free minutes first, then as the limits say. Leftajar takes no pictures of Android apps.</p>
+        return html`${trouble}<p class="soft">An app on no list is like a site on no list: the free minutes first, then as the limits say. Of these, Leftajar takes pictures of VLC only, because nobody can make a call in it.</p>
           <ul class="list">${rows().map(line)}</ul>`;
       }
       return html`${trouble}${chips('kind', 'What is it?', [...AppKind.options.map((k) => ({ value: k, words: appKindWords[k].short })), { value: 'none', words: 'On no list' }], kind)}

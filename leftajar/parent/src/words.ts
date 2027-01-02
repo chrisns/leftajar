@@ -10,7 +10,7 @@ export function gapWords(reason: ShownGap['reason']): Words {
   switch (reason) {
     case 'not-in-use': return { short: 'Not in use', long: 'The laptop was shut, locked or left alone.' };
     case 'not-pictured': return { short: 'Not pictured', long: 'Some pages are never pictured, such as new tabs, sign-in pages, banks, video calls and help sites. A page still opening is missed too. A gap never says which it was. Calls we know of are listed by service and time.' };
-    case 'other-app': return { short: 'Outside Chrome', long: 'No Chrome window was in use. It may have been the launcher, the view of all open windows, an empty desk or an Android app. We cannot picture those.' };
+    case 'other-app': return { short: 'Outside Chrome', long: 'No Chrome window was in use. It may have been the launcher, the view of all open windows, an empty desk or an Android app. Of Android apps only VLC is pictured.' };
     case 'failed': return { short: 'Did not work', long: 'The picture did not work. That is a fault of ours.' };
     case 'no-room': return { short: 'Picture lost', long: 'This picture waited too long to be sent, or the laptop had no room left to keep it.' };
     case 'no-word': return { short: 'No word', long: 'Nothing has come from the laptop. It may be shut, off, signed out, not on the home Wi-Fi or not running Leftajar, or our server at home was off. Pictures may still arrive.' };

@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import type { Allow, GuardSees, Socket } from '../../src/enforce/guard.ts';
+import type { Allow, GuardSees, PictureAsk, Socket } from '../../src/enforce/guard.ts';
 
 export const code = 'ABCDEFGHJKLMNPQR';
 /** The guard app's end of the line, written from guard-app/README.md and not from guard.ts, and with a screen: what it covers by what it was told. */
@@ -9,6 +9,8 @@ export class FakeGuard {
   running = true;
   state: GuardSees = { kind: 'state', version: '1', sees: true, covers: true, open: [], sounding: null, apps: [] };
   told: Allow[] = [];
+  /** What its picture is. null: it cannot take one just now. */
+  jpeg: string | null = Buffer.from('a picture').toString('base64');
   /** What came over the line in the order it came. */
   raw: string[] = [];
   said: { id: string; text: string }[] = [];
@@ -40,7 +42,8 @@ export class FakeGuard {
         if (words.slice(0, 64) !== mac(session, `extension ${into++} ${body}`)) throw new Error('Not the extension');
         if (into === 1) this.#send?.(JSON.stringify(this.state));
         this.raw.push(words);
-        const allow = JSON.parse(body) as Allow;
+        const allow = JSON.parse(body) as Allow | PictureAsk;
+        if (allow.kind === 'picture') { this.#send?.(JSON.stringify({ kind: 'picture', id: allow.id, app: allow.app, jpeg: this.jpeg, at: [0, 0, 1000, 1000] })); return; }
         this.told.push(allow);
         for (const s of allow.say) if (!this.said.some((x) => x.id === s.id)) this.said.push(s);
         this.#heardAt = this.#now();

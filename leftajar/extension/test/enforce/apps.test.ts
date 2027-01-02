@@ -225,3 +225,32 @@ test('the address of an app is never shown to a child', async () => {
   expect(all).toContain('Drawing');
   expect(all).not.toContain(appDomain(drawing));
 });
+test('VLC is pictured once the child has been told, and no other app ever is', async () => {
+  const vlc = 'org.videolan.vlc';
+  const laptop = await withGuard({}, [vlc]);
+  expect(await laptop.enforcer.appPicture()).toBeNull(); // not turned on in Android
+  laptop.guard.show({ pictures: true });
+  expect(laptop.guard.said.some((s) => s.text.includes('pictures of VLC'))).toBe(false);
+  expect(await laptop.enforcer.appPicture()).toBeNull(); // nobody has been told
+  await settle(laptop);
+  await pass(laptop, 1);
+  expect(laptop.guard.said.filter((s) => s.text.includes('pictures of VLC'))).toHaveLength(1);
+  expect(await laptop.enforcer.appPicture()).toMatchObject({ page: { url: appUrl(vlc) } });
+  laptop.guard.jpeg = null;
+  expect(await laptop.enforcer.appPicture()).toBeNull();
+  laptop.guard.show({ open: [chess] });
+  await settle(laptop);
+  expect(await laptop.enforcer.appPicture()).toBeNull();
+});
+test('a child watching a film in an app touches nothing, and is told all the same', async () => {
+  const laptop = await withGuard({}, ['org.videolan.vlc']);
+  laptop.chrome.idle = 'idle';
+  laptop.guard.show({ pictures: true });
+  await settle(laptop);
+  await pass(laptop, 1);
+  expect(laptop.guard.said.filter((s) => s.text.includes('pictures of VLC'))).toHaveLength(0);
+  laptop.guard.show({ sounding: 'org.videolan.vlc' });
+  await settle(laptop);
+  await pass(laptop, 1);
+  expect(laptop.guard.said.filter((s) => s.text.includes('pictures of VLC'))).toHaveLength(1);
+});

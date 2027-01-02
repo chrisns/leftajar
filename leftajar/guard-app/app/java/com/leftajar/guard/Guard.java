@@ -21,6 +21,7 @@ import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.util.Base64;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -175,7 +176,7 @@ public class Guard extends Service {
         if (!line.up()) return;
         try {
             JSONObject s = new JSONObject().put("kind", "state").put("version", getPackageManager().getPackageInfo(getPackageName(), 0).versionName)
-                .put("sees", see).put("covers", May.cover(this)).put("open", new JSONArray(open)).put("sounding", sounding == null ? JSONObject.NULL : sounding);
+                .put("sees", see).put("covers", May.cover(this)).put("pictures", Eyes.open() != null).put("open", new JSONArray(open)).put("sounding", sounding == null ? JSONObject.NULL : sounding);
             String text = s.toString(), list = names.toString();
             if (text.equals(told) && list.equals(listed) && now - toldAt < tellEvery) return;
             if (!list.equals(listed)) {
@@ -192,6 +193,7 @@ public class Guard extends Service {
     private void hear(String text) {
         try {
             JSONObject all = new JSONObject(text);
+            if ("picture".equals(all.optString("kind"))) { picture(all.getString("id"), all.getString("app")); return; }
             if (!"allow".equals(all.optString("kind"))) return;
             long now = SystemClock.elapsedRealtime();
             JSONArray covers = all.getJSONArray("covers");
@@ -214,6 +216,21 @@ public class Guard extends Service {
         } catch (JSONException e) { Log.w(tag, "A message made no sense", e); }
     }
     private static String word(JSONObject o, String name) { return o.isNull(name) ? null : o.optString(name); }
+
+    private void picture(String id, String app) { main.post(() -> {
+        Eyes eyes = Eyes.open();
+        if (eyes == null || cover != null) { pictured(id, app, null, new int[4]); return; }
+        eyes.picture(app, new Eyes.Seen() {
+            @Override public void picture(byte[] jpeg, int[] at) { pictured(id, app, jpeg, at); }
+            @Override public void none(String why) { Log.i(tag, "no picture: " + why); pictured(id, app, null, new int[4]); }
+        });
+    }); }
+    private void pictured(String id, String app, byte[] jpeg, int[] at) { worker.post(() -> {
+        try {
+            line.tell(new JSONObject().put("kind", "picture").put("id", id).put("app", app).put("jpeg", jpeg == null ? JSONObject.NULL : Base64.encodeToString(jpeg, Base64.NO_WRAP))
+                .put("at", new JSONArray(Arrays.asList(at[0], at[1], at[2], at[3]))).toString());
+        } catch (JSONException e) { throw new IllegalStateException(e); }
+    }); }
 
     // ---------- What a child sees ----------
     private WindowManager windows() { return getSystemService(WindowManager.class); }
@@ -307,7 +324,7 @@ public class Guard extends Service {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, PixelFormat.TRANSLUCENT);
         w.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         w.y = Look.px(this, 24);
-        try { windows().addView(p, w); banner = p; } catch (RuntimeException e) { Log.w(tag, "Could not say it", e); return; }
+        try { windows().addView(p, w); banner = p; Log.i(tag, "said something"); } catch (RuntimeException e) { Log.w(tag, "Could not say it", e); return; }
         main.postDelayed(this::nextBanner, 9000);
     }
     private void hideBanner() { if (banner != null) { windows().removeViewImmediate(banner); banner = null; } }

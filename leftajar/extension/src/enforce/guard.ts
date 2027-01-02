@@ -1,4 +1,4 @@
-import { AppId, appNamed, AppRule, type Ask, type LaptopApps } from '@leftajar/contract';
+import { AppId, appNamed, AppRule, limits, type Ask, type LaptopApps } from '@leftajar/contract';
 import { stopsAt } from '@leftajar/rules';
 import * as z from 'zod';
 import type { Judge, Judged } from './judge.ts';
@@ -25,14 +25,18 @@ const Said = z.discriminatedUnion('kind', [
     kind: z.literal('state'), version: z.string().max(40),
     /** Can it see which app is open, and may it cover one? Both are a parent's to give, in Android's settings. */
     sees: z.boolean(), covers: z.boolean(),
+    /** May it picture the few apps in picturedApps? Also a parent's to give. An older guard says nothing of it. */ pictures: z.boolean().optional(),
     open: z.array(AppId).max(50), /** Whose sound is heard. */ sounding: AppId.nullable(),
     /** Every app with an icon. Left out when it is the same as before. */
     apps: z.array(AppRule.pick({ app: true, name: true })).max(500).optional(),
   }),
   z.object({ kind: z.literal('ask'), for: z.enum(['time', 'site']), app: AppId }),
+  /** The answer to PictureAsk. null: none could be taken, or something else was over the app. at: where its window is, in thousandths of the screen. */
+  z.object({ kind: z.literal('picture'), id: z.string().max(60), app: AppId, jpeg: z.base64().min(1).max(limits.picture).nullable(), at: z.array(z.number().int().min(-5000).max(5000)).length(4) }),
 ]);
 export type GuardSaid = z.infer<typeof Said>;
 export type GuardSees = Extract<GuardSaid, { kind: 'state' }>;
+export type PictureAsk = { kind: 'picture'; id: string; app: string };
 export type GuardCover = { title: string; body: string; opens?: string; ask: Ask['kind'] | null };
 export type Allow = {
   kind: 'allow';
@@ -60,7 +64,7 @@ export type GuardLine = {
   /** true once the guard has shown that it knows the code. Takes the place of any line before it. */
   connect: (address: string, code: string) => Promise<boolean>;
   /** false: there is no line. */
-  tell: (allow: Allow) => boolean;
+  tell: (what: Allow | PictureAsk) => boolean;
   readonly on: boolean; readonly trying: boolean;
 };
 const patienceMs = 8000;
@@ -119,7 +123,7 @@ export function guardLine(open: (address: string) => Socket, opened: () => void,
   }
   return {
     connect,
-    tell(allow) { if (!write) return false; write(JSON.stringify(allow)); return true; },
+    tell(what) { if (!write) return false; write(JSON.stringify(what)); return true; },
     get on() { return write !== null; }, get trying() { return trying; },
   };
 }

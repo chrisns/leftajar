@@ -1,4 +1,4 @@
-import { appUrl, Ask, Claim, clockAt, copied, describePage, destination, isHelpSite, playDay, readAddress, tidyCode, reportableUrl, type Decide } from '@leftajar/contract';
+import { appUrl, Ask, Claim, clockAt, copied, describePage, destination, isHelpSite, picturedApps, playDay, readAddress, tidyCode, reportableUrl, type Decide } from '@leftajar/contract';
 import { finished, longestGapMs, look as readClock, note, timeOf, warn, type Reading } from '@leftajar/rules';
 import { finish, moveAlong, press, sayWhatFor } from './claims.ts';
 import { asYouTube, isAtHome, isFilmPage, isNoAddress } from './address.ts';
@@ -11,10 +11,11 @@ import { addressesIn, isBlank, isUsed, judgedAs, judgeTab, look, type OpenTab, t
 import type { Act, ForPage, FromOurs, FromPage, Reply, Say, View } from './messages.ts';
 import { keepAsk, keepClaim, myTime } from './my-time.ts';
 import { apply, compile } from './network.ts';
+import type { AppPicture } from '../minute.ts';
 import { notOpen } from './network-name.ts';
 import { plain, within } from './small.ts';
 import { State } from './state.ts';
-import { freshNews, messagesNews, messagesOnWords, minutes, warning } from './words.ts';
+import { appPicturesNews, appPicturesWords, freshNews, messagesNews, messagesOnWords, minutes, tellsOfLooking, warning } from './words.ts';
 import { viewOf } from './view.ts';
 
 export type Deps = {
@@ -44,6 +45,10 @@ export type Enforcer = {
   quiet: () => Promise<boolean>;
   /** Has the child been told that messages are on? Until then none may be copied. */
   toldOfMessages: () => Promise<boolean>;
+  /** A picture of an Android app that may be pictured and is open, or null. See picturedApps. */
+  appPicture: () => Promise<AppPicture | null>;
+  /** Is one of those making a sound? */
+  appPlaying: () => boolean;
   /** For tests: when everything under way is done. */
   settled: () => Promise<void>;
 };
@@ -147,7 +152,24 @@ export function startEnforcing(deps: Deps): Enforcer {
 
   // ---------- The guard app ----------
   const guard = guardLine(deps.guardSocket ?? ((address) => new WebSocket(address)), lookSoon, (said) => { fromGuard(said); }, () => { sees = null; lookSoon(); });
+  /** Pictures asked for and not yet answered. */
+  const asked = new Map<string, (said: Extract<GuardSaid, { kind: 'picture' }> | null) => void>();
+  const pictured = (): string | undefined => picturedApps.find((app) => sees?.open.includes(app));
+  async function appPicture(): Promise<AppPicture | null> {
+    const app = pictured();
+    const { data } = await loaded();
+    if (!app || !sees?.pictures || !data.appPicturesTold) return null;
+    const id = crypto.randomUUID();
+    const answer = new Promise<Extract<GuardSaid, { kind: 'picture' }> | null>((done) => { asked.set(id, done); });
+    if (!guard.tell({ kind: 'picture', id, app })) { asked.delete(id); return null; }
+    const said = await within(answer, 8000).catch(() => null);
+    asked.delete(id);
+    if (!said?.jpeg || said.app !== app) return null;
+    const [left, top, width, height] = said.at as [number, number, number, number];
+    return { page: { url: appUrl(app), title: data.guardApps.find((a) => a.app === app)?.name ?? app }, jpeg: said.jpeg, at: { left, top, width, height } };
+  }
   function fromGuard(said: GuardSaid): void {
+    if (said.kind === 'picture') { asked.get(said.id)?.(said); return; }
     if (said.kind === 'state') {
       sees = said;
       if (said.apps) { const { apps } = said; background(queue((s) => { s.data.guardApps = apps; })); }
@@ -221,6 +243,8 @@ export function startEnforcing(deps: Deps): Enforcer {
     const wrong = await apply(compile(data, judge, now, chrome.runtime.getURL(notOpen))).catch((error: unknown) => 'Chrome would not take the list of sites: ' + plain(error));
     if (wrong !== null) data.trouble = wrong;
     newsOfMessages(data, await deps.messagesOn().catch(() => null), now);
+    if (sees?.pictures && !data.appPicturesTold && !data.news.some((n) => !n.said && n.id.startsWith(appPicturesNews))) addNews(data, appPicturesNews + crypto.randomUUID(), now, appPicturesWords);
+    if (sees && !sees.pictures && data.appPicturesTold) data.trouble = 'The guard app may not take pictures any more. Its permission in Android is off.';
     const nobody = data.news.some((n) => !n.said) && !await somebodyThere(seen);
     const say = judge.rules ? warnings(s, judge, seen, judged, apps, now, nobody) : new Map<number, Say[]>();
     const help = await deps.helpLine().catch(() => null);
@@ -241,6 +265,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     for (const n of data.news) if (!n.said && [...heard].some((id) => say.get(id)?.some((x) => x.id === n.id))) {
       n.said = true;
       if (n.id.startsWith(messagesNews)) data.messagesTold = true;
+      if (n.id.startsWith(appPicturesNews)) data.appPicturesTold = true;
     }
     stopAt.clear();
     for (const { id, url } of seen.tabs) { const order = orders.get(id); if (order?.stop && !order.cover) stopAt.set(id, { url, at: now + order.stop.inMs }); }
@@ -287,7 +312,7 @@ export function startEnforcing(deps: Deps): Enforcer {
   /** Fifteen seconds is the least Chrome will measure. It calls a film or a controller idle, and we do not. */
   async function somebodyThere(seen: Seen): Promise<boolean> {
     const hands = await chrome.idle.queryState(15);
-    return hands === 'active' || (hands === 'idle' && seen.tabs.some((t) => t.showing && t.busy));
+    return hands === 'active' || (hands === 'idle' && (seen.tabs.some((t) => t.showing && t.busy) || Boolean(sees?.sounding && sees.open.includes(sees.sounding))));
   }
   /** nobody: what the child is waiting for stays on the page until somebody moves. */
   function warnings({ data }: State, judge: Judge, seen: Seen, judged: ReadonlyMap<number, Judged>, apps: ReadonlyMap<string, Judged>, now: number, nobody: boolean): Map<number, Say[]> {
@@ -296,7 +321,7 @@ export function startEnforcing(deps: Deps): Enforcer {
     // Homework, searching and the like have no deadline. What does not touch them waits for another page.
     const calm = (t: OpenTab): boolean => { const j = judged.get(t.id)!; return j.shut === null && j.deadline === null; };
     const fresh = freshNews(data, now, data.rules[0]?.timeZone ?? 'Europe/London')
-      .filter((n) => !n.id.startsWith(messagesNews) || !nobody); // Copying begins once it is said, so it must be said to somebody.
+      .filter((n) => !tellsOfLooking(n.id) || !nobody);
     const news = new Map(seen.tabs.filter((t) => t.showing).map((t) => [t.id, fresh.filter((n) => n.overHomework || !calm(t))]));
     // The one that stops soonest speaks for all: what is left is shared.
     const open = data.inApps.map((app) => [app, apps.get(app)!] as const);
@@ -514,6 +539,8 @@ export function startEnforcing(deps: Deps): Enforcer {
   return {
     becomes,
     toldOfMessages: async () => (await loaded()).data.messagesTold,
+    appPicture,
+    appPlaying: () => { const app = pictured(); return app !== undefined && sees?.sounding === app; },
     async quiet() {
       const tabs = await queue(async (s) => {
         const judge = judgeAt(s, (await settle(s)).now, deps.decide);

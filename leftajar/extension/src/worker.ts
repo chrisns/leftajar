@@ -3,7 +3,7 @@ import { managedSettings, tidyOrigin } from './address.ts';
 import { noteTell, refileCalls, sendCalls, watchCalls } from './calls.ts';
 import { addGap, explain, shelveGaps, signOfLife } from './gaps.ts';
 import type { JoinMessage, JoinReply, TellMessage, TellReply } from './messages.ts';
-import { takeMinute, type Outcome } from './minute.ts';
+import { takeMinute, type Apps, type Outcome } from './minute.ts';
 import { pageChanged, pageMoved, tabGone, tabTurned } from './page.ts';
 import { clockOffset, heartbeat, sendWaiting, type Link } from './send.ts';
 import { doubtfulMs, minuteMs, room, settableAfterMs, type Shelf } from './shelf.ts';
@@ -25,6 +25,8 @@ export type Deps = {
   becomes: (deviceId: string) => Promise<void>;
   /** Has the child been told that messages are on? Until then none are copied. */
   toldOfMessages: () => Promise<boolean>;
+  /** Android apps, through the guard app. */
+  apps?: Apps;
 };
 const timer = 'minute';
 /** Chrome fires a late alarm late, never early, so half a period tells a repeat from the next one. */
@@ -275,7 +277,7 @@ export function startWorker(deps: Deps): { settled: () => Promise<void>; stop: (
     let reason: GapReason | 'asleep' | null = null;
     let ordinary: Outcome['ordinary'] = 'none';
     try {
-      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, stamp, problem, ours: ours(state.data), copyMessages: state.data.copyMessages === true && await deps.toldOfMessages().catch(() => false), showSign: (tabId, off) => showSign(tabId, off, state) });
+      const outcome = await takeMinute(id, { now: deps.now, wait: deps.wait, shrink: deps.shrink, apps: deps.apps, stamp, problem, ours: ours(state.data), copyMessages: state.data.copyMessages === true && await deps.toldOfMessages().catch(() => false), showSign: (tabId, off) => showSign(tabId, off, state) });
       if (!current()) return;
       ordinary = outcome.ordinary;
       if ('gap' in outcome) reason = outcome.gap;

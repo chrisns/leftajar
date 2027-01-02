@@ -41,7 +41,13 @@ export const appNamed = (apps: readonly Pick<AppRule, 'app' | 'name'>[] | undefi
 /** Shut until a parent says yes, unless they have put it on the list: from here a child could stop the guard, or add and take away apps. */
 export const askFirstApps: readonly string[] = ['com.android.settings', 'com.android.vending', 'com.google.android.packageinstaller', 'com.android.packageinstaller'];
 
-/** What a laptop says of its apps. The whole of it each time. Nothing of what is in an app, and no picture of one. */
+/**
+ * The apps that may be pictured, and no others. Only one in which nobody can call, talk or write to anybody: a picture of a call shows other
+ * people's children in their homes. The guard app has the same list of its own (Eyes.java), so a fault in one of us pictures nothing more.
+ */
+export const picturedApps: readonly string[] = ['org.videolan.vlc'];
+
+/** What a laptop says of its apps. The whole of it each time. Nothing of what is in an app. */
 export const LaptopApps = z.object({
   /** away: nothing is heard from it. cannot-see: a permission it needs has been taken away. off: a parent has turned it off for this laptop, and nothing more is known of its apps. */
   guard: z.enum(['on', 'away', 'cannot-see', 'off']),

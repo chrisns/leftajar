@@ -51,6 +51,8 @@ const Shape = z.object({
   claims: list(Claimed), asks: list(Asked), news: list(News),
   /** Has the child been told, on a page in front of them, that messages are on? Nothing is copied before that. */
   messagesTold: z.boolean().catch(false),
+  /** And that some Android apps are pictured? None is before that. */
+  appPicturesTold: z.boolean().catch(false),
   /** Give-backs the child has been told of, for as long as home still sends them. */
   gaveBack: list(z.string()),
   /** Tabs we made silent, so that we give their sound back and nobody else's. */

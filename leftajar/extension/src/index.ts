@@ -14,6 +14,7 @@ let enforcer: Enforcer | null = null;
 startWorker({
   fetch: ourFetch, now: () => Date.now(), wait, shelf: new DatabaseShelf(), shrink,
   quiet: async () => enforcer === null || enforcer.quiet(), becomes: async (deviceId) => { await enforcer?.becomes(deviceId); },
+  apps: { picture: async () => (await enforcer?.appPicture()) ?? null, playing: () => enforcer?.appPlaying() ?? false },
   toldOfMessages: async () => enforcer !== null && enforcer.toldOfMessages(),
 });
 try {

@@ -29,12 +29,12 @@ public class Main extends Activity {
 
     private void show() {
         boolean see = May.see(this), cover = May.cover(this), up = Guard.up(), code = Guard.showCode(this);
-        String now = see + " " + cover + " " + up + " " + code;
+        String now = see + " " + cover + " " + up + " " + code + " " + (Eyes.open() != null);
         if (now.equals(drawn)) return;
         drawn = now;
         LinearLayout p = Look.page(this);
         p.addView(Look.text(this, "Leftajar Guard", 30, true));
-        p.addView(Look.text(this, "It sees which Android app is open, and covers one when its time is up. It takes no pictures, and cannot see what is in an app.", 17, false));
+        p.addView(Look.text(this, "It sees which Android app is open, and covers one when its time is up. It reads no words in an app. If a grown-up turns pictures on, it takes them of VLC only, once a minute, and you can see each one under My pictures.", 17, false));
         if (!see) {
             p.addView(Look.text(this, "1. Let it see which app is open. Find Leftajar Guard in the list and turn it on.", 18, true));
             p.addView(Look.button(this, "Open that setting", () -> open(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))));
@@ -46,6 +46,10 @@ public class Main extends Activity {
         if (see && cover && code) {
             p.addView(Look.text(this, "Join it to Chrome. Open the Leftajar set-up page there, and type this code under \"Android apps\".", 18, true));
             p.addView(Look.text(this, Keep.code(this).replaceAll("(.{4})(?=.)", "$1-"), 34, true));
+        }
+        if (see && cover) {
+            p.addView(Look.text(this, Eyes.open() != null ? "Pictures of VLC are on." : "Pictures of VLC are off. To turn them on, find Leftajar Guard under \"Downloaded apps\".", 16, false));
+            if (Eyes.open() == null) p.addView(Look.button(this, "Open that setting", () -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
         }
         setContentView(Look.whole(this, p));
     }
