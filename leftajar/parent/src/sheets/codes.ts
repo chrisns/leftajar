@@ -41,7 +41,7 @@ export function codesSheet(host: Host, childId: string, deviceId: string): Sheet
       return html`<p>For a plane, or anywhere with no internet. You read ${host.child(childId).name} a code from 1Password, and the laptop checks it by itself.</p>
         ${chips('minutes', 'How much fun does one code give?', [...new Set([...codeMinutes, minutes])].sort((a, b) => a - b).map((m) => ({ value: String(m), words: minutesOf(m) })), String(minutes))}
         <p class="soft">Each code works once. A second one adds the same again. It opens fun even after bedtime or a stop, and for sites that are fun, not ones that are closed.</p>
-        ${now && html`<p>${codesWords(now).replace(/^./, (c) => c.toUpperCase())}${now.setting && ` Set up by ${now.setting.by}, ${sayWhen(now.setting.at, at, host.timeZone())}.`}</p>`}
+        ${now && (now.setting || !now.onLaptop || now.canUse === false) && html`<p>${codesWords(now).replace(/^./, (c) => c.toUpperCase())}${now.setting && ` Set up by ${now.setting.by}, ${sayWhen(now.setting.at, at, host.timeZone())}.`}</p>`}
         ${now && now.used.length > 0 && html`<h3>Used</h3><ul>${now.used.map((u) => html`<li>${sayWhen(u.at, at, host.timeZone())}: ${minutesOf(u.minutes)}</li>`)}</ul>`}
         ${now?.setting && html`<div class="chips"><button type="button" data-tap="replace" aria-pressed="${String(replacing)}">Make a new secret</button><button type="button" data-tap="stop" aria-pressed="${String(stopping)}">Stop codes</button></div>
           ${replacing && html`<p class="heads-up">The one in 1Password stops working when the laptop hears. Until then only the old one works there.</p>`}
