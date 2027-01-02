@@ -26,7 +26,7 @@ export function answer(host: string): string {
   if (host.startsWith('docs.google')) return made(pages.doc[0], pages.doc[2].replace('</main>', typing + '</main>'));
   if (host.startsWith('games.')) return made(pages.race[0], race);
   if (host.startsWith('hamsters.')) return made(pages.hamsters[0], pages.hamsters[2].replace('</main>', typing + '</main>'));
-  if (host.endsWith('childline.org.uk')) return made('A help site', '<style>body{font:18px/1.6 system-ui;padding:36px;background:#fff}</style><h1>A help site</h1><p>This stands for the real one. Nothing here is pictured, and nobody is told that it was opened.</p>');
+  if (/^(www\.)?childline\.org\.uk$/.test(host)) return made('A help site', '<style>body{font:18px/1.6 system-ui;padding:36px;background:#fff}</style><h1>A help site</h1><p>This stands for the real one. Nothing here is pictured, and nobody is told that it was opened.</p>');
   return made('A made-up site', '<style>body{font:18px/1.6 system-ui;padding:36px;background:#fff}</style><h1>A made-up site</h1><p>The demo has no internet, so every address ends here.</p>' + typing);
 }
 
