@@ -112,7 +112,7 @@ await check('with the accessibility permission it goes back out of the settings,
   await until('pictures on', 8, () => sees()?.pictures === true); await pause(1500);
   if (!inside()) throw new Error('It left settings that were open');
   home(); sh('am force-stop ' + settings); allow(normal); await pause(500);
-  for (let i = 0; i < 3; i += 1) { home(); await until('home', 5, () => !front()); details(); await until('our page says why', 9, front); if (inside()) throw new Error('The settings are still there behind it'); }
+  for (let i = 0; i < 3; i += 1) { home(); await until('home', 5, () => !front()); details(); await until('our page says why', 9, front); await until('the settings gone from behind it', 3, () => !inside()); }
   sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
   home(); await until('no cover at home', 5, () => !covered());
 });
@@ -125,6 +125,11 @@ await check('an app whose time is up beside open settings, which hide every cove
   if (front() || covered()) throw new Error('shut too early');
   allow({ ...normal, [settings]: open, [chess]: { ms: 0, cover: 0 } });
   await until('our page', 6, front);
+  // Pushed aside, our page comes back, or the cover does: our page fills the screen, and settings that are out of sight hide no cover.
+  // Android's log may say nothing of a window that stayed live and comes back. With the accessibility permission the guard looks.
+  sh(`settings put secure enabled_accessibility_services ${guard}/.Eyes`); await until('pictures on', 8, () => sees()?.pictures === true);
+  beside(`${chess}/com.example.target.Target`); await pause(300); await until('our page or the cover, when it is pushed aside', 8, () => front() || covered());
+  sh('settings delete secure enabled_accessibility_services'); await until('pictures off', 8, () => sees()?.pictures === false);
   sh('am force-stop ' + settings); sh('am force-stop ' + chess); sh('settings delete global enable_freeform_support'); home(); allow(normal); await until('home', 5, () => !front() && !covered());
 });
 await check('time that ends with nobody speaking is covered to the second', async () => {

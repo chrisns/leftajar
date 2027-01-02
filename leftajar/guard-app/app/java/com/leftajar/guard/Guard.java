@@ -1,5 +1,6 @@
 package com.leftajar.guard;
 
+import android.app.ActivityOptions;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -11,6 +12,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
+import android.graphics.Rect;
 import android.graphics.PixelFormat;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
@@ -169,7 +171,7 @@ public class Guard extends Service {
         boolean veil = false;
         for (String app : seen) veil |= hides(app);
         boolean veiled = veil;
-        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 2000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true)) front(words); } else if (veiled) { uncover(); if (over.equals(front)) front(words); } else cover(over, words); hush(quieten); });
+        main.post(() -> { if (over == null) { uncover(); if (leaving != null && (SystemClock.elapsedRealtime() - leftAt > 2000 || front(leaving))) leaving = null; } else if (hides(over)) { uncover(); if (!leave(true)) front(words); } else if (veiled) { uncover(); if (over.equals(inUse(front))) front(words); } else cover(over, words); hush(quieten); });
         tell(now, see, open, sounding);
     }
     /** null: it may be open. Before it is set up a grown-up needs the settings, and has to be able to get to them. */
@@ -299,11 +301,15 @@ public class Guard extends Service {
         }
         return now - leaveFrom < 3000;
     }
+    /** Android's log is silent when a window that stayed live comes back in front on a Chromebook. With the accessibility permission we can look. */
+    private static String inUse(String front) { Eyes eyes = Eyes.open(); String active = eyes == null ? "" : eyes.active(); return active.isEmpty() ? front : active; }
     private boolean front(Allowed.Words w) {
         long now = SystemClock.elapsedRealtime();
         if (now - frontAt < 1000 || !May.cover(this)) return false; // without that permission Android lets nobody come in front from behind
         frontAt = now;
-        startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        startActivity(new Intent(this, PutAway.class).putExtra("title", w.title).putExtra("body", w.body).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
+            // No bounds is the whole screen, where there are windows.
+            ActivityOptions.makeBasic().setLaunchBounds(new Rect()).toBundle());
         Log.i(tag, "in front");
         return true;
     }
