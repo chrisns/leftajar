@@ -23,6 +23,8 @@ Google lets nothing but a person make a new item.
 >
 > Parents can also set limits on fun time and sites. The child sees the same limits, is told why a page closed, and can ask for more time. Films saved on the laptop play inside Leftajar, so that they count as fun time too.
 >
+> With Leftajar Guard, a separate Android app that a parent can add, the limits hold for Android apps too. Parents then see which apps were open and for how long, and VLC, a film player, may be pictured while it is open. No other Android app is.
+>
 > It is made to leave out banks, sign-in and password pages, video calls and a list of help sites, and the parent is never told which page was left out. A page it does not recognise may be pictured. The camera and microphone are never used.
 >
 > It needs the family's own Leftajar server, and sends to nowhere else. The publisher, cns.me Limited, cannot see any pictures. The person who wrote it is also a parent who uses it, and sees only their own children's.
@@ -60,7 +62,9 @@ Google lets nothing but a person make a new item.
 >
 > Without a server you can see the setup page, which opens by itself, with the full disclosure and the button that gives consent. No picture is taken, and nothing is sent, until that button has been pressed and a server has let the laptop join.
 >
-> All of the source, with the server, is public: https://github.com/chrisns/leftajar
+> New in 0.3.2: it can work with Leftajar Guard, an Android app of ours on the same Chromebook, given to the family's own accounts only. Without that app nothing here is different. The extension connects to it inside the laptop (a WebSocket to the Chromebook's own Android, 100.115.92.2), and only after a code from the app has been typed on the setup page. It asks the app to cover Android apps whose time is used up. It hears which apps were open and for how long, and may be given a picture of one app, VLC. No code comes from the app. There is no new permission.
+>
+> All of the source, with the server and the app, is public: https://github.com/chrisns/leftajar
 >
 > vlc/libvlc.wasm is VLC compiled to WebAssembly, to play films saved on the laptop that Chrome cannot. It is a changed VLC, with 33 patches from the public libvlc-wasm project. They make VLC and its libraries build for a browser, and mend how it opens, times, seeks and decodes some films and sound. One patch lets libdvdcss build, which unlocks DVDs: this engine was built without libdvdcss, and has no other library for unlocking discs. The patches, the list of sources and the build steps are in leftajar/extension/vlc-engine. It runs in a sandboxed page with no Chrome powers, and its content security policy lets it connect to nothing outside the package.
 
